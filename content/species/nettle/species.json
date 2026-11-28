@@ -88,15 +88,15 @@
     },
     "pt": {
       "name": "Urtiga",
-      "description": "Uma planta verde e nutritiva, com pelos que picam. Cozinhe-a sempre antes de a comer.",
+      "description": "Uma verdura silvestre nutritiva, com pelos que picam, que se come sempre cozinhada.",
       "howTo": "Encontrada em áreas perturbadas, cercas vivas e bordas de bosques na primavera e verão",
       "guide": {
-        "identify": "A urtiga cresce direita, com caules quadrados e folhas opostas, aos pares. As folhas são em forma de coração ou ovais, com dentes grossos e ponta aguçada. Caules e folhas estão cobertos de pelos que picam. A partir do início do verão, pendem cachos finos de florzinhas esverdeadas no sítio onde as folhas se ligam ao caule. As urtigas-mortas são parecidas, mas não picam. Além disso têm flores vistosas em forma de lábio, brancas, amarelas ou roxas.",
-        "habitat": "As urtigas formam manchas densas em solo rico e húmido. Procure nas orlas dos bosques, nas margens dos rios, nas valas e nas sebes. Também crescem à volta de quintas e de casas velhas. São comuns em toda a Europa. No sul ficam-se sobretudo pelos sítios húmidos e à sombra. Nos EUA existem na maior parte do país, sobretudo junto a ribeiros e em bosques abertos e húmidos.",
-        "season": "Os rebentos novos aparecem a partir de fevereiro nas zonas amenas e a partir de março mais a norte. Pode apanhá-los até a planta florir, mais ou menos a partir de junho. As manchas cortadas ou ceifadas voltam a rebentar. Assim tem uma segunda apanha no fim do verão e no outono.",
-        "picking": "Use luvas. Corte com uma tesoura os primeiros pares de folhas do topo e deixe as raízes. Evite as bermas das estradas, as orlas de campos pulverizados e os caminhos onde se passeiam cães. As urtigas também alimentam as lagartas de muitas borboletas.",
-        "kitchen": "Coza ou escalde sempre as urtigas antes de as comer. O calor tira-lhes a picada. Secá-las bem também. Mergulhe as pontas lavadas uns minutos em água a ferver com sal. Depois use-as como espinafres, em sopa, risoto, omelete ou pesto. Sabem a espinafres, mas um pouco mais a terra.",
-        "keeps": "Escalde-as, esprema-as e congele-as em porções. Assim duram meses. Para chá, seque as folhas num sítio arejado e à sombra.",
+        "identify": "A urtiga cresce direita, com o caule quadrado e as folhas opostas, aos pares. As folhas, entre o coração e o oval, acabam em bico e têm a margem com dentes grossos, e tal como o caule estão cobertas de pelos que picam.\nA partir do início do verão, no ponto onde as folhas se ligam ao caule, pendem cachos finos de florzinhas esverdeadas.\nAs urtigas-mortas são parecidas, mas não picam e têm flores vistosas em forma de lábio, brancas, amarelas ou roxas.",
+        "habitat": "As urtigas formam manchas densas em solo rico e húmido. Procure-as nas orlas dos bosques, nas margens dos rios, nas valas e nas sebes, e à volta de quintas e de edifícios velhos.\nSão comuns em toda a Europa, mas no sul ficam-se sobretudo pelos sítios húmidos e sombrios. Nos EUA crescem na maior parte do país, sobretudo junto a ribeiros e em bosques abertos e húmidos.",
+        "season": "Os rebentos novos aparecem a partir de fevereiro nas zonas amenas e de março mais a norte, e podem apanhar-se até a planta florir, mais ou menos a partir de junho.\nAs manchas que foram cortadas ou ceifadas voltam a rebentar, o que dá uma segunda apanha no fim do verão e no outono.",
+        "picking": "Use luvas. Corte com uma tesoura os primeiros pares de folhas do topo e deixe as raízes.\nEvite as bermas das estradas, as orlas dos campos pulverizados e os caminhos onde se passeiam cães. As manchas de urtigas também alimentam as lagartas de muitas borboletas.",
+        "kitchen": "Cozinhe ou escalde sempre as urtigas antes de as comer. O calor tira-lhes a picada, e secá-las bem também.\nMergulhe as pontas lavadas em água a ferver com sal durante uns minutos e depois use-as como espinafres, em sopa, risoto, omeletes ou pesto. Sabem a espinafres, mas um pouco mais a terra.",
+        "keeps": "Escalde-as, esprema-as e congele-as em porções, que duram meses. Para chá, seque as folhas num sítio arejado e à sombra.",
         "source": "Identificação, habitat e cozinha: NC State Extension e Woodland Trust. Época: Woodland Trust e registos do GBIF."
       }
     }

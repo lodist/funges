@@ -88,15 +88,15 @@
     },
     "pt": {
       "name": "Boleto do Pinheiro",
-      "description": "Um porcini dos pinhais, com o chapéu castanho-avermelhado e a carne firme. O pé é robusto e avermelhado, com uma rede.",
+      "description": "Um porcini dos pinhais, de chapéu castanho-avermelhado, pé robusto e avermelhado com rede, e carne firme.",
       "howTo": "Procure em pinhais e abetais com musgo sobre solo ácido e arenoso, no fim da primavera e de novo no outono",
       "guide": {
-        "identify": "O boleto do pinheiro é o porcini vermelho. O chapéu vai do vermelho-vinho à cor de mogno e é muitas vezes irregular. Em novo é aveludado. Com humidade fica gorduroso a viscoso. Na margem tem uma pruína esbranquiçada. O pé é curto e robusto, tingido de castanho-avermelhado, com uma rede fina esbranquiçada a avermelhada. A carne é branca, mas logo debaixo da pele do chapéu é vermelho-vinho. Os poros passam de brancos a amarelos e verde-azeitona. Quase não mudam de cor quando se carrega neles. O boleto bronzeado vai do sépia ao negro, sem vermelho. Se tiver poros vermelhos ou cor de laranja (Rubroboletus satanas), não é este boleto. O mesmo se tiver poros cor-de-rosa com uma rede escura (Tylopilus felleus).",
-        "habitat": "Cresce sobretudo com pinheiro-silvestre e espruce, em solo ácido, muitas vezes no musgo. Na montanha também cresce com castanheiros, faias e abetos, sobretudo entre os 400 e os 1400 m. É comum na Escandinávia, nos pinhais da Escócia e nas montanhas da Europa central e do sul.",
-        "season": "Muitas vezes é o primeiro boleto do ano e também o último. Uma primeira vaga aparece em maio e junho, onde o tempo se mantém fresco e húmido. A colheita principal vem em setembro e outubro. Continua em novembro, mesmo depois das primeiras geadas.",
-        "picking": "Corte-o ou rode-o para o tirar. Não raspe o musgo, que abriga o fungo. Em muitas regiões de Itália e de Espanha é preciso licença. Alguns cantões suíços limitam as quantidades. Informe-se sobre as regras locais.",
-        "kitchen": "Se o identificou com certeza, cozinhe-o bem, como o boleto comestível. É mais suave e um pouco resinoso. Os novos muito firmes precisam de cozinhar mais tempo. Tinge de verde a água da cozedura. É bom para molhos, para conservar em vinagre e para secar.",
-        "keeps": "Seca bem às fatias. Fresco, use-o em um ou dois dias.",
+        "identify": "É o porcini vermelho. O chapéu vai do vermelho-vinho à cor de mogno e é muitas vezes irregular, com altos, aveludado em novo e gorduroso a viscoso quando está molhado, com uma pruína esbranquiçada na margem.\nO pé é curto e robusto, tingido de castanho-avermelhado, com uma rede fina esbranquiçada a avermelhada. A carne é branca, mas vermelho-vinho logo debaixo da pele do chapéu. Os poros passam de brancos a amarelos e verde-azeitona e quase não mudam de cor quando se carrega neles.\nO boleto bronzeado vai do sépia ao negro, sem vermelho.\nSe os poros forem vermelhos ou cor de laranja, como no boleto-de-satanás (Rubroboletus satanas), não é este cogumelo.\nO mesmo vale para poros cor-de-rosa com uma rede escura, como os do boleto-amargo (Tylopilus felleus).",
+        "habitat": "Cresce sobretudo com pinheiro-silvestre e pícea, em solo ácido e muitas vezes no musgo, e na montanha também com castanheiros, faias e abetos, sobretudo entre os 400 e os 1400 m.\nÉ comum na Escandinávia, nos pinhais da Escócia e nas montanhas do centro e do sul da Europa.",
+        "season": "É muitas vezes o primeiro porcini do ano, e também o último. Uma primeira vaga aparece em maio e junho, onde o tempo se mantém fresco e húmido, e a colheita principal vem em setembro e outubro e continua por novembro dentro, mesmo depois das primeiras geadas.",
+        "picking": "Corte-o ou rode-o para o tirar e não passe o ancinho pelo musgo, que abriga o micélio.\nEm muitas regiões de Itália e de Espanha é preciso licença, e alguns cantões suíços limitam as quantidades. Informe-se sobre as regras locais.",
+        "kitchen": "Se o identificou com certeza, cozinhe-o bem, como qualquer porcini. É mais suave e um pouco resinoso, e os novos muito firmes precisam de cozinhar mais tempo.\nTinge de verde a água em que é cozinhado e é bom para molhos, para conservar em vinagre e para secar.",
+        "keeps": "Seca bem às fatias. Fresco, use-o num dia ou dois.",
         "source": "Identificação, habitat e época: Regione Piemonte e First Nature; registos do GBIF. Cozinha: Regione Piemonte."
       }
     }
