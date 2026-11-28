@@ -74,15 +74,15 @@
     },
     "es": {
       "name": "Boleto de Verano",
-      "description": "El boleto más temprano. Su sombrero es pardo claro y está finamente agrietado. Su pie tiene red de arriba abajo.",
+      "description": "El boleto más temprano, de sombrero pardo claro finamente agrietado y con el pie reticulado de arriba abajo.",
       "howTo": "Búscalo bajo robles y hayas desde finales de primavera, mucho antes que los demás boletos",
       "guide": {
-        "identify": "El boleto de verano tiene el sombrero mate, seco y aterciopelado, de color avellana claro a pardo medio. Con tiempo seco se agrieta en una red fina. Nunca es grasiento, y el borde no es más claro que el centro. Lo que mejor lo distingue es un retículo en relieve que baja por el pie casi hasta la base. Los poros son blancos y luego amarillo oliva, y no cambian de color. La carne es blanca y más blanda que en el boleto comestible. El boleto de Satanás (Rubroboletus satanas) y el boleto de Le Gal (Rubroboletus legaliae) comparten sus robledales. Pero tienen los poros rojos y la carne les azulea. El boleto amargo (Tylopilus felleus) tiene poros rosados y un retículo oscuro.",
-        "habitat": "Crece con robles y castaños. También sale con hayas, tilos y abedules. Búscalo en bordes de bosque, en parques y en laderas soleadas, desde el llano hasta unos 1000 m. Es común en el centro y el sur de Europa, sobre todo en el suroeste de Francia y en Portugal. En Gran Bretaña es raro.",
-        "season": "Es el primer boleto del año. Empieza en mayo en las zonas bajas y en junio en la montaña. La temporada fuerte va de julio a principios de septiembre, después de lluvias cálidas. Dura hasta el primer frío del otoño.",
-        "picking": "Córtalo o sácalo girándolo, y deja los pequeños. Con calor muchos tienen gusanos. Pártelos allí mismo y deja en el bosque los que estén agusanados. En muchas comunidades autónomas y regiones de Italia hace falta un permiso.",
-        "kitchen": "Muchos cocineros lo tienen por el mejor de los boletos. Es dulce, aromático y sabe a frutos secos. Va bien seco, en salsas y con huevos. Cuando lo tengas identificado sin ninguna duda, quita las partes con gusanos y cocínalo bien.",
-        "keeps": "De todos los boletos, es el que peor se conserva. Cocínalo o sécalo el mismo día que lo cojas.",
+        "identify": "El boleto de verano tiene el sombrero mate, seco y aterciopelado, de color avellana claro a pardo medio, y con tiempo seco se agrieta formando una red fina. Nunca es grasiento, y el borde no es más claro que el centro.\nLo que mejor lo distingue es un retículo en relieve que le recorre el pie casi hasta la base. Los poros, blancos y luego amarillo oliva, no cambian de color, y la carne es blanca y más blanda que la del boleto comestible.\nEl boleto de Satanás (Rubroboletus satanas) y el boleto de Le Gal (Rubroboletus legaliae) comparten con él los robledales, pero tienen los poros rojos y la carne les azulea.\nEl boleto amargo (Tylopilus felleus) tiene los poros rosados y un retículo oscuro.",
+        "habitat": "Crece con robles y castaños, y también con hayas, tilos y abedules. Búscalo en los bordes del bosque, en parques y en laderas soleadas, desde el llano hasta unos 1000 m.\nEs común en el centro y el sur de Europa, sobre todo en el suroeste de Francia y en Portugal, y raro en Gran Bretaña.",
+        "season": "Es el primer boleto del año. Empieza en mayo en las zonas bajas y en junio en la montaña, y la temporada fuerte va de julio a principios de septiembre, después de las lluvias cálidas. Aguanta hasta los primeros fríos del otoño.",
+        "picking": "Córtalo o sácalo girándolo, y deja los pequeños. Con calor, muchos salen agusanados, así que pártelos allí mismo y deja en el bosque los que tengan gusanos.\nEn muchas comunidades autónomas y regiones de Italia hace falta un permiso.",
+        "kitchen": "Muchos cocineros lo tienen por el mejor de los boletos: es dulce, aromático y sabe a frutos secos. Va bien para secar, en salsas y con huevos.\nCuando lo tengas identificado sin ninguna duda, quítale las partes agusanadas y cocínalo bien.",
+        "keeps": "De todos los boletos, es el que peor se conserva, así que cocínalo o sécalo el mismo día que lo cojas.",
         "source": "Identificación, hábitat y temporada: Regione Piemonte y First Nature; registros de GBIF. Cocina: Regione Piemonte."
       }
     },
