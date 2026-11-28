@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SPECIES_DATA } from '@/data/species';
 
-const LOCALES = ['en', 'de', 'es', 'fr', 'it', 'pt'] as const;
+const LOCALES = ['en', 'de', 'es', 'fr', 'it', 'pt', 'pl'] as const;
 const REQUIRED = [
   'identify',
   'habitat',

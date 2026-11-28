@@ -5,7 +5,7 @@
  *  list is also the crop ids the paths know (lib/seo-pages, which imports
  *  nothing through `@/`). */
 export const CROP_SLUGS: Record<
-  'de' | 'fr' | 'es' | 'it' | 'pt',
+  'de' | 'fr' | 'es' | 'it' | 'pt' | 'pl',
   Record<string, string>
 > = {
   de: {

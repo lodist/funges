@@ -7,7 +7,7 @@ import prettier from 'prettier';
 const PRETTIER_OPTIONS =
   (await prettier.resolveConfig(fileURLToPath(import.meta.url))) || {};
 
-export const LOCALES = ['en', 'it', 'fr', 'de', 'es', 'pt'];
+export const LOCALES = ['en', 'it', 'fr', 'de', 'es', 'pt', 'pl'];
 export const REGIONS = ['NE', 'SE', 'USE', 'USW', 'ANZ'];
 const REGION_SUFFIXES = REGIONS.map(region => region.toLowerCase());
 // Each region's land-cover map: CORINE (Europe), NLCD (US), and for Australia/New

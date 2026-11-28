@@ -73,7 +73,19 @@ for (const locale of locales) {
     const targetKeys = new Set(collectKeyPaths(loadJson(targetPath)));
 
     const missing = [...sourceKeys].filter(key => !targetKeys.has(key));
-    const extra = [...targetKeys].filter(key => !sourceKeys.has(key));
+    // A language with more plural forms than English (Polish: one, few,
+    // many, other) adds keys for the extra forms of a key English plurals.
+    const pluralForm = key => {
+      const match = /^(.*)_(zero|two|few|many)$/.exec(key);
+      return (
+        match &&
+        (sourceKeys.has(`${match[1]}_one`) ||
+          sourceKeys.has(`${match[1]}_other`))
+      );
+    };
+    const extra = [...targetKeys].filter(
+      key => !sourceKeys.has(key) && !pluralForm(key)
+    );
 
     if (missing.length > 0) {
       console.error(

@@ -73,6 +73,7 @@ const OG_LOCALE = {
   es: 'es_ES',
   it: 'it_IT',
   pt: 'pt_PT',
+  pl: 'pl_PL',
 } as const;
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=es.fung.app';
 const GITHUB_URL = 'https://github.com/lodist/funges';

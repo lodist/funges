@@ -1,6 +1,8 @@
 {
   "Adelaide": [[-34.93, 138.6, { "es": "Adelaida", "fr": "Adélaïde" }]],
+  "Afyonkarahisar": [[38.75, 30.55, { "pl": "Afyon" }]],
   "Agrinio": [[38.62, 21.41, { "fr": "Agrínio" }]],
+  "Alexandria": [[43.9, 25.29, { "pl": "Aleksandria" }]],
   "Alexandroupoli": [
     [
       40.85,
@@ -9,6 +11,7 @@
         "es": "Alejandrópolis",
         "fr": "Alexandroúpoli",
         "it": "Alessandropoli",
+        "pl": "Aleksandropolis",
         "pt": "Alexandrópolis"
       }
     ]
@@ -23,14 +26,17 @@
         "en": "Almería",
         "es": "Almería",
         "fr": "Almería",
-        "it": "Almería"
+        "it": "Almería",
+        "pl": "Almería"
       }
     ]
   ],
   "Amsterdam": [[52.35, 4.91, { "es": "Ámsterdam", "pt": "Amesterdão" }]],
-  "Ancona": [[43.6, 13.5, { "fr": "Ancône" }]],
+  "Ancona": [[43.6, 13.5, { "fr": "Ancône", "pl": "Ankona" }]],
   "Ankara": [[39.93, 32.86, { "pt": "Ancara" }]],
-  "Antakya": [[36.23, 36.12, { "es": "Antioquía", "it": "Antiochia" }]],
+  "Antakya": [
+    [36.23, 36.12, { "es": "Antioquía", "it": "Antiochia", "pl": "Antiochia" }]
+  ],
   "Antalya": [[36.89, 30.7, { "it": "Adalia", "pt": "Antália" }]],
   "Antwerp": [
     [
@@ -41,6 +47,7 @@
         "es": "Amberes",
         "fr": "Anvers",
         "it": "Anversa",
+        "pl": "Antwerpia",
         "pt": "Antuérpia"
       }
     ]
@@ -72,6 +79,7 @@
         "es": "Banská Bystrica",
         "fr": "Banská Bystrica",
         "it": "Banská Bystrica",
+        "pl": "Bańska Bystrzyca",
         "pt": "Banská Bystrica"
       }
     ]
@@ -81,7 +89,13 @@
     [
       47.58,
       7.59,
-      { "es": "Basilea", "fr": "Bâle", "it": "Basilea", "pt": "Basileia" }
+      {
+        "es": "Basilea",
+        "fr": "Bâle",
+        "it": "Basilea",
+        "pl": "Bazylea",
+        "pt": "Basileia"
+      }
     ]
   ],
   "Bekescsaba": [
@@ -94,6 +108,7 @@
         "es": "Békéscsaba",
         "fr": "Békéscsaba",
         "it": "Békéscsaba",
+        "pl": "Békéscsaba",
         "pt": "Békéscsaba"
       }
     ]
@@ -102,11 +117,17 @@
     [
       44.82,
       20.47,
-      { "de": "Belgrad", "es": "Belgrado", "it": "Belgrado", "pt": "Belgrado" }
+      {
+        "de": "Belgrad",
+        "es": "Belgrado",
+        "it": "Belgrado",
+        "pl": "Belgrad",
+        "pt": "Belgrado"
+      }
     ]
   ],
   "Bellinzona": [[46.2, 9.02, { "fr": "Bellinzone" }]],
-  "Benevento": [[41.13, 14.75, { "fr": "Bénévent" }]],
+  "Benevento": [[41.13, 14.75, { "fr": "Bénévent", "pl": "Benewent" }]],
   "Bergamo": [
     [45.7, 9.67, { "es": "Bérgamo", "fr": "Bergame", "pt": "Bérgamo" }]
   ],
@@ -123,6 +144,7 @@
         "es": "Besanzón",
         "fr": "Besançon",
         "it": "Besançon",
+        "pl": "Besançon",
         "pt": "Besançon"
       }
     ]
@@ -137,6 +159,7 @@
         "es": "Béziers",
         "fr": "Béziers",
         "it": "Béziers",
+        "pl": "Béziers",
         "pt": "Béziers"
       }
     ]
@@ -151,6 +174,7 @@
         "es": "Białystok",
         "fr": "Białystok",
         "it": "Białystok",
+        "pl": "Białystok",
         "pt": "Białystok"
       }
     ]
@@ -165,6 +189,7 @@
         "es": "Biena",
         "fr": "Bienne",
         "it": "Bienne",
+        "pl": "Biel/Bienne",
         "pt": "Bienna"
       }
     ]
@@ -180,6 +205,7 @@
         "es": "Bingöl",
         "fr": "Bingöl",
         "it": "Bingöl",
+        "pl": "Bingöl",
         "pt": "Bingöl"
       }
     ]
@@ -194,6 +220,7 @@
         "es": "Bistrița",
         "fr": "Bistrița",
         "it": "Bistrița",
+        "pl": "Bystrzyca",
         "pt": "Bistrița"
       }
     ]
@@ -208,12 +235,17 @@
         "es": "Bollnäs",
         "fr": "Bollnäs",
         "it": "Bollnäs",
+        "pl": "Bollnäs",
         "pt": "Bollnäs"
       }
     ]
   ],
   "Bologna": [
-    [44.5, 11.34, { "es": "Bolonia", "fr": "Bologne", "pt": "Bolonha" }]
+    [
+      44.5,
+      11.34,
+      { "es": "Bolonia", "fr": "Bologne", "pl": "Bolonia", "pt": "Bolonha" }
+    ]
   ],
   "Bonn": [[50.72, 7.08, { "pt": "Bona" }]],
   "Borlange": [
@@ -226,6 +258,7 @@
         "es": "Borlänge",
         "fr": "Borlänge",
         "it": "Borlänge",
+        "pl": "Borlänge",
         "pt": "Borlänge"
       }
     ]
@@ -240,6 +273,7 @@
         "es": "Botoșani",
         "fr": "Botoșani",
         "it": "Botoșani",
+        "pl": "Botoszany",
         "pt": "Botoșani"
       }
     ]
@@ -254,6 +288,7 @@
         "es": "Bragança",
         "fr": "Bragança",
         "it": "Braganza",
+        "pl": "Bragança",
         "pt": "Bragança"
       }
     ]
@@ -268,6 +303,7 @@
         "es": "Brăila",
         "fr": "Brăila",
         "it": "Brăila",
+        "pl": "Braiła",
         "pt": "Brăila"
       }
     ]
@@ -282,20 +318,27 @@
         "es": "Brașov",
         "fr": "Brașov",
         "it": "Brașov",
+        "pl": "Braszów",
         "pt": "Brașov"
       }
     ]
   ],
-  "Bregenz": [[47.52, 9.77, { "fr": "Brégence" }]],
-  "Bremen": [[53.08, 8.8, { "fr": "Brême", "it": "Brema" }]],
-  "Brest": [[52.1, 23.7, { "it": "Brėst" }]],
+  "Bratislava": [[48.15, 17.12, { "pl": "Bratysława" }]],
+  "Bregenz": [[47.52, 9.77, { "fr": "Brégence", "pl": "Bregencja" }]],
+  "Bremen": [[53.08, 8.8, { "fr": "Brême", "it": "Brema", "pl": "Brema" }]],
+  "Brest": [[52.1, 23.7, { "it": "Brėst", "pl": "Brześć" }]],
   "Bristol": [[51.45, -2.58, { "es": "Brístol" }]],
   "Brno": [[49.2, 16.61, { "de": "Brünn" }]],
   "Brunswick": [
     [
       52.25,
       10.5,
-      { "de": "Braunschweig", "it": "Braunschweig", "pt": "Brunsvique" }
+      {
+        "de": "Braunschweig",
+        "it": "Braunschweig",
+        "pl": "Brunszwik",
+        "pt": "Brunsvique"
+      }
     ]
   ],
   "Brussels": [
@@ -307,6 +350,7 @@
         "es": "Bruselas",
         "fr": "Bruxelles",
         "it": "Bruxelles",
+        "pl": "Bruksela",
         "pt": "Bruxelas"
       }
     ]
@@ -320,11 +364,12 @@
         "es": "Bucarest",
         "fr": "Bucarest",
         "it": "Bucarest",
+        "pl": "Bukareszt",
         "pt": "Bucareste"
       }
     ]
   ],
-  "Budapest": [[47.5, 19.08, { "pt": "Budapeste" }]],
+  "Budapest": [[47.5, 19.08, { "pl": "Budapeszt", "pt": "Budapeste" }]],
   "Buffalo": [[42.88, -78.88, { "es": "Búfalo" }]],
   "Burgas": [[42.51, 27.47, { "fr": "Bourgas" }]],
   "Buzau": [
@@ -336,6 +381,7 @@
         "es": "Buzău",
         "fr": "Buzău",
         "it": "Buzău",
+        "pl": "Buzău",
         "pt": "Buzău"
       }
     ]
@@ -350,6 +396,7 @@
         "es": "Čačak",
         "fr": "Čačak",
         "it": "Čačak",
+        "pl": "Čačak",
         "pt": "Čačak"
       }
     ]
@@ -364,6 +411,7 @@
         "es": "Călărași",
         "fr": "Călărași",
         "it": "Călărași",
+        "pl": "Călărași",
         "pt": "Călărași"
       }
     ]
@@ -378,6 +426,7 @@
         "es": "Çanakkale",
         "fr": "Çanakkale",
         "it": "Çanakkale",
+        "pl": "Çanakkale",
         "pt": "Çanakkale"
       }
     ]
@@ -385,8 +434,10 @@
   "Canberra": [[-35.28, 149.13, { "pt": "Camberra" }]],
   "Cape Coral": [[26.6, -81.98, { "es": "Cabo Coral" }]],
   "Cape Girardeau": [[37.31, -89.52, { "fr": "Cap-Girardeau" }]],
-  "Cartagena": [[37.6, -0.98, { "fr": "Carthagène" }]],
-  "Catania": [[37.5, 15.08, { "fr": "Catane", "pt": "Catânia" }]],
+  "Cartagena": [[37.6, -0.98, { "fr": "Carthagène", "pl": "Kartagena" }]],
+  "Catania": [
+    [37.5, 15.08, { "fr": "Catane", "pl": "Katania", "pt": "Catânia" }]
+  ],
   "Ceske Budejovice": [
     [
       48.98,
@@ -397,6 +448,7 @@
         "es": "České Budějovice",
         "fr": "České Budějovice",
         "it": "České Budějovice",
+        "pl": "Czeskie Budziejowice",
         "pt": "České Budějovice"
       }
     ]
@@ -408,7 +460,7 @@
   "Chur": [
     [46.85, 9.5, { "es": "Coira", "fr": "Coire", "it": "Coira", "pt": "Coira" }]
   ],
-  "Cluj-Napoca": [[46.79, 23.6, { "de": "Klausenburg" }]],
+  "Cluj-Napoca": [[46.79, 23.6, { "de": "Klausenburg", "pl": "Kluż-Napoka" }]],
   "Coburg": [
     [
       50.27,
@@ -421,7 +473,13 @@
     [
       50.93,
       6.95,
-      { "de": "Köln", "es": "Colonia", "it": "Colonia", "pt": "Colónia" }
+      {
+        "de": "Köln",
+        "es": "Colonia",
+        "it": "Colonia",
+        "pl": "Kolonia",
+        "pt": "Colónia"
+      }
     ]
   ],
   "Columbia": [[34.04, -80.9, { "pt": "Colúmbia" }]],
@@ -436,6 +494,7 @@
         "es": "Constanza",
         "fr": "Constanța",
         "it": "Costanza",
+        "pl": "Konstanca",
         "pt": "Constança"
       }
     ]
@@ -449,6 +508,7 @@
         "es": "Copenhague",
         "fr": "Copenhague",
         "it": "Copenaghen",
+        "pl": "Kopenhaga",
         "pt": "Copenhaga"
       }
     ]
@@ -463,6 +523,7 @@
         "es": "Córdoba",
         "fr": "Cordoue",
         "it": "Cordova",
+        "pl": "Kordoba",
         "pt": "Córdova"
       }
     ]
@@ -477,6 +538,7 @@
         "es": "Çorovodë",
         "fr": "Çorovodë",
         "it": "Çorovodë",
+        "pl": "Çorovoda",
         "pt": "Çorovodë"
       }
     ]
@@ -491,10 +553,12 @@
         "es": "Çorum",
         "fr": "Çorum",
         "it": "Çorum",
+        "pl": "Çorum",
         "pt": "Çorum"
       }
     ]
   ],
+  "Cottbus": [[51.77, 14.33, { "pl": "Chociebuż" }]],
   "Covilha": [
     [
       40.28,
@@ -505,12 +569,15 @@
         "es": "Covilhã",
         "fr": "Covilhã",
         "it": "Covilhã",
+        "pl": "Covilhã",
         "pt": "Covilhã"
       }
     ]
   ],
-  "Craiova": [[44.33, 23.83, { "de": "Krajowa" }]],
+  "Craiova": [[44.33, 23.83, { "de": "Krajowa", "pl": "Krajowa" }]],
   "Crotone": [[39.08, 17.12, { "es": "Crotona" }]],
+  "Daugavpils": [[55.88, 26.51, { "pl": "Dyneburg" }]],
+  "Debrecen": [[47.53, 21.63, { "pl": "Debreczyn" }]],
   "Del Rio": [[29.36, -100.9, { "es": "Del Río" }]],
   "Delemont": [
     [
@@ -522,6 +589,7 @@
         "es": "Delémont",
         "fr": "Delémont",
         "it": "Delémont",
+        "pl": "Delémont",
         "pt": "Delémont"
       }
     ]
@@ -529,11 +597,15 @@
   "Detroit": [[42.33, -83.08, { "fr": "Détroit" }]],
   "Donegal": [[54.65, -8.12, { "it": "Donegal Town" }]],
   "Dresden": [
-    [51.05, 13.75, { "es": "Dresde", "fr": "Dresde", "it": "Dresda" }]
+    [
+      51.05,
+      13.75,
+      { "es": "Dresde", "fr": "Dresde", "it": "Dresda", "pl": "Drezno" }
+    ]
   ],
   "Drobeta-Turnu Severin": [[44.65, 22.67, { "de": "Turm Severin" }]],
   "Dublin": [[53.34, -6.25, { "es": "Dublín", "it": "Dublino" }]],
-  "Dubrovnik": [[42.66, 18.09, { "it": "Ragusa" }]],
+  "Dubrovnik": [[42.66, 18.09, { "it": "Ragusa", "pl": "Dubrownik" }]],
   "Duisburg": [
     [51.43, 6.75, { "es": "Duisburgo", "fr": "Duisbourg", "pt": "Duisburgo" }]
   ],
@@ -547,6 +619,7 @@
         "es": "Durrës",
         "fr": "Durrës",
         "it": "Durazzo",
+        "pl": "Durrës",
         "pt": "Durrës"
       }
     ]
@@ -561,6 +634,7 @@
         "es": "Düsseldorf",
         "fr": "Düsseldorf",
         "it": "Düsseldorf",
+        "pl": "Düsseldorf",
         "pt": "Düsseldorf"
       }
     ]
@@ -573,6 +647,7 @@
         "es": "Edimburgo",
         "fr": "Édimbourg",
         "it": "Edimburgo",
+        "pl": "Edynburg",
         "pt": "Edimburgo"
       }
     ]
@@ -587,6 +662,7 @@
         "es": "Elbląg",
         "fr": "Elbląg",
         "it": "Elbląg",
+        "pl": "Elbląg",
         "pt": "Elbląg"
       }
     ]
@@ -601,6 +677,7 @@
         "es": "Ełk",
         "fr": "Ełk",
         "it": "Ełk",
+        "pl": "Ełk",
         "pt": "Ełk"
       }
     ]
@@ -615,6 +692,7 @@
         "es": "Ereğli",
         "fr": "Ereğli",
         "it": "Ereğli",
+        "pl": "Ereğli",
         "pt": "Ereğli"
       }
     ]
@@ -630,6 +708,7 @@
         "es": "Ermúpoli",
         "fr": "Ermoúpoli",
         "it": "Ermoupoli",
+        "pl": "Ermupolis",
         "pt": "Hermópolis"
       }
     ]
@@ -644,6 +723,7 @@
         "es": "Ersekë",
         "fr": "Ersekë",
         "it": "Ersekë",
+        "pl": "Erseka",
         "pt": "Ersekë"
       }
     ]
@@ -658,6 +738,7 @@
         "es": "Eskişehir",
         "fr": "Eskişehir",
         "it": "Eskişehir",
+        "pl": "Eskişehir",
         "pt": "Eskişehir"
       }
     ]
@@ -672,6 +753,7 @@
         "es": "Évora",
         "fr": "Évora",
         "it": "Évora",
+        "pl": "Évora",
         "pt": "Évora"
       }
     ]
@@ -689,7 +771,13 @@
     [
       43.78,
       11.25,
-      { "de": "Florenz", "es": "Florencia", "it": "Firenze", "pt": "Florença" }
+      {
+        "de": "Florenz",
+        "es": "Florencia",
+        "it": "Firenze",
+        "pl": "Florencja",
+        "pt": "Florença"
+      }
     ]
   ],
   "Focsani": [
@@ -702,6 +790,7 @@
         "es": "Focșani",
         "fr": "Focșani",
         "it": "Focșani",
+        "pl": "Fokszany",
         "pt": "Focșani"
       }
     ]
@@ -716,6 +805,7 @@
         "es": "Friburgo de Brisgovia",
         "fr": "Fribourg-en-Brisgau",
         "it": "Friburgo in Brisgovia",
+        "pl": "Fryburg Bryzgowijski",
         "pt": "Freiburg im Breisgau"
       }
     ]
@@ -728,6 +818,7 @@
         "de": "Freiburg im Üechtland",
         "es": "Friburgo",
         "it": "Friburgo",
+        "pl": "Fryburg",
         "pt": "Friburgo"
       }
     ]
@@ -742,6 +833,7 @@
         "es": "Fürth",
         "fr": "Fürth",
         "it": "Fürth",
+        "pl": "Fürth",
         "pt": "Fürth"
       }
     ]
@@ -756,6 +848,7 @@
         "es": "Galați",
         "fr": "Galați",
         "it": "Galați",
+        "pl": "Gałacz",
         "pt": "Galați"
       }
     ]
@@ -769,6 +862,7 @@
         "en": "Gdańsk",
         "fr": "Gdańsk",
         "it": "Danzica",
+        "pl": "Gdańsk",
         "pt": "Gdańsk"
       }
     ]
@@ -782,6 +876,7 @@
         "es": "Génova",
         "fr": "Gênes",
         "it": "Genova",
+        "pl": "Genua",
         "pt": "Génova"
       }
     ]
@@ -795,6 +890,7 @@
         "es": "Gante",
         "fr": "Gand",
         "it": "Gand",
+        "pl": "Gandawa",
         "pt": "Gante"
       }
     ]
@@ -809,6 +905,7 @@
         "es": "Gijón",
         "fr": "Gijón",
         "it": "Gijón",
+        "pl": "Gijón",
         "pt": "Gijón"
       }
     ]
@@ -822,6 +919,7 @@
         "es": "Kyrenia",
         "fr": "Kyrenia",
         "it": "Kyrenia",
+        "pl": "Kirenia",
         "pt": "Cirénia"
       }
     ]
@@ -836,6 +934,7 @@
         "es": "Gjirokastra",
         "fr": "Gjirokastër",
         "it": "Argirocastro",
+        "pl": "Gjirokastra",
         "pt": "Gjirokastër"
       }
     ]
@@ -863,11 +962,12 @@
         "es": "Gotemburgo",
         "fr": "Göteborg",
         "it": "Göteborg",
+        "pl": "Göteborg",
         "pt": "Gotemburgo"
       }
     ]
   ],
-  "Granada": [[37.16, -3.59, { "fr": "Grenade" }]],
+  "Granada": [[37.16, -3.59, { "fr": "Grenade", "pl": "Grenada" }]],
   "Grand Canyon": [
     [
       36.05,
@@ -878,6 +978,7 @@
         "es": "Grand Canyon Village",
         "fr": "Grand Canyon Village",
         "it": "Grand Canyon Village",
+        "pl": "Grand Canyon Village",
         "pt": "Grand Canyon Village"
       }
     ]
@@ -904,6 +1005,7 @@
         "es": "Grudziądz",
         "fr": "Grudziądz",
         "it": "Grudziądz",
+        "pl": "Grudziądz",
         "pt": "Grudziądz"
       }
     ]
@@ -918,6 +1020,7 @@
         "es": "Gümüşhane",
         "fr": "Gümüşhane",
         "it": "Gümüşhane",
+        "pl": "Gümüşhane",
         "pt": "Gümüşhane"
       }
     ]
@@ -932,11 +1035,14 @@
         "es": "Győr",
         "fr": "Győr",
         "it": "Győr",
+        "pl": "Győr",
         "pt": "Győr"
       }
     ]
   ],
-  "Göttingen": [[51.52, 9.92, { "es": "Gotinga", "it": "Gottinga" }]],
+  "Göttingen": [
+    [51.52, 9.92, { "es": "Gotinga", "it": "Gottinga", "pl": "Getynga" }]
+  ],
   "Hakkari": [
     [
       37.57,
@@ -963,6 +1069,7 @@
         "es": "Hämeenlinna",
         "fr": "Hämeenlinna",
         "it": "Hämeenlinna",
+        "pl": "Hämeenlinna",
         "pt": "Hämeenlinna"
       }
     ]
@@ -971,7 +1078,13 @@
     [
       52.37,
       9.72,
-      { "de": "Hannover", "es": "Hannover", "fr": "Hanovre", "it": "Hannover" }
+      {
+        "de": "Hannover",
+        "es": "Hannover",
+        "fr": "Hanovre",
+        "it": "Hannover",
+        "pl": "Hanower"
+      }
     ]
   ],
   "Harnosand": [
@@ -984,11 +1097,12 @@
         "es": "Härnösand",
         "fr": "Härnösand",
         "it": "Härnösand",
+        "pl": "Härnösand",
         "pt": "Härnösand"
       }
     ]
   ],
-  "Haskovo": [[41.94, 25.56, { "de": "Chaskowo" }]],
+  "Haskovo": [[41.94, 25.56, { "de": "Chaskowo", "pl": "Chaskowo" }]],
   "Hawera": [[-39.58, 174.28, { "en": "Hāwera", "pt": "Hāwera" }]],
   "Helsinki": [[60.18, 24.93, { "pt": "Helsínquia" }]],
   "Hof": [[50.32, 11.92, { "fr": "Hof-sur-Saale" }]],
@@ -1002,6 +1116,7 @@
         "es": "Hradec Králové",
         "fr": "Hradec Králové",
         "it": "Hradec Králové",
+        "pl": "Hradec Králové",
         "pt": "Hradec Králové"
       }
     ]
@@ -1016,6 +1131,7 @@
         "es": "Iași",
         "fr": "Iași",
         "it": "Iași",
+        "pl": "Jassy",
         "pt": "Iași"
       }
     ]
@@ -1033,6 +1149,7 @@
         "es": "Inowrocław",
         "fr": "Inowrocław",
         "it": "Inowrocław",
+        "pl": "Inowrocław",
         "pt": "Inowrocław"
       }
     ]
@@ -1047,11 +1164,14 @@
         "es": "Alejandreta",
         "fr": "Alexandrette",
         "it": "Alessandretta",
+        "pl": "İskenderun",
         "pt": "İskenderun"
       }
     ]
   ],
-  "Istanbul": [[41.11, 29.01, { "es": "Estambul", "pt": "Istambul" }]],
+  "Istanbul": [
+    [41.11, 29.01, { "es": "Estambul", "pl": "Stambuł", "pt": "Istambul" }]
+  ],
   "Izmir": [
     [
       38.44,
@@ -1082,11 +1202,14 @@
         "es": "Jaén",
         "fr": "Jaén",
         "it": "Jaén",
+        "pl": "Jaén",
         "pt": "Jaén"
       }
     ]
   ],
+  "Jelgava": [[56.65, 23.71, { "pl": "Jełgawa" }]],
   "Jena": [[50.93, 11.58, { "fr": "Iéna" }]],
+  "Jihlava": [[49.4, 15.58, { "pl": "Igława" }]],
   "Jonkoping": [
     [
       57.77,
@@ -1097,6 +1220,7 @@
         "es": "Jönköping",
         "fr": "Jönköping",
         "it": "Jönköping",
+        "pl": "Jönköping",
         "pt": "Jönköping"
       }
     ]
@@ -1111,6 +1235,7 @@
         "es": "Jyväskylä",
         "fr": "Jyväskylä",
         "it": "Jyväskylä",
+        "pl": "Jyväskylä",
         "pt": "Jyväskylä"
       }
     ]
@@ -1125,6 +1250,7 @@
         "es": "Kahramanmaraş",
         "fr": "Kahramanmaraş",
         "it": "Kahramanmaraş",
+        "pl": "Kahramanmaraş",
         "pt": "Kahramanmaraş"
       }
     ]
@@ -1141,6 +1267,7 @@
         "es": "Kaposvár",
         "fr": "Kaposvár",
         "it": "Kaposvár",
+        "pl": "Kaposvár",
         "pt": "Kaposvár"
       }
     ]
@@ -1155,12 +1282,14 @@
         "es": "Karabük",
         "fr": "Karabük",
         "it": "Karabük",
+        "pl": "Karabük",
         "pt": "Karabük"
       }
     ]
   ],
   "Kassel": [[51.3, 9.5, { "fr": "Cassel" }]],
-  "Kavala": [[40.94, 24.4, { "pt": "Cavala" }]],
+  "Kaunas": [[54.95, 23.88, { "pl": "Kowno" }]],
+  "Kavala": [[40.94, 24.4, { "pl": "Kawala", "pt": "Cavala" }]],
   "Kecskemet": [
     [
       46.9,
@@ -1171,10 +1300,12 @@
         "es": "Kecskemét",
         "fr": "Kecskemét",
         "it": "Kecskemét",
+        "pl": "Kecskemét",
         "pt": "Kecskemét"
       }
     ]
   ],
+  "Kiel": [[54.33, 10.13, { "pl": "Kilonia" }]],
   "Kingston South East": [
     [
       -36.83,
@@ -1185,6 +1316,7 @@
         "es": "Kingston",
         "fr": "Kingston",
         "it": "Kingston SE",
+        "pl": "Kingston SE",
         "pt": "Kingston"
       }
     ]
@@ -1197,6 +1329,7 @@
         "en": "Kyustendil",
         "es": "Kyustendil",
         "fr": "Kyoustendil",
+        "pl": "Kiustendił",
         "pt": "Kyustendil"
       }
     ]
@@ -1205,7 +1338,11 @@
     [
       46.62,
       14.31,
-      { "de": "Klagenfurt am Wörthersee", "it": "Klagenfurt am Wörthersee" }
+      {
+        "de": "Klagenfurt am Wörthersee",
+        "it": "Klagenfurt am Wörthersee",
+        "pl": "Klagenfurt am Wörthersee"
+      }
     ]
   ],
   "Klaipeda": [
@@ -1218,6 +1355,7 @@
         "es": "Klaipėda",
         "fr": "Klaipėda",
         "it": "Klaipėda",
+        "pl": "Kłajpeda",
         "pt": "Klaipėda"
       }
     ]
@@ -1226,7 +1364,13 @@
     [
       50.35,
       7.6,
-      { "es": "Coblenza", "fr": "Coblence", "it": "Coblenza", "pt": "Coblença" }
+      {
+        "es": "Coblenza",
+        "fr": "Coblence",
+        "it": "Coblenza",
+        "pl": "Koblencja",
+        "pt": "Coblença"
+      }
     ]
   ],
   "Komotini": [[41.13, 25.42, { "es": "Komotiní", "fr": "Komotiní" }]],
@@ -1241,6 +1385,7 @@
         "es": "Korçë",
         "fr": "Korçë",
         "it": "Coriza",
+        "pl": "Korcza",
         "pt": "Korçë"
       }
     ]
@@ -1258,6 +1403,7 @@
         "es": "Košice",
         "fr": "Košice",
         "it": "Košice",
+        "pl": "Koszyce",
         "pt": "Košice"
       }
     ]
@@ -1272,6 +1418,7 @@
         "es": "Krujë",
         "fr": "Krujë",
         "it": "Croia",
+        "pl": "Kruja",
         "pt": "Krujë"
       }
     ]
@@ -1286,6 +1433,7 @@
         "es": "Kukës",
         "fr": "Kukës",
         "it": "Kukës",
+        "pl": "Kukës",
         "pt": "Kukës"
       }
     ]
@@ -1300,6 +1448,7 @@
         "es": "Kütahya",
         "fr": "Kütahya",
         "it": "Kütahya",
+        "pl": "Kütahya",
         "pt": "Kütahya"
       }
     ]
@@ -1307,7 +1456,13 @@
   "Kwinana": [
     [-32.24, 115.77, { "de": "Kwinana Beach", "en": "Kwinana Beach" }]
   ],
-  "Lamia": [[38.9, 22.43, { "es": "Lamía", "fr": "Lamía", "pt": "Lamía" }]],
+  "Lamia": [
+    [
+      38.9,
+      22.43,
+      { "es": "Lamía", "fr": "Lamía", "pl": "Lamía", "pt": "Lamía" }
+    ]
+  ],
   "Larisa": [
     [
       39.63,
@@ -1321,7 +1476,9 @@
       }
     ]
   ],
-  "Larnaca": [[34.92, 33.64, { "de": "Larnaka", "es": "Lárnaca" }]],
+  "Larnaca": [
+    [34.92, 33.64, { "de": "Larnaka", "es": "Lárnaca", "pl": "Larnaka" }]
+  ],
   "Las Palmas": [
     [
       28.1,
@@ -1331,12 +1488,13 @@
         "en": "Las Palmas de Gran Canaria",
         "es": "Las Palmas de Gran Canaria",
         "fr": "Las Palmas de Gran Canaria",
-        "it": "Las Palmas de Gran Canaria"
+        "it": "Las Palmas de Gran Canaria",
+        "pl": "Las Palmas de Gran Canaria"
       }
     ]
   ],
-  "Le Havre": [[49.5, 0.1, { "es": "El Havre" }]],
-  "Leipzig": [[51.34, 12.41, { "it": "Lipsia" }]],
+  "Le Havre": [[49.5, 0.1, { "es": "El Havre", "pl": "Hawr" }]],
+  "Leipzig": [[51.34, 12.41, { "it": "Lipsia", "pl": "Lipsk" }]],
   "Leiria": [[39.74, -8.8, { "es": "Leiría" }]],
   "Leon": [
     [
@@ -1348,6 +1506,7 @@
         "es": "León",
         "fr": "León",
         "it": "León",
+        "pl": "León",
         "pt": "Leão"
       }
     ]
@@ -1362,6 +1521,7 @@
         "es": "Lezhë",
         "fr": "Lezhë",
         "it": "Alessio",
+        "pl": "Lezha",
         "pt": "Lezhë"
       }
     ]
@@ -1376,6 +1536,7 @@
         "es": "Lieja",
         "fr": "Liège",
         "it": "Liegi",
+        "pl": "Liège",
         "pt": "Liège"
       }
     ]
@@ -1391,12 +1552,17 @@
         "es": "Linköping",
         "fr": "Linköping",
         "it": "Linköping",
+        "pl": "Linköping",
         "pt": "Linköping"
       }
     ]
   ],
   "Ljubljana": [
-    [46.06, 14.51, { "es": "Liubliana", "it": "Lubiana", "pt": "Liubliana" }]
+    [
+      46.06,
+      14.51,
+      { "es": "Liubliana", "it": "Lubiana", "pl": "Lublana", "pt": "Liubliana" }
+    ]
   ],
   "Logrono": [
     [
@@ -1408,6 +1574,7 @@
         "es": "Logroño",
         "fr": "Logrogne",
         "it": "Logroño",
+        "pl": "Logroño",
         "pt": "Logroño"
       }
     ]
@@ -1415,7 +1582,11 @@
   "Los Alamos": [[35.89, -106.3, { "es": "Los Álamos" }]],
   "Los Angeles": [[33.99, -118.18, { "es": "Los Ángeles" }]],
   "Lovech": [
-    [43.14, 24.72, { "de": "Lowetsch", "fr": "Lovetch", "it": "Loveč" }]
+    [
+      43.14,
+      24.72,
+      { "de": "Lowetsch", "fr": "Lovetch", "it": "Loveč", "pl": "Łowecz" }
+    ]
   ],
   "Lubeck": [
     [
@@ -1427,6 +1598,7 @@
         "es": "Lübeck",
         "fr": "Lübeck",
         "it": "Lubecca",
+        "pl": "Lubeka",
         "pt": "Lübeck"
       }
     ]
@@ -1441,6 +1613,7 @@
         "en": "Lüleburgaz",
         "es": "Lüleburgaz",
         "it": "Lüleburgaz",
+        "pl": "Lüleburgaz",
         "pt": "Lüleburgaz"
       }
     ]
@@ -1455,6 +1628,7 @@
         "es": "Lushnjë",
         "fr": "Lushnjë",
         "it": "Lushnjë",
+        "pl": "Lushnja",
         "pt": "Lushnjë"
       }
     ]
@@ -1468,10 +1642,26 @@
         "es": "Lucerna",
         "fr": "Lucerne",
         "it": "Lucerna",
+        "pl": "Lucerna",
         "pt": "Lucerna"
       }
     ]
   ],
+  "Maarianhamina": [
+    [
+      60.1,
+      19.95,
+      {
+        "de": "Mariehamn",
+        "en": "Mariehamn",
+        "es": "Mariehamn",
+        "fr": "Mariehamn",
+        "it": "Mariehamn",
+        "pt": "Mariehamn"
+      }
+    ]
+  ],
+  "Madrid": [[40.4, -3.69, { "pl": "Madryt" }]],
   "Magdeburg": [
     [
       52.13,
@@ -1485,7 +1675,11 @@
     ]
   ],
   "Mainz": [
-    [49.98, 8.27, { "es": "Maguncia", "fr": "Mayence", "it": "Magonza" }]
+    [
+      49.98,
+      8.27,
+      { "es": "Maguncia", "fr": "Mayence", "it": "Magonza", "pl": "Moguncja" }
+    ]
   ],
   "Malaga": [
     [
@@ -1496,7 +1690,16 @@
   ],
   "Manisa": [[38.63, 27.44, { "it": "Magnesia" }]],
   "Marseille": [
-    [43.29, 5.37, { "es": "Marsella", "it": "Marsiglia", "pt": "Marselha" }]
+    [
+      43.29,
+      5.37,
+      {
+        "es": "Marsella",
+        "it": "Marsiglia",
+        "pl": "Marsylia",
+        "pt": "Marselha"
+      }
+    ]
   ],
   "Merida": [
     [
@@ -1508,21 +1711,29 @@
         "es": "Mérida",
         "fr": "Mérida",
         "it": "Mérida",
+        "pl": "Mérida",
         "pt": "Mérida"
       }
     ]
   ],
   "Mersin": [[36.8, 34.62, { "it": "Mersina" }]],
-  "Messina": [[38.2, 15.55, { "fr": "Messine" }]],
+  "Messina": [[38.2, 15.55, { "fr": "Messine", "pl": "Mesyna" }]],
   "Middelburg": [[51.5, 3.61, { "fr": "Middelbourg", "pt": "Midelburgo" }]],
   "Milan": [
     [
       45.47,
       9.2,
-      { "de": "Mailand", "es": "Milán", "it": "Milano", "pt": "Milão" }
+      {
+        "de": "Mailand",
+        "es": "Milán",
+        "it": "Milano",
+        "pl": "Mediolan",
+        "pt": "Milão"
+      }
     ]
   ],
   "Minneapolis": [[44.98, -93.25, { "es": "Mineápolis" }]],
+  "Miskolc": [[48.1, 20.78, { "pl": "Miszkolc" }]],
   "Monterey": [[36.6, -121.89, { "es": "Monterrey" }]],
   "Mugla": [
     [
@@ -1534,11 +1745,12 @@
         "es": "Muğla",
         "fr": "Muğla",
         "it": "Muğla",
+        "pl": "Muğla",
         "pt": "Muğla"
       }
     ]
   ],
-  "Mulhouse": [[47.75, 7.35, { "de": "Mülhausen" }]],
+  "Mulhouse": [[47.75, 7.35, { "de": "Mülhausen", "pl": "Miluza" }]],
   "Munich": [
     [
       48.13,
@@ -1547,6 +1759,7 @@
         "de": "München",
         "es": "Múnich",
         "it": "Monaco di Baviera",
+        "pl": "Monachium",
         "pt": "Munique"
       }
     ]
@@ -1561,11 +1774,14 @@
         "es": "Münster",
         "fr": "Münster",
         "it": "Münster",
+        "pl": "Münster",
         "pt": "Münster"
       }
     ]
   ],
-  "Murcia": [[37.98, -1.13, { "fr": "Murcie", "pt": "Múrcia" }]],
+  "Murcia": [
+    [37.98, -1.13, { "fr": "Murcie", "pl": "Murcja", "pt": "Múrcia" }]
+  ],
   "Mus": [
     [
       38.75,
@@ -1576,6 +1792,7 @@
         "es": "Muş",
         "fr": "Muş",
         "it": "Muş",
+        "pl": "Muş",
         "pt": "Muş"
       }
     ]
@@ -1584,9 +1801,16 @@
     [
       40.84,
       14.24,
-      { "de": "Neapel", "es": "Nápoles", "it": "Napoli", "pt": "Nápoles" }
+      {
+        "de": "Neapel",
+        "es": "Nápoles",
+        "it": "Napoli",
+        "pl": "Neapol",
+        "pt": "Nápoles"
+      }
     ]
   ],
+  "Narvik": [[68.38, 17.29, { "pl": "Narwik" }]],
   "Neuchatel": [
     [
       47.0,
@@ -1597,6 +1821,7 @@
         "es": "Neuchâtel",
         "fr": "Neuchâtel",
         "it": "Neuchâtel",
+        "pl": "Neuchâtel",
         "pt": "Neuchâtel"
       }
     ]
@@ -1611,6 +1836,7 @@
         "es": "Nevşehir",
         "fr": "Nevşehir",
         "it": "Nevşehir",
+        "pl": "Nevşehir",
         "pt": "Nevşehir"
       }
     ]
@@ -1625,6 +1851,7 @@
       {
         "es": "Nueva Orleans",
         "fr": "La Nouvelle-Orléans",
+        "pl": "Nowy Orlean",
         "pt": "Nova Orleães"
       }
     ]
@@ -1637,13 +1864,20 @@
         "de": "New York City",
         "en": "New York City",
         "es": "Nueva York",
+        "pl": "Nowy Jork",
         "pt": "Nova Iorque"
       }
     ]
   ],
-  "Nice": [[43.72, 7.26, { "de": "Nizza", "es": "Niza", "it": "Nizza" }]],
+  "Nice": [
+    [43.72, 7.26, { "de": "Nizza", "es": "Niza", "it": "Nizza", "pl": "Nicea" }]
+  ],
   "Nicosia": [
-    [35.17, 33.37, { "de": "Nikosia", "fr": "Nicosie", "pt": "Nicósia" }]
+    [
+      35.17,
+      33.37,
+      { "de": "Nikosia", "fr": "Nicosie", "pl": "Nikozja", "pt": "Nicósia" }
+    ]
   ],
   "Nigde": [
     [
@@ -1655,6 +1889,7 @@
         "es": "Niğde",
         "fr": "Niğde",
         "it": "Niğde",
+        "pl": "Niğde",
         "pt": "Niğde"
       }
     ]
@@ -1668,6 +1903,7 @@
         "en": "Nîmes",
         "fr": "Nîmes",
         "it": "Nîmes",
+        "pl": "Nîmes",
         "pt": "Nîmes"
       }
     ]
@@ -1682,12 +1918,13 @@
         "es": "Norrköping",
         "fr": "Norrköping",
         "it": "Norrköping",
+        "pl": "Norrköping",
         "pt": "Norrköping"
       }
     ]
   ],
   "Novara": [[45.45, 8.62, { "fr": "Novare" }]],
-  "Novi Sad": [[45.25, 19.85, { "de": "Neusatz" }]],
+  "Novi Sad": [[45.25, 19.85, { "de": "Neusatz", "pl": "Nowy Sad" }]],
   "Nuremberg": [
     [
       49.45,
@@ -1696,6 +1933,7 @@
         "de": "Nürnberg",
         "es": "Núremberg",
         "it": "Norimberga",
+        "pl": "Norymberga",
         "pt": "Nuremberga"
       }
     ]
@@ -1710,6 +1948,7 @@
         "es": "Nyíregyháza",
         "fr": "Nyíregyháza",
         "it": "Nyíregyháza",
+        "pl": "Nyíregyháza",
         "pt": "Nyíregyháza"
       }
     ]
@@ -1724,6 +1963,7 @@
         "es": "Nyköping",
         "fr": "Nyköping",
         "it": "Nyköping",
+        "pl": "Nyköping",
         "pt": "Nyköping"
       }
     ]
@@ -1735,7 +1975,7 @@
       { "es": "Oldemburgo", "fr": "Oldenbourg", "pt": "Oldemburgo" }
     ]
   ],
-  "Olomouc": [[49.63, 17.25, { "de": "Olmütz" }]],
+  "Olomouc": [[49.63, 17.25, { "de": "Olmütz", "pl": "Ołomuniec" }]],
   "Ontario": [[44.03, -116.96, { "pt": "Ontário" }]],
   "Opole": [[50.68, 17.93, { "de": "Oppeln" }]],
   "Oporto": [
@@ -1747,6 +1987,7 @@
         "en": "Porto",
         "fr": "Porto",
         "it": "Porto",
+        "pl": "Porto",
         "pt": "Porto"
       }
     ]
@@ -1762,6 +2003,7 @@
         "es": "Örebro",
         "fr": "Örebro",
         "it": "Örebro",
+        "pl": "Örebro",
         "pt": "Örebro"
       }
     ]
@@ -1776,6 +2018,7 @@
         "es": "Örnsköldsvik",
         "fr": "Örnsköldsvik",
         "it": "Örnsköldsvik",
+        "pl": "Örnsköldsvik",
         "pt": "Örnsköldsvik"
       }
     ]
@@ -1790,10 +2033,13 @@
         "es": "Östersund",
         "fr": "Östersund",
         "it": "Östersund",
+        "pl": "Östersund",
         "pt": "Östersund"
       }
     ]
   ],
+  "Ostrava": [[49.83, 18.25, { "pl": "Ostrawa" }]],
+  "Oxford": [[51.77, -1.25, { "pl": "Oksford" }]],
   "Pafos": [
     [
       34.76,
@@ -1811,12 +2057,13 @@
         "es": "Palma de Mallorca",
         "fr": "Palma de Majorque",
         "it": "Palma di Maiorca",
+        "pl": "Palma de Mallorca",
         "pt": "Palma de Maiorca"
       }
     ]
   ],
   "Palmerston North": [[-40.35, 175.61, { "es": "Palmerston Norte" }]],
-  "Pamplona": [[42.82, -1.65, { "fr": "Pampelune" }]],
+  "Pamplona": [[42.82, -1.65, { "fr": "Pampelune", "pl": "Pampeluna" }]],
   "Panevezys": [
     [
       55.74,
@@ -1826,6 +2073,7 @@
         "es": "Panevėžys",
         "fr": "Panevėžys",
         "it": "Panevėžys",
+        "pl": "Poniewież",
         "pt": "Panevėžys"
       }
     ]
@@ -1841,6 +2089,7 @@
         "es": "Pärnu",
         "fr": "Pärnu",
         "it": "Pärnu",
+        "pl": "Parnawa",
         "pt": "Pärnu"
       }
     ]
@@ -1856,7 +2105,7 @@
       }
     ]
   ],
-  "Passau": [[48.58, 13.44, { "it": "Passavia" }]],
+  "Passau": [[48.58, 13.44, { "it": "Passavia", "pl": "Pasawa" }]],
   "Patra": [
     [
       38.23,
@@ -1867,6 +2116,7 @@
         "es": "Patras",
         "fr": "Patras",
         "it": "Patrasso",
+        "pl": "Patras",
         "pt": "Pátras"
       }
     ]
@@ -1881,6 +2131,7 @@
         "es": "Pécs",
         "fr": "Pécs",
         "it": "Pécs",
+        "pl": "Pecz",
         "pt": "Pécs"
       }
     ]
@@ -1895,12 +2146,13 @@
         "es": "Përmet",
         "fr": "Përmet",
         "it": "Përmet",
+        "pl": "Përmet",
         "pt": "Përmet"
       }
     ]
   ],
   "Perugia": [[43.11, 12.39, { "fr": "Pérouse", "pt": "Perúgia" }]],
-  "Peshkopi": [[41.68, 20.43, { "de": "Peshkopia" }]],
+  "Peshkopi": [[41.68, 20.43, { "de": "Peshkopia", "pl": "Peshkopia" }]],
   "Philadelphia": [
     [
       40.0,
@@ -1909,11 +2161,12 @@
         "es": "Filadelfia",
         "fr": "Philadelphie",
         "it": "Filadelfia",
+        "pl": "Filadelfia",
         "pt": "Filadélfia"
       }
     ]
   ],
-  "Pisa": [[43.72, 10.4, { "fr": "Pise" }]],
+  "Pisa": [[43.72, 10.4, { "fr": "Pise", "pl": "Piza" }]],
   "Pitesti": [
     [
       44.86,
@@ -1924,12 +2177,13 @@
         "es": "Pitești",
         "fr": "Pitești",
         "it": "Pitești",
+        "pl": "Piteszti",
         "pt": "Pitești"
       }
     ]
   ],
-  "Pleven": [[43.42, 24.61, { "de": "Plewen" }]],
-  "Plovdiv": [[42.15, 24.75, { "de": "Plowdiw" }]],
+  "Pleven": [[43.42, 24.61, { "de": "Plewen", "pl": "Plewen" }]],
+  "Plovdiv": [[42.15, 24.75, { "de": "Plowdiw", "pl": "Płowdiw" }]],
   "Polatli": [
     [
       39.58,
@@ -1940,12 +2194,16 @@
         "es": "Polatlı",
         "fr": "Polatlı",
         "it": "Polatlı",
+        "pl": "Polatlı",
         "pt": "Polatlı"
       }
     ]
   ],
-  "Polygyros": [[40.38, 23.45, { "es": "Polígiros", "pt": "Polígiros" }]],
+  "Polygyros": [
+    [40.38, 23.45, { "es": "Polígiros", "pl": "Polijiros", "pt": "Polígiros" }]
+  ],
   "Port Augusta": [[-32.49, 137.77, { "es": "Puerto Augusta" }]],
+  "Potsdam": [[52.4, 13.07, { "pl": "Poczdam" }]],
   "Poznan": [
     [
       52.41,
@@ -1956,6 +2214,7 @@
         "es": "Poznań",
         "fr": "Poznań",
         "it": "Poznań",
+        "pl": "Poznań",
         "pt": "Poznań"
       }
     ]
@@ -1964,7 +2223,13 @@
     [
       50.09,
       14.46,
-      { "de": "Prag", "es": "Praga", "it": "Praga", "pt": "Praga" }
+      {
+        "de": "Prag",
+        "es": "Praga",
+        "it": "Praga",
+        "pl": "Praga",
+        "pt": "Praga"
+      }
     ]
   ],
   "Presov": [
@@ -1977,10 +2242,12 @@
         "es": "Prešov",
         "fr": "Prešov",
         "it": "Prešov",
+        "pl": "Preszów",
         "pt": "Prešov"
       }
     ]
   ],
+  "Pristina": [[42.67, 21.17, { "pl": "Prisztina" }]],
   "Puke": [
     [
       42.03,
@@ -1991,16 +2258,21 @@
         "es": "Pukë",
         "fr": "Pukë",
         "it": "Pukë",
+        "pl": "Puka",
         "pt": "Pukë"
       }
     ]
   ],
   "Pula": [[44.87, 13.85, { "it": "Pola" }]],
-  "Pyrgos": [[37.68, 21.45, { "es": "Pirgos" }]],
+  "Pyrgos": [[37.68, 21.45, { "es": "Pirgos", "pl": "Pirgos" }]],
   "Ragusa": [[36.93, 14.73, { "fr": "Raguse" }]],
   "Raton": [[36.9, -104.44, { "es": "Ratón" }]],
   "Ravenna": [
-    [44.42, 12.22, { "es": "Rávena", "fr": "Ravenne", "pt": "Ravena" }]
+    [
+      44.42,
+      12.22,
+      { "es": "Rávena", "fr": "Ravenne", "pl": "Rawenna", "pt": "Ravena" }
+    ]
   ],
   "Razgrad": [[43.53, 26.54, { "de": "Rasgrad" }]],
   "Reggio Calabria": [
@@ -2010,6 +2282,7 @@
       {
         "es": "Regio de Calabria",
         "fr": "Reggio de Calabre",
+        "pl": "Reggio di Calabria",
         "pt": "Reggio di Calabria"
       }
     ]
@@ -2024,6 +2297,7 @@
         "es": "Reșița",
         "fr": "Reșița",
         "it": "Reșița",
+        "pl": "Reșița",
         "pt": "Reșița"
       }
     ]
@@ -2038,10 +2312,12 @@
         "en": "Rēzekne",
         "es": "Rēzekne",
         "fr": "Rēzekne",
-        "it": "Rēzekne"
+        "it": "Rēzekne",
+        "pl": "Rzeżyca"
       }
     ]
   ],
+  "Riga": [[56.95, 24.1, { "pl": "Ryga" }]],
   "Rodos": [
     [
       36.44,
@@ -2057,7 +2333,11 @@
     ]
   ],
   "Rome": [
-    [41.9, 12.48, { "de": "Rom", "es": "Roma", "it": "Roma", "pt": "Roma" }]
+    [
+      41.9,
+      12.48,
+      { "de": "Rom", "es": "Roma", "it": "Roma", "pl": "Rzym", "pt": "Roma" }
+    ]
   ],
   "Rreshen": [
     [
@@ -2069,6 +2349,7 @@
         "es": "Rrëshen",
         "fr": "Rrëshen",
         "it": "Rrëshen",
+        "pl": "Rrëshen",
         "pt": "Rrëshen"
       }
     ]
@@ -2084,6 +2365,7 @@
         "es": "Resovia",
         "fr": "Rzeszów",
         "it": "Rzeszów",
+        "pl": "Rzeszów",
         "pt": "Rzeszów"
       }
     ]
@@ -2098,6 +2380,7 @@
         "es": "Sarrebruck",
         "fr": "Sarrebruck",
         "it": "Saarbrücken",
+        "pl": "Saarbrücken",
         "pt": "Saarbrücken"
       }
     ]
@@ -2110,7 +2393,8 @@
         "de": "St. Augustine",
         "en": "St. Augustine",
         "es": "San Agustín",
-        "it": "St. Augustine"
+        "it": "St. Augustine",
+        "pl": "St. Augustine"
       }
     ]
   ],
@@ -2129,6 +2413,7 @@
         "de": "St. Cloud",
         "en": "St. Cloud",
         "es": "St. Cloud",
+        "pl": "St. Cloud",
         "pt": "St. Cloud"
       }
     ]
@@ -2142,6 +2427,7 @@
         "en": "St. George",
         "es": "St. George",
         "it": "St. George",
+        "pl": "St. George",
         "pt": "St. George"
       }
     ]
@@ -2154,6 +2440,7 @@
         "en": "St. Joseph",
         "es": "St. Joseph",
         "it": "St. Joseph",
+        "pl": "St. Joseph",
         "pt": "St. Joseph"
       }
     ]
@@ -2167,6 +2454,7 @@
         "en": "St. Louis",
         "es": "San Luis",
         "fr": "Saint-Louis",
+        "pl": "St. Louis",
         "pt": "St. Louis"
       }
     ]
@@ -2181,11 +2469,12 @@
         "es": "Saint-Étienne",
         "fr": "Saint-Étienne",
         "it": "Saint-Étienne",
+        "pl": "Saint-Étienne",
         "pt": "Saint-Étienne"
       }
     ]
   ],
-  "Salamanca": [[40.97, -5.67, { "fr": "Salamanque" }]],
+  "Salamanca": [[40.97, -5.67, { "fr": "Salamanque", "pl": "Salamanka" }]],
   "Salerno": [[40.68, 14.77, { "fr": "Salerne" }]],
   "Salgotarjan": [
     [
@@ -2197,6 +2486,7 @@
         "es": "Salgótarján",
         "fr": "Salgótarján",
         "it": "Salgótarján",
+        "pl": "Salgótarján",
         "pt": "Salgótarján"
       }
     ]
@@ -2224,10 +2514,12 @@
         "es": "Santarém",
         "fr": "Santarém",
         "it": "Santarém",
+        "pl": "Santarém",
         "pt": "Santarém"
       }
     ]
   ],
+  "Sarajevo": [[43.85, 18.38, { "pl": "Sarajewo" }]],
   "Sarande": [
     [
       39.88,
@@ -2238,20 +2530,29 @@
         "es": "Sarandë",
         "fr": "Saranda",
         "it": "Saranda",
+        "pl": "Saranda",
         "pt": "Sarandë"
       }
     ]
   ],
   "Sassari": [[40.73, 8.57, { "es": "Sácer" }]],
   "Satu Mare": [[47.79, 22.89, { "de": "Sathmar" }]],
-  "Schaffhausen": [[47.71, 8.63, { "fr": "Schaffhouse", "it": "Sciaffusa" }]],
+  "Schaffhausen": [
+    [47.71, 8.63, { "fr": "Schaffhouse", "it": "Sciaffusa", "pl": "Szafuza" }]
+  ],
   "Schwyz": [[47.02, 8.65, { "fr": "Schwytz", "it": "Svitto" }]],
-  "Serres": [[41.09, 23.55, { "fr": "Serrès" }]],
+  "Serres": [[41.09, 23.55, { "fr": "Serrès", "pl": "Seres" }]],
   "Sevilla": [
     [
       37.41,
       -5.98,
-      { "en": "Seville", "fr": "Séville", "it": "Siviglia", "pt": "Sevilha" }
+      {
+        "en": "Seville",
+        "fr": "Séville",
+        "it": "Siviglia",
+        "pl": "Sewilla",
+        "pt": "Sevilha"
+      }
     ]
   ],
   "Shannon": [[52.7, -8.86, { "es": "Shannon Town", "it": "Shannon Town" }]],
@@ -2265,12 +2566,17 @@
         "es": "Shkodër",
         "fr": "Shkodër",
         "it": "Scutari",
+        "pl": "Szkodra",
         "pt": "Shkodër"
       }
     ]
   ],
   "Shumen": [
-    [43.27, 26.93, { "de": "Schumen", "fr": "Choumen", "it": "Šumen" }]
+    [
+      43.27,
+      26.93,
+      { "de": "Schumen", "fr": "Choumen", "it": "Šumen", "pl": "Szumen" }
+    ]
   ],
   "Siauliai": [
     [
@@ -2282,6 +2588,7 @@
         "es": "Šiauliai",
         "fr": "Šiauliai",
         "it": "Šiauliai",
+        "pl": "Szawle",
         "pt": "Šiauliai"
       }
     ]
@@ -2296,15 +2603,16 @@
         "es": "Šibenik",
         "fr": "Šibenik",
         "it": "Sebenico",
+        "pl": "Szybenik",
         "pt": "Šibenik"
       }
     ]
   ],
-  "Sibiu": [[45.8, 24.14, { "de": "Hermannstadt" }]],
+  "Sibiu": [[45.8, 24.14, { "de": "Hermannstadt", "pl": "Sybin" }]],
   "Siena": [[43.32, 11.35, { "fr": "Sienne" }]],
-  "Sinop": [[42.02, 35.15, { "es": "Sinope", "it": "Sinope" }]],
+  "Sinop": [[42.02, 35.15, { "es": "Sinope", "it": "Sinope", "pl": "Synopa" }]],
   "Skopje": [[42.0, 21.43, { "es": "Skopie" }]],
-  "Sliven": [[42.68, 26.33, { "de": "Sliwen" }]],
+  "Sliven": [[42.68, 26.33, { "de": "Sliwen", "pl": "Sliwen" }]],
   "Sodankyla": [
     [
       67.42,
@@ -2315,19 +2623,30 @@
         "es": "Sodankylä",
         "fr": "Sodankylä",
         "it": "Sodankylä",
+        "pl": "Sodankylä",
         "pt": "Sodankylä"
       }
     ]
   ],
   "Sofia": [[42.69, 23.31, { "es": "Sofía", "pt": "Sófia" }]],
   "Soke": [
-    [37.75, 27.41, { "de": "Söke", "en": "Söke", "fr": "Söke", "it": "Söke" }]
+    [
+      37.75,
+      27.41,
+      { "de": "Söke", "en": "Söke", "fr": "Söke", "it": "Söke", "pl": "Söke" }
+    ]
   ],
   "Solothurn": [
     [
       47.21,
       7.54,
-      { "es": "Soleura", "fr": "Soleure", "it": "Soletta", "pt": "Soleura" }
+      {
+        "es": "Soleura",
+        "fr": "Soleure",
+        "it": "Soletta",
+        "pl": "Solura",
+        "pt": "Soleura"
+      }
     ]
   ],
   "Sparti": [
@@ -2339,27 +2658,43 @@
         "es": "Esparta",
         "fr": "Sparte",
         "it": "Sparta",
+        "pl": "Sparta",
         "pt": "Esparta"
       }
     ]
   ],
   "Stara Zagora": [[42.42, 25.62, { "de": "Stara Sagora" }]],
   "Stockholm": [
-    [59.35, 18.1, { "es": "Estocolmo", "it": "Stoccolma", "pt": "Estocolmo" }]
+    [
+      59.35,
+      18.1,
+      {
+        "es": "Estocolmo",
+        "it": "Stoccolma",
+        "pl": "Sztokholm",
+        "pt": "Estocolmo"
+      }
+    ]
   ],
   "Stuttgart": [[48.78, 9.2, { "it": "Stoccarda", "pt": "Estugarda" }]],
   "Syracuse": [
     [
       37.07,
       15.29,
-      { "de": "Syrakus", "es": "Siracusa", "it": "Siracusa", "pt": "Siracusa" }
+      {
+        "de": "Syrakus",
+        "es": "Siracusa",
+        "it": "Siracusa",
+        "pl": "Syrakuzy",
+        "pt": "Siracusa"
+      }
     ],
     [43.05, -76.15, { "es": "Siracusa" }]
   ],
   "Szczecin": [
     [53.42, 14.53, { "de": "Stettin", "it": "Stettino", "pt": "Estetino" }]
   ],
-  "Szeged": [[46.25, 20.15, { "it": "Seghedino" }]],
+  "Szeged": [[46.25, 20.15, { "it": "Seghedino", "pl": "Segedyn" }]],
   "Szekesfehervar": [
     [
       47.19,
@@ -2370,6 +2705,7 @@
         "es": "Székesfehérvár",
         "fr": "Székesfehérvár",
         "it": "Székesfehérvár",
+        "pl": "Székesfehérvár",
         "pt": "Székesfehérvár"
       }
     ]
@@ -2384,6 +2720,7 @@
         "es": "Szekszárd",
         "fr": "Szekszárd",
         "it": "Szekszárd",
+        "pl": "Szekszárd",
         "pt": "Szekszárd"
       }
     ]
@@ -2393,7 +2730,13 @@
     [
       40.51,
       17.23,
-      { "de": "Tarent", "es": "Tarento", "fr": "Tarente", "pt": "Tarento" }
+      {
+        "de": "Tarent",
+        "es": "Tarento",
+        "fr": "Tarente",
+        "pl": "Tarent",
+        "pt": "Tarento"
+      }
     ]
   ],
   "Targoviste": [
@@ -2406,6 +2749,7 @@
         "es": "Târgoviște",
         "fr": "Târgoviște",
         "it": "Târgoviște",
+        "pl": "Târgoviște",
         "pt": "Târgoviște"
       }
     ]
@@ -2420,6 +2764,7 @@
         "es": "Târgu Jiu",
         "fr": "Târgu Jiu",
         "it": "Târgu Jiu",
+        "pl": "Târgu Jiu",
         "pt": "Târgu Jiu"
       }
     ]
@@ -2428,7 +2773,13 @@
     [
       36.92,
       34.88,
-      { "es": "Tarso", "fr": "Tarse", "it": "Tarso", "pt": "Tarso" }
+      {
+        "es": "Tarso",
+        "fr": "Tarse",
+        "it": "Tarso",
+        "pl": "Tars",
+        "pt": "Tarso"
+      }
     ]
   ],
   "Tatabanya": [
@@ -2441,6 +2792,7 @@
         "es": "Tatabánya",
         "fr": "Tatabánya",
         "it": "Tatabánya",
+        "pl": "Tatabánya",
         "pt": "Tatabánya"
       }
     ]
@@ -2456,6 +2808,7 @@
         "es": "Tekirdağ",
         "fr": "Tekirdağ",
         "it": "Tekirdağ",
+        "pl": "Tekirdağ",
         "pt": "Tekirdağ"
       }
     ]
@@ -2470,6 +2823,7 @@
         "es": "Tepelenë",
         "fr": "Tepelen",
         "it": "Tepelenë",
+        "pl": "Tepelena",
         "pt": "Tepelenë"
       }
     ]
@@ -2483,6 +2837,7 @@
         "es": "La Haya",
         "fr": "La Haye",
         "it": "L'Aia",
+        "pl": "Haga",
         "pt": "Haia"
       }
     ]
@@ -2496,13 +2851,14 @@
         "es": "Timișoara",
         "fr": "Timișoara",
         "it": "Timișoara",
+        "pl": "Timișoara",
         "pt": "Timișoara"
       }
     ]
   ],
   "Toledo": [[39.87, -4.02, { "fr": "Tolède" }]],
-  "Toulon": [[43.13, 5.92, { "es": "Tolón", "it": "Tolone" }]],
-  "Toulouse": [[43.62, 1.45, { "it": "Tolosa" }]],
+  "Toulon": [[43.13, 5.92, { "es": "Tolón", "it": "Tolone", "pl": "Tulon" }]],
+  "Toulouse": [[43.62, 1.45, { "it": "Tolosa", "pl": "Tuluza" }]],
   "Trabzon": [
     [
       40.98,
@@ -2516,12 +2872,20 @@
     ]
   ],
   "Treviso": [[45.67, 12.24, { "fr": "Trévise" }]],
-  "Trieste": [[45.65, 13.8, { "de": "Triest" }]],
+  "Trieste": [[45.65, 13.8, { "de": "Triest", "pl": "Triest" }]],
   "Tripoli": [[37.51, 22.38, { "es": "Trípoli", "pt": "Trípoli" }]],
+  "Trnava": [[48.37, 17.6, { "pl": "Trnawa" }]],
+  "Tulcea": [[45.2, 28.8, { "pl": "Tulcza" }]],
   "Turangi": [
     [-38.99, 175.81, { "en": "Tūrangi", "it": "Tūrangi", "pt": "Tūrangi" }]
   ],
-  "Turin": [[45.07, 7.67, { "es": "Turín", "it": "Torino", "pt": "Turim" }]],
+  "Turin": [
+    [
+      45.07,
+      7.67,
+      { "es": "Turín", "it": "Torino", "pl": "Turyn", "pt": "Turim" }
+    ]
+  ],
   "Ulm": [[48.4, 10.0, { "it": "Ulma" }]],
   "Uppsala": [[59.86, 17.64, { "es": "Upsala" }]],
   "Usak": [
@@ -2534,6 +2898,7 @@
         "es": "Uşak",
         "fr": "Uşak",
         "it": "Uşak",
+        "pl": "Uşak",
         "pt": "Uşak"
       }
     ]
@@ -2542,7 +2907,13 @@
     [
       48.63,
       22.25,
-      { "de": "Uschhorod", "es": "Úzhgorod", "fr": "Oujhorod", "it": "Užhorod" }
+      {
+        "de": "Uschhorod",
+        "es": "Úzhgorod",
+        "fr": "Oujhorod",
+        "it": "Užhorod",
+        "pl": "Użhorod"
+      }
     ]
   ],
   "Vac": [
@@ -2555,12 +2926,16 @@
         "es": "Vác",
         "fr": "Vác",
         "it": "Vác",
+        "pl": "Vác",
         "pt": "Vác"
       }
     ]
   ],
-  "Valencia": [[39.49, -0.4, { "fr": "Valence", "pt": "Valência" }]],
-  "Varna": [[43.22, 27.9, { "de": "Warna" }]],
+  "Valencia": [
+    [39.49, -0.4, { "fr": "Valence", "pl": "Walencja", "pt": "Valência" }]
+  ],
+  "Van": [[38.5, 43.4, { "pl": "Wan" }]],
+  "Varna": [[43.22, 27.9, { "de": "Warna", "pl": "Warna" }]],
   "Vatican City": [
     [
       41.9,
@@ -2570,6 +2945,7 @@
         "es": "Ciudad del Vaticano",
         "fr": "Cité du Vatican",
         "it": "Città del Vaticano",
+        "pl": "Watykan",
         "pt": "Vaticano"
       }
     ]
@@ -2584,10 +2960,12 @@
         "es": "Växjö",
         "fr": "Växjö",
         "it": "Växjö",
+        "pl": "Växjö",
         "pt": "Växjö"
       }
     ]
   ],
+  "Ventspils": [[57.39, 21.56, { "pl": "Windawa" }]],
   "Veszprem": [
     [
       47.09,
@@ -2598,6 +2976,7 @@
         "es": "Veszprém",
         "fr": "Veszprém",
         "it": "Veszprém",
+        "pl": "Veszprém",
         "pt": "Veszprém"
       }
     ]
@@ -2612,6 +2991,7 @@
         "es": "Viana do Castelo",
         "fr": "Viana do Castelo",
         "it": "Viana do Castelo",
+        "pl": "Viana do Castelo",
         "pt": "Viana do Castelo"
       }
     ]
@@ -2620,10 +3000,16 @@
     [
       48.2,
       16.36,
-      { "de": "Wien", "es": "Viena", "fr": "Vienne", "pt": "Viena" }
+      {
+        "de": "Wien",
+        "es": "Viena",
+        "fr": "Vienne",
+        "pl": "Wiedeń",
+        "pt": "Viena"
+      }
     ]
   ],
-  "Vilnius": [[54.68, 25.32, { "es": "Vilna" }]],
+  "Vilnius": [[54.68, 25.32, { "es": "Vilna", "pl": "Wilno" }]],
   "Vitoria": [
     [
       42.85,
@@ -2646,6 +3032,7 @@
         "es": "Vlorë",
         "fr": "Vlora",
         "it": "Valona",
+        "pl": "Wlora",
         "pt": "Vlorë"
       }
     ]
@@ -2659,7 +3046,22 @@
         "en": "Vratsa",
         "es": "Vratsa",
         "fr": "Vratsa",
+        "pl": "Wraca",
         "pt": "Vratsa"
+      }
+    ]
+  ],
+  "Wanganui": [
+    [
+      -39.93,
+      175.04,
+      {
+        "de": "Whanganui",
+        "en": "Whanganui",
+        "es": "Whanganui",
+        "fr": "Whanganui",
+        "it": "Whanganui",
+        "pt": "Whanganui"
       }
     ]
   ],
@@ -2672,11 +3074,14 @@
         "es": "Varsovia",
         "fr": "Varsovie",
         "it": "Varsavia",
+        "pl": "Warszawa",
         "pt": "Varsóvia"
       }
     ]
   ],
-  "Washington": [[38.9, -77.01, { "es": "Washington D. C." }]],
+  "Washington": [
+    [38.9, -77.01, { "es": "Washington D. C.", "pl": "Waszyngton" }]
+  ],
   "Whakatane": [
     [
       -37.96,
@@ -2684,6 +3089,7 @@
       { "de": "Whakatāne", "en": "Whakatāne", "pt": "Whakatāne" }
     ]
   ],
+  "Wick": [[58.43, -3.08, { "pl": "Invernes" }]],
   "Wroclaw": [
     [
       51.11,
@@ -2694,6 +3100,7 @@
         "es": "Breslavia",
         "fr": "Wrocław",
         "it": "Breslavia",
+        "pl": "Wrocław",
         "pt": "Wrocław"
       }
     ]
@@ -2708,14 +3115,21 @@
         "es": "Wurzburgo",
         "fr": "Wurtzbourg",
         "it": "Würzburg",
+        "pl": "Würzburg",
         "pt": "Wurtzburgo"
       }
     ]
   ],
-  "Xanthi": [[41.14, 24.88, { "es": "Xánthi", "fr": "Xánthi", "pt": "Xanti" }]],
+  "Xanthi": [
+    [
+      41.14,
+      24.88,
+      { "es": "Xánthi", "fr": "Xánthi", "pl": "Ksanti", "pt": "Xanti" }
+    ]
+  ],
   "York": [[53.97, -1.08, { "pt": "Iorque" }]],
   "Zadar": [[44.12, 15.26, { "it": "Zara" }]],
-  "Zagreb": [[45.8, 16.0, { "it": "Zagabria" }]],
+  "Zagreb": [[45.8, 16.0, { "it": "Zagabria", "pl": "Zagrzeb" }]],
   "Zalau": [
     [
       47.18,
@@ -2726,6 +3140,7 @@
         "es": "Zalău",
         "fr": "Zalău",
         "it": "Zalău",
+        "pl": "Zalău",
         "pt": "Zalău"
       }
     ]
@@ -2738,6 +3153,7 @@
         "de": "Saragossa",
         "fr": "Saragosse",
         "it": "Saragozza",
+        "pl": "Saragossa",
         "pt": "Saragoça"
       }
     ]
@@ -2752,6 +3168,7 @@
         "es": "Zielona Góra",
         "fr": "Zielona Góra",
         "it": "Zielona Góra",
+        "pl": "Zielona Góra",
         "pt": "Zielona Góra"
       }
     ]
@@ -2766,6 +3183,7 @@
         "es": "Žilina",
         "fr": "Žilina",
         "it": "Žilina",
+        "pl": "Żylina",
         "pt": "Žilina"
       }
     ]
@@ -2785,6 +3203,7 @@
     ]
   ],
   "Zug": [[47.18, 8.49, { "fr": "Zoug", "it": "Zugo" }]],
+  "Zvolen": [[48.58, 19.13, { "pl": "Zwoleń" }]],
   "Århus": [
     [
       56.16,
@@ -2795,6 +3214,7 @@
         "es": "Aarhus",
         "fr": "Aarhus",
         "it": "Aarhus",
+        "pl": "Aarhus",
         "pt": "Aarhus"
       }
     ]

@@ -8,9 +8,10 @@ import fr from '@/i18n/locales/fr/identify.json';
 // silently collects zero tests.
 import itIT from '@/i18n/locales/it/identify.json';
 import pt from '@/i18n/locales/pt/identify.json';
+import pl from '@/i18n/locales/pl/identify.json';
 
 /**
- * Guards the identify namespace across all six languages.
+ * Guards the identify namespace across every language.
  *
  * A missing key does not throw — i18next renders the raw dotted path, so a user
  * would see "toxicity.mechanisms.amatoxin" where the explanation of a lethal
@@ -20,8 +21,8 @@ import pt from '@/i18n/locales/pt/identify.json';
 
 type Json = Record<string, unknown>;
 
-const BUNDLES: Record<string, Json> = { en, de, es, fr, it: itIT, pt };
-const OTHERS = ['de', 'es', 'fr', 'it', 'pt'] as const;
+const BUNDLES: Record<string, Json> = { en, de, es, fr, it: itIT, pt, pl };
+const OTHERS = ['de', 'es', 'fr', 'it', 'pt', 'pl'] as const;
 
 function flatten(value: Json, prefix = ''): Record<string, string> {
   const out: Record<string, string> = {};
