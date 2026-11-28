@@ -145,6 +145,7 @@ export const GENERATED_ROUTE_TO_DISH_SPECIES_CONFIG = {
       'st_george_score',
       "St. George's Mushroom",
       'St. Georges Mushroom',
+      "St George's Mushroom",
     ],
   },
   bronze_bolete: {

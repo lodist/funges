@@ -550,7 +550,7 @@
       }
     },
     "summer_bolete": {
-      "name": "Cèpe d'Été",
+      "name": "Cèpe d'été",
       "description": "Le plus précoce des cèpes, au chapeau brun clair finement craquelé et au pied réticulé de haut en bas.",
       "howTo": "Cherchez-le sous les chênes et les hêtres dès la fin du printemps, bien avant les autres cèpes",
       "guide": {
@@ -694,7 +694,7 @@
       "description": "Un haut cylindre blanc couvert de mèches hirsutes, sur les pelouses et au bord des routes. Moins d'un jour après la cueillette, il fond en encre noire.",
       "howTo": "Cherchez-le sur les pelouses, les bas-côtés et les sols remués quelques jours après les pluies d'automne, et aussi après celles du printemps. Ne cueillez que des jeunes, entièrement blancs, et cuisinez-les le jour même ; évitez les routes passantes, où il absorbe des métaux lourds",
       "guide": {
-        "identify": "Le coprin chevelu forme un haut cylindre blanc de 5 à 15 cm, couvert de mèches laineuses et retroussées, avec un sommet brun pâle. En vieillissant, il s'ouvre en cloche. Ses lames serrées passent du blanc au rose puis au noir, avant de se liquéfier en encre noire en remontant depuis le bord du chapeau.\nLe pied blanc est lisse et creux, et son anneau mince coulisse et tombe souvent jusqu'à la base. La sporée est noire.\nLe coprin noir d'encre (Coprinopsis atramentaria) a un chapeau lisse, gris brun et finement strié, sans mèches laineuses, et il pousse en touffes sur du bois enterré.\nSur les pelouses des États-Unis, de jeunes coulemelles à spores vertes (Chlorophyllum molybdites), qui sont toxiques, peuvent lui ressembler, mais leurs lames ne noircissent jamais.",
+        "identify": "Le coprin chevelu forme un haut cylindre blanc de 5 à 15 cm, couvert de mèches laineuses et retroussées, avec un sommet brun pâle. En vieillissant, il s'ouvre en cloche. Ses lames serrées passent du blanc au rose puis au noir, avant de se liquéfier en encre noire en remontant depuis le bord du chapeau.\nLe pied blanc est lisse et creux, et son anneau mince coulisse et tombe souvent jusqu'à la base. La sporée est noire.\nLe coprin noir d'encre (Coprinopsis atramentaria) a un chapeau lisse, gris brun et finement strié, sans mèches laineuses, et il pousse en touffes sur du bois enterré.\nSur les pelouses des États-Unis, de jeunes lépiotes de Morgan (Chlorophyllum molybdites), qui sont toxiques, peuvent lui ressembler, mais leurs lames ne noircissent jamais.",
         "habitat": "Cherchez-le sur les pelouses et les bas-côtés, dans les parcs, au bord des chemins, sur les chantiers et sur les autres terrains herbeux remués, où il pousse souvent en lignes ou en groupes. Il est commun dans toute l'Europe et en Amérique du Nord.",
         "season": "Il sort surtout à la fin de l'été et en automne, quelques jours après la pluie, et revient au printemps. Sur la côte pacifique des États-Unis, il continue de pousser pendant l'hiver, doux et pluvieux.",
         "picking": "Ne prenez que des chapeaux jeunes et encore fermés, entièrement blancs et aux lames blanches, et seulement ce que vous cuisinerez le jour même.\nÉvitez les routes fréquentées, les décharges et les sols pollués, car il accumule les métaux lourds.",
@@ -968,7 +968,7 @@
       }
     },
     "lilly_pilly": {
-      "name": "Lilly Pilly",
+      "name": "Lilly pilly",
       "description": "Un arbre des forêts humides aux feuilles luisantes, aux jeunes pousses roses et aux petites baies blanches à mauves. Il pousse à l'état sauvage sur la côte est de l'Australie, et on le plante dans les rues et les jardins.",
       "howTo": "Cherche-le de mars à août sous les arbres sauvages et plantés, pour des baies qui se détachent facilement de la tige. Vérifie les feuilles luisantes par paires qui sentent fort quand on les froisse",
       "guide": {
@@ -1052,7 +1052,7 @@
       }
     },
     "native_raspberry": {
-      "name": "Native Raspberry",
+      "name": "Native raspberry",
       "description": "Un arbuste épineux et rampant du sud-est de l'Australie, aux petites feuilles gaufrées et aux fleurs roses. En été, il porte de petites baies rouges qui ressemblent à des framboises minuscules.",
       "howTo": "Cherche-le de décembre à mars en lisière de forêt, au bord des ruisseaux et sur les pentes rocheuses. Vérifie les épines recourbées, le dessous blanc des feuilles et les baies rouges",
       "guide": {
