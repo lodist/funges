@@ -32,15 +32,15 @@
     },
     "it": {
       "name": "Centocchio",
-      "description": "Una pianta bassa con piccoli fiori bianchi e foglie ovali. È molto nutriente.",
+      "description": "Una pianta bassa e molto nutriente, con piccoli fiori bianchi e foglie ovali.",
       "howTo": "Comune in giardini, aree disturbate e praterie durante la stagione di crescita",
       "guide": {
-        "identify": "Il centocchio, detto anche erba paperina, è una pianta bassa e sdraiata, con fusti deboli, tondi e succosi. Le foglie sono piccoli ovali appuntiti, a coppie opposte. Quelle in basso hanno un picciolo corto. Lungo il fusto corre una sola fila di peletti sottili. A ogni coppia di foglie la fila cambia lato. I fiori sono bianchi, a stella, con cinque petali. Ogni petalo è diviso così a fondo che sembrano dieci. Ci sono due sosia tossici. L'anagallide ha fusti quadrati e senza peli e foglie senza picciolo, con puntini neri sotto. I suoi fiori sono rosso arancio o blu. Le euforbie, se spezzi un fusto, perdono un lattice bianco. Il centocchio non lo fa mai.",
-        "habitat": "Cercalo negli orti, nei giardini, ai bordi dei campi e nelle aie. Ama la terra smossa, ricca e umida, spesso a mezz'ombra. È una delle piante più comuni d'Europa e si trova in tutti gli Stati Uniti.",
-        "season": "Cresce meglio col tempo fresco e umido. Al nord vuol dire primavera e autunno. Nelle zone miti, come il sud Europa e il sud degli Stati Uniti, cresce dall'autunno alla primavera. Col caldo e la siccità d'estate secca, fino alle piogge d'autunno.",
-        "picking": "Taglia o pizzica via i primi centimetri con le foglie. La pianta ricresce. Raccogli solo dove non è stato dato diserbante. Stai lontano dalle strade e dai posti dove vanno cani e gatti.",
-        "kitchen": "Quando sei sicuro che sia lui, puoi mangiare foglie, fusti e fiori, crudi o appena cotti. Hanno un sapore delicato e fresco, un po' di piselli novelli. Mettili in insalate, panini e pesto. Puoi anche aggiungerli alle minestre a fine cottura. Lavali bene.",
-        "keeps": "Il centocchio appassisce in fretta. Tienilo in frigo in un sacchetto e mangialo entro un giorno o due.",
+        "identify": "Il centocchio, detto anche erba paperina, è una pianta bassa che si allarga sul terreno, con fusti deboli, tondi e succosi. Le foglie sono piccole, ovali e appuntite, disposte a coppie opposte, e quelle in basso hanno un picciolo corto.\nLungo il fusto corre una sola fila di peli sottili, che a ogni coppia di foglie cambia lato. I fiori bianchi sono a stella, con cinque petali divisi così a fondo che sembrano dieci.\nCi sono due piante tossiche che gli somigliano.\nL'anagallide ha fusti quadrangolari e senza peli, foglie senza picciolo con puntini neri sulla pagina inferiore e fiori rosso-arancio o blu.\nLe euforbie, se ne spezzi un fusto, perdono un lattice bianco, cosa che il centocchio non fa mai.",
+        "habitat": "Cercalo nei giardini e negli orti, ai bordi dei campi e nelle aie. Ama la terra smossa, ricca e umida, spesso a mezz'ombra, ed è una delle piante più comuni d'Europa, che si trova anche in tutti gli Stati Uniti.",
+        "season": "Cresce meglio con il tempo fresco e umido, che al nord vuol dire primavera e autunno, mentre nelle zone miti, come il sud dell'Europa e degli Stati Uniti, cresce dall'autunno alla primavera.\nIl caldo e la siccità dell'estate lo fanno seccare fino alle piogge d'autunno.",
+        "picking": "Taglia o stacca con le dita la cima fogliosa, per qualche centimetro: la pianta ricresce. Raccogli solo dove non è stato dato diserbante e stai lontano dalle strade e dai posti frequentati da cani e gatti.",
+        "kitchen": "Quando sei sicuro che sia lui, puoi mangiare foglie, fusti e fiori, crudi o appena cotti. Hanno un sapore delicato e fresco che ricorda un po' i piselli novelli.\nLavali bene e mettili in insalate, panini e pesto, oppure aggiungili alle minestre a fine cottura.",
+        "keeps": "Il centocchio appassisce in fretta, quindi tienilo in frigo in un sacchetto e mangialo entro un giorno o due.",
         "source": "Riconoscimento: UC Statewide IPM Program e Woodland Trust. Anagallide: Ministero dell'Agricoltura dell'Ontario. Stagione: Woodland Trust e segnalazioni GBIF."
       }
     },

@@ -32,15 +32,15 @@
     },
     "it": {
       "name": "Porcino dell'Est Americano",
-      "description": "Il porcino dei boschi di querce dell'est degli Stati Uniti. Il cappello va dal nocciola al bruno lilla. I pori sono bianchi e poi ingialliscono. Non vira mai al blu.",
+      "description": "Il porcino dei querceti dell'est degli Stati Uniti, con il cappello da nocciola a bruno-lilla e pori bianchi che poi ingialliscono. Non vira mai al blu.",
       "howTo": "Cercalo sotto querce e faggi nei boschi di latifoglie dell'est, da giugno, pochi giorni dopo una pioggia estiva calda",
       "guide": {
-        "identify": "È un piccolo gruppo di porcini dell'est americano. Boletus variipes ha il cappello asciutto e vellutato, da nocciola a grigio-bruno, che spesso si screpola. Boletus separans ha il cappello da marrone-lilla a rosso fegato, che sbiadisce verso il giallo-bruno. Ha toni lilla anche sul gambo. Tutti e due hanno pori bianchi da giovani, che poi diventano giallastri. Tutti e due hanno sul gambo un reticolo ben visibile, da bianco a brunastro. La loro carne bianca non cambia colore. I Tylopilus amari hanno pori che diventano rosa. Un esempio è il Tylopilus plumbeoviolaceus, grigio-violetto. Pori rossi o arancioni (Neoboletus subvelutipes) vogliono dire un boleto tossico. Lo stesso vale per pori e carne che virano al blu (Boletus sensibilis, Boletus huronensis).",
-        "habitat": "Cresce con le querce, ma anche con faggi e altre latifoglie, a est delle Montagne Rocciose. È più comune da New York e dai Grandi Laghi, attraverso la Pennsylvania e gli Appalachi, fino alla Georgia e agli Ozark. Anche Boletus nobilis e Boletus atkinsonii fanno parte di questo gruppo.",
-        "season": "Esce da giugno a settembre, soprattutto a luglio e agosto. Cercalo dopo piogge estive calde e abbondanti.",
-        "picking": "Taglialo o staccalo con una torsione e taglialo a metà già sul posto. D'estate questi porcini sono spesso bacati. Alcune foreste nazionali chiedono un permesso gratuito e mettono limiti giornalieri. I parchi hanno regole proprie, spesso più severe.",
-        "kitchen": "Assicurati di averlo riconosciuto bene, poi cuocilo bene come un porcino. Fallo trifolato, oppure mettilo nella pasta, nelle zuppe e negli stufati. Puoi anche seccarlo, per un sapore più intenso. Usa solo quelli sodi e freschi.",
-        "keeps": "A fette sottili si secca benissimo. Fresco, usalo entro un giorno o due.",
+        "identify": "È un piccolo gruppo di porcini dell'est americano. Boletus variipes ha il cappello asciutto e vellutato, da nocciola a grigio-bruno, che spesso si screpola. Boletus separans ha il cappello da bruno-lilla a rosso fegato, che sbiadisce verso il giallo-bruno, e toni lilla anche sul gambo.\nTutti e due hanno pori bianchi da giovani, che poi diventano giallastri, un reticolo ben visibile sul gambo, da bianco a brunastro, e la carne bianca che non cambia colore.\nI Tylopilus amari hanno pori che diventano rosa, come il Tylopilus plumbeoviolaceus, grigio-violetto.\nPori rossi o arancioni, come in Neoboletus subvelutipes, indicano un boleto tossico.\nLo stesso vale per pori e carne che virano al blu, come in Boletus sensibilis e Boletus huronensis.",
+        "habitat": "Cresce con le querce, ma anche con faggi e altre latifoglie, a est delle Montagne Rocciose. È più comune da New York e dai Grandi Laghi fino alla Georgia e agli Ozark, passando per la Pennsylvania e gli Appalachi.\nAnche Boletus nobilis e Boletus atkinsonii fanno parte di questo gruppo.",
+        "season": "Esce da giugno a settembre, soprattutto a luglio e agosto: cercalo dopo piogge estive calde e abbondanti.",
+        "picking": "Taglialo o staccalo con una torsione e aprilo già sul posto, perché d'estate questi porcini sono spesso bacati.\nAlcune foreste nazionali chiedono un permesso gratuito e fissano limiti giornalieri, e i parchi hanno regole proprie, spesso più severe.",
+        "kitchen": "Assicurati di averlo riconosciuto con certezza, poi cuocilo a fondo come un porcino: saltato in padella, nella pasta, nelle zuppe e negli stufati. Puoi anche seccarlo per avere un sapore più intenso. Usa solo esemplari sodi e freschi.",
+        "keeps": "A fette sottili si secca benissimo, mentre fresco va usato entro un giorno o due.",
         "source": "Identificazione e habitat: MushroomExpert (Michael Kuo). Stagione: dati GBIF e iNaturalist. Regole: US Forest Service."
       }
     },
