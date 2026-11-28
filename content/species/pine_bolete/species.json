@@ -32,15 +32,15 @@
     },
     "it": {
       "name": "Porcino Rosso",
-      "description": "Un porcino delle pinete. Ha il cappello bruno rossastro, il gambo tozzo rossiccio con il reticolo e la carne soda.",
+      "description": "Un porcino delle pinete con il cappello bruno rossastro, il gambo tozzo, rossiccio e reticolato, e la carne soda.",
       "howTo": "Cercalo nelle pinete e peccete muscose su suolo acido e sabbioso, a fine primavera e di nuovo in autunno",
       "guide": {
-        "identify": "È il porcino rosso, detto anche porcino dei pini. Il cappello va dal rosso vino al mogano ed è spesso bitorzoluto. Da giovane è vellutato, con l'umido diventa untuoso o viscido. Al margine ha una pruina biancastra. Il gambo è corto e tozzo, sfumato di bruno-rossastro, con un fine reticolo da biancastro a rossastro. La carne è bianca, ma subito sotto la pellicina del cappello è rosso vino. I pori passano dal bianco al giallo e al verde oliva. Se li premi cambiano appena colore. Il porcino nero è color seppia fino a nero, senza rosso. Pori rossi o arancioni (Rubroboletus satanas) lo escludono. Lo stesso vale per pori rosa con un reticolo scuro (Tylopilus felleus).",
-        "habitat": "Cresce soprattutto con il pino silvestre e l'abete rosso, su terreno acido, spesso nel muschio. In montagna cresce anche con castagno, faggio e abete bianco, di solito tra 400 e 1.400 m. È comune in Scandinavia, nelle pinete della Scozia e sulle montagne dell'Europa centrale e meridionale.",
-        "season": "Spesso è il primo porcino dell'anno e anche l'ultimo. Una prima buttata arriva a maggio e giugno, dove resta fresco e umido. Il grosso arriva a settembre e ottobre. Continua fino a novembre, anche dopo le prime gelate.",
-        "picking": "Taglialo o staccalo ruotandolo, e non rastrellare il muschio, che protegge il micelio. In molte regioni italiane e spagnole serve il tesserino. Alcuni cantoni svizzeri limitano le quantità. Informati sulle regole del posto.",
-        "kitchen": "Se l'hai riconosciuto con certezza, cuocilo bene come il porcino. È più delicato e un po' resinoso. I giovani molto sodi hanno bisogno di cuocere più a lungo. Colora di verde l'acqua di cottura. È buono nei sughi, sott'aceto ed essiccato.",
-        "keeps": "A fette si secca bene. Fresco, usalo entro un giorno o due.",
+        "identify": "È il porcino rosso, detto anche porcino dei pini. Il cappello va dal rosso vino al mogano ed è spesso bitorzoluto, vellutato da giovane e untuoso o viscido con l'umido, con una pruina biancastra sul margine.\nIl gambo è corto e tozzo, sfumato di bruno rossastro e coperto da un fine reticolo dal biancastro al rossiccio. La carne è bianca, ma subito sotto la cuticola del cappello è rosso vino. I pori passano dal bianco al giallo e al verde oliva e, se li premi, cambiano appena colore.\nIl porcino nero va dal color seppia al nero, senza tracce di rosso.\nPori rossi o arancioni, come nel porcino malefico (Rubroboletus satanas), lo escludono, e lo stesso vale per pori rosa con un reticolo scuro, come nel porcino amaro (Tylopilus felleus).",
+        "habitat": "Cresce soprattutto con il pino silvestre e l'abete rosso, su terreno acido e spesso nel muschio, e in montagna anche con castagno, faggio e abete bianco, per lo più tra 400 e 1.400 m.\nÈ comune in Scandinavia, nelle pinete della Scozia e sulle montagne dell'Europa centrale e meridionale.",
+        "season": "Spesso è il primo porcino dell'anno e anche l'ultimo. Una prima buttata arriva a maggio e giugno, dove il clima resta fresco e umido, mentre il grosso del raccolto viene a settembre e ottobre e continua fino a novembre, anche dopo le prime gelate.",
+        "picking": "Taglialo o staccalo ruotandolo, senza rastrellare il muschio, che protegge il micelio.\nIn molte regioni italiane e spagnole serve un permesso e alcuni cantoni svizzeri limitano le quantità, quindi informati sulle regole del posto.",
+        "kitchen": "Se l'hai riconosciuto con certezza, cuocilo bene come gli altri porcini. Ha un sapore più delicato e un po' resinoso, e quelli giovani e molto sodi vogliono una cottura più lunga.\nColora di verde l'acqua di cottura e si presta bene ai sughi, al sott'aceto e all'essiccazione.",
+        "keeps": "A fette si secca bene, mentre fresco va usato entro un giorno o due.",
         "source": "Identificazione, habitat e stagione: Regione Piemonte e First Nature; dati GBIF. Cucina: Regione Piemonte."
       }
     },

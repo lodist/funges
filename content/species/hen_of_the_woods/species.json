@@ -32,15 +32,15 @@
     },
     "it": {
       "name": "Grifola (maitake)",
-      "description": "Una grossa rosetta di fronde grigio-brune sovrapposte, ai piedi delle vecchie querce. Sotto ha i pori bianchi.",
+      "description": "Una grossa rosetta di fronde grigio-brune sovrapposte, con i pori bianchi di sotto, ai piedi delle vecchie querce.",
       "howTo": "Cercala alla base di querce vecchie o deperienti da fine agosto a ottobre; spesso ricompare sullo stesso albero anno dopo anno. È protetta in parte dell'Europa centrale e settentrionale",
       "guide": {
-        "identify": "La grifola, o maitake, forma una rosetta larga da 15 a 40 cm. È fatta di tanti cappellini grigio-bruni sovrapposti, a forma di cucchiaio o di ventaglio, larghi da 3 a 14 cm. Partono tutti da una base bianca comune. Sotto è bianca, con pori minuscoli e non lamelle. La carne è bianca e soda e non si macchia né al taglio né se la premi. Il poliporo gigante (Meripilus) ha cappelli più grandi e spessi che, se toccati, diventano neri. Il poliporo ombrellato (Polyporus umbellatus) ha cappellini rotondi su piccoli gambi centrali.",
-        "habitat": "Cercala alla base delle vecchie querce. A volte cresce su ceppaie o su altre latifoglie. Fa marcire le radici e torna sullo stesso albero per anni. È comune nell'est degli Stati Uniti e rara nell'ovest. In Europa è poco comune e in calo, sotto vecchie querce e castagni.",
-        "season": "Esce da fine estate a fine autunno, soprattutto a settembre e ottobre. Spesso compare dopo le prime notti fresche che seguono una pioggia.",
-        "picking": "Taglia la rosetta alla base col coltello. Prendi solo quelle fresche e sode e lascia che l'albero la rifaccia. In Europa è protetta per legge in Polonia, Estonia, Lettonia e Lituania. In Germania, in Austria e altrove è nelle liste rosse. Informati sulle regole del posto.",
-        "kitchen": "Quando l'hai riconosciuta con certezza, cuocila bene. Scuotila e sciacqua via la terra e gli insetti rimasti tra i cappellini. Togli la parte centrale dura. Falla in padella o al forno. I cappellini diventano croccanti ai bordi e hanno un sapore ricco, terroso e un po' pepato.",
-        "keeps": "In frigo dura diversi giorni in un sacchetto di carta. Dopo la cottura si congela bene. Si secca anche bene.",
+        "identify": "La grifola, o maitake, forma una rosetta larga da 15 a 40 cm, fatta di tanti cappelli grigio-bruni a forma di cucchiaio o di ventaglio, larghi ciascuno da 3 a 14 cm, che si sovrappongono e partono tutti da una base bianca comune.\nSotto è bianca, con pori minuscoli al posto delle lamelle, e la carne, bianca e soda, non si macchia né al taglio né alla pressione.\nIl poliporo gigante (Meripilus) ha cappelli più grandi e spessi, che al tocco anneriscono.\nIl poliporo ombrellato (Polyporus umbellatus) ha cappellini rotondi, ciascuno su un piccolo gambo centrale.",
+        "habitat": "Cercala alla base delle vecchie querce, a volte anche su ceppaie o su altre latifoglie. Fa marcire le radici e torna sullo stesso albero per anni.\nÈ comune nell'est degli Stati Uniti e rara nell'ovest, mentre in Europa è poco comune e in calo e cresce sotto vecchie querce e castagni.",
+        "season": "Esce da fine estate a fine autunno, soprattutto a settembre e ottobre, e spesso compare dopo le prime notti fresche che seguono una pioggia.",
+        "picking": "Taglia la rosetta alla base con il coltello, prendi solo quelle fresche e sode e lascia che l'albero possa fruttificare di nuovo.\nIn Europa è protetta per legge in Polonia, Estonia, Lettonia e Lituania ed è nelle liste rosse in Germania, in Austria e altrove, quindi informati sulle regole del posto.",
+        "kitchen": "Quando l'hai riconosciuta con certezza, cuocila bene. Prima scuotila e sciacquala per togliere la terra e gli insetti rimasti tra i cappelli, poi elimina la parte centrale dura.\nFalla in padella o al forno: i cappelli diventano croccanti ai bordi e hanno un sapore ricco, terroso e appena pepato.",
+        "keeps": "In frigo, in un sacchetto di carta, dura diversi giorni. Si congela bene dopo la cottura e si secca altrettanto bene.",
         "source": "Riconoscimento e habitat: MushroomExpert.com. Stato in Europa: Lista rossa IUCN."
       }
     },
