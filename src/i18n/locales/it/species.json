@@ -87,7 +87,7 @@
       }
     },
     "morel": {
-      "name": "Morchella",
+      "name": "Spugnola",
       "description": "Un fungo dal cappello a nido d'ape che spunta in primavera.",
       "howTo": "Cerca in aree disturbate, foreste bruciate e vicino ad alberi morti in primavera",
       "guide": {
@@ -171,7 +171,7 @@
       }
     },
     "garlic": {
-      "name": "Aglio Orsino",
+      "name": "Aglio orsino",
       "description": "Un'erba selvatica dall'odore forte, con foglie larghe e fiori bianchi.",
       "howTo": "Trovato in boschi decidui in primavera, spesso forma grandi macchie",
       "guide": {
@@ -189,7 +189,7 @@
       "description": "Un fungo a mensola giallo arancio acceso che cresce sugli alberi.",
       "howTo": "Cercalo che cresce su alberi morti o morenti, specialmente querce",
       "guide": {
-        "identify": "Il poliporo sulfureo forma mensole a ventaglio sovrapposte, larghe 10–40 cm e senza gambo. Da giovane è tenero, succoso e da giallo vivo ad arancione, poi con l'età sbiadisce verso il crema e diventa gessoso.\nSotto è giallo zolfo, con pori minuscoli invece delle lamelle, e la carne, da bianca a giallo pallido, al taglio non cambia colore.\nSe trovi un cespo arancione sul legno con le lamelle sotto, è il velenoso fungo dell'olivo (Omphalotus).\nNell'ovest degli Stati Uniti due parenti stretti, Laetiporus gilbertsonii e Laetiporus conifericola, sono quasi identici.",
+        "identify": "Il poliporo sulfureo forma mensole a ventaglio sovrapposte, larghe 10–40 cm e senza gambo. Da giovane è tenero, succoso e da giallo vivo ad arancione, poi con l'età sbiadisce verso il crema e diventa gessoso.\nSotto è giallo zolfo, con pori minuscoli invece delle lamelle, e la carne, da bianca a giallo pallido, al taglio non cambia colore.\nSe trovi un cespo arancione sul legno con le lamelle sotto, non è un poliporo sulfureo: può essere il velenoso fungo dell'olivo (Omphalotus).\nNell'ovest degli Stati Uniti due parenti stretti, Laetiporus gilbertsonii e Laetiporus conifericola, sono quasi identici.",
         "habitat": "È un fungo che fa marcire il legno e cresce su latifoglie vive e morte, più spesso sulle querce. Lo vedi anche su castagni, ciliegi, salici e faggi, e ogni tanto sul tasso.\nÈ comune nelle pianure d'Europa e nell'est degli Stati Uniti, nei boschi, nei parchi e lungo i viali, mentre nell'ovest degli Stati Uniti i suoi parenti crescono su querce, eucalipti e conifere.",
         "season": "Esce da fine primavera all'autunno, soprattutto d'estate, pochi giorni dopo una pioggia calda, mentre nell'ovest degli Stati Uniti arriva soprattutto in autunno. Spesso lo stesso albero lo produce per diversi anni.",
         "picking": "Taglia con il coltello i bordi teneri delle mensole giovani e lascia la base dura e le mensole vecchie e gessose.\nNon raccoglierlo mai da un tasso, che è molto velenoso, e nemmeno dagli alberi lungo le strade trafficate. Dove per i funghi serve un permesso o ci sono limiti giornalieri, informati sulle regole del posto.",
@@ -227,7 +227,7 @@
       }
     },
     "raspberry": {
-      "name": "Lampone Selvatico",
+      "name": "Lampone selvatico",
       "description": "Frutti rossi e dolci su fusti spinosi.",
       "howTo": "Cerca canne di lampone in siepi, bordi boschivi e aree disturbate in estate",
       "guide": {
@@ -241,7 +241,7 @@
       }
     },
     "blueberry": {
-      "name": "Mirtillo Selvatico",
+      "name": "Mirtillo selvatico",
       "description": "Piccole bacche blu e dolci su arbusti bassi, in terreno acido.",
       "howTo": "Trovato in brughiere, lande e foreste acide in estate e inizio autunno",
       "guide": {
@@ -255,7 +255,7 @@
       }
     },
     "strawberry": {
-      "name": "Fragola Selvatica",
+      "name": "Fragola selvatica",
       "description": "Piccoli frutti rossi pieni di sapore, con fiori bianchi e foglie divise in tre.",
       "howTo": "Cercale in praterie, bordi boschivi e aree erbose in primavera ed estate",
       "guide": {
@@ -297,7 +297,7 @@
       }
     },
     "plantain": {
-      "name": "Piantaggine Comune",
+      "name": "Piantaggine comune",
       "description": "Una pianta bassa dalle foglie larghe e ovali, con alte spighe di fiori.",
       "howTo": "Trovata in prati, praterie e aree disturbate durante la stagione di crescita",
       "guide": {
@@ -339,7 +339,7 @@
       }
     },
     "elderflower": {
-      "name": "Fiori di Sambuco",
+      "name": "Fiori di sambuco",
       "description": "Fiori bianco crema raccolti in grandi infiorescenze piatte sul sambuco.",
       "howTo": "Cerca alberi di sambuco in siepi e bordi boschivi in tarda primavera e inizio estate",
       "guide": {
@@ -353,11 +353,11 @@
       }
     },
     "daisy": {
-      "name": "Margherita Comune",
+      "name": "Pratolina",
       "description": "Piccoli fiori bianchi con il centro giallo che crescono rasoterra.",
       "howTo": "Comune in prati, praterie e aree erbose durante primavera ed estate",
       "guide": {
-        "identify": "La margherita comune, o pratolina, è una pianta bassa con le foglie a forma di cucchiaio, un po' pelose, riunite in una rosetta piatta schiacciata a terra. Ogni stelo, peloso e senza foglie, porta un solo capolino di circa 2 cm, con i petali bianchi, spesso rosa in punta, intorno a un centro giallo. I capolini si chiudono di notte e quando il cielo è coperto.\nAlcune piante le somigliano, ma sono diverse.\nLa margherita dei prati e gli altri fiori simili a margherite ma più grandi crescono su fusti con le foglie.\nLe camomille, vere e false, hanno foglie finemente divise, simili a piume.",
+        "identify": "La pratolina, o margheritina, è una pianta bassa con le foglie a forma di cucchiaio, un po' pelose, riunite in una rosetta piatta schiacciata a terra. Ogni stelo, peloso e senza foglie, porta un solo capolino di circa 2 cm, con i petali bianchi, spesso rosa in punta, intorno a un centro giallo. I capolini si chiudono di notte e quando il cielo è coperto.\nAlcune piante le somigliano, ma sono diverse.\nLa margherita dei prati e gli altri fiori simili a margherite ma più grandi crescono su fusti con le foglie.\nLe camomille, vere e false, hanno foglie finemente divise, simili a piume.",
         "habitat": "Cresce nei prati rasati e nell'erba bassa, nei pascoli, ai bordi delle strade e lungo i sentieri, al sole e su terreno umido, e in Europa la trovi quasi ovunque.\nNegli Stati Uniti è arrivata dall'Europa e oggi cresce nei prati e sui terreni umidi e smossi, soprattutto dove l'estate è fresca.",
         "season": "Dove l'inverno è mite fiorisce quasi tutto l'anno, con la fioritura più ricca dalla primavera all'inizio dell'estate.\nNelle zone fredde e in gran parte degli Stati Uniti fiorisce dalla primavera all'inizio dell'estate, e dopo si trova qualche fiore qua e là fino alle gelate.",
         "picking": "Stacca con le dita i capolini e qualche foglia giovane, prendendo da tante piante diverse e lasciando le rosette al loro posto. Evita i prati trattati con diserbanti o concimi, i posti dove si portano a spasso i cani e i bordi delle strade.",
@@ -367,7 +367,7 @@
       }
     },
     "violets": {
-      "name": "Viola Mammola",
+      "name": "Viola mammola",
       "description": "Piccoli fiori viola con foglie a cuore e un profumo dolce.",
       "howTo": "Trovata in bordi boschivi, siepi e aree ombreggiate all'inizio della primavera",
       "guide": {
@@ -395,7 +395,7 @@
       }
     },
     "artichoke": {
-      "name": "Carciofo Selvatico",
+      "name": "Carciofo selvatico",
       "description": "Una pianta simile al cardo e parente del carciofo dell'orto. Se ne mangiano i boccioli e i gambi.",
       "howTo": "Si trova in prati e campi; raccogli i capolini giovani e i gambi teneri in primavera e inizio estate.",
       "guide": {
@@ -409,7 +409,7 @@
       }
     },
     "asparagus": {
-      "name": "Asparago Selvatico",
+      "name": "Asparago selvatico",
       "description": "Una pianta perenne che in primavera butta dei germogli sottili.",
       "howTo": "Cerca i giovani germogli in campi aperti, prati e lungo le siepi in primavera.",
       "guide": {
@@ -423,7 +423,7 @@
       }
     },
     "black_chant": {
-      "name": "Trombetta dei Morti",
+      "name": "Trombetta dei morti",
       "description": "Un fungo scuro a forma di imbuto, dal sapore intenso e affumicato. In cucina è molto ricercato.",
       "howTo": "Si trova nei boschi di latifoglie, specialmente sotto querce e faggi, tra fine estate e autunno.",
       "guide": {
@@ -437,12 +437,12 @@
       }
     },
     "lingonb": {
-      "name": "Mirtillo Rosso",
+      "name": "Mirtillo rosso",
       "description": "Piccole bacche rosse e acidule su arbusti bassi sempreverdi, in terreno acido.",
       "howTo": "Cerca nei boschi di conifere, brughiere e lande tra fine estate e autunno.",
       "guide": {
         "identify": "Il mirtillo rosso, detto anche vite idea, è un piccolo arbusto sempreverde e strisciante, con foglie spesse, lucide e verde scuro dal margine arrotolato verso il basso. La pagina inferiore è chiara e cosparsa di minuscoli puntini scuri.\nIn cima ai rametti porta brevi grappoli di fiorellini a campanella, dal bianco al rosa, che diventano bacche tonde, rosse e lucide, pendenti a mazzetti.\nL'uva ursina (Arctostaphylos uva-ursi) è un arbusto strisciante degli stessi ambienti, ma ha foglie con le nervature a rete e senza puntini, e bacche secche e farinose.\nNessuna delle bacche rosse o nere velenose cresce su un tappeto basso e sempreverde.\nIl tasso (Taxus) è un albero o un grosso arbusto con aghi piatti, e la sua coppetta rossa è aperta in punta, attorno a un seme scuro.\nIl fior di stecco (Daphne mezereum) è un arbusto eretto con le bacche addossate al fusto.\nLa belladonna (Atropa bella-donna) è un'erba alta con bacche nere.\nL'actea rossa (Actaea) e il mughetto (Convallaria majalis) sono erbe tenere.",
-        "habitat": "Vuole terreno acido e povero: cercalo nelle pinete e nelle peccete, nei boschi di betulle, nelle brughiere e nelle lande e sui pendii sopra il limite del bosco.\nÈ molto comune in Scandinavia e nei paesi baltici e si trova anche sulle Alpi e su altre montagne. In Nord America cresce soprattutto in Canada e in Alaska e negli Stati Uniti arriva solo nell'estremo nord, dal Minnesota al Maine, dove è raro: nel Wisconsin è una specie in pericolo.",
+        "habitat": "Vuole terreno acido e povero: cercalo nelle pinete e nelle peccete, nei boschi di betulle, nelle brughiere e nelle lande e sui pendii sopra il limite del bosco.\nÈ molto comune in Scandinavia e nei paesi baltici e si trova anche sulle Alpi e su altre montagne. In Nord America cresce soprattutto in Canada e in Alaska. Nel resto degli Stati Uniti arriva solo nell'estremo nord, dal Minnesota al Maine, dove è raro: nel Wisconsin è una specie in pericolo.",
         "season": "Le bacche diventano rosse da agosto e sono al meglio, di un rosso scuro pieno, tra settembre e ottobre. Restano sulla pianta fino all'inverno.",
         "picking": "Raccogli le bacche rosso scuro a mano, oppure con il pettine dove è permesso. In Svezia, Finlandia e Norvegia il diritto di libero accesso alla natura permette a chiunque di raccogliere bacche selvatiche lontano da case e giardini, anche se le riserve naturali possono avere regole proprie.\nNell'Europa centrale, l'autorità sanitaria bavarese (LGL) spiega che non è dimostrato che mangiare bacche selvatiche sia un fattore di rischio per l'echinococco della volpe. Consiglia comunque di lavarle bene: solo il calore sopra i 60 °C ne uccide le uova, il congelatore di casa no.",
         "kitchen": "Crude sono aspre e un po' amare, quindi, una volta che le hai riconosciute con certezza, di solito si cuociono con lo zucchero per farne una salsa o una marmellata. In Svezia si mescolano anche crude con lo zucchero.\nServile con polpette, selvaggina, arrosti, frittelle di patate o porridge.",
@@ -465,8 +465,8 @@
       }
     },
     "parasol": {
-      "name": "Mazza di Tamburo",
-      "description": "Un fungo grande e alto, con un cappello largo e squamoso che si apre come un ombrellone, da mangiare giovane.",
+      "name": "Mazza di tamburo",
+      "description": "Un fungo grande e alto, con un cappello largo e squamoso che si apre come un ombrellone. I cappelli si mangiano finché sono freschi.",
       "howTo": "Cerca in prati, pascoli e ai margini dei boschi da fine estate ad autunno.",
       "guide": {
         "identify": "La mazza di tamburo è un fungo alto. Il cappello nasce chiuso, a forma d'uovo, proprio come la mazza di un tamburo, e poi si apre in un ombrello piatto largo da 10 a 25 cm, color crema, con squame brune e un umbone liscio e bruno al centro. Le lamelle sono bianche, libere e fitte.\nIl gambo, slanciato, arriva a 30 cm, ha un bulbo alla base ed è tigrato di bruno come la pelle di un serpente. Porta un anello spesso e doppio che scorre su e giù, e la sporata è bianca.\nCi sono diversi funghi simili da conoscere.\nLe lepiote mortali sono piccole, con il cappello di pochi centimetri.\nIl Chlorophyllum molybdites ha la sporata verdastra.\nLe mazze di tamburo arrossanti (Chlorophyllum rhacodes e C. brunneum), che fanno star male molte persone, hanno il gambo liscio e la carne che al taglio diventa rosso arancio.\nL'Amanita pantherina, la tignosa bruna, ha verruche bianche sul cappello, un anello che non scorre e alla base un bulbo marginato.",
@@ -479,7 +479,7 @@
       }
     },
     "sorrel": {
-      "name": "Acetosa Comune",
+      "name": "Acetosa comune",
       "description": "Un'erba dalle foglie aspre, che sanno di limone, buona in insalata e nelle zuppe.",
       "howTo": "Raccogli le foglie giovani in prati, pascoli e lungo i sentieri in primavera ed estate.",
       "guide": {
@@ -493,21 +493,21 @@
       }
     },
     "st_george": {
-      "name": "Prugnolo (Fungo di San Giorgio)",
+      "name": "Prugnolo (fungo di San Giorgio)",
       "description": "Un fungo bianco e sodo che profuma di farina fresca e spunta in primavera, intorno al giorno di San Giorgio.",
       "howTo": "Si trova in prati, pascoli e ai margini dei boschi in primavera.",
       "guide": {
-        "identify": "Il prugnolo, o fungo di San Giorgio, è tozzo e carnoso, da bianco a crema, con il cappello largo da 5 a 15 cm, spesso bitorzoluto e con il margine arrotolato verso l'interno. Le lamelle sono bianche, strette e fittissime, e il gambo è grosso e pieno, senza anello e senza volva alla base.\nLa carne è soda e bianca, non cambia colore e ha un forte odore di farina fresca. La sporata è bianca.\nL'inocibe di Patouillard (Inosperma erubescens), mortale, ha il cappello appuntito e fibrilloso, diventa rosso dove lo tocchi e dà una sporata bruna.\nAnche l'entoloma livido (Entoloma sinuatum) può odorare di farina, ma le sue lamelle diventano rosa e la sporata è rosa.\nIn primavera escono anche amanite bianche come la mortale Amanita verna, che però hanno l'anello e la volva alla base.",
+        "identify": "Il prugnolo, o fungo di San Giorgio, è tozzo e carnoso, da bianco a crema, con il cappello largo da 5 a 15 cm, spesso bitorzoluto e con il margine arrotolato verso l'interno. Le lamelle sono bianche, strette e fittissime, e il gambo è grosso e pieno, senza anello e senza volva alla base.\nLa carne è soda e bianca, non cambia colore e ha un forte odore di farina fresca. La sporata è bianca.\nL'inocibe di Patouillard (Inosperma erubescens), mortale, ha il cappello appuntito e fibrilloso, diventa rosso dove lo tocchi e dà una sporata bruna.\nAnche il velenoso entoloma livido (Entoloma sinuatum) può odorare di farina, ma le sue lamelle diventano rosa e la sporata è rosa.\nIn primavera escono anche amanite bianche come la mortale Amanita verna, che però hanno l'anello e la volva alla base.",
         "habitat": "Cresce nell'erba, nei pascoli, sui bordi falciati delle strade, nei parchi e ai margini dei boschi, spesso vicino a biancospini, prugnoli spinosi e altri arbusti delle siepi, soprattutto su terreno calcareo. Torna negli stessi posti per anni, spesso in cerchio.\nCresce in tutta Europa ed è molto ricercato nel nord della Spagna e nell'Italia centrale.",
         "season": "Esce in primavera, soprattutto ad aprile e maggio, e al nord e in montagna arriva fino a giugno. Prende il nome dal giorno di San Giorgio, il 23 aprile, e una primavera mite e piovosa lo fa spuntare.",
-        "picking": "Taglia il gambo alla base e lascia i piccoli. Prendi i cappelli giovani e sodi, perché quelli vecchi sono spesso pieni di larve, ed evita i bordi delle strade trafficate.\nInformati anche sulle regole del posto, perché alcune regioni chiedono il tesserino o fissano un limite giornaliero.",
+        "picking": "Estrai il fungo intero dal terreno per vederne la base e lascia i piccoli. Prendi i cappelli giovani e sodi, perché quelli vecchi sono spesso pieni di larve, ed evita i bordi delle strade trafficate.\nInformati anche sulle regole del posto, perché alcune regioni chiedono il tesserino o fissano un limite giornaliero.",
         "kitchen": "Quando sei sicuro di averlo riconosciuto, mangialo cotto: la cottura gli toglie quasi tutto l'odore di farina. La carne soda e delicata si presta bene a frittate, uova strapazzate, risotti e sughi alla panna.\nPrima, però, taglia ogni fungo per il lungo per controllare che non sia bacato.",
         "keeps": "In frigo, avvolto nella carta, dura fino a due giorni, e dopo una passata veloce in padella si congela bene.",
         "source": "Identificazione e habitat: First Nature. Specie simili: First Nature e ANSES. Stagione: segnalazioni GBIF."
       }
     },
     "truffle_b": {
-      "name": "Tartufo Nero Pregiato",
+      "name": "Tartufo nero pregiato",
       "description": "Un fungo sotterraneo molto pregiato, dal profumo intenso, che in cucina si usa con parsimonia.",
       "howTo": "Si trova sottoterra vicino alle radici di querce e noccioli, raccolto con animali addestrati in inverno.",
       "guide": {
@@ -521,7 +521,7 @@
       }
     },
     "bronze_bolete": {
-      "name": "Porcino Nero",
+      "name": "Porcino nero",
       "description": "Un porcino dal cappello bronzo scuro o quasi nero, con il gambo chiaro e reticolato e la carne bianca e soda.",
       "howTo": "Cercalo sui versanti caldi di pianura sotto querce e castagni, più tardi del porcino estivo",
       "guide": {
@@ -535,7 +535,7 @@
       }
     },
     "pine_bolete": {
-      "name": "Porcino Rosso",
+      "name": "Porcino rosso",
       "description": "Un porcino delle pinete con il cappello bruno rossastro, il gambo tozzo, rossiccio e reticolato, e la carne soda.",
       "howTo": "Cercalo nelle pinete e peccete muscose su suolo acido e sabbioso, a fine primavera e di nuovo in autunno",
       "guide": {
@@ -549,11 +549,11 @@
       }
     },
     "summer_bolete": {
-      "name": "Porcino Estivo",
+      "name": "Porcino estivo",
       "description": "Il primo porcino della stagione, con il cappello marrone chiaro finemente screpolato e il gambo reticolato da cima a fondo.",
       "howTo": "Cercalo sotto querce e faggi da fine primavera, molto prima degli altri porcini",
       "guide": {
-        "identify": "Il porcino estivo ha il cappello opaco, asciutto e vellutato, da nocciola chiaro a marrone medio, che con il tempo secco si screpola in un fine reticolo. Non è mai untuoso e il bordo non è più chiaro del centro.\nIl segno più chiaro è il reticolo in rilievo che scende lungo il gambo quasi fino alla base. I pori sono bianchi, poi giallo oliva, e non cambiano colore, mentre la carne è bianca e più tenera di quella degli altri porcini.\nIl porcino malefico (Rubroboletus satanas) e il Rubroboletus legaliae crescono negli stessi querceti, ma hanno i pori rossi e la carne che vira al blu.\nIl porcino amaro (Tylopilus felleus) ha i pori rosa e un reticolo scuro.",
+        "identify": "Il porcino estivo ha il cappello opaco, asciutto e vellutato, da nocciola chiaro a marrone medio, che con il tempo secco si screpola in un fine reticolo. Non è mai untuoso e il bordo non è più chiaro del centro.\nIl segno più chiaro è il reticolo in rilievo che scende lungo il gambo quasi fino alla base. I pori sono bianchi, poi giallo oliva, e non cambiano colore se li premi, mentre la carne è bianca e più tenera di quella degli altri porcini.\nNegli stessi querceti crescono due boleti velenosi, il porcino malefico (Rubroboletus satanas) e il Rubroboletus legaliae, che però hanno i pori rossi e la carne che vira al blu.\nIl porcino amaro (Tylopilus felleus) ha i pori rosa e un reticolo scuro.",
         "habitat": "Cresce con querce e castagni, ma anche con faggi, tigli e betulle. Cercalo ai margini del bosco, nei parchi e sui versanti soleggiati, dalla pianura fino a circa 1.000 m.\nÈ comune nell'Europa centrale e meridionale, soprattutto nel sud-ovest della Francia e in Portogallo, mentre in Gran Bretagna è raro.",
         "season": "È il primo porcino dell'anno: comincia a maggio in pianura e a giugno in montagna. La stagione principale va da luglio a inizio settembre, dopo le piogge calde, e dura fino ai primi freddi d'autunno.",
         "picking": "Taglialo o staccalo ruotandolo e lascia i piccoli. Con il caldo molti sono bacati, quindi tagliali a metà sul posto e lascia nel bosco quelli con le larve.\nIn molte regioni italiane e spagnole serve il tesserino.",
@@ -577,11 +577,11 @@
       }
     },
     "smooth_chant": {
-      "name": "Galletto Liscio",
+      "name": "Galletto liscio",
       "description": "Un galletto arancione che sotto il cappello è quasi liscio, senza le solite pieghe, e ha un forte profumo di albicocca.",
       "howTo": "Cercalo nei querceti del sud-est americano durante l'estate umida, spesso in gruppi su terreno nudo",
       "guide": {
-        "identify": "Il galletto liscio è giallo arancio vivo o giallo tuorlo e misura da 2,5 a 8 cm. All'inizio è piatto, poi diventa un vaso poco profondo dal bordo ondulato.\nLo distingui da sotto: la parte inferiore è liscia o appena rugosa, senza vere lamelle, più chiara del cappello, spesso rosata, e scende lungo il gambo.\nIl gambo si assottiglia verso la base, la carne è bianca e al taglio non cambia colore, e di solito ha un profumo forte e dolce di albicocca.\nNegli stessi querceti è comune il fungo dell'olivo americano (Omphalotus illudens), che ha vere lamelle, fitte e affilate, cresce a cespi stretti dal legno o da radici sepolte ed è arancione anche dentro.",
+        "identify": "Il galletto liscio è giallo arancio vivo o giallo tuorlo e misura da 2,5 a 8 cm. All'inizio è piatto, poi diventa un vaso poco profondo dal bordo ondulato.\nLo distingui da sotto: la parte inferiore è liscia o appena rugosa, senza vere lamelle, più chiara del cappello, spesso rosata, e scende lungo il gambo.\nIl gambo si assottiglia verso la base, la carne è bianca e al taglio non cambia colore, e di solito ha un profumo forte e dolce di albicocca.\nNegli stessi querceti è comune il velenoso fungo dell'olivo americano (Omphalotus illudens), che ha vere lamelle, fitte e affilate, cresce a cespi stretti dal legno o da radici sepolte ed è arancione anche dentro.",
         "habitat": "Vive in simbiosi con le querce e a volte con gli hickory. Cercalo nei boschi di latifoglie e in quelli misti di querce e pini dell'est degli Stati Uniti, a est delle Montagne Rocciose, e soprattutto nel sud-est, dove è più comune.\nSpesso spunta in gruppi su terra nuda o muschiosa, lungo i sentieri, sulle rive dei ruscelli e nelle scarpate delle strade.",
         "season": "È un galletto estivo, che esce da giugno a settembre, soprattutto da luglio in poi, poco dopo piogge calde e abbondanti con il tempo afoso.",
         "picking": "Taglialo alla base, lascia i piccoli e prendi solo quello che mangerai.\nLe regole cambiano a seconda dello stato, del parco e della foresta nazionale, e molti parchi statali vietano la raccolta, quindi informati prima di partire.",
@@ -605,7 +605,7 @@
       }
     },
     "eastern_king": {
-      "name": "Porcino dell'Est Americano",
+      "name": "Porcino dell'Est americano",
       "description": "Il porcino dei querceti dell'est degli Stati Uniti, con il cappello da nocciola a bruno-lilla e pori bianchi che poi ingialliscono. Non vira mai al blu.",
       "howTo": "Cercalo sotto querce e faggi nei boschi di latifoglie dell'est, da giugno, pochi giorni dopo una pioggia estiva calda",
       "guide": {
@@ -665,7 +665,7 @@
       "description": "Un fungo dal cappello arancione con cerchi più scuri, che dà un latte color carota e si macchia di verde. In Spagna e in Italia è tra i più amati.",
       "howTo": "Cercalo sotto pini e abeti rossi da fine estate a novembre, fino all'inverno sulle coste del Mediterraneo e sulla costa pacifica degli Stati Uniti. Spezza una lamella: il latte deve essere arancio o rosso, mai bianco",
       "guide": {
-        "identify": "Il cappello è arancione, con cerchi concentrici più scuri, e da giovane ha il margine arrotolato verso il basso. Poi si apre a imbuto e spesso si macchia di verde.\nLe lamelle, fitte e arancioni, scendono un poco lungo il gambo, che è corto, cavo e arancione, spesso con fossette di un arancione più scuro.\nSpezza una lamella e guarda il latte: è color carota e piano piano può diventare rosso vino. Dove le tocchi, lamelle e carne si macchiano di verde.\nSe il latte è bianco o ingiallisce, si tratta di un altro lattario. Uno di questi è il Lactarius torminosus, più rosato, con il margine del cappello lanoso e barbuto, che cresce con le betulle.",
+        "identify": "Il cappello è arancione, con cerchi concentrici più scuri, e da giovane ha il margine arrotolato verso il basso. Poi si apre a imbuto e spesso si macchia di verde.\nLe lamelle, fitte e arancioni, scendono un poco lungo il gambo, che è corto, cavo e arancione, spesso con fossette di un arancione più scuro.\nSpezza una lamella e guarda il latte: è color carota e piano piano può diventare rosso vino. Dove le tocchi, lamelle e carne si macchiano di verde.\nSe il latte è bianco o ingiallisce, si tratta di un altro lattario. Uno di questi è il velenoso Lactarius torminosus, più rosato, con il margine del cappello lanoso e barbuto, che cresce con le betulle.",
         "habitat": "Cresce sotto i pini, su terreno sabbioso o calcareo, e spunta spesso nei rimboschimenti giovani e nelle radure erbose. Specie molto vicine crescono sotto l'abete rosso (Lactarius deterrimus) e l'abete bianco (Lactarius salmonicolor).\nÈ comune in tutta Europa, soprattutto nelle pinete di Spagna, Portogallo e Italia, mentre in Nord America sotto le conifere crescono diverse specie affini, anche loro con il latte arancione.",
         "season": "È un fungo d'autunno. Nell'Europa centrale e settentrionale esce da fine estate a novembre, mentre nelle pinete mediterranee arriva dopo le piogge d'autunno, da ottobre fino a gennaio.\nSulla costa pacifica degli Stati Uniti esce per tutto l'inverno piovoso.",
         "picking": "Taglia il gambo alla base, controlla che non sia bacato e lascia stare gli esemplari piccoli.\nIn molte regioni della Spagna e dell'Italia serve il tesserino o bisogna rispettare un limite giornaliero, quindi informati sulle regole del posto.",
@@ -693,7 +693,7 @@
       "description": "Un alto cilindro bianco coperto di squame arruffate che spunta su prati e bordi delle strade e, entro un giorno dalla raccolta, si scioglie in inchiostro nero.",
       "howTo": "Cercalo su prati, cigli e terreni smossi qualche giorno dopo le piogge autunnali, e anche dopo quelle primaverili. Raccogli solo esemplari giovani e tutti bianchi e cucinali in giornata; evita le strade trafficate, dove assorbe metalli pesanti",
       "guide": {
-        "identify": "Il coprino chiomato è un alto cilindro bianco di 5–15 cm, coperto di squame arruffate e rivolte all'insù, con la sommità bruno chiaro. Invecchiando si apre a campana.\nLe lamelle, fitte, passano dal bianco al rosa e poi al nero, e alla fine si sciolgono in un inchiostro nero, a partire dal bordo del cappello verso l'alto.\nIl gambo è bianco, liscio e cavo, con un anello sottile che scorre e spesso cade alla base. La sporata è nera.\nIl coprino atramentario (Coprinopsis atramentaria) ha il cappello liscio, grigio-bruno e finemente striato, senza squame arruffate, e cresce a ciuffi da legno sepolto.\nSui prati degli Stati Uniti possono sembrargli simili i giovani Chlorophyllum molybdites, che hanno la sporata verde, ma le loro lamelle non diventano mai nere.",
+        "identify": "Il coprino chiomato è un alto cilindro bianco di 5–15 cm, coperto di squame arruffate e rivolte all'insù, con la sommità bruno chiaro. Invecchiando si apre a campana.\nLe lamelle, fitte, passano dal bianco al rosa e poi al nero, e alla fine si sciolgono in un inchiostro nero, a partire dal bordo del cappello verso l'alto.\nIl gambo è bianco, liscio e cavo, con un anello sottile che scorre e spesso cade alla base. La sporata è nera.\nIl coprino atramentario (Coprinopsis atramentaria) ha il cappello liscio, grigio-bruno e finemente striato, senza squame arruffate, e cresce a ciuffi da legno sepolto.\nSui prati degli Stati Uniti gli può somigliare da giovane il Chlorophyllum molybdites, velenoso e con la sporata verde, ma le sue lamelle non diventano mai nere.",
         "habitat": "Cercalo nei prati, sui bordi erbosi delle strade, nei parchi, lungo i sentieri, nei cantieri e su altri terreni erbosi smossi, dove spesso cresce in file o a gruppi. È comune in tutta Europa e in Nord America.",
         "season": "Esce soprattutto a fine estate e in autunno, pochi giorni dopo la pioggia, e poi di nuovo in primavera. Sulla costa pacifica degli Stati Uniti continua per tutto l'inverno, che lì è mite e piovoso.",
         "picking": "Raccogli solo esemplari giovani e chiusi, tutti bianchi e con le lamelle bianche, e solo quanti ne cucinerai in giornata.\nEvita le strade trafficate, le discariche e i terreni inquinati, perché assorbe i metalli pesanti.",
@@ -819,7 +819,7 @@
       "description": "I piccoli frutti blu-neri del prugnolo spinoso, coperti di pruina e dal sapore asprissimo.",
       "howTo": "Cercale su siepi e pendii cespugliosi da settembre a novembre; si addolciscono dopo le prime gelate. Non schiacciare i noccioli e attenzione ai sosia neri e lucidi come lo spincervino e la belladonna",
       "guide": {
-        "identify": "Le prugnole crescono sul prugnolo, un arbusto fitto e legnoso dalla corteccia scura, i cui rametti laterali finiscono in spine acuminate. I fiori bianchi sbocciano a marzo e aprile, prima delle foglie.\nIl frutto è tondo, di circa 1 cm, blu-nero e coperto da una pruina polverosa che va via strofinando, e cresce da solo o a coppie lungo i rametti. Dentro, una polpa verde e molto allappante avvolge un unico nocciolo.\nLo spino cervino ha bacche nere e lucide a grappoli, senza pruina.\nLa belladonna, che è mortale, è un'erba tenera e frondosa, non un arbusto spinoso. Le sue bacche nere e lucide crescono isolate, ciascuna posata su una stella verde di sepali.",
+        "identify": "Le prugnole crescono sul prugnolo, un arbusto fitto e legnoso dalla corteccia scura, i cui rametti laterali finiscono in spine acuminate. I fiori bianchi sbocciano a marzo e aprile, prima delle foglie.\nIl frutto è tondo, di circa 1 cm, blu-nero e coperto da una pruina polverosa che va via strofinando, e cresce da solo o a coppie lungo i rametti. Dentro, una polpa verde e molto allappante avvolge un unico nocciolo.\nLo spino cervino ha bacche velenose, nere e lucide, a grappoli e senza pruina.\nLa belladonna, che è mortale, è un'erba tenera e frondosa, non un arbusto spinoso. Le sue bacche nere e lucide crescono isolate, ciascuna posata su una stella verde di sepali.",
         "habitat": "Il prugnolo cresce nelle siepi, tra gli arbusti, ai margini dei boschi e sui pendii sassosi e soleggiati, e spesso forma macchie fitte che si allargano con i polloni. Lo trovi in quasi tutta Europa, al nord come al sud, dalla pianura alla collina.",
         "season": "Le prugnole maturano da settembre a novembre e sono pronte quando sono scure e abbastanza morbide da schiacciarle tra le dita.\nPer tradizione si raccolgono dopo la prima gelata, perché il gelo spacca la buccia e ammorbidisce il frutto, così ne esce il succo. Puoi anche raccoglierle prima e tenerle una notte in freezer, che fa lo stesso effetto.",
         "picking": "Metti i guanti, perché le spine sono lunghe e acuminate. Raccogli da più cespugli lasciandone tante agli uccelli, ed evita le siepi lungo le strade e i bordi dei campi trattati.",
@@ -849,7 +849,7 @@
       "guide": {
         "identify": "Questo gruppo riunisce diversi boleti. In Europa ci sono il porcino (Boletus edulis), il porcino rosso dei pini, il porcino nero e il porcino estivo, a cui il Nord America aggiunge il porcino dell'est americano e il porcino delle Rocciose. Ne fa parte anche il boleto baio (Imleria badia).\nI porcini, europei e americani, hanno pori bianchi da giovani, il reticolo sul gambo e la carne bianca che non vira al blu. Il boleto baio invece ha pori gialli che al tocco virano al blu-verde e un gambo striato senza reticolo.\nA distinguerli è il cappello: marrone e untuoso nel porcino, rosso vino nel porcino rosso e quasi nero e vellutato nel porcino nero. Il porcino estivo ha il cappello chiaro e screpolato, quello dell'est da nocciola a bruno-lilla, il porcino delle Rocciose rosso mattone e il boleto baio castano e vischioso.\nPori rossi o arancioni indicano un boleto tossico, come il porcino malefico (Rubroboletus satanas).\nPori rosa e un reticolo scuro sul gambo indicano il porcino amaro (Tylopilus felleus).",
         "habitat": "Vivono tutti legati agli alberi. Il porcino cresce con conifere, faggi e querce, il porcino rosso con pini e abeti rossi, mentre il porcino nero e quello estivo amano querce e castagni nei boschi caldi. Il boleto baio sta con le conifere, su sabbie acide.\nIl porcino dell'est americano vive nei querceti dell'est degli Stati Uniti, quello delle Rocciose sotto gli abeti rossi d'alta quota.",
-        "season": "Tutti insieme coprono il periodo da maggio alle prime gelate. Si comincia a maggio con il porcino estivo e all'altro capo c'è il boleto baio, che ha il picco a ottobre e novembre, mentre il porcino esce soprattutto da agosto a ottobre.\nLe buttate arrivano due o tre settimane dopo una pioggia abbondante che inzuppa il terreno.",
+        "season": "Tutti insieme coprono il periodo da maggio alle prime gelate. Si comincia a maggio con il porcino estivo e all'altro capo c'è il boleto baio, che ha il picco a ottobre, mentre il porcino esce soprattutto da agosto a ottobre.\nLe buttate arrivano due o tre settimane dopo una pioggia abbondante che inzuppa il terreno.",
         "picking": "Raccogli solo quello che sai riconoscere con certezza e tieni separate le specie nel cestino.\nIn Germania i porcini si possono raccogliere solo in piccole quantità per uso personale e il porcino nero è protetto. In Italia e in Spagna spesso serve un permesso.",
         "kitchen": "Prima riconosci ognuno con certezza, poi spazzolali tutti, tagliali per controllare che non siano bacati e cuocili bene.\nIl boleto baio accumula cesio radioattivo, quindi in alcune zone della Baviera e dell'Austria mangialo solo ogni tanto.",
         "keeps": "A fette sottili si seccano tutti bene.",
@@ -861,7 +861,7 @@
       "description": "Tutti i finferli insieme: il galletto, la trombetta dei morti, la finferla e, in Nord America, il galletto liscio e il galletto del Pacifico.",
       "howTo": "Ogni luogo mostra il punteggio migliore tra loro; i gallinacci sui pendii muschiosi sotto querce, faggi e conifere dopo una pioggia calda, le trombette dei morti nella lettiera umida sotto le latifoglie, le finferle sul muschio bagnato sotto le conifere a fine stagione",
       "guide": {
-        "identify": "Il gruppo comprende cinque specie: il galletto, la trombetta dei morti, la finferla e due galletti del Nord America, quello liscio e quello del Pacifico. La trombetta e la finferla appartengono a un genere affine, Craterellus.\nTutti hanno sotto pieghe ottuse e biforcate, o una superficie quasi liscia, che scendono lungo il gambo, e mai lamelle sottili come lame.\nIl galletto, il galletto liscio e quello del Pacifico sono gialli o arancioni e carnosi, con il gambo pieno. La finferla è piccola, con il cappello marrone e il gambo giallo e cavo, mentre la trombetta dei morti è un corno sottile e cavo, grigio-nero.\nOgnuno può essere confuso con un fungo pericoloso.\nPer quelli gialli è il fungo dell'olivo (Omphalotus), che ha lamelle vere e cresce a cespi sul legno.\nPer la finferla è il Cortinarius rubellus, un cortinario mortale con lamelle bruno ruggine.",
+        "identify": "Il gruppo comprende cinque specie: il galletto, la trombetta dei morti, la finferla e due galletti del Nord America, quello liscio e quello del Pacifico. La trombetta e la finferla appartengono a un genere affine, Craterellus.\nTutti hanno sotto pieghe ottuse e biforcate, o una superficie quasi liscia, che scendono lungo il gambo, e mai lamelle sottili come lame.\nIl galletto, il galletto liscio e quello del Pacifico sono gialli o arancioni e carnosi, con il gambo pieno. La finferla è piccola, con il cappello marrone e il gambo giallo e cavo, mentre la trombetta dei morti è un corno sottile e cavo, grigio-nero.\nQuelli gialli e la finferla possono essere confusi con un fungo pericoloso.\nPer quelli gialli è il fungo dell'olivo (Omphalotus), che ha lamelle vere e cresce a cespi sul legno.\nPer la finferla è il Cortinarius rubellus, un cortinario mortale con lamelle bruno ruggine.",
         "habitat": "Vivono tutti legati alle radici degli alberi. Il galletto cresce sotto latifoglie e conifere in tutta Europa e in Nord America, la trombetta dei morti ama la lettiera umida, soprattutto sotto faggi e querce, e la finferla cresce sul muschio bagnato e sul legno marcio sotto le conifere.\nIl galletto liscio è di casa nei querceti dell'est degli Stati Uniti, quello del Pacifico nelle foreste di abete di Douglas e tsuga del Pacifico nord-occidentale.",
         "season": "Tutti insieme vanno da inizio estate all'inverno. Il galletto e il galletto liscio escono da inizio estate, dopo le piogge calde, e da fine estate e per tutto l'autunno arrivano le trombette.\nIl galletto del Pacifico e la finferla vanno dall'autunno all'inverno, fino alle gelate forti, e nell'ovest degli Stati Uniti seguono le piogge d'autunno e d'inverno.",
         "picking": "Tagliali alla base o staccali con una torsione, lascia i piccoli e prendi solo quello che mangerai.\nIn Germania il galletto è particolarmente protetto e se ne possono raccogliere solo piccole quantità per uso personale. Altri paesi, regioni e terreni pubblici degli Stati Uniti hanno limiti o permessi propri, quindi informati sulle regole del posto.",
@@ -871,7 +871,7 @@
       }
     },
     "bay_bolete": {
-      "name": "Boleto Baio",
+      "name": "Boleto baio",
       "description": "Un boleto dal cappello marrone castagna, vischioso quando è bagnato, con i pori che al tocco virano al blu-verde e il gambo striato senza reticolo.",
       "howTo": "Cercalo nel muschio sotto pini e abeti rossi, ma anche faggi e querce, su terreni acidi e sabbiosi da agosto alle prime gelate; il picco è a ottobre, quando i porcini calano. Accumula più cesio di Chernobyl della maggior parte dei funghi: in Baviera e in Austria mangialo solo ogni tanto",
       "guide": {
@@ -929,7 +929,7 @@
       "description": "Un boleto dal cappello marrone e viscido, con pori gialli e un anello sul gambo, che in autunno spunta sotto i pini piantati nell'Australia meridionale e in Nuova Zelanda.",
       "howTo": "Cercalo sotto i pini da marzo a giugno, una o due settimane dopo una bella pioggia d'autunno. Controlla i pori gialli sotto il cappello e l'anello sul gambo",
       "guide": {
-        "identify": "Il cappello, largo da 5 a 12 cm, va dal marrone castano al cioccolato, è viscido quando è bagnato e asciugandosi diventa lucido. Sotto non ha lamelle ma una spugna di piccoli pori gialli, che con l'età diventano olivastri.\nIl gambo è giallo pallido e porta un anello, una gonnellina da biancastra a violacea spesso appiccicosa, e sopra l'anello è coperto di fini puntini marroni. Cresce sempre con i pini.\nIl pinarello granulato (Suillus granulatus) cresce negli stessi posti ed è commestibile anche lui, ma non ha l'anello e da giovane i suoi pori trasudano goccioline lattiginose.\nSe sotto il cappello vedi delle lamelle, non è un pinarello: nelle pinete cresce anche l'ovolo malefico, dal cappello rosso, e sotto le querce vicine l'amanita falloide.",
+        "identify": "Il cappello, largo da 5 a 12 cm, va dal marrone castano al cioccolato, è viscido quando è bagnato e asciugandosi diventa lucido. Sotto non ha lamelle ma una spugna di piccoli pori gialli, che con l'età diventano olivastri.\nIl gambo è giallo pallido e porta un anello, una gonnellina da biancastra a violacea spesso appiccicosa, e sopra l'anello è coperto di fini puntini marroni. Cresce sempre con i pini.\nIl pinarello granulato (Suillus granulatus) cresce negli stessi posti ed è commestibile anche lui, ma non ha l'anello e da giovane i suoi pori trasudano goccioline lattiginose.\nSe sotto il cappello vedi delle lamelle, non è un pinarello: nelle pinete cresce anche il velenoso ovolo malefico, dal cappello rosso, e sotto le querce vicine l'amanita falloide.",
         "habitat": "Cresce solo con i pini, soprattutto con il pino di Monterey (Pinus radiata). Cercalo nei rimboschimenti e sotto i pini più vecchi dei parchi, dove gli aghi formano uno strato spesso.\nÈ arrivato dall'Europa insieme ai pini ed è comune nel sud-est e nel sud-ovest dell'Australia e in Nuova Zelanda.",
         "season": "È un fungo d'autunno, che in Australia esce da aprile a giugno e in Nuova Zelanda da marzo a maggio. Compare una o due settimane dopo una bella pioggia, finché il terreno è ancora tiepido.",
         "picking": "Taglia il gambo alla base e prendi i cappelli giovani e sodi, lasciando quelli vecchi e molli.\nNelle foreste statali del Nuovo Galles del Sud non serve un permesso per raccogliere per uso personale, ma controlla che la foresta sia aperta. Le altre foreste e le piantagioni private hanno le loro regole, quindi chiedi prima.",
@@ -967,7 +967,7 @@
       }
     },
     "lilly_pilly": {
-      "name": "Lilly Pilly",
+      "name": "Lilly pilly",
       "description": "Un albero della foresta pluviale dalle foglie lucide, con i germogli rosa e piccole bacche dal bianco al malva, selvatico sulla costa orientale dell'Australia e piantato lungo le strade e nei giardini.",
       "howTo": "Cercalo da marzo ad agosto sotto alberi selvatici e piantati, per bacche che si staccano facilmente dal picciolo. Controlla le foglie lucide a coppie che profumano forte se sfregate",
       "guide": {
@@ -988,7 +988,7 @@
         "identify": "Il finocchietto selvatico è una pianta alta da 1 a 2,5 m, con le foglie divise in fili sottilissimi, come piume verdi. In estate porta ombrelle piatte di minuscoli fiori gialli, e una fronda stropicciata ha un forte profumo di anice.\nQui serve la massima attenzione, perché la cicuta maggiore (Conium maculatum) è un'infestante comune in entrambi i paesi ed è mortale. È velenosa in ogni sua parte, soprattutto nei semi e nelle piante giovani, cresce spesso proprio accanto al finocchietto e i suoi semi sono già stati scambiati per anice.\nLa cicuta ha i fiori bianchi, non gialli, e il fusto liscio e senza peli, con macchie da viola a bruno-rossastre che nel finocchietto non ci sono. I segmenti delle sue foglie sono più larghi e, stropicciate, le foglie hanno un odore di muffa.\nOgnuno descrive quell'odore a modo suo e l'anice che ti resta sulle dita può ingannarti, quindi non fidarti mai solo del naso: controlla ogni volta i fiori, il fusto e le foglie.\nLa carota selvatica (Daucus carota) ha fiori bianchi e fusto peloso, e le sue foglie sanno di carota.\nL'ammi maggiore (Ammi majus) ha fiori bianchi e nessuna macchia, e non è sicuro da mangiare nemmeno lui.\nRaccogli solo una pianta con fronde fresche e sottili come fili, che sanno di anice, e un fusto senza la minima traccia di viola. Se anche una sola cosa non torna, lasciala stare.",
         "habitat": "Cresce lungo le strade e le ferrovie, nei fossi, negli incolti, sulle rive dei ruscelli e sulle coste aride, e ama i posti aperti e soleggiati con terreno povero e smosso.\nViene dall'Europa e dall'Asia. In Australia è comune nel sud-est e intorno ad Adelaide e a Hobart, e cresce anche lungo la costa sud-occidentale dell'Australia Occidentale, mentre in Nuova Zelanda si trova in tutto il paese.",
         "season": "Le fronde nuove spuntano in primavera, da settembre, e i fiori gialli si aprono da novembre e durano fino all'autunno. I semi maturano da fine estate e restano sulla pianta per tutto l'inverno, mentre dove fa freddo d'inverno la pianta secca fino alla radice.",
-        "picking": "Raccogli a mano le fronde giovani, le ombrelle e i semi, e solo da piante che hai controllato una per una. In inverno gli steli secchi del finocchietto e quelli della cicuta possono essere difficili da distinguere, quindi prendi i semi solo da piante che hai riconosciuto quando avevano foglie o fiori, e lascia stare ogni stelo secco che non riesci a schiacciare.\nEvita le strade trafficate e i bordi delle strade o le ferrovie che potrebbero essere trattati con diserbanti, e lava bene le parti verdi.\nIn Tasmania e nel Victoria è un'infestante dichiarata, quindi non si può vendere né diffondere.\nSe pensi che qualcuno abbia mangiato della cicuta, tieni un pezzo della pianta e chiama il centro antiveleni, al 13 11 26 in Australia o allo 0800 764 766 in Nuova Zelanda.",
+        "picking": "Raccogli a mano le fronde giovani, le ombrelle e i semi, e solo da piante che hai controllato una per una. In inverno gli steli secchi del finocchietto e quelli della cicuta possono essere difficili da distinguere, quindi prendi i semi solo da piante che hai riconosciuto quando avevano foglie o fiori, e lascia stare ogni stelo secco di cui non sei sicuro.\nEvita le strade trafficate e i bordi delle strade o le ferrovie che potrebbero essere trattati con diserbanti, e lava bene le parti verdi.\nIn Tasmania e nel Victoria è un'infestante dichiarata, quindi non si può vendere né diffondere.\nSe pensi che qualcuno abbia mangiato della cicuta, tieni un pezzo della pianta e chiama il centro antiveleni, al 13 11 26 in Australia o allo 0800 764 766 in Nuova Zelanda.",
         "kitchen": "Quando sei sicuro di averlo riconosciuto, usa le fronde giovani come un'erba aromatica fresca, tritate in insalate, piatti di pesce, pesto, burro o olio verde, oppure aggiunte a fine cottura.\nI fiori gialli e il polline danno un tocco finale raffinato alla pasta, i semi secchi vanno nel pane, nelle salsicce, nei ripieni e nelle tisane, e i fusti giovani, sbucciati, si mangiano anche crudi.",
         "keeps": "Avvolte in un panno umido, le fronde durano qualche giorno in frigo, e anche il burro e l'olio verde fatti con loro vanno tenuti in frigo.\nFai seccare i semi in un sacchetto di carta e poi conservali in un barattolo. Il polline va tenuto in un contenitore ermetico, in un posto asciutto e buio.",
         "source": "Riconoscimento e diffusione: Weeds Australia, VicFlora, Biosecurity Tasmania, Weedbusters e Flora of New Zealand. Cicuta: Weeds Australia, HerbiGuide e Weedbusters. Uso in cucina: Diego Bonetto e The Spinoff. Stagione: segnalazioni GBIF."
@@ -1045,13 +1045,13 @@
         "habitat": "Cresce solo in Nuova Zelanda, all'ombra, nel sottobosco delle foreste costiere e di pianura, e nelle zone più calde sale fino a circa 500 m.\nÈ comune dall'estremo nord dell'Isola del Nord fino più o meno a Okarito, al North Canterbury e alla penisola di Banks. Il gelo lo uccide, per questo resta vicino alla costa e a bassa quota.",
         "season": "Le foglie restano sull'arbusto tutto l'anno. Fiorisce da agosto a novembre e i frutti arancioni maturi si trovano soprattutto da novembre a febbraio, con il picco a dicembre e gennaio, anche se qualche spiga di frutti compare pure in altri periodi.",
         "picking": "Per i Māori il kawakawa ha una grande importanza culturale: nella rongoā Māori, la medicina māori, è una delle piante più usate e chi la pratica se ne serve ancora oggi.\nRaccoglilo con rispetto, prendendo poche foglie dai lati dell'arbusto e senza mai spogliarlo. Per il tè, tradizionalmente, si preferiscono le foglie bucate dagli insetti, che vanno lavate bene scuotendo via gli eventuali bruchi.\nNei parchi nazionali, nelle riserve e nelle altre aree protette le piante sono tutelate per legge, quindi lì non raccogliere. Su un terreno privato chiedi al proprietario e rispetta sempre un eventuale rāhui, cioè un divieto locale.",
-        "kitchen": "Quando sei sicuro che sia kawakawa, lava bene le foglie, che hanno un sapore pepato. Per il tè fai bollire in acqua qualche foglia fresca, fino a 10 minuti, poi filtra e bevilo subito. Secche e macinate puoi usarle come pepe sulla carne oppure metterle in infusione nelle salse.\nDei frutti maturi, per tradizione, si mangiava solo la polpa morbida, sputando i tanti semini.\nUno studio neozelandese sulla sicurezza è stato fatto sui ratti, che hanno preso l'equivalente di quattro tazze di tè al giorno per quattro settimane senza danni. Per questo bevilo solo ogni tanto e, se sei in gravidanza, se allatti o se prendi farmaci, chiedi prima al medico.",
+        "kitchen": "Quando sei sicuro che sia kawakawa, lava bene le foglie, che hanno un sapore pepato. Per il tè fai bollire in acqua qualche foglia fresca, fino a 10 minuti, poi filtra e bevilo subito. Secche e macinate puoi usarle come pepe sulla carne oppure metterle in infusione nelle salse.\nDei frutti maturi, per tradizione, si mangiava solo la polpa morbida, sputando i tanti semini.\nUno studio neozelandese sulla sicurezza è stato fatto sui ratti, che hanno preso l'equivalente di quattro tazze di tè al giorno per quattro settimane senza danni. È un buon segno, ma sulla sicurezza per le persone ci sono pochi dati, quindi bevilo solo ogni tanto e, se sei in gravidanza, se allatti o se prendi farmaci, chiedi prima al medico.",
         "keeps": "Le foglie fresche durano qualche giorno in frigo, avvolte in un panno umido. Per conservarle più a lungo seccale in forno a bassa temperatura e tienile intere o macinate in un barattolo chiuso.\nI frutti maturi sono più buoni il giorno stesso in cui li raccogli.",
         "source": "Riconoscimento e diffusione: NZ Plant Conservation Network e Flora of New Zealand. Tè e usi: Te Ara e Manaaki Whenua Landcare Research. Studio di sicurezza: Plant & Food Research (2019). Karaka: NZ Plant Conservation Network. Stagione: segnalazioni GBIF e iNaturalist."
       }
     },
     "native_raspberry": {
-      "name": "Native Raspberry",
+      "name": "Native raspberry",
       "description": "Un rampicante spinoso dell'Australia sud-orientale, con foglie piccole e rugose e fiori rosa. In estate porta piccole bacche rosse che sembrano minuscoli lamponi.",
       "howTo": "Cercalo da dicembre a marzo ai margini dei boschi, lungo i ruscelli e sui pendii rocciosi. Controlla le spine ricurve, la pagina inferiore bianca delle foglie e le bacche rosse",
       "guide": {

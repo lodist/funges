@@ -31,7 +31,7 @@
       }
     },
     "it": {
-      "name": "Porcino Rosso",
+      "name": "Porcino rosso",
       "description": "Un porcino delle pinete con il cappello bruno rossastro, il gambo tozzo, rossiccio e reticolato, e la carne soda.",
       "howTo": "Cercalo nelle pinete e peccete muscose su suolo acido e sabbioso, a fine primavera e di nuovo in autunno",
       "guide": {
@@ -45,7 +45,7 @@
       }
     },
     "fr": {
-      "name": "Cèpe des Pins",
+      "name": "Cèpe des pins",
       "description": "Un cèpe des pinèdes au chapeau brun-rouge, au pied trapu et rougeâtre orné d'un réseau, et à la chair ferme.",
       "howTo": "Cherchez-le dans les pinèdes et pesséries moussues sur sol acide et sableux, à la fin du printemps puis en automne",
       "guide": {
@@ -73,7 +73,7 @@
       }
     },
     "es": {
-      "name": "Boleto de Pino",
+      "name": "Boleto de pino",
       "description": "Un boleto de los pinares con el sombrero pardo rojizo, el pie robusto, rojizo y con retículo, y la carne firme.",
       "howTo": "Búscalo en pinares y abetales con musgo sobre suelo ácido y arenoso, a finales de primavera y de nuevo en otoño",
       "guide": {
@@ -87,7 +87,7 @@
       }
     },
     "pt": {
-      "name": "Boleto do Pinheiro",
+      "name": "Boleto do pinheiro",
       "description": "Um porcini dos pinhais, de chapéu castanho-avermelhado, pé robusto e avermelhado com rede, e carne firme.",
       "howTo": "Procure em pinhais e abetais com musgo sobre solo ácido e arenoso, no fim da primavera e de novo no outono",
       "guide": {
