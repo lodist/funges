@@ -18,7 +18,7 @@
   "locales": {
     "en": {
       "name": "Parasol Mushroom",
-      "description": "A big, tall mushroom with a broad, scaly cap that opens like a parasol. Eat it young.",
+      "description": "A big, tall mushroom with a broad, scaly cap that opens like a parasol. Eat the caps while they're fresh.",
       "howTo": "Look for it in meadows, grasslands and forest edges from late summer to autumn.",
       "guide": {
         "identify": "The parasol is a tall mushroom whose cap starts as a closed, egg-shaped drumstick and opens into a flat umbrella 10 to 25 cm across. The cap is cream with brown scales and a smooth brown bump in the centre. The gills are white, free and crowded.\nThe slender stem grows up to 30 cm tall, with a bulb at the base, a brown snakeskin pattern and a thick double ring that slides up and down. The spore print is white.\nSeveral look-alikes matter.\nThe deadly Lepiota species are small, with caps only a few centimetres across.\nChlorophyllum molybdites gives a greenish spore print.\nThe shaggy parasols (Chlorophyllum rhacodes and C. brunneum) upset many people. They have a smooth stem and their flesh turns orange-red when cut.\nAmanita pantherina has white warts on the cap, a ring that doesn't slide and a rimmed bulb at the base.",
@@ -31,8 +31,8 @@
       }
     },
     "it": {
-      "name": "Mazza di Tamburo",
-      "description": "Un fungo grande e alto, con un cappello largo e squamoso che si apre come un ombrellone, da mangiare giovane.",
+      "name": "Mazza di tamburo",
+      "description": "Un fungo grande e alto, con un cappello largo e squamoso che si apre come un ombrellone. I cappelli si mangiano finché sono freschi.",
       "howTo": "Cerca in prati, pascoli e ai margini dei boschi da fine estate ad autunno.",
       "guide": {
         "identify": "La mazza di tamburo è un fungo alto. Il cappello nasce chiuso, a forma d'uovo, proprio come la mazza di un tamburo, e poi si apre in un ombrello piatto largo da 10 a 25 cm, color crema, con squame brune e un umbone liscio e bruno al centro. Le lamelle sono bianche, libere e fitte.\nIl gambo, slanciato, arriva a 30 cm, ha un bulbo alla base ed è tigrato di bruno come la pelle di un serpente. Porta un anello spesso e doppio che scorre su e giù, e la sporata è bianca.\nCi sono diversi funghi simili da conoscere.\nLe lepiote mortali sono piccole, con il cappello di pochi centimetri.\nIl Chlorophyllum molybdites ha la sporata verdastra.\nLe mazze di tamburo arrossanti (Chlorophyllum rhacodes e C. brunneum), che fanno star male molte persone, hanno il gambo liscio e la carne che al taglio diventa rosso arancio.\nL'Amanita pantherina, la tignosa bruna, ha verruche bianche sul cappello, un anello che non scorre e alla base un bulbo marginato.",
@@ -46,7 +46,7 @@
     },
     "fr": {
       "name": "Coulemelle",
-      "description": "Un grand champignon élancé au large chapeau écailleux, qui s'ouvre comme un parasol. Il se mange jeune.",
+      "description": "Un grand champignon élancé au large chapeau écailleux, qui s'ouvre comme un parasol. Ses chapeaux se mangent bien frais.",
       "howTo": "Cherche dans les prairies, pâturages et lisières de forêt de la fin de l'été à l'automne.",
       "guide": {
         "identify": "La coulemelle est un grand champignon. Jeune, elle ressemble à une baguette de tambour, avec un chapeau fermé en forme d'œuf, qui s'ouvre ensuite en une ombrelle plate de 10 à 25 cm. Ce chapeau est crème, couvert d'écailles brunes, avec un mamelon brun et lisse au centre, et ses lames sont blanches, libres et serrées.\nLe pied élancé, qui peut atteindre 30 cm, se termine par un bulbe. Il est chiné de brun comme une peau de serpent et porte un anneau épais et double, qui coulisse de haut en bas. La sporée est blanche.\nPlusieurs sosies sont à connaître. Les lépiotes (Lepiota) mortelles sont petites, avec un chapeau de quelques centimètres seulement.\nLa lépiote de Morgan (Chlorophyllum molybdites) donne une sporée verdâtre.\nLes lépiotes déguenillées (Chlorophyllum rhacodes et C. brunneum) sont mal supportées par beaucoup de gens. Elles ont le pied lisse, et leur chair vire au rouge orangé à la coupe.\nL'amanite panthère (Amanita pantherina) a des verrues blanches sur le chapeau, un anneau qui ne coulisse pas et, à la base, un bulbe à rebord.",
@@ -60,7 +60,7 @@
     },
     "de": {
       "name": "Parasolpilz",
-      "description": "Ein grosser, hoher Pilz mit breitem, schuppigem Hut, der sich wie ein Sonnenschirm öffnet. Iss ihn jung.",
+      "description": "Ein grosser, hoher Pilz mit breitem, schuppigem Hut, der sich wie ein Sonnenschirm öffnet. Iss die Hüte, solange sie frisch sind.",
       "howTo": "Suche auf Wiesen, Weiden und an Waldrändern von Spätsommer bis Herbst.",
       "guide": {
         "identify": "Der Parasol ist ein hoher Pilz, dessen Hut als geschlossener, eiförmiger Paukenschlegel beginnt und sich dann zu einem flachen Schirm von 10 bis 25 cm öffnet. Der Hut ist cremefarben mit braunen Schuppen und hat in der Mitte einen glatten braunen Buckel. Die Lamellen sind weiss, frei und stehen dicht.\nDer schlanke Stiel wird bis 30 cm hoch, hat unten eine Knolle, ist braun genattert wie eine Schlangenhaut und trägt einen dicken, doppelten Ring, der sich verschieben lässt. Das Sporenpulver ist weiss.\nAuf mehrere Doppelgänger musst du achten.\nDie tödlich giftigen Schirmlinge (Lepiota) sind klein, ihre Hüte messen nur wenige Zentimeter.\nChlorophyllum molybdites hat grünliches Sporenpulver.\nDie Safranschirmlinge (Chlorophyllum rhacodes und C. brunneum) vertragen viele Menschen nicht. Ihr Stiel ist glatt, und ihr Fleisch färbt sich im Schnitt orangerot.\nDer Pantherpilz (Amanita pantherina) hat weisse Flocken auf dem Hut, einen Ring, der sich nicht verschieben lässt, und unten eine gerandete Knolle.",
@@ -74,7 +74,7 @@
     },
     "es": {
       "name": "Parasol",
-      "description": "Una seta grande y alta con un sombrero ancho y escamoso que se abre como una sombrilla. Se come cuando es joven.",
+      "description": "Una seta grande y alta con un sombrero ancho y escamoso que se abre como una sombrilla. Los sombreros se comen mientras están frescos.",
       "howTo": "Búscalo en praderas, pastizales y bordes de bosques desde finales del verano hasta el otoño.",
       "guide": {
         "identify": "El parasol, o galamperna, es una seta alta. Su sombrero nace cerrado y con forma de huevo, como un palillo de tambor, y luego se abre en un paraguas plano de 10 a 25 cm, de color crema, con escamas pardas y un mamelón pardo y liso en el centro. Las láminas son blancas, libres y apretadas.\nEl pie, esbelto, mide hasta 30 cm, tiene un bulbo en la base y un dibujo pardo como de piel de serpiente, y lleva un anillo grueso y doble que sube y baja. La esporada es blanca.\nHay varias parecidas que conviene conocer.\nLas lepiotas mortales son pequeñas, con el sombrero de solo unos centímetros.\nChlorophyllum molybdites da una esporada verdosa.\nLas lepiotas desgarradas (Chlorophyllum rhacodes y C. brunneum), que sientan mal a mucha gente, tienen el pie liso y la carne se les vuelve rojo anaranjada al cortarla.\nLa amanita pantera (Amanita pantherina) tiene verrugas blancas en el sombrero, un anillo que no se desliza y un bulbo con reborde en la base.",
@@ -88,7 +88,7 @@
     },
     "pt": {
       "name": "Guarda-sol",
-      "description": "Um cogumelo grande e alto, com um chapéu largo e escamoso que se abre como um guarda-sol. Coma-o enquanto é novo.",
+      "description": "Um cogumelo grande e alto, com um chapéu largo e escamoso que se abre como um guarda-sol. Coma os chapéus enquanto estão frescos.",
       "howTo": "Procure em prados, pastagens e nas bordas das florestas do fim do verão ao outono.",
       "guide": {
         "identify": "O guarda-sol, a que muitos chamam frade, é um cogumelo alto. O chapéu nasce fechado, em forma de ovo, como uma baqueta de tambor, e depois abre-se num guarda-chuva plano de 10 a 25 cm, cor de creme, com escamas castanhas e um mamilo liso e castanho no centro. As lâminas são brancas, livres e apertadas.\nO pé, esguio, chega aos 30 cm de altura, tem um bolbo na base e um desenho castanho como pele de cobra, e leva um anel grosso e duplo que desliza para cima e para baixo. A esporada é branca.\nHá vários cogumelos parecidos que importa conhecer.\nAs espécies mortais de Lepiota são pequenas, com chapéus de poucos centímetros.\nO Chlorophyllum molybdites dá uma esporada esverdeada.\nO Chlorophyllum rhacodes e o C. brunneum fazem mal a muita gente. Têm o pé liso, e a carne fica vermelho-alaranjada quando se corta.\nA amanita-pantera (Amanita pantherina) tem verrugas brancas no chapéu, um anel que não desliza e, na base, um bolbo com rebordo.",

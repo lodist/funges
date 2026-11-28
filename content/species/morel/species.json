@@ -31,7 +31,7 @@
       }
     },
     "it": {
-      "name": "Morchella",
+      "name": "Spugnola",
       "description": "Un fungo dal cappello a nido d'ape che spunta in primavera.",
       "howTo": "Cerca in aree disturbate, foreste bruciate e vicino ad alberi morti in primavera",
       "guide": {
@@ -45,7 +45,7 @@
       }
     },
     "fr": {
-      "name": "Morchella",
+      "name": "Morille",
       "description": "Un champignon au chapeau en nid d'abeilles, qui sort au printemps.",
       "howTo": "Cherchez dans les zones perturbées, les forêts brûlées et près des arbres morts au printemps",
       "guide": {
@@ -73,7 +73,7 @@
       }
     },
     "es": {
-      "name": "Morchella",
+      "name": "Colmenilla",
       "description": "Una seta con el sombrero como un panal, que sale en primavera.",
       "howTo": "Busca en áreas alteradas, bosques quemados y cerca de árboles muertos en primavera",
       "guide": {
@@ -87,7 +87,7 @@
       }
     },
     "pt": {
-      "name": "Morchella",
+      "name": "Morchela",
       "description": "Um cogumelo de chapéu em favo de mel, que aparece na primavera.",
       "howTo": "Procure em áreas perturbadas, florestas queimadas e perto de árvores mortas na primavera",
       "guide": {
