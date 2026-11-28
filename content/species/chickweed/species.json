@@ -60,15 +60,15 @@
     },
     "de": {
       "name": "Vogelmiere",
-      "description": "Eine niedrige Pflanze mit kleinen weissen Blüten und ovalen Blättern. Sie ist sehr nahrhaft.",
+      "description": "Eine niedrige, sehr nahrhafte Pflanze mit kleinen weissen Blüten und ovalen Blättern.",
       "howTo": "Häufig in Gärten, gestörten Gebieten und Wiesen während der Wachstumszeit",
       "guide": {
-        "identify": "Die Vogelmiere ist eine niedrige Pflanze, die sich am Boden ausbreitet. Ihre Stängel sind schwach, rund und saftig. Die Blätter sind kleine, spitze Ovale und stehen paarweise gegenüber. Die unteren sitzen auf kurzen Stielen. Am Stängel läuft eine einzelne Reihe feiner Haare entlang. An jedem Blattpaar wechselt sie die Seite. Die weissen Blüten sind sternförmig und haben fünf Blütenblätter. Jedes ist so tief gespalten, dass es aussieht, als wären es zehn. Es gibt zwei giftige Doppelgänger. Der Acker-Gauchheil hat vierkantige, kahle Stängel und ungestielte Blätter mit schwarzen Punkten auf der Unterseite. Seine Blüten sind orangerot oder blau. Wolfsmilch gibt aus einem abgebrochenen Stängel weissen Milchsaft ab. Die Vogelmiere tut das nie.",
-        "habitat": "Such in Gärten und Gemüsebeeten, an Ackerrändern und auf Hofplätzen. Sie mag offenen, nährstoffreichen, feuchten Boden, der oft bearbeitet wird, gern im Halbschatten. Sie ist eine der häufigsten Pflanzen Europas und kommt in den ganzen USA vor.",
-        "season": "Am besten wächst sie bei kühlem, feuchtem Wetter. Im Norden heisst das Frühling und Herbst. In milden Gegenden wie Südeuropa und dem Süden der USA wächst sie vom Herbst bis ins Frühjahr. Bei Sommerhitze und Trockenheit stirbt sie ab, bis der Herbstregen kommt.",
-        "picking": "Schneide oder kneif die oberen paar Zentimeter mit den Blättern ab. Die Pflanze wächst nach. Pflück nur, wo kein Unkrautvernichter gespritzt wurde. Halte dich von Strassen fern und von Stellen, an denen Hunde und Katzen unterwegs sind.",
-        "kitchen": "Wenn du dir sicher bist, kannst du Blätter, Stängel und Blüten roh oder kurz gegart essen. Sie schmecken mild und frisch, ein wenig wie junge Erbsen. Gib sie in Salate, auf Brote und in Pesto, oder rühr sie am Schluss in Suppen. Wasch sie gründlich.",
-        "keeps": "Vogelmiere welkt schnell. Bewahr sie im Beutel im Kühlschrank auf und iss sie innerhalb von ein bis zwei Tagen.",
+        "identify": "Die Vogelmiere wächst niedrig und breitet sich am Boden aus. Die Stängel sind schwach, rund und saftig, und die kleinen, spitz-ovalen Blätter stehen paarweise gegenüber, die unteren an kurzen Stielen. Den Stängel entlang läuft eine einzelne Reihe feiner Haare, die an jedem Blattpaar die Seite wechselt.\nDie weissen Blüten sind sternförmig, mit fünf Blütenblättern, die so tief gespalten sind, dass es aussieht, als wären es zehn.\nEs gibt zwei giftige Doppelgänger.\nDer Acker-Gauchheil hat vierkantige, kahle Stängel und ungestielte Blätter mit schwarzen Punkten auf der Unterseite. Seine Blüten sind orangerot oder blau.\nWolfsmilch-Arten geben aus einem abgebrochenen Stängel weissen Milchsaft ab, was die Vogelmiere nie tut.",
+        "habitat": "Such sie in Gärten und Gemüsebeeten, an Ackerrändern und rund um Bauernhöfe. Sie mag nährstoffreichen, feuchten Boden, der immer wieder aufgewühlt wird, oft im Halbschatten.\nSie gehört zu den häufigsten Pflanzen Europas und kommt in den ganzen USA vor.",
+        "season": "Am besten wächst sie bei kühlem, feuchtem Wetter, im Norden also im Frühling und im Herbst. In milden Gegenden wie Südeuropa und dem Süden der USA wächst sie vom Herbst bis ins Frühjahr.\nBei Sommerhitze und Trockenheit stirbt sie ab, bis der Herbstregen kommt.",
+        "picking": "Schneide oder kneif die oberen paar Zentimeter mit den Blättern ab. Die Pflanze wächst nach.\nPflück nur, wo kein Unkrautvernichter gespritzt wurde, abseits von Strassen und von Stellen, an denen Hunde und Katzen unterwegs sind.",
+        "kitchen": "Wenn du dir sicher bist, kannst du Blätter, Stängel und Blüten roh oder kurz gegart essen. Sie schmecken mild und frisch, ein wenig nach jungen Erbsen.\nWasch sie gründlich und gib sie dann in Salate, auf Brote und in Pesto, oder rühr sie zum Schluss in Suppen.",
+        "keeps": "Vogelmiere welkt schnell. Bewahr sie in einem Beutel im Kühlschrank auf und iss sie innerhalb von ein, zwei Tagen.",
         "source": "Bestimmung: UC Statewide IPM Program und Woodland Trust. Acker-Gauchheil: Landwirtschaftsministerium von Ontario. Saison: Woodland Trust und GBIF-Funddaten."
       }
     },
