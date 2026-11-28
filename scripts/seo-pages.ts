@@ -142,9 +142,10 @@ const escape = (text: string) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+// A line break in a text starts a new line, as on the app's sheet.
 const part = (title: string, text: string) =>
   text
-    ? `<section><h2>${escape(title)}</h2><p>${escape(text)}</p></section>`
+    ? `<section><h2>${escape(title)}</h2><p>${escape(text).replace(/\n/g, '<br />')}</p></section>`
     : '';
 
 /** Links to every species or crop page, A to Z: what lets a crawler reach
