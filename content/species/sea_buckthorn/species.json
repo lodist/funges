@@ -18,15 +18,15 @@
   "locales": {
     "en": {
       "name": "Sea Buckthorn",
-      "description": "Bright orange berries packed along thorny branches with silvery leaves. They are sour and rich in vitamin C.",
+      "description": "Sour, bright orange berries rich in vitamin C, packed along thorny branches with silvery leaves.",
       "howTo": "Look on coastal dunes and gravelly riverbanks from August to October. Wear gloves against the thorns and check the rules: picking is often forbidden in dune reserves",
       "guide": {
-        "identify": "Sea buckthorn is a thorny, much-branched shrub that forms thickets. Its narrow, willow-like leaves are covered in silvery scales, above all underneath. Male and female flowers grow on separate bushes, so only female bushes fruit. The berries are round and bright orange, 6 to 8 mm across. They sit packed tightly along the twigs on very short stalks. They are juicy and very sour and they burst at a touch. Rowan and firethorn also have orange berries. But they carry them in stalked bunches among green leaves.",
-        "habitat": "It needs full sun and open sand or gravel. Look on the coastal dunes of the North Sea, the Baltic and eastern England. It also grows on dry gravel banks and terraces of rivers in the Alps and their foothills. In southern Europe it is mostly a plant of mountain river gravels, in the Alps and the Pyrenees. It is also planted on embankments and roadsides.",
-        "season": "The berries ripen from August into October. They are most aromatic early in ripening. They hang on into winter, but overripe berries taste rancid.",
-        "picking": "Wild stands often grow in dune and riverside nature reserves, where picking is forbidden. Check the local rules first. Never cut branches from wild bushes. Wear gloves. Hold a bowl under the twig as you pick, because the berries burst. Leave plenty for wintering thrushes.",
-        "kitchen": "If you're certain of the identification, you can eat the berries raw. But they are very sour, slightly bitter and they stain. Most people cook them briefly with a little water and honey or sugar. Then they strain them for juice, syrup, jelly or purée. Apple or apricot softens the sharpness. The purée suits yoghurt, muesli, ice cream and soups.",
-        "keeps": "Fresh berries spoil quickly. Freeze them, or freeze the juice in portions. You can dry the pulp left after pressing for tea.",
+        "identify": "Sea buckthorn is a thorny, much-branched shrub that forms thickets. Its narrow, willow-like leaves are covered in silvery scales, above all underneath. Male and female flowers grow on separate bushes, so only the female bushes fruit.\nThe round, bright orange berries, 6 to 8 mm across, sit packed tightly along the twigs on very short stalks. They're juicy and very sour and burst at a touch.\nRowan and firethorn also have orange berries, but they carry them in stalked bunches among green leaves.",
+        "habitat": "It needs full sun and open sand or gravel. Look on the coastal dunes of the North Sea, the Baltic and eastern England. It also grows on the dry gravel banks and terraces of rivers in the Alps and their foothills.\nIn southern Europe it's mostly a plant of mountain river gravels, in the Alps and the Pyrenees. It's also planted on embankments and roadsides.",
+        "season": "The berries ripen from August into October and are at their most aromatic when they've only just ripened. They hang on into winter, but overripe berries taste rancid.",
+        "picking": "Wild stands often grow in dune and riverside nature reserves, where picking is forbidden, so check the local rules first.\nNever cut branches from wild bushes. Wear gloves and hold a bowl under the twig as you pick, because the berries burst. Leave plenty for wintering thrushes.",
+        "kitchen": "If you're certain of the identification, you can eat the berries raw, though they taste very sour and slightly bitter and they stain.\nMost people cook them briefly with a little water and honey or sugar, then strain them for juice, syrup, jelly or purée. Apple or apricot softens the sharpness. The purée suits yoghurt, muesli, ice cream and soups.",
+        "keeps": "Fresh berries spoil quickly, so freeze them or freeze the juice in portions. The pulp left after pressing can be dried for tea.",
         "source": "Identification and habitat: The Wildlife Trusts and the European Environment Agency (EUNIS). Season, cooking and keeping: Bundeszentrum für Ernährung (BZfE)."
       }
     },

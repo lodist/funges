@@ -18,14 +18,14 @@
   "locales": {
     "en": {
       "name": "Rocky Mountain King",
-      "description": "A stout porcino of the high mountains. It has a brick-red to red-brown cap, white pores and a thick pale stem with a net at the top.",
+      "description": "A stout porcino of the high mountains, with a brick-red to red-brown cap, white pores and a thick, pale stem netted at the top.",
       "howTo": "Look under spruce and fir high in the southern Rockies once the summer monsoon rains arrive, from July to September",
       "guide": {
-        "identify": "This is a big, stout porcino of the high Rockies. The cap is brick-red to reddish-brown and tacky when fresh. Young caps often have a whitish bloom. It is redder than the porcini (Boletus edulis) that also grow there. The pores are white and stuffed when young, then turn yellow and olive. They do not bruise. The thick, pale stem has a fine white net, at least near the top. The white flesh does not turn blue. Aspen boletes (Leccinum) have dark scales on the stem. Orange-capped ones have caused severe stomach poisonings in Colorado. Red or orange pores mean a toxic bolete.",
-        "habitat": "It grows mainly with Engelmann spruce and also with fir and Douglas fir. You find it from about 2,400 m up to the tree line. It grows in Colorado, New Mexico and the mountains of Arizona.",
-        "season": "It fruits from July to September, sometimes into October. It starts with the monsoon storms and moves upslope through the season. In dry summers it barely fruits.",
-        "picking": "Twist it out gently, since much of the stem is underground. Leave very maggoty ones. Each national forest sets its own rules. Some ask for a free permit and set daily limits.",
-        "kitchen": "Be certain of the identification first. On mature caps, remove the yellow, soft pores. They can taste bitter and turn slimy. Then cook it through like porcini, or dry it.",
+        "identify": "This big, stout porcino of the high Rockies has a brick-red to reddish-brown cap that's tacky when fresh and often has a whitish bloom when young. It's redder than the porcini (Boletus edulis) that also grow there.\nThe pores, which don't bruise, are white and stuffed when young and later turn yellow and olive. The thick, pale stem has a fine white net, at least near the top. The white flesh doesn't turn blue.\nAspen boletes (Leccinum) have dark scales on the stem. In Colorado, orange-capped ones have caused severe stomach poisonings.\nRed or orange pores mean a toxic bolete.",
+        "habitat": "It grows mainly with Engelmann spruce but also with fir and Douglas fir, from about 2,400 m up to the tree line. Look for it in Colorado, New Mexico and the mountains of Arizona.",
+        "season": "It fruits from July to September and sometimes into October, starting with the monsoon storms and moving upslope as the season goes on. In dry summers it barely fruits.",
+        "picking": "Twist it out gently, since much of the stem is underground. Leave very maggoty ones behind.\nEach national forest sets its own rules, with some asking for a free permit and setting daily limits.",
+        "kitchen": "Be certain of the identification first. On mature caps, remove the soft yellow pores, which can taste bitter and turn slimy, then cook it through like porcini or dry it.",
         "keeps": "Dry it in thin slices, or sauté it and freeze it.",
         "source": "Identification and habitat: Arora and Frank (2014), MushroomExpert and Forage Colorado. Season: GBIF records. Rules: US Forest Service."
       }

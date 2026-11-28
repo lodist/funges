@@ -18,15 +18,15 @@
   "locales": {
     "en": {
       "name": "St. George's Mushroom",
-      "description": "A firm white mushroom that smells of fresh flour. It appears in spring, around St George's Day.",
+      "description": "A firm white mushroom that smells of fresh flour and appears in spring, around St George's Day.",
       "howTo": "Found in grassy areas, meadows and along woodland edges in spring.",
       "guide": {
-        "identify": "St George's mushroom is stout and fleshy, white to cream. The cap is 5 to 15 cm across, often lumpy, with an inrolled edge. The gills are white, narrow and very crowded. The thick, solid stem has no ring and no sac at the base. The firm white flesh does not change colour. It smells strongly of fresh meal. The spore print is white. The deadly Inosperma erubescens has a pointed, streaky cap. It reddens where handled and gives a brown spore print. Entoloma sinuatum can smell mealy too. But its gills turn pink and its spore print is pink. White Amanitas such as the deadly Amanita verna are also out in spring. They have a ring and a sac at the base.",
-        "habitat": "It grows in grass, in pastures, mown verges, parks and woodland edges. You often find it by hawthorn, blackthorn and other hedgerow shrubs, mostly on lime-rich ground. It comes back to the same spots for years, often in rings. It grows across Europe and is much sought after in northern Spain and central Italy.",
-        "season": "It comes in spring, mainly in April and May. In the north and in the mountains it lasts into June. It is named after St George's Day, 23 April. A mild, wet spring brings it on.",
-        "picking": "Cut the stem at the base and leave the small ones. Take young, firm caps, as older ones are often full of maggots. Avoid busy verges. Check the local rules too, because some regions require a permit or set a daily limit.",
-        "kitchen": "Once you're sure of it, eat it cooked. Cooking takes away most of the mealy smell. The firm, mild flesh suits omelettes, scrambled eggs, risotto and cream sauces. Cut each one lengthways first to check for maggots.",
-        "keeps": "It keeps up to two days in the fridge, wrapped in paper. It freezes well after a quick sauté.",
+        "identify": "St George's mushroom is stout and fleshy, white to cream, with a cap 5 to 15 cm across that has an inrolled edge and is often lumpy. The gills are white, narrow and very crowded. The thick, solid stem has no ring and no sac at the base.\nThe firm white flesh doesn't change colour and smells strongly of fresh meal. The spore print is white.\nThe deadly Inosperma erubescens has a pointed, streaky cap, reddens where handled and gives a brown spore print.\nEntoloma sinuatum can smell mealy too, but its gills turn pink and it gives a pink spore print.\nWhite Amanitas such as the deadly Amanita verna are also out in spring, but they have a ring and a sac at the base.",
+        "habitat": "It grows in grass, in pastures, on mown verges, in parks and at woodland edges, often by hawthorn, blackthorn and other hedgerow shrubs and mostly on lime-rich ground. It comes back to the same spots for years, often in rings.\nIt grows across Europe and is much sought after in northern Spain and central Italy.",
+        "season": "Named after St George's Day, 23 April, it comes in spring, mainly in April and May. In the north and in the mountains it lasts into June. A mild, wet spring brings it on.",
+        "picking": "Cut the stem at the base and leave the small ones. Take young, firm caps, as older ones are often full of maggots. Avoid busy verges.\nCheck the local rules too, because some regions require a permit or set a daily limit.",
+        "kitchen": "Once you're sure of it, eat it cooked. Cooking takes away most of the mealy smell. The firm, mild flesh suits omelettes, scrambled eggs, risotto and cream sauces.\nFirst, though, cut each one lengthways to check for maggots.",
+        "keeps": "Wrapped in paper, it keeps up to two days in the fridge. After a quick sauté it freezes well.",
         "source": "Identification and habitat: First Nature. Look-alikes: First Nature and ANSES. Season: GBIF records."
       }
     },

@@ -21,12 +21,12 @@
       "description": "A mushroom with a brown cap and white gills, highly prized in Asian cooking.",
       "howTo": "Found growing on dead hardwood trees, especially oak and beech, in spring and autumn",
       "guide": {
-        "identify": "The cap is brown to dark reddish-brown and flattens with age. It often has whitish flecks near the edge and it cracks in dry weather. The gills are white to cream and bruise brown. The stem is tough, fibrous and often off-centre. The spore print is white. The deadly funeral bell (Galerina marginata) also grows on logs. It is smaller and honey-brown, with a ring on the stem and a rusty-brown spore print.",
-        "habitat": "Shiitake is native to East Asia, where it grows on dead broadleaf wood such as oak and Castanopsis. In Europe and North America it is grown on oak logs or sawdust blocks. It has been found outside cultivation only a few times, for example in the Netherlands. So a brown mushroom on a fallen log in the woods is almost certainly something else.",
-        "season": "Logs kept outdoors fruit in spring and autumn. A flush comes a few days after soaking rain in mild weather. Growers also force a flush by soaking a log in cold water.",
-        "picking": "Pick the caps while the edge is still curled under. Twist them off or cut the stem at the log. Pick only from logs you grow or have permission to pick from.",
-        "kitchen": "Make sure of the identification, then cook it thoroughly. Raw or lightly cooked shiitake can cause shiitake dermatitis. That is an itchy rash of whip-like streaks, about a day later. The stems are too tough to eat, but they flavour stock. Fry or simmer the caps with soy sauce, ginger and garlic. They have a deep, savoury taste.",
-        "keeps": "It keeps a few days in the fridge in a paper bag. It dries very well. Soak dried caps before use and keep the water as stock.",
+        "identify": "The cap is brown to dark reddish-brown and flattens with age. It often has whitish flecks near the edge and it cracks in dry weather.\nThe gills are white to cream and bruise brown, while the stem is tough, fibrous and often off-centre. The spore print is white.\nThe deadly funeral bell (Galerina marginata) also grows on logs, but it's smaller and honey-brown, with a ring on the stem and a rusty-brown spore print.",
+        "habitat": "Shiitake is native to East Asia, where it grows on dead broadleaf wood such as oak and Castanopsis. In Europe and North America it's grown on oak logs or sawdust blocks.\nIt has been found outside cultivation only a few times, for example in the Netherlands, so a brown mushroom on a fallen log in the woods is almost certainly something else.",
+        "season": "Logs kept outdoors fruit in spring and autumn, with a flush coming a few days after soaking rain in mild weather. Growers also force a flush by soaking a log in cold water.",
+        "picking": "Pick the caps while the edge is still curled under, twisting them off or cutting the stem at the log. Only pick from logs you grow or have permission to pick from.",
+        "kitchen": "Make sure of the identification, then cook it thoroughly. Raw or lightly cooked shiitake can cause shiitake dermatitis, an itchy rash of whip-like streaks that appears about a day later.\nThe stems are too tough to eat, but they flavour stock. Fry or simmer the caps with soy sauce, ginger and garlic. They have a deep, savoury taste.",
+        "keeps": "It keeps a few days in the fridge in a paper bag and dries very well. Soak dried caps before use and keep the water as stock.",
         "source": "Origin and distribution: Naturalis Biodiversity Center. Log growing: Cornell Cooperative Extension. Shiitake dermatitis: DermNet."
       }
     },
