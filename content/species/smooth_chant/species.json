@@ -32,15 +32,15 @@
     },
     "it": {
       "name": "Galletto Liscio",
-      "description": "Un galletto arancione con la parte di sotto quasi liscia al posto delle pieghe. Ha un forte profumo di albicocca.",
+      "description": "Un galletto arancione che sotto il cappello è quasi liscio, senza le solite pieghe, e ha un forte profumo di albicocca.",
       "howTo": "Cercalo nei querceti del sud-est americano durante l'estate umida, spesso in gruppi su terreno nudo",
       "guide": {
-        "identify": "Il galletto liscio è giallo arancio vivo o giallo tuorlo, largo da 2,5 a 8 cm. Prima è piatto, poi diventa un vaso poco profondo con il bordo ondulato. Lo riconosci da sotto. La parte inferiore è liscia o appena rugosa, senza vere lamelle. È più chiara del cappello, spesso rosata, e scende lungo il gambo. Il gambo si assottiglia verso la base. La carne è bianca e al taglio non cambia. Di solito ha un odore forte e dolce, di albicocca. Negli stessi querceti è comune il fungo dell'olivo americano (Omphalotus illudens). Ha lamelle vere, fitte e affilate e cresce a cespi stretti dal legno o da radici sepolte. Anche dentro è arancione.",
-        "habitat": "Vive in simbiosi con le querce e a volte con i carya (hickory). Cercalo nei boschi di latifoglie e nei boschi misti di querce e pini dell'est degli Stati Uniti, a est delle Montagne Rocciose. È più comune nel sud-est. Spesso spunta a gruppi su terra nuda o muschiosa, lungo i sentieri, sulle rive dei ruscelli e nelle scarpate delle strade.",
-        "season": "È un galletto estivo, da giugno a settembre, soprattutto da luglio. Esce poco dopo piogge calde e forti, con il tempo afoso.",
-        "picking": "Taglialo alla base, lascia i piccoli e prendi solo quello che mangerai. Le regole cambiano da stato a stato, da parco a parco e tra le foreste nazionali. Molti parchi statali vietano la raccolta, quindi informati prima di andare.",
-        "kitchen": "Quando l'hai riconosciuto con certezza, togli la terra con un pennello. Sotto è liscio e trattiene poca sabbia. Non mangiarlo mai crudo. Cuocilo bene, piano nel burro o in una salsa alla panna. È fruttato e delicato come gli altri galletti. Sta bene con uova, polenta, pasta, pollo e maiale.",
-        "keeps": "In frigo, in un sacchetto di carta, dura qualche giorno. Secco diventa duro. Per tenerlo più a lungo, saltalo nel burro e congelalo.",
+        "identify": "Il galletto liscio è giallo arancio vivo o giallo tuorlo e misura da 2,5 a 8 cm. All'inizio è piatto, poi diventa un vaso poco profondo dal bordo ondulato.\nLo distingui da sotto: la parte inferiore è liscia o appena rugosa, senza vere lamelle, più chiara del cappello, spesso rosata, e scende lungo il gambo.\nIl gambo si assottiglia verso la base, la carne è bianca e al taglio non cambia colore, e di solito ha un profumo forte e dolce di albicocca.\nNegli stessi querceti è comune il fungo dell'olivo americano (Omphalotus illudens), che ha vere lamelle, fitte e affilate, cresce a cespi stretti dal legno o da radici sepolte ed è arancione anche dentro.",
+        "habitat": "Vive in simbiosi con le querce e a volte con gli hickory. Cercalo nei boschi di latifoglie e in quelli misti di querce e pini dell'est degli Stati Uniti, a est delle Montagne Rocciose, e soprattutto nel sud-est, dove è più comune.\nSpesso spunta in gruppi su terra nuda o muschiosa, lungo i sentieri, sulle rive dei ruscelli e nelle scarpate delle strade.",
+        "season": "È un galletto estivo, che esce da giugno a settembre, soprattutto da luglio in poi, poco dopo piogge calde e abbondanti con il tempo afoso.",
+        "picking": "Taglialo alla base, lascia i piccoli e prendi solo quello che mangerai.\nLe regole cambiano a seconda dello stato, del parco e della foresta nazionale, e molti parchi statali vietano la raccolta, quindi informati prima di partire.",
+        "kitchen": "Quando sei sicuro di averlo riconosciuto, togli la terra con un pennello: la parte di sotto è liscia e trattiene poca sabbia.\nNon mangiarlo mai crudo. Cuocilo bene, lentamente nel burro o in una salsa alla panna. Ha un sapore fruttato e delicato come gli altri galletti e sta bene con uova, polenta, pasta, pollo e maiale.",
+        "keeps": "In frigo, in un sacchetto di carta, dura qualche giorno. Seccato diventa duro, quindi per tenerlo più a lungo saltalo nel burro e congelalo.",
         "source": "Identificazione e habitat: MushroomExpert.com e University of Florida IFAS Extension. Stagione: dati GBIF."
       }
     },

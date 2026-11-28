@@ -32,15 +32,15 @@
     },
     "it": {
       "name": "Porcino Estivo",
-      "description": "Il primo porcino della stagione. Il cappello è marrone chiaro e finemente screpolato. Il gambo è reticolato da cima a fondo.",
+      "description": "Il primo porcino della stagione, con il cappello marrone chiaro finemente screpolato e il gambo reticolato da cima a fondo.",
       "howTo": "Cercalo sotto querce e faggi da fine primavera, molto prima degli altri porcini",
       "guide": {
-        "identify": "Il porcino estivo, detto anche reticolato, ha il cappello opaco, asciutto e vellutato, da nocciola chiaro a marrone medio. Con il tempo secco il cappello si screpola in un fine reticolo. Non è mai untuoso e il bordo non è più chiaro del centro. Il segno più sicuro è il reticolo in rilievo che scende lungo il gambo quasi fino alla base. I pori sono bianchi, poi giallo oliva, e non cambiano colore. La carne è bianca e più tenera di quella del porcino. Il porcino malefico (Rubroboletus satanas) e il Rubroboletus legaliae crescono negli stessi querceti. Però hanno pori rossi e carne che vira al blu. Il porcino amaro (Tylopilus felleus) ha pori rosa e un reticolo scuro.",
-        "habitat": "Cresce con querce e castagni. Lo trovi anche con faggi, tigli e betulle. Cercalo ai margini del bosco, nei parchi e sui versanti al sole, dalla pianura fino a circa 1.000 m. È comune nell'Europa centrale e meridionale, soprattutto nel sud-ovest della Francia e in Portogallo. In Gran Bretagna è raro.",
-        "season": "È il primo porcino dell'anno. Comincia a maggio in basso e a giugno in montagna. La stagione buona va da luglio a inizio settembre, dopo le piogge calde. Dura fino ai primi freddi d'autunno.",
-        "picking": "Taglialo o staccalo ruotandolo e lascia i piccoli. Con il caldo molti sono bacati. Tagliali a metà sul posto e lascia nel bosco quelli con i vermi. In molte regioni italiane e spagnole serve il tesserino.",
-        "kitchen": "Per molti cuochi è il porcino più buono. È dolce, sa di nocciola ed è profumato. È ottimo da seccare, nei sughi e con le uova. Quando l'hai riconosciuto con certezza, togli le parti bacate e cuocilo bene.",
-        "keeps": "Di tutti i porcini è quello che si conserva peggio. Cuocilo o seccalo il giorno stesso.",
+        "identify": "Il porcino estivo ha il cappello opaco, asciutto e vellutato, da nocciola chiaro a marrone medio, che con il tempo secco si screpola in un fine reticolo. Non è mai untuoso e il bordo non è più chiaro del centro.\nIl segno più chiaro è il reticolo in rilievo che scende lungo il gambo quasi fino alla base. I pori sono bianchi, poi giallo oliva, e non cambiano colore, mentre la carne è bianca e più tenera di quella degli altri porcini.\nIl porcino malefico (Rubroboletus satanas) e il Rubroboletus legaliae crescono negli stessi querceti, ma hanno i pori rossi e la carne che vira al blu.\nIl porcino amaro (Tylopilus felleus) ha i pori rosa e un reticolo scuro.",
+        "habitat": "Cresce con querce e castagni, ma anche con faggi, tigli e betulle. Cercalo ai margini del bosco, nei parchi e sui versanti soleggiati, dalla pianura fino a circa 1.000 m.\nÈ comune nell'Europa centrale e meridionale, soprattutto nel sud-ovest della Francia e in Portogallo, mentre in Gran Bretagna è raro.",
+        "season": "È il primo porcino dell'anno: comincia a maggio in pianura e a giugno in montagna. La stagione principale va da luglio a inizio settembre, dopo le piogge calde, e dura fino ai primi freddi d'autunno.",
+        "picking": "Taglialo o staccalo ruotandolo e lascia i piccoli. Con il caldo molti sono bacati, quindi tagliali a metà sul posto e lascia nel bosco quelli con le larve.\nIn molte regioni italiane e spagnole serve il tesserino.",
+        "kitchen": "Per molti cuochi è il porcino migliore: dolce, profumato e con un sapore di nocciola, è ottimo da seccare, nei sughi e con le uova. Quando l'hai riconosciuto con certezza, togli le parti bacate e cuocilo bene.",
+        "keeps": "Di tutti i porcini è quello che si conserva peggio, quindi cuocilo o seccalo in giornata.",
         "source": "Identificazione, habitat e stagione: Regione Piemonte e First Nature; dati GBIF. Cucina: Regione Piemonte."
       }
     },

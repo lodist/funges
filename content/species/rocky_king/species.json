@@ -32,15 +32,15 @@
     },
     "it": {
       "name": "Porcino delle Rocciose",
-      "description": "Un porcino tozzo d'alta montagna. Ha il cappello da rosso mattone a bruno rossastro, i pori bianchi e un gambo grosso e chiaro, con il reticolo in alto.",
+      "description": "Un porcino tozzo d'alta montagna, con il cappello tra il rosso mattone e il bruno rossastro, i pori bianchi e un gambo grosso e chiaro, reticolato in alto.",
       "howTo": "Cercalo sotto abeti rossi e abeti bianchi in alta quota nelle Montagne Rocciose meridionali, quando arrivano le piogge monsoniche estive, da luglio a settembre",
       "guide": {
-        "identify": "È un porcino grande e tozzo delle alte Montagne Rocciose. Il cappello va dal rosso mattone al bruno-rossastro e da fresco è appiccicoso. Da giovane ha spesso una pruina biancastra. È più rosso dei porcini (Boletus edulis) che crescono anche lì. I pori da giovani sono bianchi e chiusi, poi diventano gialli e verde oliva. Al tocco non cambiano colore. Il gambo è grosso e chiaro, con un fine reticolo bianco almeno nella parte alta. La carne è bianca e non vira al blu. I porcinelli dei pioppi tremuli (Leccinum) hanno squamette scure sul gambo. In Colorado quelli con il cappello arancione hanno causato gravi intossicazioni gastrointestinali. Pori rossi o arancioni indicano un boleto tossico.",
-        "habitat": "Cresce soprattutto con l'abete rosso di Engelmann. Lo trovi anche con abeti e abeti di Douglas. Lo trovi da circa 2.400 m fino al limite degli alberi. Cresce in Colorado, nel New Mexico e sulle montagne dell'Arizona.",
-        "season": "Esce da luglio a settembre, a volte fino a ottobre. Comincia con i temporali del monsone e con il passare della stagione sale di quota. Nelle estati secche esce pochissimo.",
-        "picking": "Staccalo ruotandolo con delicatezza, perché buona parte del gambo è sottoterra. Lascia quelli molto bacati. Ogni foresta nazionale ha le sue regole. Alcune chiedono un permesso gratuito e fissano limiti giornalieri.",
-        "kitchen": "Prima riconoscilo con certezza. Sui cappelli maturi togli i pori gialli e molli. Possono essere amari e diventare viscidi. Poi cuocilo bene come il porcino, oppure seccalo.",
-        "keeps": "Seccalo a fette sottili, oppure saltalo in padella e congelalo.",
+        "identify": "È un porcino grande e tozzo delle alte Montagne Rocciose. Il cappello va dal rosso mattone al bruno rossastro, è appiccicoso da fresco e da giovane ha spesso una pruina biancastra. È più rosso dei porcini (Boletus edulis) che crescono negli stessi posti.\nI pori sono bianchi e chiusi da giovani, poi diventano gialli e verde oliva, e toccati non cambiano colore. Il gambo è grosso e chiaro, con un fine reticolo bianco almeno nella parte alta, e la carne bianca non diventa blu.\nI porcinelli dei pioppi tremuli (Leccinum) hanno squamette scure sul gambo, e in Colorado quelli con il cappello arancione hanno causato gravi intossicazioni gastrointestinali.\nPori rossi o arancioni indicano un boleto tossico.",
+        "habitat": "Cresce soprattutto con l'abete rosso di Engelmann, ma anche con gli abeti e con la douglasia, da circa 2.400 m fino al limite del bosco. Lo trovi in Colorado, nel New Mexico e sulle montagne dell'Arizona.",
+        "season": "Esce da luglio a settembre, a volte fino a ottobre. Comincia con i temporali del monsone e col passare della stagione sale di quota, mentre nelle estati secche ne nascono pochissimi.",
+        "picking": "Staccalo ruotandolo con delicatezza, perché buona parte del gambo è sottoterra, e lascia dove sono quelli molto bacati.\nOgni foresta nazionale ha le sue regole, e alcune chiedono un permesso gratuito e fissano limiti giornalieri.",
+        "kitchen": "Prima assicurati di averlo riconosciuto bene. Sui cappelli maturi togli i pori gialli e molli, che possono essere amari e diventare viscidi, poi cuocilo bene come un porcino o fallo seccare.",
+        "keeps": "Fallo seccare a fette sottili, oppure saltalo in padella e congelalo.",
         "source": "Identificazione e habitat: Arora e Frank (2014), MushroomExpert e Forage Colorado. Stagione: dati GBIF. Regole: US Forest Service."
       }
     },
