@@ -635,7 +635,7 @@
       }
     },
     "blueberry": {
-      "name": "Wild Blueberry",
+      "name": "Bilberry",
       "scientificName": "Vaccinium myrtillus",
       "identificationRank": "species",
       "empiricalTaxonKeys": [],
@@ -1463,7 +1463,7 @@
       }
     },
     "st_george": {
-      "name": "St. George's Mushroom",
+      "name": "St George's Mushroom",
       "scientificName": "Calocybe gambosa",
       "identificationRank": "species",
       "empiricalTaxonKeys": [8936224],

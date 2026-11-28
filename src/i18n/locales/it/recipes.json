@@ -43,7 +43,7 @@
   },
   "species": {
     "amaranth": "Amaranto",
-    "black_chant": "Trombetta dei Morti",
+    "black_chant": "Trombetta dei morti",
     "chant": "Galletti",
     "chickweed": "Centocchio",
     "sorrel": "Acetosa",
@@ -51,17 +51,17 @@
     "chestnut": "Castagna",
     "mushroom": "Porcino",
     "nettle": "Ortica",
-    "parasol": "Mazza di Tamburo",
+    "parasol": "Mazza di tamburo",
     "masterwort": "Imperatoria",
-    "morel": "Morchella",
+    "morel": "Spugnola",
     "st_george": "Prugnolo",
     "walnut": "Noce",
-    "lingonb": "Mirtillo Rosso",
+    "lingonb": "Mirtillo rosso",
     "garlic": "Aglio",
-    "garlic_wild": "Aglio Selvatico",
-    "artichoke": "Carciofo Selvatico",
-    "asparagus": "Asparago Selvatico",
-    "strawberry": "Fragola di Bosco",
+    "garlic_wild": "Aglio selvatico",
+    "artichoke": "Carciofo selvatico",
+    "asparagus": "Asparago selvatico",
+    "strawberry": "Fragola selvatica",
     "saffron_milk_cap": "Sanguinello",
     "hedgehog_mushroom": "Steccherino dorato",
     "shaggy_mane": "Coprino chiomato",
@@ -79,15 +79,15 @@
     "sea_buckthorn": "Olivello spinoso",
     "chicken-of-the-woods": "Poliporo sulfureo",
     "oyster-mushroom": "Pleurotus ostreatus",
-    "elderflower": "Fiori di Sambuco",
+    "elderflower": "Fiori di sambuco",
     "elderberry": "Sambuco",
     "blackberry": "More",
-    "blueberry": "Mirtillo Selvatico",
+    "blueberry": "Mirtillo selvatico",
     "hazelnut": "Nocciola",
     "wild-mint": "Mente selvatiche",
-    "violets": "Viola Mammola",
-    "plantain": "Piantaggine Comune",
-    "daisy": "Margherita Comune"
+    "violets": "Viola mammola",
+    "plantain": "Piantaggine comune",
+    "daisy": "Pratolina"
   },
   "tags": {
     "vegetarian": "Vegetariano",
@@ -114,7 +114,7 @@
   },
   "list_of_recipes": {
     "amaranth-wild-greens-patties": {
-      "title": "Frittelle di Amaranto e Erbe Selvatiche",
+      "title": "Frittelle di amaranto ed erbe selvatiche",
       "ingredients": [
         "½ tazza di semi di amaranto",
         "1 tazza d'acqua",
@@ -162,7 +162,7 @@
       "safetyNotes": []
     },
     "black-chanterelle-cream-sauce": {
-      "title": "Salsa Cremosa di Trombetta dei Morti",
+      "title": "Salsa cremosa di trombetta dei morti",
       "ingredients": [
         "100 g di trombette dei morti (fresche o 30 g secche)",
         "1 piccola scalogna, tritata finemente",
@@ -221,7 +221,7 @@
       ]
     },
     "chanterelle-herb-tart": {
-      "title": "Tarte di Finferli e Erbe",
+      "title": "Tarte di finferli ed erbe",
       "ingredients": [
         "200 g di finferli freschi",
         "1 piccolo porro, affettato sottile",
@@ -280,7 +280,7 @@
       ]
     },
     "chickweed-sorrel-salad-with-walnut-vinaigrette": {
-      "title": "Insalata di Centocchio e Acetosa con Vinaigrette alle Noci",
+      "title": "Insalata di centocchio e acetosa con vinaigrette alle noci",
       "ingredients": [
         "2 manciate di foglie fresche di centocchio",
         "1 manciata di foglie di acetosa, tritate",
@@ -329,7 +329,7 @@
       "safetyNotes": []
     },
     "chestnut-mushroom-soup": {
-      "title": "Zuppa di Castagne e Funghi",
+      "title": "Zuppa di castagne e funghi",
       "ingredients": [
         "200 g di castagne arrostite (sbucciate)",
         "150 g di funghi selvatici (porcini o trombette dei morti ideali)",
@@ -394,7 +394,7 @@
       ]
     },
     "dandelion-flower-syrup": {
-      "title": "Sciroppo di Fiori di Tarassaco",
+      "title": "Sciroppo di fiori di tarassaco",
       "ingredients": [
         "100 fiori di tarassaco (solo i petali gialli)",
         "500 ml d'acqua",
@@ -445,7 +445,7 @@
       "safetyNotes": []
     },
     "nettle-soup": {
-      "title": "Zuppa di Ortiche",
+      "title": "Zuppa di ortiche",
       "ingredients": [
         "1 cipolla media, tritata",
         "1 spicchio d'aglio, tritato",
@@ -507,7 +507,7 @@
       ]
     },
     "parasol-mushroom-schnitzel": {
-      "title": "Cotoletta di Mazza di Tamburo",
+      "title": "Cotoletta di mazza di tamburo",
       "ingredients": [
         "2–4 grandi cappelli di mazza di tamburo",
         "1 uovo",
@@ -559,7 +559,7 @@
       ]
     },
     "masterwort-infused-honey-glaze": {
-      "title": "Glassa di Miele alla Radice di Imperatoria",
+      "title": "Glassa di miele alla radice di imperatoria",
       "ingredients": [
         "1 cucchiaino di radice di imperatoria essiccata o 2 cucchiaini fresca, grattugiata",
         "150 ml di miele",
@@ -605,7 +605,7 @@
       "safetyNotes": []
     },
     "morel-chestnut-stuffing": {
-      "title": "Ripieno di Spugnole e Castagne",
+      "title": "Ripieno di spugnole e castagne",
       "ingredients": [
         "100 g di spugnole (fresche o reidratate)",
         "150 g di castagne arrosto, tritate",
@@ -664,7 +664,7 @@
       ]
     },
     "nettle-potato-frittata": {
-      "title": "Frittata di Ortiche e Patate",
+      "title": "Frittata di ortiche e patate",
       "ingredients": [
         "1 tazza di ortiche sbollentate",
         "2 patate medie, tagliate a fettine sottili",
@@ -719,7 +719,7 @@
       ]
     },
     "st-george-s-mushroom-spring-frittata": {
-      "title": "Frittata Primaverile con Prugnoli e Ortiche",
+      "title": "Frittata primaverile con prugnoli e ortiche",
       "ingredients": [
         "150 g di prugnoli (Calocybe gambosa), affettati",
         "1 cipolla piccola, tritata",
@@ -778,7 +778,7 @@
       ]
     },
     "walnut-lingonberry-wild-tapenade": {
-      "title": "Tapenade Selvatica di Noci e Lingonberry",
+      "title": "Tapenade selvatica di noci e mirtilli rossi",
       "ingredients": [
         "100 g di noci",
         "2 cucchiai di marmellata di lingonberry o lingonberry freschi",
@@ -821,7 +821,7 @@
       "safetyNotes": []
     },
     "wild-artichoke-lemon-pasta": {
-      "title": "Pasta con Carciofi Selvatici e Limone",
+      "title": "Pasta con carciofi selvatici e limone",
       "ingredients": [
         "2–3 cuori di carciofi selvatici, puliti e affettati",
         "2 spicchi d'aglio, a fettine sottili",
@@ -870,7 +870,7 @@
       "safetyNotes": []
     },
     "wild-asparagus-dandelion-stir-fry": {
-      "title": "Saltato di Asparagi Selvatici e Tarassaco",
+      "title": "Saltato di asparagi selvatici e tarassaco",
       "ingredients": [
         "200 g di asparagi selvatici, puliti",
         "1 manciata di foglie giovani di tarassaco, lavate e tritate",
@@ -919,7 +919,7 @@
       "safetyNotes": []
     },
     "wild-garlic-pesto": {
-      "title": "Pesto di Aglio Selvatico e Noci",
+      "title": "Pesto di aglio orsino e noci",
       "ingredients": [
         "50 g di foglie di aglio selvatico",
         "30 g di noci o pinoli",
@@ -972,7 +972,7 @@
       "safetyNotes": []
     },
     "wild-strawberry-sorrel-cooler": {
-      "title": "Bibita Fresca di Fragoline di Bosco e Acetosa",
+      "title": "Bibita fresca di fragoline di bosco e acetosa",
       "ingredients": [
         "1 manciata di fragoline di bosco",
         "6 foglie di acetosa, spezzettate",
