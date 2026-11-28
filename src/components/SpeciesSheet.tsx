@@ -356,7 +356,10 @@ function GuidePart({ title, text }: { title: string; text: string | null }) {
   return (
     <section className='flex flex-col gap-2'>
       <h2 className='text-base font-semibold text-foreground'>{title}</h2>
-      <p className='leading-relaxed text-foreground'>{text}</p>
+      {/* A line break in the text starts a new line (one thought per line). */}
+      <p className='whitespace-pre-line leading-relaxed text-foreground'>
+        {text}
+      </p>
     </section>
   );
 }
