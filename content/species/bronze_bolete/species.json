@@ -74,14 +74,14 @@
     },
     "es": {
       "name": "Boleto Bronceado",
-      "description": "Un boleto de sombrero bronce oscuro, casi negro. Tiene el pie claro con red y la carne blanca y firme.",
+      "description": "Un boletus de sombrero entre bronce oscuro y casi negro, pie claro con redecilla y carne blanca y firme.",
       "howTo": "Búscalo en laderas cálidas de baja altitud bajo robles y castaños, más tarde que el boleto de verano",
       "guide": {
-        "identify": "Es el más oscuro de los boletus del grupo edulis. El sombrero va de castaño oscuro a casi negro, a menudo con manchas color bronce. Se mantiene seco y finamente aterciopelado, incluso con humedad. Los poros son blancos, luego de amarillos a oliva, y no azulean. El pie es pardo claro, con una redecilla parda fina, más densa arriba. La carne es blanca y muy firme. No cambia de color al cortarla. El boleto de verano es más claro y su redecilla baja más por el pie. En sus robledales salen otros dos boletos. Son el boleto de Satanás (Rubroboletus satanas) y el boleto de Le Gal (Rubroboletus legaliae). Los dos tienen poros rojos y carne que azulea.",
-        "habitat": "Le gustan las laderas cálidas y soleadas con robles, castaños y hayas, sobre todo entre 200 y 1000 m. Es común en todo el Mediterráneo. En Italia lo encuentras a lo largo de los Apeninos y en las islas. En Gran Bretaña y Alemania es raro.",
-        "season": "Puede salir desde julio, después de las tormentas de verano. Su temporada fuerte es septiembre y octubre, más tarde que el boleto de verano. En el sur sigue hasta noviembre. Sale cuando, tras una racha de calor, llega una lluvia que empapa y la tierra se enfría.",
-        "picking": "Córtalo o sácalo girándolo. Deja crecer los jóvenes. En Alemania es raro y está especialmente protegido, así que allí no lo cojas. En Italia y España hay permisos regionales y límites diarios.",
-        "kitchen": "Es el más firme de los boletus del grupo edulis. Tiene un sabor a frutos secos que se intensifica al secarlo. Cuando lo tengas identificado con certeza, trátalo como el boleto comestible. Cepíllalo, mira si tiene gusanos y cocínalo bien.",
+        "identify": "Es el más oscuro de los boletus del grupo edulis. El sombrero va de castaño oscuro a casi negro, a menudo con manchas color bronce, y se mantiene seco y finamente aterciopelado incluso cuando está mojado.\nLos poros son blancos y luego de amarillos a oliváceos, y no azulean. El pie, pardo claro, tiene una redecilla parda y fina, más densa en lo alto, y la carne, blanca y muy firme, no cambia de color al cortarla.\nEl boleto de verano es más claro y su redecilla baja más por el pie.\nEn sus mismos robledales salen el boleto de Satanás (Rubroboletus satanas) y el boleto de Le Gal (Rubroboletus legaliae), los dos con poros rojos y carne que azulea.",
+        "habitat": "Le gustan las laderas cálidas y soleadas con robles, castaños y hayas, sobre todo entre 200 y 1000 m.\nEs común en todo el Mediterráneo, y en Italia lo encuentras a lo largo de los Apeninos y en las islas. En Gran Bretaña y Alemania es raro.",
+        "season": "Puede salir desde julio, después de las tormentas de verano, pero su temporada fuerte es septiembre y octubre, más tarde que la del boleto de verano. En el sur sigue hasta noviembre.\nSale cuando, tras una racha de calor, llega una lluvia que empapa y la tierra se enfría.",
+        "picking": "Córtalo o sácalo girándolo, y deja crecer los jóvenes.\nEn Alemania es raro y está especialmente protegido, así que allí no lo cojas. En Italia y España hay permisos regionales y límites diarios.",
+        "kitchen": "Es el más firme de los boletus del grupo edulis y tiene un sabor a frutos secos que se intensifica al secarlo.\nCuando lo tengas identificado con certeza, trátalo como a los demás boletus: cepíllalo, mira si tiene gusanos y cocínalo bien.",
         "keeps": "En láminas se seca y se congela muy bien.",
         "source": "Identificación, hábitat y temporada: Regione Piemonte y First Nature; registros de GBIF. Protección: BArtSchV (Alemania). Cocina: Regione Piemonte."
       }
