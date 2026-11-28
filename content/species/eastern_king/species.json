@@ -88,15 +88,15 @@
     },
     "pt": {
       "name": "Boleto Rei do Leste",
-      "description": "Os porcini dos carvalhais do leste dos EUA. O chapéu vai de castanho-claro a castanho-lilás e os poros são brancos e ficam amarelos. Nunca azula ao toque.",
+      "description": "O porcini dos carvalhais do leste dos EUA, de chapéu castanho-claro a castanho-lilás e poros brancos que amarelecem. Nunca azula ao toque.",
       "howTo": "Procure sob carvalhos, faias e nogueiras-americanas nas florestas caducifólias do leste, a partir de junho, poucos dias depois de uma chuva quente de verão",
       "guide": {
-        "identify": "É um pequeno grupo de boletos reis do leste da América do Norte. O Boletus variipes tem o chapéu seco e aveludado, castanho-claro a castanho-acinzentado, que greta muitas vezes. O Boletus separans tem o chapéu castanho-lilás a vermelho-fígado, que desbota para castanho-amarelado. Também tem lilás no pé. Os dois têm poros brancos quando novos, que depois amarelecem. Os dois têm no pé uma rede bem marcada, branca a acastanhada. A carne é branca e não muda de cor. Os Tylopilus amargos têm poros que ficam cor-de-rosa. Um exemplo é o Tylopilus plumbeoviolaceus, cinzento-violeta. Poros vermelhos ou cor de laranja (Neoboletus subvelutipes) indicam um boleto tóxico. Poros e carne que azulam (Boletus sensibilis, Boletus huronensis) também.",
-        "habitat": "Cresce a leste das Rochosas, com carvalhos e também com faias e outras folhosas. É mais comum desde Nova Iorque e os Grandes Lagos, passando pela Pensilvânia e pelos Apalaches, até à Geórgia e aos montes Ozark. O Boletus nobilis e o Boletus atkinsonii pertencem ao mesmo grupo.",
+        "identify": "Trata-se de um pequeno grupo de boletos-reis do leste. O Boletus variipes tem o chapéu seco e aveludado, castanho-claro a castanho-acinzentado, que greta muitas vezes. O do Boletus separans é castanho-lilás a vermelho-fígado e desbota para castanho-amarelado, e esta espécie tem também tons lilás no pé.\nOs dois têm os poros brancos quando novos, que depois amarelecem, uma rede bem marcada no pé, branca a acastanhada, e a carne branca, que não muda de cor.\nOs Tylopilus amargos têm poros que ficam cor-de-rosa, como o Tylopilus plumbeoviolaceus, cinzento-violeta.\nPoros vermelhos ou cor de laranja, como os do Neoboletus subvelutipes, indicam um boleto tóxico.\nO mesmo acontece com poros e carne que azulam, como no Boletus sensibilis e no Boletus huronensis.",
+        "habitat": "Cresce a leste das Montanhas Rochosas, com carvalhos e também com faias e outras folhosas, e é mais comum desde Nova Iorque e os Grandes Lagos até à Geórgia e aos montes Ozark, passando pela Pensilvânia e pelos Apalaches.\nO Boletus nobilis e o Boletus atkinsonii também pertencem a este grupo.",
         "season": "Sai de junho a setembro, sobretudo em julho e agosto. Procure-o depois de chuvas de verão quentes e abundantes.",
-        "picking": "Corte-o ou torça-o para o tirar e abra-o logo ali. Os reis de verão têm muitas vezes bicho. Algumas florestas nacionais pedem uma licença gratuita e fixam limites diários. Os parques têm regras próprias, muitas vezes mais apertadas.",
-        "kitchen": "Confirme bem a identificação e depois cozinhe-o bem, como o boleto comestível. Salteie-o ou junte-o a massas, sopas e estufados. Também o pode secar, para um sabor mais intenso. Use só exemplares firmes e frescos.",
-        "keeps": "Seca muito bem em fatias finas. Fresco, use-o em um ou dois dias.",
+        "picking": "Corte-o ou rode-o até se soltar e fatie-o logo ali, porque os reis de verão têm muitas vezes bicho.\nAlgumas florestas nacionais pedem uma licença gratuita e fixam limites diários, e os parques têm regras próprias, muitas vezes mais apertadas.",
+        "kitchen": "Tenha a certeza da identificação e depois cozinhe-o bem, como qualquer porcini. Salteie-o ou junte-o a massas, sopas e estufados, ou seque-o para ter um sabor mais intenso. Use só exemplares firmes e frescos.",
+        "keeps": "Em fatias finas seca muito bem. Fresco, use-o num ou dois dias.",
         "source": "Identificação e habitat: MushroomExpert (Michael Kuo). Época: registos do GBIF e do iNaturalist. Regras: Serviço Florestal dos EUA."
       }
     }
