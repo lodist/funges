@@ -60,15 +60,15 @@
     },
     "de": {
       "name": "Rocky-Mountains-Steinpilz",
-      "description": "Ein kräftiger Steinpilz aus dem Hochgebirge. Er hat einen ziegelroten bis rotbraunen Hut, weisse Poren und einen dicken, hellen Stiel, der oben genetzt ist.",
+      "description": "Ein kräftiger Steinpilz des Hochgebirges mit ziegelrotem bis rotbraunem Hut, weissen Poren und dickem, hellem Stiel, der oben genetzt ist.",
       "howTo": "Suche unter Fichten und Tannen in den Hochlagen der südlichen Rocky Mountains, sobald der Sommermonsun Regen bringt, von Juli bis September",
       "guide": {
-        "identify": "Das ist ein grosser, gedrungener Steinpilz der hohen Rocky Mountains. Sein Hut ist ziegelrot bis rotbraun und frisch etwas klebrig. Junge Hüte sind oft weisslich bereift. Er ist röter als der Steinpilz (Boletus edulis), der dort ebenfalls wächst. Die Poren sind jung weiss und wie ausgestopft, dann werden sie gelb und oliv. Auf Druck verfärben sie sich nicht. Der dicke, helle Stiel trägt ein feines weisses Netz, zumindest im oberen Teil. Das weisse Fleisch läuft nicht blau an. Espen-Rotkappen (Leccinum) haben dunkle Schüppchen am Stiel. Rotkappen mit orangem Hut haben in Colorado schwere Magen-Darm-Vergiftungen ausgelöst. Rote oder orange Poren zeigen einen giftigen Röhrling.",
-        "habitat": "Er wächst vor allem bei Engelmann-Fichte, auch bei Tanne und Douglasie. Du findest ihn ab etwa 2400 m bis zur Waldgrenze. Er wächst in Colorado, New Mexico und in den Bergen Arizonas.",
-        "season": "Er fruchtet von Juli bis September, manchmal bis in den Oktober. Los geht es mit den Monsungewittern, und im Lauf der Saison steigt er höher hinauf. In trockenen Sommern fruchtet er kaum.",
-        "picking": "Dreh ihn vorsichtig heraus, denn ein grosser Teil des Stiels steckt im Boden. Lass stark madige stehen. Jeder National Forest hat eigene Regeln. Manche verlangen eine kostenlose Genehmigung und setzen Tagesgrenzen.",
-        "kitchen": "Bestimme ihn zuerst sicher. Entferne bei älteren Hüten die gelben, weichen Poren. Sie können bitter schmecken und schleimig werden. Dann gare ihn gut durch wie einen Steinpilz, oder trockne ihn.",
-        "keeps": "Trockne ihn in dünnen Scheiben, oder brate ihn an und friere ihn ein.",
+        "identify": "Dieser grosse, gedrungene Steinpilz der hohen Rocky Mountains hat einen ziegelroten bis rotbraunen Hut, der frisch etwas klebrig und jung oft weisslich bereift ist. Er ist röter als der Gemeine Steinpilz (Boletus edulis), der dort ebenfalls wächst.\nDie Poren, die sich auf Druck nicht verfärben, sind jung weiss und wie ausgestopft und werden später gelb und oliv. Der dicke, helle Stiel trägt zumindest oben ein feines weisses Netz. Das weisse Fleisch läuft nicht blau an.\nEspen-Rotkappen (Leccinum) haben dunkle Schüppchen am Stiel, und in Colorado haben solche mit orangefarbenem Hut schwere Magen-Darm-Vergiftungen ausgelöst.\nHat ein Röhrling rote oder orange Poren, ist er giftig.",
+        "habitat": "Er wächst vor allem bei Engelmann-Fichten, aber auch bei Tannen und Douglasien, von etwa 2400 m bis zur Baumgrenze. Such ihn in Colorado, New Mexico und in den Bergen Arizonas.",
+        "season": "Er erscheint von Juli bis September, manchmal bis in den Oktober. Los geht es mit den Monsungewittern, und im Lauf der Saison wandert er immer weiter den Hang hinauf. In trockenen Sommern fruchtet er kaum.",
+        "picking": "Dreh ihn vorsichtig heraus, denn ein grosser Teil des Stiels steckt im Boden, und lass stark madige stehen.\nJeder National Forest hat seine eigenen Regeln, und manche verlangen eine kostenlose Genehmigung und legen Tageshöchstmengen fest.",
+        "kitchen": "Bestimme ihn zuerst sicher. Bei älteren Hüten entfernst du die weichen gelben Poren, die bitter schmecken und schleimig werden können, und dann garst du ihn gut durch wie einen Steinpilz oder trocknest ihn.",
+        "keeps": "Trockne ihn in dünnen Scheiben, oder brat ihn an und frier ihn ein.",
         "source": "Bestimmung und Standort: Arora und Frank (2014), MushroomExpert und Forage Colorado. Saison: GBIF-Funddaten. Regeln: US Forest Service."
       }
     },

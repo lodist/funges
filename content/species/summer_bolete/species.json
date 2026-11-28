@@ -60,15 +60,15 @@
     },
     "de": {
       "name": "Sommersteinpilz",
-      "description": "Der früheste Steinpilz. Sein hellbrauner Hut ist fein rissig, und der Stiel ist von oben bis unten genetzt.",
+      "description": "Der früheste Steinpilz, mit fein rissigem, hellbraunem Hut und einem Stiel, der von oben bis unten genetzt ist.",
       "howTo": "Suche unter Eichen und Buchen ab dem späten Frühjahr, lange vor den anderen Steinpilzen",
       "guide": {
-        "identify": "Der Sommer-Steinpilz hat einen matten, trockenen, samtigen Hut, hell haselnussbraun bis mittelbraun. Bei Trockenheit reisst der Hut fein netzartig auf. Er ist nie fettig, und sein Rand ist nicht heller als die Mitte. Sein deutlichstes Merkmal ist ein erhabenes Netz, das fast bis zum Stielgrund reicht. Die Poren sind weiss, dann gelboliv, und verfärben sich nicht. Das weisse Fleisch ist weicher als beim Steinpilz. Der Satansröhrling (Rubroboletus satanas) und Rubroboletus legaliae wachsen in denselben Eichenwäldern. Sie haben aber rote Poren und Fleisch, das blau anläuft. Der Gallenröhrling (Tylopilus felleus) hat rosa Poren und ein dunkles Netz.",
-        "habitat": "Er wächst bei Eiche und Edelkastanie, auch bei Buche, Linde und Birke. Such an Waldrändern, in Parks und an sonnigen Hängen, vom Tiefland bis etwa 1000 m. In Mittel- und Südeuropa ist er häufig, besonders in Südwestfrankreich und Portugal. In Grossbritannien ist er selten.",
-        "season": "Er ist der erste Steinpilz des Jahres. Im Tiefland geht es im Mai los, im Gebirge im Juni. Die Hauptsaison ist von Juli bis Anfang September, nach warmem Regen. Er hält sich bis zur ersten Herbstkälte.",
-        "picking": "Schneide oder dreh ihn heraus und lass die kleinen stehen. Bei Hitze sind viele madig. Halbiere sie gleich vor Ort und lass befallene im Wald. In vielen Regionen Italiens und Spaniens brauchst du eine Genehmigung.",
-        "kitchen": "Viele Köche halten ihn für den besten Steinpilz. Er schmeckt süsslich und nussig und duftet. Er eignet sich zum Trocknen, für Sossen und für Eiergerichte. Wenn du ihn sicher bestimmt hast, schneide madige Stellen weg und gare ihn gut durch.",
-        "keeps": "Von allen Steinpilzen hält er sich am schlechtesten. Gare oder trockne ihn noch am Tag, an dem du ihn sammelst.",
+        "identify": "Der Sommersteinpilz hat einen matten, trockenen, samtigen Hut, hell haselnussbraun bis mittelbraun, der bei Trockenheit fein netzartig aufreisst. Fettig ist er nie, und sein Rand ist nicht heller als die Mitte.\nSein deutlichstes Merkmal ist ein erhabenes Netz, das sich fast bis zum Grund über den Stiel zieht. Die Poren, erst weiss und später gelboliv, verfärben sich nicht. Das weisse Fleisch ist weicher als beim Gemeinen Steinpilz.\nDer Satans-Röhrling (Rubroboletus satanas) und Le Gals Purpur-Röhrling (Rubroboletus legaliae) wachsen in denselben Eichenwäldern, haben aber rote Poren und Fleisch, das blau anläuft.\nDer Gallen-Röhrling (Tylopilus felleus) hat rosa Poren und ein dunkles Netz.",
+        "habitat": "Er wächst bei Eiche und Edelkastanie, aber auch bei Buche, Linde und Birke. Such an Waldrändern, in Parks und an sonnigen Hängen, vom Tiefland bis auf etwa 1000 m.\nIn Mittel- und Südeuropa ist er häufig, besonders in Südwestfrankreich und Portugal, in Grossbritannien dagegen selten.",
+        "season": "Er ist der erste Steinpilz des Jahres und erscheint ab Mai in tiefen Lagen und ab Juni im Gebirge. Die Hauptsaison reicht von Juli bis Anfang September, nach warmem Regen, doch man findet ihn noch bis zur ersten Herbstkälte.",
+        "picking": "Schneide oder dreh ihn heraus und lass die kleinen stehen. Bei Hitze sind viele madig, also halbiere sie gleich an Ort und Stelle und lass befallene im Wald.\nIn vielen Regionen Italiens und Spaniens brauchst du eine Genehmigung.",
+        "kitchen": "Viele Köche halten ihn für den feinsten Steinpilz. Er ist süss, nussig und aromatisch und eignet sich zum Trocknen, für Saucen und für Eiergerichte.\nWenn du ihn sicher bestimmt hast, schneide madige Stellen weg und gare ihn gut durch.",
+        "keeps": "Von allen Steinpilzen hält er sich am schlechtesten, also gare oder trockne ihn noch am Tag des Sammelns.",
         "source": "Bestimmung, Standort und Saison: Regione Piemonte und First Nature; GBIF-Funddaten. Küche: Regione Piemonte."
       }
     },

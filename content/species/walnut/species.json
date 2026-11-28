@@ -60,15 +60,15 @@
     },
     "de": {
       "name": "Walnuss",
-      "description": "Grosse, runde Nüsse mit harter Schale und einem aromatischen, öligen Kern.",
+      "description": "Grosse, runde Nüsse mit harter Schale und vollem, öligem Geschmack.",
       "howTo": "Suche Walnussbäume in Parks, Gärten und Waldrändern im Herbst",
       "guide": {
-        "identify": "Der Walnussbaum ist ein grosser Baum. Seine Rinde ist glatt und olivbraun und wird im Alter grau und rissig. Die Blätter haben fünf bis neun ganzrandige, ovale Fiederblättchen. Zerrieben riechen sie nach Möbelpolitur. Die Nuss steckt in einer dicken, glatten grünen Hülle, die beim Reifen dunkel wird und aufplatzt. Die Schwarznuss im Osten der USA hat mehr Fiederblättchen, und die sind schmaler und gesägt. Ihre runde Hülle platzt nicht auf. Darin steckt eine sehr harte, gefurchte Schale.",
-        "habitat": "Die Walnuss stammt aus dem Gebiet von Südosteuropa bis Südwestchina. In ganz Europa wurde sie gepflanzt und ist in Hecken, an Feldrändern, Flussufern und in jungen Wäldern verwildert. Meist wächst sie in tiefen Lagen auf tiefgründigem, fruchtbarem Boden. In den USA stehen die Plantagen vor allem in Kalifornien. In den Wäldern im Osten ist die Schwarznuss die wilde Art.",
-        "season": "Walnüsse kommen im September und Oktober, wenn die Hüllen aufplatzen und die Nüsse fallen. Grüne Walnüsse zum Einlegen oder für Nusslikör pflückt man Ende Juni oder Anfang Juli. Dann lässt sich noch glatt ein Spiess durch sie stechen.",
-        "picking": "Sammle heruntergefallene Nüsse alle ein bis zwei Tage, bevor Schimmel und Insekten sie verderben. Trag Handschuhe, denn die Hülle färbt die Haut tagelang braun. Entferne die Hüllen bald. Die meisten Walnussbäume gehören jemandem, also frag vorher.",
-        "kitchen": "Wenn du dir beim Baum sicher bist, iss frische Walnüsse und zieh vorher die bittere Haut ab. Oder trockne sie für Brot, Kuchen, Salate und Sossen. Wirf schimmelige, verschrumpelte oder ranzige Kerne weg. Walnüsse lösen häufig Nussallergien aus.",
-        "keeps": "Trockne sie in der Schale an einem luftigen, schattigen Ort, bis die Trennwand zwischen den Hälften knackend bricht. Getrocknete Nüsse halten sich im Kühlschrank bis zu einem Jahr.",
+        "identify": "Der Walnussbaum wird gross und hat eine glatte, olivbraune Rinde, die im Alter grau und rissig wird. Seine Blätter haben fünf bis neun ganzrandige, ovale Fiederblättchen und riechen zerrieben nach Möbelpolitur. Die Nuss steckt in einer dicken, glatten grünen Hülle, die bei der Reife dunkel wird und aufplatzt.\nDie Schwarznuss im Osten der USA hat mehr Fiederblättchen, die schmaler und gezähnt sind. Ihre runde Hülle platzt nicht auf und umschliesst eine sehr harte, gefurchte Schale.",
+        "habitat": "Die Walnuss ist von Südosteuropa bis Südwestchina heimisch. In ganz Europa wurde sie gepflanzt und ist in Hecken, an Feldrändern, an Flussufern und in jungen Wäldern verwildert. Meist wächst sie in niedrigen Lagen auf tiefgründigem, fruchtbarem Boden.\nIn den USA liegen die Plantagen vor allem in Kalifornien, die wilde Art der Wälder im Osten ist dagegen die Schwarznuss.",
+        "season": "Walnüsse gibt es im September und Oktober, wenn die Hüllen aufplatzen und die Nüsse fallen. Grüne Walnüsse zum Einlegen oder für Likör pflückt man Ende Juni oder Anfang Juli, solange ein Spiess noch glatt durch sie hindurchgeht.",
+        "picking": "Sammle heruntergefallene Nüsse alle ein, zwei Tage auf, bevor Schimmel und Insekten sie verderben, und entferne die Hüllen bald. Trag dabei Handschuhe, denn die Hülle färbt die Haut tagelang braun.\nDie meisten Walnussbäume gehören jemandem, also frag vorher.",
+        "kitchen": "Wenn du dir beim Baum sicher bist, iss frische Walnüsse, nachdem du die bittere Haut abgezogen hast, oder trockne sie für Brot, Kuchen, Salate und Saucen.\nWirf schimmelige, verschrumpelte oder ranzige Kerne weg. Walnüsse sind ein häufiger Auslöser von Nussallergien.",
+        "keeps": "Trockne sie in der Schale an einem luftigen, schattigen Ort, bis die Trennwand zwischen den Hälften knackend bricht. Getrocknet halten sie sich im Kühlschrank bis zu einem Jahr.",
         "source": "Bestimmung und Verbreitung: Woodland Trust. Ernte und Lagern: Oregon State University und Kansas State University Extension."
       }
     },
