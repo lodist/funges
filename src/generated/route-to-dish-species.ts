@@ -61,7 +61,12 @@ export const GENERATED_ROUTE_TO_DISH_SPECIES_CONFIG = {
     ],
   },
   blueberry: {
-    scorePropertyAliases: ['blueberry', 'blueberry_score', 'Wild Blueberry'],
+    scorePropertyAliases: [
+      'blueberry',
+      'blueberry_score',
+      'Wild Blueberry',
+      'Bilberry',
+    ],
   },
   strawberry: {
     scorePropertyAliases: [

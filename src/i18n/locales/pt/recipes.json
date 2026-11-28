@@ -12,7 +12,7 @@
   "instructions": "Instruções",
   "tips": "Dicas",
   "warnings": "Avisos",
-  "description": "Receitas para o que você coleta, da torta de cantarelos ao xarope de dente-de-leão, com os cogumelos e plantas que cada uma pede.",
+  "description": "Receitas para o que apanha, da tarte de cantarelos ao xarope de dente-de-leão, com os cogumelos e as plantas que cada uma pede.",
   "search": {
     "placeholder": "Buscar receitas, ingredientes ou tags",
     "no_results": "Nenhuma receita encontrada",
@@ -20,12 +20,12 @@
   },
   "view_recipe": "Ver receita",
   "routePanel": {
-    "title": "Receitas proximas",
-    "subtitle": "Pratos que você pode colher aqui, o mais fácil primeiro.",
-    "loading": "Verificando ingredientes proximos...",
-    "empty": "Ainda nao ha receitas prontas para rota nesta area. Tente mover o mapa ou usar sua localizacao.",
-    "stopsEstimated_one": "{{count}} parada · ~{{distance}} km",
-    "stopsEstimated_other": "{{count}} paradas · ~{{distance}} km",
+    "title": "Receitas próximas",
+    "subtitle": "Pratos que pode apanhar aqui, os mais fáceis primeiro.",
+    "loading": "A verificar ingredientes próximos...",
+    "empty": "Ainda não há receitas com rota nesta zona. Experimente mover o mapa ou usar a sua localização.",
+    "stopsEstimated_one": "{{count}} paragem · ~{{distance}} km",
+    "stopsEstimated_other": "{{count}} paragens · ~{{distance}} km",
     "missingSpecies": "falta {{species}}",
     "drawRoute": "Traçar rota",
     "openInMaps": "Abrir no Google Maps",
@@ -36,7 +36,7 @@
     "routingPending": "A procurar trilhos...",
     "routingUnavailable": "Sem trilhos disponíveis - a mostrar linhas retas.",
     "drivingSummary": "{{distance}} km de carro · {{duration}}",
-    "coverageFull_one": "O ingrediente cresce perto",
+    "coverageFull_one": "O ingrediente cresce por perto",
     "coverageFull_other": "Os {{count}} ingredientes por perto",
     "coveragePartial": "{{covered}} de {{count}} ingredientes por perto",
     "openInMapsShort": "Google Maps"
@@ -49,12 +49,12 @@
     "sorrel": "Azedinha",
     "dandelion": "Dente-de-leão",
     "chestnut": "Castanha",
-    "mushroom": "Boleto comestível",
+    "mushroom": "Boleto-comestível",
     "nettle": "Urtiga",
     "parasol": "Guarda-sol",
     "masterwort": "Imperatória",
     "morel": "Morchela",
-    "st_george": "Cogumelo-de-São-Jorge",
+    "st_george": "Cogumelo-de-são-jorge",
     "walnut": "Noz",
     "lingonb": "Mirtilo-vermelho",
     "garlic": "Alho",
@@ -69,7 +69,7 @@
     "matsutake": "Matsutake",
     "lions_mane": "Juba-de-leão",
     "hen_of_the_woods": "Maitake",
-    "ramps": "Alho-porro-selvagem",
+    "ramps": "Alho-selvagem-americano",
     "fiddleheads": "Feto-de-avestruz",
     "cloudberry": "Amora-ártica",
     "huckleberry": "Huckleberry",
@@ -114,7 +114,7 @@
   },
   "list_of_recipes": {
     "amaranth-wild-greens-patties": {
-      "title": "Bolinhos de Amaranto e Verduras Selvagens",
+      "title": "Bolinhos de amaranto e verduras selvagens",
       "ingredients": [
         "½ xícara de sementes de amaranto",
         "1 xícara de água",
@@ -162,7 +162,7 @@
       "safetyNotes": []
     },
     "black-chanterelle-cream-sauce": {
-      "title": "Molho Cremoso de Trombeta dos Mortos",
+      "title": "Molho cremoso de trombeta-da-morte",
       "ingredients": [
         "100 g de trombetas dos mortos (frescas ou 30 g secas)",
         "1 chalota pequena, bem picada",
@@ -221,7 +221,7 @@
       ]
     },
     "chanterelle-herb-tart": {
-      "title": "Torta de Cantharellus e Ervas",
+      "title": "Tarte de cantarelos e ervas",
       "ingredients": [
         "200 g de cantharellus frescos",
         "1 alho-francês pequeno, fatiado fino",
@@ -280,7 +280,7 @@
       ]
     },
     "chickweed-sorrel-salad-with-walnut-vinaigrette": {
-      "title": "Salada de Morugem e Azedinha com Vinagrete de Nozes",
+      "title": "Salada de morugem e azedinha com vinagrete de nozes",
       "ingredients": [
         "2 punhados de folhas frescas de morugem",
         "1 punhado de folhas de azedinha, picadas",
@@ -329,7 +329,7 @@
       "safetyNotes": []
     },
     "chestnut-mushroom-soup": {
-      "title": "Sopa de Castanhas e Cogumelos",
+      "title": "Sopa de castanhas e cogumelos",
       "ingredients": [
         "200 g de castanhas assadas (descascadas)",
         "150 g de cogumelos selvagens (porcini ou trombeta dos mortos são ideais)",
@@ -394,7 +394,7 @@
       ]
     },
     "dandelion-flower-syrup": {
-      "title": "Xarope de Flores de Dente-de-leão",
+      "title": "Xarope de flores de dente-de-leão",
       "ingredients": [
         "100 flores de dente-de-leão (apenas as pétalas amarelas)",
         "500 ml de água",
@@ -445,7 +445,7 @@
       "safetyNotes": []
     },
     "nettle-soup": {
-      "title": "Sopa de Urtiga",
+      "title": "Sopa de urtiga",
       "ingredients": [
         "1 cebola média, picada",
         "1 dente de alho, picado",
@@ -505,7 +505,7 @@
       "safetyNotes": ["Use luvas ao manusear urtigas frescas."]
     },
     "parasol-mushroom-schnitzel": {
-      "title": "Schnitzel de Cogumelo Guarda-sol",
+      "title": "Schnitzel de guarda-sol",
       "ingredients": [
         "2–4 grandes chapéus de cogumelo guarda-sol",
         "1 ovo",
@@ -557,7 +557,7 @@
       ]
     },
     "masterwort-infused-honey-glaze": {
-      "title": "Glacê de Mel com Raiz de Imperatória",
+      "title": "Glacê de mel com raiz de imperatória",
       "ingredients": [
         "1 colher de chá de raiz de imperatória seca ou 2 colheres de chá fresca, ralada",
         "150 ml de mel",
@@ -603,7 +603,7 @@
       "safetyNotes": []
     },
     "morel-chestnut-stuffing": {
-      "title": "Recheio de Morchela e Castanhas",
+      "title": "Recheio de morchelas e castanhas",
       "ingredients": [
         "100 g de morchelas (frescas ou reidratadas)",
         "150 g de castanhas assadas, picadas",
@@ -662,7 +662,7 @@
       ]
     },
     "nettle-potato-frittata": {
-      "title": "Fritada de Urtiga e Batata",
+      "title": "Fritada de urtiga e batata",
       "ingredients": [
         "1 xícara de urtigas escaldadas",
         "2 batatas médias, cortadas em fatias finas",
@@ -715,7 +715,7 @@
       "safetyNotes": ["Use luvas ao manusear urtigas frescas."]
     },
     "st-george-s-mushroom-spring-frittata": {
-      "title": "Fritada de Primavera com Cogumelo de São Jorge e Urtiga",
+      "title": "Fritada de primavera com cogumelo-de-são-jorge e urtiga",
       "ingredients": [
         "150 g de cogumelos de São Jorge (Calocybe gambosa), fatiados",
         "1 cebola pequena, picada",
@@ -774,7 +774,7 @@
       ]
     },
     "walnut-lingonberry-wild-tapenade": {
-      "title": "Tapenade Selvagem de Nozes e Mirtilo-vermelho",
+      "title": "Tapenade selvagem de nozes e mirtilo-vermelho",
       "ingredients": [
         "100 g de nozes",
         "2 colheres de sopa de geleia de mirtilo-vermelho ou mirtilos-vermelhos frescos",
@@ -817,7 +817,7 @@
       "safetyNotes": []
     },
     "wild-artichoke-lemon-pasta": {
-      "title": "Massa com Alcachofras Selvagens e Limão",
+      "title": "Massa com alcachofras-silvestres e limão",
       "ingredients": [
         "2–3 corações de alcachofra-selvagem, limpos e fatiados",
         "2 dentes de alho, em fatias finas",
@@ -866,7 +866,7 @@
       "safetyNotes": []
     },
     "wild-asparagus-dandelion-stir-fry": {
-      "title": "Salteado de Aspargos Selvagens e Dente-de-leão",
+      "title": "Salteado de espargos-silvestres e dente-de-leão",
       "ingredients": [
         "200 g de aspargos selvagens, limpos",
         "1 punhado de folhas jovens de dente-de-leão, lavadas e picadas",
@@ -915,7 +915,7 @@
       "safetyNotes": []
     },
     "wild-garlic-pesto": {
-      "title": "Pesto de Alho-selvagem e Nozes",
+      "title": "Pesto de alho-selvagem e nozes",
       "ingredients": [
         "50 g de folhas de alho-selvagem",
         "30 g de nozes ou pinhões",
@@ -968,7 +968,7 @@
       "safetyNotes": []
     },
     "wild-strawberry-sorrel-cooler": {
-      "title": "Bebida Refrescante de Morangos-silvestres e Azedinha",
+      "title": "Bebida refrescante de morangos-silvestres e azedinha",
       "ingredients": [
         "1 punhado de morangos-silvestres",
         "6 folhas de azedinha, rasgadas",
@@ -1459,7 +1459,7 @@
       ]
     },
     "pickled-ramps": {
-      "title": "Alho-porro-selvagem em vinagre à moda dos Apalaches",
+      "title": "Alho-selvagem-americano em vinagre à moda dos Apalaches",
       "ingredients": [
         "Cerca de 200 g de alho-porro-selvagem (ramps) com os bolbos, umas 40 plantas, comprado ou apanhado aos poucos em colónias grandes",
         "150 ml de vinagre de sidra",
