@@ -60,15 +60,15 @@
     },
     "de": {
       "name": "Igel-Stachelbart",
-      "description": "Ein weisser, zotteliger Schopf aus langen, herabhängenden Stacheln an Laubbäumen. Gebraten erinnert er an Krabbenfleisch.",
+      "description": "Ein weisser, zotteliger Schopf aus langen, herabhängenden Stacheln an Laubbäumen. Gegart schmeckt er ein bisschen wie Krabbenfleisch.",
       "howTo": "Suche an verletzten oder toten Eichen, Buchen und Ahornen vom Spätsommer bis in den Herbst, oft hoch am Stamm. In Europa ist er selten und vielerorts geschützt: lass ihn stehen",
       "guide": {
-        "identify": "Der Igel-Stachelbart ist ein einzelner, weisser, rundlicher Klumpen von 8 bis 24 cm. Er hat keinen Hut und keine Lamellen. Weiche, 1 bis 5 cm lange Stacheln hängen wie Eiszapfen herab. Im Alter wird er gelb. Das Fleisch ist weiss und weich und verfärbt sich beim Anschneiden nicht. Das Sporenpulver ist weiss. Seine Verwandten, der Ästige Stachelbart (Hericium coralloides) und Hericium americanum, sind verzweigt und haben kürzere Stacheln.",
-        "habitat": "Er wächst aus Wunden lebender Laubbäume und an toten Stämmen. Meist ist das Eiche, aber auch Buche und Ahorn, und oft sitzt er hoch oben. In den USA findest du ihn im ganzen Land, im Osten häufiger. In Europa ist er selten und wächst an alten Buchen und Eichen in alten Wäldern.",
-        "season": "Such vom Spätsommer bis in den Spätherbst, nach Regen. In warmen Gegenden wie Kalifornien wächst er auch den Winter über. Oft kommt er am selben Baum wieder.",
-        "picking": "In Europa lässt du ihn stehen. Er ist selten und in mehreren Ländern gesetzlich geschützt, darunter Grossbritannien, Polen, Ungarn, Kroatien, Slowenien und Schweden. Mach ein Foto und melde den Fund. In den USA schneidest du frische, weisse Exemplare mit dem Messer am Grund ab. In National Forests und Parks brauchst du vielleicht eine Genehmigung, oder das Sammeln ist verboten. Prüf die Regeln vor Ort.",
-        "kitchen": "Wenn du dir sicher bist, gare ihn. Schneide ihn in Scheiben und brate ihn ohne Fett, bis das Wasser verdampft ist. Dann bräunst du ihn in Butter. Der milde, süssliche Geschmack und die faserige Textur erinnern viele an Krebsfleisch. Gelb gewordene Exemplare schmecken säuerlich.",
-        "keeps": "In einer Papiertüte hält er sich ein paar Tage im Kühlschrank. Einfrieren kannst du ihn, wenn er gegart ist.",
+        "identify": "Der Igel-Stachelbart ist ein einzelner, weisser, rundlicher Fruchtkörper von 8 bis 24 cm, der im Alter gelb wird. Hut und Lamellen hat er keine, stattdessen hängen weiche, 1 bis 5 cm lange Stacheln wie Eiszapfen von ihm herab.\nDas Fleisch ist weiss und weich und verfärbt sich im Schnitt nicht. Das Sporenpulver ist weiss.\nSeine Verwandten, der Ästige Stachelbart (Hericium coralloides) und Hericium americanum, sind verzweigt und haben kürzere Stacheln.",
+        "habitat": "Er wächst aus Wunden lebender Laubbäume und an toten Stämmen, oft weit oben. Meist ist der Baum eine Eiche, es kann aber auch eine Buche oder ein Ahorn sein.\nIn den USA findest du ihn im ganzen Land, im Osten häufiger. In Europa ist er selten und wächst an alten Buchen und Eichen in uralten Wäldern.",
+        "season": "Such ihn vom Spätsommer bis in den Spätherbst, nach Regen. Oft kommt er am selben Baum wieder, und in warmen Gegenden wie Kalifornien wächst er auch den Winter über.",
+        "picking": "In Europa lässt du ihn stehen. Er ist selten und in mehreren Ländern gesetzlich geschützt, darunter Grossbritannien, Polen, Ungarn, Kroatien, Slowenien und Schweden. Fotografiere ihn und melde den Fund.\nIn den USA schneidest du frische, weisse Exemplare mit dem Messer am Grund ab. In National Forests und Parks brauchst du womöglich eine Genehmigung, oder das Sammeln ist verboten, also informier dich über die Regeln vor Ort.",
+        "kitchen": "Wenn du dir sicher bist, gare ihn: Schneide ihn in Scheiben, brate ihn ohne Fett, bis das Wasser verdampft ist, und bräune ihn dann in Butter. Sein milder, süsslicher Geschmack und die faserige Struktur werden oft mit Krabbenfleisch verglichen. Vergilbte Fruchtkörper schmecken sauer.",
+        "keeps": "In einer Papiertüte hält er sich ein paar Tage im Kühlschrank. Zum Einfrieren gare ihn vorher.",
         "source": "Bestimmung und Saison: MushroomExpert.com und Wild Food UK. Schutzstatus: Rote Liste der IUCN und britischer Wildlife and Countryside Act 1981."
       }
     },
