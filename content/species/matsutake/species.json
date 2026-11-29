@@ -99,6 +99,20 @@
         "keeps": "Embrulhe-o em papel, guarde-o no frigorífico e use-o em poucos dias, antes que o cheiro se perca.",
         "source": "Identificação: UBC Beaty Biodiversity Museum e MushroomExpert.com. Sósias: relatórios de intoxicações da North American Mycological Association. Estado de conservação: Lista Vermelha da UICN. Regras de apanha: Serviço Florestal dos EUA. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Matsutake",
+      "description": "Jędrny, biało-brązowy grzyb o korzennym zapachu, trochę przypominającym cynamon. W Japonii ceniony ponad wszystkie inne.",
+      "howTo": "W krajach nordyckich szukaj go od sierpnia w suchych, piaszczystych borach sosnowych, a na zachodzie USA od września do listopada pod drzewami iglastymi i Notholithocarpus densiflorus. Nigdy nie grab ściółki. W Szwecji i Norwegii, gdzie zagraża mu wyrąb lasów, a nie zbieranie, jest na czerwonej liście. W lasach państwowych USA potrzebne jest pozwolenie",
+      "guide": {
+        "identify": "Matsutake to jędrny, ciężki grzyb. Kapelusz ma 6–20 cm średnicy i jest biały z brązowymi włókienkami i łuskami, choć w Europie i Azji bywa bardziej brązowy. U młodych okazów brzeg kapelusza jest podwinięty.\nBlaszki są gęste, białe do kremowych i przyrośnięte do trzonu. Gruba, biała osłona zostawia odstający pierścień, a poniżej niego trzon okrywają brązowe łuski. Pełny trzon zwęża się ku dołowi i nie ma bulwy ani pochwy, workowatej czy kubeczkowatej.\nZapach jest mocny i korzenny, jak cynamon z nutą brudnych skarpetek. Bez tego zapachu to nie jest matsutake, ale sam zapach niczego jeszcze nie dowodzi.\nMuchomor Amanita smithiana też jest biały, podobnie jak śmiertelnie trujące muchomory: w Europie muchomor jadowity (Amanita virosa), na wschodzie Ameryki Północnej A. bisporigera, a na zachodzie A. ocreata.\nWszystkie mają u samej nasady bulwę, pochwę albo brodawkowate pierścienie, do tego postrzępiony albo zwisający jak spódniczka pierścień, i nie pachną korzennie. Niszczą nerki albo wątrobę.",
+        "habitat": "Współżyje z drzewami na ubogiej, przepuszczalnej glebie. W Europie znajdziesz go głównie w Finlandii, Szwecji i Norwegii, w suchych borach sosnowych pełnych porostów, na piasku albo żwirze.\nNa zachodzie Ameryki Północnej rośnie pod sosnami, daglezjami, choinami, jodłami i Notholithocarpus densiflorus, często na glebach piaszczystych albo pumeksowych. Na wschodzie szukaj go pod sosną Banksa, sosną żywiczną i choiną kanadyjską, na północy i w Appalachach.",
+        "season": "W krajach nordyckich pojawia się od sierpnia do października, po późnoletnich deszczach, gdy noce robią się chłodne. W Ameryce Północnej sezon trwa od września do listopada, a na wybrzeżu Pacyfiku ciągnie się do grudnia.",
+        "picking": "Delikatnie poruszaj nim na boki, aż wyjdzie z ziemi, a potem zasyp dołek i przykryj go z powrotem mchem i igliwiem. Nigdy nie grab ani nie kop, bo to niszczy grzybnię i przyszłe zbiory.\nNa Czerwonej liście IUCN matsutake ma status gatunku narażonego w skali świata, a w Szwecji i Norwegii figuruje na czerwonych listach. Zagraża mu tam utrata starych borów sosnowych, a nie zbieranie.\nAmerykańskie lasy państwowe same ustalają pozwolenia i limity na matsutake, więc zapytaj w miejscowym biurze leśnym (ranger district).",
+        "kitchen": "Poczekaj, aż będziesz mieć pewność co do gatunku, a potem przetrzyj go do czysta i przytnij nasadę trzonu, ale go nie myj. Nigdy nie jedz go na surowo.\nPrzyrządzaj go delikatnie i krótko, żeby zachował aromat: pokrojony w plastry i grillowany, z ryżem albo w klarownym bulionie. Jest jędrny i sprężysty, o korzennym, sosnowym zapachu.",
+        "keeps": "Zawiń go w papier, trzymaj w lodówce i zużyj w ciągu kilku dni, zanim zapach wywietrzeje.",
+        "source": "Rozpoznawanie: UBC Beaty Biodiversity Museum i MushroomExpert.com. Gatunki podobne: raporty o zatruciach North American Mycological Association. Status: Czerwona lista IUCN. Zasady zbioru: US Forest Service. Sezon: dane z GBIF."
+      }
     }
   },
   "identification": {

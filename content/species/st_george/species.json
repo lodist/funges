@@ -99,6 +99,20 @@
         "keeps": "Embrulhado em papel, aguenta até dois dias no frigorífico. Depois de salteado uns minutos, congela bem.",
         "source": "Identificação e habitat: First Nature. Espécies parecidas: First Nature e ANSES. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Gęśnica wiosenna",
+      "description": "Jędrny biały grzyb pachnący świeżą mąką, który pojawia się wiosną, około dnia św. Jerzego.",
+      "howTo": "Rośnie wiosną w miejscach trawiastych, na łąkach i na skrajach lasów.",
+      "guide": {
+        "identify": "Gęśnica wiosenna jest krępa i mięsista, biała do kremowej, a jej kapelusz o średnicy 5–15 cm ma podwinięty brzeg i często jest guzowaty. Blaszki są białe, wąskie i bardzo gęste. Gruby, pełny trzon nie ma pierścienia ani pochwy u nasady.\nJędrny biały miąższ nie zmienia barwy i mocno pachnie świeżą mąką. Wysyp zarodników jest biały.\nŚmiertelnie trujący strzępiak ceglasty (Inosperma erubescens) ma spiczasty, prążkowany kapelusz, czerwienieje w miejscach dotyku i daje brązowy wysyp zarodników.\nDzwonkówka trująca (Entoloma sinuatum) też może pachnieć mąką, ale jej blaszki różowieją, a wysyp zarodników jest różowy.\nWiosną rosną też białe muchomory, na przykład śmiertelnie trujący muchomor wiosenny (Amanita verna), ale mają one pierścień i pochwę u nasady trzonu.",
+        "habitat": "Rośnie w trawie, na pastwiskach, na koszonych poboczach, w parkach i na skrajach lasów, często przy głogach, tarninach i innych krzewach z żywopłotów, przeważnie na glebie wapiennej. Latami wraca w te same miejsca, często w czarcich kręgach.\nWystępuje w całej Europie, a w północnej Hiszpanii i środkowych Włoszech jest bardzo poszukiwana.",
+        "season": "W wielu językach nosi imię św. Jerzego, którego dzień przypada 23 kwietnia. Rośnie wiosną, głównie w kwietniu i maju, a na północy i w górach aż do czerwca. Łagodna, wilgotna wiosna sprzyja jej wysypowi.",
+        "picking": "Wyjmuj z ziemi cały grzyb, żeby obejrzeć podstawę trzonu. Małe zostawiaj, a bierz młode, jędrne owocniki, bo starsze często są pełne robaków. Omijaj ruchliwe pobocza.\nSprawdź też miejscowe przepisy, bo w niektórych regionach potrzebne jest pozwolenie albo obowiązuje dzienny limit.",
+        "kitchen": "Kiedy masz pewność, że to gęśnica, jedz ją po przyrządzeniu na ciepło. Podczas gotowania traci większość mącznego zapachu. Jędrny, łagodny miąższ pasuje do omletów, jajecznicy, risotta i sosów śmietanowych.\nNajpierw jednak przekrój każdy owocnik wzdłuż, żeby sprawdzić, czy nie jest robaczywy.",
+        "keeps": "Zawinięta w papier wytrzyma w lodówce do dwóch dni. Krótko podsmażona dobrze się mrozi.",
+        "source": "Rozpoznawanie i siedlisko: First Nature. Gatunki podobne: First Nature i francuska agencja ANSES. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

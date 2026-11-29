@@ -99,6 +99,20 @@
         "keeps": "Aguenta dois dias no frigorífico, e os chapéus às fatias secam bem.",
         "source": "Identificação e habitat: First Nature. Espécies parecidas e intoxicações: ANSES. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Czubajka kania",
+      "description": "Duży, wysoki grzyb o szerokim, łuskowatym kapeluszu, który rozkłada się jak parasol. Kapelusze jedz, póki są świeże.",
+      "howTo": "Szukaj jej od późnego lata do jesieni na łąkach, murawach i skrajach lasów.",
+      "guide": {
+        "identify": "Kania to wysoki grzyb, którego kapelusz najpierw jest zamknięty i jajowaty jak pałeczka do bębna, a potem rozkłada się w płaski parasol o średnicy 10–25 cm. Kapelusz jest kremowy, z brązowymi łuskami i gładkim brązowym garbkiem pośrodku. Blaszki są białe, wolne i gęste.\nSmukły trzon dorasta do 30 cm, ma bulwę u nasady, brązowy wzór przypominający skórę węża i gruby, podwójny pierścień, który da się przesuwać w górę i w dół. Wysyp zarodników jest biały.\nUważaj na kilka podobnych grzybów.\nŚmiertelnie trujące czubajeczki (Lepiota) są małe, mają kapelusze o średnicy zaledwie kilku centymetrów.\nChlorophyllum molybdites daje zielonkawy wysyp zarodników.\nCzubajnik czerwieniejący (Chlorophyllum rhacodes) i czubajnik ogrodowy (C. brunneum) u wielu osób wywołują dolegliwości. Mają gładki trzon, a ich miąższ po przekrojeniu przebarwia się na pomarańczowoczerwono.\nMuchomor plamisty (Amanita pantherina) ma na kapeluszu białe brodawki, nieruchomy pierścień i bulwę z obrzeżeniem u nasady.",
+        "habitat": "Szukaj jej na terenach trawiastych i na skrajach lasów: na pastwiskach, łąkach, polanach, duktach leśnych i wydmach. Lubi przepuszczalne gleby, od nizin po góry, i jest pospolita w całej Europie.",
+        "season": "Kanie rosną latem i jesienią, głównie od lipca do października, a na południu Europy jeszcze w listopadzie. Wyrastają po okresie ciepłej, wilgotnej pogody.",
+        "picking": "Zbieraj tylko grzyby z rozłożonym, w pełni wyrośniętym kapeluszem, na których możesz sprawdzić każdą cechę, i wyjmuj cały owocnik, żeby zobaczyć nasadę trzonu. Zostaw każdy podobny do kani grzyb o kapeluszu mniejszym niż 10 cm, a także stare, łykowate okazy.\nSprawdź miejscowe przepisy, bo w wielu regionach ilość zbieranych grzybów jest ograniczona.",
+        "kitchen": "Gdy masz pewność, że to kania, przyrządź i zjedz sam kapelusz. Na surowo, jak większość dzikich grzybów, może wywołać rozstrój żołądka.\nPanierowana i usmażona jak schabowy albo grillowana z masłem i czosnkiem ma łagodny, orzechowy smak. Twarde trzony możesz wysuszyć i zmielić do zup.",
+        "keeps": "W lodówce wytrzyma dwa dni, a pokrojone kapelusze dobrze się suszą.",
+        "source": "Rozpoznawanie i siedlisko: First Nature. Gatunki podobne i zatrucia: ANSES. Sezon: dane z GBIF."
+      }
     }
   },
   "identification": {

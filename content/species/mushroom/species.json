@@ -99,6 +99,20 @@
         "keeps": "Guarde-o em lugar fresco, embrulhado em papel e não em plástico, durante um ou dois dias. Seca muito bem em fatias finas e também congela bem.",
         "source": "Identificação e habitat: Regione Piemonte, First Nature e MushroomExpert. Época: registos do GBIF. Regras: BArtSchV (Alemanha) e Serviço Florestal dos EUA. Cozinha: Regione Piemonte e VIDAL."
       }
+    },
+    "pl": {
+      "name": "Borowik szlachetny",
+      "description": "Prawdziwek, czyli krępy grzyb o brązowym kapeluszu, jasnym trzonie z siateczką i białych porach, które nigdy się nie zasiniają.",
+      "howTo": "Rośnie od późnego lata do jesieni w lasach iglastych i liściastych, często przy świerkach i bukach",
+      "guide": {
+        "identify": "To krępy borowik o kapeluszu od jasnobrązowego po kasztanowy, gładkim i tłustawym w dotyku, ale nigdy aksamitnym, często z wąskim białawym obrzeżem.\nPory są u młodych okazów białe, później żółte i oliwkowe, a po uciśnięciu nie zmieniają barwy. Jasny trzon ma w górnej części delikatną białą siateczkę, a biały miąższ po przekrojeniu nie zmienia koloru.\nRóżowe pory i ciemnobrązowa siateczka oznaczają goryczaka żółciowego (Tylopilus felleus).\nCzerwone albo pomarańczowe pory lub miąższ, który się zasinia, oznaczają innego borowika, który może być toksyczny.",
+        "habitat": "Współżyje ze świerkiem, sosną, bukiem, dębem, kasztanem jadalnym i brzozą na kwaśnych glebach, od nizin po górną granicę lasu, w całej Europie.\nW Ameryce Północnej rośnie głównie w stanach nad Pacyfikiem, a w południowej części Gór Skalistych częściej spotyka się czerwieńszego borowika z Gór Skalistych.",
+        "season": "Główny sezon trwa od sierpnia do października, choć w górach zaczyna się już w czerwcu, a na południu ciągnie się do listopada. Na wybrzeżu Pacyfiku w USA pojawia się z jesiennymi deszczami.\nWysyp przychodzi zwykle mniej więcej dwa tygodnie po obfitym deszczu, który spadnie po ciepłym, suchym okresie.",
+        "picking": "Wykręć go z ziemi albo odetnij u podstawy, a maleńkie owocniki i stare albo robaczywe kapelusze zostaw.\nW Niemczech wolno zbierać tylko niewielkie ilości na własny użytek, w większości regionów Włoch potrzebne jest pozwolenie, a każdy amerykański las państwowy ma własne przepisy.",
+        "kitchen": "Najpierw upewnij się, że to na pewno prawdziwek. Oczyść go szczoteczką i przekrój wzdłuż, żeby sprawdzić, czy nie jest robaczywy.\nUsmaż go albo dodaj do risotto, makaronu czy zupy, ale pilnuj, żeby był dobrze przyrządzony. Nie każdy dobrze go znosi na surowo. Stare albo źle przechowywane okazy powodują rozstrój żołądka.",
+        "keeps": "Trzymaj go w chłodzie, zawiniętego w papier, a nie w folię, przez dzień lub dwa. Pokrojony w cienkie plasterki świetnie się suszy, a także dobrze znosi mrożenie.",
+        "source": "Rozpoznawanie i siedlisko: Regione Piemonte, First Nature i MushroomExpert. Sezon: dane z GBIF. Przepisy: BArtSchV (Niemcy) i US Forest Service. Przyrządzanie: Regione Piemonte i VIDAL."
+      }
     }
   },
   "identification": {

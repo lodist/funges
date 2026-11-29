@@ -99,6 +99,20 @@
         "keeps": "Em fatias, seca e congela muito bem.",
         "source": "Identificação, habitat e época: Regione Piemonte e First Nature; registos do GBIF. Proteção: BArtSchV (Alemanha). Cozinha: Regione Piemonte."
       }
+    },
+    "pl": {
+      "name": "Borowik ciemnobrązowy",
+      "description": "Prawdziwek o bardzo ciemnym, brązowym do niemal czarnego kapeluszu, jasnym trzonie z siateczką i jędrnym białym miąższu.",
+      "howTo": "Szukaj go na ciepłych, nizinnych zboczach pod dębami i kasztanami jadalnymi, później w sezonie niż borowika usiatkowanego",
+      "guide": {
+        "identify": "To najciemniejszy z prawdziwków. Kapelusz, od ciemnokasztanowego po niemal czarny, często z plamami o połysku brązu, pozostaje suchy i delikatnie aksamitny nawet wtedy, gdy jest mokro.\nPory są najpierw białe, później żółte do oliwkowych, ale nie sinieją. Jasnobrązowy trzon pokrywa delikatna brązowa siateczka, najgęstsza u góry. Bardzo jędrny biały miąższ po przekrojeniu nie zmienia barwy.\nBorowik usiatkowany jest jaśniejszy, a jego siateczka sięga dalej w dół trzonu.\nW tych samych dąbrowach rosną dwa inne grzyby borowikowate: borowik szatański (Rubroboletus satanas) i krwistoborowik lubczykowy (Rubroboletus legaliae). Oba mają czerwone pory i miąższ, który sinieje.",
+        "habitat": "Lubi ciepłe, nasłonecznione zbocza z dębami, kasztanami jadalnymi i bukami, najczęściej na wysokości 200–1000 m n.p.m.\nJest pospolity w rejonie Morza Śródziemnego. We Włoszech spotkasz go wzdłuż Apeninów i na wyspach, ale w Wielkiej Brytanii i w Niemczech jest rzadki.",
+        "season": "Po letnich burzach może się pojawić już w lipcu, ale główny sezon to wrzesień i październik, później niż u borowika usiatkowanego. Na południu rośnie jeszcze w listopadzie.\nWyrasta, gdy po okresie upałów przychodzi porządny deszcz, a gleba się ochładza.",
+        "picking": "Odetnij go albo wykręć, a młode zostaw, żeby podrosły.\nW Niemczech jest rzadki i objęty szczególną ochroną, więc tam go nie zbieraj. We Włoszech i w Hiszpanii obowiązują regionalne pozwolenia i dzienne limity.",
+        "kitchen": "To najjędrniejszy z prawdziwków, o orzechowym smaku, który po wysuszeniu jeszcze się wzmacnia. Gdy oznaczysz go z całą pewnością, postępuj z nim jak z innymi prawdziwkami: oczyść go szczoteczką, sprawdź, czy nie jest robaczywy, i poddaj dokładnej obróbce termicznej.",
+        "keeps": "Pokrojony w plasterki bardzo dobrze się suszy i mrozi.",
+        "source": "Rozpoznawanie, siedlisko i sezon: Regione Piemonte i First Nature; dane GBIF. Ochrona: BArtSchV (Niemcy). Kuchnia: Regione Piemonte."
+      }
     }
   },
   "identification": {

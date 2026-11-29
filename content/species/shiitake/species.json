@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, aguenta uns dias no frigorífico. Seca muito bem: ponha os chapéus secos de molho antes de os usar e aproveite a água como caldo.",
         "source": "Origem e distribuição: Naturalis Biodiversity Center. Cultivo em troncos: Cornell Cooperative Extension. Dermatite do shiitake: DermNet."
       }
+    },
+    "pl": {
+      "name": "Twardnik japoński (shiitake)",
+      "description": "Grzyb o brązowym kapeluszu i białych blaszkach, bardzo ceniony w kuchni azjatyckiej.",
+      "howTo": "Rośnie wiosną i jesienią na martwym drewnie drzew liściastych, zwłaszcza dębów i buków",
+      "guide": {
+        "identify": "Kapelusz jest brązowy do ciemnoczerwonobrązowego i z wiekiem się spłaszcza. Przy brzegu często ma białawe plamki, a w suchą pogodę pęka.\nBlaszki są białe do kremowych i brązowieją po uszkodzeniu, a trzon jest twardy, włóknisty i często osadzony niecentralnie. Wysyp zarodników jest biały.\nŚmiertelnie trująca hełmówka jadowita (Galerina marginata) też rośnie na kłodach, ale jest mniejsza i miodowobrązowa, ma pierścień na trzonie i rdzawobrązowy wysyp zarodników.",
+        "habitat": "Twardnik japoński pochodzi z Azji Wschodniej, gdzie rośnie na martwym drewnie drzew liściastych, takich jak dęby i Castanopsis. W Europie i Ameryce Północnej uprawia się go na dębowych kłodach albo na kostkach z trocin.\nPoza uprawą znaleziono go zaledwie kilka razy, na przykład w Holandii, więc brązowy grzyb na powalonej kłodzie w lesie to niemal na pewno coś innego.",
+        "season": "Kłody trzymane na dworze owocują wiosną i jesienią, a kolejny rzut owocników pojawia się kilka dni po obfitym deszczu przy łagodnej pogodzie. Hodowcy wymuszają też rzut, mocząc kłodę w zimnej wodzie.",
+        "picking": "Zbieraj kapelusze, póki ich brzeg jest jeszcze podwinięty, wykręcając je albo ścinając trzon przy samej kłodzie. Zbieraj tylko z własnych kłód albo z takich, z których wolno ci zbierać.",
+        "kitchen": "Upewnij się co do oznaczenia, a potem dokładnie go przyrządź na ciepło. Surowy lub zbyt krótko gotowany twardnik może wywołać zapalenie skóry po shiitake, czyli swędzącą wysypkę w postaci pręg jak po uderzeniach bicza, która pojawia się mniej więcej dobę później.\nTrzony są zbyt twarde do jedzenia, ale nadają smak bulionowi. Kapelusze smaż albo gotuj na małym ogniu z sosem sojowym, imbirem i czosnkiem. Mają głęboki, wytrawny smak.",
+        "keeps": "W papierowej torebce w lodówce wytrzyma kilka dni, a suszy się bardzo dobrze. Suszone kapelusze namocz przed użyciem, a wodę z moczenia zachowaj na bulion.",
+        "source": "Pochodzenie i występowanie: Naturalis Biodiversity Center. Uprawa na kłodach: Cornell Cooperative Extension. Zapalenie skóry po shiitake: DermNet."
+      }
     }
   },
   "identification": {

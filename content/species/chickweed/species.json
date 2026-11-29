@@ -99,6 +99,20 @@
         "keeps": "A morugem murcha depressa. Guarde-a num saco no frigorífico e coma-a num ou dois dias.",
         "source": "Identificação: UC Statewide IPM Program e Woodland Trust. Morrião: Ministério da Agricultura do Ontário. Época: Woodland Trust e registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Gwiazdnica pospolita",
+      "description": "Niska, bardzo pożywna roślina o drobnych białych kwiatach i owalnych liściach.",
+      "howTo": "Pospolita w okresie wegetacji w ogrodach, na łąkach i w miejscach przekształconych przez człowieka",
+      "guide": {
+        "identify": "Gwiazdnica pospolita to niska, rozpościerająca się roślina o wiotkich, obłych, soczystych łodygach i drobnych, zaostrzonych, owalnych liściach ułożonych parami naprzeciwlegle, z których dolne mają krótkie ogonki. Wzdłuż łodygi biegnie jedna linia drobnych włosków, która przy każdej parze liści przechodzi na drugą stronę.\nBiałe kwiaty mają kształt gwiazdek, a pięć płatków jest tak głęboko rozciętych, że wygląda, jakby było ich dziesięć.\nMa dwa toksyczne sobowtóry.\nKurzyślad polny ma czworokątne, nagie łodygi i siedzące liście z czarnymi kropkami od spodu. Jego kwiaty są pomarańczowoczerwone lub niebieskie.\nWilczomlecze wydzielają z przełamanej łodygi biały, mleczny sok, a gwiazdnica nigdy.",
+        "habitat": "Szukaj jej w ogrodach, na grządkach warzywnych, skrajach pól i w gospodarskich obejściach. Lubi rozkopaną, żyzną, wilgotną glebę, często w lekkim cieniu.\nTo jedna z najpospolitszych roślin w Europie, a rośnie też w całych Stanach Zjednoczonych.",
+        "season": "Najlepiej rośnie przy chłodnej, wilgotnej pogodzie, co na północy oznacza wiosnę i jesień. W łagodnym klimacie, na przykład w południowej Europie i na południu USA, rośnie od jesieni do wiosny.\nLetnie upały i susza sprawiają, że zamiera aż do jesiennych deszczów.",
+        "picking": "Obetnij nożyczkami albo oberwij palcami kilka górnych, ulistnionych centymetrów pędów. Roślina odrasta.\nZbieraj tylko tam, gdzie nie pryskano środkami chwastobójczymi, z dala od dróg i od miejsc, w których bywają psy i koty.",
+        "kitchen": "Gdy masz pewność co do rośliny, możesz jeść liście, łodygi i kwiaty na surowo albo krótko przyrządzone na ciepło. Smakują łagodnie i świeżo, trochę jak młody groszek.\nDobrze je umyj, a potem dodawaj do sałatek, kanapek i pesto albo wmieszaj do zupy na sam koniec.",
+        "keeps": "Gwiazdnica szybko więdnie. Trzymaj ją w woreczku w lodówce i zjedz w ciągu dnia lub dwóch.",
+        "source": "Rozpoznawanie: UC Statewide IPM Program i Woodland Trust. Kurzyślad polny: Ministerstwo Rolnictwa Ontario. Sezon: Woodland Trust i dane GBIF."
+      }
     }
   },
   "identification": {

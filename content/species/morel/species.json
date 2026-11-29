@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, aguentam dois dias no frigorífico, mas secam muito bem. Demolhe as secas, junte ao molho a água da demolha, coada, e cozinhe-as tanto tempo como as frescas.",
         "source": "Identificação e habitat: Missouri Department of Conservation e First Nature. Toxicidade e confeção: ANSES e Lagrange e Vernoux (Toxins, 2020). Regras: regulamento federal alemão de proteção de espécies (BArtSchV) e US Forest Service. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Smardz",
+      "description": "Wiosenny grzyb o kapeluszu przypominającym plaster miodu.",
+      "howTo": "Wiosną szukaj go na naruszonym gruncie, pogorzeliskach i przy martwych drzewach",
+      "guide": {
+        "identify": "Kapelusz, żółtawy, szarobrązowy albo prawie czarny, jest pokryty siecią dołków i żeberek jak plaster miodu i siedzi na jasnym trzonie.\nKażdego smardza przekrój wzdłuż na pół. Prawdziwy smardz ma w środku jedną ciągłą pustą komorę od czubka kapelusza do nasady trzonu, a kapelusz jest przyrośnięty do trzonu dolnym brzegiem.\nŚmiertelnie trująca piestrzenica kasztanowata (Gyromitra esculenta) ma czerwonobrązową główkę pofałdowaną jak mózg, a w środku jest podzielona na komory albo wypełniona watowatym miąższem. Nawet obróbka termiczna nie czyni jej bezpieczną.\nNaparstniczka czeska (Verpa bohemica) ma kapelusz jak naparstek, przyrośnięty tylko na samym szczycie, a trzon wypełniony watowatym rdzeniem.",
+        "habitat": "Szukaj ich na ziemi w widnych lasach liściastych i łęgach, w starych sadach i ogrodach. Smardze często rosną przy jesionach, wiązach, topolach albo jabłoniach, na glebie bogatej w wapń albo na ściółce z kory.\nNa wschodzie USA szukaj ich przy zamierających wiązach, jesionach i starych jabłoniach. Na zachodzie USA wyrastają w lasach iglastych wiosną po pożarze.",
+        "season": "Smardze pojawiają się od marca do maja, wcześniej na nizinach południowej Europy, a później na północy i w górach, gdzie rosną jeszcze w czerwcu.\nWyrastają po obfitych wiosennych deszczach, gdy ziemia się nagrzeje, a w górach zachodnich Stanów ruszają za topniejącym śniegiem.",
+        "picking": "Odcinaj trzon nożem tuż przy ziemi, a smardze noś w koszyku albo siatkowej torbie.\nW Niemczech wszystkie smardze są chronione i wolno zbierać tylko niewielkie ilości na własny użytek. Gdzie indziej wiele regionów i amerykańskich lasów państwowych wprowadza limity albo wymaga pozwolenia. Sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność co do gatunku, poddaj smardze dokładnej obróbce termicznej. Surowe albo zbyt krótko przyrządzane smardze, także suszone, są toksyczne. Francuska agencja bezpieczeństwa żywności ANSES zaleca dla dzikich grzybów 20–30 minut na patelni.\nDuże porcje wywoływały zawroty głowy i drżenie nawet wtedy, gdy smardze były przyrządzone, więc jedz je z umiarem. Pasują do masła, śmietany, szparagów i kurczaka.",
+        "keeps": "W papierowej torbie wytrzymają w lodówce dwa dni, a suszą się bardzo dobrze. Suszone smardze namocz, wodę z moczenia przecedź do sosu, a same smardze przyrządzaj tak samo długo jak świeże.",
+        "source": "Rozpoznawanie i siedlisko: Missouri Department of Conservation i First Nature. Toksyczność i przyrządzanie: ANSES oraz Lagrange i Vernoux (Toxins, 2020). Przepisy: niemieckie federalne rozporządzenie o ochronie gatunków i US Forest Service. Sezon: dane z GBIF."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "No frigorífico aguentam mais do que a maioria das bagas. Misturadas com açúcar, conservam-se muito tempo em lugar fresco, graças ao ácido benzoico que têm naturalmente. Também congelam bem, tal como estão.",
         "source": "Identificação e distribuição: Minnesota Wildflowers e CREA Mont-Blanc. Direito de apanha: Agência Sueca de Proteção do Ambiente (Naturvårdsverket). Ténia-da-raposa: Serviço Estatal de Saúde e Segurança Alimentar da Baviera (LGL)."
       }
+    },
+    "pl": {
+      "name": "Borówka brusznica",
+      "description": "Małe, czerwone, kwaskowe jagody z niskich, zimozielonych krzewinek na kwaśnej glebie.",
+      "howTo": "Szukaj ich późnym latem i jesienią w lasach iglastych, na torfowiskach i wrzosowiskach.",
+      "guide": {
+        "identify": "Borówka brusznica, nazywana też borówką czerwoną, to płożąca się, zimozielona krzewinka. Jej grube, błyszczące, ciemnozielone liście mają podwinięte brzegi, a od spodu są jasne i usiane drobnymi ciemnymi kropkami.\nMałe, dzwonkowate kwiaty, białe do różowych, wyrastają w krótkich gronach na końcach pędów, a z nich rozwijają się okrągłe, błyszczące, czerwone jagody, zwisające w niewielkich kiściach.\nMącznica lekarska (Arctostaphylos uva-ursi), płożąca się krzewinka z tych samych miejsc, ma liście z siateczką nerwów, bez kropek, i suche, mączyste jagody.\nŻadna z roślin o trujących czerwonych lub czarnych jagodach nie tworzy niskiego, zimozielonego kobierca.\nCis (Taxus) to drzewo albo wysoki krzew o płaskich igłach. Jego czerwona osnówka w kształcie kubeczka jest otwarta na końcu i otacza ciemne nasiono.\nWawrzynek wilczełyko (Daphne mezereum) to prosto rosnący krzew z jagodami osadzonymi tuż przy pędzie.\nŚmiertelnie trujący pokrzyk wilcza jagoda (Atropa bella-donna) to wysoka roślina zielna o czarnych jagodach.\nCzerniec czerwony (Actaea) i konwalia majowa (Convallaria majalis) to miękkie rośliny zielne.",
+        "habitat": "Potrzebuje ubogiej, kwaśnej gleby. Szukaj jej w borach sosnowych i świerkowych, w brzezinach, na wrzosowiskach i torfowiskach oraz na górskich zboczach powyżej górnej granicy lasu.\nJest bardzo pospolita w Skandynawii i krajach bałtyckich, rośnie też w Alpach i innych górach. W Ameryce Północnej występuje głównie w Kanadzie i na Alasce. Poza Alaską sięga do USA tylko na dalekiej północy, od Minnesoty po Maine, gdzie jest rzadka, a w Wisconsin zagrożona wyginięciem.",
+        "season": "Jagody czerwienieją od sierpnia, ale najlepsze są, gdy całe zrobią się ciemnoczerwone, od września do października. Trzymają się krzewinek aż do zimy.",
+        "picking": "Zbieraj ciemnoczerwone jagody ręcznie albo zbierakiem tam, gdzie to dozwolone. W Szwecji, Finlandii i Norwegii prawo powszechnego dostępu do przyrody pozwala każdemu zbierać dzikie jagody z dala od domów i ogrodów, choć w rezerwatach mogą obowiązywać własne zasady.\nW Europie Środkowej bawarski urząd zdrowia (LGL) podaje, że nie wykazano, by jedzenie dzikich jagód było czynnikiem ryzyka zakażenia bąblowcem wielojamowym, czyli tasiemcem lisim, ale i tak zaleca dokładne mycie owoców. Jaja tego tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a nie w domowej zamrażarce.",
+        "kitchen": "Na surowo jagody są kwaśne i lekko gorzkie, więc kiedy masz pewność co do gatunku, zwykle gotujesz je z cukrem na sos albo konfiturę. Szwedzi mieszają je też z cukrem na surowo.\nPodawaj je do klopsików, dziczyzny, pieczeni, placków ziemniaczanych albo owsianki.",
+        "keeps": "W lodówce wytrzymują dłużej niż większość jagód. Wymieszane z cukrem i trzymane w chłodzie długo się przechowują dzięki naturalnemu kwasowi benzoesowemu. Dobrze się też mrożą bez żadnej obróbki.",
+        "source": "Rozpoznawanie i zasięg: Minnesota Wildflowers i CREA Mont-Blanc. Prawo do zbioru: szwedzka Agencja Ochrony Środowiska. Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+      }
     }
   },
   "identification": {

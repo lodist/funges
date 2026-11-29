@@ -99,6 +99,20 @@
         "keeps": "Aguentam uns dias no frigorífico, embrulhados em papel e não em plástico. Secos ficam rijos. Para os guardar mais tempo, frite-os em manteiga e congele-os.",
         "source": "Identificação e habitat: First Nature (Reino Unido) e MushroomExpert.com. Espécies norte-americanas e sósias: University of Florida IFAS Extension. Proteção: regulamento federal alemão de proteção das espécies. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Kurka",
+      "description": "Złocistożółty grzyb w kształcie lejka o owocowym zapachu, przypominającym trochę morele.",
+      "howTo": "Szukaj ich w lasach liściastych, zwłaszcza w pobliżu dębów i buków",
+      "guide": {
+        "identify": "Kurki mają barwę od żółtka jaja po złocistożółtą i dorastają do 10 cm średnicy. Kapelusz tworzy płytki lejek o falistym, podwiniętym brzegu.\nOd spodu nie znajdziesz prawdziwych blaszek, tylko tępe, rozwidlone listewki, które zbiegają na trzon i nie dają się, jak blaszki, oddzielać pojedynczo. Trzon jest pełny, a miąższ jędrny, biały do bladożółtego, z delikatnym zapachem moreli.\nTrzeba uważać na dwa sobowtóry.\nKielichowce (Omphalotus) mają cienkie, gęste, prawdziwe blaszki, rosną kępami na drewnie albo na zakopanych w ziemi korzeniach i są pomarańczowe na wskroś.\nLisówka pomarańczowa (Hygrophoropsis aurantiaca) jest mocniej pomarańczowa, miękka i również ma cienkie, gęste blaszki.",
+        "habitat": "Kurki żyją w symbiozie z korzeniami drzew i rosną pod dębami, bukami, brzozami, kasztanami jadalnymi, świerkami i sosnami, najczęściej na kwaśnej glebie w mchu. Często znajdziesz je na skarpach i przy ścieżkach. Są pospolite w całej Europie, od nizin po góry.\nW Ameryce Północnej pod nazwą kurki kryje się w rzeczywistości kilka blisko spokrewnionych gatunków, na przykład Cantharellus flavus na wschodzie, C. californicus pod wiecznie zielonymi dębami w Kalifornii i C. cascadensis na północnym zachodzie, nad Pacyfikiem.",
+        "season": "W środkowej i północnej Europie pojawiają się od końca czerwca do października, po ciepłych, obfitych deszczach. Na południu Europy sezon zaczyna się później i trwa dłużej, w śródziemnomorskich lasach dębowych aż do zimy.\nNa wschodzie USA wyrastają latem po ciepłym deszczu, a na zachodzie pojawiają się po jesiennych deszczach, w Kalifornii aż do zimy.",
+        "picking": "Odcinaj je albo wykręcaj u podstawy, od razu na miejscu oczyść je pędzelkiem z ziemi, a małe zostaw, żeby podrosły.\nW Niemczech są objęte szczególną ochroną i wolno tam zbierać tylko niewielkie ilości na własny użytek. Kantony szwajcarskie, regiony Włoch, część Francji i Hiszpanii oraz tereny publiczne w USA mają własne limity lub pozwolenia, więc sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność co do oznaczenia, oczyść kurki szczoteczką, zamiast je myć, bo nasiąkają wodą.\nNigdy nie jedz ich na surowo. Dobrze je przyrządź: najpierw podgrzewaj na suchej patelni, aż odparuje woda, a potem smaż na maśle.\nSą jędrne, mają łagodny, owocowy, lekko pieprzny smak i świetnie pasują do jajek, śmietany, ziemniaków, makaronu i kurczaka.",
+        "keeps": "W lodówce wytrzymają kilka dni w papierze, nie w plastiku. Jeśli chcesz przechować je dłużej, usmaż je na maśle i zamroź, zamiast suszyć, bo po wysuszeniu robią się łykowate.",
+        "source": "Rozpoznawanie i siedlisko: First Nature (Wielka Brytania) i MushroomExpert.com. Gatunki północnoamerykańskie i sobowtóry: University of Florida IFAS Extension. Ochrona: niemieckie federalne rozporządzenie o ochronie gatunków. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

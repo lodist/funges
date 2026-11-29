@@ -99,6 +99,20 @@
         "keeps": "As folhas aguentam uns dias num saco no frigorífico. Use as flores logo depois de as apanhar, porque fecham depressa. As raízes torradas guardam-se num frasco hermético.",
         "source": "Identificação: BSBI e extensão da NC State. Apanha e cozinha: extensão da University of Wisconsin-Madison e da Colorado State University. Segurança: National Center for Complementary and Integrative Health (EUA)."
       }
+    },
+    "pl": {
+      "name": "Mniszek lekarski",
+      "description": "Pospolity chwast o jaskrawożółtych kwiatach i jadalnych liściach.",
+      "howTo": "W okresie wegetacji rośnie na łąkach, murawach i w miejscach przekształconych przez człowieka",
+      "guide": {
+        "identify": "Mniszek tworzy przyziemną rozetę. Jego nagie liście są głęboko i nieregularnie wcinane, z ząbkami zwróconymi wstecz, ku środkowi rozety. Po złamaniu z liści i szypułek wycieka biały, mleczny sok.\nKażda szypułka kwiatowa jest bezlistna, nierozgałęziona i pusta w środku, a na jej szczycie siedzi jeden koszyczek żółtych kwiatów języczkowych. Później pojawia się okrągły, biały dmuchawiec.\nProsienicznik szorstki ma rozgałęzione, pełne łodygi i owłosione liście.\nBrodawniki mają na liściach rozwidlone włoski.\nMlecze (Sonchus) mają po kilka koszyczków na ulistnionych łodygach.\nZbieraj tylko rośliny, które zgadzają się we wszystkich punktach.",
+        "habitat": "Rośnie na trawnikach, łąkach, pastwiskach, poboczach i nieużytkach, w słońcu, od nizin aż po góry. Znajdziesz go niemal wszędzie w Europie.\nDo Stanów Zjednoczonych przywieziono go z Europy i dziś rośnie w całym kraju.",
+        "season": "Masowo zakwita wczesną wiosną, głównie w kwietniu i maju, a na łagodnym południu wcześniej. Potem kwiaty pojawiają się z przerwami aż do jesieni.\nLiście są najmniej gorzkie wczesną wiosną, zanim pojawią się pierwsze pąki.",
+        "picking": "Młode liście ścinaj u nasady. Kwiaty zbieraj w słoneczny dzień, gdy są w pełni otwarte, i zostaw ich sporo dla wczesnych pszczół.\nOmijaj trawniki pryskane środkami chwastobójczymi, pobocza dróg i miejsca, gdzie wyprowadza się psy. Korzenie wykopuj tylko tam, gdzie masz zgodę właściciela terenu, na przykład we własnym ogrodzie.",
+        "kitchen": "Gdy masz pewność co do rośliny, jedz młode liście na surowo w sałatkach. Są przyjemnie gorzkawe, jak we francuskiej sałatce z boczkiem. Starsze liście gotuj w wodzie przez około 10 minut, żeby straciły część goryczy, a potem podsmaż je z czosnkiem na oleju.\nKwiatów używaj po obróbce termicznej: usmaż je w cieście albo gotuj na wolnym ogniu z cukrem i cytryną na gęsty syrop. Oczyszczone korzenie można uprażyć na namiastkę kawy, ale jedzone w większych ilościach działają przeczyszczająco.\nMleczny sok może podrażniać skórę. U osób uczulonych na rośliny z rodziny astrowatych może wystąpić reakcja, więc najpierw spróbuj niewielkiej ilości.",
+        "keeps": "Liście wytrzymają kilka dni w woreczku w lodówce. Kwiaty wykorzystaj zaraz po zerwaniu, bo szybko się zamykają. Uprażone korzenie przechowuj w szczelnym słoiku.",
+        "source": "Rozpoznawanie: BSBI i NC State Extension. Zbiór i kuchnia: University of Wisconsin-Madison Extension i Colorado State University Extension. Bezpieczeństwo: National Center for Complementary and Integrative Health (USA)."
+      }
     }
   },
   "identification": {

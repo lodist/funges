@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, aguenta uns dias no frigorífico. Para a congelar, cozinhe-a primeiro.",
         "source": "Identificação e época: MushroomExpert.com e Wild Food UK. Proteção: Lista Vermelha da UICN e Wildlife and Countryside Act 1981 do Reino Unido."
       }
+    },
+    "pl": {
+      "name": "Soplówka jeżowata",
+      "description": "Biała, kudłata bryła z długich, zwisających kolców, rosnąca na drzewach liściastych. Po przyrządzeniu smakuje trochę jak krab.",
+      "howTo": "Od późnego lata do jesieni szukaj jej na zranionych albo martwych dębach, bukach i klonach, często wysoko na pniu. W Europie jest rzadka i miejscami chroniona, więc tam zostaw ją w spokoju",
+      "guide": {
+        "identify": "Soplówka jeżowata to pojedyncza, biała, zaokrąglona bryła o średnicy 8–24 cm, która z wiekiem żółknie. Nie ma kapelusza ani blaszek, za to zwisają z niej jak sople miękkie kolce długości 1–5 cm.\nMiąższ jest biały i miękki, a po przekrojeniu nie zmienia barwy. Wysyp zarodników jest biały.\nJej krewniaczki, soplówka bukowa (Hericium coralloides) i Hericium americanum, są rozgałęzione i mają krótsze kolce.",
+        "habitat": "Wyrasta z ran żywych drzew liściastych i na martwych pniach, często wysoko. Najczęściej jest to dąb, ale bywa też buk albo klon.\nSpotkasz ją w całych Stanach, częściej na wschodzie. W Europie jest rzadka i rośnie na starych bukach i dębach w starodrzewach.",
+        "season": "Szukaj jej od późnego lata do późnej jesieni, po deszczu. Często wraca na to samo drzewo, a w ciepłych rejonach, takich jak Kalifornia, rośnie przez całą zimę.",
+        "picking": "W Europie zostaw ją tam, gdzie rośnie. Jest rzadka i w kilku krajach chroniona prawem, między innymi w Wielkiej Brytanii, w Polsce, na Węgrzech, w Chorwacji, Słowenii i Szwecji. Zrób jej zdjęcie i zgłoś znalezisko.\nW USA odcinaj nożem u podstawy świeże, białe owocniki. W lasach państwowych i parkach narodowych może być potrzebne pozwolenie albo zbiór bywa zakazany, więc sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność, że to ona, przyrządź ją: pokrój w plastry i podsmaż na suchej patelni, żeby odparowała woda, a potem zrumień na maśle. Jej łagodny, słodkawy smak i włóknistą konsystencję często porównuje się do mięsa kraba. Zżółknięte owocniki mają kwaśny smak.",
+        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni. Jeśli chcesz ją zamrozić, najpierw ją przyrządź.",
+        "source": "Rozpoznawanie i sezon: MushroomExpert.com i Wild Food UK. Ochrona: Czerwona lista IUCN i brytyjska ustawa Wildlife and Countryside Act z 1981 roku."
+      }
     }
   },
   "identification": {

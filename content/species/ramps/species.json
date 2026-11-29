@@ -99,6 +99,20 @@
         "keeps": "Embrulhadas num pano húmido, as folhas aguentam uns dias no frigorífico. As folhas picadas, a manteiga feita com elas e o pesto congelam todos bem.",
         "source": "Identificação, habitat e apanha: NC State Extension e United Plant Savers. Sósias: Departamento de Saúde do Vermont. Regras: National Park Service, Serviço Florestal dos EUA (USDA) e Ministério do Ambiente do Quebeque. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Czosnek amerykański (ramps)",
+      "description": "Amerykański odpowiednik czosnku niedźwiedziego: szerokie, gładkie zielone liście na fioletowawych ogonkach, o mocnym zapachu cebuli i czosnku.",
+      "howTo": "Szukaj od marca do maja w żyznych, wilgotnych lasach liściastych na wschodzie USA, zanim drzewa wypuszczą liście. Bierz po jednym liściu z rośliny i zostawiaj cebulkę. W niektórych parkach zbiór jest zakazany, a w Quebecu nie wolno go sprzedawać",
+      "guide": {
+        "identify": "Czosnek amerykański wypuszcza prosto z małej cebulki w ziemi dwa albo trzy szerokie, gładkie i płaskie liście, każdy na własnym ogonku, który u nasady jest często purpurowoczerwony. Liście zasychają najpóźniej na początku lata, a potem bezlistna łodyga wynosi zaokrąglony baldach drobnych białych kwiatów.\nRoztarty liść mocno pachnie cebulą i czosnkiem, a śmiertelnie trujące rośliny, z którymi można go pomylić, tak nie pachną. Zapach zostaje jednak na palcach, więc po kilku pierwszych liściach nos już ci nie pomoże.\nKażdą roślinę sprawdzaj też po liściach i ogonkach.\nCiemiężyca zielona ma fałdowane liście rozmieszczone wzdłuż prostej łodygi i rośnie na mokrym podłożu.\nKonwalia majowa ma dwa lub trzy liście, które u nasady owijają się jeden wokół drugiego.\nZimowit jesienny, zdziczały z ogrodów, ma liście bez ogonków zebrane w kępkę.\nAppalachijski melantek (Melanthium parviflorum) ma podobne liście przyziemne, ale nie pachnie cebulą.",
+        "habitat": "Czosnek amerykański rośnie w żyznych, wilgotnych lasach liściastych z grubą warstwą ściółki. Szukaj go na zacienionych zboczach i w dolinkach strumieni.\nWystępuje od Quebecu i Nowej Anglii przez Appalachy aż po Georgię, a na zachodzie sięga po Minnesotę.",
+        "season": "W południowych Appalachach liście wychodzą z ziemi od marca, a dalej na północy w kwietniu i maju. Na zbiór masz kilka tygodni, zanim drzewa wypuszczą liście. Pod koniec maja albo w czerwcu liście żółkną i zamierają.",
+        "picking": "Z każdej rośliny bierz tylko jeden liść i ścinaj go nożem, a cebulkę zostaw w ziemi. Wykopanie jej zabija roślinę, która od nasiona do rozmiarów nadających się do zbioru potrzebuje co najmniej pięciu lat.\nW części zasięgu populacje czosnku amerykańskiego zmalały. W Parku Narodowym Great Smoky Mountains zbiór jest zakazany, a niektóre lasy narodowe go ograniczają i zakazują sprzedaży.\nW Quebecu ma status gatunku narażonego i nie wolno go sprzedawać. Sprawdź miejscowe przepisy.",
+        "kitchen": "Kiedy już na pewno go rozpoznasz, dodaj kilka liści na surowo albo wrzuć je na chwilę do jajek, ziemniaków, makaronu i masła, żeby tylko zwiędły. Smakują mocno czosnkiem i cebulą.",
+        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce kilka dni. Posiekane liście, masło z czosnkiem amerykańskim i pesto dobrze się mrożą.",
+        "source": "Rozpoznawanie, siedlisko i zbiór: NC State Extension i United Plant Savers. Gatunki podobne: Vermont Department of Health. Przepisy: National Park Service, USDA Forest Service i ministerstwo środowiska Quebecu. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

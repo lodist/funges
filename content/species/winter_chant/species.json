@@ -99,6 +99,20 @@
         "keeps": "Embrulhado em papel, aguenta uns dias no frigorífico. Seca muito bem e, num frasco fechado, guarda o sabor durante meses. Também o pode cozinhar e congelar.",
         "source": "Identificação: MykoWeb (California Fungi) e First Nature (Reino Unido). Cortinarius rubellus: Instituto Norueguês de Saúde Pública. Césio: Serviço Federal alemão de Proteção contra Radiações (BfS). Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Pieprznik trąbkowy",
+      "description": "Niewielki pieprznik o brązowym kapeluszu na pustym w środku, żółtym trzonie, rosnący jeszcze podczas pierwszych przymrozków.",
+      "howTo": "Szukaj późno w sezonie w omszałej ściółce lasów iglastych, często w gęstych gromadach na butwiejącym drewnie",
+      "guide": {
+        "identify": "Pieprznik trąbkowy jest mały i smukły, a jego kapelusz o średnicy 1–4 cm, brązowy do żółtobrązowego, tworzy cienki lejek, którego środek przechodzi w pusty trzon.\nPod spodem ma tępe, rozwidlające się listewki, szare do żółtawoszarych, które zbiegają na trzon. Sam trzon jest żółty do pomarańczowożółtego, pusty w środku i często spłaszczony lub bruzdowany.\nW tych samych omszałych lasach iglastych rośnie śmiertelnie trujący zasłonak rudawy (Cortinarius rubellus). Ma spiczasty, czerwonobrązowy kapelusz, prawdziwe rdzawobrązowe blaszki i pełny trzon z niewyraźnymi żółtymi przepaskami. Niszczy nerki.\nSprawdzaj każdy owocnik przy zbieraniu i jeszcze raz przy czyszczeniu. Norweski ośrodek informacji toksykologicznej radzi wyrzucić cały koszyk, jeśli znajdziesz w nim choćby jednego zasłonaka.",
+        "habitat": "Rośnie na mokrej, kwaśnej glebie w lasach iglastych, głównie pod świerkami i sosnami. Szukaj go w mchu, na skrajach torfowisk i na omszałych, spróchniałych kłodach.\nJest pospolity w północnej i środkowej Europie oraz w górach na południu. W Ameryce Północnej rośnie na północno-zachodnim wybrzeżu Pacyfiku i w północnej Kalifornii, a także w północnych i wschodnich lasach iglastych.",
+        "season": "Pojawia się późno w roku. W Europie rośnie od września aż do silnych mrozów, często jeszcze w listopadzie i grudniu, a na pacyficznym wybrzeżu USA od jesieni przez całą zimę.\nPotrzebuje mokrej jesieni, a lekkie przymrozki go nie zatrzymują.",
+        "picking": "Ścinaj trzony nad mchem, żeby w koszyku było czysto. Najmniejsze zostawiaj i przestrzegaj miejscowych limitów, na przykład w Niemczech wolno zbierać niewielkie ilości na własny użytek.\nW południowej Bawarii i w Lesie Bawarskim wciąż zawiera cez z Czarnobyla. Tam jedz go tylko od czasu do czasu.",
+        "kitchen": "Najpierw upewnij się co do oznaczenia, a potem rozetnij puste trzony i wypłucz z nich igły i piasek.\nNigdy nie jedz go na surowo. Dobrze go przyrządź na maśle, w sosach lub zupach albo z dziczyzną. Smakuje ziemiście i mocniej, niż sugerowałby jego rozmiar.",
+        "keeps": "Zawinięty w papier wytrzyma w lodówce kilka dni. Bardzo dobrze się suszy i w zamkniętym słoiku zachowuje smak przez wiele miesięcy. Możesz go też przyrządzić i zamrozić.",
+        "source": "Rozpoznawanie: MykoWeb (California Fungi) i First Nature (UK). Zasłonak rudawy (Cortinarius rubellus): Norweski Instytut Zdrowia Publicznego. Cez: niemiecki Federalny Urząd Ochrony przed Promieniowaniem (BfS). Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

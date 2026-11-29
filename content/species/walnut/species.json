@@ -99,6 +99,20 @@
         "keeps": "Seque-as com casca num sítio arejado e à sombra, até a divisória entre as metades partir com um estalo. Secas, aguentam até um ano no frigorífico.",
         "source": "Identificação e distribuição: Woodland Trust. Colheita e conservação: Oregon State University e Kansas State University Extension."
       }
+    },
+    "pl": {
+      "name": "Orzech włoski",
+      "description": "Duże, okrągłe orzechy w twardej skorupce, o pełnym, oleistym smaku.",
+      "howTo": "Jesienią szukaj drzew orzecha włoskiego w parkach, ogrodach i na skrajach lasów",
+      "guide": {
+        "identify": "Orzech włoski to duże drzewo o gładkiej, oliwkowobrązowej korze, która z wiekiem szarzeje i staje się spękana. Liście mają od pięciu do dziewięciu owalnych listków o gładkich brzegach, a roztarte pachną pastą do mebli. Orzech siedzi w grubej, gładkiej, zielonej łupinie, która po dojrzeniu ciemnieje i pęka.\nOrzech czarny ze wschodu USA ma więcej listków, węższych i ząbkowanych. Jego okrągła łupina nie pęka, a kryje bardzo twardą, pobrużdżoną skorupę.",
+        "habitat": "Naturalny zasięg orzecha włoskiego sięga od południowo-wschodniej Europy po południowo-zachodnie Chiny. Sadzi się go w całej Europie, a zdziczałe drzewa rosną w żywopłotach, na skrajach pól, nad rzekami i w młodych lasach. Rośnie głównie na niżej położonych terenach, na głębokich, żyznych glebach.\nW USA sady orzechowe są głównie w Kalifornii, a dziko w lasach na wschodzie rośnie orzech czarny.",
+        "season": "Orzechy dojrzewają we wrześniu i październiku, kiedy łupiny pękają, a orzechy spadają. Zielone orzechy do marynowania albo na nalewkę zbiera się pod koniec czerwca lub na początku lipca, dopóki szpikulec przechodzi przez nie na wylot.",
+        "picking": "Zbieraj opadłe orzechy co dzień, dwa, zanim zepsują je pleśń i owady, a łupiny zdejmuj wkrótce potem. Załóż rękawice, bo łupina na wiele dni barwi skórę na brązowo.\nWiększość drzew orzecha włoskiego ma właściciela, więc najpierw zapytaj.",
+        "kitchen": "Kiedy masz pewność co do drzewa, jedz świeże orzechy po obraniu gorzkiej skórki albo je wysusz i dodawaj do chleba, ciast, sałatek i sosów.\nSpleśniałe, pomarszczone albo zjełczałe jądra wyrzucaj. Orzechy włoskie są częstą przyczyną alergii na orzechy.",
+        "keeps": "Susz je w skorupkach w przewiewnym, zacienionym miejscu, aż przegroda między połówkami zacznie pękać z trzaskiem. Wysuszone wytrzymają w lodówce do roku.",
+        "source": "Rozpoznawanie i zasięg: Woodland Trust. Zbiór i przechowywanie: służby doradcze (extension) Oregon State University i Kansas State University."
+      }
     }
   },
   "identification": {

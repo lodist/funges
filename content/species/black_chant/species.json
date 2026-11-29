@@ -99,6 +99,20 @@
         "keeps": "Fresca, dura só uns dias no frigorífico, mas seca depressa e muito bem. Guarde-a num frasco fechado ou moa-a em pó para molhos e sopas.",
         "source": "Identificação e habitat: First Nature (Reino Unido), MushroomExpert.com e MykoWeb (California Fungi). Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Lejkowiec dęty",
+      "description": "Ciemny grzyb w kształcie lejka o pełnym, dymnym smaku, ceniony przez kucharzy.",
+      "howTo": "Rośnie w lasach liściastych, zwłaszcza pod dębami i bukami, późnym latem i jesienią.",
+      "guide": {
+        "identify": "Szukasz cienkiej, pustej w środku trąbki o średnicy 4–8 cm, otwartej aż do samej podstawy, bez osobnego kapelusza.\nWnętrze jest szarobrązowe do czarnego i drobno łuseczkowate, a strona zewnętrzna popielatoszara, gładka albo tylko lekko pomarszczona, bez blaszek i listewek. Dojrzewając, jaśnieje i pokrywa się białawym nalotem. Miąższ jest cienki, kruchy i szaroczarny, o słabym, słodkawym zapachu.\nLejkowce ze wschodu USA (Craterellus fallax) wyglądają tak samo, ale dają różowopomarańczowy wysyp zarodników zamiast białego.\nPieprznik szary (Craterellus cinereus) ma na zewnętrznej stronie wyraźne, rozwidlone listewki.",
+        "habitat": "Towarzyszy drzewom liściastym, głównie bukom i dębom, ale też grabom i leszczynom. Szukaj go w wilgotnej ściółce i mchu, na żyznej, gliniastej glebie, w jarach i na skarpach. Często rośnie w dużych grupach.\nJest pospolity w całej Europie. We wschodnich Stanach jego odpowiednik rośnie pod dębami i bukami, a na wybrzeżu Pacyfiku zachodni lejkowiec wyrasta pod Notholithocarpus densiflorus, wiecznie zielonymi dębami i chruściną Arbutus menziesii.",
+        "season": "To przede wszystkim grzyb jesienny. W Europie rośnie od późnego lata do listopada, a w łagodnym roku do grudnia, w rejonie Morza Śródziemnego jeszcze dłużej.\nWe wschodnich Stanach pojawia się od lipca do października po ulewnych deszczach, a zachodni lejkowiec na wybrzeżu Pacyfiku wyrasta od środka zimy do wiosny.",
+        "picking": "Urwij go palcami albo odetnij u podstawy, małe zostaw i bierz tylko tyle, ile zjesz. Obowiązują miejscowe limity zbioru grzybów.\nW ciemnej ściółce świetnie się chowa, więc gdy znajdziesz jeden, dokładnie rozejrzyj się wokół.",
+        "kitchen": "Zanim cokolwiek trafi na patelnię, upewnij się, co to za grzyb. Każdą trąbkę przekrój wzdłuż, wypłucz z liści, owadów i piasku, a potem dobrze osącz.\nNigdy nie jedz go na surowo. Dobrze go przyrządź na ciepło: na maśle, w sosach śmietanowych, w risotto i makaronie albo z rybą i jajkami.\nSmak jest głęboki i dymny, a po wysuszeniu jeszcze się wzmacnia.",
+        "keeps": "Świeży wytrzyma w lodówce tylko kilka dni, ale suszy się szybko i bardzo dobrze. Przechowuj go w zamkniętym słoiku albo zmiel na proszek do sosów i zup.",
+        "source": "Rozpoznawanie i siedlisko: First Nature (Wielka Brytania), MushroomExpert.com i MykoWeb (California Fungi). Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

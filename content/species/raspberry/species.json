@@ -99,6 +99,20 @@
         "keeps": "As framboesas estragam-se muito depressa. Coma-as no próprio dia ou guarde-as sem lavar no frigorífico, um ou dois dias.\nPara as congelar, espalhe-as primeiro num tabuleiro e só depois as meta em sacos. Congeladas, servem para molhos e bolos.",
         "source": "Identificação e habitat: Woodland Trust. Ténia-da-raposa: Serviço Estatal de Saúde e Segurança Alimentar da Baviera (LGL)."
       }
+    },
+    "pl": {
+      "name": "Dzika malina",
+      "description": "Słodkie czerwone owoce na kolczastych pędach.",
+      "howTo": "Latem szukaj krzewów malin w zaroślach, na skrajach lasów, na zrębach i nieużytkach",
+      "guide": {
+        "identify": "Malina rośnie na prostych pędach, często wysokich na człowieka i pokrytych drobnymi, cienkimi kolcami, a nie haczykowatymi kolcami jak u jeżyny. Każdy liść składa się z trzech do siedmiu ząbkowanych listków osadzonych wzdłuż ogonka, zielonych z wierzchu i pokrytych od spodu białym filcem. Małe białe kwiaty zwisają w dół.\nKiedy zrywasz czerwony owoc, jego biały rdzeń zostaje na roślinie, więc zerwana malina jest pusta w środku jak czapeczka.",
+        "habitat": "Szukaj na leśnych polanach i skrajach lasów, na zrębach i pogorzeliskach oraz na kamienistych zboczach. Rośnie też w zaroślach, na wrzosowiskach i w żywopłotach, w całej Europie od nizin po góry. Wkracza na nowe poręby i zanika, gdy drzewa znów podrastają.\nW USA na całej północy i w górach na zachodzie rośnie amerykańska czerwona malina, a na wschodzie malina czarna o purpurowoczarnych, pustych w środku owocach.",
+        "season": "Maliny dojrzewają latem, w południowej Europie i na nizinach już od czerwca. Na północy i w górach dojrzewają w lipcu i sierpniu, a wysoko w górach bywają czasem jeszcze we wrześniu.",
+        "picking": "Zrywaj owoce całkiem czerwone, które schodzą z rdzenia bez ciągnięcia. Łatwo się gniotą, więc wkładaj je do płaskiego pojemnika.\nBawarski urząd zdrowia (LGL) podaje, że w Europie Środkowej nie wykazano, by jedzenie dzikich owoców leśnych było czynnikiem ryzyka zakażenia tasiemcem lisim (bąblowcem), ale i tak zaleca dokładnie je myć. Jaja tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a domowe mrożenie ich nie zabija.",
+        "kitchen": "Kiedy masz pewność co do oznaczenia, jedz je na surowo albo zrób z nich dżem, syrop, ciasta i desery. Dzikie maliny są mniejsze i bardziej aromatyczne od ogrodowych.\nOpłucz je krótko tuż przed użyciem i sprawdź, czy nie ma w nich małych białych larw kistnika malinowca.",
+        "keeps": "Maliny bardzo szybko się psują, więc zjedz je tego samego dnia albo trzymaj nieumyte w lodówce przez dzień, dwa.\nDo mrożenia rozłóż je najpierw na tacy, a potem przesyp do woreczków. Mrożone maliny nadają się do sosów i wypieków.",
+        "source": "Rozpoznawanie i siedlisko: Woodland Trust. Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+      }
     }
   },
   "identification": {

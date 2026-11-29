@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, aguenta um ou dois dias no frigorífico. Às fatias seca bem, e cozinhado congela bem.",
         "source": "Identificação e habitat: Diego Bonetto, Milkwood e registos do NatureMapr. Regras de apanha: Forestry Corporation of NSW. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Maślak zwyczajny",
+      "description": "Grzyb rurkowy o brązowym, śluzowatym kapeluszu, żółtych porach i z pierścieniem na trzonie. Jesienią wyrasta pod sadzonymi sosnami w południowej Australii i w Nowej Zelandii.",
+      "howTo": "Szukaj pod sosnami od marca do czerwca, tydzień lub dwa po porządnym jesiennym deszczu. Sprawdź, czy pod kapeluszem są żółte pory, a na trzonie pierścień",
+      "guide": {
+        "identify": "Kapelusz ma 5–12 cm średnicy i jest kasztanowy do czekoladowobrązowego, na mokro śluzowaty, a po wyschnięciu błyszczący. Pod spodem zamiast blaszek ma gąbkę drobnych żółtych porów, które z wiekiem oliwkowieją.\nBladożółty trzon ma pierścień w postaci spódniczki, białawej do fioletowawej i często lepkiej. Powyżej pierścienia trzon pokrywają drobne brązowe kropki. Maślak zawsze rośnie pod sosnami.\nMaślak ziarnisty (Suillus granulatus) rośnie w tych samych miejscach i też jest jadalny. Nie ma pierścienia, a jego młode pory wydzielają mleczne kropelki.\nGrzyb z blaszkami pod kapeluszem to nie maślak. W lasach sosnowych rośnie też trujący muchomor czerwony, a pod pobliskimi dębami śmiertelnie trujący muchomor sromotnikowy.",
+        "habitat": "Rośnie wyłącznie pod sosnami, najczęściej pod sosną kalifornijską (Pinus radiata). Szukaj go na plantacjach i pod starszymi sosnami w parkach, gdzie leży gruba warstwa igliwia.\nPrzybył z Europy razem z sosnami i jest pospolity w południowo-wschodniej i południowo-zachodniej Australii oraz w Nowej Zelandii.",
+        "season": "To grzyb jesienny: w Australii wyrasta od kwietnia do czerwca, a w Nowej Zelandii od marca do maja. Pojawia się tydzień lub dwa po porządnym deszczu, póki ziemia jest jeszcze ciepła.",
+        "picking": "Ścinaj trzon u podstawy i bierz młode, jędrne owocniki, a stare i rozmiękłe zostawiaj.\nW lasach państwowych Nowej Południowej Walii, zbierając dla siebie, nie potrzebujesz pozwolenia, ale sprawdź, czy las jest otwarty. Inne lasy i prywatne plantacje mają własne zasady, więc najpierw zapytaj.",
+        "kitchen": "Kiedy masz pewność, że to maślak, ściągnij z kapelusza śluzowatą skórkę, a u starszych owocników zeskrob też miękkie pory. Potem dobrze go przyrządź na ciepło.\nUsmaż go z cebulą i czosnkiem, dodaj do zup i gulaszy albo zamarynuj. Jest łagodny i miękki, ale u niektórych osób wywołuje rozstrój żołądka, więc za pierwszym razem zjedz tylko trochę.",
+        "keeps": "W papierowej torebce w lodówce wytrzyma dzień lub dwa. Pokrojony w plasterki dobrze się suszy, a przyrządzony nadaje się do zamrożenia.",
+        "source": "Rozpoznawanie i siedlisko: Diego Bonetto, Milkwood i dane NatureMapr. Zasady zbioru: Forestry Corporation of NSW. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "As flores murcham depressa. Guarde-as no frigorífico, entre folhas de papel de cozinha húmido, e use-as no próprio dia.\nAs flores cristalizadas conservam-se num recipiente hermético, num sítio fresco e escuro.",
         "source": "Identificação e habitat: NatureSpot e extensão da NC State. Cozinha: extensão da Colorado State University e da NC State."
       }
+    },
+    "pl": {
+      "name": "Fiołek wonny",
+      "description": "Drobne fioletowe kwiaty o słodkim zapachu i liście w kształcie serca.",
+      "howTo": "Rośnie wczesną wiosną na skrajach lasów, w żywopłotach i w miejscach zacienionych",
+      "guide": {
+        "identify": "Fiołek wonny to niska roślina z rozetą sercowatych liści na długich ogonkach, o zaokrąglonej nasadzie, karbowanym brzegu i krótkich włoskach. Rozrasta się za pomocą długich, ukorzeniających się rozłogów.\nKażdy kwiat wyrasta z rozety na własnej szypułce i ma pięć nierównych płatków, z których dolny ma z tyłu krótką ostrogę. Kwiaty są zwykle ciemnofioletowe, czasem białe, mają tępe działki kielicha i słodko pachną.\nFiołek psi i pokrewne mu gatunki wyglądają podobnie, ale nie pachną.\nZiarnopłon wiosenny jest trujący i rośnie w tych samych miejscach. Ma lśniące, mięsiste liście bez włosków i kwiaty z 8–12 błyszczącymi żółtymi płatkami.\nTrujące są też obrazki plamiste, które mają lśniące, strzałkowate liście z płatami skierowanymi do tyłu.",
+        "habitat": "Szukaj na skrajach lasów, na skarpach pod żywopłotami, w zacienionej trawie, na przykościelnych cmentarzach, w parkach i starych ogrodach. Lubi wilgotną, żyzną glebę w półcieniu.\nRośnie w większości Europy i w wielu miejscach zdziczał z ogrodów. W USA miejscami rośnie dziko na trawnikach i skrajach lasów.",
+        "season": "Kwitnie od lutego do maja, na łagodnym południu wcześniej, a w dużej części USA w kwietniu i maju. Późnym latem czasem pojawia się jeszcze kilka kwiatów. Liście są najlepsze młode, wiosną.",
+        "picking": "Z każdej kępy zerwij kilka kwiatów i młodych liści, ale rozetę i korzenie zostaw w ziemi i nigdy nie wykopuj roślin. Omijaj pryskane trawniki, pobocza i miejsca, gdzie wyprowadza się psy.",
+        "kitchen": "Kiedy masz pewność co do oznaczenia, dodawaj surowe kwiaty do sałatek i deserów albo kandyzuj je w pasteryzowanym białku i drobnym cukrze. Na syrop fiołkowy zalej je wrzątkiem i zostaw do naciągnięcia, a potem osłódź płyn.\nMłode liście jada się na surowo w sałatkach albo przyrządza jak szpinak. Są łagodne i lekko zagęszczają zupy.\nNigdy nie jedz korzeni ani nasion, które mogą wywołać wymioty. Kwiatów i liści spróbuj najpierw w niewielkiej ilości.",
+        "keeps": "Kwiaty szybko więdną, więc trzymaj je w lodówce między wilgotnymi ręcznikami papierowymi i zużyj tego samego dnia. Kandyzowane kwiaty przechowuj w szczelnym pojemniku w chłodnym, ciemnym miejscu.",
+        "source": "Rozpoznawanie i siedlisko: NatureSpot i NC State Extension. Kuchnia: Colorado State University Extension i NC State Extension."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "Aguenta dois dias no frigorífico, mas não seca bem. Em vez disso, cozinhe-a e congele-a, ou conserve-a em azeite ou vinagre.",
         "source": "Identificação e habitat: First Nature. Conservação: ANSES. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Mleczaj rydz",
+      "description": "Ulubieniec Hiszpanów i Włochów: ma pomarańczowy kapelusz w ciemniejsze kręgi, puszcza marchewkowe mleczko i zielenieje po uszkodzeniu.",
+      "howTo": "Szukaj pod sosnami i świerkami od późnego lata do listopada, a nad Morzem Śródziemnym i na pacyficznym wybrzeżu USA jeszcze zimą. Przełam blaszkę: mleczko musi być pomarańczowe do czerwonego, nigdy białe",
+      "guide": {
+        "identify": "Kapelusz jest pomarańczowy z ciemniejszymi, koncentrycznymi kręgami, a u młodych owocników ma podwinięty brzeg. Później staje się lejkowaty i często pokrywa się zielonymi plamami.\nGęste pomarańczowe blaszki lekko zbiegają na krótki, pusty w środku, pomarańczowy trzon, często upstrzony ciemniejszymi pomarańczowymi dołeczkami.\nPrzełam blaszkę i przyjrzyj się mleczku: jest marchewkowopomarańczowe i może powoli przebarwiać się na winnoczerwono. Blaszki i miąższ zielenieją po uszkodzeniu.\nBiałe albo żółknące mleczko oznacza, że to inny mleczaj, na przykład trujący mleczaj wełnianka (Lactarius torminosus). Jest on bardziej różowy, ma wełnisty, kosmaty brzeg kapelusza i rośnie pod brzozami.",
+        "habitat": "Rośnie pod sosnami na glebach piaszczystych lub wapiennych i często pojawia się w młodnikach i na trawiastych polanach. Pod świerkami rośnie jego bliski krewny, mleczaj świerkowy (Lactarius deterrimus), a pod jodłami mleczaj jodłowy (Lactarius salmonicolor).\nJest pospolity w całej Europie, zwłaszcza w lasach sosnowych Hiszpanii, Portugalii i Włoch. W Ameryce Północnej pod drzewami iglastymi rośnie kilka pokrewnych gatunków z pomarańczowym mleczkiem.",
+        "season": "To grzyb jesienny, który w środkowej i północnej Europie pojawia się od późnego lata do listopada. W śródziemnomorskich lasach sosnowych rośnie po jesiennych deszczach, od października do stycznia, a na pacyficznym wybrzeżu USA przez całą mokrą zimę.",
+        "picking": "Ścinaj trzon u podstawy, sprawdzaj, czy nie ma w nim larw, i zostawiaj małe owocniki. W wielu regionach Hiszpanii i Włoch potrzebne jest pozwolenie albo obowiązuje dzienny limit, więc sprawdź miejscowe przepisy.",
+        "kitchen": "Kiedy już na pewno go rozpoznasz, dobrze go przyrządź na ciepło. Grilluj go z czosnkiem, oliwą i natką pietruszki albo duś z ziemniakami lub ryżem. Pasuje też do mięsa.\nMiąższ jest jędrny i lekko ziarnisty, o łagodnym, żywicznym smaku. Powolne gotowanie usuwa ewentualną gorycz.\nZielone plamy są nieszkodliwe. Barwnik rydza może zabarwić mocz na czerwono, co również jest niegroźne.",
+        "keeps": "W lodówce wytrzyma dwa dni. Źle się suszy, więc zamiast tego przyrządź go i zamroź albo zakonserwuj w oleju lub w occie.",
+        "source": "Rozpoznawanie i siedlisko: First Nature. Przechowywanie: francuska agencja ANSES. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

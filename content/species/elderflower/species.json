@@ -100,6 +100,20 @@
         "keeps": "As flores murcham depressa, por isso use-as no dia em que as apanhar.\nSecas à sombra, as inflorescências guardam-se para chá num frasco hermético. O xarope aguenta umas semanas no frigorífico, ou então pode congelá-lo.",
         "source": "Identificação e habitat: Woodland Trust e BSBI. Espécies parecidas: extensão da University of Minnesota. Apanha e cozinha: extensão da Penn State e da UMass."
       }
+    },
+    "pl": {
+      "name": "Kwiaty czarnego bzu",
+      "description": "Kremowobiałe kwiaty zebrane w duże, płaskie kwiatostany na krzewach czarnego bzu.",
+      "howTo": "Późną wiosną i wczesnym latem szukaj czarnego bzu w żywopłotach i na skrajach lasów",
+      "guide": {
+        "identify": "Czarny bez to zdrewniały krzew lub niewielkie drzewo o korkowatej, bruzdowanej, szarobrązowej korze. Naprzeciwległe liście mają 5–7 ząbkowanych listków i po roztarciu pachną nieprzyjemnie.\nPóźną wiosną pojawiają się płaskie, rozgałęzione kwiatostany drobnych kremowobiałych kwiatów z bladożółtymi pylnikami i słodkim, piżmowym zapachem.\nBez hebd to miękka roślina zielna, co zimę zamierająca, o wzniesionych kwiatostanach i fioletowych pylnikach. Bez koralowy kwitnie wcześniej, a jego kwiatostany są jajowate lub kopulaste. Oba są toksyczne.\nSzczwół plamisty, szalej jadowity i barszcz Sosnowskiego lub Mantegazziego to miękkie, zielone rośliny, a nie zdrewniałe krzewy. Sok barszczu w słońcu parzy skórę, a szczwół ma gładką, pustą w środku łodygę w purpurowe plamy i pachnie myszami. U wszystkich trzech szypułki kwiatów rozchodzą się z jednego punktu jak druty parasola.",
+        "habitat": "Rośnie w żywopłotach, na skrajach lasów, w zaroślach, nad rzekami i na nieużytkach, często blisko domów, na żyznej glebie. Jest pospolity w całej Europie, od nizin po pogórza.\nW Stanach Zjednoczonych w podobnych miejscach rosną na wschodzie rodzimy bez kanadyjski, a na zachodzie bez Sambucus cerulea.",
+        "season": "W północnej i środkowej Europie czarny bez kwitnie od końca maja do czerwca, a na ciepłym południu zaczyna wcześniej. Na wschodzie USA bez kanadyjski kwitnie później i dłużej, głównie w czerwcu i lipcu.",
+        "picking": "Zbieraj w suchy, słoneczny poranek. Wybieraj kwiatostany w pełni rozwinięte, kremowe i słodko pachnące, a te, które zaczynają brązowieć, pomijaj.\nOdcinaj je albo odłamuj u nasady i z każdego krzaka bierz tylko kilka, żeby mógł jeszcze wydać owoce. Delikatnie wytrząśnij z nich owady.",
+        "kitchen": "Gdy masz pewność, że to czarny bez, używaj tylko kwiatów i oddziel je od szypułek, bo szypułki, liście, kora, korzenie i niedojrzałe owoce są trujące.\nKwiaty zalane gorącym syropem cukrowym z cytryną i zostawione do naciągnięcia dadzą syrop z kwiatów bzu, a ususzone nadają się na herbatę. Całe kwiatostany możesz też zanurzyć w cieście i usmażyć, ale grubej szypułki nie jedz.\nSmak jest słodki i kwiatowy, świetnie pasuje do agrestu i truskawek. Owoce, które pojawiają się jesienią, trzeba poddać obróbce termicznej.",
+        "keeps": "Kwiaty szybko więdną, więc wykorzystaj je tego samego dnia, w którym je zerwiesz.\nKwiatostany wysuszone w cieniu przechowuj na herbatę w szczelnym słoiku. Syrop wytrzyma w lodówce kilka tygodni, możesz go też zamrozić.",
+        "source": "Rozpoznawanie i siedlisko: Woodland Trust i BSBI. Gatunki podobne: University of Minnesota Extension. Zbiór i kuchnia: Penn State Extension i UMass Extension."
+      }
     }
   },
   "identification": {
