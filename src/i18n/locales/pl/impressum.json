@@ -1,0 +1,22 @@
+{
+  "title": "Nota prawna",
+  "subtitle": "Impressum",
+  "seoDescription": "Kto stoi za Funges i jak się z nami skontaktować.",
+  "responsibleEntity": {
+    "title": "Podmiot odpowiedzialny za tę witrynę (operator):",
+    "name": "Loris Di Stefano",
+    "address": "C/ del Músic Jarque Cualladó 6",
+    "city": "46009 València",
+    "country": "Hiszpania",
+    "email": "lorisdistefano@pm.me"
+  },
+  "disclaimer": {
+    "title": "Wyłączenie odpowiedzialności",
+    "content": "Autor nie ponosi odpowiedzialności za poprawność, dokładność, aktualność, wiarygodność ani kompletność informacji. Wyłączone są roszczenia wobec autora z tytułu szkód majątkowych lub niemajątkowych wynikających z dostępu do opublikowanych informacji, z ich wykorzystania lub niewykorzystania, z niewłaściwego korzystania z połączenia albo z usterek technicznych."
+  },
+  "disclaimerContent": {
+    "title": "Wyłączenie odpowiedzialności za treści i linki",
+    "content": "Odnośniki i linki do stron internetowych osób trzecich znajdują się poza zakresem naszej odpowiedzialności. Nie ponosimy żadnej odpowiedzialności za takie strony. Użytkownik korzysta z nich i uzyskuje do nich dostęp na własne ryzyko."
+  },
+  "lastUpdated": "Ostatnia aktualizacja: 17.09.2026"
+}

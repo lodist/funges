@@ -1,0 +1,2410 @@
+{
+  "title": "Przepisy",
+  "seoTitle": "Dzika kuchnia: przepisy z grzybami, jagodami i dzikimi ziołami",
+  "subtitle": "Pyszne przepisy z dzikich roślin i grzybów",
+  "filterByIngredient": "Filtruj według składnika",
+  "allIngredients": "Wszystkie składniki",
+  "difficulty": "Trudność",
+  "prepTime": "Czas przygotowania",
+  "cookTime": "Czas gotowania",
+  "servings": "Porcje",
+  "ingredients": "Składniki",
+  "instructions": "Przygotowanie",
+  "tips": "Wskazówki",
+  "warnings": "Ostrzeżenia",
+  "description": "Przepisy na to, co zbierzesz – od tarty z kurkami po syrop z mniszka – z dzikimi grzybami i roślinami potrzebnymi do każdego dania.",
+  "search": {
+    "placeholder": "Szukaj przepisów, składników lub tagów",
+    "no_results": "Nie znaleziono przepisów",
+    "try_adjusting": "Zmień wyszukiwane hasła lub filtry, żeby znaleźć więcej przepisów."
+  },
+  "view_recipe": "Zobacz przepis",
+  "routePanel": {
+    "title": "Przepisy w pobliżu",
+    "subtitle": "Dania z tego, co tu zbierzesz – od najłatwiejszych.",
+    "loading": "Sprawdzanie składników w pobliżu...",
+    "empty": "Na razie nie ma tu przepisów, do których da się wyznaczyć trasę. Spróbuj przesunąć mapę albo użyć swojej lokalizacji.",
+    "stopsEstimated_one": "{{count}} przystanek · ~{{distance}} km",
+    "stopsEstimated_few": "{{count}} przystanki · ~{{distance}} km",
+    "stopsEstimated_many": "{{count}} przystanków · ~{{distance}} km",
+    "stopsEstimated_other": "{{count}} przystanku · ~{{distance}} km",
+    "missingSpecies": "brak: {{species}}",
+    "drawRoute": "Wyznacz trasę",
+    "openInMaps": "Otwórz w Mapach Google",
+    "clearRoute": "Usuń trasę",
+    "walkingSummary": "{{distance}} km pieszo · {{duration}}",
+    "durationMinutes": "{{minutes}} min",
+    "durationHours": "{{hours}} godz. {{minutes}} min",
+    "routingPending": "Wyszukiwanie ścieżek pieszych...",
+    "routingUnavailable": "Brak ścieżek pieszych – pokazano linie proste.",
+    "drivingSummary": "{{distance}} km samochodem · {{duration}}",
+    "coverageFull_one": "Składnik rośnie w pobliżu",
+    "coverageFull_few": "Wszystkie {{count}} składniki w pobliżu",
+    "coverageFull_many": "Wszystkie {{count}} składników w pobliżu",
+    "coverageFull_other": "Wszystkie {{count}} składnika w pobliżu",
+    "coveragePartial": "{{covered}} z {{count}} składników w pobliżu",
+    "openInMapsShort": "Mapy Google"
+  },
+  "species": {
+    "amaranth": "Szarłat szorstki",
+    "black_chant": "Lejkowiec dęty",
+    "chant": "Kurka",
+    "chickweed": "Gwiazdnica pospolita",
+    "sorrel": "Szczaw zwyczajny",
+    "dandelion": "Mniszek lekarski",
+    "chestnut": "Kasztan jadalny",
+    "mushroom": "Borowik szlachetny",
+    "nettle": "Pokrzywa zwyczajna",
+    "parasol": "Czubajka kania",
+    "masterwort": "Gorysz miarz",
+    "morel": "Smardz",
+    "st_george": "Gęśnica wiosenna",
+    "walnut": "Orzech włoski",
+    "lingonb": "Borówka brusznica",
+    "garlic": "Czosnek niedźwiedzi",
+    "garlic_wild": "Czosnek niedźwiedzi",
+    "artichoke": "Dziki karczoch",
+    "asparagus": "Dziki szparag",
+    "strawberry": "Poziomka pospolita",
+    "saffron_milk_cap": "Mleczaj rydz",
+    "hedgehog_mushroom": "Kolczak obłączasty",
+    "shaggy_mane": "Czernidłak kołpakowaty",
+    "giant_puffball": "Purchawica olbrzymia",
+    "matsutake": "Matsutake",
+    "lions_mane": "Soplówka jeżowata",
+    "hen_of_the_woods": "Żagwica listkowata",
+    "ramps": "Czosnek amerykański (ramps)",
+    "fiddleheads": "Pędy pióropusznika strusiego",
+    "cloudberry": "Malina moroszka",
+    "huckleberry": "Huckleberry",
+    "pawpaw": "Asymina trójklapowa",
+    "rose_hips": "Owoce dzikiej róży",
+    "sloes": "Tarnina",
+    "sea_buckthorn": "Rokitnik zwyczajny",
+    "chicken-of-the-woods": "Żółciak siarkowy",
+    "oyster-mushroom": "Boczniak ostrygowaty",
+    "elderflower": "Kwiaty czarnego bzu",
+    "elderberry": "Owoce czarnego bzu",
+    "blackberry": "Jeżyna",
+    "blueberry": "Borówka czarna",
+    "hazelnut": "Orzech laskowy",
+    "wild-mint": "Dzikie mięty",
+    "violets": "Fiołek wonny",
+    "plantain": "Babka zwyczajna",
+    "daisy": "Stokrotka pospolita"
+  },
+  "tags": {
+    "vegetarian": "Wegetariańskie",
+    "vegan": "Wegańskie",
+    "gluten-free": "Bezglutenowe",
+    "quick": "Szybkie",
+    "easy": "Łatwe",
+    "medium": "Średnie",
+    "hard": "Trudne",
+    "soup": "Zupa",
+    "pasta": "Makaron",
+    "salad": "Sałatka",
+    "dessert": "Deser",
+    "drink": "Napój",
+    "sauce": "Sos",
+    "main": "Danie główne",
+    "side": "Dodatek",
+    "appetizer": "Przystawka",
+    "breakfast": "Śniadanie",
+    "lunch": "Obiad",
+    "dinner": "Kolacja",
+    "snack": "Przekąska",
+    "beverage": "Napój"
+  },
+  "list_of_recipes": {
+    "amaranth-wild-greens-patties": {
+      "title": "Kotleciki z szarłatu i dzikich ziół",
+      "ingredients": [
+        "100 g nasion szarłatu (amarantusa)",
+        "250 ml wody",
+        "50 g mieszanych dzikich ziół (gwiazdnicy, szczawiu, mniszka), drobno posiekanych",
+        "1 małe jajko",
+        "2 łyżki mąki albo bułki tartej",
+        "Sól, pieprz, oliwa"
+      ],
+      "instructions": [
+        "Ugotuj szarłat: gotuj nasiona w wodzie, aż całkowicie ją wchłoną (15–20 min). Lekko przestudź.",
+        "Wymieszaj: połącz ugotowany szarłat z ziołami, jajkiem, mąką, solą i pieprzem.",
+        "Uformuj kotleciki: zwilż dłonie i ulep z masy małe kotleciki.",
+        "Usmaż: smaż kotleciki na patelni z oliwą po 3–4 min z każdej strony, aż się zarumienią.",
+        "Podawaj: z sosem jogurtowym, z pesto albo jako wegetariańską alternatywę dla burgera."
+      ],
+      "species": ["amaranth", "chickweed", "sorrel", "dandelion"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Ugotuj szarłat: gotuj nasiona w wodzie, aż całkowicie ją wchłoną (15–20 min). Lekko przestudź."
+        },
+        {
+          "step": 2,
+          "instruction": "Wymieszaj: połącz ugotowany szarłat z ziołami, jajkiem, mąką, solą i pieprzem."
+        },
+        {
+          "step": 3,
+          "instruction": "Uformuj kotleciki: zwilż dłonie i ulep z masy małe kotleciki."
+        },
+        {
+          "step": 4,
+          "instruction": "Usmaż: smaż kotleciki na patelni z oliwą po 3–4 min z każdej strony, aż się zarumienią."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: z sosem jogurtowym, z pesto albo jako wegetariańską alternatywę dla burgera."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "15 min",
+      "cookTime": "25 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "main", "easy"],
+      "safetyNotes": []
+    },
+    "black-chanterelle-cream-sauce": {
+      "title": "Śmietanowy sos z lejkowców dętych",
+      "ingredients": [
+        "100 g świeżych lejkowców dętych (albo 30 g suszonych)",
+        "1 mała szalotka, drobno posiekana",
+        "1 ząbek czosnku, drobno posiekany",
+        "1 łyżka masła",
+        "100 ml białego wina (opcjonalnie)",
+        "200 ml śmietanki 30%",
+        "Sól i czarny pieprz do smaku",
+        "Świeży tymianek (opcjonalnie)"
+      ],
+      "instructions": [
+        "Przygotuj grzyby: jeśli używasz suszonych, namocz je na 20 min w gorącej wodzie, a potem odcedź i odciśnij.",
+        "Zeszklij szalotkę: roztop masło na patelni i duś na nim szalotkę z czosnkiem, aż zmiękną.",
+        "Dodaj grzyby: wrzuć lejkowce i smaż 5–7 min.",
+        "Podlej winem (opcjonalnie): wlej wino i gotuj, aż odparuje o połowę.",
+        "Dodaj śmietankę: wlej śmietankę i gotuj 5 min, aż sos lekko zgęstnieje. Dopraw do smaku solą, pieprzem i tymiankiem.",
+        "Podawaj: sos idealnie pasuje do świeżego makaronu, polenty albo pieczonych ziemniaków."
+      ],
+      "species": ["black_chant"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj grzyby: jeśli używasz suszonych, namocz je na 20 min w gorącej wodzie, a potem odcedź i odciśnij."
+        },
+        {
+          "step": 2,
+          "instruction": "Zeszklij szalotkę: roztop masło na patelni i duś na nim szalotkę z czosnkiem, aż zmiękną."
+        },
+        {
+          "step": 3,
+          "instruction": "Dodaj grzyby: wrzuć lejkowce i smaż 5–7 min."
+        },
+        {
+          "step": 4,
+          "instruction": "Podlej winem (opcjonalnie): wlej wino i gotuj, aż odparuje o połowę."
+        },
+        {
+          "step": 5,
+          "instruction": "Dodaj śmietankę: wlej śmietankę i gotuj 5 min, aż sos lekko zgęstnieje. Dopraw do smaku solą, pieprzem i tymiankiem."
+        },
+        {
+          "step": 6,
+          "instruction": "Podawaj: sos idealnie pasuje do świeżego makaronu, polenty albo pieczonych ziemniaków."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "20 min",
+      "cookTime": "15 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "sauce", "easy"],
+      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+    },
+    "chanterelle-herb-tart": {
+      "title": "Tarta z kurkami i ziołami",
+      "ingredients": [
+        "200 g świeżych kurek",
+        "1 mały por, pokrojony w cienkie plasterki",
+        "2 jajka",
+        "100 ml śmietanki 30%",
+        "1 łyżka oliwy",
+        "Świeży tymianek i natka pietruszki, posiekane",
+        "Sól i pieprz do smaku",
+        "1 płat ciasta francuskiego"
+      ],
+      "instructions": [
+        "Oczyść grzyby: kurki przetrzyj pędzelkiem albo wilgotną ściereczką.",
+        "Podsmaż pora i kurki: rozgrzej oliwę na patelni i duś pora, aż zmięknie. Dodaj kurki i smaż 5 minut. Dopraw solą.",
+        "Przygotuj masę jajeczną: roztrzep jajka ze śmietanką, ziołami, solą i pieprzem.",
+        "Złóż tartę: wyłóż formę ciastem francuskim, rozłóż na nim kurki z porem i zalej masą jajeczną.",
+        "Upiecz: piecz w piekarniku nagrzanym do 180°C przez 25–30 minut, aż tarta się zarumieni.",
+        "Podawaj: na ciepło albo na zimno – idealna na leśny brunch."
+      ],
+      "species": ["chant"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oczyść grzyby: kurki przetrzyj pędzelkiem albo wilgotną ściereczką."
+        },
+        {
+          "step": 2,
+          "instruction": "Podsmaż pora i kurki: rozgrzej oliwę na patelni i duś pora, aż zmięknie. Dodaj kurki i smaż 5 minut. Dopraw solą."
+        },
+        {
+          "step": 3,
+          "instruction": "Przygotuj masę jajeczną: roztrzep jajka ze śmietanką, ziołami, solą i pieprzem."
+        },
+        {
+          "step": 4,
+          "instruction": "Złóż tartę: wyłóż formę ciastem francuskim, rozłóż na nim kurki z porem i zalej masą jajeczną."
+        },
+        {
+          "step": 5,
+          "instruction": "Upiecz: piecz w piekarniku nagrzanym do 180°C przez 25–30 minut, aż tarta się zarumieni."
+        },
+        {
+          "step": 6,
+          "instruction": "Podawaj: na ciepło albo na zimno – idealna na leśny brunch."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "medium",
+      "prepTime": "20 min",
+      "cookTime": "30 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "main", "medium"],
+      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+    },
+    "chickweed-sorrel-salad-with-walnut-vinaigrette": {
+      "title": "Sałatka z gwiazdnicy i szczawiu z winegretem orzechowym",
+      "ingredients": [
+        "2 garście świeżych listków gwiazdnicy",
+        "1 garść liści szczawiu, posiekanych",
+        "1 mała garść orzechów włoskich, uprażonych i posiekanych",
+        "2 łyżeczki oleju z orzechów włoskich (albo oliwy)",
+        "1 łyżeczka octu jabłkowego",
+        "1 łyżeczka miodu",
+        "Sól i pieprz do smaku"
+      ],
+      "instructions": [
+        "Upraż orzechy: praż je na suchej patelni 3–4 minuty, aż zaczną pachnieć. Przestudź.",
+        "Umyj zieleninę: opłucz gwiazdnicę i szczaw, a potem delikatnie osusz czystą ściereczką.",
+        "Przygotuj winegret: w miseczce roztrzep olej z octem, miodem, solą i pieprzem.",
+        "Wymieszaj sałatkę: w dużej misce połącz gwiazdnicę, szczaw i orzechy. Polej winegretem i delikatnie wymieszaj.",
+        "Podawaj: od razu – to świeża, lekko kwaskowa sałatka."
+      ],
+      "species": ["chickweed", "sorrel", "walnut"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Upraż orzechy: praż je na suchej patelni 3–4 minuty, aż zaczną pachnieć. Przestudź."
+        },
+        {
+          "step": 2,
+          "instruction": "Umyj zieleninę: opłucz gwiazdnicę i szczaw, a potem delikatnie osusz czystą ściereczką."
+        },
+        {
+          "step": 3,
+          "instruction": "Przygotuj winegret: w miseczce roztrzep olej z octem, miodem, solą i pieprzem."
+        },
+        {
+          "step": 4,
+          "instruction": "Wymieszaj sałatkę: w dużej misce połącz gwiazdnicę, szczaw i orzechy. Polej winegretem i delikatnie wymieszaj."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: od razu – to świeża, lekko kwaskowa sałatka."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "5 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "salad", "easy"],
+      "safetyNotes": []
+    },
+    "chestnut-mushroom-soup": {
+      "title": "Zupa z kasztanów jadalnych i grzybów",
+      "ingredients": [
+        "200 g pieczonych kasztanów jadalnych (obranych)",
+        "150 g grzybów leśnych (najlepiej borowików szlachetnych albo lejkowców dętych)",
+        "1 mała cebula, posiekana",
+        "1 ząbek czosnku, drobno posiekany",
+        "500 ml bulionu warzywnego",
+        "1 łyżka masła",
+        "1 gałązka tymianku",
+        "100 ml śmietanki 30% (opcjonalnie)",
+        "Sól i pieprz do smaku"
+      ],
+      "instructions": [
+        "Zeszklij cebulę: w garnku roztop masło i duś cebulę z czosnkiem, aż zmiękną.",
+        "Dodaj grzyby: wrzuć posiekane grzyby i smaż 5 minut.",
+        "Dodaj kasztany i bulion: wrzuć kasztany, wlej bulion warzywny i dodaj tymianek.",
+        "Gotuj: zagotuj zupę, a potem zmniejsz ogień i gotuj ją powoli przez 20 minut.",
+        "Zmiksuj: wyjmij tymianek i zmiksuj zupę blenderem ręcznym na gładki krem.",
+        "Wykończ: jeśli chcesz, dodaj śmietankę. Dopraw solą i pieprzem.",
+        "Podawaj gorącą, z wiejskim chlebem albo skropioną oliwą truflową."
+      ],
+      "species": ["chestnut", "mushroom", "black_chant", "chant"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zeszklij cebulę: w garnku roztop masło i duś cebulę z czosnkiem, aż zmiękną."
+        },
+        {
+          "step": 2,
+          "instruction": "Dodaj grzyby: wrzuć posiekane grzyby i smaż 5 minut."
+        },
+        {
+          "step": 3,
+          "instruction": "Dodaj kasztany i bulion: wrzuć kasztany, wlej bulion warzywny i dodaj tymianek."
+        },
+        {
+          "step": 4,
+          "instruction": "Gotuj: zagotuj zupę, a potem zmniejsz ogień i gotuj ją powoli przez 20 minut."
+        },
+        {
+          "step": 5,
+          "instruction": "Zmiksuj: wyjmij tymianek i zmiksuj zupę blenderem ręcznym na gładki krem."
+        },
+        {
+          "step": 6,
+          "instruction": "Wykończ: jeśli chcesz, dodaj śmietankę. Dopraw solą i pieprzem."
+        },
+        {
+          "step": 7,
+          "instruction": "Podawaj gorącą, z wiejskim chlebem albo skropioną oliwą truflową."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "medium",
+      "prepTime": "10 min",
+      "cookTime": "25 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "soup", "medium"],
+      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+    },
+    "dandelion-flower-syrup": {
+      "title": "Syrop z kwiatów mniszka",
+      "ingredients": [
+        "100 kwiatów mniszka lekarskiego (tylko żółte płatki)",
+        "500 ml wody",
+        "300 g cukru",
+        "Sok z 1 cytryny"
+      ],
+      "instructions": [
+        "Oczyść kwiaty: oddziel żółte płatki od zielonych części (te są gorzkie). Delikatnie opłucz płatki.",
+        "Zrób napar: w garnku zagotuj wodę, wrzuć płatki i gotuj na małym ogniu 10 minut.",
+        "Odstaw na noc: zdejmij garnek z ognia, przykryj i zostaw do rana, żeby napar się naciągnął.",
+        "Przecedź: odcedź napar przez sito, a płatki wyrzuć. Do płynu dodaj sok z cytryny i cukier.",
+        "Zagęść: gotuj na małym ogniu, aż płyn zgęstnieje do konsystencji syropu (20–30 minut).",
+        "Przechowuj: przelej do wyparzonych słoików. Świetnie smakuje z naleśnikami, serem albo w herbacie."
+      ],
+      "species": ["dandelion"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oczyść kwiaty: oddziel żółte płatki od zielonych części (te są gorzkie). Delikatnie opłucz płatki."
+        },
+        {
+          "step": 2,
+          "instruction": "Zrób napar: w garnku zagotuj wodę, wrzuć płatki i gotuj na małym ogniu 10 minut."
+        },
+        {
+          "step": 3,
+          "instruction": "Odstaw na noc: zdejmij garnek z ognia, przykryj i zostaw do rana, żeby napar się naciągnął."
+        },
+        {
+          "step": 4,
+          "instruction": "Przecedź: odcedź napar przez sito, a płatki wyrzuć. Do płynu dodaj sok z cytryny i cukier."
+        },
+        {
+          "step": 5,
+          "instruction": "Zagęść: gotuj na małym ogniu, aż płyn zgęstnieje do konsystencji syropu (20–30 minut)."
+        },
+        {
+          "step": 6,
+          "instruction": "Przechowuj: przelej do wyparzonych słoików. Świetnie smakuje z naleśnikami, serem albo w herbacie."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "medium",
+      "prepTime": "20 min",
+      "cookTime": "30 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "sauce", "dessert", "medium"],
+      "safetyNotes": []
+    },
+    "nettle-soup": {
+      "title": "Zupa z pokrzywy",
+      "ingredients": [
+        "1 średnia cebula, posiekana",
+        "1 ząbek czosnku, drobno posiekany",
+        "1 łyżka masła albo oliwy",
+        "2 średnie ziemniaki, obrane i pokrojone w kostkę",
+        "1 l bulionu warzywnego",
+        "2 duże garście świeżych liści pokrzywy (załóż rękawiczki!)",
+        "100 ml śmietanki 30% albo napoju owsianego (opcjonalnie)",
+        "Sól i pieprz do smaku"
+      ],
+      "instructions": [
+        "Zeszklij cebulę: w garnku rozgrzej masło i duś na nim cebulę z czosnkiem, aż zmiękną.",
+        "Dodaj ziemniaki: wrzuć ziemniaki i podsmażaj 5 minut.",
+        "Dodaj bulion: wlej bulion warzywny i zagotuj.",
+        "Dodaj pokrzywę: po 10 minutach wrzuć pokrzywę i gotuj na małym ogniu jeszcze 5–7 minut.",
+        "Zmiksuj: blenderem ręcznym zmiksuj zupę na gładki krem.",
+        "Wykończ: jeśli chcesz, dodaj śmietankę albo napój owsiany. Dopraw solą i pieprzem.",
+        "Podawaj gorącą, skropioną oliwą albo z grzankami."
+      ],
+      "species": ["nettle"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zeszklij cebulę: w garnku rozgrzej masło i duś na nim cebulę z czosnkiem, aż zmiękną."
+        },
+        {
+          "step": 2,
+          "instruction": "Dodaj ziemniaki: wrzuć ziemniaki i podsmażaj 5 minut."
+        },
+        {
+          "step": 3,
+          "instruction": "Dodaj bulion: wlej bulion warzywny i zagotuj."
+        },
+        {
+          "step": 4,
+          "instruction": "Dodaj pokrzywę: po 10 minutach wrzuć pokrzywę i gotuj na małym ogniu jeszcze 5–7 minut."
+        },
+        {
+          "step": 5,
+          "instruction": "Zmiksuj: blenderem ręcznym zmiksuj zupę na gładki krem."
+        },
+        {
+          "step": 6,
+          "instruction": "Wykończ: jeśli chcesz, dodaj śmietankę albo napój owsiany. Dopraw solą i pieprzem."
+        },
+        {
+          "step": 7,
+          "instruction": "Podawaj gorącą, skropioną oliwą albo z grzankami."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "medium",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "soup", "medium"],
+      "safetyNotes": ["Przy pracy ze świeżą pokrzywą zakładaj rękawiczki."]
+    },
+    "parasol-mushroom-schnitzel": {
+      "title": "Kotlety z kani",
+      "ingredients": [
+        "2–4 duże kapelusze czubajki kani",
+        "1 jajko",
+        "4 łyżki bułki tartej",
+        "2 łyżki tartego parmezanu (opcjonalnie)",
+        "Sól i pieprz",
+        "Olej albo masło do smażenia"
+      ],
+      "instructions": [
+        "Oczyść grzyby: przetrzyj kapelusze wilgotną ściereczką. Nie myj ich pod wodą.",
+        "Przygotuj panierkę: w jednej misce roztrzep jajko. W drugiej wymieszaj bułkę tartą z solą, pieprzem i parmezanem.",
+        "Panieruj: każdy kapelusz zanurz w jajku, a potem obtocz w panierce.",
+        "Smaż: rozgrzej olej albo masło na patelni. Smaż kapelusze na średnim ogniu, aż będą złociste i chrupiące (ok. 3 minuty z każdej strony).",
+        "Podawaj: z cząstkami cytryny i świeżą sałatką. Wegetariańska klasyka."
+      ],
+      "species": ["parasol"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oczyść grzyby: przetrzyj kapelusze wilgotną ściereczką. Nie myj ich pod wodą."
+        },
+        {
+          "step": 2,
+          "instruction": "Przygotuj panierkę: w jednej misce roztrzep jajko. W drugiej wymieszaj bułkę tartą z solą, pieprzem i parmezanem."
+        },
+        {
+          "step": 3,
+          "instruction": "Panieruj: każdy kapelusz zanurz w jajku, a potem obtocz w panierce."
+        },
+        {
+          "step": 4,
+          "instruction": "Smaż: rozgrzej olej albo masło na patelni. Smaż kapelusze na średnim ogniu, aż będą złociste i chrupiące (ok. 3 minuty z każdej strony)."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: z cząstkami cytryny i świeżą sałatką. Wegetariańska klasyka."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "6 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "main", "easy"],
+      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+    },
+    "masterwort-infused-honey-glaze": {
+      "title": "Miodowa glazura z korzeniem gorysza miarza",
+      "ingredients": [
+        "1 łyżeczka suszonego korzenia gorysza miarza albo 2 łyżeczki świeżego, startego",
+        "150 ml miodu",
+        "1 łyżka wody",
+        "Otarta skórka z ½ cytryny"
+      ],
+      "instructions": [
+        "Podgrzej miód: w małym rondelku delikatnie ogrzewaj miód z wodą na małym ogniu.",
+        "Aromatyzuj: dodaj gorysz i skórkę z cytryny. Zamieszaj i trzymaj na bardzo małym ogniu przez 5–10 minut (nie dopuść do wrzenia).",
+        "Przecedź: zdejmij z ognia i przecedź przez gęste sitko albo gazę.",
+        "Przelej do słoika: wlej glazurę do czystego słoika.",
+        "Wykorzystaj: glazura świetnie pasuje do pieczonych warzyw, grillowanych owoców albo dziczyzny. W lodówce wytrzyma wiele tygodni."
+      ],
+      "species": ["masterwort"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Podgrzej miód: w małym rondelku delikatnie ogrzewaj miód z wodą na małym ogniu."
+        },
+        {
+          "step": 2,
+          "instruction": "Aromatyzuj: dodaj gorysz i skórkę z cytryny. Zamieszaj i trzymaj na bardzo małym ogniu przez 5–10 minut (nie dopuść do wrzenia)."
+        },
+        {
+          "step": 3,
+          "instruction": "Przecedź: zdejmij z ognia i przecedź przez gęste sitko albo gazę."
+        },
+        {
+          "step": 4,
+          "instruction": "Przelej do słoika: wlej glazurę do czystego słoika."
+        },
+        {
+          "step": 5,
+          "instruction": "Wykorzystaj: glazura świetnie pasuje do pieczonych warzyw, grillowanych owoców albo dziczyzny. W lodówce wytrzyma wiele tygodni."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "medium",
+      "prepTime": "5 min",
+      "cookTime": "10 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "sauce", "medium"],
+      "safetyNotes": []
+    },
+    "morel-chestnut-stuffing": {
+      "title": "Farsz ze smardzów i kasztanów jadalnych",
+      "ingredients": [
+        "100 g smardzów (świeżych albo suszonych, wcześniej namoczonych)",
+        "150 g pieczonych kasztanów jadalnych, posiekanych",
+        "1 mała cebula, pokrojona w kostkę",
+        "2 ząbki czosnku, drobno posiekane",
+        "3 kromki wiejskiego chleba, pokrojone w kostkę",
+        "100 ml bulionu warzywnego",
+        "1 łyżka masła",
+        "Świeży tymianek, sól i pieprz"
+      ],
+      "instructions": [
+        "Zeszklij cebulę: na patelni roztop masło i duś cebulę z czosnkiem, aż zmiękną.",
+        "Dodaj grzyby i kasztany: wrzuć smardze z kasztanami i smaż 5 minut.",
+        "Dodaj chleb: wrzuć kostki chleba i delikatnie wymieszaj. Wlej bulion i zamieszaj.",
+        "Dopraw: dodaj tymianek, sól i pieprz. Odczekaj, aż płyn się wchłonie.",
+        "Zapiecz: przełóż farsz do naczynia żaroodpornego i piecz w piekarniku nagrzanym do 180°C przez 20 minut, aż się zarumieni.",
+        "Podawaj jako dodatek do pieczonego mięsa albo jako wegetariańskie danie główne."
+      ],
+      "species": ["morel", "chestnut", "garlic", "bread"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zeszklij cebulę: na patelni roztop masło i duś cebulę z czosnkiem, aż zmiękną."
+        },
+        {
+          "step": 2,
+          "instruction": "Dodaj grzyby i kasztany: wrzuć smardze z kasztanami i smaż 5 minut."
+        },
+        {
+          "step": 3,
+          "instruction": "Dodaj chleb: wrzuć kostki chleba i delikatnie wymieszaj. Wlej bulion i zamieszaj."
+        },
+        {
+          "step": 4,
+          "instruction": "Dopraw: dodaj tymianek, sól i pieprz. Odczekaj, aż płyn się wchłonie."
+        },
+        {
+          "step": 5,
+          "instruction": "Zapiecz: przełóż farsz do naczynia żaroodpornego i piecz w piekarniku nagrzanym do 180°C przez 20 minut, aż się zarumieni."
+        },
+        {
+          "step": 6,
+          "instruction": "Podawaj jako dodatek do pieczonego mięsa albo jako wegetariańskie danie główne."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "medium",
+      "prepTime": "15 min",
+      "cookTime": "25 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "side", "medium"],
+      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+    },
+    "nettle-potato-frittata": {
+      "title": "Frittata z pokrzywą i ziemniakami",
+      "ingredients": [
+        "150 g blanszowanej pokrzywy",
+        "2 średnie ziemniaki, pokrojone w cienkie plasterki",
+        "1 cebula, pokrojona w piórka",
+        "5 jajek",
+        "Sól i pieprz",
+        "1 łyżka oliwy"
+      ],
+      "instructions": [
+        "Zblanszuj pokrzywę: obgotuj ją krótko, przez 2 minuty. Odcedź i posiekaj.",
+        "Usmaż ziemniaki: na patelni smaż ziemniaki z cebulą na oliwie, aż się zarumienią.",
+        "Dodaj pokrzywę: wrzuć posiekaną pokrzywę i smaż jeszcze 2 minuty.",
+        "Dodaj jajka: roztrzep jajka z solą i pieprzem i wlej na patelnię.",
+        "Usmaż frittatę: trzymaj ją na małym ogniu, aż spód się zetnie, a potem zapiecz wierzch pod grillem piekarnika albo przewróć frittatę na drugą stronę.",
+        "Podawaj na ciepło albo na zimno – idealna na piknik albo na śniadanie."
+      ],
+      "species": ["nettle"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zblanszuj pokrzywę: obgotuj ją krótko, przez 2 minuty. Odcedź i posiekaj."
+        },
+        {
+          "step": 2,
+          "instruction": "Usmaż ziemniaki: na patelni smaż ziemniaki z cebulą na oliwie, aż się zarumienią."
+        },
+        {
+          "step": 3,
+          "instruction": "Dodaj pokrzywę: wrzuć posiekaną pokrzywę i smaż jeszcze 2 minuty."
+        },
+        {
+          "step": 4,
+          "instruction": "Dodaj jajka: roztrzep jajka z solą i pieprzem i wlej na patelnię."
+        },
+        {
+          "step": 5,
+          "instruction": "Usmaż frittatę: trzymaj ją na małym ogniu, aż spód się zetnie, a potem zapiecz wierzch pod grillem piekarnika albo przewróć frittatę na drugą stronę."
+        },
+        {
+          "step": 6,
+          "instruction": "Podawaj na ciepło albo na zimno – idealna na piknik albo na śniadanie."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "main", "easy"],
+      "safetyNotes": ["Przy pracy ze świeżą pokrzywą zakładaj rękawiczki."]
+    },
+    "st-george-s-mushroom-spring-frittata": {
+      "title": "Wiosenna frittata z gęśnicami i pokrzywą",
+      "ingredients": [
+        "150 g gęśnic wiosennych (Calocybe gambosa), pokrojonych w plasterki",
+        "1 mała cebula, posiekana",
+        "150 g blanszowanej pokrzywy albo szpinaku",
+        "6 jajek",
+        "2 łyżki tartego sera (np. pecorino albo parmezanu)",
+        "Sól i pieprz",
+        "1 łyżka oliwy albo masła"
+      ],
+      "instructions": [
+        "Przygotuj grzyby: dokładnie je oczyść i pokrój w plasterki.",
+        "Podsmaż: duś cebulę na oliwie, aż zmięknie, potem dodaj grzyby i smaż 5–7 minut. Dodaj blanszowaną pokrzywę.",
+        "Przygotuj jajka: w misce roztrzep jajka z serem, solą i pieprzem.",
+        "Połącz: zalej grzyby na patelni jajkami. Smaż na małym ogniu, aż masa prawie się zetnie.",
+        "Zapiecz: wstaw patelnię na 5 minut do piekarnika albo pod grill, żeby wierzch się zarumienił (albo ostrożnie przewróć frittatę).",
+        "Podawaj: na ciepło albo w temperaturze pokojowej – idealna na wiosenny piknik albo brunch."
+      ],
+      "species": ["st_george", "nettle"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj grzyby: dokładnie je oczyść i pokrój w plasterki."
+        },
+        {
+          "step": 2,
+          "instruction": "Podsmaż: duś cebulę na oliwie, aż zmięknie, potem dodaj grzyby i smaż 5–7 minut. Dodaj blanszowaną pokrzywę."
+        },
+        {
+          "step": 3,
+          "instruction": "Przygotuj jajka: w misce roztrzep jajka z serem, solą i pieprzem."
+        },
+        {
+          "step": 4,
+          "instruction": "Połącz: zalej grzyby na patelni jajkami. Smaż na małym ogniu, aż masa prawie się zetnie."
+        },
+        {
+          "step": 5,
+          "instruction": "Zapiecz: wstaw patelnię na 5 minut do piekarnika albo pod grill, żeby wierzch się zarumienił (albo ostrożnie przewróć frittatę)."
+        },
+        {
+          "step": 6,
+          "instruction": "Podawaj: na ciepło albo w temperaturze pokojowej – idealna na wiosenny piknik albo brunch."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "main", "easy"],
+      "safetyNotes": [
+        "Przy pracy ze świeżą pokrzywą zakładaj rękawiczki.",
+        "Zadbaj o pewne rozpoznanie zebranych grzybów."
+      ]
+    },
+    "walnut-lingonberry-wild-tapenade": {
+      "title": "Dzika tapenada z orzechów włoskich i borówki brusznicy",
+      "ingredients": [
+        "100 g orzechów włoskich",
+        "2 łyżki konfitury z borówki brusznicy albo jej świeżych owoców",
+        "1 ząbek czosnku",
+        "1 łyżka czosnku niedźwiedziego albo posiekanej natki pietruszki",
+        "2 łyżki oliwy",
+        "Sól i pieprz do smaku"
+      ],
+      "instructions": [
+        "Upraż orzechy: lekko podpraż orzechy na patelni, aż się zezłocą. Przestudź.",
+        "Zmiksuj: włóż do malaksera wszystkie składniki: orzechy, czosnek, borówkę brusznicę, zioła i oliwę.",
+        "Dopraw: dodaj sól i pieprz do smaku. Miksuj pulsacyjnie, aż powstanie grubo zmielona pasta do smarowania.",
+        "Podawaj: idealna na pieczywo, jako sos albo do serów i grillowanych warzyw."
+      ],
+      "species": ["walnut", "lingonb", "garlic", "masterwort"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Upraż orzechy: lekko podpraż orzechy na patelni, aż się zezłocą. Przestudź."
+        },
+        {
+          "step": 2,
+          "instruction": "Zmiksuj: włóż do malaksera wszystkie składniki: orzechy, czosnek, borówkę brusznicę, zioła i oliwę."
+        },
+        {
+          "step": 3,
+          "instruction": "Dopraw: dodaj sól i pieprz do smaku. Miksuj pulsacyjnie, aż powstanie grubo zmielona pasta do smarowania."
+        },
+        {
+          "step": 4,
+          "instruction": "Podawaj: idealna na pieczywo, jako sos albo do serów i grillowanych warzyw."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "5 min",
+      "cookTime": "5 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "appetizer", "easy"],
+      "safetyNotes": []
+    },
+    "wild-artichoke-lemon-pasta": {
+      "title": "Makaron z dzikimi karczochami i cytryną",
+      "ingredients": [
+        "2–3 serca dzikich karczochów, oczyszczone i pokrojone w plasterki",
+        "2 ząbki czosnku, pokrojone w cienkie plasterki",
+        "Otarta skórka i sok z 1 cytryny",
+        "2 łyżki oliwy",
+        "200 g makaronu (linguine albo tagliatelle)",
+        "Sól i czarny pieprz",
+        "Dzika mięta albo świeża natka pietruszki do posypania"
+      ],
+      "instructions": [
+        "Przygotuj karczochy: usuń zewnętrzne liście i włochaty środek (tzw. sianko). Serca pokrój w cienkie plasterki.",
+        "Podsmaż: na oliwie delikatnie duś czosnek z karczochami przez 10 minut, aż zmiękną.",
+        "Ugotuj makaron: gotuj go al dente w osolonej wodzie. Odlej i zachowaj 125 ml wody z gotowania.",
+        "Wymieszaj: połącz makaron z karczochami, sokiem i skórką z cytryny oraz wodą z gotowania.",
+        "Podawaj: dopraw solą i pieprzem, a potem posyp świeżymi ziołami. Świeżo, dziko i po śródziemnomorsku."
+      ],
+      "species": ["artichoke", "garlic"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj karczochy: usuń zewnętrzne liście i włochaty środek (tzw. sianko). Serca pokrój w cienkie plasterki."
+        },
+        {
+          "step": 2,
+          "instruction": "Podsmaż: na oliwie delikatnie duś czosnek z karczochami przez 10 minut, aż zmiękną."
+        },
+        {
+          "step": 3,
+          "instruction": "Ugotuj makaron: gotuj go al dente w osolonej wodzie. Odlej i zachowaj 125 ml wody z gotowania."
+        },
+        {
+          "step": 4,
+          "instruction": "Wymieszaj: połącz makaron z karczochami, sokiem i skórką z cytryny oraz wodą z gotowania."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: dopraw solą i pieprzem, a potem posyp świeżymi ziołami. Świeżo, dziko i po śródziemnomorsku."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "15 min",
+      "cookTime": "20 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "pasta", "main", "easy"],
+      "safetyNotes": []
+    },
+    "wild-asparagus-dandelion-stir-fry": {
+      "title": "Dzikie szparagi z mniszkiem z patelni",
+      "ingredients": [
+        "200 g dzikich szparagów, oczyszczonych",
+        "1 garść młodych liści mniszka, umytych i posiekanych",
+        "2 ząbki czosnku, pokrojone w plasterki",
+        "1 łyżka oliwy",
+        "1 łyżeczka otartej skórki z cytryny",
+        "Sól i pieprz do smaku",
+        "Opcjonalnie: szczypta płatków chili"
+      ],
+      "instructions": [
+        "Zblanszuj szparagi: obgotuj je przez 1 minutę. Odcedź i schłodź w zimnej wodzie.",
+        "Podsmaż czosnek: rozgrzej oliwę na patelni, dodaj czosnek (i ewentualnie chili) i smaż, aż zaczną pachnieć.",
+        "Dodaj zieleninę: wrzuć szparagi z mniszkiem i smaż 2–3 minuty, aż zmiękną i nabiorą żywozielonego koloru.",
+        "Wykończ: dopraw solą, pieprzem i skórką z cytryny.",
+        "Podawaj: świetne na grzankach, z kaszą albo jako dziki dodatek do dania."
+      ],
+      "species": ["asparagus", "dandelion", "garlic"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zblanszuj szparagi: obgotuj je przez 1 minutę. Odcedź i schłodź w zimnej wodzie."
+        },
+        {
+          "step": 2,
+          "instruction": "Podsmaż czosnek: rozgrzej oliwę na patelni, dodaj czosnek (i ewentualnie chili) i smaż, aż zaczną pachnieć."
+        },
+        {
+          "step": 3,
+          "instruction": "Dodaj zieleninę: wrzuć szparagi z mniszkiem i smaż 2–3 minuty, aż zmiękną i nabiorą żywozielonego koloru."
+        },
+        {
+          "step": 4,
+          "instruction": "Wykończ: dopraw solą, pieprzem i skórką z cytryny."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: świetne na grzankach, z kaszą albo jako dziki dodatek do dania."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "5 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "side", "easy"],
+      "safetyNotes": []
+    },
+    "wild-garlic-pesto": {
+      "title": "Pesto z czosnku niedźwiedziego i orzechów włoskich",
+      "ingredients": [
+        "50 g liści czosnku niedźwiedziego",
+        "30 g orzechów włoskich albo orzeszków piniowych",
+        "50 g tartego parmezanu",
+        "100 ml oliwy",
+        "1 łyżeczka soku z cytryny",
+        "Sól do smaku"
+      ],
+      "instructions": [
+        "Przygotuj liście: dokładnie umyj czosnek niedźwiedzi i osusz.",
+        "Upraż orzechy: lekko podpraż orzechy na patelni. Przestudź.",
+        "Zmiksuj: włóż czosnek niedźwiedzi, orzechy, parmezan i sok z cytryny do malaksera i rozdrobnij na grubo.",
+        "Dodaj oliwę: nie przerywając miksowania, wlewaj oliwę, aż pesto stanie się kremowe.",
+        "Dopraw: posól do smaku.",
+        "Przechowuj: w zamkniętym słoiku w lodówce do tygodnia. Świetne do makaronu, kanapek albo pieczonych warzyw."
+      ],
+      "species": ["garlic", "walnut"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj liście: dokładnie umyj czosnek niedźwiedzi i osusz."
+        },
+        {
+          "step": 2,
+          "instruction": "Upraż orzechy: lekko podpraż orzechy na patelni. Przestudź."
+        },
+        {
+          "step": 3,
+          "instruction": "Zmiksuj: włóż czosnek niedźwiedzi, orzechy, parmezan i sok z cytryny do malaksera i rozdrobnij na grubo."
+        },
+        {
+          "step": 4,
+          "instruction": "Dodaj oliwę: nie przerywając miksowania, wlewaj oliwę, aż pesto stanie się kremowe."
+        },
+        {
+          "step": 5,
+          "instruction": "Dopraw: posól do smaku."
+        },
+        {
+          "step": 6,
+          "instruction": "Przechowuj: w zamkniętym słoiku w lodówce do tygodnia. Świetne do makaronu, kanapek albo pieczonych warzyw."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "5 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "sauce", "easy"],
+      "safetyNotes": []
+    },
+    "wild-strawberry-sorrel-cooler": {
+      "title": "Orzeźwiający napój z poziomek i szczawiu",
+      "ingredients": [
+        "1 garść poziomek",
+        "6 liści szczawiu, porwanych na kawałki",
+        "1 łyżka miodu (albo do smaku)",
+        "300 ml zimnej wody gazowanej",
+        "Sok z ½ cytryny",
+        "Kostki lodu"
+      ],
+      "instructions": [
+        "Rozgnieć owoce: w szklance albo shakerze delikatnie ugnieć poziomki ze szczawiem i miodem.",
+        "Dodaj cytrynę: wlej sok z cytryny i zamieszaj.",
+        "Wykończ: wypełnij szklankę lodem, a potem wlej wodę gazowaną.",
+        "Przecedź (opcjonalnie): przelej napój przez sitko, jeśli wolisz klarowny, albo podaj go z miąższem.",
+        "Udekoruj: ozdób poziomką i listkiem szczawiu. Idealny napój na lato."
+      ],
+      "species": ["strawberry", "sorrel"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Rozgnieć owoce: w szklance albo shakerze delikatnie ugnieć poziomki ze szczawiem i miodem."
+        },
+        {
+          "step": 2,
+          "instruction": "Dodaj cytrynę: wlej sok z cytryny i zamieszaj."
+        },
+        {
+          "step": 3,
+          "instruction": "Wykończ: wypełnij szklankę lodem, a potem wlej wodę gazowaną."
+        },
+        {
+          "step": 4,
+          "instruction": "Przecedź (opcjonalnie): przelej napój przez sitko, jeśli wolisz klarowny, albo podaj go z miąższem."
+        },
+        {
+          "step": 5,
+          "instruction": "Udekoruj: ozdób poziomką i listkiem szczawiu. Idealny napój na lato."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "5 min",
+      "cookTime": "0 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "drink", "easy"],
+      "safetyNotes": []
+    },
+    "lions-mane-crab-cakes": {
+      "title": "Kotleciki „krabowe” z soplówki jeżowatej",
+      "ingredients": [
+        "300 g soplówki jeżowatej, porwanej na strzępki",
+        "1 jajko",
+        "3 łyżki majonezu",
+        "1 łyżeczka musztardy Dijon",
+        "1 łyżeczka słodkiej papryki albo przyprawy do owoców morza",
+        "1 cebulka dymka, drobno posiekana",
+        "Otarta skórka i sok z połowy cytryny",
+        "6 łyżek bułki tartej",
+        "Sól i pieprz",
+        "Olej albo masło do smażenia"
+      ],
+      "instructions": [
+        "Smaż na sucho: rozłóż strzępki grzyba na suchej patelni i smaż na średnim ogniu, dociskając je, aż oddadzą wodę i zaczną się rumienić (8–10 minut). Przestudź.",
+        "Wymieszaj: połącz jajko, majonez, musztardę, paprykę, dymkę oraz skórkę i sok z cytryny, a potem delikatnie wmieszaj grzyby i 4 łyżki bułki tartej. Dopraw.",
+        "Uformuj: ulep 6 małych kotlecików i obtocz je w pozostałej bułce tartej. Schłodź przez 15 minut, żeby się nie rozpadały.",
+        "Usmaż: smaż kotleciki na oleju albo maśle na średnim ogniu, aż będą złociste i chrupiące, ok. 3–4 minuty z każdej strony.",
+        "Podawaj: z cząstkami cytryny i zieloną sałatą albo sosem tatarskim."
+      ],
+      "species": ["lions_mane"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Smaż na sucho: rozłóż strzępki grzyba na suchej patelni i smaż na średnim ogniu, dociskając je, aż oddadzą wodę i zaczną się rumienić (8–10 minut). Przestudź."
+        },
+        {
+          "step": 2,
+          "instruction": "Wymieszaj: połącz jajko, majonez, musztardę, paprykę, dymkę oraz skórkę i sok z cytryny, a potem delikatnie wmieszaj grzyby i 4 łyżki bułki tartej. Dopraw."
+        },
+        {
+          "step": 3,
+          "instruction": "Uformuj: ulep 6 małych kotlecików i obtocz je w pozostałej bułce tartej. Schłodź przez 15 minut, żeby się nie rozpadały."
+        },
+        {
+          "step": 4,
+          "instruction": "Usmaż: smaż kotleciki na oleju albo maśle na średnim ogniu, aż będą złociste i chrupiące, ok. 3–4 minuty z każdej strony."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: z cząstkami cytryny i zieloną sałatą albo sosem tatarskim."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "20 min",
+      "cookTime": "20 min",
+      "servings": "2–3",
+      "tags": ["vegetarian", "main", "easy"],
+      "safetyNotes": [
+        "Poddaj soplówkę jeżowatą dokładnej obróbce termicznej, a za pierwszym razem zjedz tylko niewielką porcję: nieliczne osoby źle na nią reagują.",
+        "W Wielkiej Brytanii zbieranie dziko rosnącej soplówki jeżowatej jest zabronione, a w dużej części Europy figuruje ona na czerwonych listach gatunków zagrożonych. Zbieraj ją tylko tam, gdzie jest pospolita, jak w Ameryce Północnej."
+      ]
+    },
+    "crispy-roasted-hen-of-the-woods": {
+      "title": "Chrupiąca żagwica listkowata z piekarnika",
+      "ingredients": [
+        "400 g żagwicy listkowatej, rozdzielonej na małe kępki",
+        "3 łyżki oliwy",
+        "1 łyżka sosu sojowego albo tamari",
+        "2 ząbki czosnku, drobno posiekane",
+        "Kilka gałązek tymianku",
+        "Pieprz",
+        "Cząstki cytryny do podania"
+      ],
+      "instructions": [
+        "Oczyść grzyb: pędzelkiem wymieć ziemię i piasek spomiędzy kapelusików, a potem odetnij twardy środek u podstawy. Nie mocz go w wodzie.",
+        "Dopraw: obtocz kępki w oliwie z sosem sojowym, czosnkiem i tymiankiem. Dodaj pieprz. Soli nie trzeba – da ją sos sojowy.",
+        "Upiecz: rozłóż kępki na blasze w jednej warstwie i piecz w piekarniku nagrzanym do 220 °C przez 20–25 minut, raz je obracając, aż brzegi się zrumienią i będą chrupiące.",
+        "Podawaj: na gorąco, z cząstkami cytryny, na ryżu, polencie albo grzankach."
+      ],
+      "species": ["hen_of_the_woods"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oczyść grzyb: pędzelkiem wymieć ziemię i piasek spomiędzy kapelusików, a potem odetnij twardy środek u podstawy. Nie mocz go w wodzie."
+        },
+        {
+          "step": 2,
+          "instruction": "Dopraw: obtocz kępki w oliwie z sosem sojowym, czosnkiem i tymiankiem. Dodaj pieprz. Soli nie trzeba – da ją sos sojowy."
+        },
+        {
+          "step": 3,
+          "instruction": "Upiecz: rozłóż kępki na blasze w jednej warstwie i piecz w piekarniku nagrzanym do 220 °C przez 20–25 minut, raz je obracając, aż brzegi się zrumienią i będą chrupiące."
+        },
+        {
+          "step": 4,
+          "instruction": "Podawaj: na gorąco, z cząstkami cytryny, na ryżu, polencie albo grzankach."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "25 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "side", "easy"],
+      "safetyNotes": [
+        "Poddaj żagwicę listkowatą dokładnej obróbce termicznej: niedogotowana może u niektórych osób wywołać rozstrój żołądka.",
+        "Jej sobowtór, wachlarzowiec olbrzymi, jest jadalny, ale twardy; w miejscach dotyku czernieje."
+      ]
+    },
+    "grilled-saffron-milk-caps": {
+      "title": "Grillowane rydze z czosnkiem i natką pietruszki",
+      "ingredients": [
+        "500 g młodych, jędrnych rydzów",
+        "5 łyżek oliwy extra virgin",
+        "3 ząbki czosnku, drobno posiekane",
+        "Mały pęczek natki pietruszki płaskolistnej, drobno posiekanej",
+        "Sól morska w płatkach",
+        "Czarny pieprz",
+        "Chrupiące pieczywo do podania"
+      ],
+      "instructions": [
+        "Oczyść grzyby: odetnij trzony równo z kapeluszami, a pędzelkiem usuń igliwie i ziemię. Kapelusze przetrzyj wilgotną ściereczką zamiast je myć.",
+        "Wymieszaj: połącz czosnek i natkę z 4 łyżkami oliwy i szczyptą soli.",
+        "Grilluj: mocno rozgrzej patelnię grillową, planchę albo grill. Posmaruj kapelusze resztą oliwy i połóż je blaszkami do góry. Grilluj 5–6 minut bez obracania, aż zmiękną, a wgłębienia kapeluszy wypełnią się sokiem.",
+        "Wykończ: nałóż łyżką oliwę z czosnkiem i natką na blaszki, posyp świeżo zmielonym pieprzem i grilluj jeszcze 1 minutę.",
+        "Podawaj: od razu, posypane płatkami soli, z pieczywem do maczania w soku."
+      ],
+      "species": ["saffron_milk_cap"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oczyść grzyby: odetnij trzony równo z kapeluszami, a pędzelkiem usuń igliwie i ziemię. Kapelusze przetrzyj wilgotną ściereczką zamiast je myć."
+        },
+        {
+          "step": 2,
+          "instruction": "Wymieszaj: połącz czosnek i natkę z 4 łyżkami oliwy i szczyptą soli."
+        },
+        {
+          "step": 3,
+          "instruction": "Grilluj: mocno rozgrzej patelnię grillową, planchę albo grill. Posmaruj kapelusze resztą oliwy i połóż je blaszkami do góry. Grilluj 5–6 minut bez obracania, aż zmiękną, a wgłębienia kapeluszy wypełnią się sokiem."
+        },
+        {
+          "step": 4,
+          "instruction": "Wykończ: nałóż łyżką oliwę z czosnkiem i natką na blaszki, posyp świeżo zmielonym pieprzem i grilluj jeszcze 1 minutę."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: od razu, posypane płatkami soli, z pieczywem do maczania w soku."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "10 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "side", "easy"],
+      "safetyNotes": [
+        "Przed gotowaniem natnij kapelusz albo trzon: mleczaj rydz wydziela mleczko w kolorze od marchewkowopomarańczowego do czerwonego. Białe albo żółte mleczko oznacza, że to inny mleczaj. Mleczaj wełnianka (Lactarius torminosus: różowawy kapelusz z wełnistym, podwiniętym brzegiem i białe mleczko) i podobne gatunki o białym mleczku wywołują ciężki rozstrój żołądka.",
+        "Mleczaj rydz w miejscach dotyku zielenieje, a po posiłku może zabarwić mocz na czerwonawo. Jedno i drugie jest nieszkodliwe."
+      ]
+    },
+    "saffron-milk-cap-potato-stew": {
+      "title": "Gulasz z rydzów i ziemniaków",
+      "ingredients": [
+        "400 g rydzów",
+        "600 g ziemniaków",
+        "1 cebula, drobno posiekana",
+        "2 ząbki czosnku, pokrojone w plasterki",
+        "1 łyżeczka słodkiej papryki (hiszpańska pimentón dulce)",
+        "1 liść laurowy",
+        "100 ml wytrawnego białego wina",
+        "4 łyżki oliwy",
+        "Ok. 500 ml gorącej wody albo bulionu warzywnego",
+        "Sól i trochę posiekanej natki pietruszki"
+      ],
+      "instructions": [
+        "Przygotuj składniki: oczyść grzyby pędzelkiem, przytnij trzony i pokrój grzyby w duże kawałki. Obierz ziemniaki, a potem nacinaj każdy do połowy i odłamuj kawałki: poszarpane brzegi puszczają skrobię, która zagęszcza gulasz.",
+        "Zeszklij cebulę: duś ją powoli na oliwie przez 8–10 minut, aż zmięknie. Dodaj czosnek i smaż jeszcze 1 minutę.",
+        "Dodaj grzyby: zwiększ ogień, wrzuć rydze i smaż 5 minut, aż puszczą sok. Zdejmij garnek z ognia i wmieszaj paprykę (łatwo się przypala), potem postaw go z powrotem na ogniu, wlej wino i pozwól mu bulgotać przez 2 minuty.",
+        "Duś: dodaj ziemniaki, liść laurowy i tyle gorącej wody albo bulionu, żeby ledwo je przykryć. Posól i duś pod uchyloną pokrywką 20–25 minut, aż ziemniaki zmiękną, a sos zgęstnieje.",
+        "Podawaj: odstaw gulasz na 5 minut, posyp natką i podaj z pieczywem."
+      ],
+      "species": ["saffron_milk_cap"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj składniki: oczyść grzyby pędzelkiem, przytnij trzony i pokrój grzyby w duże kawałki. Obierz ziemniaki, a potem nacinaj każdy do połowy i odłamuj kawałki: poszarpane brzegi puszczają skrobię, która zagęszcza gulasz."
+        },
+        {
+          "step": 2,
+          "instruction": "Zeszklij cebulę: duś ją powoli na oliwie przez 8–10 minut, aż zmięknie. Dodaj czosnek i smaż jeszcze 1 minutę."
+        },
+        {
+          "step": 3,
+          "instruction": "Dodaj grzyby: zwiększ ogień, wrzuć rydze i smaż 5 minut, aż puszczą sok. Zdejmij garnek z ognia i wmieszaj paprykę (łatwo się przypala), potem postaw go z powrotem na ogniu, wlej wino i pozwól mu bulgotać przez 2 minuty."
+        },
+        {
+          "step": 4,
+          "instruction": "Duś: dodaj ziemniaki, liść laurowy i tyle gorącej wody albo bulionu, żeby ledwo je przykryć. Posól i duś pod uchyloną pokrywką 20–25 minut, aż ziemniaki zmiękną, a sos zgęstnieje."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: odstaw gulasz na 5 minut, posyp natką i podaj z pieczywem."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "15 min",
+      "cookTime": "40 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "main", "easy"],
+      "safetyNotes": [
+        "Przed gotowaniem natnij kapelusz albo trzon: mleczaj rydz wydziela mleczko w kolorze od marchewkowopomarańczowego do czerwonego. Białe albo żółte mleczko oznacza, że to inny mleczaj. Mleczaj wełnianka (Lactarius torminosus: różowawy kapelusz z wełnistym, podwiniętym brzegiem i białe mleczko) i podobne gatunki o białym mleczku wywołują ciężki rozstrój żołądka.",
+        "Mleczaj rydz w miejscach dotyku zielenieje, a po posiłku może zabarwić mocz na czerwonawo. Jedno i drugie jest nieszkodliwe."
+      ]
+    },
+    "hedgehog-mushroom-risotto": {
+      "title": "Risotto z kolczakami",
+      "ingredients": [
+        "300 g kolczaków obłączastych",
+        "320 g ryżu do risotto (carnaroli albo arborio)",
+        "1 l gorącego bulionu warzywnego",
+        "1 mała cebula, drobno posiekana",
+        "40 g masła",
+        "2 łyżki oliwy",
+        "100 ml wytrawnego białego wina",
+        "Kilka gałązek tymianku",
+        "60 g tartego parmezanu",
+        "Sól i pieprz"
+      ],
+      "instructions": [
+        "Oczyść grzyby: kapelusze omieć pędzelkiem, a kolce pod spodem przetrzyj palcami, żeby wytrząsnąć igliwie i ziemię. U dużych, starszych okazów zeskrob kolce nożem, bo mogą być gorzkie. Pokrój grzyby na kawałki wielkości kęsa.",
+        "Zrumień: smaż grzyby na oliwie na dużym ogniu przez 6–8 minut, nie układając ich zbyt ciasno na patelni, aż się zezłocą. Dodaj listki tymianku, dopraw i odłóż na bok.",
+        "Upraż ryż: w szerokim rondlu zeszklij cebulę na połowie masła, dodaj ryż i mieszaj przez 2 minuty, aż ziarna na brzegach staną się przezroczyste. Wlej wino i poczekaj, aż odparuje.",
+        "Gotuj: dolewaj gorący bulion po jednej chochli, często mieszając i czekając, aż każda porcja się wchłonie, zanim dodasz następną – przez ok. 18 minut, aż ryż będzie kremowy, ale wciąż al dente. Na ostatnie 5 minut wmieszaj grzyby.",
+        "Wykończ: zdejmij rondel z ognia i energicznie wmieszaj resztę masła i parmezan. Przykryj, odstaw na 2 minuty i podawaj posypane listkami tymianku."
+      ],
+      "species": ["hedgehog_mushroom"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oczyść grzyby: kapelusze omieć pędzelkiem, a kolce pod spodem przetrzyj palcami, żeby wytrząsnąć igliwie i ziemię. U dużych, starszych okazów zeskrob kolce nożem, bo mogą być gorzkie. Pokrój grzyby na kawałki wielkości kęsa."
+        },
+        {
+          "step": 2,
+          "instruction": "Zrumień: smaż grzyby na oliwie na dużym ogniu przez 6–8 minut, nie układając ich zbyt ciasno na patelni, aż się zezłocą. Dodaj listki tymianku, dopraw i odłóż na bok."
+        },
+        {
+          "step": 3,
+          "instruction": "Upraż ryż: w szerokim rondlu zeszklij cebulę na połowie masła, dodaj ryż i mieszaj przez 2 minuty, aż ziarna na brzegach staną się przezroczyste. Wlej wino i poczekaj, aż odparuje."
+        },
+        {
+          "step": 4,
+          "instruction": "Gotuj: dolewaj gorący bulion po jednej chochli, często mieszając i czekając, aż każda porcja się wchłonie, zanim dodasz następną – przez ok. 18 minut, aż ryż będzie kremowy, ale wciąż al dente. Na ostatnie 5 minut wmieszaj grzyby."
+        },
+        {
+          "step": 5,
+          "instruction": "Wykończ: zdejmij rondel z ognia i energicznie wmieszaj resztę masła i parmezan. Przykryj, odstaw na 2 minuty i podawaj posypane listkami tymianku."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "medium",
+      "prepTime": "15 min",
+      "cookTime": "30 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "main", "medium"],
+      "safetyNotes": [
+        "Przed gotowaniem zajrzyj pod kapelusz: kolczak obłączasty ma pod spodem miękkie kolce, a nie blaszki. Starsze okazy mogą być gorzkie, więc z dużych zeskrob kolce.",
+        "Ten grzyb nie ma groźnych sobowtórów, ale i tak jedz tylko grzyby rozpoznane z całą pewnością."
+      ]
+    },
+    "shaggy-mane-soup": {
+      "title": "Krem z czernidłaków kołpakowatych",
+      "ingredients": [
+        "500 g młodych czernidłaków kołpakowatych zebranych tego samego dnia",
+        "1 cebula, drobno posiekana",
+        "1 mączysty ziemniak, obrany i pokrojony w kostkę",
+        "30 g masła",
+        "750 ml bulionu warzywnego",
+        "150 ml śmietanki 30%",
+        "Kilka kropli soku z cytryny",
+        "Mały pęczek szczypiorku, posiekany",
+        "Sól i biały pieprz"
+      ],
+      "instructions": [
+        "Przebierz grzyby: ugotuj je w ciągu kilku godzin od zebrania. Weź tylko jędrne, młode kapelusze, których blaszki są białe aż po samą górę: różowe lub czarne brzegi oznaczają, że grzyb zaczyna się już rozpływać w atrament. Przytnij nasady trzonów, zetrzyj ziemię i pokrój grzyby w plasterki.",
+        "Podduś: roztop masło w garnku i duś cebulę na małym ogniu przez 5 minut. Dodaj ziemniak oraz grzyby i duś, mieszając, jeszcze 5 minut, aż grzyby zmiękną i opadną.",
+        "Gotuj: wlej bulion, dopraw i gotuj na małym ogniu przez 15 minut, aż ziemniak będzie miękki.",
+        "Zmiksuj: zupę zmiksuj na gładki krem, wmieszaj śmietankę i sok z cytryny, a potem podgrzej, nie doprowadzając do wrzenia. Dopraw do smaku solą i pieprzem.",
+        "Podawaj: gorącą, posypaną szczypiorkiem, z grzankami. Pij do niej wodę albo sok, a nie wino czy piwo."
+      ],
+      "species": ["shaggy_mane"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przebierz grzyby: ugotuj je w ciągu kilku godzin od zebrania. Weź tylko jędrne, młode kapelusze, których blaszki są białe aż po samą górę: różowe lub czarne brzegi oznaczają, że grzyb zaczyna się już rozpływać w atrament. Przytnij nasady trzonów, zetrzyj ziemię i pokrój grzyby w plasterki."
+        },
+        {
+          "step": 2,
+          "instruction": "Podduś: roztop masło w garnku i duś cebulę na małym ogniu przez 5 minut. Dodaj ziemniak oraz grzyby i duś, mieszając, jeszcze 5 minut, aż grzyby zmiękną i opadną."
+        },
+        {
+          "step": 3,
+          "instruction": "Gotuj: wlej bulion, dopraw i gotuj na małym ogniu przez 15 minut, aż ziemniak będzie miękki."
+        },
+        {
+          "step": 4,
+          "instruction": "Zmiksuj: zupę zmiksuj na gładki krem, wmieszaj śmietankę i sok z cytryny, a potem podgrzej, nie doprowadzając do wrzenia. Dopraw do smaku solą i pieprzem."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: gorącą, posypaną szczypiorkiem, z grzankami. Pij do niej wodę albo sok, a nie wino czy piwo."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "25 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "soup", "easy"],
+      "safetyNotes": [
+        "Ugotuj czernidłaki w ciągu kilku godzin od zebrania: same się trawią i zamieniają w czarny atrament. Używaj tylko młodych okazów, których blaszki są jeszcze całe białe.",
+        "Jego sobowtór, czernidłak pospolity (Coprinopsis atramentaria: szary, gładki, bez strzępiastych łusek), w połączeniu z alkoholem wypitym w ciągu kilku godzin przed posiłkiem albo do trzech dni po nim wywołuje gwałtowną reakcję. Dlatego tę zupę gotuje się i podaje bez alkoholu: jeśli masz choć cień wątpliwości, co trafiło do twojego koszyka, nie pij do niej alkoholu.",
+        "Nie zbieraj czernidłaków przy drogach ani na skażonym terenie: gromadzą metale ciężkie."
+      ]
+    },
+    "giant-puffball-parmigiana": {
+      "title": "Parmigiana z purchawicy olbrzymiej",
+      "ingredients": [
+        "1 młoda purchawica olbrzymia (około 600 g), czysto biała w środku",
+        "50 g mąki pszennej",
+        "Oliwa do smażenia",
+        "700 g passaty pomidorowej",
+        "1 ząbek czosnku, zmiażdżony",
+        "Garść listków bazylii",
+        "250 g mozzarelli, pokrojonej w plastry i odsączonej",
+        "60 g startego parmezanu",
+        "Sól i pieprz"
+      ],
+      "instructions": [
+        "Sprawdź: przekrój purchawicę na pół od góry do dołu i upewnij się, że w całym przekroju jest czysto biała, jędrna i jednolita. Zdejmij zewnętrzną skórkę, a miąższ pokrój w plastry grubości 1 cm.",
+        "Przygotuj sos: podgrzej czosnek na 2 łyżkach oliwy, dodaj passatę i kilka listków bazylii, dopraw i gotuj na małym ogniu przez 15 minut.",
+        "Usmaż: oprósz plastry mąką i smaż je partiami w płytkiej warstwie rozgrzanej oliwy, po 2–3 minuty z każdej strony, aż się zarumienią. Odsącz na ręczniku papierowym i lekko posól.",
+        "Ułóż warstwy: rozsmaruj odrobinę sosu na dnie naczynia żaroodpornego, a potem układaj warstwami plastry purchawicy, sos, mozzarellę, bazylię i parmezan. Powtórz i skończ warstwą sosu, mozzarelli i parmezanu.",
+        "Upiecz: piecz w piekarniku nagrzanym do 200 °C przez 25 minut, aż sos zacznie bulgotać, a wierzch się zrumieni. Przed krojeniem odstaw na 10 minut."
+      ],
+      "species": ["giant_puffball"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Sprawdź: przekrój purchawicę na pół od góry do dołu i upewnij się, że w całym przekroju jest czysto biała, jędrna i jednolita. Zdejmij zewnętrzną skórkę, a miąższ pokrój w plastry grubości 1 cm."
+        },
+        {
+          "step": 2,
+          "instruction": "Przygotuj sos: podgrzej czosnek na 2 łyżkach oliwy, dodaj passatę i kilka listków bazylii, dopraw i gotuj na małym ogniu przez 15 minut."
+        },
+        {
+          "step": 3,
+          "instruction": "Usmaż: oprósz plastry mąką i smaż je partiami w płytkiej warstwie rozgrzanej oliwy, po 2–3 minuty z każdej strony, aż się zarumienią. Odsącz na ręczniku papierowym i lekko posól."
+        },
+        {
+          "step": 4,
+          "instruction": "Ułóż warstwy: rozsmaruj odrobinę sosu na dnie naczynia żaroodpornego, a potem układaj warstwami plastry purchawicy, sos, mozzarellę, bazylię i parmezan. Powtórz i skończ warstwą sosu, mozzarelli i parmezanu."
+        },
+        {
+          "step": 5,
+          "instruction": "Upiecz: piecz w piekarniku nagrzanym do 200 °C przez 25 minut, aż sos zacznie bulgotać, a wierzch się zrumieni. Przed krojeniem odstaw na 10 minut."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "medium",
+      "prepTime": "20 min",
+      "cookTime": "45 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "main", "medium"],
+      "safetyNotes": [
+        "Każdą purchawicę zawsze przekrój na pół od góry do dołu. Jeśli w środku widać zarys kapelusza, blaszek albo trzonu, to młody muchomor (Amanita) jeszcze w stadium „jaja”, a taki może być śmiertelnie trujący.",
+        "Jedz ją tylko wtedy, gdy miąższ jest w całości czysto biały, jędrny i jednolity, jak świeża mozzarella. Żółty, oliwkowy, brązowy albo fioletowy miąższ oznacza, że grzyb się psuje albo że to tęgoskór (Scleroderma), który jest trujący i ma ciemne, fioletowoczarne wnętrze.",
+        "Purchawicę olbrzymią zawsze trzeba poddać obróbce termicznej."
+      ]
+    },
+    "matsutake-rice": {
+      "title": "Ryż z matsutake (matsutake gohan)",
+      "ingredients": [
+        "300 g japońskiego ryżu krótkoziarnistego (2 miarki do ryżowaru)",
+        "150 g matsutake (1–2 grzyby)",
+        "Około 320 ml dashi z kombu",
+        "1 łyżka jasnego sosu sojowego (usukuchi)",
+        "1 łyżka mirinu",
+        "1 łyżka sake",
+        "½ łyżeczki soli",
+        "Kilka gałązek mitsuby albo szczypiorku do podania"
+      ],
+      "instructions": [
+        "Wypłucz ryż: płucz go w zimnej wodzie, zmieniając ją, aż będzie prawie przezroczysta. Namocz ryż w świeżej wodzie przez 30 minut, a potem dobrze odsącz.",
+        "Oczyść grzyby: nie myj matsutake. Zeskrob nożem ziemię z nasady trzonu, przetrzyj kapelusze wilgotną ściereczką i pokrój grzyby wzdłuż w plasterki grubości około 3 mm.",
+        "Dopraw: przełóż ryż do garnka z grubym dnem albo do ryżowaru, dodaj sos sojowy, mirin, sake i sól, wlej dashi i raz zamieszaj. Ułóż matsutake na wierzchu, nie mieszając ich z ryżem.",
+        "Ugotuj: przykryj, doprowadź do wrzenia, a potem gotuj na najmniejszym ogniu przez 13 minut (albo użyj zwykłego programu ryżowaru). Wyłącz ogień i zostaw ryż pod przykryciem na 10 minut, żeby doszedł na parze.",
+        "Podawaj: delikatnie wmieszaj matsutake w ryż, nałóż go do miseczek i posyp mitsubą lub szczypiorkiem."
+      ],
+      "species": ["matsutake"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Wypłucz ryż: płucz go w zimnej wodzie, zmieniając ją, aż będzie prawie przezroczysta. Namocz ryż w świeżej wodzie przez 30 minut, a potem dobrze odsącz."
+        },
+        {
+          "step": 2,
+          "instruction": "Oczyść grzyby: nie myj matsutake. Zeskrob nożem ziemię z nasady trzonu, przetrzyj kapelusze wilgotną ściereczką i pokrój grzyby wzdłuż w plasterki grubości około 3 mm."
+        },
+        {
+          "step": 3,
+          "instruction": "Dopraw: przełóż ryż do garnka z grubym dnem albo do ryżowaru, dodaj sos sojowy, mirin, sake i sól, wlej dashi i raz zamieszaj. Ułóż matsutake na wierzchu, nie mieszając ich z ryżem."
+        },
+        {
+          "step": 4,
+          "instruction": "Ugotuj: przykryj, doprowadź do wrzenia, a potem gotuj na najmniejszym ogniu przez 13 minut (albo użyj zwykłego programu ryżowaru). Wyłącz ogień i zostaw ryż pod przykryciem na 10 minut, żeby doszedł na parze."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: delikatnie wmieszaj matsutake w ryż, nałóż go do miseczek i posyp mitsubą lub szczypiorkiem."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "40 min",
+      "cookTime": "30 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "main", "easy"],
+      "safetyNotes": [
+        "Na pacyficznym północnym zachodzie Ameryki Północnej matsutake ma śmiertelnie trującego sobowtóra, muchomora Amanita smithiana: jest biały, a jego zgrubiała nasada trzonu zwęża się w ziemi jak korzeń i jest otoczona białymi strzępami osłony. Nie ma korzennego, cynamonowego zapachu matsutake. Niszczy nerki, więc sprawdzaj nasadę i zapach każdego grzyba.",
+        "Zbieraj matsutake, nie grabiąc ściółki i nie naruszając gleby: grabienie niszczy grzybnię i jest zakazane w wielu amerykańskich lasach narodowych, gdzie na zbiór potrzebne jest też pozwolenie."
+      ]
+    },
+    "pickled-ramps": {
+      "title": "Marynowany czosnek amerykański z Appalachów",
+      "ingredients": [
+        "Około 200 g czosnku amerykańskiego z cebulkami (mniej więcej 40 roślin), kupionego albo zebranego po kilka sztuk z każdego dużego płatu",
+        "150 ml octu jabłkowego",
+        "150 ml wody",
+        "1 łyżka cukru",
+        "1½ łyżeczki drobnej soli",
+        "1 łyżeczka ziaren żółtej gorczycy",
+        "½ łyżeczki ziaren czarnego pieprzu",
+        "1 liść laurowy",
+        "Szczypta płatków chili (opcjonalnie)"
+      ],
+      "instructions": [
+        "Oczyść: odetnij korzonki i zsuń z każdej cebulki luźną zewnętrzną łuskę. Odetnij liście tam, gdzie łączą się z łodyżką, i zachowaj je na inną okazję, na przykład do pesto albo jajecznicy. Dokładnie umyj cebulki i łodyżki w zimnej wodzie.",
+        "Włóż do słoika: ustaw cebulki z łodyżkami pionowo w czystym, wyparzonym słoiku o pojemności około 400 ml, przycinając je na odpowiednią długość.",
+        "Przygotuj zalewę: zagotuj ocet z wodą, cukrem, solą, gorczycą, pieprzem, liściem laurowym i chili, mieszając, aż cukier i sól się rozpuszczą.",
+        "Zalej: wlej gorącą zalewę do słoika, tak żeby sięgała 1 cm ponad czosnek, a liść laurowy wsuń z boku. Postukaj słoikiem o blat, żeby uwolnić pęcherzyki powietrza, i zakręć go.",
+        "Odstaw: ostudź słoik, a potem trzymaj go w lodówce. Odczekaj co najmniej 3 dni przed jedzeniem; w lodówce czosnek wytrzyma do 2 miesięcy. Podawaj go z duszoną fasolą i chlebem kukurydzianym, w kanapkach albo do sera."
+      ],
+      "species": ["ramps"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oczyść: odetnij korzonki i zsuń z każdej cebulki luźną zewnętrzną łuskę. Odetnij liście tam, gdzie łączą się z łodyżką, i zachowaj je na inną okazję, na przykład do pesto albo jajecznicy. Dokładnie umyj cebulki i łodyżki w zimnej wodzie."
+        },
+        {
+          "step": 2,
+          "instruction": "Włóż do słoika: ustaw cebulki z łodyżkami pionowo w czystym, wyparzonym słoiku o pojemności około 400 ml, przycinając je na odpowiednią długość."
+        },
+        {
+          "step": 3,
+          "instruction": "Przygotuj zalewę: zagotuj ocet z wodą, cukrem, solą, gorczycą, pieprzem, liściem laurowym i chili, mieszając, aż cukier i sól się rozpuszczą."
+        },
+        {
+          "step": 4,
+          "instruction": "Zalej: wlej gorącą zalewę do słoika, tak żeby sięgała 1 cm ponad czosnek, a liść laurowy wsuń z boku. Postukaj słoikiem o blat, żeby uwolnić pęcherzyki powietrza, i zakręć go."
+        },
+        {
+          "step": 5,
+          "instruction": "Odstaw: ostudź słoik, a potem trzymaj go w lodówce. Odczekaj co najmniej 3 dni przed jedzeniem; w lodówce czosnek wytrzyma do 2 miesięcy. Podawaj go z duszoną fasolą i chlebem kukurydzianym, w kanapkach albo do sera."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "20 min",
+      "cookTime": "5 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "side", "easy"],
+      "safetyNotes": [
+        "Zbieraj w sposób zrównoważony. Czosnek amerykański rośnie z nasiona latami, zanim nada się do zbioru, a nadmierne zbieranie wyniszczyło już całe płaty. Z każdej rośliny bierz jeden liść, a cebulkę zostaw w ziemi albo wykop najwyżej kilka cebulek z dużego, gęstego płatu. Nigdy nie wybieraj płatu do czysta.",
+        "W niektórych parkach zbiór jest zakazany, w tym w Parku Narodowym Great Smoky Mountains. Quebec zakazuje sprzedaży dziko rosnącego czosnku amerykańskiego i ogranicza zbiór na własny użytek do 200 g albo 50 cebulek lub roślin na osobę rocznie.",
+        "Rośliny, z którymi można go pomylić, są trujące: konwalia majowa i ciemiężyca zielona (Veratrum viride). Rozetrzyj liść każdej rośliny: czosnek amerykański mocno pachnie cebulą lub czosnkiem, a jego sobowtóry nie. Zapach zostaje jednak na palcach, więc gdy dłonie już nim pachną, nie polegaj na nim."
+      ]
+    },
+    "sauteed-fiddleheads": {
+      "title": "Podsmażane pędy pióropusznika z czosnkiem i cytryną",
+      "ingredients": [
+        "400 g pędów pióropusznika strusiego",
+        "Sól do wody",
+        "30 g masła",
+        "1 łyżka oliwy",
+        "2 ząbki czosnku, pokrojone w cienkie plasterki",
+        "Otarta skórka z ½ cytryny i 1 łyżka soku z cytryny",
+        "Sól i czarny pieprz"
+      ],
+      "instructions": [
+        "Oczyść: przytnij brązowe końcówki ogonków. Zetrzyj palcami brązowe, papierowe łuski, a potem płucz pędy w kilku zmianach zimnej wody, aż woda pozostanie czysta.",
+        "Obgotuj: zagotuj w dużym garnku osoloną wodę, wrzuć pędy i gotuj je przez 15 minut (albo gotuj na parze przez 10–12 minut). Odcedź je, a wodę po gotowaniu wylej.",
+        "Podsmaż: rozgrzej masło z oliwą na szerokiej patelni, dodaj czosnek i smaż delikatnie przez 1 minutę. Dodaj pędy i podsmażaj na dość dużym ogniu przez 3–4 minuty, aż lekko się zrumienią.",
+        "Dopraw: zdejmij patelnię z ognia, dodaj skórkę i sok z cytryny, a na koniec posól i popieprz.",
+        "Podawaj: od razu, jako dodatek do ryby lub jajek albo ułożone na grzance z masłem."
+      ],
+      "species": ["fiddleheads"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oczyść: przytnij brązowe końcówki ogonków. Zetrzyj palcami brązowe, papierowe łuski, a potem płucz pędy w kilku zmianach zimnej wody, aż woda pozostanie czysta."
+        },
+        {
+          "step": 2,
+          "instruction": "Obgotuj: zagotuj w dużym garnku osoloną wodę, wrzuć pędy i gotuj je przez 15 minut (albo gotuj na parze przez 10–12 minut). Odcedź je, a wodę po gotowaniu wylej."
+        },
+        {
+          "step": 3,
+          "instruction": "Podsmaż: rozgrzej masło z oliwą na szerokiej patelni, dodaj czosnek i smaż delikatnie przez 1 minutę. Dodaj pędy i podsmażaj na dość dużym ogniu przez 3–4 minuty, aż lekko się zrumienią."
+        },
+        {
+          "step": 4,
+          "instruction": "Dopraw: zdejmij patelnię z ognia, dodaj skórkę i sok z cytryny, a na koniec posól i popieprz."
+        },
+        {
+          "step": 5,
+          "instruction": "Podawaj: od razu, jako dodatek do ryby lub jajek albo ułożone na grzance z masłem."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "15 min",
+      "cookTime": "20 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "side", "easy"],
+      "safetyNotes": [
+        "Zbieraj tylko pióropusznik strusi. Jego pędy są gładkie i jaskrawozielone, z brązowymi, papierowymi łuskami, a po wewnętrznej stronie ogonka biegnie głęboka rynienka w kształcie litery U. Nigdy nie zbieraj orlicy pospolitej, która jest owłosiona, ma rozgałęziony szczyt i jest rakotwórcza.",
+        "Nigdy nie jedz pędów pióropusznika na surowo ani niedogotowanych: wywoływały już ogniska zatruć pokarmowych. Umyj je, a przed smażeniem gotuj w wodzie przez 15 minut (albo na parze przez 10–12 minut) i wylej wodę.",
+        "Z jednej kępy zbieraj nie więcej niż połowę pędów, żeby roślina przetrwała. W Niemczech pióropusznik strusi jest pod ochroną i zbieranie go w naturze jest zabronione."
+      ]
+    },
+    "cloudberry-cream": {
+      "title": "Norweski krem z moroszek (multekrem)",
+      "ingredients": [
+        "300 g dojrzałych moroszek, świeżych albo mrożonych i rozmrożonych",
+        "2 łyżki drobnego cukru do owoców",
+        "300 ml zimnej śmietanki 30%",
+        "1 łyżka cukru pudru do śmietanki",
+        "1 łyżeczka cukru waniliowego albo kilka kropli ekstraktu waniliowego",
+        "Rożki krumkake albo kruche ciasteczka migdałowe do podania (opcjonalnie)"
+      ],
+      "instructions": [
+        "Osłódź owoce: przebierz moroszki i odłóż kilka najładniejszych do dekoracji. Resztę posyp drobnym cukrem i odstaw na 15 minut, aż puszczą trochę soku.",
+        "Ubij śmietankę: zimną śmietankę ubij z cukrem pudrem i cukrem waniliowym na miękką pianę. Nie ubijaj jej za długo: ma ledwie trzymać kształt.",
+        "Połącz: delikatnie wmieszaj szpatułką osłodzone owoce razem z sokiem w bitą śmietanę, kilkoma ruchami, żeby moroszki zostały całe.",
+        "Podawaj na zimno: nałóż krem łyżką do pucharków albo miseczek, udekoruj odłożonymi owocami i dodaj krumkake albo ciasteczka. W Norwegii to deser bożonarodzeniowy."
+      ],
+      "species": ["cloudberry"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Osłódź owoce: przebierz moroszki i odłóż kilka najładniejszych do dekoracji. Resztę posyp drobnym cukrem i odstaw na 15 minut, aż puszczą trochę soku."
+        },
+        {
+          "step": 2,
+          "instruction": "Ubij śmietankę: zimną śmietankę ubij z cukrem pudrem i cukrem waniliowym na miękką pianę. Nie ubijaj jej za długo: ma ledwie trzymać kształt."
+        },
+        {
+          "step": 3,
+          "instruction": "Połącz: delikatnie wmieszaj szpatułką osłodzone owoce razem z sokiem w bitą śmietanę, kilkoma ruchami, żeby moroszki zostały całe."
+        },
+        {
+          "step": 4,
+          "instruction": "Podawaj na zimno: nałóż krem łyżką do pucharków albo miseczek, udekoruj odłożonymi owocami i dodaj krumkake albo ciasteczka. W Norwegii to deser bożonarodzeniowy."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "20 min",
+      "cookTime": "0 min",
+      "servings": "4–6",
+      "tags": ["vegetarian", "dessert", "easy"],
+      "safetyNotes": [
+        "Zbieraj tylko dojrzałe, miękkie, bursztynowożółte owoce. Niedojrzałe są twarde i czerwone.",
+        "Przestrzegaj miejscowych zasad zbioru. W okręgach Nordland, Troms i Finnmark w północnej Norwegii właściciele gruntów mogą zakazać zbierania moroszek na swoim terenie, więc wypatruj tablic (jedzenie owoców na miejscu jest zawsze dozwolone)."
+      ]
+    },
+    "huckleberry-pie": {
+      "title": "Placek z huckleberry z Montany",
+      "ingredients": [
+        "700 g jagód huckleberry, świeżych albo mrożonych (nie trzeba ich rozmrażać)",
+        "150 g cukru i 1 łyżka do posypania",
+        "30 g skrobi kukurydzianej",
+        "1 łyżka soku z cytryny",
+        "320 g mąki pszennej",
+        "225 g zimnego masła, pokrojonego w kostkę",
+        "1 łyżeczka soli",
+        "90–120 ml lodowatej wody",
+        "1 jajko, roztrzepane, do posmarowania"
+      ],
+      "instructions": [
+        "Zrób ciasto: rozetrzyj palcami masło z mąką i solą na grubą kruszonkę z kilkoma kawałkami masła wielkości ziarna grochu. Dodawaj lodowatą wodę po łyżce i zbierz ciasto w kulę. Podziel je na dwie części, spłaszcz na krążki, zawiń w folię i schłódź w lodówce przez co najmniej 30 minut.",
+        "Nałóż nadzienie: nagrzej piekarnik do 220 °C. Rozwałkuj jeden krążek i wyłóż nim formę do tarty o średnicy 23 cm. Wymieszaj jagody z cukrem, skrobią i sokiem z cytryny, a potem wsyp je na spód z ciasta.",
+        "Przykryj: rozwałkuj drugi krążek, połóż go na nadzieniu, a potem przytnij brzegi i zlep je, karbując palcami. Natnij wierzch w kilku miejscach, posmaruj jajkiem i posyp odłożoną łyżką cukru.",
+        "Upiecz: piecz przez 20 minut, potem zmniejsz temperaturę do 180 °C i piecz jeszcze 40 minut, aż ciasto będzie głęboko złociste, a przez nacięcia zacznie bulgotać gęsty sok. Pod spód wstaw blachę, żeby złapała kapiący sok.",
+        "Ostudź: zostaw placek na co najmniej 3 godziny, żeby nadzienie stężało przed krojeniem. Podawaj z lodami waniliowymi albo bitą śmietaną."
+      ],
+      "species": ["huckleberry"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zrób ciasto: rozetrzyj palcami masło z mąką i solą na grubą kruszonkę z kilkoma kawałkami masła wielkości ziarna grochu. Dodawaj lodowatą wodę po łyżce i zbierz ciasto w kulę. Podziel je na dwie części, spłaszcz na krążki, zawiń w folię i schłódź w lodówce przez co najmniej 30 minut."
+        },
+        {
+          "step": 2,
+          "instruction": "Nałóż nadzienie: nagrzej piekarnik do 220 °C. Rozwałkuj jeden krążek i wyłóż nim formę do tarty o średnicy 23 cm. Wymieszaj jagody z cukrem, skrobią i sokiem z cytryny, a potem wsyp je na spód z ciasta."
+        },
+        {
+          "step": 3,
+          "instruction": "Przykryj: rozwałkuj drugi krążek, połóż go na nadzieniu, a potem przytnij brzegi i zlep je, karbując palcami. Natnij wierzch w kilku miejscach, posmaruj jajkiem i posyp odłożoną łyżką cukru."
+        },
+        {
+          "step": 4,
+          "instruction": "Upiecz: piecz przez 20 minut, potem zmniejsz temperaturę do 180 °C i piecz jeszcze 40 minut, aż ciasto będzie głęboko złociste, a przez nacięcia zacznie bulgotać gęsty sok. Pod spód wstaw blachę, żeby złapała kapiący sok."
+        },
+        {
+          "step": 5,
+          "instruction": "Ostudź: zostaw placek na co najmniej 3 godziny, żeby nadzienie stężało przed krojeniem. Podawaj z lodami waniliowymi albo bitą śmietaną."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "medium",
+      "prepTime": "45 min",
+      "cookTime": "60 min",
+      "servings": "6–8",
+      "tags": ["vegetarian", "dessert", "medium"],
+      "safetyNotes": [
+        "Jagody huckleberry są granatowoczarne do fioletowych, z małą koronką na szczycie, jak u borówki. Nie jedz czerwonych ani białych jagód zebranych w grona (czerniec czerwony jest trujący) ani żadnych owoców, co do których masz wątpliwości.",
+        "Jagodowiska huckleberry to teren niedźwiedzi: hałasuj i miej przy sobie gaz na niedźwiedzie."
+      ]
+    },
+    "pawpaw-ice-cream": {
+      "title": "Lody z asyminy bez maszynki",
+      "ingredients": [
+        "400 g miąższu z dojrzałych asymin (z około 4–6 owoców)",
+        "1 puszka (397 g) słodzonego mleka skondensowanego",
+        "400 ml zimnej śmietanki 30%",
+        "Sok z 1 limonki",
+        "Szczypta soli",
+        "1 łyżeczka ekstraktu waniliowego (opcjonalnie)"
+      ],
+      "instructions": [
+        "Przygotuj miąższ: przekrój dojrzałe asyminy na pół i wybierz miąższ łyżką, zostawiając skórkę. Wyjmij ręcznie wszystkie nasiona: do blendera nie może trafić ani jedno.",
+        "Zmiksuj: miąższ zmiksuj z sokiem z limonki, mlekiem skondensowanym, solą i wanilią na gładką masę. Dzięki limonce masa zachowa żywy kolor.",
+        "Ubij śmietankę: w dużej misce ubijaj ją na miękką pianę.",
+        "Połącz: delikatnie wmieszaj masę z asyminy w bitą śmietanę w dwóch lub trzech porcjach, aż znikną smugi. Przelej do keksówki albo pojemnika do zamrażania.",
+        "Zamroź: przykryj i wstaw do zamrażarki na co najmniej 6 godzin albo na całą noc. Przed nakładaniem odstaw lody na 10 minut, żeby lekko zmiękły."
+      ],
+      "species": ["pawpaw"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj miąższ: przekrój dojrzałe asyminy na pół i wybierz miąższ łyżką, zostawiając skórkę. Wyjmij ręcznie wszystkie nasiona: do blendera nie może trafić ani jedno."
+        },
+        {
+          "step": 2,
+          "instruction": "Zmiksuj: miąższ zmiksuj z sokiem z limonki, mlekiem skondensowanym, solą i wanilią na gładką masę. Dzięki limonce masa zachowa żywy kolor."
+        },
+        {
+          "step": 3,
+          "instruction": "Ubij śmietankę: w dużej misce ubijaj ją na miękką pianę."
+        },
+        {
+          "step": 4,
+          "instruction": "Połącz: delikatnie wmieszaj masę z asyminy w bitą śmietanę w dwóch lub trzech porcjach, aż znikną smugi. Przelej do keksówki albo pojemnika do zamrażania."
+        },
+        {
+          "step": 5,
+          "instruction": "Zamroź: przykryj i wstaw do zamrażarki na co najmniej 6 godzin albo na całą noc. Przed nakładaniem odstaw lody na 10 minut, żeby lekko zmiękły."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "20 min",
+      "cookTime": "0 min",
+      "servings": "6–8",
+      "tags": ["vegetarian", "dessert", "easy"],
+      "safetyNotes": [
+        "Jedz tylko dojrzałe owoce i nigdy nie jedz skórki ani dużych nasion. Nasiona są trujące: nie rozgniataj ich ani nie miksuj.",
+        "U niektórych osób asymina wywołuje rozstrój żołądka albo wysypkę skórną, więc najpierw spróbuj odrobiny."
+      ]
+    },
+    "rose-hip-syrup": {
+      "title": "Syrop z owoców dzikiej róży",
+      "ingredients": [
+        "1 kg dojrzałych owoców dzikiej róży",
+        "3 litry wody",
+        "500 g cukru",
+        "Sok z 1 cytryny (opcjonalnie)",
+        "Worek do odsączania albo gęsta ściereczka oraz wyparzone butelki"
+      ],
+      "instructions": [
+        "Przygotuj owoce: umyj je, oberwij szypułki i suche końcówki, a potem posiekaj grubo w malakserze albo nożem.",
+        "Zaparz: zagotuj 2 litry wody, wrzuć owoce i ponownie doprowadź do wrzenia, a potem zdejmij garnek z ognia i odstaw na 15 minut. Przelej wszystko do sparzonego worka albo na gęstą ściereczkę i pozwól, żeby sok swobodnie ściekł.",
+        "Zaparz ponownie: przełóż miazgę z powrotem do garnka, zalej pozostałym litrem wody, zagotuj, odstaw na 10 minut i znów odsącz. Potem przecedź cały sok jeszcze raz przez czystą, gęstą ściereczkę, żeby zatrzymać wszystkie włoski co do jednego.",
+        "Odparuj: gotuj sok, aż zostanie go około 1 litra. Dodaj cukier i sok z cytryny, mieszaj, aż cukier się rozpuści, i gotuj jeszcze 5 minut.",
+        "Rozlej do butelek: gorący syrop wlej do gorących, wyparzonych butelek i szczelnie je zamknij. Otwartą butelkę trzymaj w lodówce i zużyj w ciągu 2 tygodni. Polewaj syropem naleśniki albo lody lub rozcieńcz go wodą na napój."
+      ],
+      "species": ["rose_hips"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj owoce: umyj je, oberwij szypułki i suche końcówki, a potem posiekaj grubo w malakserze albo nożem."
+        },
+        {
+          "step": 2,
+          "instruction": "Zaparz: zagotuj 2 litry wody, wrzuć owoce i ponownie doprowadź do wrzenia, a potem zdejmij garnek z ognia i odstaw na 15 minut. Przelej wszystko do sparzonego worka albo na gęstą ściereczkę i pozwól, żeby sok swobodnie ściekł."
+        },
+        {
+          "step": 3,
+          "instruction": "Zaparz ponownie: przełóż miazgę z powrotem do garnka, zalej pozostałym litrem wody, zagotuj, odstaw na 10 minut i znów odsącz. Potem przecedź cały sok jeszcze raz przez czystą, gęstą ściereczkę, żeby zatrzymać wszystkie włoski co do jednego."
+        },
+        {
+          "step": 4,
+          "instruction": "Odparuj: gotuj sok, aż zostanie go około 1 litra. Dodaj cukier i sok z cytryny, mieszaj, aż cukier się rozpuści, i gotuj jeszcze 5 minut."
+        },
+        {
+          "step": 5,
+          "instruction": "Rozlej do butelek: gorący syrop wlej do gorących, wyparzonych butelek i szczelnie je zamknij. Otwartą butelkę trzymaj w lodówce i zużyj w ciągu 2 tygodni. Polewaj syropem naleśniki albo lody lub rozcieńcz go wodą na napój."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "medium",
+      "prepTime": "20 min",
+      "cookTime": "60 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "sauce", "drink", "medium"],
+      "safetyNotes": [
+        "Włoski wokół nasion podrażniają usta i przewód pokarmowy: to z nich robiono dawniej „proszek swędzący”. Przecedź syrop dwa razy przez gęstą ściereczkę albo worek do odsączania.",
+        "Zbieraj owoce ciemnoczerwone i lekko miękkie, najlepiej po pierwszych przymrozkach. Nie zbieraj ich przy ruchliwych drogach."
+      ]
+    },
+    "sloe-jelly": {
+      "title": "Galaretka z tarniny i jabłek",
+      "ingredients": [
+        "1 kg dojrzałych owoców tarniny",
+        "1 kg kwaśnych jabłek, na przykład szarej renety",
+        "Około 1,2 litra wody",
+        "Cukier: 750 g na każdy litr soku",
+        "Worek do odsączania i wyparzone słoiki"
+      ],
+      "instructions": [
+        "Przygotuj owoce: opłucz tarninę i usuń szypułki oraz liście. Jabłka pokrój grubo, nie obierając ich i nie wycinając gniazd nasiennych: to w skórce i gniazdach jest pektyna, dzięki której galaretka tężeje.",
+        "Gotuj: włóż tarninę i jabłka do dużego garnka i wlej tyle wody, żeby ledwie je przykryła. Gotuj na małym ogniu przez około 45 minut, od czasu do czasu mieszając, aż owoce będą bardzo miękkie. Jabłka lekko rozgnieć łyżką, ale tarniny nie ugniataj, żeby pestki zostały całe.",
+        "Odsącz: przełóż wszystko do sparzonego worka zawieszonego nad miską i zostaw, żeby sok ściekał przez kilka godzin albo całą noc. Nie wyciskaj worka, bo galaretka będzie mętna.",
+        "Zagotuj z cukrem: odmierz sok do czystego garnka i dodaj 750 g cukru na każdy litr. Mieszaj na małym ogniu, aż cukier się rozpuści, a potem gotuj na dużym ogniu przez 10–15 minut, aż galaretka osiągnie punkt żelowania: termometr pokaże 105 °C albo kropla na zimnym talerzyku zmarszczy się, gdy popchniesz ją palcem.",
+        "Przełóż do słoików: zbierz pianę, wlej galaretkę do gorących, wyparzonych słoików i szczelnie je zamknij. Podawaj do pieczonej jagnięciny, dziczyzny albo serów."
+      ],
+      "species": ["sloes"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj owoce: opłucz tarninę i usuń szypułki oraz liście. Jabłka pokrój grubo, nie obierając ich i nie wycinając gniazd nasiennych: to w skórce i gniazdach jest pektyna, dzięki której galaretka tężeje."
+        },
+        {
+          "step": 2,
+          "instruction": "Gotuj: włóż tarninę i jabłka do dużego garnka i wlej tyle wody, żeby ledwie je przykryła. Gotuj na małym ogniu przez około 45 minut, od czasu do czasu mieszając, aż owoce będą bardzo miękkie. Jabłka lekko rozgnieć łyżką, ale tarniny nie ugniataj, żeby pestki zostały całe."
+        },
+        {
+          "step": 3,
+          "instruction": "Odsącz: przełóż wszystko do sparzonego worka zawieszonego nad miską i zostaw, żeby sok ściekał przez kilka godzin albo całą noc. Nie wyciskaj worka, bo galaretka będzie mętna."
+        },
+        {
+          "step": 4,
+          "instruction": "Zagotuj z cukrem: odmierz sok do czystego garnka i dodaj 750 g cukru na każdy litr. Mieszaj na małym ogniu, aż cukier się rozpuści, a potem gotuj na dużym ogniu przez 10–15 minut, aż galaretka osiągnie punkt żelowania: termometr pokaże 105 °C albo kropla na zimnym talerzyku zmarszczy się, gdy popchniesz ją palcem."
+        },
+        {
+          "step": 5,
+          "instruction": "Przełóż do słoików: zbierz pianę, wlej galaretkę do gorących, wyparzonych słoików i szczelnie je zamknij. Podawaj do pieczonej jagnięciny, dziczyzny albo serów."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "medium",
+      "prepTime": "20 min",
+      "cookTime": "60 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "vegan", "sauce", "medium"],
+      "safetyNotes": [
+        "Owoce tarniny są granatowoczarne, pokryte sinym nalotem i rosną pojedynczo na ciernistych krzewach. Na surowo są bardzo kwaśne. Ich pestki zawierają amigdalinę, z której może się uwalniać cyjanek, więc nie miażdż pestek.",
+        "Rośliny, z którymi można ją pomylić, są trujące: śmiertelnie trujący pokrzyk wilcza jagoda ma lśniące czarne jagody osadzone na zielonej gwiazdce, na miękkiej, niezdrewniałej roślinie, a szakłak pospolity (Rhamnus cathartica) ma lśniące czarne owoce zebrane w pęczki i działa silnie przeczyszczająco."
+      ]
+    },
+    "sea-buckthorn-curd": {
+      "title": "Curd z rokitnika",
+      "ingredients": [
+        "Około 300 g owoców rokitnika (na 150 ml soku)",
+        "175 g cukru",
+        "3 jajka",
+        "1 żółtko",
+        "100 g masła, pokrojonego w kostkę",
+        "Szczypta soli",
+        "Wyparzone słoiki"
+      ],
+      "instructions": [
+        "Wyciśnij sok: opłucz owoce i przetrzyj je przez gęste sito grzbietem łyżki, żeby uzyskać około 150 ml soku. Skórki i pestki wyrzuć.",
+        "Wymieszaj: w żaroodpornej misce roztrzep jajka z żółtkiem, cukrem i solą, a potem wmieszaj trzepaczką sok.",
+        "Zagęść: postaw miskę nad garnkiem z ledwie wrzącą wodą tak, żeby jej nie dotykała. Mieszaj bez przerwy przez 10–12 minut, aż krem zgęstnieje na tyle, że oblepi grzbiet łyżki (około 80 °C). Nie dopuść do wrzenia.",
+        "Wykończ: zdejmij miskę znad garnka i wmieszaj masło po kilka kawałków, aż krem będzie gładki. Jeśli chcesz, żeby był jedwabisty, przetrzyj go przez sito.",
+        "Przechowuj: przelej krem do ciepłych, wyparzonych słoików, przykryj i odstaw do ostygnięcia. Trzymaj w lodówce i zjedz w ciągu 2 tygodni. Smaruj nim tosty albo bułeczki scones lub nadziewaj nim tarty."
+      ],
+      "species": ["sea_buckthorn"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Wyciśnij sok: opłucz owoce i przetrzyj je przez gęste sito grzbietem łyżki, żeby uzyskać około 150 ml soku. Skórki i pestki wyrzuć."
+        },
+        {
+          "step": 2,
+          "instruction": "Wymieszaj: w żaroodpornej misce roztrzep jajka z żółtkiem, cukrem i solą, a potem wmieszaj trzepaczką sok."
+        },
+        {
+          "step": 3,
+          "instruction": "Zagęść: postaw miskę nad garnkiem z ledwie wrzącą wodą tak, żeby jej nie dotykała. Mieszaj bez przerwy przez 10–12 minut, aż krem zgęstnieje na tyle, że oblepi grzbiet łyżki (około 80 °C). Nie dopuść do wrzenia."
+        },
+        {
+          "step": 4,
+          "instruction": "Wykończ: zdejmij miskę znad garnka i wmieszaj masło po kilka kawałków, aż krem będzie gładki. Jeśli chcesz, żeby był jedwabisty, przetrzyj go przez sito."
+        },
+        {
+          "step": 5,
+          "instruction": "Przechowuj: przelej krem do ciepłych, wyparzonych słoików, przykryj i odstaw do ostygnięcia. Trzymaj w lodówce i zjedz w ciągu 2 tygodni. Smaruj nim tosty albo bułeczki scones lub nadziewaj nim tarty."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "medium",
+      "prepTime": "20 min",
+      "cookTime": "15 min",
+      "servings": "2–4",
+      "tags": ["vegetarian", "dessert", "medium"],
+      "safetyNotes": [
+        "Zbieraj jaskrawopomarańczowe, soczyste owoce od późnego lata, ręcznie albo do podstawionej miski. Nie łam ani nie obcinaj gałęzi dziko rosnących krzewów: to je niszczy, a w Finlandii jest zabronione.",
+        "Na chronionych wydmach i w rezerwatach przyrody zbiór może być zabroniony, więc sprawdź miejscowe przepisy. Krzew jest bardzo ciernisty: załóż rękawice."
+      ]
+    },
+    "chicken-of-the-woods-piccata": {
+      "title": "Piccata z żółciaka siarkowego",
+      "ingredients": [
+        "400 g młodego żółciaka siarkowego (miękkie brzegi owocników)",
+        "2 łyżki mąki",
+        "2 łyżki oliwy",
+        "30 g masła",
+        "1 ząbek czosnku, drobno posiekany",
+        "120 ml bulionu warzywnego",
+        "Sok z 1 cytryny",
+        "1 łyżka kaparów, opłukanych",
+        "Garść natki pietruszki, posiekanej",
+        "Sól i pieprz"
+      ],
+      "instructions": [
+        "Przytnij: użyj tylko miękkich, zewnętrznych 5–10 cm młodych owocników, a wszystko, co twarde lub zdrewniałe, odetnij. Oczyść je pędzelkiem i pokrój w plastry grubości 1 cm.",
+        "Usmaż: plastry dopraw, oprósz mąką i smaż na oliwie na dość dużym ogniu po 4–5 minut z każdej strony, aż się zezłocą i będą dokładnie usmażone także w środku. Odłóż je na bok.",
+        "Przygotuj sos: na tej samej patelni roztop masło i smaż na nim czosnek przez 30 sekund. Wlej bulion i sok z cytryny, dodaj kapary i gotuj na małym ogniu przez 2 minuty.",
+        "Wykończ: włóż grzyby z powrotem na patelnię, obracaj je w sosie przez minutę i posyp natką. Podawaj z ryżem, makaronem albo pieczywem."
+      ],
+      "species": ["chicken-of-the-woods"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przytnij: użyj tylko miękkich, zewnętrznych 5–10 cm młodych owocników, a wszystko, co twarde lub zdrewniałe, odetnij. Oczyść je pędzelkiem i pokrój w plastry grubości 1 cm."
+        },
+        {
+          "step": 2,
+          "instruction": "Usmaż: plastry dopraw, oprósz mąką i smaż na oliwie na dość dużym ogniu po 4–5 minut z każdej strony, aż się zezłocą i będą dokładnie usmażone także w środku. Odłóż je na bok."
+        },
+        {
+          "step": 3,
+          "instruction": "Przygotuj sos: na tej samej patelni roztop masło i smaż na nim czosnek przez 30 sekund. Wlej bulion i sok z cytryny, dodaj kapary i gotuj na małym ogniu przez 2 minuty."
+        },
+        {
+          "step": 4,
+          "instruction": "Wykończ: włóż grzyby z powrotem na patelnię, obracaj je w sosie przez minutę i posyp natką. Podawaj z ryżem, makaronem albo pieczywem."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "15 min",
+      "cookTime": "15 min",
+      "servings": "2",
+      "tags": ["vegetarian", "main", "easy"],
+      "safetyNotes": [
+        "Żółciaka siarkowego zawsze poddawaj dokładnej obróbce termicznej: surowy lub niedogotowany wywołuje rozstrój żołądka.",
+        "Niektóre osoby źle na niego reagują nawet po obróbce termicznej. Za pierwszym razem zjedz małą porcję i odczekaj dobę.",
+        "Nie zbieraj owocników rosnących na cisie, eukaliptusie ani drzewach iglastych, bo takie częściej wywołują reakcje, ani starych, które zbladły, kruszą się albo zrobiły się kredowe."
+      ]
+    },
+    "garlic-oyster-mushroom-noodles": {
+      "title": "Makaron z boczniakami i czosnkiem",
+      "ingredients": [
+        "300 g boczniaków ostrygowatych",
+        "200 g makaronu pszennego albo jajecznego",
+        "2 łyżki oleju o neutralnym smaku",
+        "3 ząbki czosnku, pokrojone w plasterki",
+        "2 cebulki dymki, pokrojone w krążki, białe i zielone części osobno",
+        "2 łyżki sosu sojowego",
+        "1 łyżeczka oleju sezamowego",
+        "1 łyżeczka cukru albo miodu",
+        "1 łyżeczka uprażonego sezamu",
+        "Płatki chili (opcjonalnie)"
+      ],
+      "instructions": [
+        "Przygotuj: porwij grzyby na paski wzdłuż blaszek i odetnij twarde nasady trzonów. Ugotuj makaron według przepisu na opakowaniu i odcedź go.",
+        "Obsmaż: rozgrzej olej na szerokiej patelni i rozłóż grzyby w jednej warstwie. Smaż je bez mieszania przez 3–4 minuty, potem przewróć i smaż jeszcze 3 minuty, aż brzegi się zrumienią.",
+        "Dopraw: dodaj czosnek oraz białe części dymki i smaż przez 1 minutę, a potem dodaj sos sojowy, cukier i olej sezamowy.",
+        "Wymieszaj: dodaj makaron i przerzucaj go na patelni, aż się podgrzeje i nabierze połysku. Podawaj posypany zieloną częścią dymki, sezamem i chili."
+      ],
+      "species": ["oyster-mushroom"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj: porwij grzyby na paski wzdłuż blaszek i odetnij twarde nasady trzonów. Ugotuj makaron według przepisu na opakowaniu i odcedź go."
+        },
+        {
+          "step": 2,
+          "instruction": "Obsmaż: rozgrzej olej na szerokiej patelni i rozłóż grzyby w jednej warstwie. Smaż je bez mieszania przez 3–4 minuty, potem przewróć i smaż jeszcze 3 minuty, aż brzegi się zrumienią."
+        },
+        {
+          "step": 3,
+          "instruction": "Dopraw: dodaj czosnek oraz białe części dymki i smaż przez 1 minutę, a potem dodaj sos sojowy, cukier i olej sezamowy."
+        },
+        {
+          "step": 4,
+          "instruction": "Wymieszaj: dodaj makaron i przerzucaj go na patelni, aż się podgrzeje i nabierze połysku. Podawaj posypany zieloną częścią dymki, sezamem i chili."
+        }
+      ],
+      "warnings": [
+        "Nie jedz dziko rosnących grzybów, dopóki nie rozpozna ich ekspert."
+      ],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "15 min",
+      "servings": "2",
+      "tags": ["vegetarian", "main", "easy"],
+      "safetyNotes": [
+        "Poddaj boczniaki dokładnej obróbce termicznej i nie jedz ich na surowo.",
+        "Używaj młodych, jędrnych okazów: stare robią się twarde i często kryją larwy chrząszczy.",
+        "Nie myl ich z toksyczną bokówką białą (Pleurocybella porrigens), która jest cienka, czysto biała i rośnie na drewnie drzew iglastych."
+      ]
+    },
+    "elderflower-cordial": {
+      "title": "Syrop z kwiatów czarnego bzu",
+      "ingredients": [
+        "20 kwiatostanów czarnego bzu, świeżo rozwiniętych",
+        "1 litr wody",
+        "1 kg cukru",
+        "2 niewoskowane cytryny, pokrojone w plasterki",
+        "25 g kwasku cytrynowego (opcjonalnie, przedłuża trwałość)",
+        "Wyparzone butelki"
+      ],
+      "instructions": [
+        "Zbierz kwiaty: zrywaj kremowe, w pełni rozwinięte kwiatostany w suchy, słoneczny poranek, z dala od ruchliwych dróg. Wytrząśnij z nich owady, ale ich nie myj: zapach kryje się w pyłku.",
+        "Zrób syrop: zagotuj wodę z cukrem, mieszając, aż cukier się rozpuści, a potem odstaw, aż syrop przestygnie do letniego.",
+        "Odstaw do naciągnięcia: dodaj kwiaty, plasterki cytryny i kwasek cytrynowy, przykryj i zostaw w chłodnym miejscu na 24–48 godzin, mieszając raz dziennie.",
+        "Rozlej do butelek: przecedź syrop przez sito wyłożone gazą do wyparzonych butelek i szczelnie je zamknij. Trzymaj w lodówce do 6 tygodni albo zamroź. Rozcieńczaj mniej więcej 1:10 wodą niegazowaną albo gazowaną."
+      ],
+      "species": ["elderflower"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zbierz kwiaty: zrywaj kremowe, w pełni rozwinięte kwiatostany w suchy, słoneczny poranek, z dala od ruchliwych dróg. Wytrząśnij z nich owady, ale ich nie myj: zapach kryje się w pyłku."
+        },
+        {
+          "step": 2,
+          "instruction": "Zrób syrop: zagotuj wodę z cukrem, mieszając, aż cukier się rozpuści, a potem odstaw, aż syrop przestygnie do letniego."
+        },
+        {
+          "step": 3,
+          "instruction": "Odstaw do naciągnięcia: dodaj kwiaty, plasterki cytryny i kwasek cytrynowy, przykryj i zostaw w chłodnym miejscu na 24–48 godzin, mieszając raz dziennie."
+        },
+        {
+          "step": 4,
+          "instruction": "Rozlej do butelek: przecedź syrop przez sito wyłożone gazą do wyparzonych butelek i szczelnie je zamknij. Trzymaj w lodówce do 6 tygodni albo zamroź. Rozcieńczaj mniej więcej 1:10 wodą niegazowaną albo gazowaną."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "20 min",
+      "cookTime": "5 min + 24–48 h naciągania",
+      "servings": "Około 1,5 litra",
+      "tags": ["drink", "vegan", "easy"],
+      "safetyNotes": [
+        "Używaj tylko kwiatów i najcieńszych szypułek: liście, kora i grube łodygi czarnego bzu zawierają toksyczne związki.",
+        "Czarny bez to zdrewniały krzew lub niewielkie drzewo. Nie używaj bzu hebdu (Sambucus ebulus), rośliny zielnej, której części są toksyczne, ani białych baldachów trujących roślin wyrastających z ziemi, takich jak szczwół plamisty."
+      ]
+    },
+    "elderberry-syrup": {
+      "title": "Korzenny syrop z owoców czarnego bzu",
+      "ingredients": [
+        "500 g dojrzałych owoców czarnego bzu, oberwanych z szypułek",
+        "500 ml wody",
+        "1 laska cynamonu",
+        "4 goździki",
+        "Kawałek imbiru wielkości kciuka, pokrojony w plasterki",
+        "Sok z 1 cytryny",
+        "Około 300 g cukru albo miodu",
+        "Wyparzone butelki"
+      ],
+      "instructions": [
+        "Oberwij owoce: używaj tylko w pełni dojrzałych, czarnych owoców. Zdejmij je z szypułek widelcem, a wszystkie zielone owoce i każdy kawałek szypułki wyrzuć.",
+        "Gotuj: włóż owoce, wodę i przyprawy do garnka, zagotuj i gotuj na małym ogniu przez 20 minut.",
+        "Przecedź: lekko rozgnieć owoce i przecedź sok przez gęste sito albo gazę, delikatnie dociskając.",
+        "Osłódź: wlej sok z powrotem do garnka, dodaj sok z cytryny i cukier i gotuj na małym ogniu przez 5 minut, aż cukier się rozpuści. Jeśli używasz miodu, wmieszaj go poza ogniem, gdy sok przestygnie do letniego. Rozlej do butelek i trzymaj w lodówce do 3 miesięcy. Łyżka syropu w gorącej wodzie to napój na zimę."
+      ],
+      "species": ["elderberry"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Oberwij owoce: używaj tylko w pełni dojrzałych, czarnych owoców. Zdejmij je z szypułek widelcem, a wszystkie zielone owoce i każdy kawałek szypułki wyrzuć."
+        },
+        {
+          "step": 2,
+          "instruction": "Gotuj: włóż owoce, wodę i przyprawy do garnka, zagotuj i gotuj na małym ogniu przez 20 minut."
+        },
+        {
+          "step": 3,
+          "instruction": "Przecedź: lekko rozgnieć owoce i przecedź sok przez gęste sito albo gazę, delikatnie dociskając."
+        },
+        {
+          "step": 4,
+          "instruction": "Osłódź: wlej sok z powrotem do garnka, dodaj sok z cytryny i cukier i gotuj na małym ogniu przez 5 minut, aż cukier się rozpuści. Jeśli używasz miodu, wmieszaj go poza ogniem, gdy sok przestygnie do letniego. Rozlej do butelek i trzymaj w lodówce do 3 miesięcy. Łyżka syropu w gorącej wodzie to napój na zimę."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "15 min",
+      "cookTime": "30 min",
+      "servings": "Około 500 ml",
+      "tags": ["drink", "easy"],
+      "safetyNotes": [
+        "Nigdy nie jedz surowych owoców czarnego bzu. Surowe owoce i nasiona wywołują nudności i wymioty. Zielone owoce, szypułki i liście są jeszcze groźniejsze. Gotowanie dojrzałych owoców na małym ogniu przez co najmniej 20 minut sprawia, że są bezpieczne.",
+        "Używaj tylko owoców czarnego bzu (Sambucus nigra) albo bzu kanadyjskiego (S. canadensis), krzewów o płaskich kiściach owoców. Owoców bzu koralowego (S. racemosa) ani bzu hebdu (S. ebulus) się nie używa."
+      ]
+    },
+    "blackberry-apple-crumble": {
+      "title": "Jeżyny z jabłkami pod kruszonką",
+      "ingredients": [
+        "400 g jeżyn",
+        "2 kwaśne jabłka, obrane i pokrojone w plasterki",
+        "50 g cukru",
+        "1 łyżeczka soku z cytryny",
+        "Na kruszonkę: 150 g mąki",
+        "100 g zimnego masła, pokrojonego w kostkę",
+        "75 g brązowego cukru",
+        "50 g płatków owsianych",
+        "Szczypta soli"
+      ],
+      "instructions": [
+        "Przygotuj owoce: nagrzej piekarnik do 190 °C. Wymieszaj jeżyny i jabłka z cukrem oraz sokiem z cytryny, a potem rozłóż je w naczyniu żaroodpornym.",
+        "Zrób kruszonkę: rozcieraj masło z mąką opuszkami palców, aż masa będzie przypominać bułkę tartą, a potem wmieszaj brązowy cukier, płatki owsiane i sól.",
+        "Posyp: rozsyp kruszonkę luźno na owocach, nie dociskając jej.",
+        "Upiecz: piecz przez 35–40 minut, aż wierzch się zezłoci, a przy brzegach zacznie bulgotać sok. Odstaw na 10 minut i podawaj ze śmietanką, sosem waniliowym albo lodami."
+      ],
+      "species": ["blackberry"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Przygotuj owoce: nagrzej piekarnik do 190 °C. Wymieszaj jeżyny i jabłka z cukrem oraz sokiem z cytryny, a potem rozłóż je w naczyniu żaroodpornym."
+        },
+        {
+          "step": 2,
+          "instruction": "Zrób kruszonkę: rozcieraj masło z mąką opuszkami palców, aż masa będzie przypominać bułkę tartą, a potem wmieszaj brązowy cukier, płatki owsiane i sól."
+        },
+        {
+          "step": 3,
+          "instruction": "Posyp: rozsyp kruszonkę luźno na owocach, nie dociskając jej."
+        },
+        {
+          "step": 4,
+          "instruction": "Upiecz: piecz przez 35–40 minut, aż wierzch się zezłoci, a przy brzegach zacznie bulgotać sok. Odstaw na 10 minut i podawaj ze śmietanką, sosem waniliowym albo lodami."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "20 min",
+      "cookTime": "40 min",
+      "servings": "4–6",
+      "tags": ["dessert", "vegetarian", "easy"],
+      "safetyNotes": [
+        "Zbieraj powyżej wysokości kolan, z dala od ruchliwych dróg i opryskiwanych skrajów pól.",
+        "Opłucz owoce tuż przed użyciem i sprawdź, czy nie ma w nich drobnych owadów ani pleśni."
+      ]
+    },
+    "wild-blueberry-pancakes": {
+      "title": "Placuszki z jagodami",
+      "ingredients": [
+        "150 g jagód (borówki czarnej) albo dzikich borówek amerykańskich",
+        "200 g mąki",
+        "2 łyżeczki proszku do pieczenia",
+        "1 łyżka cukru",
+        "Szczypta soli",
+        "2 jajka",
+        "250 ml mleka",
+        "30 g roztopionego masła i trochę masła do smażenia",
+        "Syrop klonowy albo miód do podania"
+      ],
+      "instructions": [
+        "Zrób ciasto: wymieszaj trzepaczką mąkę, proszek do pieczenia, cukier i sól. W osobnej misce roztrzep jajka z mlekiem i roztopionym masłem, a potem wmieszaj je do suchych składników tylko do połączenia: kilka grudek nie zaszkodzi.",
+        "Smaż: roztop odrobinę masła na patelni na średnim ogniu. Wlewaj ciasto małą chochelką i posyp każdy placuszek jagodami.",
+        "Przewróć: gdy po około 2 minutach na wierzchu pojawią się pęcherzyki, a brzegi się zetną, przewróć placuszki i smaż jeszcze 1–2 minuty.",
+        "Podawaj: na ciepło, ułożone w stos, z resztą jagód i syropem."
+      ],
+      "species": ["blueberry"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zrób ciasto: wymieszaj trzepaczką mąkę, proszek do pieczenia, cukier i sól. W osobnej misce roztrzep jajka z mlekiem i roztopionym masłem, a potem wmieszaj je do suchych składników tylko do połączenia: kilka grudek nie zaszkodzi."
+        },
+        {
+          "step": 2,
+          "instruction": "Smaż: roztop odrobinę masła na patelni na średnim ogniu. Wlewaj ciasto małą chochelką i posyp każdy placuszek jagodami."
+        },
+        {
+          "step": 3,
+          "instruction": "Przewróć: gdy po około 2 minutach na wierzchu pojawią się pęcherzyki, a brzegi się zetną, przewróć placuszki i smaż jeszcze 1–2 minuty."
+        },
+        {
+          "step": 4,
+          "instruction": "Podawaj: na ciepło, ułożone w stos, z resztą jagód i syropem."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "2–4 (około 12 placuszków)",
+      "tags": ["dessert", "vegetarian", "easy"],
+      "safetyNotes": [
+        "W dużej części Europy na nisko rosnących owocach mogą być jaja tasiemca lisiego, czyli bąblowca (Echinococcus multilocularis). Dokładnie myj owoce. Wysoka temperatura zabija jaja, a mrożenie nie, więc w tych regionach bezpieczniejsze są owoce poddane obróbce termicznej.",
+        "Jagody i borówki rosną na niskich krzewinkach. Śmiertelnie trujący pokrzyk wilcza jagoda ma pojedyncze, lśniące czarne jagody osadzone na zielonej gwiazdce, na wysokiej, miękkiej roślinie zielnej."
+      ]
+    },
+    "hazelnut-cocoa-spread": {
+      "title": "Domowy krem z orzechów laskowych i kakao",
+      "ingredients": [
+        "200 g łuskanych orzechów laskowych",
+        "2 łyżki kakao",
+        "60 g cukru pudru albo syropu klonowego",
+        "100 g gorzkiej czekolady, roztopionej (opcjonalnie)",
+        "Szczypta soli",
+        "1 łyżeczka ekstraktu waniliowego",
+        "2–4 łyżki oleju o neutralnym smaku albo mleka",
+        "Czysty słoik"
+      ],
+      "instructions": [
+        "Upraż: rozłóż orzechy na blasze i praż je w piekarniku nagrzanym do 180 °C przez 10–12 minut, aż zaczną pachnieć, a skórki popękają.",
+        "Obierz ze skórek: pocieraj ciepłe orzechy w czystej ściereczce kuchennej, żeby zeszła z nich większość skórek.",
+        "Zmiel: miksuj orzechy w malakserze przez 5–10 minut, od czasu do czasu zgarniając masę ze ścianek, aż zamienią się w płynne masło orzechowe.",
+        "Dopraw: dodaj kakao, cukier, czekoladę, sól i wanilię i znów zmiksuj, dolewając olej po łyżce, aż krem będzie gładki i łatwo się smarował. Przechowuj go w czystym słoiku w lodówce do 3 tygodni."
+      ],
+      "species": ["hazelnut"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Upraż: rozłóż orzechy na blasze i praż je w piekarniku nagrzanym do 180 °C przez 10–12 minut, aż zaczną pachnieć, a skórki popękają."
+        },
+        {
+          "step": 2,
+          "instruction": "Obierz ze skórek: pocieraj ciepłe orzechy w czystej ściereczce kuchennej, żeby zeszła z nich większość skórek."
+        },
+        {
+          "step": 3,
+          "instruction": "Zmiel: miksuj orzechy w malakserze przez 5–10 minut, od czasu do czasu zgarniając masę ze ścianek, aż zamienią się w płynne masło orzechowe."
+        },
+        {
+          "step": 4,
+          "instruction": "Dopraw: dodaj kakao, cukier, czekoladę, sól i wanilię i znów zmiksuj, dolewając olej po łyżce, aż krem będzie gładki i łatwo się smarował. Przechowuj go w czystym słoiku w lodówce do 3 tygodni."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "15 min",
+      "cookTime": "12 min",
+      "servings": "1 słoik (około 350 g)",
+      "tags": ["dessert", "vegetarian", "easy"],
+      "safetyNotes": [
+        "Orzechy laskowe to częsty alergen: uprzedź każdego, kogo częstujesz kremem.",
+        "Zbieraj tylko orzechy, które dojrzały i opadły późnym latem i jesienią. Wyrzucaj orzechy z dziurkami po larwach słonika i te, które smakują stęchlizną albo są gorzkie."
+      ]
+    },
+    "wild-mint-pea-soup": {
+      "title": "Zupa z zielonego groszku z dziką miętą",
+      "ingredients": [
+        "1 mała cebula, posiekana",
+        "1 łyżka masła albo oleju",
+        "1 ziemniak, pokrojony w kostkę",
+        "750 ml bulionu warzywnego",
+        "500 g zielonego groszku (może być mrożony)",
+        "Duża garść liści dzikiej mięty (około 15 g) i kilka małych listków do dekoracji",
+        "3 łyżki śmietanki 30% albo jogurtu",
+        "Sól, pieprz i kilka kropli soku z cytryny"
+      ],
+      "instructions": [
+        "Zeszklij cebulę: duś ją delikatnie na maśle przez 5 minut, potem dodaj ziemniak, wlej bulion i gotuj na małym ogniu przez 10 minut.",
+        "Dodaj groszek: wsyp go do garnka i gotuj na małym ogniu 3–4 minuty, tylko aż zmięknie, żeby zachował jaskrawozielony kolor.",
+        "Zmiksuj: zdejmij garnek z ognia, dodaj liście mięty i zmiksuj zupę na gładki krem. Dopraw solą, pieprzem i sokiem z cytryny.",
+        "Podawaj: dodaj na wierzch smugę śmietanki i posyp zupę małymi listkami mięty. Smakuje i na gorąco, i na zimno."
+      ],
+      "species": ["wild-mint"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zeszklij cebulę: duś ją delikatnie na maśle przez 5 minut, potem dodaj ziemniak, wlej bulion i gotuj na małym ogniu przez 10 minut."
+        },
+        {
+          "step": 2,
+          "instruction": "Dodaj groszek: wsyp go do garnka i gotuj na małym ogniu 3–4 minuty, tylko aż zmięknie, żeby zachował jaskrawozielony kolor."
+        },
+        {
+          "step": 3,
+          "instruction": "Zmiksuj: zdejmij garnek z ognia, dodaj liście mięty i zmiksuj zupę na gładki krem. Dopraw solą, pieprzem i sokiem z cytryny."
+        },
+        {
+          "step": 4,
+          "instruction": "Podawaj: dodaj na wierzch smugę śmietanki i posyp zupę małymi listkami mięty. Smakuje i na gorąco, i na zimno."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "4",
+      "tags": ["soup", "vegetarian", "easy"],
+      "safetyNotes": [
+        "Roztarty liść dzikiej mięty wyraźnie pachnie miętą: jeśli nie pachnie miętą, to nie mięta.",
+        "Nie używaj mięty polej (Mentha pulegium: drobne, zaokrąglone listki, płożące się łodygi, kwiaty w okółkach wzdłuż łodygi). W większych ilościach jest toksyczna, a w ciąży trzeba jej unikać.",
+        "Miętę nadwodną zbieraj nad czystymi strumieniami, a nie na podmokłych pastwiskach, na których pasą się owce albo bydło: tam może przenosić motylicę wątrobową."
+      ]
+    },
+    "candied-violets": {
+      "title": "Kandyzowane fiołki wonne",
+      "ingredients": [
+        "30–40 kwiatów fiołka wonnego z krótką szypułką",
+        "1 bardzo świeże białko, najlepiej pasteryzowane",
+        "Drobny cukier, dokładnie zmielony",
+        "Mały, miękki pędzelek",
+        "Papier do pieczenia"
+      ],
+      "instructions": [
+        "Zbierz kwiaty: zrywaj świeżo rozwinięte kwiaty w suchy dzień, zostawiając krótką szypułkę, za którą będzie można je trzymać. Sprawdź, czy nie ma na nich owadów.",
+        "Posmaruj: lekko roztrzep białko, tylko aż się spieni. Trzymając kwiat za szypułkę, pokryj pędzelkiem każdy płatek z obu stron cienką warstwą białka.",
+        "Oprósz cukrem: obsyp cały kwiat drobnym cukrem, strząśnij nadmiar i połóż kwiat płatkami do góry na papierze do pieczenia.",
+        "Wysusz: zostaw kwiaty w ciepłym, suchym miejscu na 1–2 dni, aż staną się całkiem kruche, a potem odetnij szypułki. Przechowuj je w szczelnej puszce, przekładane papierem, do kilku tygodni i dekoruj nimi ciasta i desery."
+      ],
+      "species": ["violets"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zbierz kwiaty: zrywaj świeżo rozwinięte kwiaty w suchy dzień, zostawiając krótką szypułkę, za którą będzie można je trzymać. Sprawdź, czy nie ma na nich owadów."
+        },
+        {
+          "step": 2,
+          "instruction": "Posmaruj: lekko roztrzep białko, tylko aż się spieni. Trzymając kwiat za szypułkę, pokryj pędzelkiem każdy płatek z obu stron cienką warstwą białka."
+        },
+        {
+          "step": 3,
+          "instruction": "Oprósz cukrem: obsyp cały kwiat drobnym cukrem, strząśnij nadmiar i połóż kwiat płatkami do góry na papierze do pieczenia."
+        },
+        {
+          "step": 4,
+          "instruction": "Wysusz: zostaw kwiaty w ciepłym, suchym miejscu na 1–2 dni, aż staną się całkiem kruche, a potem odetnij szypułki. Przechowuj je w szczelnej puszce, przekładane papierem, do kilku tygodni i dekoruj nimi ciasta i desery."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "medium",
+      "prepTime": "45 min",
+      "cookTime": "1–2 dni suszenia",
+      "servings": "30–40 kwiatów",
+      "tags": ["dessert", "vegetarian", "medium"],
+      "safetyNotes": [
+        "Używaj tylko fiołków wonnych (Viola odorata) albo innych dziko rosnących fiołków. Fiołki afrykańskie (Saintpaulia) nie są z nimi spokrewnione i nie należy ich jeść.",
+        "Surowe białko wiąże się z niewielkim ryzykiem zakażenia salmonellą: dla małych dzieci, kobiet w ciąży i osób starszych używaj białka pasteryzowanego.",
+        "Zbieraj tam, gdzie nie pryska się środków chwastobójczych, i z dala od ścieżek, po których chodzą psy."
+      ]
+    },
+    "plantain-leaf-crisps": {
+      "title": "Chipsy z liści babki",
+      "ingredients": [
+        "2 duże garście młodych liści babki zwyczajnej",
+        "1 łyżka oliwy",
+        "Sól w płatkach",
+        "Wędzona papryka albo czosnek w proszku (opcjonalnie)"
+      ],
+      "instructions": [
+        "Nagrzej piekarnik: do 150 °C (130 °C z termoobiegiem).",
+        "Przygotuj liście: wybierz młode, delikatne liście nie większe niż dłoń. Umyj je i dokładnie osusz: resztki wody sprawią, że liście się uduszą, zamiast zrobić się chrupiące.",
+        "Dopraw: wymieszaj liście z oliwą i przyprawami tak, żeby każdy był nimi lekko pokryty, a potem rozłóż je płasko na papierze do pieczenia, nie układając jednego na drugim.",
+        "Upiecz: piecz przez 15–20 minut, raz przewracając, aż będą chrupiące, ale wciąż zielone. Ostudź je na blasze i zjedz tego samego dnia."
+      ],
+      "species": ["plantain"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Nagrzej piekarnik: do 150 °C (130 °C z termoobiegiem)."
+        },
+        {
+          "step": 2,
+          "instruction": "Przygotuj liście: wybierz młode, delikatne liście nie większe niż dłoń. Umyj je i dokładnie osusz: resztki wody sprawią, że liście się uduszą, zamiast zrobić się chrupiące."
+        },
+        {
+          "step": 3,
+          "instruction": "Dopraw: wymieszaj liście z oliwą i przyprawami tak, żeby każdy był nimi lekko pokryty, a potem rozłóż je płasko na papierze do pieczenia, nie układając jednego na drugim."
+        },
+        {
+          "step": 4,
+          "instruction": "Upiecz: piecz przez 15–20 minut, raz przewracając, aż będą chrupiące, ale wciąż zielone. Ostudź je na blasze i zjedz tego samego dnia."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "10 min",
+      "cookTime": "20 min",
+      "servings": "2",
+      "tags": ["appetizer", "vegan", "easy"],
+      "safetyNotes": [
+        "Zbieraj z dala od poboczy dróg, ścieżek, po których spaceruje się z psami, i pryskanych trawników: babka lubi wydeptaną ziemię.",
+        "Liście babki mają mocne, równoległe nerwy, które wyciągają się jak nitki. Trujące liście naparstnicy mają siateczkę nerwów i są miękko owłosione."
+      ]
+    },
+    "pickled-daisy-buds": {
+      "title": "Marynowane pąki stokrotek",
+      "ingredients": [
+        "50 g zamkniętych pąków stokrotki pospolitej",
+        "1 łyżka soli",
+        "100 ml octu z białego wina",
+        "100 ml wody",
+        "1 łyżeczka cukru",
+        "1 mała gałązka koperku",
+        "1 liść laurowy",
+        "Kilka ziaren pieprzu",
+        "Mały wyparzony słoik"
+      ],
+      "instructions": [
+        "Zbierz pąki: zrywaj ciasno zamknięte zielone pąki, zanim pokaże się w nich biel, na czystych trawnikach i łąkach. Opłucz je i odsącz.",
+        "Posól: wymieszaj pąki z solą i odstaw na 12 godzin, żeby puściły wodę, a potem je opłucz i osusz ściereczką.",
+        "Przygotuj zalewę: zagotuj ocet z wodą, cukrem, liściem laurowym i pieprzem.",
+        "Włóż do słoika: ułóż pąki z koperkiem w słoiku, zalej gorącą zalewą tak, żeby je przykryła, i zakręć. Odstaw na co najmniej 2 tygodnie, zanim zaczniesz je jeść. Używaj ich jak kaparów: do sałatek, sosów i ryb."
+      ],
+      "species": ["daisy"],
+      "steps": [
+        {
+          "step": 1,
+          "instruction": "Zbierz pąki: zrywaj ciasno zamknięte zielone pąki, zanim pokaże się w nich biel, na czystych trawnikach i łąkach. Opłucz je i odsącz."
+        },
+        {
+          "step": 2,
+          "instruction": "Posól: wymieszaj pąki z solą i odstaw na 12 godzin, żeby puściły wodę, a potem je opłucz i osusz ściereczką."
+        },
+        {
+          "step": 3,
+          "instruction": "Przygotuj zalewę: zagotuj ocet z wodą, cukrem, liściem laurowym i pieprzem."
+        },
+        {
+          "step": 4,
+          "instruction": "Włóż do słoika: ułóż pąki z koperkiem w słoiku, zalej gorącą zalewą tak, żeby je przykryła, i zakręć. Odstaw na co najmniej 2 tygodnie, zanim zaczniesz je jeść. Używaj ich jak kaparów: do sałatek, sosów i ryb."
+        }
+      ],
+      "warnings": [],
+      "difficulty": "easy",
+      "prepTime": "20 min",
+      "cookTime": "5 min",
+      "servings": "1 mały słoik",
+      "tags": ["side", "vegan", "easy"],
+      "safetyNotes": [
+        "Upewnij się, że to stokrotka pospolita (Bellis perennis): pojedyncze kwiaty na bezlistnych szypułkach wyrastających z płaskiej rozety łopatkowatych liści.",
+        "Zbieraj na trawnikach, których się nie pryska ani nie nawozi, z dala od miejsc, gdzie wyprowadza się psy.",
+        "Osoby uczulone na rośliny z rodziny astrowatych (Asteraceae), na przykład na ambrozję albo rumianek, mogą na nie zareagować."
+      ]
+    }
+  },
+  "readyNow": "Możesz przygotować już teraz",
+  "later": "W dalszej części roku",
+  "findOnMap": "Znajdź na mapie",
+  "recipeCount_one": "{{count}} przepis",
+  "recipeCount_few": "{{count}} przepisy",
+  "recipeCount_many": "{{count}} przepisów",
+  "recipeCount_other": "{{count}} przepisu",
+  "moreCount": "+{{count}} więcej"
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Mapy offline",
+  "description": "Pobieraj pakiety map do użytku offline i zarządzaj nimi",
+  "intro": "Pobierz pakiet mapy przed wyjazdem. Każdy pakiet zawiera mapę bazową oraz prognozy dla zbieraczy i jest ważny przez 7 dni.",
+  "offlineBanner": "Jesteś offline. Pobrane pakiety, które nie wygasły, są nadal dostępne.",
+  "catalog": {
+    "eu": {
+      "name": "Europa",
+      "description": "Szczegółowa mapa bazowa do użytku offline i prognozy dla zbieraczy w Europie."
+    },
+    "us": {
+      "name": "Stany Zjednoczone",
+      "description": "Szczegółowa mapa bazowa do użytku offline i prognozy dla zbieraczy w Stanach Zjednoczonych."
+    }
+  },
+  "storage": {
+    "title": "Pamięć urządzenia",
+    "summary": "Wykorzystano {{used}} z około {{quota}} dostępnych dla tej witryny",
+    "persistent": "Chronione przed automatycznym usunięciem przez przeglądarkę",
+    "bestEffort": "Przeglądarka może usunąć pobrane pliki, gdy w pamięci urządzenia zabraknie miejsca"
+  },
+  "packages": {
+    "title": "Dostępne pakiety",
+    "loading": "Wczytywanie katalogu pakietów…",
+    "empty": "Obecnie nie ma opublikowanych pakietów offline.",
+    "download": "Pobierz",
+    "update": "Aktualizuj",
+    "remove": "Usuń",
+    "open": "Otwórz mapę",
+    "cancel": "Anuluj",
+    "progress": "Pobieranie… {{percent}}%",
+    "expired": "Wygasł · połącz się z internetem i zaktualizuj go przed użyciem offline",
+    "validUntil": "Ważny do {{date}}"
+  },
+  "status": {
+    "ready": "Gotowe do użytku offline",
+    "readyDetail": "{{regions}} · ważne do {{date}}",
+    "expired": "Twoja mapa offline wygasła",
+    "expiredDetail": "Połącz się z internetem i zaktualizuj ją, zanim wyruszysz",
+    "notReady": "Jeszcze niegotowe do użytku offline"
+  }
+}

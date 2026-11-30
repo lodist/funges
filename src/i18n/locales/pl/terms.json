@@ -1,0 +1,72 @@
+{
+  "title": "Warunki korzystania",
+  "seoDescription": "Warunki korzystania z Funges: prognozy, rozpoznawanie ze zdjęć i porady ogrodnicze.",
+  "welcome": {
+    "title": "Witamy w serwisie (dalej: „Serwis”). Uzyskując dostęp do Serwisu lub korzystając z niego, Użytkownik zgadza się przestrzegać niniejszych Warunków korzystania z Serwisu (dalej: „Warunki”). Jeśli Użytkownik się nie zgadza, prosimy o zaprzestanie korzystania z Serwisu."
+  },
+  "useOfService": {
+    "title": "Korzystanie z Serwisu",
+    "content": "Serwis udostępnia informacje o warunkach występowania dziko rosnących gatunków jadalnych (Terra) oraz porady dotyczące ogrodów warzywnych, oparte na prognozach pogody i danych klimatycznych (Huerta). Informacje mają charakter wyłącznie ogólnych wskazówek, a ich dokładność, kompletność i aktualność nie są gwarantowane."
+  },
+  "foragingDisclaimer": {
+    "title": "Zastrzeżenie dotyczące zbieractwa",
+    "content": "Serwis zawiera przepisy i informacje o dziko rosnących jadalnych roślinach, jagodach, orzechach i grzybach. Choć dokładane są wszelkie starania, aby zapewnić ich poprawność, bezpieczne spożywanie dziko rosnących gatunków jadalnych zależy całkowicie od prawidłowego rozpoznania, odpowiedniego przygotowania i indywidualnego stanu zdrowia.",
+    "misidentification": "Błędne rozpoznanie dziko rosnących roślin lub grzybów może prowadzić do reakcji alergicznych, zatruć lub innych poważnych skutków zdrowotnych. Niektóre jadalne gatunki mają toksyczne sobowtóry. Przy rozpoznawaniu dziko rosnących gatunków jadalnych należy zawsze zasięgnąć porady miejscowego eksperta lub korzystać z wiarygodnego przewodnika i nie spożywać niczego bez 100% pewności, że jest to bezpieczne.",
+    "preparation": "Ponadto niektóre dziko rosnące gatunki jadalne należy spożywać wyłącznie w małych ilościach lub po zastosowaniu określonych metod przygotowania, które neutralizują występujące w nich naturalnie związki. Przepisy udostępniane w Serwisie mają charakter edukacyjny i zakładają prawidłowe rozpoznanie oraz właściwe obchodzenie się ze składnikami.",
+    "psychoactive": "Niektóre gatunki opisane w Serwisie, takie jak łysiczka lancetowata (Psilocybe semilanceata), mają działanie psychoaktywne i nie są żywnością. Informacje o nich służą wyłącznie rozpoznawaniu i edukacji. Nie stanowią zachęty do ich zbierania, posiadania ani spożywania tam, gdzie zabrania tego prawo. Nie stanowią też porady medycznej."
+  },
+  "disclaimer": {
+    "title": "Wyłączenie odpowiedzialności",
+    "content": "Użytkownik korzysta z Serwisu na własne ryzyko. Administrator nie ponosi odpowiedzialności za wypadki, obrażenia, szkody ani inne zdarzenia wynikające z polegania na informacjach zawartych w Serwisie. W środowisku naturalnym warunki mogą się nieoczekiwanie zmienić, a Użytkownik odpowiada za zachowanie ostrożności i rozwagi przy planowaniu lub podejmowaniu działań na podstawie informacji udostępnianych przez Serwis."
+  },
+  "noProfessionalAdvice": {
+    "title": "Brak profesjonalnego doradztwa",
+    "content": "Informacje udostępniane przez Serwis nie zastępują profesjonalnej porady, w tym między innymi wskazówek dotyczących bezpieczeństwa, zdrowia lub środowiska. Przed podjęciem aktywności na świeżym powietrzu należy zawsze skonsultować się z lokalnymi władzami lub ekspertami."
+  },
+  "thirdParty": {
+    "title": "Treści i usługi podmiotów trzecich",
+    "content": "Serwis może wyświetlać reklamy lub integrować usługi podmiotów trzecich. Administrator nie odpowiada za treści, poprawność ani praktyki jakichkolwiek usług podmiotów trzecich. Korzystanie przez Użytkownika z takich usług podlega ich własnym regulaminom i zasadom."
+  },
+  "intellectualProperty": {
+    "title": "Własność intelektualna",
+    "content": "Wszystkie treści, funkcje i funkcjonalności udostępniane przez Serwis, w tym teksty, grafiki i inne materiały, stanowią własność Administratora, o ile nie zaznaczono inaczej. Bez uprzedniej pisemnej zgody Użytkownikowi nie wolno powielać, rozpowszechniać ani modyfikować żadnej części Serwisu."
+  },
+  "prohibitedUse": {
+    "title": "Niedozwolone korzystanie",
+    "intro": "Użytkownik zobowiązuje się:",
+    "items": [
+      "Nie korzystać z Serwisu w jakikolwiek sposób niezgodny z prawem.",
+      "Nie podejmować prób ingerowania w działanie ani bezpieczeństwo Serwisu."
+    ]
+  },
+  "changes": {
+    "title": "Zmiany Warunków",
+    "content": "Administrator zastrzega sobie prawo do zmiany niniejszych Warunków w dowolnym momencie. Wszelkie zmiany wchodzą w życie natychmiast po ich opublikowaniu w Serwisie. Dalsze korzystanie z Serwisu oznacza akceptację zaktualizowanych Warunków."
+  },
+  "governingLaw": {
+    "title": "Prawo właściwe",
+    "content": "Niniejsze Warunki podlegają prawu hiszpańskiemu. Spory rozstrzygają sądy w Walencji (Hiszpania). Jeśli Użytkownik korzysta z Serwisu jako konsument, zachowuje ochronę wynikającą z bezwzględnie obowiązujących przepisów kraju, w którym mieszka, i może również wystąpić do sądów tego kraju."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "intro": "W przypadku pytań lub wątpliwości dotyczących niniejszych Warunków prosimy o kontakt:",
+    "email": "lorisdistefano@pm.me"
+  },
+  "lastUpdated": "Ostatnia aktualizacja: 11.11.2026",
+  "huerta": {
+    "title": "Porady ogrodnicze",
+    "content": "Porady, których udziela Huerta, w tym ostrzeżenia przed przymrozkami, terminy siewu i sadzenia oraz wskazówki dotyczące podlewania i pielęgnacji, są wyliczane na podstawie prognoz pogody i wieloletnich danych klimatycznych dla okolicy ogrodu Użytkownika. Prognozy mogą być błędne, a warunki w ogrodzie Użytkownika mogą różnić się od warunków w okolicy.",
+    "frost": "Ostrzeżenia przed przymrozkami i inne powiadomienia mogą być błędne, spóźnione albo w ogóle nie dotrzeć. Użytkownik powinien chronić ważne dla siebie rośliny według własnego uznania; Administrator nie ponosi odpowiedzialności za utracone lub uszkodzone uprawy."
+  },
+  "accounts": {
+    "title": "Konta Huerta",
+    "content": "Huerta wymaga konta, które Użytkownik zakłada, logując się kontem Google. Konto jest przeznaczone dla jednej osoby, która ukończyła 16 lat. Użytkownik powinien dbać o bezpieczeństwo urządzeń, na których jest zalogowany.",
+    "conduct": "Administrator może zawiesić lub usunąć konta, za pomocą których nadużywa się Serwisu lub narusza niniejsze Warunki.",
+    "delete": "Użytkownik może w każdej chwili usunąć konto na stronie konta (na komputerze: Pomoc → Konto, na telefonie: Ustawienia); co dokładnie zostaje usunięte, wyjaśnia Polityka prywatności."
+  },
+  "earlyAccess": {
+    "title": "Wczesny dostęp",
+    "content": "Huerta jest udostępniana w ramach wczesnego dostępu: jest bezpłatna, a jej funkcje mogą się zmieniać, być dodawane lub usuwane w miarę jej rozwoju.",
+    "price": "Jeśli to się zmieni, Użytkownik zostanie o tym najpierw poinformowany w aplikacji, a bez jego zgody nie zostaną naliczone żadne opłaty."
+  }
+}
