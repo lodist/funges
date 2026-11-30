@@ -239,7 +239,7 @@
         "Podsmaż pora i kurki: rozgrzej oliwę na patelni i duś pora, aż zmięknie. Dodaj kurki i smaż 5 minut. Dopraw solą.",
         "Przygotuj masę jajeczną: roztrzep jajka ze śmietanką, ziołami, solą i pieprzem.",
         "Złóż tartę: wyłóż formę ciastem francuskim, rozłóż na nim kurki z porem i zalej masą jajeczną.",
-        "Upiecz: piecz w piekarniku nagrzanym do 180°C przez 25–30 minut, aż tarta się zarumieni.",
+        "Upiecz: piecz w piekarniku nagrzanym do 180 °C przez 25–30 minut, aż tarta się zarumieni.",
         "Podawaj: na ciepło albo na zimno – idealna na leśny brunch."
       ],
       "species": ["chant"],
@@ -262,7 +262,7 @@
         },
         {
           "step": 5,
-          "instruction": "Upiecz: piecz w piekarniku nagrzanym do 180°C przez 25–30 minut, aż tarta się zarumieni."
+          "instruction": "Upiecz: piecz w piekarniku nagrzanym do 180 °C przez 25–30 minut, aż tarta się zarumieni."
         },
         {
           "step": 6,
@@ -516,7 +516,7 @@
         "Oczyść grzyby: przetrzyj kapelusze wilgotną ściereczką. Nie myj ich pod wodą.",
         "Przygotuj panierkę: w jednej misce roztrzep jajko. W drugiej wymieszaj bułkę tartą z solą, pieprzem i parmezanem.",
         "Panieruj: każdy kapelusz zanurz w jajku, a potem obtocz w panierce.",
-        "Smaż: rozgrzej olej albo masło na patelni. Smaż kapelusze na średnim ogniu, aż będą złociste i chrupiące (ok. 3 minuty z każdej strony).",
+        "Smaż: rozgrzej olej albo masło na patelni. Smaż kapelusze na średnim ogniu, aż będą złociste i chrupiące (około 3 minuty z każdej strony).",
         "Podawaj: z cząstkami cytryny i świeżą sałatką. Wegetariańska klasyka."
       ],
       "species": ["parasol"],
@@ -535,7 +535,7 @@
         },
         {
           "step": 4,
-          "instruction": "Smaż: rozgrzej olej albo masło na patelni. Smaż kapelusze na średnim ogniu, aż będą złociste i chrupiące (ok. 3 minuty z każdej strony)."
+          "instruction": "Smaż: rozgrzej olej albo masło na patelni. Smaż kapelusze na średnim ogniu, aż będą złociste i chrupiące (około 3 minuty z każdej strony)."
         },
         {
           "step": 5,
@@ -565,7 +565,7 @@
         "Aromatyzuj: dodaj gorysz i skórkę z cytryny. Zamieszaj i trzymaj na bardzo małym ogniu przez 5–10 minut (nie dopuść do wrzenia).",
         "Przecedź: zdejmij z ognia i przecedź przez gęste sitko albo gazę.",
         "Przelej do słoika: wlej glazurę do czystego słoika.",
-        "Wykorzystaj: glazura świetnie pasuje do pieczonych warzyw, grillowanych owoców albo dziczyzny. W lodówce wytrzyma wiele tygodni."
+        "Wykorzystaj: glazura świetnie pasuje do pieczonych warzyw, grillowanych owoców albo dziczyzny. W lodówce wytrzyma kilka tygodni."
       ],
       "species": ["masterwort"],
       "steps": [
@@ -587,7 +587,7 @@
         },
         {
           "step": 5,
-          "instruction": "Wykorzystaj: glazura świetnie pasuje do pieczonych warzyw, grillowanych owoców albo dziczyzny. W lodówce wytrzyma wiele tygodni."
+          "instruction": "Wykorzystaj: glazura świetnie pasuje do pieczonych warzyw, grillowanych owoców albo dziczyzny. W lodówce wytrzyma kilka tygodni."
         }
       ],
       "warnings": [],
@@ -615,7 +615,7 @@
         "Dodaj grzyby i kasztany: wrzuć smardze z kasztanami i smaż 5 minut.",
         "Dodaj chleb: wrzuć kostki chleba i delikatnie wymieszaj. Wlej bulion i zamieszaj.",
         "Dopraw: dodaj tymianek, sól i pieprz. Odczekaj, aż płyn się wchłonie.",
-        "Zapiecz: przełóż farsz do naczynia żaroodpornego i piecz w piekarniku nagrzanym do 180°C przez 20 minut, aż się zarumieni.",
+        "Zapiecz: przełóż farsz do naczynia żaroodpornego i piecz w piekarniku nagrzanym do 180 °C przez 20 minut, aż się zarumieni.",
         "Podawaj jako dodatek do pieczonego mięsa albo jako wegetariańskie danie główne."
       ],
       "species": ["morel", "chestnut", "garlic", "bread"],
@@ -638,7 +638,7 @@
         },
         {
           "step": 5,
-          "instruction": "Zapiecz: przełóż farsz do naczynia żaroodpornego i piecz w piekarniku nagrzanym do 180°C przez 20 minut, aż się zarumieni."
+          "instruction": "Zapiecz: przełóż farsz do naczynia żaroodpornego i piecz w piekarniku nagrzanym do 180 °C przez 20 minut, aż się zarumieni."
         },
         {
           "step": 6,
@@ -872,7 +872,7 @@
       ],
       "instructions": [
         "Zblanszuj szparagi: obgotuj je przez 1 minutę. Odcedź i schłodź w zimnej wodzie.",
-        "Podsmaż czosnek: rozgrzej oliwę na patelni, dodaj czosnek (i ewentualnie chili) i smaż, aż zaczną pachnieć.",
+        "Podsmaż czosnek: rozgrzej oliwę na patelni, dodaj czosnek (i ewentualnie chili) i smaż, aż czosnek zacznie pachnieć.",
         "Dodaj zieleninę: wrzuć szparagi z mniszkiem i smaż 2–3 minuty, aż zmiękną i nabiorą żywozielonego koloru.",
         "Wykończ: dopraw solą, pieprzem i skórką z cytryny.",
         "Podawaj: świetne na grzankach, z kaszą albo jako dziki dodatek do dania."
@@ -885,7 +885,7 @@
         },
         {
           "step": 2,
-          "instruction": "Podsmaż czosnek: rozgrzej oliwę na patelni, dodaj czosnek (i ewentualnie chili) i smaż, aż zaczną pachnieć."
+          "instruction": "Podsmaż czosnek: rozgrzej oliwę na patelni, dodaj czosnek (i ewentualnie chili) i smaż, aż czosnek zacznie pachnieć."
         },
         {
           "step": 3,
@@ -1027,7 +1027,7 @@
         "Smaż na sucho: rozłóż strzępki grzyba na suchej patelni i smaż na średnim ogniu, dociskając je, aż oddadzą wodę i zaczną się rumienić (8–10 minut). Przestudź.",
         "Wymieszaj: połącz jajko, majonez, musztardę, paprykę, dymkę oraz skórkę i sok z cytryny, a potem delikatnie wmieszaj grzyby i 4 łyżki bułki tartej. Dopraw.",
         "Uformuj: ulep 6 małych kotlecików i obtocz je w pozostałej bułce tartej. Schłodź przez 15 minut, żeby się nie rozpadały.",
-        "Usmaż: smaż kotleciki na oleju albo maśle na średnim ogniu, aż będą złociste i chrupiące, ok. 3–4 minuty z każdej strony.",
+        "Usmaż: smaż kotleciki na oleju albo maśle na średnim ogniu, aż będą złociste i chrupiące, około 3–4 minuty z każdej strony.",
         "Podawaj: z cząstkami cytryny i zieloną sałatą albo sosem tatarskim."
       ],
       "species": ["lions_mane"],
@@ -1046,7 +1046,7 @@
         },
         {
           "step": 4,
-          "instruction": "Usmaż: smaż kotleciki na oleju albo maśle na średnim ogniu, aż będą złociste i chrupiące, ok. 3–4 minuty z każdej strony."
+          "instruction": "Usmaż: smaż kotleciki na oleju albo maśle na średnim ogniu, aż będą złociste i chrupiące, około 3–4 minuty z każdej strony."
         },
         {
           "step": 5,
@@ -1127,7 +1127,7 @@
         "Chrupiące pieczywo do podania"
       ],
       "instructions": [
-        "Oczyść grzyby: odetnij trzony równo z kapeluszami, a pędzelkiem usuń igliwie i ziemię. Kapelusze przetrzyj wilgotną ściereczką zamiast je myć.",
+        "Oczyść grzyby: odetnij trzony równo z kapeluszami, a pędzelkiem usuń igliwie i ziemię. Kapelusze przetrzyj wilgotną ściereczką, zamiast je myć.",
         "Wymieszaj: połącz czosnek i natkę z 4 łyżkami oliwy i szczyptą soli.",
         "Grilluj: mocno rozgrzej patelnię grillową, planchę albo grill. Posmaruj kapelusze resztą oliwy i połóż je blaszkami do góry. Grilluj 5–6 minut bez obracania, aż zmiękną, a wgłębienia kapeluszy wypełnią się sokiem.",
         "Wykończ: nałóż łyżką oliwę z czosnkiem i natką na blaszki, posyp świeżo zmielonym pieprzem i grilluj jeszcze 1 minutę.",
@@ -1137,7 +1137,7 @@
       "steps": [
         {
           "step": 1,
-          "instruction": "Oczyść grzyby: odetnij trzony równo z kapeluszami, a pędzelkiem usuń igliwie i ziemię. Kapelusze przetrzyj wilgotną ściereczką zamiast je myć."
+          "instruction": "Oczyść grzyby: odetnij trzony równo z kapeluszami, a pędzelkiem usuń igliwie i ziemię. Kapelusze przetrzyj wilgotną ściereczką, zamiast je myć."
         },
         {
           "step": 2,
@@ -1176,17 +1176,17 @@
         "600 g ziemniaków",
         "1 cebula, drobno posiekana",
         "2 ząbki czosnku, pokrojone w plasterki",
-        "1 łyżeczka słodkiej papryki (hiszpańska pimentón dulce)",
+        "1 łyżeczka słodkiej papryki (hiszpańskiej pimentón dulce)",
         "1 liść laurowy",
         "100 ml wytrawnego białego wina",
         "4 łyżki oliwy",
-        "Ok. 500 ml gorącej wody albo bulionu warzywnego",
+        "Około 500 ml gorącej wody albo bulionu warzywnego",
         "Sól i trochę posiekanej natki pietruszki"
       ],
       "instructions": [
         "Przygotuj składniki: oczyść grzyby pędzelkiem, przytnij trzony i pokrój grzyby w duże kawałki. Obierz ziemniaki, a potem nacinaj każdy do połowy i odłamuj kawałki: poszarpane brzegi puszczają skrobię, która zagęszcza gulasz.",
         "Zeszklij cebulę: duś ją powoli na oliwie przez 8–10 minut, aż zmięknie. Dodaj czosnek i smaż jeszcze 1 minutę.",
-        "Dodaj grzyby: zwiększ ogień, wrzuć rydze i smaż 5 minut, aż puszczą sok. Zdejmij garnek z ognia i wmieszaj paprykę (łatwo się przypala), potem postaw go z powrotem na ogniu, wlej wino i pozwól mu bulgotać przez 2 minuty.",
+        "Dodaj grzyby: zwiększ ogień, wrzuć rydze i smaż 5 minut, aż puszczą sok. Zdejmij garnek z ognia i wmieszaj paprykę (łatwo się przypala), potem postaw go z powrotem na ogniu, wlej wino i odparowuj je przez 2 minuty.",
         "Duś: dodaj ziemniaki, liść laurowy i tyle gorącej wody albo bulionu, żeby ledwo je przykryć. Posól i duś pod uchyloną pokrywką 20–25 minut, aż ziemniaki zmiękną, a sos zgęstnieje.",
         "Podawaj: odstaw gulasz na 5 minut, posyp natką i podaj z pieczywem."
       ],
@@ -1202,7 +1202,7 @@
         },
         {
           "step": 3,
-          "instruction": "Dodaj grzyby: zwiększ ogień, wrzuć rydze i smaż 5 minut, aż puszczą sok. Zdejmij garnek z ognia i wmieszaj paprykę (łatwo się przypala), potem postaw go z powrotem na ogniu, wlej wino i pozwól mu bulgotać przez 2 minuty."
+          "instruction": "Dodaj grzyby: zwiększ ogień, wrzuć rydze i smaż 5 minut, aż puszczą sok. Zdejmij garnek z ognia i wmieszaj paprykę (łatwo się przypala), potem postaw go z powrotem na ogniu, wlej wino i odparowuj je przez 2 minuty."
         },
         {
           "step": 4,
@@ -1244,7 +1244,7 @@
         "Oczyść grzyby: kapelusze omieć pędzelkiem, a kolce pod spodem przetrzyj palcami, żeby wytrząsnąć igliwie i ziemię. U dużych, starszych okazów zeskrob kolce nożem, bo mogą być gorzkie. Pokrój grzyby na kawałki wielkości kęsa.",
         "Zrumień: smaż grzyby na oliwie na dużym ogniu przez 6–8 minut, nie układając ich zbyt ciasno na patelni, aż się zezłocą. Dodaj listki tymianku, dopraw i odłóż na bok.",
         "Upraż ryż: w szerokim rondlu zeszklij cebulę na połowie masła, dodaj ryż i mieszaj przez 2 minuty, aż ziarna na brzegach staną się przezroczyste. Wlej wino i poczekaj, aż odparuje.",
-        "Gotuj: dolewaj gorący bulion po jednej chochli, często mieszając i czekając, aż każda porcja się wchłonie, zanim dodasz następną – przez ok. 18 minut, aż ryż będzie kremowy, ale wciąż al dente. Na ostatnie 5 minut wmieszaj grzyby.",
+        "Gotuj: dolewaj gorący bulion po jednej chochli, często mieszając i czekając, aż każda porcja się wchłonie, zanim dodasz następną – przez około 18 minut, aż ryż będzie kremowy, ale wciąż al dente. Na ostatnie 5 minut wmieszaj grzyby.",
         "Wykończ: zdejmij rondel z ognia i energicznie wmieszaj resztę masła i parmezan. Przykryj, odstaw na 2 minuty i podawaj posypane listkami tymianku."
       ],
       "species": ["hedgehog_mushroom"],
@@ -1263,7 +1263,7 @@
         },
         {
           "step": 4,
-          "instruction": "Gotuj: dolewaj gorący bulion po jednej chochli, często mieszając i czekając, aż każda porcja się wchłonie, zanim dodasz następną – przez ok. 18 minut, aż ryż będzie kremowy, ale wciąż al dente. Na ostatnie 5 minut wmieszaj grzyby."
+          "instruction": "Gotuj: dolewaj gorący bulion po jednej chochli, często mieszając i czekając, aż każda porcja się wchłonie, zanim dodasz następną – przez około 18 minut, aż ryż będzie kremowy, ale wciąż al dente. Na ostatnie 5 minut wmieszaj grzyby."
         },
         {
           "step": 5,
@@ -1350,7 +1350,7 @@
         "1 ząbek czosnku, zmiażdżony",
         "Garść listków bazylii",
         "250 g mozzarelli, pokrojonej w plastry i odsączonej",
-        "60 g startego parmezanu",
+        "60 g tartego parmezanu",
         "Sól i pieprz"
       ],
       "instructions": [
@@ -1520,7 +1520,7 @@
       ],
       "instructions": [
         "Oczyść: przytnij brązowe końcówki ogonków. Zetrzyj palcami brązowe, papierowe łuski, a potem płucz pędy w kilku zmianach zimnej wody, aż woda pozostanie czysta.",
-        "Obgotuj: zagotuj w dużym garnku osoloną wodę, wrzuć pędy i gotuj je przez 15 minut (albo gotuj na parze przez 10–12 minut). Odcedź je, a wodę po gotowaniu wylej.",
+        "Ugotuj: zagotuj w dużym garnku osoloną wodę, wrzuć pędy i gotuj je przez 15 minut (albo gotuj na parze przez 10–12 minut). Odcedź je, a wodę po gotowaniu wylej.",
         "Podsmaż: rozgrzej masło z oliwą na szerokiej patelni, dodaj czosnek i smaż delikatnie przez 1 minutę. Dodaj pędy i podsmażaj na dość dużym ogniu przez 3–4 minuty, aż lekko się zrumienią.",
         "Dopraw: zdejmij patelnię z ognia, dodaj skórkę i sok z cytryny, a na koniec posól i popieprz.",
         "Podawaj: od razu, jako dodatek do ryby lub jajek albo ułożone na grzance z masłem."
@@ -1533,7 +1533,7 @@
         },
         {
           "step": 2,
-          "instruction": "Obgotuj: zagotuj w dużym garnku osoloną wodę, wrzuć pędy i gotuj je przez 15 minut (albo gotuj na parze przez 10–12 minut). Odcedź je, a wodę po gotowaniu wylej."
+          "instruction": "Ugotuj: zagotuj w dużym garnku osoloną wodę, wrzuć pędy i gotuj je przez 15 minut (albo gotuj na parze przez 10–12 minut). Odcedź je, a wodę po gotowaniu wylej."
         },
         {
           "step": 3,
@@ -1656,7 +1656,7 @@
       "servings": "6–8",
       "tags": ["vegetarian", "dessert", "medium"],
       "safetyNotes": [
-        "Jagody huckleberry są granatowoczarne do fioletowych, z małą koronką na szczycie, jak u borówki. Nie jedz czerwonych ani białych jagód zebranych w grona (czerniec czerwony jest trujący) ani żadnych owoców, co do których masz wątpliwości.",
+        "Jagody huckleberry są granatowoczarne do fioletowych, z małą koronką na szczycie, jak u borówki. Nie jedz czerwonych ani białych jagód zebranych w grona (czerniec jest trujący) ani żadnych owoców, co do których masz wątpliwości.",
         "Jagodowiska huckleberry to teren niedźwiedzi: hałasuj i miej przy sobie gaz na niedźwiedzie."
       ]
     },
@@ -1931,7 +1931,7 @@
         "Płatki chili (opcjonalnie)"
       ],
       "instructions": [
-        "Przygotuj: porwij grzyby na paski wzdłuż blaszek i odetnij twarde nasady trzonów. Ugotuj makaron według przepisu na opakowaniu i odcedź go.",
+        "Przygotuj składniki: porwij grzyby na paski wzdłuż blaszek i odetnij twarde nasady trzonów. Ugotuj makaron według przepisu na opakowaniu i odcedź go.",
         "Obsmaż: rozgrzej olej na szerokiej patelni i rozłóż grzyby w jednej warstwie. Smaż je bez mieszania przez 3–4 minuty, potem przewróć i smaż jeszcze 3 minuty, aż brzegi się zrumienią.",
         "Dopraw: dodaj czosnek oraz białe części dymki i smaż przez 1 minutę, a potem dodaj sos sojowy, cukier i olej sezamowy.",
         "Wymieszaj: dodaj makaron i przerzucaj go na patelni, aż się podgrzeje i nabierze połysku. Podawaj posypany zieloną częścią dymki, sezamem i chili."
@@ -1940,7 +1940,7 @@
       "steps": [
         {
           "step": 1,
-          "instruction": "Przygotuj: porwij grzyby na paski wzdłuż blaszek i odetnij twarde nasady trzonów. Ugotuj makaron według przepisu na opakowaniu i odcedź go."
+          "instruction": "Przygotuj składniki: porwij grzyby na paski wzdłuż blaszek i odetnij twarde nasady trzonów. Ugotuj makaron według przepisu na opakowaniu i odcedź go."
         },
         {
           "step": 2,
@@ -2177,7 +2177,7 @@
         "Upraż: rozłóż orzechy na blasze i praż je w piekarniku nagrzanym do 180 °C przez 10–12 minut, aż zaczną pachnieć, a skórki popękają.",
         "Obierz ze skórek: pocieraj ciepłe orzechy w czystej ściereczce kuchennej, żeby zeszła z nich większość skórek.",
         "Zmiel: miksuj orzechy w malakserze przez 5–10 minut, od czasu do czasu zgarniając masę ze ścianek, aż zamienią się w płynne masło orzechowe.",
-        "Dopraw: dodaj kakao, cukier, czekoladę, sól i wanilię i znów zmiksuj, dolewając olej po łyżce, aż krem będzie gładki i łatwo się smarował. Przechowuj go w czystym słoiku w lodówce do 3 tygodni."
+        "Dopraw: dodaj kakao, cukier, czekoladę, sól i wanilię i znów zmiksuj, dolewając olej po łyżce, aż krem będzie gładki i łatwy do smarowania. Przechowuj go w czystym słoiku w lodówce do 3 tygodni."
       ],
       "species": ["hazelnut"],
       "steps": [
@@ -2195,7 +2195,7 @@
         },
         {
           "step": 4,
-          "instruction": "Dopraw: dodaj kakao, cukier, czekoladę, sól i wanilię i znów zmiksuj, dolewając olej po łyżce, aż krem będzie gładki i łatwo się smarował. Przechowuj go w czystym słoiku w lodówce do 3 tygodni."
+          "instruction": "Dopraw: dodaj kakao, cukier, czekoladę, sól i wanilię i znów zmiksuj, dolewając olej po łyżce, aż krem będzie gładki i łatwy do smarowania. Przechowuj go w czystym słoiku w lodówce do 3 tygodni."
         }
       ],
       "warnings": [],
@@ -2301,7 +2301,7 @@
       "safetyNotes": [
         "Używaj tylko fiołków wonnych (Viola odorata) albo innych dziko rosnących fiołków. Fiołki afrykańskie (Saintpaulia) nie są z nimi spokrewnione i nie należy ich jeść.",
         "Surowe białko wiąże się z niewielkim ryzykiem zakażenia salmonellą: dla małych dzieci, kobiet w ciąży i osób starszych używaj białka pasteryzowanego.",
-        "Zbieraj tam, gdzie nie pryska się środków chwastobójczych, i z dala od ścieżek, po których chodzą psy."
+        "Zbieraj tam, gdzie nie pryska się środkami chwastobójczymi, i z dala od ścieżek, po których chodzą psy."
       ]
     },
     "plantain-leaf-crisps": {

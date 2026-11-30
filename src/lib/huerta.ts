@@ -841,6 +841,9 @@ const SAMPLE_TOO_LATE = [
  *  page until each place's own advice is served. */
 export const SAMPLE_ADVICE: PlaceAdvice = {
   place: 'Madrid',
+  // Its position, so the reader's language can name it (pl: Madryt).
+  lat: 40.42,
+  lon: -3.7,
   day: '2026-10-20',
   frost: 'none',
   soil: 13.2,

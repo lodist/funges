@@ -538,8 +538,8 @@
     },
     "pot": "Donica o średnicy co najmniej {{value}} cm.",
     "noPot": "Lepiej w gruncie.",
-    "perPerson": "{{from}}–{{to}} szt. na osobę do jedzenia na świeżo",
-    "perPersonKeep": "{{from}}–{{to}} szt. na osobę do jedzenia na świeżo, {{keepFrom}}–{{keepTo}}, jeśli chcesz mieć też zapas na zimę",
+    "perPerson": "{{from}}–{{to}} szt. roślin na osobę do jedzenia na świeżo",
+    "perPersonKeep": "{{from}}–{{to}} szt. roślin na osobę do jedzenia na świeżo, {{keepFrom}}–{{keepTo}}, jeśli chcesz mieć też zapas na zimę",
     "garlic": {
       "about": "Z każdego posadzonego ząbka wyrasta nowa, cała główka. Sadź pojedyncze ząbki jesienią albo wczesną wiosną. Większość odmian potrzebuje okresu chłodu, zanim główki podzielą się na ząbki. Dlatego jesienne sadzenie daje największe główki.",
       "water": "Czosnek potrzebuje umiarkowanego podlewania. Podlewaj go w czasie suszy wiosną i wczesnym latem, kiedy główki rosną. Przestań, gdy liście zaczną żółknąć. Zawsze podlewaj glebę, a nie liście.",
@@ -1351,7 +1351,7 @@
       "source": "Uprawa dyni: RHS. Dojrzałość i przechowywanie: University of Minnesota Extension i RHS. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension."
     },
     "green_beans": {
-      "about": "Fasolkę szparagową zbieraj młodą, póki strąki są delikatne. Odmiany karłowe dorastają do około 45 cm i nadają się do donic. Odmiany tyczne potrzebują wysokich tyczek, ale dłużej dają plon. Przymrozek zabija fasolkę, a w zimnej, mokrej glebie gnije, więc wysiewaj ją dopiero do ciepłej ziemi.",
+      "about": "Fasolkę szparagową zbieraj młodą, póki strąki są delikatne. Odmiany karłowe dorastają do około 45 cm i nadają się do donic. Odmiany tyczne potrzebują wysokich tyczek, ale dłużej dają plon. Fasolka ginie od przymrozku, a w zimnej, mokrej glebie gnije, więc wysiewaj ją dopiero do ciepłej ziemi.",
       "water": "Fasolka potrzebuje umiarkowanego podlewania. Podlewaj ją w suche dni, a już szczególnie wtedy, gdy kwitnie i zawiązuje strąki. W suchej ziemi kwiaty opadają. Fasolkę w donicach trzeba podlewać często.",
       "feed": "Fasolka ma małe wymagania pokarmowe. W gruncie w ogóle nie trzeba jej nawozić, a nadmiar azotu da ci liście zamiast strąków. W donicy od pierwszych kwiatów podlewaj ją co dwa tygodnie płynnym nawozem bogatym w potas.",
       "harvest": "Zrywaj strąki o długości 15–20 cm, kiedy łamią się z trzaskiem, a ziarna nie zaczęły się jeszcze w nich odznaczać. Zbieraj co kilka dni. Im więcej zrywasz, tym więcej pojawia się nowych strąków.",
@@ -1439,7 +1439,7 @@
       "source": "Uprawa melonów: RHS. Dojrzałość: University of Minnesota Extension. Ile roślin: Virginia Tech i Kansas State Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
     },
     "watermelon": {
-      "about": "Arbuzy potrzebują długiego, gorącego lata. W chłodniejszym rejonie wybierz małą, wczesną odmianę i uprawiaj ją pod osłonami. W przeciwieństwie do innych melonów po zerwaniu już nie dojrzewają. Dlatego dojrzałość musisz ocenić, póki owoc jest jeszcze na roślinie.",
+      "about": "Arbuzy potrzebują długiego, gorącego lata. W chłodniejszym rejonie wybierz małą, wczesną odmianę i uprawiaj ją pod osłonami. W przeciwieństwie do melonów po zerwaniu już nie dojrzewają. Dlatego dojrzałość musisz ocenić, póki owoc jest jeszcze na roślinie.",
       "water": "Arbuzy potrzebują umiarkowanego podlewania. Kiedy pędy rosną, a owoce nabierają masy, podlewaj obficie i regularnie. Podlewaj rano i kieruj wodę na ziemię. Gdy owoce są już prawie pełnej wielkości, podlewaj mniej.",
       "feed": "Arbuzy mają średnie wymagania pokarmowe. Przed sadzeniem wymieszaj glebę z kompostem. Nadmiar azotu da ci liście zamiast owoców. Jeśli już nawozisz, to od zawiązania owoców używaj nawozu bogatego w potas.",
       "harvest": "Szukaj trzech oznak dojrzałości. Skręcony wąs najbliżej owocu jest brązowy i suchy. Plama w miejscu, w którym owoc leży na ziemi, zmienia kolor z białego na kremowożółty. Skórka z błyszczącej robi się matowa. Gdy widzisz wszystkie trzy, odetnij owoc nożem.",
@@ -1483,7 +1483,7 @@
       "source": "Uprawa bazylii: RHS. pH: Clemson i University of Connecticut Extension."
     },
     "parsley": {
-      "about": "Pietruszka naciowa, kędzierzawa czy gładka, żyje dwa lata, ale uprawiasz ją tylko przez jeden rok. W drugim roku kwitnie, a jej liście tracą jakość, więc co roku wysiewaj świeże nasiona. Nasiona kiełkują powoli. W gruncie wschody mogą się pokazać dopiero po sześciu tygodniach, więc oznacz rząd i pilnuj, żeby ziemia w nim nie przeschła.",
+      "about": "Pietruszka naciowa, kędzierzawa czy gładka, żyje dwa lata, ale uprawiasz ją tylko przez jeden rok. W drugim roku kwitnie, a jej liście tracą jakość, więc co roku wysiewaj świeże nasiona. Nasiona kiełkują powoli. W gruncie na wschody możesz czekać nawet sześć tygodni, więc oznacz rząd i pilnuj, żeby ziemia w nim nie przeschła.",
       "water": "Potrzebuje umiarkowanego podlewania. Utrzymuj glebę wilgotną, ale nigdy rozmokłą, zwłaszcza póki siewki są małe oraz w czasie upałów i suszy. Donice szybko wysychają. W letnie upały przestaw je w lekki cień.",
       "feed": "Pietruszka ma małe wymagania pokarmowe. W gruncie nie trzeba jej nawozić. W donicy w okresie wzrostu co kilka tygodni podawaj wieloskładnikowy nawóz w płynie.",
       "harvest": "Ścinaj u nasady po kilka zewnętrznych łodyżek, a środek zostaw, żeby dalej rósł. Jeśli zbierasz regularnie, nowe liście pojawiają się od późnej wiosny do jesieni.",
@@ -1494,7 +1494,7 @@
           "fix": "Rośliny czerwienieją, więdną i przestają rosnąć, bo małe larwy drążą korytarze w korzeniach. Od dnia siewu przykryj grządkę gęstą siatką przeciw owadom."
         },
         {
-          "name": "Larwy minujące liście",
+          "name": "Liściolubka selerowa",
           "fix": "Na liściach widać jasnobrązowe plamy przypominające pęcherze, w których żerują maleńkie larwy. Zerwij te liście i wyrzuć je do śmieci. Roślina wypuści nowe."
         },
         {
@@ -1623,7 +1623,7 @@
         },
         {
           "name": "Pienik ślinianka",
-          "fix": "Późną wiosną na pędach pojawiają się grudki białej piany. W każdej ukrywa się mały owad, który wysysa soki. Szkody są niewielkie, więc po prostu zetrzyj pianę albo spłucz ją wodą."
+          "fix": "Późną wiosną na pędach pojawiają się kłębki białej piany. W każdym ukrywa się mały owad, który wysysa soki. Szkody są niewielkie, więc po prostu zetrzyj pianę albo spłucz ją wodą."
         }
       ],
       "source": "Uprawa rozmarynu: RHS. pH: Texas A&M AgriLife Extension."
@@ -1645,7 +1645,7 @@
         },
         {
           "name": "Płomienka złota",
-          "fix": "Latem małe gąsienice zjadają liście i sprzędzają je ze sobą. Szkody są zwykle niewielkie. Jeśli ci to przeszkadza, zbieraj gąsienice."
+          "fix": "Latem małe gąsienice zjadają liście i spinają je przędzą. Szkody są zwykle niewielkie. Jeśli ci to przeszkadza, zbieraj gąsienice."
         }
       ],
       "source": "Uprawa oregano: RHS. pH: laboratorium badania gleby University of Connecticut (majeranek) i NC State Extension."
@@ -1685,7 +1685,7 @@
         },
         {
           "name": "Rozrasta się wszędzie",
-          "fix": "Płożące się pędy wyskakują w całej grządce. Trzymaj miętę w donicy, której brzeg wystaje ponad glebę, żeby rozłogi nie mogły przez niego przerosnąć. Co kilka lat podziel roślinę na części i posadź je ponownie w donicy."
+          "fix": "Płożące się pędy wyskakują na całej grządce. Trzymaj miętę w donicy, której brzeg wystaje ponad glebę, żeby rozłogi nie mogły przez niego przerosnąć. Co kilka lat podziel roślinę na części i posadź je ponownie w donicy."
         },
         {
           "name": "Złotka miętówka",
@@ -1768,7 +1768,7 @@
       "problems": [
         {
           "name": "Ślimaki",
-          "fix": "Młode rośliny potrafią w jedną noc zostać zjedzone do samej łodygi. Otocz każdą siewkę kołnierzem ochronnym albo wysiej nasiona najpierw do doniczek i wysadź rośliny do gruntu, gdy się wzmocnią."
+          "fix": "W jedną noc objadają młode rośliny do samej łodygi. Otocz każdą siewkę kołnierzem ochronnym albo wysiej nasiona najpierw do doniczek i wysadź rośliny do gruntu, gdy się wzmocnią."
         },
         {
           "name": "Ptaki",
@@ -1838,7 +1838,7 @@
         },
         {
           "name": "Gąsienice bielinków",
-          "fix": "Późnym latem zielone gąsienice ogołacają liście. To te same, które zjadają kapustę. Zaglądaj pod liście i zbieraj je ręcznie."
+          "fix": "Późnym latem zielone gąsienice ogołacają rośliny z liści. To te same, które zjadają kapustę. Zaglądaj pod liście i zbieraj je ręcznie."
         },
         {
           "name": "Same liście, mało kwiatów",
@@ -1976,7 +1976,7 @@
       "harvest": "Zetnij ją w czasie kwitnienia, zanim zawiąże nasiona. Ścięta przy samej ziemi już nie odrasta. Wkop ją w glebę na głębokość do 25 cm albo zostaw na powierzchni, żeby się rozłożyła. Potem odczekaj około miesiąca przed siewem.",
       "problems": [
         {
-          "name": "Koniczyna się wysiewa",
+          "name": "Koniczyna sama się wysiewa",
           "fix": "Jeśli pozwolisz jej zawiązać nasiona, wróci jako chwast między kolejnymi uprawami. Zetnij ją w czasie kwitnienia."
         },
         {
@@ -2004,7 +2004,7 @@
       "source": "Facelia jako nawóz zielony: RHS. pH: USDA NRCS i Ministerstwo Rolnictwa Kolumbii Brytyjskiej."
     },
     "white_mustard": {
-      "about": "Na nagiej ziemi gorczyca biała w kilka tygodni okrywa glebę. To szybki nawóz zielony, czyli roślina, którą uprawiasz, a potem wkopujesz w glebę. Zagłusza chwasty, a po wkopaniu wzbogaca glebę w materię organiczną. Wysiewaj ją od wiosny do późnego lata w przerwach między uprawami. Należy do rodziny kapustowatych, więc nie uprawiaj jej tam, gdzie problemem jest kiła kapusty, choroba atakująca korzenie kapusty. W płodozmianie traktuj ją jak kapustę.",
+      "about": "Na nagiej ziemi gorczyca biała w kilka tygodni okrywa glebę. To szybki nawóz zielony, czyli roślina, którą uprawiasz, a potem wkopujesz w glebę. Zagłusza chwasty, a po wkopaniu wzbogaca glebę w materię organiczną. Wysiewaj ją od wiosny do późnego lata w przerwach między uprawami. Należy do rodziny kapustowatych, więc nie uprawiaj jej tam, gdzie problemem jest kiła kapusty, choroba korzeni warzyw kapustnych. W płodozmianie traktuj ją jak kapustę.",
       "water": "Potrzebuje mało wody i zwykle wystarczają jej opady. Grządkę po siewie podlewaj tylko w czasie suszy, żeby nasiona wzeszły równomiernie.",
       "feed": "Gorczycy w ogóle nie trzeba nawozić. Pobiera składniki pokarmowe, które zostały w glebie, i oddaje je, gdy ją wkopiesz.",
       "harvest": "Zetnij ją przed kwitnieniem, zwykle cztery do ośmiu tygodni po siewie. Posiekaj łodygi i zostaw je na kilka dni do zwiędnięcia. Potem wkop je w wierzchnią warstwę gleby. Odczekaj dwa, trzy tygodnie, zanim coś tam wysiejesz albo posadzisz.",
