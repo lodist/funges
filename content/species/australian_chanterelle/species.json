@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, aguenta dois ou três dias no frigorífico. Depois de frito congela bem, mas seco fica rijo.",
         "source": "Identificação, distribuição e comestibilidade: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), NatureMapr e Wikipédia. Comestível mas pouco documentado: Wild Mushrooming (Pouliot e May). Austropaxillus: registos da Austrália Ocidental. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Kurka australijska",
+      "description": "Rodzima kurka Australii: mały lejek w kolorze od morelowego po różowopomarańczowy, z tępymi, rozwidlonymi listewkami od spodu. Od lata do jesieni chowa się w ściółce wilgotnych lasów eukaliptusowych.",
+      "howTo": "Szukaj jej od grudnia do czerwca w wilgotnym lesie eukaliptusowym, kilka dni po ciepłym deszczu. Odgarnij ściółkę i sprawdź, czy zamiast blaszek ma tępe, rozwidlone listewki",
+      "guide": {
+        "identify": "Kapelusz jest morelowy, żółty albo różowopomarańczowy i ma zaledwie 1,5–4 cm średnicy. Z początku jest płaski, ale szybko przybiera kształt płytkiego lejka o falistym brzegu.\nOd spodu nie ma prawdziwych blaszek, tylko tępe, płytkie listewki, które rozwidlają się przy brzegu, zbiegają na trzon i są jaśniejsze od kapelusza.\nTrzon jest białoróżowy, często skręcony i tak długi, jak gruba jest warstwa ściółki, do około 6 cm. Miąższ jest zwarty i jasny, z delikatnym zapachem moreli.\nTrujący Austropaxillus także tworzy pod eukaliptusami żółtobrązowe lejki, ale ma gęste, ostre blaszki. Grzyb, który ma cienkie, ostre blaszki albo pajęczynowatą zasnówkę lub rośnie na drewnie, nie jest kurką.",
+        "habitat": "Rośnie na ziemi wśród ściółki, w wilgotniejszych częściach lasów i zadrzewień eukaliptusowych oraz na nadmorskich wrzosowiskach, często w pobliżu rzewni. Spotyka się ją też pod bukanami.\nWyrasta gromadnie, ale kapelusze często są do połowy schowane, więc przyglądaj się uważnie.\nZnajdziesz ją od południowo-wschodniego Queenslandu przez Nową Południową Walię i Wiktorię aż po Tasmanię, a także w lasach karri i wilgotniejszych lasach jarrah na południowym zachodzie.",
+        "season": "Pojawia się od grudnia do czerwca po ciepłym, obfitym deszczu, a najwięcej jest jej od późnego lata do jesieni. Susza wstrzymuje jej wzrost, a do tego kurka wydaje się omijać świeże pogorzeliska.",
+        "picking": "Odcinaj ją u podstawy, a małe zostaw, żeby podrosły.\nW parkach narodowych zbieranie jest zabronione. W lasach państwowych zwykle możesz zebrać trochę na własny użytek, ale najpierw sprawdź miejscowe przepisy.\nNiewiele wiadomo o tym, jak jest pospolita, więc bierz tylko tyle, ile zjesz.",
+        "kitchen": "Gdy masz pewność, że to ona, przyrządź ją na ciepło. Smakuje łagodniej niż europejska kurka, a niektórym wydaje się wręcz mdła.\nSmaż ją powoli na maśle, aż odparuje woda, a potem dodaj do jajek, makaronu albo risotto. Jest mała, więc nazbieraj garść.\nGłówny australijski przewodnik dla grzybiarzy wciąż zalicza ją do słabiej opisanych gatunków jadalnych, więc za pierwszym razem spróbuj tylko odrobiny.",
+        "keeps": "W papierowej torbie wytrzyma w lodówce dwa, trzy dni. Wcześniej usmażona dobrze się mrozi, ale po wysuszeniu robi się łykowata.",
+        "source": "Rozpoznawanie, zasięg i jadalność: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), NatureMapr i Wikipedia. Jadalna, ale słabo opisana: Wild Mushrooming (Pouliot i May). Austropaxillus: obserwacje grzybów z Australii Zachodniej. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "As pontas frescas aguentam dois ou três dias no frigorífico, num saco. Escaldadas e bem espremidas, congelam bem.",
         "source": "Identificação e uso: Milkwood, Noosa's Native Plants e a série sobre bush food do Canberra Daily. Morganheira-das-praias: Weeds Australia. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Szpinak nowozelandzki",
+      "description": "Rozłożysty rodzimy szpinak o mięsistych, strzałkowatych liściach, które lśnią, jakby ktoś oprószył je solą. Rośnie na plażach, wydmach i w ujściach rzek w Australii i Nowej Zelandii.",
+      "howTo": "Szukaj o każdej porze roku na plażach, wydmach i w nadmorskich zaroślach. Zbieraj młode wierzchołki i zawsze blanszuj je przed jedzeniem",
+      "guide": {
+        "identify": "Szpinak nowozelandzki płoży się luźnymi kobiercami po ziemi albo wspina na niskie krzewy. Liście są grube i mięsiste, mają 3–10 cm długości i kształt grotu strzały lub rombu, a pokrywają je drobniutkie, szkliste brodawki, przez które lśnią, jakby oprószono je solą.\nDrobne żółte kwiaty siedzą tuż przy łodydze, u nasady liści, i przekształcają się w twarde, guzowate owoce z kilkoma krótkimi różkami.\nJego bliską kuzynką jest Tetragonia implexicoma, która wspina się po nadmorskich krzewach, ma mniejsze, rombowe liście i soczyste czerwone jagody. Możesz ją jeść tak samo.\nNa tych samych wydmach rośnie trujący wilczomlecz (Euphorbia paralias). Ma wąskie, szarozielone liście na całej długości prostej łodygi, a jego mleczny sok powoduje oparzenia skóry i oczu.\nNigdy nie zbieraj rośliny, z której wypływa biały sok.",
+        "habitat": "Rośnie na plażach i wydmach, na nadmorskich klifach oraz wokół słonych bagien i ujść rzek. Szukaj go pod nadmorskimi rzewniami, melaleukami albo araukariami wyniosłymi. W Australii towarzyszy też rzekom i jeziorom daleko w głąb lądu.\nW Nowej Zelandii, gdzie nazywa się go kōkihi, jest dziś rzadszy, a na większości wybrzeży zobaczysz raczej Tetragonia implexicoma.",
+        "season": "Liście ma przez cały rok, a najdelikatniejsze nowe przyrosty pojawiają się wiosną i latem po deszczu. W chłodne lub suche okresy roślina zwalnia wzrost, a starsze liście twardnieją i gorzknieją.",
+        "picking": "Odszczypuj górne 10 cm młodych pędów, a roślinę zostaw w ziemi. Wydmy są delikatne, więc trzymaj się ścieżek i zbieraj z dużych płatów.\nW parkach narodowych zbiór jest zabroniony. Omijaj też plaże w pobliżu odpływów i wylotów kanalizacji deszczowej.",
+        "kitchen": "Liście zawsze najpierw blanszuj: wrzuć je na 1–3 minuty do wrzącej wody, odcedź i wylej wodę. W ten sposób wypłuczesz większość szczawianów, które w dużych ilościach obciążają nerki.\nPotem używaj ich jak szpinaku: z czosnkiem i oliwą, w zapiekankach i tartach, w zupach albo w pesto.\nDojrzałe czerwone jagody Tetragonia implexicoma są słono-słodkie i można je jeść na surowo.",
+        "keeps": "Świeże wierzchołki wytrzymają w woreczku w lodówce dwa, trzy dni. Zblanszowane i mocno odciśnięte dobrze się mrożą.",
+        "source": "Rozpoznawanie i zastosowanie: Milkwood, Noosa's Native Plants i cykl o dzikiej żywności (bush food) w Canberra Daily. Wilczomlecz (Euphorbia paralias): Weeds Australia. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

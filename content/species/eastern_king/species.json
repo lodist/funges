@@ -99,6 +99,20 @@
         "keeps": "Em fatias finas seca muito bem. Fresco, use-o num ou dois dias.",
         "source": "Identificação e habitat: MushroomExpert (Michael Kuo). Época: registos do GBIF e do iNaturalist. Regras: Serviço Florestal dos EUA."
       }
+    },
+    "pl": {
+      "name": "Borowik wschodnioamerykański",
+      "description": "Prawdziwek dębowych lasów na wschodzie USA, o płowym do liliowobrązowego kapeluszu i białych porach, które żółkną. Nigdy nie sinieje.",
+      "howTo": "Od czerwca szukaj go pod dębami, bukami i orzesznikami w lasach liściastych na wschodzie, kilka dni po ciepłym letnim deszczu",
+      "guide": {
+        "identify": "To niewielka grupa wschodnioamerykańskich borowików. Boletus variipes ma suchy, aksamitny kapelusz, płowy do szarobrązowego, który często pęka. Boletus separans ma kapelusz liliowobrązowy do wątrobowoczerwonego, z czasem płowiejący do żółtobrązowego, a liliowy odcień widać też na trzonie.\nOba mają za młodu białe pory, które potem żółkną, wyraźną białą do brązowawej siateczkę na trzonie i biały miąższ, który nie zmienia barwy.\nGorzkie gatunki goryczaków (Tylopilus), na przykład fioletowoszary Tylopilus plumbeoviolaceus, mają pory, które różowieją.\nCzerwone lub pomarańczowe pory (Neoboletus subvelutipes) oznaczają toksycznego borowika, podobnie jak siniejące pory i miąższ (Boletus sensibilis, Boletus huronensis).",
+        "habitat": "Na wschód od Gór Skalistych rośnie pod dębami, a także pod bukami i innymi drzewami liściastymi. Najczęściej spotyka się go od stanu Nowy Jork i Wielkich Jezior przez Pensylwanię i Appalachy po Georgię i płaskowyż Ozark.\nDo tej samej grupy należą Boletus nobilis i Boletus atkinsonii.",
+        "season": "Wyrasta od czerwca do września, najobficiej w lipcu i sierpniu. Szukaj go po ciepłym, obfitym letnim deszczu.",
+        "picking": "Odetnij go albo wykręć i przekrój od razu na miejscu, bo letnie borowiki często są robaczywe.\nW niektórych lasach państwowych (national forests) potrzebne jest bezpłatne pozwolenie i obowiązują dzienne limity. Parki mają własne przepisy, często surowsze.",
+        "kitchen": "Upewnij się co do oznaczenia, a potem poddaj go dokładnej obróbce termicznej, tak jak prawdziwka. Podsmaż go albo dodaj do makaronu, zup i gulaszy lub wysusz, żeby nabrał głębszego smaku. Używaj tylko jędrnych, świeżych okazów.",
+        "keeps": "Pokrojony w cienkie plasterki bardzo dobrze się suszy, ale świeże okazy wykorzystaj w ciągu dnia lub dwóch.",
+        "source": "Rozpoznawanie i siedlisko: MushroomExpert (Michael Kuo). Sezon: dane GBIF i iNaturalist. Przepisy: US Forest Service (Służba Leśna USA)."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "Embrulhadas num pano húmido, as folhas aguentam uns dias no frigorífico. O pesto e as folhas picadas congelam bem.",
         "source": "Identificação e distribuição: VicFlora, Weeds Australia, Flora of New Zealand e Weedbusters. Campainha-branca: Botany Brisbane. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Czosnek trójkanciasty",
+      "description": "Dziki czosnek o białych dzwonkach z zielonym paskiem i trójkanciastej łodydze. Pachnie czosnkiem i gęsto porasta wilgotne, cieniste miejsca w południowej Australii i w Nowej Zelandii.",
+      "howTo": "Szukaj od maja do października wzdłuż cienistych potoków, przy drogach i na obrzeżach parków. Sprawdź, czy łodyga kwiatowa jest trójkanciasta i czy roślina pachnie czosnkiem",
+      "guide": {
+        "identify": "Czosnek trójkanciasty rośnie kępami długich, żywozielonych liści. Każdy liść jest płaski, ale od spodu ma kil, więc składa się w literę V.\nZdradza go łodyga kwiatowa: ma trzy ostre krawędzie, a gdy przetniesz ją w poprzek, zobaczysz trójkąt. Od końca zimy nosi zwisający, jednostronny baldach białych dzwonków, a każdy płatek ma przez środek cienki zielony pasek.\nRoztarty liść mocno pachnie czosnkiem albo cebulą.\nŚnieżyca (Leucojum) wygląda podobnie i jest trująca. Jej płatki mają na końcu zieloną plamkę zamiast paska, łodyga nie ma krawędzi, a cała roślina nie ma zapachu.\nLiście żonkili i narcyzów też są trujące i nie pachną czosnkiem.\nZapach zostaje na palcach, więc u każdej zbieranej rośliny sprawdzaj łodygę.",
+        "habitat": "Lubi wilgotne, zacienione miejsca. Szukaj go wzdłuż potoków i rowów, przy drogach, w parkach i pod drzewami, gdzie często tworzy gęste płaty.\nPrzybył znad Morza Śródziemnego jako roślina ogrodowa i zdziczał na całym południu Australii (od Perth po Tasmanię) i w całej Nowej Zelandii. W Wiktorii jest oficjalnie uznany za szkodliwy chwast.",
+        "season": "Liście wyrastają późną jesienią (od kwietnia lub maja) i utrzymują się przez zimę. Kwitnie od sierpnia do października. Na początku lata liście już zamierają, a roślina odpoczywa pod ziemią do jesieni.",
+        "picking": "Zbieraj liście i kwiaty garściami, ścinając je, a nie wyrywając.\nNie przenoś cebulek ani ziemi w nowe miejsca, bo to chwast, a w Wiktorii jego rozprzestrzenianie jest niezgodne z prawem.\nOmijaj pobocza i parki opryskiwane przez gminy, a także miejsca, gdzie chodzą psy. W dużych ilościach jest trujący dla psów i kotów.",
+        "kitchen": "Kiedy masz pewność, że to czosnek trójkanciasty, używaj liści jak szczypiorku albo dymki (są łagodniejsze od czosnku). Posiekaj je do sałatek, jajek, masła lub pesto albo wmieszaj do zupy na sam koniec.\nKwiaty pięknie wyglądają na sałatce, a małe cebulki smakują jak łagodny czosnek, zarówno na surowo, jak i na ciepło.",
+        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce kilka dni. Pesto i posiekane liście dobrze się mrożą.",
+        "source": "Rozpoznawanie i zasięg: VicFlora, Weeds Australia, Flora of New Zealand i Weedbusters. Śnieżyca: Botany Brisbane. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "Maduras, as bagas aguentam só um ou dois dias no frigorífico, mas congelam bem. O ácido benzoico que têm naturalmente ajuda o doce a conservar-se.",
         "source": "Identificação e habitat: University of Alberta e Minnesota Wildflowers. Regras de apanha: Agência Norueguesa do Ambiente (Miljødirektoratet) e Agência Sueca de Proteção do Ambiente (Naturvårdsverket). Estatuto na Europa Central: listas vermelhas checa e alemã."
       }
+    },
+    "pl": {
+      "name": "Malina moroszka",
+      "description": "Bursztynowopomarańczowy owoc z północnych torfowisk, podobny do miękkiej maliny i bardzo lubiany w krajach nordyckich.",
+      "howTo": "W lipcu i sierpniu szukaj jej na otwartych torfowiskach i wilgotnych wrzosowiskach Fennoskandii, gdy owoce z twardych i czerwonych stają się miękkie i bursztynowożółte. Przymrozek w czasie kwitnienia może zniszczyć cały roczny plon",
+      "guide": {
+        "identify": "Malina moroszka to niska roślina zielna, a nie krzew, wysoka mniej więcej na dłoń, wyrastająca z pełzających pod ziemią pędów. Każdy wzniesiony pęd ma jeden biały kwiat i od jednego do trzech okrągłych, pomarszczonych liści z pięcioma do siedmiu płytkimi klapami. Kwiaty męskie i żeńskie rosną na osobnych roślinach, więc owocuje tylko część pędów.\nOwoc wygląda jak malina złożona z kilku dużych pestkowców. Z początku jest twardy i czerwony, a gdy dojrzeje, staje się miękki i bursztynowopomarańczowy.",
+        "habitat": "Rośnie na otwartych torfowiskach, wilgotnych wrzosowiskach, mokradłach i w tundrze, często wśród torfowców i brzozy karłowatej.\nJest pospolita w Norwegii, Szwecji, Finlandii, krajach bałtyckich i Rosji. Znajdziesz ją też na wysoko położonych wrzosowiskach w Szkocji i północnej Anglii.\nW Niemczech, Polsce i Czechach przetrwała tylko na kilku torfowiskach jako relikt epoki lodowcowej i jest chroniona albo wpisana na listy gatunków zagrożonych.",
+        "season": "Kwitnie w czerwcu. Owoce dojrzewają od połowy lipca na południu Skandynawii i w krajach bałtyckich, a na dalekiej północy i w górach w sierpniu. Przymrozek w czasie kwitnienia może zniszczyć cały roczny plon.",
+        "picking": "Zbieraj tylko miękkie, bursztynowe owoce, które łatwo odchodzą. Twarde czerwone nie są jeszcze dojrzałe.\nW Szwecji, Finlandii i Norwegii każdy może je zbierać na mocy prawa swobodnego dostępu do przyrody. W okręgach Nordland, Troms i Finnmark właściciel gruntu może jednak zakazać zbioru na urodzajnych torfowiskach z moroszką, stawiając tablice albo ogłaszając to w gazecie. Nawet wtedy wolno ci jeść owoce na miejscu.\nNa gruntach publicznych w Finnmarku zbierać je na sprzedaż mogą tylko mieszkańcy. Rezerwaty przyrody mogą mieć własne zasady.\nW Europie Środkowej roślinę trzeba zostawić w spokoju. Zanim wyruszysz, sprawdź miejscowe przepisy.",
+        "kitchen": "Najpierw upewnij się, że to moroszka, a potem jedz owoce na świeżo ze śmietaną albo na gofrach lub ugotuj z nich dżem. W Finlandii dżem podaje się do ciepłego, skrzypiącego w zębach sera (leipäjuusto), a w Szwecji polewa się nim lody. Smak jest kwaskowy i aromatyczny.",
+        "keeps": "Dojrzałe owoce wytrzymają w lodówce tylko dzień lub dwa, ale dobrze się mrożą. Naturalnie zawarty w nich kwas benzoesowy pomaga dżemowi dłużej się zachować.",
+        "source": "Rozpoznawanie i siedlisko: University of Alberta i Minnesota Wildflowers. Zasady zbioru: Norweska Agencja Środowiska i Szwedzka Agencja Ochrony Środowiska. Status w Europie Środkowej: czeska i niemiecka czerwona lista."
+      }
     }
   },
   "identification": {

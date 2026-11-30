@@ -1,0 +1,2684 @@
+{
+  "title": "Uprawy",
+  "description": "Wszystkie uprawy: czy w tym tygodniu można je siać lub sadzić w twojej okolicy, jak je uprawiać i na co uważać.",
+  "seoTitle": "Co uprawiać i kiedy siać lub sadzić w twojej okolicy",
+  "sample": "Przykład: {{place}}, {{day}}. Wkrótce twoja miejscowość.",
+  "around": "{{place}} i okolice, {{day}}",
+  "offline": "Offline: zapisane porady ({{day}})",
+  "offlineShort": "Offline",
+  "change": "Zmień miejsce",
+  "find": {
+    "placeholder": "Szukaj uprawy",
+    "none": "Nie znaleziono upraw",
+    "noneHelp": "Spróbuj innej nazwy albo wyczyść wyszukiwanie i filtry.",
+    "clear": "Wyczyść"
+  },
+  "noPlace": "Huerta nie ma jeszcze porad dla tego miejsca: obejmuje Europę i Stany Zjednoczone bez Alaski i Hawajów.",
+  "loadFailed": "Nie udało się wczytać porad. Spróbuj ponownie za chwilę.",
+  "picker": {
+    "title": "Gdzie jest twój ogród?",
+    "help": "Użyj swojej lokalizacji albo wyszukaj najbliższą miejscowość. Porady dotyczą jej okolicy.",
+    "locate": "Użyj mojej lokalizacji",
+    "locating": "Ustalanie lokalizacji…",
+    "locateFailed": "Nie udało się ustalić twojej lokalizacji. Wyszukaj swoją miejscowość.",
+    "search": "Miejscowość",
+    "placeholder": "Zacznij wpisywać nazwę",
+    "noResults": "Brak miejscowości o tej nazwie",
+    "searchFailed": "Wyszukiwarka miejscowości jest teraz niedostępna. Spróbuj ponownie za chwilę albo użyj swojej lokalizacji."
+  },
+  "count_one": "{{count}} uprawa",
+  "count_few": "{{count}} uprawy",
+  "count_many": "{{count}} upraw",
+  "count_other": "{{count}} uprawy",
+  "frost": {
+    "none": "Brak przymrozków w ciągu 3 dni",
+    "ground_frost": "Możliwe przymrozki przygruntowe w ciągu 3 dni: okryj wrażliwe rośliny",
+    "frost": "Przymrozek w ciągu 3 dni: chroń wrażliwe rośliny",
+    "noneWeek": "Brak przymrozków w ciągu 7 dni"
+  },
+  "week": {
+    "label": "W tym tygodniu",
+    "soil": "Gleba",
+    "nights": "Noce",
+    "rain": "Opady w tym tygodniu",
+    "water": "Potrzebne podlewanie",
+    "noWater": "Niepotrzebne",
+    "lastFrost": "Ostatni przymrozek jest tu zwykle około {{date}}",
+    "firstFrost": "Pierwszy przymrozek zwykle około {{date}}",
+    "noFrostDates": "Przymrozki są tu rzadkie",
+    "later": {
+      "frost": "Możliwy przymrozek później w tym tygodniu: {{night}} w nocy",
+      "ground_frost": "Możliwy przymrozek przygruntowy później w tym tygodniu: {{night}} w nocy"
+    },
+    "todo": {
+      "title": "Do zrobienia w tym tygodniu",
+      "frost": {
+        "frost": "Przymrozek w ciągu 3 dni",
+        "ground_frost": "Przymrozek przygruntowy w ciągu 3 dni",
+        "text": "W zimne noce okrywaj: {{crops}}."
+      },
+      "laterFrost": {
+        "text": "Przygotuj, czym okryć te uprawy: {{crops}}.",
+        "title": "Możliwy przymrozek: {{night}} w nocy"
+      },
+      "frostCheck": {
+        "lastNight": "{{crop}}: przymrozek zeszłej nocy",
+        "night": "{{crop}}: przymrozek, {{night}} w nocy",
+        "tender": "Było tu około {{low}}. Gdy rośliny odtają, obejrzyj je: liście, które ściemniały, zeszkliły się albo zwiędły, przemarzły. Jeśli łodygi i wierzchołki też są czarne, roślin nie da się już uratować.",
+        "tubers": "Było tu około {{low}}. Przymrozek czerni liście, ale bulwy wypuszczą nowe pędy: przepadły tylko wtedy, gdy w ciągu dwóch tygodni nic nie odrośnie.",
+        "hardy": "Było tu około {{low}}, zimniej, niż te rośliny zwykle znoszą. Gdy odtają, obejrzyj je: liście, które zostają szkliste albo oślizgłe, przemarzły. Jeśli serca są nadal jędrne i zielone, rośliny będą rosły dalej.",
+        "fine": "Wygląda dobrze",
+        "gone": "Przemarzło"
+      },
+      "storm": {
+        "wind": "Wichura ({{day}}): porywy do {{gust}}",
+        "rain": "Ulewa ({{day}}): {{mm}}",
+        "both": "Wichura z ulewą ({{day}}): porywy do {{gust}}, {{mm}} deszczu",
+        "windText": "Przywiąż wysokie rośliny do palików, obciąż agrowłókninę oraz siatki i zbierz to, co dojrzało.",
+        "rainText": "Zbierz dojrzałe owoce, zanim popękają, okryj grządki obsiane w tym tygodniu i oczyść ścieżki, żeby woda mogła spłynąć.",
+        "bothText": "Przywiąż wysokie rośliny do palików, obciąż agrowłókninę i siatki, okryj grządki obsiane w tym tygodniu i zbierz to, co dojrzało, zanim popęka albo spadnie."
+      },
+      "stormCheck": {
+        "wind": "Wichura ({{day}}): sprawdź grządki",
+        "rain": "Ulewa ({{day}}): sprawdź grządki",
+        "text": "Podeprzyj to, co się przewróciło, dociśnij odsłonięte korzenie ziemią i dosiej tam, gdzie woda wypłukała nasiona. To, czego nie da się uratować, oznacz na grządce jako stracone."
+      },
+      "water": {
+        "title": "W tym tygodniu podlej około {{mm}} L/m²",
+        "text": "Deszcz nie uzupełni tego, co zabiorą słońce i wiatr. Dwa obfite podlewania są lepsze niż codzienne zraszanie.",
+        "sandy": "Gleba piaszczysta szybko przesycha: rozłóż wodę na trzy lub cztery mniejsze podlewania w ciągu tygodnia.",
+        "clay": "Gleba gliniasta zatrzymuje wodę: podlej raz, ale obficie, a potem poczekaj, aż wierzchnia warstwa przeschnie na głębokość kilku centymetrów."
+      },
+      "rain": {
+        "title": "Opady w tym tygodniu: około {{mm}} mm",
+        "text": "Nie musisz podlewać grządek."
+      },
+      "plantNow": {
+        "title": "Z twojego planu – czas siać lub sadzić"
+      },
+      "sowAgain": {
+        "title": "{{crop}}: wysiej kolejny rząd",
+        "text": "Poprzedni rząd wysiano {{weeks}} tyg. temu. Kolejny siew zapewni ciągłe zbiory."
+      },
+      "from": {
+        "forecast": "Z prognozy",
+        "weather": "Z tutejszej pogody",
+        "plan": "Z twojego planu",
+        "soil": "Z twojej gleby",
+        "climate": "Z klimatu twojej okolicy"
+      },
+      "nothing": "W tym tygodniu twój ogród niczego od ciebie nie potrzebuje.",
+      "openPlanner": "Otwórz „Mój ogród”",
+      "stage": {
+        "thin": {
+          "title": "{{crop}}: przerwij siewki",
+          "text": "Zostaw jedną co {{cm}} cm, żeby każda miała miejsce do wzrostu."
+        },
+        "support": {
+          "title": "{{crop}}: postaw podpory",
+          "text": "Tyczki, siatka albo chrust, po których rośliny będą się piąć, zanim zaczną się pokładać. Odmiany karłowe obejdą się bez nich."
+        },
+        "tieTomato": {
+          "title": "{{crop}}: przywiąż i wyłam pasierby",
+          "text": "Raz w tygodniu przywiąż łodygę do palika i wyłam pasierby. Odmiany krzaczaste nie wymagają ani jednego, ani drugiego."
+        },
+        "earthUp": {
+          "title": "{{crop}}: obsyp ziemią",
+          "text": "Nagarnij ziemię wokół łodyg, zostawiając wierzchołki na wierzchu. Bulwy wystawione na światło zielenieją."
+        },
+        "blanch": {
+          "title": "{{crop}}: obsyp łodygi ziemią",
+          "text": "Nagarniaj wokół nich ziemię stopniowo, żeby białe części były dłuższe."
+        },
+        "net": {
+          "title": "{{crop}}: trzymaj pod siatką",
+          "text": "Gęsta siatka chroni przed bielinkami i gołębiami."
+        },
+        "pinchBeans": {
+          "title": "{{crop}}: uszczknij wierzchołki",
+          "text": "Teraz zawiązują się pierwsze strąki. Uszczykiwanie odstrasza czarną mszycę."
+        },
+        "pinchSweetPea": {
+          "title": "{{crop}}: uszczknij wierzchołki",
+          "text": "Tuż nad trzecią parą liści – rośliny będą bardziej krzaczaste i dadzą więcej kwiatów."
+        },
+        "feed": {
+          "title": "{{crop}}: nawoź co tydzień lub dwa",
+          "text": "Teraz, gdy roślina kwitnie i zawiązuje owoce, nawóz bogaty w potas, na przykład ten do pomidorów, zapewni ciągłe plony."
+        },
+        "stake": {
+          "title": "{{crop}}: podeprzyj łodygi",
+          "text": "Dociśnij wokół nich ziemię i przed jesiennymi wiatrami przywiąż wysokie łodygi do palika."
+        },
+        "harvestSoon": {
+          "title_one": "{{crop}}: zbiór za około tydzień",
+          "title_few": "{{crop}}: zbiór za około {{count}} tygodnie",
+          "title_many": "{{crop}}: zbiór za około {{count}} tygodni",
+          "title_other": "{{crop}}: zbiór za około {{count}} tygodnia",
+          "text": "Wyliczone na podstawie ciepła, jakie roślina dostała od siewu lub posadzenia."
+        },
+        "ripen": {
+          "title": "{{crop}}: podlewaj mniej",
+          "text_one": "Pozwól im dojrzeć. Będą gotowe do wykopania za około tydzień, gdy liście zżółkną.",
+          "text_few": "Pozwól im dojrzeć. Będą gotowe do wykopania za około {{count}} tygodnie, gdy liście zżółkną.",
+          "text_many": "Pozwól im dojrzeć. Będą gotowe do wykopania za około {{count}} tygodni, gdy liście zżółkną.",
+          "text_other": "Pozwól im dojrzeć. Będą gotowe do wykopania za około {{count}} tygodnia, gdy liście zżółkną."
+        },
+        "harvest": {
+          "title": "{{crop}}: czas zbioru",
+          "text": "Od siewu lub posadzenia roślina dostała tyle ciepła, ile potrzebuje."
+        }
+      },
+      "soil": {
+        "lime": {
+          "title": "{{crops}}: najpierw zwapnuj grządkę",
+          "text": "Na kwaśnej glebie kapustowate chorują na kiłę kapusty. Wapno podnosi pH: rozsyp je kilka tygodni przed sadzeniem, nigdy razem z obornikiem."
+        },
+        "scab": {
+          "title": "{{crops}}: w tym roku bez wapnowania",
+          "text": "Na zasadowej glebie ziemniaki atakuje parch zwykły. Nie stosuj wapna ani świeżego obornika i utrzymuj glebę wilgotną, gdy zawiązują się bulwy."
+        },
+        "forking": {
+          "title": "{{crops}}: spulchnij gliniastą glebę",
+          "text": "W ciężkiej, gliniastej glebie korzenie się rozwidlają. Przekop rząd głęboko, usuń kamienie i dodaj trochę kompostu albo uprawiaj je na podwyższonej grządce lub wybierz odmiany o krótkich korzeniach."
+        }
+      },
+      "done": "Zrobione",
+      "sow": {
+        "title": "{{crop}}: wysiej w tym tygodniu"
+      },
+      "plant": {
+        "title": "{{crop}}: posadź w tym tygodniu"
+      },
+      "forgot": {
+        "title": "{{crop}}: w planie na {{date}}",
+        "text": "Już w ziemi? Odhacz, żeby Huerta mogła śledzić, jak rośnie."
+      },
+      "tooLate": {
+        "title": "{{crops}}: teraz już za późno",
+        "text": "Wybierz na te grządki coś innego albo użyj „Zaplanuj za mnie”, żeby je wypełnić."
+      },
+      "fate": {
+        "lost": "{{crops}}: nie przetrwają tutaj",
+        "soon": "{{crops}}: nie przetrwają dłużej niż do {{date}}",
+        "last": "{{crops}}: zbierz ostatnie plony przed {{date}}",
+        "frost": "Do tego czasu zwykle przychodzą tu przymrozki, a te rośliny ich nie znoszą.",
+        "frostNow": "Przymrozek może tu przyjść każdej nocy, a te rośliny go nie znoszą.",
+        "cold": "Do tego czasu noce zrobią się tu dla nich za zimne.",
+        "coldNow": "Noce są tu teraz dla nich za zimne: nie będą rosnąć.",
+        "winter": "Do tego czasu zima będzie tu mroźniejsza, niż te rośliny wytrzymują.",
+        "winterNow": "Zima jest tu już mroźniejsza, niż te rośliny wytrzymują.",
+        "clear": "Wykorzystaj grządkę na coś, co rośnie o tej porze.",
+        "pick": "Do tego czasu zbierz, ile się da.",
+        "replace": "Nie zdążą dojrzeć: wykorzystaj grządkę na coś, co rośnie o tej porze."
+      },
+      "pest": {
+        "blight": {
+          "soon": "Ryzyko zarazy ziemniaka: {{day}} i kolejne dni",
+          "now": "Ryzyko zarazy ziemniaka: już teraz",
+          "text": "Ciepłe, wilgotne dni i noce sprzyjają zarazie. Codziennie oglądaj liście upraw ({{crops}}) i usuwaj każdy z brązowymi plamami."
+        },
+        "downy_mildew": {
+          "soon": "Ryzyko mączniaka rzekomego: {{day}} i kolejne dni",
+          "now": "Ryzyko mączniaka rzekomego: już teraz",
+          "text": "Chłodne, wilgotne noce i mokre poranki sprzyjają mączniakowi rzekomemu. Zaglądaj pod liście upraw ({{crops}}), szukając szarofioletowego nalotu, i usuwaj każdy liść, na którym go znajdziesz. Podlewaj rano, prosto na glebę, i zostawiaj między roślinami miejsce na przepływ powietrza."
+        },
+        "slugs": {
+          "soon": "Noce ślimaków: {{day}} i kolejne",
+          "now": "Dziś w nocy wyjdą ślimaki",
+          "text": "W łagodne, mokre noce ślimaki wychodzą żerować na uprawach ({{crops}}). Po zmroku obejdź ogród z latarką i zbierz je albo wkop przy roślinach słoik z piwem i opróżniaj go co rano. Podlewaj rano, nie wieczorem."
+        },
+        "carrot_fly": {
+          "soon": "Połyśnica marchwianka: lata tu od około {{date}}",
+          "now": "Połyśnica marchwianka lata już w twojej okolicy",
+          "text": "Od dnia siewu okryj uprawy ({{crops}}) gęstą siatką przeciw owadom i nie zdejmuj jej."
+        },
+        "cabbage_root_fly": {
+          "soon": "Śmietka kapuściana: lata tu od około {{date}}",
+          "now": "Śmietka kapuściana lata już w twojej okolicy",
+          "text": "Trzymaj uprawy ({{crops}}) pod gęstą siatką przeciw owadom przypiętą do ziemi. Śmietka zabija przede wszystkim młode rośliny."
+        },
+        "onion_fly": {
+          "soon": "Śmietka cebulanka: lata tu od około {{date}}",
+          "now": "Śmietka cebulanka lata już w twojej okolicy",
+          "text": "Póki rośliny są młode, okryj uprawy ({{crops}}) gęstą siatką przeciw owadom."
+        }
+      },
+      "over": {
+        "title": "{{crops}}: koniec na ten rok?",
+        "text": "Uprzątnij grządkę, a zwolni się miejsce na kolejną uprawę."
+      },
+      "end": {
+        "harvested": "Zebrane",
+        "allPicked": "Wszystko zebrane",
+        "finished": "Po kwitnieniu",
+        "dugIn": "Wkopane",
+        "cleared": "Uprzątnięte"
+      }
+    },
+    "short": {
+      "soil": "Gleba",
+      "nights": "Noce",
+      "rain": "Deszcz",
+      "water": "Podlewanie",
+      "lastFrost": "Ostatni przymrozek ~{{date}}",
+      "firstFrost": "Pierwszy przymrozek ~{{date}}"
+    },
+    "coming": {
+      "title": "Wkrótce",
+      "ready": "{{crop}}: czas zbioru",
+      "sow": "{{crop}}: siew",
+      "plant": "{{crop}}: sadzenie",
+      "wait": "{{crop}}: {{reason}}",
+      "waiting": "Czeka",
+      "note": "Terminy zbioru są przybliżone, wyliczone na podstawie typowych temperatur w twojej okolicy."
+    },
+    "done": {
+      "title": "Zrobione w tym tygodniu",
+      "undo": "Cofnij",
+      "sown": "{{crop}}: wysiano {{date}}",
+      "planted": "{{crop}}: posadzono {{date}}"
+    },
+    "season": {
+      "title": "W tym sezonie",
+      "forget": {
+        "remove": "Usuń",
+        "label": "Usuń z zapisu tego sezonu: {{crop}}",
+        "ask": "Usunąć z zapisu?",
+        "yes": "Tak",
+        "no": "Nie"
+      },
+      "entries_one": "{{count}} wpis",
+      "entries_few": "{{count}} wpisy",
+      "entries_many": "{{count}} wpisów",
+      "entries_other": "{{count}} wpisu",
+      "harvested": "W ziemi od {{from}} do {{to}}",
+      "lost": "W ziemi od {{from}}, stracone {{to}} · {{why}}",
+      "said": "przewidywaliśmy {{date}}",
+      "rate": "Jak poszło: {{crop}}",
+      "rating": {
+        "1": "Słabo",
+        "2": "Średnio",
+        "3": "Dobrze"
+      }
+    }
+  },
+  "units": {
+    "celsius": "{{value}} °C",
+    "mm": "{{value}} mm",
+    "kmh": "{{value}} km/h",
+    "litres": "{{value}} L/m²"
+  },
+  "now": {
+    "title": "Siej lub sadź teraz",
+    "none": "W tym tygodniu nie ma tu nic do siania ani sadzenia."
+  },
+  "waiting": {
+    "title": "Jeszcze nie"
+  },
+  "over": {
+    "title": "Za późno",
+    "show": "Pokaż wszystkie ({{count}})"
+  },
+  "how": {
+    "sow": "Siej",
+    "plant": "Sadź"
+  },
+  "status": {
+    "now": "Teraz",
+    "wait_frost": "Wciąż ryzyko przymrozków",
+    "wait_soil": "Gleba jeszcze za zimna",
+    "wait_warm": "Noce jeszcze za zimne",
+    "too_warm": "Gleba na razie za ciepła",
+    "too_late": "Za późno",
+    "not_here": "Tu nie rośnie w gruncie",
+    "wait_autumn": "Jesienią",
+    "wait_spring": "Wiosną",
+    "wait_days": "Na razie za długie dni"
+  },
+  "crops": {
+    "garlic": "Czosnek",
+    "broad_beans": "Bób",
+    "lettuce": "Sałata",
+    "spinach": "Szpinak",
+    "peas": "Groch",
+    "radish": "Rzodkiewka",
+    "carrot": "Marchew",
+    "beetroot": "Burak ćwikłowy",
+    "chard": "Boćwina",
+    "kale": "Jarmuż",
+    "cabbage": "Kapusta",
+    "broccoli": "Brokuł",
+    "onion_sets": "Cebula z dymki",
+    "potato": "Ziemniak",
+    "tomato": "Pomidor",
+    "pepper": "Papryka",
+    "aubergine": "Bakłażan",
+    "cucumber": "Ogórek",
+    "courgette": "Cukinia",
+    "pumpkin": "Dynia",
+    "melon": "Melon",
+    "green_beans": "Fasolka szparagowa",
+    "sweetcorn": "Kukurydza cukrowa",
+    "basil": "Bazylia",
+    "parsley": "Pietruszka naciowa",
+    "coriander": "Kolendra",
+    "sunflower": "Słonecznik",
+    "marigold": "Aksamitka",
+    "sweet_pea": "Groszek pachnący",
+    "onion": "Cebula z siewu",
+    "leek": "Por",
+    "cauliflower": "Kalafior",
+    "brussels_sprouts": "Brukselka",
+    "kohlrabi": "Kalarepa",
+    "rocket": "Rukola",
+    "lambs_lettuce": "Roszponka",
+    "chicory": "Radicchio i endywia",
+    "fennel": "Koper włoski bulwiasty",
+    "parsnip": "Pasternak",
+    "turnip": "Rzepa",
+    "celery": "Seler naciowy",
+    "chilli": "Papryczka chili",
+    "winter_squash": "Dynia zimowa",
+    "watermelon": "Arbuz",
+    "strawberry": "Truskawki",
+    "asparagus": "Szparagi",
+    "rhubarb": "Rabarbar",
+    "artichoke": "Karczoch",
+    "dill": "Koper",
+    "chervil": "Trybula",
+    "chives": "Szczypiorek",
+    "thyme": "Tymianek",
+    "rosemary": "Rozmaryn",
+    "oregano": "Oregano",
+    "sage": "Szałwia",
+    "mint": "Mięta",
+    "tulip": "Tulipany",
+    "daffodil": "Żonkile",
+    "crocus": "Krokusy",
+    "calendula": "Nagietek",
+    "nasturtium": "Nasturcja",
+    "zinnia": "Cynia",
+    "cosmos": "Onętek",
+    "lavender": "Lawenda",
+    "field_beans": "Bobik",
+    "winter_rye": "Żyto ozime",
+    "crimson_clover": "Koniczyna krwistoczerwona",
+    "phacelia": "Facelia",
+    "white_mustard": "Gorczyca biała"
+  },
+  "kinds": {
+    "all": "Wszystkie",
+    "vegetable": "Warzywa",
+    "fruit": "Owoce",
+    "herb": "Zioła",
+    "flower": "Kwiaty",
+    "cover": "Nawozy zielone"
+  },
+  "sheet": {
+    "sowNow": "Siej teraz",
+    "plantNow": "Sadź teraz",
+    "week": "W tym tygodniu: {{place}} i okolice",
+    "why": {
+      "soilRange": "Gleba: {{soil}} °C. Do gruntu trafia przy {{min}}–{{max}} °C.",
+      "soilFrom": "Gleba: {{soil}} °C. Do gruntu trafia od {{min}} °C.",
+      "soilLow": "Gleba: {{soil}} °C. Potrzebuje co najmniej {{min}} °C.",
+      "soilHigh": "Gleba: {{soil}} °C. Do gruntu trafia poniżej {{max}} °C.",
+      "nights": "Noce: {{nights}} °C. Potrzebuje nocy cieplejszych niż {{night}} °C.",
+      "frost": "Przymrozki są tu jeszcze prawdopodobne.",
+      "late": "Na razie minęła tu pora siewu i sadzenia.",
+      "notHere": "Lata są tu za chłodne na uprawę w gruncie.",
+      "autumn": "Tutaj trafia do gruntu jesienią.",
+      "spring": "Tutaj trafia do gruntu wiosną.",
+      "warmSeason": "Ciepłe noce, których potrzebuje, jeszcze się tu nie zaczęły.",
+      "noFrost": "Przed zbiorem przymrozek raczej tu nie przyjdzie.",
+      "hardy": "Znosi tutejsze mrozy.",
+      "frostSoon": "Przymrozek w ciągu 3 dni.",
+      "frostLater": "Możliwy przymrozek: {{night}} w nocy.",
+      "longDays": "Dni są za długie: posiana teraz, roślina wybiłaby w pędy.",
+      "heat": "Teraz jest za ciepło: do gruntu trafia, gdy ustąpią letnie upały.",
+      "coldSeason": "O tej porze roku gleba jest tu zwykle jeszcze za zimna."
+    },
+    "how": {
+      "sow": "Jak siać",
+      "plant": "Jak sadzić"
+    },
+    "facts": {
+      "depth": "Głębokość",
+      "spacing": "Rozstawa",
+      "place": "Stanowisko",
+      "ready": "Zbiór",
+      "height": "Wysokość",
+      "howMany": "Liczba"
+    },
+    "depthCm": "Na głębokość {{value}} cm",
+    "depthPot": "Tak głęboko jak w doniczce",
+    "scatter": "Rozsiej rzadko i wgrab",
+    "apart": "Co {{value}} cm",
+    "apartRows": "Co {{value}} cm, rzędy co {{rows}} cm",
+    "sun": {
+      "3": "Znosi lekki cień: 3 godziny słońca lub więcej",
+      "4": "Pół dnia słońca: 4 godziny lub więcej",
+      "6": "Pełne słońce: 6 godzin dziennie lub więcej"
+    },
+    "ready": {
+      "weeks_one": "Za około {{count}} tydzień",
+      "weeks_few": "Za około {{count}} tygodnie",
+      "weeks_many": "Za około {{count}} tygodni",
+      "weeks_other": "Za około {{count}} tygodnia",
+      "months_one": "Za około {{count}} miesiąc",
+      "months_few": "Za około {{count}} miesiące",
+      "months_many": "Za około {{count}} miesięcy",
+      "months_other": "Za około {{count}} miesiąca",
+      "flowers_one": "Kwitnie za około {{count}} tydzień",
+      "flowers_few": "Kwitnie za około {{count}} tygodnie",
+      "flowers_many": "Kwitnie za około {{count}} tygodni",
+      "flowers_other": "Kwitnie za około {{count}} tygodnia",
+      "cover_one": "Pokryje glebę za około {{count}} tydzień",
+      "cover_few": "Pokryje glebę za około {{count}} tygodnie",
+      "cover_many": "Pokryje glebę za około {{count}} tygodni",
+      "cover_other": "Pokryje glebę za około {{count}} tygodnia",
+      "spring_flowers": "Zakwitnie następnej wiosny",
+      "next_year": "Daje plony od przyszłego roku",
+      "second_year": "Ogonki zbieraj od drugiego roku",
+      "third_year": "Wypustki wycinaj od trzeciej wiosny",
+      "perennial": "Odrasta co roku",
+      "next_year_at": "Pierwsze plony w roku po posadzeniu: {{month}}",
+      "second_year_at": "Pierwsze ogonki w drugim roku: {{month}}",
+      "third_year_at": "Pierwsze wypustki trzeciej wiosny: {{month}}",
+      "perennial_at": "Co roku, pierwsze zbiory: {{month}}",
+      "perennial_all": "Przez cały rok, co roku",
+      "spring_flowers_at": "Pierwsze kwiaty wiosną po posadzeniu: {{month}}"
+    },
+    "source": "Dane o uprawie: RHS, UC ANR i instrukcje siewu producentów nasion.",
+    "year": "Rok uprawy: {{place}} i okolice",
+    "viewOnMap": "Pokaż na mapie",
+    "viewOnCalendar": "Pokaż w kalendarzu"
+  },
+  "grow": {
+    "weather": "Zimno, ciepło i gleba",
+    "care": "Pielęgnacja",
+    "goodWith": "Dobre sąsiedztwo",
+    "apartFrom": "Złe sąsiedztwo",
+    "harvest": {
+      "vegetable": "Zbiór i przechowywanie",
+      "fruit": "Zbiór i przechowywanie",
+      "herb": "Zbiór i przechowywanie",
+      "flower": "Ścinanie i po kwitnieniu",
+      "cover": "Ścinanie i wkopywanie"
+    },
+    "problems": "Co może pójść nie tak",
+    "photoBy": "Fot. {{by}}, {{licence}}",
+    "facts": {
+      "frost": "Mróz",
+      "warmth": "Ciepło",
+      "ph": "pH gleby",
+      "water": "Podlewanie",
+      "feed": "Nawożenie",
+      "pot": "W donicy",
+      "nextYear": "Za rok na tej grządce"
+    },
+    "frost": {
+      "tender": "Ginie od przymrozku.",
+      "half_hardy": "Znosi lekki przymrozek.",
+      "hardy": "Znosi silny mróz.",
+      "to": "Znosi mróz do około {{value}} °C."
+    },
+    "warmth": {
+      "sow": "Wschodzi, gdy gleba ma co najmniej {{min}} °C.",
+      "sowRange": "Wschodzi, gdy gleba ma od {{min}} do {{max}} °C.",
+      "plant": "Sadź, gdy gleba ma co najmniej {{min}} °C.",
+      "nights": "Potrzebuje nocy cieplejszych niż {{night}} °C."
+    },
+    "ph": {
+      "range": "Najlepiej rośnie przy pH od {{from}} do {{to}}.",
+      "acid": "Twoja gleba jest dla tej rośliny za kwaśna: kilka tygodni przed sadzeniem rozsyp wapno ogrodnicze.",
+      "alkaline": "Twoja gleba jest dla tej rośliny za zasadowa: przekop ją z dużą ilością kompostu.",
+      "fits": "Twoja gleba jest w sam raz."
+    },
+    "pot": "Donica o średnicy co najmniej {{value}} cm.",
+    "noPot": "Lepiej w gruncie.",
+    "perPerson": "{{from}}–{{to}} szt. roślin na osobę do jedzenia na świeżo",
+    "perPersonKeep": "{{from}}–{{to}} szt. roślin na osobę do jedzenia na świeżo, {{keepFrom}}–{{keepTo}}, jeśli chcesz mieć też zapas na zimę",
+    "garlic": {
+      "about": "Z każdego posadzonego ząbka wyrasta nowa, cała główka. Sadź pojedyncze ząbki jesienią albo wczesną wiosną. Większość odmian potrzebuje okresu chłodu, zanim główki podzielą się na ząbki. Dlatego jesienne sadzenie daje największe główki.",
+      "water": "Czosnek potrzebuje umiarkowanego podlewania. Podlewaj go w czasie suszy wiosną i wczesnym latem, kiedy główki rosną. Przestań, gdy liście zaczną żółknąć. Zawsze podlewaj glebę, a nie liście.",
+      "feed": "Czosnek ma średnie wymagania pokarmowe. Przed sadzeniem wkop w glebę około dwóch wiader dobrze przekompostowanego obornika albo kompostu na metr kwadratowy. Zwykle to wszystko, czego potrzebuje.",
+      "harvest": "Gdy liście zżółkną, wykop główki widłami. Czosnek sadzony jesienią jest gotowy do zbioru wczesnym latem, a wiosenny trochę później. Nie czekaj za długo, bo główki zaczną się rozpadać i nie będą się dobrze przechowywać.",
+      "keeps": "Susz główki w jednej warstwie przez dwa do czterech tygodni, na słońcu albo w przewiewnej szopie. Potem przechowuj je w chłodnym, suchym miejscu. Odmiany wybijające w pęd kwiatostanowy wytrzymują od czterech do sześciu miesięcy, a niewybijające nawet do roku.",
+      "problems": [
+        {
+          "name": "Rdza",
+          "fix": "Na liściach pojawiają się wypukłe, pomarańczowe plamki, najwięcej przy wilgotnej pogodzie. Sadź rośliny w większych odstępach i podlewaj glebę, a nie liście. Przy zbiorze uprzątnij liście z grządki."
+        },
+        {
+          "name": "Biała zgnilizna",
+          "fix": "Liście żółkną i więdną, a u podstawy główki rośnie puszysta, biała pleśń. Tej choroby nie da się wyleczyć, więc wykop chore rośliny i wyrzuć je do śmieci. Przez wiele lat nie uprawiaj na tej grządce czosnku, cebuli ani porów."
+        },
+        {
+          "name": "Główki bez ząbków",
+          "fix": "Zamiast ząbków wyrasta jedna okrągła główka, najczęściej dlatego, że zima była za ciepła. Taka główka nadal nadaje się do jedzenia. Następnym razem posadź czosnek jesienią."
+        }
+      ],
+      "source": "Uprawa czosnku: RHS. Ile roślin: Kansas State Extension. pH: University of Minnesota Extension."
+    },
+    "broad_beans": {
+      "about": "Bób daje plon wcześniej niż fasola: duże, delikatne ziarna w grubych strąkach. Wysiewaj go jesienią albo od końca zimy do wiosny. Wysokie odmiany potrzebują podpory: wbij palik w każdym rogu rzędu i rozciągnij wokół nich sznurek. Gdy zawiążą się pierwsze strąki, uszczknij wierzchołki roślin, żeby nie zagnieździła się na nich czarna mszyca.",
+      "water": "Bobowi wystarczy umiarkowane podlewanie. W gruncie podlej go obficie na początku kwitnienia i jeszcze raz dwa tygodnie później. Donice szybko przesychają, więc trzeba je często podlewać.",
+      "feed": "Bób ma bardzo małe wymagania pokarmowe. Wzbogaca glebę w azot, jak wszystkie rośliny strączkowe, więc w gruncie w ogóle nie trzeba go nawozić. W donicy od pierwszych kwiatów podlewaj go co dwa tygodnie płynnym nawozem bogatym w potas.",
+      "harvest": "Zrywaj strąki, kiedy są pełne, ale ziarna w środku są jeszcze małe. Znaczek, czyli blizna na każdym ziarnie, powinien być biały albo zielony, a nie czarny. Co kilka dni sprawdzaj dolne strąki, bo szybko dojrzewają.",
+      "keeps": "Wyłuskany bób zjedz wkrótce po zbiorze. Jeśli chcesz go przechować dłużej, zblanszuj go i zamroź.",
+      "problems": [
+        {
+          "name": "Czarna mszyca",
+          "fix": "Późną wiosną na miękkich wierzchołkach pędów tłoczą się małe, czarne mszyce. Gdy zawiążą się pierwsze strąki, uszczknij wierzchołki. Mszyce, które zostaną, rozgnieć albo spłucz wodą."
+        },
+        {
+          "name": "Czekoladowa plamistość",
+          "fix": "Na liściach i łodygach pojawiają się ciemnobrązowe plamy, najwięcej przy wilgotnej pogodzie i na zbyt gęsto rosnących roślinach. Zostaw roślinom więcej miejsca i nie dawaj im żadnego nawozu azotowego. Po zbiorze usuń stare rośliny z grządki."
+        },
+        {
+          "name": "Myszy",
+          "fix": "Nasiona wysiane do gruntu jesienią i zimą znikają, bo myszy je wykopują i zjadają. Zamiast tego wysiej je do doniczek pod osłonami, a potem wysadź rozsadę do gruntu."
+        }
+      ],
+      "source": "Uprawa bobu: RHS. pH: Oregon State University i University of Connecticut Extension."
+    },
+    "lettuce": {
+      "about": "Z sałaty liściowej możesz zrywać po kilka liści przez wiele tygodni. Odmiany główkowe ścina się w całości, gdy główka jest już zwarta. W chłodzie sałata rośnie szybko, ale w upale wybija w pędy kwiatostanowe. Dlatego wysiewaj krótki rząd co dwa–trzy tygodnie, a nie wszystko naraz.",
+      "water": "Sałata potrzebuje dużo wody, więc gleba powinna być cały czas wilgotna. Podczas suszy liście gorzknieją, a rośliny wybijają w pędy, czyli wypuszczają pęd kwiatostanowy. Podlewaj rano, a nie wieczorem, żeby było mniej ślimaków i pleśni.",
+      "feed": "Sałata ma małe wymagania pokarmowe. Jeśli przed siewem do gleby trafił kompost, w gruncie nie trzeba jej nawozić. W donicy latem co dwa tygodnie podawaj uniwersalny nawóz w płynie.",
+      "harvest": "Z sałaty liściowej zrywaj zewnętrzne liście, gdy mają około 10 cm długości. Możesz też ściąć całą roślinę, zostawiając kikut wysokości 2,5 cm, i poczekać, aż odrośnie. Odmiany główkowe ścinaj tuż przy ziemi, gdy główka jest twarda w dotyku. Zbieraj rano, kiedy liście są jędrne i chrupiące.",
+      "keeps": "Sałatę masłową zjedz szybko. Sałata krucha (lodowa) dłużej wytrzyma w woreczku w lodówce.",
+      "problems": [
+        {
+          "name": "Ślimaki",
+          "fix": "Na liściach widać postrzępione dziury i ślady śluzu, najwięcej na siewkach przy wilgotnej pogodzie. O zmierzchu zbieraj ślimaki, a podlewaj rano."
+        },
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Po upałach albo przy suchej glebie ze środka rośliny wyrasta wysoki pęd kwiatostanowy, a liście gorzknieją. Podlewaj regularnie, a letnią sałatę wysiewaj w lekkim cieniu. Zbieraj rośliny, zanim się zestarzeją."
+        },
+        {
+          "name": "Mączniak rzekomy",
+          "fix": "Przy chłodnej, wilgotnej pogodzie na wierzchu liści pojawiają się kanciaste, żółte plamy, a pod spodem biały nalot. Sadź rośliny w odstępach, żeby powietrze mogło krążyć, i podlewaj glebę, a nie liście. Usuwaj porażone liście."
+        }
+      ],
+      "source": "Uprawa sałaty: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Washington State University Extension."
+    },
+    "lambs_lettuce": {
+      "about": "Roszponka to drobne warzywo sałatowe, które dobrze znosi chłód i daje łagodne w smaku liście jesienią, zimą i wczesną wiosną, kiedy świeżych warzyw jest niewiele. Rośnie powoli i nisko przy ziemi, więc dbaj, żeby grządka była odchwaszczona. W ciepłej glebie nasiona nie wschodzą. Dlatego roszponkę wysiewa się głównie późnym latem i wczesną jesienią.",
+      "water": "Roszponka potrzebuje umiarkowanego podlewania. W czasie suszy podlewaj ją regularnie, bo przy nierównej wilgotności liście robią się twarde. Zimą w gruncie rzadko trzeba ją podlewać.",
+      "feed": "Roszponka ma bardzo małe wymagania pokarmowe. Wystarczy jej każda przyzwoita gleba bez dodatkowego nawożenia, zwłaszcza jeśli rośnie po dobrze nawożonej letniej uprawie.",
+      "harvest": "Ścinaj całe rośliny tuż przy ziemi. Możesz też zrywać z każdej po kilka zewnętrznych liści, a ze środka wyrosną nowe. W łagodniejsze dni zbieraj ją przez całą zimę. Pod kloszem albo agrowłókniną rośnie dłużej.",
+      "keeps": "W lodówce liście wytrzymują od 5 do 7 dni. Myj je dopiero tuż przed użyciem.",
+      "problems": [
+        {
+          "name": "Ślimaki",
+          "fix": "Zjadają nisko rosnące rośliny, głównie przy wilgotnej pogodzie. Zbieraj je o zmierzchu. Pilnuj, żeby na grządce nie było chwastów, bo właśnie w nich się chowają."
+        },
+        {
+          "name": "Mszyce",
+          "fix": "Na młodych liściach siedzą małe, zielone albo czarne owady, a liście się zwijają i marnieją. Zetrzyj je palcami albo spłucz silnym strumieniem wody."
+        },
+        {
+          "name": "Nasiona nie wschodzą",
+          "fix": "Nic nie wschodzi, bo powyżej około 21 °C nasiona po prostu leżą w uśpieniu i czekają. Wysiej je jeszcze raz, gdy zrobi się chłodniej. Do pojawienia się siewek utrzymuj glebę wilgotną."
+        }
+      ],
+      "source": "Uprawa roszponki: RHS i Utah State University Extension. pH i przechowywanie: Utah State University Extension."
+    },
+    "rocket": {
+      "about": "Liście rukoli o pieprznym smaku są gotowe do zbioru od czterech do sześciu tygodni po siewie. Rukola siewna żyje tylko jeden sezon i szybko zakwita, więc wysiewaj ją po trochu co kilka tygodni. Dzika rukola odrasta co roku i daje liście przez całe lato i jesień.",
+      "water": "Rukola potrzebuje umiarkowanego podlewania. W czasie suszy utrzymuj glebę wilgotną, bo w suchej ziemi rukola wcześnie zakwita i zawiązuje nasiona. W ciepłe dni roślinę w donicy trzeba czasem podlewać codziennie.",
+      "feed": "Rukola ma bardzo małe wymagania pokarmowe. Szybko rośnie w większości gleb i w świeżym podłożu do donic, bez żadnego nawożenia.",
+      "harvest": "Zrywaj z każdej rośliny po kilka liści: mało, ale często. Wtedy ciągle wyrastają nowe. Gdy roślina zakwitnie, liście twardnieją i robią się ostre. Kwiaty możesz jeść w sałatkach.",
+      "keeps": "Najlepiej zjeść ją szybko. W woreczku w lodówce liście wytrzymają kilka dni.",
+      "problems": [
+        {
+          "name": "Pchełki",
+          "fix": "Na liściach pojawia się mnóstwo małych, okrągłych dziurek, najwięcej przy ciepłej, suchej pogodzie. Najczęściej psuje to tylko wygląd liści. Pilnuj, żeby siewki nie przesychały, i okryj je gęstą siatką przeciw owadom."
+        },
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Przy gorącej, suchej pogodzie albo gdy rośliny rosną zbyt gęsto, wcześnie wypuszczają pędy kwiatostanowe. Przerywaj siewki i obficie podlewaj. Letnie siewy rób w lekkim cieniu."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Zjadają siewki i młode rośliny. Zbieraj je o zmierzchu i chroń siewki, gdy jest wilgotno."
+        }
+      ],
+      "source": "Uprawa rukoli: RHS. pH: University of Delaware i Oregon State University Extension."
+    },
+    "spinach": {
+      "about": "Młode listki szpinaku możesz zbierać już około miesiąca po siewie, a w pełni wyrośnięte liście po mniej więcej dwóch miesiącach. Szpinak lubi chłód, a w upale i przy długim letnim dniu wybija w pędy kwiatostanowe. Dlatego wysiewaj go wiosną i późnym latem. Na lato wybierz odmianę odporną na wybijanie w pędy, czyli taką, która nie spieszy się z kwitnieniem.",
+      "water": "Szpinak potrzebuje dużo wody. W suche dni podlewaj go regularnie i nigdy nie dopuść, żeby ziemia w donicy wyschła, bo szpinak wybije w pędy i zawiąże nasiona. Podlewaj rano.",
+      "feed": "Szpinak ma średnie wymagania pokarmowe. Przed siewem wkop w glebę kompost albo dobrze przekompostowany obornik. Na słabej glebie wgrab dodatkowo nawóz uniwersalny.",
+      "harvest": "Mniej więcej co tydzień zrywaj z każdej rośliny po kilka zewnętrznych liści. Dzięki temu ciągle wyrastają nowe. Możesz też ściąć całe rośliny tuż nad nasadą, a odrosną jeszcze raz. Wyrywaj rośliny, które zaczynają kwitnąć.",
+      "keeps": "Szpinak najlepiej smakuje świeży, ale w woreczku w lodówce wytrzyma kilka dni. Jeśli chcesz go zamrozić, blanszuj liście przez 2 minuty we wrzącej wodzie. Schłodź je w wodzie z lodem, a potem zapakuj.",
+      "problems": [
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Po upałach, przy suchej glebie albo długim dniu pojawia się pęd kwiatostanowy, a liście gorzknieją. Utrzymuj glebę wilgotną i uprawiaj odmiany odporne na wybijanie w pędy. Wyrywaj rośliny, które zaczęły kwitnąć."
+        },
+        {
+          "name": "Mączniak rzekomy",
+          "fix": "Przy chłodnej, wilgotnej pogodzie na liściach pojawiają się żółte plamy, a pod spodem szarofioletowy nalot. Przerzedź rośliny, żeby powietrze mogło krążyć, i podlewaj rano. Usuwaj porażone liście."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Ślimaki zjadają miękkie, młode liście. Zbieraj je o zmierzchu i podlewaj rano. Usuwaj też chwasty."
+        }
+      ],
+      "source": "Uprawa szpinaku: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Washington State University Extension. Mrożenie: National Center for Home Food Preservation (University of Georgia)."
+    },
+    "peas": {
+      "about": "Jedne odmiany grochu są do łuskania. Inne, czyli groszek cukrowy o płaskich albo mięsistych strąkach, je się razem ze strąkiem. Wysiewaj od wczesnej wiosny. Wszystkie odmiany oprócz najniższych wspinają się za pomocą drobnych, skręconych wąsów, więc od początku daj im podporę: siatkę albo chrust.",
+      "water": "Groch potrzebuje umiarkowanego podlewania. Gdy zacznie kwitnąć, podlej go obficie i powtórz to dwa tygodnie później, żeby strąki dobrze się wypełniły. Podlewaj glebę, a nie liście. Groch w donicach trzeba podlewać często.",
+      "feed": "Groch ma małe wymagania pokarmowe. Sam wytwarza sobie azot, więc w gruncie nie trzeba go nawozić. W donicy od pierwszych kwiatów podlewaj go co dwa tygodnie płynnym nawozem bogatym w potas.",
+      "harvest": "Groch do łuskania zbieraj, gdy strąki są dobrze wypełnione. Groszek cukrowy zrywaj, gdy strąki mają około 7,5 cm długości. Zaczynaj od dołu rośliny i zbieraj co kilka dni, bo inaczej przestanie zawiązywać nowe strąki.",
+      "keeps": "Groszek szybko traci słodycz. Zjedz go w dniu zbioru albo od razu zblanszuj i zamroź.",
+      "problems": [
+        {
+          "name": "Owocówka grochowianka",
+          "fix": "W strąkach znajdujesz małe gąsienice, często dopiero przy łuskaniu. Motyl pojawia się wczesnym latem, więc bardzo wczesne i późne siewy go omijają. Gęsta siatka przeciw owadom nie dopuści go do roślin."
+        },
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Liście pokrywa biały, mączysty nalot, głównie przy suchej pogodzie pod koniec lata. Utrzymuj glebę wilgotną i zostawiaj odstępy między rzędami. Usuwaj rośliny, które skończyły owocować."
+        },
+        {
+          "name": "Myszy i ptaki",
+          "fix": "Myszy wykopują nasiona, a gołębie zjadają młode rośliny. Wysiewaj nasiona do doniczek pod osłonami, a rzędy chroń siatką."
+        }
+      ],
+      "source": "Uprawa grochu: RHS. Ile roślin: Kansas State Extension. pH: University of Minnesota Extension."
+    },
+    "radish": {
+      "about": "Żadne warzywo korzeniowe nie rośnie szybciej. Rzodkiewki są chrupiące, pikantne i gotowe do zbioru od czterech do sześciu tygodni po siewie. Wysiewaj krótki rząd co dwa tygodnie, a będziesz mieć je bez przerwy. Najlepiej udają się siewy wiosenne i późnoletnie, bo w letnim upale rośliny zakwitają, a rzodkiewki robią się ostre. Świetnie wypełniają luki między wolniej rosnącymi warzywami.",
+      "water": "Rzodkiewka potrzebuje umiarkowanego, ale regularnego podlewania, żeby rosła szybko i była łagodna w smaku. W suchej glebie łykowacieje i robi się ostra. Obfite podlanie po okresie suszy sprawia, że pęka.",
+      "feed": "Rzodkiewki w ogóle nie trzeba nawozić. Rośnie tak szybko, że wystarczy jej zwykła ogrodowa ziemia.",
+      "harvest": "Wyrywaj po kilka rzodkiewek naraz, gdy mają około 2,5 cm średnicy. Jeśli zostawisz je w ziemi, szybko łykowacieją, gorzknieją i robią się bardzo ostre.",
+      "keeps": "Odetnij liście i cienki koniec korzenia. W foliowym woreczku w lodówce rzodkiewki wytrzymają do miesiąca.",
+      "problems": [
+        {
+          "name": "Pchełki",
+          "fix": "Na liściach pojawiają się drobne, okrągłe dziurki, głównie przy ciepłej, suchej pogodzie. Zwykle psuje to tylko wygląd. Pilnuj, żeby siewki nie przesychały, i okryj je gęstą siatką przeciw owadom."
+        },
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Przy gorącej, suchej pogodzie rośliny wypuszczają pęd kwiatostanowy, a korzeń przestaje rosnąć. Wysiewaj wiosną i późnym latem i regularnie podlewaj. Wyrywaj kwitnące rośliny, ale ich młode strączki możesz zjeść."
+        },
+        {
+          "name": "Popękane albo łykowate rzodkiewki",
+          "fix": "Rzodkiewki pękają przy nierównym podlewaniu, a łykowacieją, gdy są za stare. Podlewaj regularnie i zbieraj je, gdy mają około 2,5 cm średnicy. Popękane nadal nadają się do jedzenia."
+        }
+      ],
+      "source": "Uprawa rzodkiewki: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+    },
+    "carrot": {
+      "about": "Marchew potrzebuje luźnej gleby bez kamieni. Kamienie, grudy i świeży obornik sprawiają, że korzenie rozwidlają się na kilka odnóg. Wysiewaj nasiona rzadko, od razu na miejsce stałe. Siewki są drobne i na początku rosną powoli, więc pilnuj, żeby w rzędzie nie było chwastów.",
+      "water": "Marchew dobrze znosi suszę i rzadko trzeba ją podlewać. Podczas długiej suszy podlewaj ją obficie co dwa tygodnie. Równomierna wilgotność jest ważniejsza niż dużo wody. Obfite podlanie po okresie suszy sprawia, że korzenie pękają.",
+      "feed": "Marchwi nie trzeba nawozić. Nie wkopuj świeżego obornika ani kompostu tuż przed siewem, bo korzenie się rozwidlają. Zamiast tego siej ją na grządce nawożonej obornikiem pod wcześniejszą uprawę.",
+      "harvest": "Wyrywaj marchew, gdy tylko podrośnie na tyle, że nadaje się do jedzenia. Najpierw spulchnij ziemię widłami, żeby korzenie się nie łamały. Bardzo duże korzenie tracą smak. Kiedy przerywasz rząd, czyli wyrywasz nadmiarowe siewki, jak najmniej dotykaj liści. Ich zapach zwabia połyśnicę marchwiankę.",
+      "keeps": "Przytnij nać, zostawiając około 1 cm. W dziurkowanym woreczku w lodówce marchew wytrzyma od 2 do 4 miesięcy. Równie długo przechowasz ją w skrzynce z wilgotnym piaskiem w chłodnym miejscu. Odmiany późne mogą też zostać w ziemi pod słomą, aż będą potrzebne.",
+      "problems": [
+        {
+          "name": "Połyśnica marchwianka",
+          "fix": "Małe larwy drążą w korzeniach rdzawobrązowe korytarze. Od dnia siewu przykryj całą uprawę gęstą siatką przeciw owadom."
+        },
+        {
+          "name": "Rozwidlone korzenie",
+          "fix": "W kamienistej, grudkowatej albo świeżo nawożonej obornikiem glebie korzenie rozwidlają się na kilka odnóg. Dobrze przekop grządkę i usuń kamienie. Możesz też uprawiać krótkie, okrągłe odmiany."
+        },
+        {
+          "name": "Popękane korzenie",
+          "fix": "Wzdłuż korzeni pojawiają się pęknięcia, gdy po okresie suszy przychodzi ulewa albo obfite podlewanie. W czasie długiej suszy podlewaj obficie i regularnie."
+        }
+      ],
+      "source": "Uprawa marchwi: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Wielkość donicy: University of Illinois Extension. Przechowywanie: University of Missouri Extension."
+    },
+    "parsnip": {
+      "about": "Pasternak rośnie w ziemi od wiosny aż do zimy, a po przymrozkach jest słodszy. Co roku kupuj świeże nasiona, bo stare słabo kiełkują. Nawet świeże wschodzą dopiero po dwóch do czterech tygodniach. W słońcu liście mogą wywołać pęcherze na skórze, więc przy pieleniu zakładaj rękawice i ubranie z długimi rękawami.",
+      "water": "Gdy pasternak się ukorzeni, dobrze znosi suszę. Do tego czasu podlewaj młode rośliny, kiedy jest sucho. Później radzą sobie dzięki głębokim korzeniom. Dbaj jednak o równomierną wilgotność, bo obfite podlanie po suszy sprawia, że korzenie pękają.",
+      "feed": "Pasternak ma bardzo małe wymagania pokarmowe. Nie nawoź go. Siej go na grządce nawożonej obornikiem pod wcześniejszą uprawę, bo po świeżym oborniku albo kompoście korzenie się rozwidlają.",
+      "harvest": "Wykopuj korzenie od jesieni, gdy liście zamierają, najlepiej po pierwszym silnym mrozie. Korzenie są długie, więc najpierw głęboko spulchnij ziemię widłami. Oznacz rząd, żeby znaleźć go zimą.",
+      "keeps": "Przez całą zimę pasternak najlepiej przechowuje się w ziemi. Przed silnymi mrozami wykop kilka korzeni na zapas albo przykryj rząd słomą. Wykopane korzenie wytrzymają od 2 do 4 miesięcy w lodówce, w dziurkowanym woreczku.",
+      "problems": [
+        {
+          "name": "Rak pasternaku",
+          "fix": "Na górnej części korzenia pojawiają się szorstkie, pomarańczowobrązowe albo czarne plamy, często w miejscach uszkodzeń. Uprawiaj odmiany odporne. Uważaj, żeby przy motyczeniu nie zranić korzeni."
+        },
+        {
+          "name": "Połyśnica marchwianka",
+          "fix": "Małe larwy drążą w korzeniach rdzawobrązowe korytarze. Okryj uprawę gęstą siatką przeciw owadom. Nie siej w miejscu, gdzie niedawno rosła marchew albo pasternak."
+        },
+        {
+          "name": "Puste miejsca w rzędzie",
+          "fix": "Puste miejsca w rzędzie biorą się ze starych nasion albo zimnej, mokrej gleby. Używaj świeżych nasion i poczekaj, aż gleba się ogrzeje. Wysiewaj po kilka nasion w jedno miejsce i zostawiaj najsilniejszą siewkę."
+        }
+      ],
+      "source": "Uprawa pasternaku: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+    },
+    "beetroot": {
+      "about": "Burak ćwikłowy daje słodkie korzenie i młode liście do sałatek. Każde nasiono to tak naprawdę kłębek, z którego wyrasta kilka siewek. Nadmiarowe siewki wcześnie wyrwij albo zostaw je w małej kępce, żeby wyrosły z nich młode buraczki. Wysiewaj po trochu co kilka tygodni od wiosny do połowy lata. Do przechowywania nadają się korzenie z letnich siewów.",
+      "water": "Burak potrzebuje umiarkowanego podlewania. W czasie suszy podlewaj siewki. Gdy rośliny się przyjmą, w suche dni wystarczy je podlewać co 10–14 dni. Przy zbyt małej ilości wody korzenie drewnieją, a przy nierównym podlewaniu pękają. Przy nadmiarze wody wyrosną liście zamiast korzeni.",
+      "feed": "Burak ma średnie wymagania pokarmowe. Na glebie wzbogaconej kompostem nie potrzebuje dodatkowego nawożenia. Jeśli rośliny słabo rosną, podlej je płynnym nawozem bogatym w azot. Usuwaj chwasty, bo zabierają składniki pokarmowe i wodę.",
+      "harvest": "Gdy korzenie osiągną wielkość piłeczki golfowej, wyrywaj co drugi, a resztę zostaw, żeby rosła dalej. Nie pozwól, żeby któryś przekroczył około 7 cm średnicy. Liście ukręcaj, a nie odcinaj, żeby z korzeni nie wyciekał sok.",
+      "keeps": "Ukręć liście 2,5 cm nad korzeniem. W dziurkowanym woreczku w lodówce korzenie wytrzymają od 2 do 4 miesięcy. Równie długo przechowasz je w skrzynkach z suchym piaskiem w chłodnej szopie.",
+      "problems": [
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Po gorącej, suchej pogodzie albo po bardzo wczesnym siewie, gdy jest jeszcze zimno, rośliny zakwitają, zamiast tworzyć grube korzenie. Wybieraj odmiany odporne na wybijanie w pędy i nie siej za wcześnie."
+        },
+        {
+          "name": "Śmietka ćwiklanka",
+          "fix": "W miejscach, gdzie wewnątrz liści żerują małe larwy, pojawiają się jasnobrązowe plamy. Oberwij porażone liście. Korzenie rzadko na tym cierpią."
+        },
+        {
+          "name": "Mączniak rzekomy",
+          "fix": "Przy wilgotnej pogodzie na liściach pojawiają się bladożółte plamy, a pod spodem szarofioletowa pleśń. Usuwaj porażone liście i zostawiaj odstępy między roślinami, żeby powietrze mogło krążyć. Podlewaj glebę, a nie liście."
+        }
+      ],
+      "source": "Uprawa buraka ćwikłowego: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+    },
+    "turnip": {
+      "about": "Rzepa daje okrągłe korzenie i delikatne młode liście. Wczesne odmiany są gotowe po około sześciu tygodniach. Wiosną wysiewaj ją często i po trochu, a potem jeszcze raz późnym latem, żeby mieć korzenie jesienią i zimą. Potrzebuje stałej wilgotności. W suchej glebie korzenie zostają małe i łykowate, a rośliny wcześnie zakwitają.",
+      "water": "Rzepie odpowiada umiarkowane podlewanie. W suche dni podlewaj ją, żeby korzenie rosły szybko i pozostały delikatne. Donica szybko przesycha, więc latem podlewaj ją często.",
+      "feed": "Rzepa ma małe wymagania pokarmowe. Wystarczy gleba wzbogacona kompostem albo dobrze przekompostowanym obornikiem, najlepiej wkopanym poprzedniej jesieni. Dodatkowe nawożenie nie jest potrzebne.",
+      "harvest": "Wczesną rzepę do jedzenia na surowo wyrywaj, gdy ma wielkość piłeczki golfowej, a do gotowania, gdy jest wielkości piłki tenisowej. Większe korzenie łykowacieją i gorzknieją. Młode liście do 15 cm długości możesz ugotować jak szpinak.",
+      "keeps": "Najpierw ukręć liście. Jesienne korzenie wytrzymają kilka tygodni w skrzynkach z wilgotnym piaskiem, w chłodnym miejscu, do którego nie dociera mróz. W łagodnym klimacie możesz zostawić je w ziemi pod agrowłókniną.",
+      "problems": [
+        {
+          "name": "Śmietka kapuściana",
+          "fix": "Młode rośliny więdną, bo małe, białe larwy drążą korytarze w korzeniach. Od dnia siewu okryj uprawę gęstą siatką przeciw owadom."
+        },
+        {
+          "name": "Kiła kapusty",
+          "fix": "Korzenie są zgrubiałe i zniekształcone, a w ciepłe dni rośliny więdną. Choroba utrzymuje się w glebie przez wiele lat. Kwaśną glebę wapnuj i nie uprawiaj rzepy ani innych warzyw kapustnych tam, gdzie się pojawiła."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Siewki są zjadane w nocy, a dookoła widać ślady śluzu. Chroń młode rośliny, zwłaszcza przy wilgotnej pogodzie."
+        }
+      ],
+      "source": "Uprawa rzepy: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension."
+    },
+    "chard": {
+      "about": "Boćwina ma duże liście na grubych, białych, czerwonych albo żółtych ogonkach. Zbierasz ją od lata, dopóki nie zatrzymają jej chłody, a potem znowu wiosną. Jeden siew daje plon przez wiele miesięcy. Wolniej niż szpinak wybija też w pędy kwiatostanowe, dlatego jest jednym z najłatwiejszych warzyw liściowych.",
+      "water": "Boćwinie wystarczy umiarkowane podlewanie. Młode rośliny podlewaj regularnie, dopóki się nie przyjmą. Później znoszą krótkie okresy suszy, ale w czasie długiej suszy trzeba je podlewać. W donicy podlewaj zawsze, gdy podłoże zaczyna przesychać.",
+      "feed": "Boćwina ma małe wymagania pokarmowe i zwykle w ogóle nie trzeba jej nawozić. Dobrze rośnie w większości gleb i w świeżym podłożu do donic.",
+      "harvest": "Ścinaj zewnętrzne liście razem z ogonkami u nasady, a środek zostaw, żeby rósł dalej. Małe, młode liście możesz dodawać na surowo do sałatek. Większe gotuj jak szpinak, a ogonki trochę dłużej.",
+      "keeps": "W lodówce liście wytrzymają kilka dni. Jeśli chcesz je zamrozić, blanszuj je przez 2 minuty we wrzącej wodzie, schłodź w wodzie z lodem i zapakuj.",
+      "problems": [
+        {
+          "name": "Śmietka ćwiklanka",
+          "fix": "Jasnobrązowe plamy pokazują, gdzie wewnątrz liścia drążą korytarze małe larwy. Usuwaj porażone liście i wyrzucaj je do śmieci. Gęsta siatka przeciw owadom nie dopuści muchówek do roślin."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "W młodych roślinach pojawiają się dziury, głównie przy wilgotnej pogodzie. O zmierzchu zbieraj ślimaki i chroń siewki."
+        },
+        {
+          "name": "Mączniak rzekomy",
+          "fix": "Na zbyt gęsto rosnących roślinach przy wilgotnej pogodzie pojawiają się blade plamy, a pod spodem szary nalot. Zachowaj odpowiednie odstępy między roślinami i usuwaj porażone liście."
+        }
+      ],
+      "source": "Uprawa boćwiny: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: Washington State University Extension. Mrożenie: National Center for Home Food Preservation (University of Georgia)."
+    },
+    "chicory": {
+      "about": "Wszystkie te gorzkie sałaty należą do jednej rodziny. Radicchio tworzy zwartą, czerwoną główkę, a cykoria typu „głowa cukru” wysoką, zieloną. Endywia kędzierzawa i szerokolistna (eskariola) tworzą luźną rozetę liści, którą osłania się przed światłem, żeby złagodzić jej smak. Wysiane na początku lata dają liście od późnego lata do jesieni. Wysiane do gruntu zbyt wcześnie wiosną często wybijają w pędy i zakwitają.",
+      "water": "Te sałaty potrzebują umiarkowanego podlewania. W suche dni podlewaj je obficie, bo w suchej glebie liście są bardziej gorzkie, a rośliny wcześnie zakwitają. Pilnuj, żeby grządka była odchwaszczona i nic nie zabierało im wody.",
+      "feed": "Mają małe wymagania pokarmowe. W gruncie zwykle nie trzeba ich nawozić. W donicy albo na lekkiej glebie latem co dwa tygodnie podawaj uniwersalny nawóz w płynie.",
+      "harvest": "Główki radicchio i cykorii „głowa cukru” ścinaj u nasady, gdy są zwarte. Z pozostałego głąbika często wyrasta druga, mniejsza główka. Żeby endywia była łagodniejsza, przykryj suchy środek rozety talerzem albo wiadrem na mniej więcej dwa tygodnie. Potem zetnij ją i szybko wykorzystaj.",
+      "keeps": "Główki wytrzymają w lodówce kilka dni. Wybielone środki trzymaj w ciemności, bo na świetle znów zielenieją i robią się gorzkie.",
+      "problems": [
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Pędy kwiatostanowe wyrastają po chłodach, gdy rośliny są jeszcze młode, albo przy gorącej, suchej pogodzie. Nie wysiewaj do gruntu zbyt wcześnie i podlewaj w czasie suszy. Do wczesnych siewów wybieraj odmiany odporne na wybijanie w pędy."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Zjadają siewki i chowają się pod osłonami, którymi przykrywasz endywię. Co kilka dni zaglądaj pod osłony i wybieraj ślimaki."
+        },
+        {
+          "name": "Gnicie pod osłoną",
+          "fix": "Wewnętrzne liście gniją, jeśli środek rozety jest pod osłoną mokry. Przykrywaj tylko suche rośliny i po kilka naraz. Często je sprawdzaj."
+        }
+      ],
+      "source": "Uprawa radicchio i endywii: RHS. Ile roślin: University of Missouri Extension. pH: University of Arkansas Extension."
+    },
+    "kale": {
+      "about": "Jarmuż daje liście od jesieni przez całą zimę, a mróz sprawia, że są słodsze. To najodporniejsze i najmniej kapryśne z warzyw kapustnych. Chroń go przed gąsienicami i gołębiami, a z każdej rośliny będziesz zbierać wiele razy.",
+      "water": "Jarmuż potrzebuje umiarkowanego podlewania. Młode rośliny podlewaj regularnie, żeby gleba nigdy nie wyschła. Gdy się przyjmą, podlewaj je tylko w czasie długiej suszy. Latem jarmuż w donicy trzeba podlewać regularnie.",
+      "feed": "Jarmuż ma średnie wymagania pokarmowe. Sadź go w glebę, w którą wkopano kompost. Nawoź go tylko na słabej glebie albo w donicy, gdzie nawóz bogaty w azot doda mu sił.",
+      "harvest": "Zrywaj z każdej rośliny po dwa, trzy dolne liście naraz, posuwając się w górę łodygi. Wierzchołek zostaw, żeby rósł dalej. Regularne zrywanie sprawia, że nowe liście wyrastają aż do wiosny.",
+      "keeps": "Zerwane liście wytrzymają w lodówce kilka dni. Rośliny stoją jednak w ogrodzie przez całą zimę, więc zrywaj tylko tyle, ile potrzebujesz. Jeśli chcesz je zamrozić, blanszuj liście przez 2 minuty i schłodź je w wodzie z lodem.",
+      "problems": [
+        {
+          "name": "Gąsienice",
+          "fix": "Od wczesnego lata do jesieni widać dziury w liściach i zielone gąsienice. Od dnia sadzenia okryj rośliny gęstą siatką przeciw owadom. Ścieraj skupiska żółtych jaj ze spodu liści."
+        },
+        {
+          "name": "Mszyca kapuściana",
+          "fix": "Na młodych liściach siedzą szare kolonie mszyc pokryte woskowym nalotem, a liście się zwijają i marnieją. Małe kolonie wcześnie rozgniataj albo spłukuj. Usuwaj mocno porażone liście."
+        },
+        {
+          "name": "Gołębie",
+          "fix": "Zimą gołębie wyszarpują liście, aż zostają z nich tylko ogonki i nerwy. Przykryj rośliny siatką rozpiętą na łukach albo tyczkach tak, żeby nie dotykała liści."
+        }
+      ],
+      "source": "Uprawa jarmużu: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Washington State University Extension. Mrożenie: National Center for Home Food Preservation (University of Georgia)."
+    },
+    "cabbage": {
+      "about": "Są odmiany wiosenne, letnie, jesienne i zimowe, więc kapustę możesz ścinać przez większą część roku. Lubi żyzną, dobrze osiadłą glebę. Chroń ją przed gąsienicami, gołębiami i śmietką kapuścianą. Nie sadź jej tam, gdzie w ciągu ostatnich dwóch lat rosło jakiekolwiek warzywo kapustne.",
+      "water": "Kapusta potrzebuje umiarkowanego podlewania. Młode rośliny podlewaj regularnie. Gdy się przyjmą, w czasie suszy podlewaj je obficie mniej więcej co 10 dni. Kiedy zaczynają się zawiązywać główki, podlewaj więcej. Warstwa kompostu na glebie utrzyma w niej wilgoć.",
+      "feed": "Kapusta potrzebuje żyznej gleby i ma duże wymagania pokarmowe. Kompost wkop do gleby już jesienią przed sadzeniem. Na słabej glebie daj nawóz bogaty w azot, gdy rośliny się przyjmą, a zanim zaczną zawiązywać główki.",
+      "harvest": "Gdy główka jest twarda, zetnij ją ostrym nożem tuż nad ziemią. Na głąbach kapusty wiosennej i letniej natnij płytki krzyżyk. Często wyrasta z nich druga, mniejsza główka.",
+      "keeps": "Ścięta główka wytrzyma w lodówce co najmniej tydzień. Kapusta zimowa przechowuje się miesiącami w chłodnym, suchym miejscu, do którego nie dociera mróz. Możesz też zostawić ją na grządce, aż będzie potrzebna.",
+      "problems": [
+        {
+          "name": "Gąsienice",
+          "fix": "Od wczesnego lata do jesieni widać dziury w liściach i zielone gąsienice. Od dnia sadzenia okryj rośliny gęstą siatką przeciw owadom. Ścieraj skupiska żółtych jaj ze spodu liści."
+        },
+        {
+          "name": "Śmietka kapuściana",
+          "fix": "Młode rośliny więdną i zamierają, a białe larwy zjadają korzenie. Świeżo posadzone rośliny okryj gęstą siatką przeciw owadom przypiętą do ziemi. Co roku sadź kapustę w innym miejscu."
+        },
+        {
+          "name": "Kiła kapusty",
+          "fix": "Rośliny pozostają małe i więdną w ciepłe dni, a ich korzenie są zgrubiałe i guzowate. Choroby nie da się wyleczyć, a w glebie utrzymuje się latami, więc kwaśną glebę wapnuj, a kapustę co roku sadź w innym miejscu. Rozsadę produkuj w doniczkach, żeby trafiała na grządkę z mocnymi korzeniami, albo uprawiaj odmiany odporne."
+        }
+      ],
+      "source": "Uprawa i przechowywanie kapusty: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Washington State University Extension."
+    },
+    "cauliflower": {
+      "about": "Każda roślina tworzy pośrodku jedną białą główkę, nazywaną różą. Kalafior jest najbardziej wymagający ze wszystkich warzyw kapustnych. Wszystko, co hamuje jego wzrost, na przykład sucha gleba, zbyt luźna ziemia albo spóźnione sadzenie, sprawia, że za wcześnie zawiązuje małe róże. Dlatego dbaj, żeby rósł równomiernie. W donicy uprawiaj odmianę miniaturową.",
+      "water": "Kalafior potrzebuje dużo wody. Utrzymuj glebę stale wilgotną, ale nigdy rozmokłą, zwłaszcza gdy zawiązują się róże. Ściółka zatrzymuje wilgoć. Donicę podlewaj zawsze, gdy podłoże zaczyna przesychać.",
+      "feed": "Kalafior potrzebuje żyznej gleby. Przed sadzeniem wkop w nią kompost. Na słabej glebie daj młodym roślinom nawóz bogaty w azot, zanim zaczną zawiązywać róże.",
+      "harvest": "Ścinaj różę razem z kilkoma liśćmi, gdy jest zwarta, zanim zacznie się rozpadać. W letnim słońcu załam kilka liści nad różą, żeby pozostała biała. Zimą zwiąż je nad nią, żeby chronić ją przed silnym mrozem.",
+      "keeps": "Najlepszy jest świeży. Z kilkoma pozostawionymi liśćmi wytrzyma w lodówce kilka dni. Różyczki możesz też zamrozić po krótkim zanurzeniu we wrzącej wodzie.",
+      "problems": [
+        {
+          "name": "Drobne róże",
+          "fix": "Gdy coś zahamuje wzrost rośliny, za wcześnie zawiązuje ona małe róże. Sadź rozsadę na czas, w osiadłą glebę, i regularnie podlewaj."
+        },
+        {
+          "name": "Kiła kapusty",
+          "fix": "Rośliny pozostają małe, więdną w ciepłe dni i mają zgrubiałe, guzowate korzenie. Choroby nie da się wyleczyć, a w glebie utrzymuje się latami, więc kwaśną glebę wapnuj, aż osiągnie około pH 6,5. Co roku uprawiaj te warzywa na innej grządce, a rozsadę produkuj w doniczkach, żeby trafiała do gruntu z mocnymi korzeniami."
+        },
+        {
+          "name": "Gąsienice bielinków",
+          "fix": "Od wczesnego lata do jesieni znajdujesz dziury w liściach i zielone gąsienice. Od dnia sadzenia okryj rośliny gęstą siatką przeciw owadom. Ścieraj skupiska żółtych jaj ze spodu liści."
+        }
+      ],
+      "source": "Uprawa i przechowywanie kalafiora: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: University of Minnesota Extension."
+    },
+    "broccoli": {
+      "about": "Jadalną częścią brokułu jest główka z zielonych pąków kwiatowych. Po ścięciu głównej główki przez wiele tygodni wyrastają boczne pędy. Zbieraj, zanim pąki rozwiną się w żółte kwiaty, co przy ciepłej pogodzie dzieje się szybko. Brokuł pędowy to odporniejszy rodzaj, który przetrwa zimę i daje plon wiosną.",
+      "water": "Brokuł potrzebuje umiarkowanego podlewania. Młode rośliny podlewaj regularnie, dopóki się nie przyjmą, a potem w czasie suszy. Gdy wzrost się zatrzyma, rośliny wcześnie zakwitają. Warstwa kompostu na glebie utrzyma w niej wilgoć.",
+      "feed": "Brokuł potrzebuje żyznej gleby i ma duże wymagania pokarmowe. Przed sadzeniem wkop w glebę kompost albo obornik. Na słabej glebie albo gdy rośliny wolno rosną, daj im nawóz bogaty w azot, kiedy mają około 20 cm wysokości.",
+      "harvest": "Główną główkę zetnij z kawałkiem łodygi, póki jest zwarta, a pąki są jeszcze zamknięte. Potem co kilka dni sprawdzaj rośliny i ścinaj boczne pędy, zanim zakwitną. Regularne zbieranie sprawia, że nowe pędy wyrastają nawet przez dwa miesiące.",
+      "keeps": "Brokuł wytrzyma w lodówce kilka dni. Po zblanszowaniu dobrze się mrozi.",
+      "problems": [
+        {
+          "name": "Przedwczesne kwitnienie",
+          "fix": "Przy upałach albo gdy rośliny na jakiś czas przestają rosnąć, główki pozostają małe i rozwijają się w żółte kwiaty. Podlewaj w czasie suszy, a tam, gdzie lata są gorące, uprawiaj odmiany odporne na wybijanie w pędy, które nie spieszą się z kwitnieniem. Ścinaj główki, gdy tylko są gotowe."
+        },
+        {
+          "name": "Gąsienice",
+          "fix": "Od wczesnego lata do jesieni widać dziury w liściach i zielone gąsienice. Od dnia sadzenia okryj rośliny gęstą siatką przeciw owadom. Ścieraj skupiska żółtych jaj ze spodu liści."
+        },
+        {
+          "name": "Gołębie",
+          "fix": "Gołębie wyszarpują liście, aż zostają z nich tylko ogonki i nerwy. Przykryj rośliny siatką rozpiętą na łukach albo tyczkach tak, żeby nie dotykała liści."
+        }
+      ],
+      "source": "Uprawa i przechowywanie brokułów: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: Washington State University Extension. Wielkość donicy: Texas A&M AgriLife Extension."
+    },
+    "brussels_sprouts": {
+      "about": "Główki brukselki wyrastają wzdłuż wysokiej łodygi, a zbierasz je przez całą jesień i zimę. Najsłodsze są po przymrozkach. Rośliny długo zajmują grządkę i potrzebują ubitej gleby. Przed sadzeniem udepcz ziemię i mocno dociśnij każdą roślinę, bo inaczej główki będą luźne.",
+      "water": "Brukselka potrzebuje umiarkowanego podlewania. Młode rośliny podlewaj regularnie, żeby gleba nigdy nie wyschła. Gdy się przyjmą, podlewaj je tylko w suche dni. Gruba warstwa ściółki utrzyma wilgoć w glebie.",
+      "feed": "Brukselka potrzebuje żyznej gleby. Kompost wkop do gleby już poprzedniej jesieni. Na słabej glebie albo gdy rośliny wolno rosną, daj nawóz bogaty w azot między początkiem a połową lata.",
+      "harvest": "Zaczynaj od najniższych główek, gdy są zwarte i mniej więcej wielkości orzecha włoskiego. Odłamuj je, pociągając w dół, i posuwaj się w górę łodygi. Gdy główki się skończą, wierzchołek rośliny ugotuj jak młode liście kapusty.",
+      "keeps": "Cała ścięta łodyga wytrzyma kilka dni wstawiona do wody albo powieszona w chłodnej szopie, do której nie dociera mróz. Odrywaj główki, gdy są potrzebne. Możesz je też zamrozić po krótkim zanurzeniu we wrzącej wodzie.",
+      "problems": [
+        {
+          "name": "Luźne główki",
+          "fix": "W luźnej glebie wyrastają rozwarte, liściaste główki zamiast zwartych kulek. Przed sadzeniem ubij glebę, a późnym latem obsyp łodygi ziemią. W wietrznych miejscach przywiąż wysokie rośliny do palików."
+        },
+        {
+          "name": "Mszyca kapuściana",
+          "fix": "Szare mszyce pokryte woskowym nalotem gromadzą się na liściach i wewnątrz główek. Małe kolonie wcześnie rozgniataj albo spłukuj. Usuwaj mocno porażone liście."
+        },
+        {
+          "name": "Kiła kapusty",
+          "fix": "Rośliny pozostają małe i więdną w ciepłe dni. Ich korzenie są zgrubiałe i guzowate. Choroby nie da się wyleczyć, a w glebie utrzymuje się latami, więc kwaśną glebę wapnuj, aż osiągnie co najmniej pH 6,5. Co roku przenoś te warzywa na inną grządkę, a rozsadę produkuj w doniczkach, żeby trafiała do gruntu z mocnymi korzeniami."
+        }
+      ],
+      "source": "Uprawa i przechowywanie brukselki: RHS. Ile roślin: Kansas State Extension. pH: University of Georgia Extension. Mrożenie: National Center for Home Food Preservation (University of Georgia)."
+    },
+    "kohlrabi": {
+      "about": "Jadalną częścią kalarepy jest zgrubiała łodyga, chrupiąca bulwa tuż nad ziemią. Smakuje jak łagodna, słodka kapusta. Kalarepa rośnie szybko, więc od wiosny do późnego lata wysiewaj krótki rząd co kilka tygodni, a nie wszystko naraz. Zbieraj ją młodą, bo przerośnięta bulwa łykowacieje.",
+      "water": "Kalarepa potrzebuje umiarkowanego podlewania. Utrzymuj równomierną wilgotność gleby, bo susza spowalnia wzrost, a bulwy robią się twarde. Młode rośliny podlewaj regularnie, dopóki dobrze się nie ukorzenią.",
+      "feed": "Kalarepa ma średnie wymagania pokarmowe. Przed siewem wkop w glebę kompost, a gdy rośliny ruszą ze wzrostem, wyściółkuj grządkę. Potrzebuje mniej azotu niż inne warzywa kapustne, więc nie musisz jej dodatkowo nawozić.",
+      "harvest": "Zetnij łodygę tuż pod bulwą, gdy ma ona wielkość od piłeczki golfowej do piłki tenisowej. Młode liście możesz ugotować jak jarmuż.",
+      "keeps": "Odetnij liście i korzeń. W foliowym woreczku w lodówce kalarepa wytrzyma od 2 do 4 tygodni.",
+      "problems": [
+        {
+          "name": "Gąsienice bielinków",
+          "fix": "Zielone gąsienice wygryzają dziury w liściach. Okryj rośliny gęstą siatką przeciw owadom. Możesz też zaglądać pod liście i zbierać jaja oraz gąsienice."
+        },
+        {
+          "name": "Pchełki",
+          "fix": "Przy ciepłej, suchej pogodzie na młodych liściach pojawia się mnóstwo drobnych, okrągłych dziurek. Pilnuj, żeby siewki nie przesychały, i okryj je gęstą siatką, dopóki nie podrosną i nie nabiorą sił."
+        },
+        {
+          "name": "Łykowate bulwy",
+          "fix": "Miąższ robi się twardy i włóknisty po gorącej, suchej pogodzie albo gdy zbierasz za późno. Podlewaj w czasie suszy i zbieraj, zanim bulwa przerośnie piłkę tenisową."
+        }
+      ],
+      "source": "Uprawa kalarepy: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+    },
+    "onion_sets": {
+      "about": "Dymka to małe cebulki wyhodowane w poprzednim roku. Sadzisz je, a z nich wyrastają cebule pełnej wielkości. To najłatwiejszy sposób uprawy cebuli. Wciśnij każdą cebulkę w ziemię tak, żeby wystawał tylko czubek, i dociśnij glebę, żeby ptaki ich nie powyciągały.",
+      "water": "Cebula potrzebuje umiarkowanego podlewania. Podlewaj ją podczas długiej suszy, głównie gdy rośliny są młode. Przestań, gdy w połowie lata cebule osiągną pełną wielkość. Późne podlewanie sprawia, że cebula krócej się przechowuje.",
+      "feed": "Cebula ma średnie wymagania pokarmowe. Zwykle wystarczy kompost wkopany przed sadzeniem. Na słabej glebie dymce sadzonej jesienią daj pod koniec zimy nawóz bogaty w azot.",
+      "harvest": "Gdy szczypior żółknie i się pokłada, wykop cebule, zanim liście całkiem zaschną. Dymkę sadzoną jesienią zbierasz od czerwca do lipca, a wiosenną od lipca do października. Susz cebule na słońcu przez około dwa tygodnie.",
+      "keeps": "Wysuszone cebule przechowuj w siatkach albo ażurowych skrzynkach, w chłodnym, suchym, przewiewnym i jasnym miejscu. W ciemności zaczynają kiełkować. Cebule z dymki sadzonej jesienią wytrzymują do początku zimy, a z wiosennej do następnej wiosny.",
+      "problems": [
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Ze środka wyrasta pęd kwiatostanowy, często po chłodnej wiośnie. Wyłam go, a tę cebulę zjedz w pierwszej kolejności, bo nie nadaje się do przechowywania. Dymka traktowana termicznie rzadziej wybija w pędy."
+        },
+        {
+          "name": "Biała zgnilizna",
+          "fix": "Liście żółkną i więdną, a u podstawy cebuli rośnie puszysta, biała pleśń. Tej choroby nie da się wyleczyć, więc wykop chore rośliny i wyrzuć je do śmieci. Przez wiele lat nie uprawiaj na tej grządce cebuli, czosnku ani porów."
+        },
+        {
+          "name": "Śmietka cebulanka",
+          "fix": "Młode rośliny żółkną, więdną i zamierają, a larwy zjadają korzenie i cebulę. Wykop porażone rośliny i zniszcz je. Okryj uprawę gęstą siatką przeciw owadom."
+        }
+      ],
+      "source": "Uprawa cebuli: RHS. Ile roślin: Kansas State Extension. pH: University of Connecticut Extension."
+    },
+    "onion": {
+      "about": "Cebula z siewu przechowuje się przez zimę. Jest tańsza niż dymka (małe cebulki, które sadzi się zamiast nasion) i ma więcej odmian. Rzadziej też wybija w pędy, czyli za wcześnie zakwita. Wysiewaj ją wczesną wiosną, w domu albo od razu do rzędu w gruncie. Przerywaj siewki w dwóch etapach, żeby każda cebula miała miejsce.",
+      "water": "Cebula potrzebuje umiarkowanego podlewania. Siewki utrzymuj w wilgoci. Później podlewaj tylko w czasie długiej suszy. Przestań, gdy w połowie lata cebule osiągną pełną wielkość, wtedy dłużej się przechowają.",
+      "feed": "Cebula ma średnie wymagania pokarmowe. Zwykle wystarczy kompost wkopany przed siewem. Późne dokarmianie azotem daje miękkie cebule, które źle się przechowują.",
+      "harvest": "Od lipca do października szczypior żółknie i się pokłada. Wtedy wyjmij cebule z ziemi, zanim liście całkiem zaschną. Susz je na słońcu przez około dwa tygodnie.",
+      "keeps": "Cebula z siewu przechowuje się do następnej wiosny. Trzymaj ją w siatkach albo ażurowych skrzynkach, w chłodnym, suchym, przewiewnym i jasnym miejscu. W ciemności kiełkuje.",
+      "problems": [
+        {
+          "name": "Mączniak rzekomy",
+          "fix": "Przy chłodnej, mokrej pogodzie na liściach pojawiają się blade plamy z szarofioletowym nalotem, a potem liście się załamują. Usuwaj porażone liście i zostaw roślinom więcej miejsca. W przyszłym roku uprawiaj cebulę na innej grządce."
+        },
+        {
+          "name": "Śmietka cebulanka",
+          "fix": "Siewki żółkną, więdną i zamierają, bo larwy zjadają korzenie i cebulę. Wykop porażone rośliny i zniszcz je. Okryj uprawę gęstą siatką przeciw owadom."
+        },
+        {
+          "name": "Chwasty",
+          "fix": "Siewki cebuli są cienkie i rosną powoli, więc chwasty szybko je zagłuszają. Póki są małe, często odchwaszczaj grządkę ręcznie."
+        }
+      ],
+      "source": "Uprawa cebuli: RHS. Ile roślin: Kansas State Extension. pH: University of Connecticut Extension."
+    },
+    "leek": {
+      "about": "Pory możesz wykopywać od późnego lata przez całą zimę. Wysiewaj je na rozsadnik albo do doniczek. Gdy młode rośliny mają mniej więcej grubość ołówka, przesadź je do głębokich dołków zrobionych sadzikiem, czyli zaostrzonym kołkiem do sadzenia. Każdy dołek napełnij wodą. Dzięki głębokiemu sadzeniu biała część pora będzie długa.",
+      "water": "Pory potrzebują umiarkowanego podlewania. Młode rośliny podlewaj, dopóki nie zaczną dobrze rosnąć. Potem podlewaj je tylko w czasie długiej suszy. Podlewaj glebę, a liście utrzymuj suche, bo to ogranicza rdzę.",
+      "feed": "Pory potrzebują żyznej gleby. Zajmują grządkę przez wiele miesięcy, więc przed sadzeniem wkop w nią dużo kompostu albo obornika. Na słabej glebie pomoże nawóz azotowy w połowie lata.",
+      "harvest": "Od późnego lata wykopuj pory widłami w miarę potrzeb. Wyjmuj co drugi, a pozostałe urosną większe. Późne odmiany mogą zostać w ziemi przez całą zimę. Mróz sprawia, że są słodsze.",
+      "keeps": "Pory najlepiej przechowują się w ziemi, aż będą potrzebne. Wykopane trzymaj nieumyte w lodówce i szybko wykorzystaj.",
+      "problems": [
+        {
+          "name": "Rdza pora",
+          "fix": "Na liściach pojawiają się wypukłe, pomarańczowe plamki, najwięcej późnym latem. Podlewaj glebę, a nie liście, a jeśli rdza wraca, uprawiaj odporną odmianę. Pory z niewielką ilością rdzy nadają się do jedzenia."
+        },
+        {
+          "name": "Miniarka porówka",
+          "fix": "Pierwszym objawem są rzędy drobnych, białych kropek na liściach. Potem małe larwy drążą korytarze w trzonach, które się skręcają i gniją. Od dnia sadzenia okryj pory gęstą siatką przeciw owadom."
+        },
+        {
+          "name": "Wgryzka szczypiorka",
+          "fix": "Gąsienice drążą korytarze w liściach i zostawiają białe, papierowate plamy. Odetnij uszkodzone liście. Ta sama gęsta siatka nie dopuści motyla do roślin."
+        }
+      ],
+      "source": "Uprawa pora: RHS. pH: University of Connecticut Extension."
+    },
+    "celery": {
+      "about": "Najłatwiejszy w uprawie jest seler naciowy samobielący, którego ogonki pozostają jasne bez osłaniania. Sadź go w zwartym bloku, a nie w rzędzie, żeby rośliny wzajemnie ocieniały sobie ogonki. Seler potrzebuje ciepła i stałej wilgotności. Młode rośliny, które długo stoją w temperaturze poniżej 10 °C, mogą zakwitnąć i zawiązać nasiona, więc wysadzaj je do gruntu dopiero wtedy, gdy noce są już stale łagodne.",
+      "water": "Seler naciowy potrzebuje dużo wody. Nigdy nie dopuść, żeby gleba wyschła, bo podczas suszy ogonki robią się włókniste i mają zbyt intensywny smak. Latem podlewaj obficie rano albo wieczorem, najlepiej deszczówką.",
+      "feed": "Seler naciowy potrzebuje żyznej gleby. Sadź go w ziemię bogatą w kompost albo obornik. Na słabej glebie rozsyp latem trochę nawozu bogatego w azot. W donicy co dwa tygodnie podawaj wieloskładnikowy nawóz w płynie.",
+      "harvest": "Od późnego lata wykopuj całe rośliny, zanim liście zżółkną i zanim przyjdzie pierwszy przymrozek. Gdy noce robią się zimne, okrywaj je agrowłókniną. Wykopane szybko wykorzystaj.",
+      "keeps": "Zawiń seler w wilgotną ściereczkę albo włóż do woreczka i trzymaj w lodówce. Chrupiący pozostaje tylko krótko, więc szybko go wykorzystaj.",
+      "problems": [
+        {
+          "name": "Liściolubka selerowa",
+          "fix": "Na liściach widać brązowe, zaschnięte plamy w miejscach, gdzie w środku żerują małe larwy. Oberwij te liście. Młode rośliny okryj gęstą siatką przeciw owadom."
+        },
+        {
+          "name": "Septorioza",
+          "fix": "Przy mokrej pogodzie po liściach rozprzestrzeniają się małe, brązowe plamy z drobnymi czarnymi kropkami. Usuwaj zaplamione liście. Przez kilka lat nie uprawiaj selera naciowego ani korzeniowego w tej samej glebie."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Ślimaki uwielbiają seler i zjadają zarówno młode rośliny, jak i ogonki. Chroń rośliny, zwłaszcza przy wilgotnej pogodzie."
+        }
+      ],
+      "source": "Uprawa selera naciowego: RHS. pH: University of Connecticut i University of Maryland Extension."
+    },
+    "fennel": {
+      "about": "Koper włoski bulwiasty tworzy u nasady liści zgrubiałą bulwę o anyżowym smaku. Największym kłopotem jest wybijanie w pędy, czyli kwitnienie zamiast tworzenia bulwy. Żeby tego uniknąć, wysiewaj go na początku lata, a nie wiosną, i wybierz odmianę odporną na wybijanie w pędy. Wysiewaj nasiona do multiplatów, czyli tacek z osobnymi komórkami, żeby nie naruszać korzeni. Gdy nasada zacznie grubieć, obsyp ją ziemią, żeby bulwa pozostała biała i słodka.",
+      "water": "Koper włoski potrzebuje dużo wody. Utrzymuj glebę stale wilgotną, bo susza to jedna z głównych przyczyn wybijania w pędy. Podlewaj obficie rano. Latem codziennie sprawdzaj donicę.",
+      "feed": "Koper włoski ma tylko średnie wymagania pokarmowe. Przed siewem wkop w glebę kompost, a gdy rośliny ruszą ze wzrostem, wyściółkuj grządkę. Innego nawożenia nie potrzebuje.",
+      "harvest": "Ścinaj bulwę tuż nad ziemią, gdy ma od 10 do 15 cm średnicy. Małe możesz ścinać już od 5 cm. Nie czekaj, aż się wydłuży i wypuści pęd, bo wtedy łykowacieje.",
+      "keeps": "Najlepszy jest świeży. W woreczku w lodówce wytrzyma kilka dni.",
+      "problems": [
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Po chłodach, suszy albo naruszeniu korzeni wyrasta pęd kwiatostanowy, a bulwa pozostaje płaska i twarda. Wysiewaj później i regularnie podlewaj. Rośliny, które zaczynają wybijać w pędy, od razu zetnij i wykorzystaj."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Zjadają siewki i młode rośliny. Chroń rośliny przy wilgotnej pogodzie. Odchwaszczaj wokół nich ręcznie, bo w chwastach ślimaki znajdują kryjówkę."
+        }
+      ],
+      "source": "Uprawa kopru włoskiego bulwiastego: RHS. pH: Utah State University i University of Arkansas Extension."
+    },
+    "potato": {
+      "about": "Wczesne ziemniaki są gotowe na początku lata. Późne wykopuje się jesienią i można je przechowywać przez całą zimę. W czasie wzrostu co kilka tygodni obsypuj krzaki ziemią. Dzięki temu pędy są chronione przed przymrozkami, a bulwy pozostają w ciemności i nie zielenieją.",
+      "water": "Ziemniaki potrzebują umiarkowanego podlewania. Podlewaj je w czasie suszy, zwłaszcza gdy kwitną i zawiązują bulwy. Równomierna wilgotność w tym okresie pomaga też chronić je przed parchem. Ziemniaki w donicy trzeba podlewać regularnie nawet wtedy, gdy pada, bo liście nie przepuszczają deszczu do podłoża.",
+      "feed": "Dla ziemniaków ważna jest żyzna gleba, więc sadź je w ziemi wzbogaconej kompostem albo obornikiem. Na słabej glebie daj nawóz bogaty w azot przy drugim obsypywaniu. W donicy przy sadzeniu wymieszaj z podłożem nawóz uniwersalny albo po około sześciu tygodniach podaj nawóz w płynie.",
+      "harvest": "Wczesne ziemniaki wykopuj, gdy rozwijają się kwiaty, a bulwy mają wielkość kurzego jajka. Z późnych odmian przeznaczonych do przechowywania zetnij nać, gdy zżółknie. Odczekaj 10 dni i wtedy kop. Zacznij 30 cm od łodygi, żeby nie przebić widłami żadnej bulwy.",
+      "keeps": "Pozwól ziemniakom przeschnąć przez kilka godzin i otrzep je z ziemi. Zdrowe, nieuszkodzone bulwy wytrzymają od 2 do 4 miesięcy w papierowych albo jutowych workach, w ciemnym, chłodnym miejscu, do którego nie dociera mróz. Co kilka tygodni je przeglądaj i wyrzucaj gnijące.",
+      "problems": [
+        {
+          "name": "Zaraza ziemniaka",
+          "fix": "Przy ciepłej, mokrej pogodzie po liściach szybko rozprzestrzeniają się brązowe plamy, a potem gniją bulwy. Gdy tylko to zauważysz, zetnij nać i usuń ją z grządki. Odczekaj dwa do trzech tygodni, zanim zaczniesz kopać, i uprawiaj odporne odmiany."
+        },
+        {
+          "name": "Parch zwykły",
+          "fix": "Na skórce pojawiają się szorstkie, korkowate plamy, ale obrane ziemniaki nadal nadają się do jedzenia. Podlewaj w czasie suszy, gdy zawiązują się bulwy, i nie wapnuj gleby przed sadzeniem. Uprawiaj odporne odmiany."
+        },
+        {
+          "name": "Zielone ziemniaki",
+          "fix": "Ziemniaki wystawione na światło zielenieją i stają się trujące. Dobrze obsypuj je ziemią i przechowuj w ciemności. Zielone ziemniaki wyrzucaj."
+        }
+      ],
+      "source": "Uprawa ziemniaków: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Georgia Extension. Wielkość donicy: Cornell Cooperative Extension. Przechowywanie: University of Missouri Extension."
+    },
+    "asparagus": {
+      "about": "Szparagi odrastają co roku. Dobra grządka daje wypustki każdej wiosny przez 20 lat albo dłużej. Sadź karpy, czyli młode kępy korzeni, na odchwaszczonej grządce, na której zostaną na stałe. Przez pierwsze dwa lata nie ścinaj żadnych wypustek, żeby korzenie nabrały sił.",
+      "water": "Gdy szparagi się ukorzenią, dobrze znoszą suszę. Świeżo posadzone karpy podlewaj regularnie przez całe pierwsze lato. Później korzenie sięgają głęboko, a rośliny potrzebują wody tylko w czasie długiej suszy.",
+      "feed": "Szparagi mają średnie wymagania pokarmowe. Co roku pod koniec zimy rozłóż na grządce warstwę kompostu albo dobrze przekompostowanego obornika grubości 5 cm. Jeśli rosną słabo, wczesną wiosną, zanim pojawią się wypustki, rozsyp nawóz uniwersalny.",
+      "harvest": "Ścinaj wypustki ostrym nożem tuż pod powierzchnią ziemi, gdy mają około 18 cm wysokości. Przy ciepłej pogodzie oznacza to co dwa, trzy dni. W pierwszym roku zbioru przestań po sześciu tygodniach, w kolejnych latach po ośmiu. Potem pozwól wyrosnąć delikatnym, pierzastym pędom i zetnij je dopiero wtedy, gdy jesienią zżółkną.",
+      "keeps": "Wypustki wytrzymają w lodówce kilka dni. Wstaw je do odrobiny wody albo owiń ich końce wilgotnym papierem. Po krótkim zanurzeniu we wrzącej wodzie dobrze się mrożą.",
+      "problems": [
+        {
+          "name": "Poskrzypka szparagowa",
+          "fix": "Latem czerwono-czarne chrząszcze w kremowe plamki i ich szare larwy ogołacają łodygi i pierzaste pędy. Od późnej wiosny zbieraj je ręcznie. Jesienią usuń stare łodygi, bo zimują w nich dorosłe chrząszcze."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Przy wilgotnej wiosennej pogodzie podgryzają młode wypustki. Sprawdzaj grządkę po zmroku i zbieraj ślimaki. Usuwaj z grządki chwasty i resztki roślin, bo w nich się chowają."
+        },
+        {
+          "name": "Zgnilizna korzeni",
+          "fix": "Na mokrej, ciężkiej glebie rośliny placami żółkną i zamierają. Na ciężkiej ziemi uprawiaj szparagi na podwyższonej grządce. Nigdy nie sadź nowych karp tam, gdzie wcześniej rosły szparagi."
+        }
+      ],
+      "source": "Uprawa szparagów: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Cornell i University of Maryland Extension."
+    },
+    "rhubarb": {
+      "about": "Rabarbar odrasta rok po roku, a jego kwaśne ogonki zbierasz od wiosny do wczesnego lata. Jedz tylko ogonki. Liście zawierają kwas szczawiowy i nigdy nie wolno ich jeść. Jedna kępa rośnie przez wiele lat. Mniej więcej co pięć lat wykop ją, podziel na kilka części i posadź je ponownie, żeby roślina nie słabła.",
+      "water": "Rabarbarowi wystarczy umiarkowane podlewanie. Świeżo posadzone rośliny podlewaj w czasie suszy przez cały pierwszy sezon. Potem ukorzeniona kępa potrzebuje wody tylko w długie, suche lata. Nigdy nie dopuść, żeby karpa, czyli podstawa rośliny, stała w rozmokłej glebie.",
+      "feed": "Rabarbar ma średnie wymagania pokarmowe. Każdej wiosny rozłóż wokół rośliny warstwę dobrze przekompostowanego obornika albo kompostu grubości 7 cm. Nie przykrywaj nim jednak karpy. Na słabej glebie daj wiosną także nawóz bogaty w azot.",
+      "harvest": "W drugim roku zerwij tylko kilka ogonków. Od trzeciego roku zbieraj ogonki długości około 30 cm. Chwyć każdy u nasady i wykręć go, zamiast odcinać. Nigdy nie zbieraj naraz więcej niż jednej trzeciej ogonków. Zakończ zbiór na początku lipca, żeby roślina mogła się zregenerować.",
+      "keeps": "W woreczku w lodówce ogonki wytrzymają około tygodnia. Liście wyrzuć na kompost. Pokrojone ogonki dobrze się też mrożą.",
+      "problems": [
+        {
+          "name": "Zgnilizna karpy",
+          "fix": "Karpa mięknie i brązowieje, a pąki zamierają, zwykle zimą w mokrej glebie. Od razu wytnij zgniłe części. Jeśli porażona jest cała karpa, zdrowe kawałki posadź w nowym miejscu, w przepuszczalnej glebie."
+        },
+        {
+          "name": "Pędy kwiatostanowe",
+          "fix": "Wysokie, grube pędy z dużym kwiatostanem odbierają roślinie siły. Wycinaj je u nasady, gdy tylko je zauważysz."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Wiosną zjadają młode pędy. Sprawdzaj rośliny po zmroku i zbieraj ślimaki."
+        }
+      ],
+      "source": "Uprawa rabarbaru: RHS. Ile roślin: University of Missouri Extension. pH: Cornell i University of Maryland Extension."
+    },
+    "artichoke": {
+      "about": "U karczocha jada się pąki kwiatowe, zanim się otworzą. Rosną na dużej roślinie o srebrzystych liściach, która odrasta co roku. Daj jej dużo miejsca, słońca i przepuszczalnej gleby. Zimne, mokre zimy zabijają ją częściej niż sam mróz. W pierwsze lato wycinaj pędy kwiatostanowe, żeby roślina mogła się dobrze przyjąć.",
+      "water": "Karczochy potrzebują umiarkowanego podlewania. Podlewaj je regularnie w pierwszym sezonie i wtedy, gdy zawiązują się pąki. W suchej glebie pąków jest mniej i są mniejsze. Gdy roślina się przyjmie, znosi krótkie okresy suszy.",
+      "feed": "Karczoch ma średnie wymagania pokarmowe. Przed sadzeniem wkop w glebę dużo kompostu, a każdej wiosny wyściółkuj ziemię wokół rośliny. Na słabej glebie albo w donicy daj wiosną dodatkowo nawóz bogaty w potas.",
+      "harvest": "Ścinaj pąki razem z kilkoma centymetrami łodygi, gdy osiągną pełną wielkość, ale są jeszcze ciasno zamknięte. Najpierw zetnij pąk główny, a potem pojawią się mniejsze pąki boczne. Przy ciepłej pogodzie sprawdzaj rośliny co kilka dni, bo pąki szybko się otwierają.",
+      "keeps": "W woreczku w lodówce pąki wytrzymają od 3 do 5 dni.",
+      "problems": [
+        {
+          "name": "Mszyce",
+          "fix": "Na pąkach i wierzchołkach pędów siedzą skupiska małych, czarnych albo zielonych owadów. Spłucz je silnym strumieniem wody. Resztę zostaw biedronkom i ich larwom."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Wiosną zjadają młode rośliny i nowe pędy. Chroń młode rośliny i zbieraj ślimaki po zmroku."
+        },
+        {
+          "name": "Zamieranie zimą",
+          "fix": "W zimne, mokre zimy rośliny gniją albo zamierają, najczęściej młode. Późną jesienią zetnij łodygi i okryj podstawę rośliny grubą warstwą słomy albo liści. Wiosną zdejmij okrycie."
+        }
+      ],
+      "source": "Uprawa karczocha: RHS i Utah State Extension. pH: Cornell Extension. Przechowywanie: Utah State Extension."
+    },
+    "tomato": {
+      "about": "Pomidory dojrzewają od połowy lata aż do pierwszego przymrozku. Odmiany wysokie przywiązuj do palika i prowadź na jeden pęd, wyłamując pędy boczne, czyli pasierby. Odmiany krzaczaste pozostają zwarte i nadają się do donic.",
+      "water": "Pomidory potrzebują dużo wody i to w równych dawkach. Nierówne podlewanie sprawia, że owoce pękają, i powoduje suchą zgniliznę wierzchołkową. W upały pomidory w donicy trzeba czasem podlewać codziennie.",
+      "feed": "Pomidory mają duże wymagania pokarmowe. Gdy pierwsze owoce zaczną rosnąć, co 10–14 dni podawaj płynny nawóz do pomidorów, bogaty w potas. Na żyznej ziemi wystarczy mniej, ale nawożenie co dwa tygodnie i tak da większy plon.",
+      "harvest": "Zrywaj pomidory z szypułką, gdy są w pełni wybarwione. Pod koniec sezonu zielone owoce odłóż do dojrzewania w ciepłe, ciemne miejsce albo do szuflady razem z bananem.",
+      "keeps": "Dojrzałe pomidory wytrzymają kilka dni w temperaturze pokojowej, z dala od słońca. W lodówce tracą smak.",
+      "problems": [
+        {
+          "name": "Zaraza ziemniaka",
+          "fix": "Przy ciepłej, mokrej pogodzie po liściach i owocach szybko rozprzestrzeniają się brązowe plamy. Gdy tylko je zauważysz, usuń porażone liście i owoce. Uprawiaj pomidory z dala od ziemniaków, bo choroba atakuje jedne i drugie."
+        },
+        {
+          "name": "Sucha zgnilizna wierzchołkowa",
+          "fix": "Na spodzie owocu powstaje ciemna, wklęsła plama, której przyczyną jest nierówne podlewanie. Podlewaj regularnie i nigdy nie dopuść, żeby ziemia w donicy wyschła."
+        },
+        {
+          "name": "Pękające owoce",
+          "fix": "Dojrzewające owoce pękają, gdy po okresie suszy przychodzi ulewa albo obfite podlewanie. Utrzymuj równomierną wilgotność gleby, a popękane owoce szybko zjedz."
+        }
+      ],
+      "source": "Uprawa pomidorów: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: University of Georgia Extension. Przechowywanie: University of Arizona Extension."
+    },
+    "pepper": {
+      "about": "Paprykę słodką możesz jeść zieloną albo poczekać, aż zrobi się czerwona, żółta lub pomarańczowa. Potrzebuje długiego, ciepłego lata. Tam, gdzie lata są chłodne, najlepiej rośnie w szklarni albo w słonecznym, osłoniętym miejscu. Przywiąż każdą roślinę do palika, bo łodygi są kruche i łamią się pod ciężarem obfitego plonu.",
+      "water": "Papryce odpowiada umiarkowane podlewanie, ale gleba powinna być równomiernie wilgotna. Gdy przeschnie, pąki kwiatowe opadają. W upały paprykę w donicy trzeba czasem podlewać codziennie.",
+      "feed": "Papryka ma średnie wymagania pokarmowe. Gdy rośliny w donicach zakwitną, co tydzień podawaj im płynny nawóz do pomidorów, bogaty w potas. Na żyznej ziemi wystarczy mniej, ale nawożenie i tak da większy plon.",
+      "harvest": "Zbieraj owoce, gdy osiągną pełną wielkość i są błyszczące, zielone albo już wybarwione. Wybarwiając się, papryka staje się słodsza, ale owoce pozostawione do dojrzenia spowalniają zawiązywanie nowych. Szypułkę przecinaj sekatorem, zamiast zrywać owoce.",
+      "keeps": "Papryce najlepiej służy chłodna temperatura pokojowa. W lodówce wytrzyma od 1 do 3 dni, jeśli zjesz ją wkrótce po wyjęciu.",
+      "problems": [
+        {
+          "name": "Mszyce",
+          "fix": "Małe, zielone albo czarne owady gromadzą się na wierzchołkach pędów i pod liśćmi. Liście się zwijają, a roślina przestaje dobrze rosnąć. Często sprawdzaj rośliny, a małe kolonie ścieraj albo spłukuj strumieniem wody. Pomagają biedronki i inne owady, które zjadają mszyce."
+        },
+        {
+          "name": "Sucha zgnilizna wierzchołkowa",
+          "fix": "Na spodzie owocu powstaje ciemna, wklęsła plama, której przyczyną jest nierówne podlewanie. Podlewaj regularnie. Pozostałe owoce są zwykle w porządku."
+        },
+        {
+          "name": "Opadanie kwiatów",
+          "fix": "Pąki i kwiaty opadają, nie zawiązując owoców, gdy gleba przeschnie, w wielkim upale albo przy zimnych nocach. Utrzymuj równomierną wilgotność gleby. W upalne dni otwieraj szklarnię i ją cieniuj."
+        }
+      ],
+      "source": "Uprawa papryki: RHS. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+    },
+    "chilli": {
+      "about": "Chili możesz jeść na świeżo, suszyć albo marynować. Papryczki przez całe lato potrzebują ciepła, więc uprawiaj je w szklarni, na słonecznym parapecie albo w ciepłym, osłoniętym miejscu na zewnątrz. Roślinę w donicy możesz przed chłodami przenieść do domu. Zimą trzymaj ją w jasnym, ciepłym miejscu. Podlewaj ją wtedy tylko odrobinę.",
+      "water": "Papryczki chili potrzebują umiarkowanego podlewania. Utrzymuj podłoże równomiernie wilgotne, bo gdy przeschnie, pąki opadają. W upały donicę stojącą w pełnym słońcu trzeba czasem podlewać codziennie.",
+      "feed": "Papryczki chili mają średnie wymagania pokarmowe. Gdy rośliny w donicach zaczną kwitnąć, co tydzień podawaj im płynny nawóz bogaty w potas, na przykład nawóz do pomidorów. Rośliny w żyznej ziemi potrzebują mniej.",
+      "harvest": "Zbieraj je zielone, a plon będzie największy. Owoce pozostawione, aż poczerwienieją, są ostrzejsze, ale wtedy roślina wytwarza mniej nowych kwiatów. Pod koniec sezonu pozwól ostatnim owocom się wybarwić. Ścinaj je razem z szypułką. Po kontakcie z ostrymi odmianami umyj ręce.",
+      "keeps": "Świeże papryczki trzymaj w chłodzie i szybko je zużyj. Na zimę je ususz, zamroź albo zamarynuj.",
+      "problems": [
+        {
+          "name": "Mszyce",
+          "fix": "Małe, zielone albo czarne owady siedzą na wierzchołkach pędów i pod liśćmi, które się zwijają. Często sprawdzaj rośliny (zwłaszcza w domu), a małe kolonie ścieraj albo spłukuj strumieniem wody. Pomagają też biedronki i inne owady, które zjadają mszyce."
+        },
+        {
+          "name": "Przędziorki",
+          "fix": "W gorącym, suchym powietrzu, głównie pod osłonami, na liściach pojawiają się drobne, jasne cętki i cienka pajęczynka. Zraszaj rośliny i polewaj wodą podłogę szklarni, żeby zwiększyć wilgotność powietrza."
+        },
+        {
+          "name": "Za wysoka temperatura",
+          "fix": "Powyżej około 30 °C kwiaty opadają i zawiązuje się niewiele owoców. Otwieraj szklarnię, żeby ją przewietrzyć, i cieniuj ją. Codziennie polewaj podłogę wodą."
+        }
+      ],
+      "source": "Uprawa i przechowywanie papryczek chili: RHS. pH: Virginia Tech Extension (papryka)."
+    },
+    "aubergine": {
+      "about": "Bakłażany bywają fioletowe, białe albo w paski. Potrzebują więcej ciepła niż pomidory i około pięciu miesięcy od siewu do zbioru. W chłodne lato uprawiaj je w szklarni albo w najbardziej słonecznym i osłoniętym miejscu, jakie masz. Gdy roślina ma około 30 cm, uszczknij jej wierzchołek, żeby lepiej się krzewiła. Na odmianach wielkoowocowych zostaw pięć, sześć owoców.",
+      "water": "Bakłażany potrzebują dużo wody, więc utrzymuj glebę stale wilgotną. W upały bakłażany w donicach trzeba czasem podlewać codziennie. Pod osłonami zraszanie liści dwa razy dziennie dodatkowo odstrasza przędziorki.",
+      "feed": "Bakłażany mają duże wymagania pokarmowe. Gdy otworzą się pierwsze kwiaty, co dwa tygodnie podawaj płynny nawóz bogaty w potas. Na żyznej ziemi wystarczy mniej, ale nawożenie i tak da większy plon.",
+      "harvest": "Ścinaj owoce z kilkucentymetrowym kawałkiem szypułki, gdy osiągną pełną wielkość, są błyszczące i dobrze wybarwione. Matowa skórka oznacza, że owoc jest przejrzały i może być gorzki. Zbieraj regularnie i uważaj na drobne kolce na szypułce.",
+      "keeps": "Bakłażany najlepiej przechowują się w chłodnej temperaturze pokojowej, więc zjedz je w ciągu kilku dni. W lodówce wytrzymają od 1 do 3 dni, jeśli zaraz po wyjęciu je przyrządzisz.",
+      "problems": [
+        {
+          "name": "Mało albo brak owoców",
+          "fix": "Rośliny zawiązują mało owoców albo wcale, zwykle z powodu chłodnego lata albo zimnego stanowiska. Daj im najcieplejsze, najbardziej słoneczne miejsce i stałą wilgotność. Usuwaj kwiaty, które otwierają się po zakończeniu lata, bo ich owoce nie zdążą dojrzeć."
+        },
+        {
+          "name": "Przędziorki",
+          "fix": "W gorącym, suchym powietrzu pod osłonami na liściach pojawiają się drobne, jasne plamki i cienka pajęczynka. W upalne poranki zraszaj liście i polewaj wodą podłogę szklarni."
+        },
+        {
+          "name": "Mszyce i mączliki",
+          "fix": "Małe owady wysysają sok na spodzie liści, które robią się lepkie i blade. Często sprawdzaj spód liści i spłukuj małe kolonie. W szklarni mączliki złapiesz na żółte tablice lepowe."
+        }
+      ],
+      "source": "Uprawa bakłażana: RHS. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+    },
+    "cucumber": {
+      "about": "Ogórki zaczynasz zbierać w połowie lata. Większość odmian się wspina, więc prowadź je po paliku, siatce albo kratce. Oszczędzasz w ten sposób miejsce, a owoce są czyste. Odmiany szklarniowe zwykle wytwarzają tylko kwiaty żeńskie, więc usuwaj kwiaty męskie, jeśli się pojawią. Odmiany gruntowe potrzebują kwiatów męskich do zapylenia.",
+      "water": "Ogórki potrzebują dużo wody, zwłaszcza gdy zawiązują owoce. Utrzymuj równomierną wilgotność gleby. Podlewaj rano, u nasady roślin, a liście utrzymuj suche. W czasie upałów ogórki w donicy trzeba czasem podlewać codziennie.",
+      "feed": "Ogórki mają średnie wymagania pokarmowe. W gruncie rzadko trzeba je nawozić, chyba że gleba jest słaba. W donicy co 10–14 dni podawaj uniwersalny nawóz w płynie. Gdy roślina zakwitnie, przejdź na nawóz do pomidorów, bogaty w potas.",
+      "harvest": "Ścinaj owoce nożem, gdy są dość duże: małe odmiany przy około 15 cm, a duże przy 20–25 cm. Sprawdzaj rośliny co kilka dni, bo owoce szybko rosną, a regularne zbieranie sprawia, że pojawiają się kolejne. Żółte, napęczniałe owoce są przejrzałe.",
+      "keeps": "Ogórkom najlepiej służy chłodna temperatura pokojowa. W lodówce wytrzymają od 1 do 3 dni, jeśli zjesz je wkrótce po wyjęciu.",
+      "problems": [
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Liście pokrywa biały, mączysty nalot, silniejszy, gdy korzenie są przesuszone. Podlewaj u nasady, żeby liście pozostały suche, a gleba wilgotna. Wybieraj odmiany odporne."
+        },
+        {
+          "name": "Mozaika ogórka",
+          "fix": "Na liściach pojawia się żółta mozaika plam, liście się marszczą, a rośliny karłowacieją. Wyrwij porażone rośliny i wyrzuć je, ale nie na kompost. Zwalczaj mszyce, bo przenoszą wirusa."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Ślimaki zjadają młode rośliny, zwłaszcza przy wilgotnej pogodzie. Po wysadzeniu do gruntu chroń rośliny i zaglądaj do nich o zmierzchu. Gdy prowadzisz ogórki w górę, owoce są poza zasięgiem ślimaków."
+        }
+      ],
+      "source": "Uprawa ogórków: RHS. Ile roślin: Virginia Tech Extension. pH: Cornell Cooperative Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+    },
+    "courgette": {
+      "about": "Małe cukinie zbierasz przez całe lato, a ich kwiaty też są jadalne. Jedna roślina mocno się rozrasta i daje mnóstwo owoców. Zbieraj często. Cukinia zostawiona na kilka dni wyrasta na wielkiego kabaczka, a roślina zwalnia tempo.",
+      "water": "Cukinie potrzebują dużo wody, więc przez całe lato utrzymuj glebę wilgotną. Podlewaj u nasady, a nie po liściach. Mała doniczka wkopana obok każdej rośliny i napełniana wodą doprowadza ją prosto do korzeni.",
+      "feed": "Żyzna gleba to podstawa. Przed sadzeniem wkop dużo kompostu albo dobrze przekompostowanego obornika, a na dobrej glebie niewiele więcej będzie potrzeba. W donicy, gdy pierwsze owoce zaczną rosnąć, co 10–14 dni podawaj płynny nawóz bogaty w potas.",
+      "harvest": "Ścinaj je, gdy mają od 10 do 12 cm długości, póki są małe i delikatne. Przy dobrej pogodzie sprawdzaj rośliny codziennie albo co drugi dzień, bo jedna roślina może dać trzy, cztery owoce tygodniowo. Kwiaty męskie możesz zrywać, nie tracąc żadnych owoców.",
+      "keeps": "W lodówce cukinie wytrzymają kilka dni. Zjedz je, póki są jędrne.",
+      "problems": [
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Od połowy lata liście pokrywa biały, mączysty nalot, silniejszy przy suchej glebie. Utrzymuj glebę wilgotną i podlewaj u nasady rośliny. Wycinaj najbardziej porażone liście."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Ślimaki zjadają młode rośliny, kwiaty i małe owoce. Chroń rośliny po wysadzeniu do gruntu albo wysiewaj je w domu, żeby trafiały na grządkę większe."
+        },
+        {
+          "name": "Owoce gniją albo się nie zawiązują",
+          "fix": "Przy chłodnym początku lata niewiele owadów przenosi pyłek, a małe owoce gniją od wierzchołka. Mija to, gdy robi się cieplej. Możesz też zapylić kwiaty ręcznie kwiatem męskim."
+        }
+      ],
+      "source": "Uprawa cukinii: RHS. Ile roślin: Virginia Tech Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+    },
+    "pumpkin": {
+      "about": "Dynie dojrzewają jesienią i dobrze się przechowują przez sporą część zimy. Ich pędy płożą się bardzo daleko, więc daj im dużo miejsca. Jeśli chcesz mieć duże dynie, zostaw na każdej roślinie dwa lub trzy owoce. Jeśli marzy ci się olbrzym, zostaw tylko jeden.",
+      "water": "Dynie potrzebują dużo wody, zwłaszcza gdy owoce zaczynają rosnąć. Podlewaj ziemię, a nie liście. Dobry sposób: wkop obok rośliny doniczkę i nalewaj do niej wodę, a ta trafi prosto do korzeni.",
+      "feed": "Dyniom przede wszystkim potrzebna jest żyzna gleba. W miejscu sadzenia wkop w glebę dużo kompostu albo dobrze przekompostowanego obornika, a większość roślin nie będzie już potrzebowała niczego więcej. Jeśli chcesz mieć bardzo duże owoce, od chwili, gdy zaczną nabierać masy, co 10–14 dni podawaj płynny nawóz bogaty w potas.",
+      "harvest": "Zostaw owoc na roślinie, aż całkowicie się wybarwi. Skórka powinna być twarda, a wciśnięty w nią paznokieć nie powinien zostawiać śladu. Zetnij dynię przed pierwszym przymrozkiem, zostawiając co najmniej 10 cm szypułki. Potem połóż ją na tydzień do 10 dni na słońcu, żeby skórka stwardniała.",
+      "keeps": "Dynie ze stwardniałą skórką przechowuj w przewiewnym miejscu w temperaturze 10–15 °C, tak żeby się nie stykały. Wytrzymują co najmniej trzy miesiące, a w dobrych warunkach nawet sześć. Owoce, które złapał mróz, nie nadają się do przechowywania.",
+      "problems": [
+        {
+          "name": "Gnicie owoców",
+          "fix": "Owoc gnije, jeśli leży na mokrej ziemi albo został ucięty ze zbyt krótką szypułką. Podłóż pod każdy owoc płytkę, cegłę albo kawałek deski. Nigdy nie noś dyni za szypułkę."
+        },
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Liście pokrywa biały, mączysty nalot, tym silniejszy, im bardziej rośliny są przesuszone. Podlewaj regularnie i zostawiaj odstępy między roślinami, żeby powietrze mogło krążyć."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Zjadają młode rośliny i kwiaty. Chroń rośliny po wysadzeniu do gruntu, zwłaszcza przy wilgotnej pogodzie."
+        }
+      ],
+      "source": "Uprawa i przechowywanie dyni: RHS. Dojrzałość: University of Minnesota Extension. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension."
+    },
+    "winter_squash": {
+      "about": "Butternut, dynia żołędziowa czy hokkaido to wszystko dynie zimowe. Mają twardą skórkę i przechowują się przez całą zimę. Odmiany płożące rozrastają się bardzo szeroko. Mniejsze możesz poprowadzić po solidnej podporze. Zostaw owoce na roślinie, aż w pełni dojrzeją, bo niedojrzała dynia nie przetrwa przechowywania.",
+      "water": "Dynia zimowa potrzebuje dużo wody. Kiedy owoce rosną, podlewaj obficie, na ziemię, a nie po liściach. Ściółka wokół roślin zatrzymuje wilgoć w glebie.",
+      "feed": "Potrzebuje żyznej gleby. W miejscu sadzenia wkop w glebę dużo kompostu albo dobrze przekompostowanego obornika. Na słabej glebie, gdy owoce zaczną nabierać masy, co 10–14 dni podawaj płynny nawóz bogaty w potas.",
+      "harvest": "Dynia jest gotowa do zbioru, gdy skórka jest twarda i matowa, paznokieć nie zostawia na niej śladu, a szypułka zdążyła stwardnieć. Zetnij ją przed pierwszym przymrozkiem, z długim kawałkiem szypułki. Potem zostaw ją na słońcu na około 10 dni, żeby skórka stwardniała.",
+      "keeps": "Dynie ze stwardniałą skórką przechowuj w suchym, przewiewnym miejscu w temperaturze 10–15 °C. Zależnie od odmiany wytrzymują od jednego do sześciu miesięcy. Często je przeglądaj, a te, które zaczynają mięknąć, zużyj od razu.",
+      "problems": [
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Na liściach pojawia się biały, mączysty nalot, tym silniejszy, im bardziej rośliny są przesuszone. Podlewaj regularnie i zostawiaj odstępy między roślinami, żeby powietrze mogło krążyć."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Zjadają młode rośliny i kwiaty. Chroń rośliny po wysadzeniu do gruntu, zwłaszcza przy wilgotnej pogodzie."
+        },
+        {
+          "name": "Zasychanie zawiązków",
+          "fix": "W chłodne dni kwiaty odwiedza niewiele owadów, więc małe zawiązki owoców zasychają albo gniją. Możesz zapylać kwiaty ręcznie: przenieś pyłek z kwiatu męskiego do wnętrza kwiatu żeńskiego. Kwiat żeński poznasz po małym zawiązku owocu u jego nasady."
+        }
+      ],
+      "source": "Uprawa dyni: RHS. Dojrzałość i przechowywanie: University of Minnesota Extension i RHS. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension."
+    },
+    "green_beans": {
+      "about": "Fasolkę szparagową zbieraj młodą, póki strąki są delikatne. Odmiany karłowe dorastają do około 45 cm i nadają się do donic. Odmiany tyczne potrzebują wysokich tyczek, ale dłużej dają plon. Fasolka ginie od przymrozku, a w zimnej, mokrej glebie gnije, więc wysiewaj ją dopiero do ciepłej ziemi.",
+      "water": "Fasolka potrzebuje umiarkowanego podlewania. Podlewaj ją w suche dni, a już szczególnie wtedy, gdy kwitnie i zawiązuje strąki. W suchej ziemi kwiaty opadają. Fasolkę w donicach trzeba podlewać często.",
+      "feed": "Fasolka ma małe wymagania pokarmowe. W gruncie w ogóle nie trzeba jej nawozić, a nadmiar azotu da ci liście zamiast strąków. W donicy od pierwszych kwiatów podlewaj ją co dwa tygodnie płynnym nawozem bogatym w potas.",
+      "harvest": "Zrywaj strąki o długości 15–20 cm, kiedy łamią się z trzaskiem, a ziarna nie zaczęły się jeszcze w nich odznaczać. Zbieraj co kilka dni. Im więcej zrywasz, tym więcej pojawia się nowych strąków.",
+      "keeps": "Strąki wytrzymują kilka dni w woreczku w lodówce. Na zimę zblanszuj je i zamroź.",
+      "problems": [
+        {
+          "name": "Ślimaki",
+          "fix": "Siewki potrafią zniknąć w jedną noc. Wyhoduj rozsadę w doniczkach i wysadź ją do gruntu, gdy się wzmocni. W wilgotne wieczory sprawdzaj, czy nie ma ślimaków."
+        },
+        {
+          "name": "Czarna mszyca",
+          "fix": "Małe czarne mszyce obsiadają wierzchołki pędów. Rozgniataj je albo zmywaj silnym strumieniem wody."
+        },
+        {
+          "name": "Opadanie kwiatów",
+          "fix": "Przy upalnej, suchej albo wietrznej pogodzie kwiaty opadają, nie zawiązując strąków. Utrzymuj glebę wilgotną, zwłaszcza w czasie kwitnienia."
+        }
+      ],
+      "source": "Uprawa fasoli: RHS i Virginia Tech Extension. Ile roślin: Kansas State i Texas A&M Extension. pH: Virginia Tech i Penn State Extension."
+    },
+    "sweetcorn": {
+      "about": "Sadź kukurydzę cukrową w zwartym bloku z kilku krótkich rzędów, a nie w jednym długim rzędzie. Pyłek przenosi wiatr i tylko w bloku kolby dobrze wypełniają się ziarnem. Odmiany supersłodkie trzymaj z dala od innej kukurydzy cukrowej, bo inaczej ziarno zrobi się mączyste.",
+      "water": "Wystarczy umiarkowane podlewanie. Podlewaj młode rośliny, aż się przyjmą, a potem w czasie suszy. Woda jest najważniejsza wtedy, gdy na szczytach roślin pojawiają się wiechy i gdy kolby nabierają masy.",
+      "feed": "Kukurydza cukrowa potrzebuje żyznej gleby, więc uprawiaj ją w ziemi dobrze nawiezionej kompostem albo obornikiem. Nawóz azotowy podany, gdy rośliny sięgają mniej więcej do kolan, zwiększy plon.",
+      "harvest": "Gdy jedwabiste włoski na końcu kolb zbrązowieją, sprawdź kolby. Odchyl trochę liści okrywowych i naciśnij ziarno paznokciem. Gęsty, mleczny sok oznacza, że kolba jest gotowa, a wodnisty, że trzeba jeszcze poczekać. Odłam kolbę skręcającym ruchem i szybko ją zjedz, bo cukier zamienia się w skrobię.",
+      "keeps": "Trzymaj kolby w lodówce i zjedz je w ciągu 2 dni. Odmiany supersłodkie wytrzymują około tygodnia. Te, których nie zdążysz zjeść, zamroź.",
+      "problems": [
+        {
+          "name": "Szczerbate kolby",
+          "fix": "Na kolbach są puste miejsca, w których nie wykształciły się ziarna, bo dotarło do nich za mało pyłku. Sadź kukurydzę w bloku. W bezwietrzny dzień postukaj w wiechy na szczytach roślin, żeby strząsnąć pyłek w dół."
+        },
+        {
+          "name": "Ptaki i myszy",
+          "fix": "Ptaki, myszy i wiewiórki zjadają nasiona i dojrzewające kolby. Wysiewaj nasiona w domu albo przykryj grządkę siatką. Gdy pojawią się kolby, osłoń je."
+        },
+        {
+          "name": "Głownia guzowata",
+          "fix": "Na kolbach i łodygach wyrastają duże szarobiałe narośla, które potem pękają, uwalniając czarny pył. Wycinaj je, zanim pękną, i wyrzucaj. W przyszłym roku uprawiaj kukurydzę w innym miejscu."
+        }
+      ],
+      "source": "Uprawa kukurydzy cukrowej: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+    },
+    "strawberry": {
+      "about": "Truskawki to rośliny wieloletnie, które co roku odrastają. Odmiany jednokrotnie owocujące dają owoce na początku lata. Odmiany powtarzające owocują od lata aż do jesieni. Grządka dobrze plonuje przez trzy lub cztery lata. Potem załóż nową w innym miejscu, żeby uniknąć chorób glebowych. Weź do tego ukorzenione rozłogi, czyli młode roślinki wypuszczane przez stare krzaki.",
+      "water": "Truskawki potrzebują umiarkowanego podlewania. W czasie suszy podlewaj je regularnie. Donice i wiszące kosze szybko wysychają, więc podlewaj je często. Podlewaj glebę rano, tak żeby owoce i serce każdej rośliny pozostały suche.",
+      "feed": "Mają średnie wymagania pokarmowe. W gruncie zwykle wystarczy im co wiosnę ściółka z kompostu. W donicach co dwa tygodnie podawaj uniwersalny nawóz w płynie. Gdy pojawią się pąki kwiatowe, przejdź na nawóz bogaty w potas.",
+      "harvest": "Zrywaj owoce, gdy są czerwone na całej powierzchni, w najcieplejszej porze dnia. Po zerwaniu już nie dojrzewają. Kiedy zawiązują się owoce, rozłóż pod roślinami słomę, dzięki której owoce pozostaną czyste. Jesienią usuń słomę.",
+      "keeps": "Najlepsze są w dniu zbioru. Trzymaj je w lodówce i myj tuż przed jedzeniem. Mrożone truskawki tracą kształt, więc używaj ich do koktajli i deserów.",
+      "problems": [
+        {
+          "name": "Szara pleśń",
+          "fix": "W deszczową pogodę owoce gniją i pokrywają się szarym, puszystym nalotem. Podlewaj rano, nie chlapiąc, i trzymaj owoce na słomie. Zgniłe owoce od razu usuwaj."
+        },
+        {
+          "name": "Ptaki",
+          "fix": "Ptaki wyjadają dojrzewające owoce. Zanim owoce zaczną się wybarwiać, przykryj rośliny siatką rozpiętą na stelażu. Dobrze ją naciągnij i solidnie przymocuj przy ziemi."
+        },
+        {
+          "name": "Opuchlak truskawkowiec",
+          "fix": "W donicach rośliny więdną i zamierają, bo korzenie zjadają białe larwy wygięte w kształt litery C. Późnym latem podlej podłoże preparatem biologicznym. Zawiera on maleńkie robaki zwane nicieniami."
+        }
+      ],
+      "source": "Uprawa truskawek: RHS. Wielkość donicy: Iowa State University Extension. pH: Cornell Cooperative Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+    },
+    "melon": {
+      "about": "Melony dojrzewają późnym latem i potrzebują prawdziwego ciepła. Tam, gdzie lata są chłodne, uprawiaj je w szklarni, tunelu foliowym albo inspekcie. Żeby owoce na pewno dojrzały, zostaw na każdej roślinie najwyżej cztery w gruncie i od czterech do sześciu pod osłonami. Pozostałe usuń, gdy mają około 2,5 cm średnicy.",
+      "water": "Melony potrzebują umiarkowanego podlewania. Utrzymuj glebę równomiernie wilgotną, ale nie rozmokłą, i podlewaj rano u nasady roślin. Gdy późnym latem owoce zaczną dojrzewać, podlewaj mniej.",
+      "feed": "Melony mają średnie wymagania pokarmowe. W donicy na początku lata co 10–14 dni podawaj uniwersalny nawóz w płynie. Gdy owoce osiągną wielkość orzecha włoskiego, przejdź na nawóz bogaty w potas. Kiedy zaczną dojrzewać, przestań nawozić.",
+      "harvest": "Dojrzały melon słodko pachnie, a szypułka zaczyna pękać w miejscu, w którym łączy się z owocem. Koniec naprzeciw szypułki lekko ugina się pod naciskiem. Kantalupy odchodzą wtedy od szypułki przy lekkim popchnięciu.",
+      "keeps": "Dojrzały melon wytrzyma kilka dni w temperaturze pokojowej. Po przekrojeniu przykryj go i trzymaj w lodówce.",
+      "problems": [
+        {
+          "name": "Owoce się nie zawiązują",
+          "fix": "Pod osłonami do kwiatów dociera niewiele owadów. W ciepłe dni otwieraj wietrzniki i drzwi. Zapylaj ręcznie małym pędzelkiem, przenosząc pyłek z kwiatów męskich na żeńskie, które poznasz po maleńkim zawiązku owocu u nasady kwiatu."
+        },
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Liście pokrywa biały, mączysty nalot, tym silniejszy, im bardziej rośliny są przesuszone. Podlewaj regularnie i nie mocz liści."
+        },
+        {
+          "name": "Przędziorki",
+          "fix": "W suchym powietrzu pod osłonami na liściach pojawiają się drobne, jasne kropki i cienka pajęczynka. W upały zraszaj podłogę szklarni i spryskuj rośliny wodą."
+        }
+      ],
+      "source": "Uprawa melonów: RHS. Dojrzałość: University of Minnesota Extension. Ile roślin: Virginia Tech i Kansas State Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+    },
+    "watermelon": {
+      "about": "Arbuzy potrzebują długiego, gorącego lata. W chłodniejszym rejonie wybierz małą, wczesną odmianę i uprawiaj ją pod osłonami. W przeciwieństwie do melonów po zerwaniu już nie dojrzewają. Dlatego dojrzałość musisz ocenić, póki owoc jest jeszcze na roślinie.",
+      "water": "Arbuzy potrzebują umiarkowanego podlewania. Kiedy pędy rosną, a owoce nabierają masy, podlewaj obficie i regularnie. Podlewaj rano i kieruj wodę na ziemię. Gdy owoce są już prawie pełnej wielkości, podlewaj mniej.",
+      "feed": "Arbuzy mają średnie wymagania pokarmowe. Przed sadzeniem wymieszaj glebę z kompostem. Nadmiar azotu da ci liście zamiast owoców. Jeśli już nawozisz, to od zawiązania owoców używaj nawozu bogatego w potas.",
+      "harvest": "Szukaj trzech oznak dojrzałości. Skręcony wąs najbliżej owocu jest brązowy i suchy. Plama w miejscu, w którym owoc leży na ziemi, zmienia kolor z białego na kremowożółty. Skórka z błyszczącej robi się matowa. Gdy widzisz wszystkie trzy, odetnij owoc nożem.",
+      "keeps": "Cały arbuz wytrzyma 2–3 tygodnie w chłodnym miejscu, w temperaturze 10–15 °C. Trzymaj go z dala od jabłek, bananów i pomidorów. Po przekrojeniu przykryj go i trzymaj w lodówce.",
+      "problems": [
+        {
+          "name": "Zerwany za wcześnie",
+          "fix": "Arbuz zerwany za wcześnie pozostaje blady i mdły, bo poza rośliną już nie dojrzeje. Poczekaj, aż zobaczysz naraz suchy wąs, żółtą plamę od spodu i matową skórkę."
+        },
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Na liściach pojawia się biały, mączysty nalot, tym silniejszy, im bardziej rośliny są przesuszone. Regularnie podlewaj ziemię i nie mocz liści."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Zjadają młode rośliny. Chroń je po wysadzeniu do gruntu, zwłaszcza przy wilgotnej pogodzie."
+        }
+      ],
+      "source": "Uprawa arbuzów: RHS. Dojrzałość i przechowywanie: University of Minnesota Extension. Ile roślin: Virginia Tech i Kansas State Extension. pH: University of Maryland Extension."
+    },
+    "basil": {
+      "about": "Bazylia żyje jedno lato i nie znosi zimna. Pachnące liście daje od początku lata aż do pierwszych zimnych nocy. Uszczykuj wierzchołki pędów, a roślina będzie krzaczasta i gęsto ulistniona. Dobrze rośnie w donicy, w ciepłym, słonecznym miejscu osłoniętym od wiatru.",
+      "water": "Bazylia potrzebuje umiarkowanego podlewania. Utrzymuj glebę równomiernie wilgotną. Podlewaj rano, u nasady rośliny, a nie po liściach. Nie znosi, gdy jej korzenie są mokre przez noc. W upały bazylię w donicy czasem trzeba podlewać codziennie.",
+      "feed": "Ma bardzo małe wymagania pokarmowe. W gruncie w ogóle jej nie nawoź. W donicy latem co kilka tygodni podawaj wieloskładnikowy nawóz w płynie. Nie używaj nawozu do pomidorów, bo pobudza bazylię do kwitnienia.",
+      "harvest": "Zrywaj wierzchołki pędów tuż nad parą liści, po kilka z każdej rośliny. W tym miejscu wyrosną nowe pędy boczne. Pąki kwiatowe uszczykuj, gdy tylko się pojawią, żeby liście pozostały delikatne.",
+      "keeps": "W lodówce bazylia czernieje. Zamiast tego wstaw łodyżki do szklanki z wodą i trzymaj w temperaturze pokojowej, a wytrzyma kilka dni. Na dłużej zamroź posiekane liście w oleju albo zrób pesto.",
+      "problems": [
+        {
+          "name": "Mączniak rzekomy",
+          "fix": "Liście żółkną między nerwami, a od spodu pokrywa je szarofioletowy nalot, głównie przy wilgotnej pogodzie. Podlewaj glebę rano i zostawiaj roślinom miejsce. Porażone rośliny wyrywaj."
+        },
+        {
+          "name": "Uszkodzenia przez chłód",
+          "fix": "Po zimnych nocach liście czernieją i robią się wiotkie. Trzymaj bazylię w domu, dopóki noce nie będą stale ciepłe. Gdy jesienią zrobi się chłodniej, wnieś donice do środka albo okryj rośliny."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Potrafią w jedną noc zjeść młode rośliny. Uprawiaj bazylię w donicach, a po zmroku sprawdzaj rośliny i zbieraj ślimaki."
+        }
+      ],
+      "source": "Uprawa bazylii: RHS. pH: Clemson i University of Connecticut Extension."
+    },
+    "parsley": {
+      "about": "Pietruszka naciowa, kędzierzawa czy gładka, żyje dwa lata, ale uprawiasz ją tylko przez jeden rok. W drugim roku kwitnie, a jej liście tracą jakość, więc co roku wysiewaj świeże nasiona. Nasiona kiełkują powoli. W gruncie na wschody możesz czekać nawet sześć tygodni, więc oznacz rząd i pilnuj, żeby ziemia w nim nie przeschła.",
+      "water": "Potrzebuje umiarkowanego podlewania. Utrzymuj glebę wilgotną, ale nigdy rozmokłą, zwłaszcza póki siewki są małe oraz w czasie upałów i suszy. Donice szybko wysychają. W letnie upały przestaw je w lekki cień.",
+      "feed": "Pietruszka ma małe wymagania pokarmowe. W gruncie nie trzeba jej nawozić. W donicy w okresie wzrostu co kilka tygodni podawaj wieloskładnikowy nawóz w płynie.",
+      "harvest": "Ścinaj u nasady po kilka zewnętrznych łodyżek, a środek zostaw, żeby dalej rósł. Jeśli zbierasz regularnie, nowe liście pojawiają się od późnej wiosny do jesieni.",
+      "keeps": "Pęczek wstawiony do wody w lodówce wytrzyma kilka dni. Posiekane liście dobrze się mrożą w foremkach do lodu. Zachowują więcej smaku niż suszona pietruszka.",
+      "problems": [
+        {
+          "name": "Połyśnica marchwianka",
+          "fix": "Rośliny czerwienieją, więdną i przestają rosnąć, bo małe larwy drążą korytarze w korzeniach. Od dnia siewu przykryj grządkę gęstą siatką przeciw owadom."
+        },
+        {
+          "name": "Liściolubka selerowa",
+          "fix": "Na liściach widać jasnobrązowe plamy przypominające pęcherze, w których żerują maleńkie larwy. Zerwij te liście i wyrzuć je do śmieci. Roślina wypuści nowe."
+        },
+        {
+          "name": "Powolne wschody",
+          "fix": "Całymi tygodniami nic nie widać i wiele osób przez pomyłkę przekopuje rząd. Przed siewem namocz nasiona przez noc. Utrzymuj glebę wilgotną i daj nasionom nawet sześć tygodni."
+        }
+      ],
+      "source": "Uprawa pietruszki: RHS. pH: Cornell i University of Maryland Extension."
+    },
+    "coriander": {
+      "about": "Natka kolendry szybko nadaje się do zbioru, a nasiona dojrzewają później. W upale albo w suchej glebie rośliny szybko wybijają w pędy i zakwitają. Dlatego od wiosny wysiewaj kolendrę po trochu mniej więcej co miesiąc, zamiast robić jeden duży siew. Dobrze rośnie w donicy.",
+      "water": "Potrzebuje umiarkowanego podlewania. W czasie suszy utrzymuj glebę wilgotną, bo przesuszone korzenie sprawiają, że kolendra zakwita przedwcześnie. W ciepłe dni sprawdzaj donice codziennie.",
+      "feed": "Kolendra ma bardzo małe wymagania pokarmowe. Szybko rośnie, więc wystarczy jej zwykła ziemia ogrodowa albo świeże podłoże, bez żadnego nawożenia.",
+      "harvest": "Zacznij ścinać liście, gdy rośliny mają 10–15 cm wysokości. Z każdej rośliny bierz po kilka, a potem daj im około dwóch tygodni na odrośnięcie. Jeśli chcesz mieć nasiona, pozwól części roślin zakwitnąć. Zetnij łodygi, gdy nasiona zbrązowieją, i dosusz je w papierowej torbie.",
+      "keeps": "Świeży pęczek wytrzyma w lodówce kilka dni. Suszone nasiona możesz przechowywać miesiącami w szczelnie zamkniętym słoiku.",
+      "problems": [
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Przy upalnej, suchej pogodzie albo po przesadzeniu rośliny wypuszczają pęd kwiatostanowy i przestają wytwarzać liście. Wysiewaj nasiona od razu na miejsce stałe, tam gdzie w południe jest cień. Podlewaj w czasie suszy i wybieraj odmiany odporne na wybijanie w pędy."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Przy wilgotnej pogodzie zjadają siewki. Wychodź po zmroku i zbieraj ślimaki."
+        },
+        {
+          "name": "Mszyce",
+          "fix": "Małe zielone albo czarne owady obsiadają wierzchołki pędów i osłabiają roślinę. Zetrzyj je palcami albo zmyj wodą. Nie przeszkadzaj biedronkom, bo zjadają mszyce."
+        }
+      ],
+      "source": "Uprawa kolendry: RHS. pH: University of Connecticut Extension. Wielkość donicy: Oregon State Extension."
+    },
+    "dill": {
+      "about": "Koper daje pierzaste liście, a później nasiona. Ma jeden długi korzeń palowy i nie znosi przesadzania. Dlatego wysiewaj go od razu na miejsce stałe, po trochu co kilka tygodni, od połowy wiosny do połowy lata. Tak jak kolendra, w upalną, suchą pogodę wybija w pędy, czyli zakwita za wcześnie.",
+      "water": "Koprowi wystarczy umiarkowane podlewanie. Podlewaj go w czasie suszy, bo w suchej glebie wcześnie zakwita i przestaje wytwarzać liście. W ciepłe dni donice szybko wysychają.",
+      "feed": "Ma małe wymagania pokarmowe. W ziemi ogrodowej albo w świeżym podłożu w ogóle nie trzeba go nawozić.",
+      "harvest": "Liście możesz zacząć zbierać mniej więcej sześć tygodni po siewie. Zrywaj po kilka naraz i zostaw co najmniej jedną trzecią rośliny. Jeśli chcesz mieć nasiona, późnym latem zetnij baldachy, gdy są już suche i brązowe. Powieś je do góry nogami w papierowej torbie.",
+      "keeps": "Świeże liście szybko więdną i słabo się przechowują, nawet w lodówce. Zużyj je szybko albo ususz. Suszone liście i nasiona przechowuj w szczelnie zamkniętym słoiku.",
+      "problems": [
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "Przy upalnej, suchej pogodzie rośliny wcześnie zakwitają i przestają wytwarzać liście. Podlewaj w czasie suszy i co kilka tygodni wysiewaj ponownie. Jeśli zależy ci tylko na liściach, wycinaj pędy kwiatostanowe."
+        },
+        {
+          "name": "Mszyce",
+          "fix": "Małe zielone albo czarne owady obsiadają miękkie pędy i liście. Zetrzyj je albo zmyj. Biedronki zostaw w spokoju, zjedzą te, które przeoczysz."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Przy wilgotnej pogodzie zjadają delikatne siewki. Sprawdzaj grządkę po zmroku i zbieraj ślimaki."
+        }
+      ],
+      "source": "Uprawa kopru: RHS. pH: University of Connecticut Extension."
+    },
+    "chervil": {
+      "about": "Trybula to małe, delikatne zioło o łagodnym, anyżowym smaku. Lubi chłodną pogodę i lekki cień. W ostrym słońcu zakwita za wcześnie, więc najlepiej udaje się wiosną i jesienią. Wysiewaj ją po trochu co kilka tygodni, a stale będziesz mieć świeże listki.",
+      "water": "Trybula potrzebuje umiarkowanego podlewania. Utrzymuj glebę równomiernie wilgotną, ale nie rozmokłą, bo w suchej glebie trybula wcześnie zakwita. W ciepłe dni rośliny w donicach trzeba podlewać częściej.",
+      "feed": "Ma bardzo małe wymagania pokarmowe. Wystarczy jej ziemia ogrodowa albo świeże podłoże, więc jej nie nawoź.",
+      "harvest": "Liście są gotowe mniej więcej osiem tygodni po siewie, gdy rośliny mają 10 cm wysokości. Zrywaj po kilka młodych listków z każdej rośliny. Możesz też ściąć całe pędy na wysokości 5 cm i pozwolić im odrosnąć.",
+      "keeps": "Trybuli używaj na świeżo. Więdnie w ciągu jednego, dwóch dni, a po wysuszeniu traci większość smaku.",
+      "problems": [
+        {
+          "name": "Wybijanie w pędy",
+          "fix": "W ostrym słońcu i suchej glebie rośliny wcześnie zakwitają, a liście tracą smak. Uprawiaj trybulę w lekkim cieniu, regularnie podlewaj i co kilka tygodni wysiewaj ponownie."
+        },
+        {
+          "name": "Mszyce",
+          "fix": "Małe zielone owady obsiadają miękkie liście i pędy. Zetrzyj je albo zmyj, a resztą zajmą się biedronki."
+        }
+      ],
+      "source": "Uprawa trybuli: RHS. pH: University of Connecticut Extension."
+    },
+    "chives": {
+      "about": "Liście mają łagodny cebulowy smak, a fioletowe kwiaty też są jadalne. Kępa odrasta każdej wiosny. Co trzy lub cztery lata wykop ją, rozdziel na mniejsze kępki i posadź je z powrotem, żeby szczypiorek pozostał silny.",
+      "water": "Szczypiorek potrzebuje umiarkowanego podlewania. Pierwszego lata podlewaj go w czasie suszy. Później szczypiorek w gruncie radzi sobie sam. W donicy utrzymuj podłoże równomiernie wilgotne.",
+      "feed": "Ma małe wymagania pokarmowe. W gruncie wystarczy trochę kompostu przy sadzeniu. W donicy latem od czasu do czasu podaj mu uniwersalny nawóz w płynie, a będzie wypuszczał nowe liście.",
+      "harvest": "Ścinaj liście tuż nad nasadą, kiedy tylko ich potrzebujesz. Im częściej tniesz, tym więcej zbierasz. Po kwitnieniu zetnij całą kępę na wysokość około 5 cm, a wypuści mnóstwo świeżych liści.",
+      "keeps": "Ścięty szczypiorek więdnie w ciągu kilku dni. Jeśli chcesz mieć go zimą, posiekaj go i zamroź w woreczku albo w foremce do lodu.",
+      "problems": [
+        {
+          "name": "Rdza",
+          "fix": "Na liściach pojawiają się wypukłe pomarańczowe plamki. Zetnij całą kępę nisko przy ziemi i wyrzuć liście do śmieci. Nowe liście zwykle odrastają już zdrowe."
+        },
+        {
+          "name": "Mszyce",
+          "fix": "Małe zielone mszyce obsiadają liście i pędy kwiatostanowe. Zetrzyj je albo zmyj silnym strumieniem wody."
+        }
+      ],
+      "source": "Uprawa szczypiorku: RHS. pH: University of Minnesota Extension."
+    },
+    "thyme": {
+      "about": "Tymianek jest zielony przez cały rok, więc możesz go zrywać świeżego o każdej porze roku albo suszyć. To niewielka krzewinka, która potrzebuje słońca i gleby, z której woda szybko odpływa. Częściej niż mróz zabija go zimą mokra ziemia. Po kilku latach rośliny drewnieją. Zastąp je wtedy nowymi, wyhodowanymi z sadzonek.",
+      "water": "Tymianek dobrze znosi suszę. Świeżo posadzone rośliny podlewaj w suche dni, dopóki się nie przyjmą. Potem rośliny w gruncie rzadko potrzebują wody. W donicy podlewaj w upalne, suche dni i pozwól podłożu trochę przeschnąć między podlewaniami.",
+      "feed": "Ma bardzo małe wymagania pokarmowe. Tymianek najlepiej rośnie w ubogiej glebie, więc w gruncie go nie nawoź. Na żyznej glebie wyrasta miękki i mniej aromatyczny. Roślinę, która rośnie w tej samej donicy dłużej niż rok, możesz późną wiosną lekko posypać nawozem uniwersalnym.",
+      "harvest": "Ścinaj gałązki, kiedy tylko ich potrzebujesz. Najlepszy smak mają miękkie, młode przyrosty z późnej wiosny i lata. Częste cięcie sprawia, że roślina pozostaje zwarta. Po kwitnieniu lekko ją przytnij, ale nie tnij aż do nagiego, zdrewniałego pędu.",
+      "keeps": "Świeże gałązki wytrzymają kilka dni w woreczku w lodówce. Żeby ususzyć tymianek, powieś pęczki na kilka tygodni w ciepłym, ciemnym i przewiewnym miejscu. Potem przechowuj listki w szczelnie zamkniętym słoiku.",
+      "problems": [
+        {
+          "name": "Zgnilizna korzeni",
+          "fix": "Roślina więdnie i brązowieje od dołu, choć ziemia jest mokra. Uprawiaj tymianek w glebie, z której woda szybko odpływa, na podwyższonej grządce albo w donicy z domieszką grubego żwirku. Nigdy nie zostawiaj donicy stojącej w wodzie."
+        },
+        {
+          "name": "Łysiejąca, zdrewniała roślina",
+          "fix": "Po kilku latach środek rośliny łysieje i drewnieje. Co roku po kwitnieniu lekko ją przycinaj. Stare rośliny zastępuj nowymi z sadzonek pobranych późną wiosną."
+        },
+        {
+          "name": "Złotka rozmarynowa",
+          "fix": "Małe chrząszcze w metaliczne zielone i fioletowe paski zjadają liście od późnego lata do wiosny. Liście objadają też ich szare larwy. Zbieraj je ręcznie albo strząsaj z rośliny na rozłożoną kartkę papieru."
+        }
+      ],
+      "source": "Uprawa tymianku: RHS. pH: laboratorium badania gleby University of Connecticut."
+    },
+    "rosemary": {
+      "about": "Rozmaryn możesz zbierać przez cały rok, bo ten krzew nie traci liści o żadnej porze roku. Daj mu pełne słońce i glebę, z której woda szybko odpływa. Mokra, ciężka ziemia zabija go szybciej niż mróz. W zimnych rejonach sadź go przy nasłonecznionym murze albo uprawiaj w donicy, którą możesz przenieść w osłonięte miejsce.",
+      "water": "Rozmaryn dobrze znosi suszę. W pierwszym roku podlewaj go, gdy jest sucho. Potem rośliny w gruncie rzadko potrzebują wody. Rozmaryn w donicy trzeba podlewać w upały, ale nigdy nie dopuszczaj do zalania podłoża.",
+      "feed": "Ma bardzo małe wymagania pokarmowe. Roślin w gruncie w ogóle nie trzeba nawozić. Jeśli roślina rośnie w tej samej donicy dłużej niż rok, późną wiosną albo wczesnym latem daj jej trochę granulowanego nawozu uniwersalnego.",
+      "harvest": "Ścinaj pędy, kiedy tylko ich potrzebujesz, przez cały rok. Najsmaczniejsze są miękkie, młode przyrosty z późnej wiosny i lata. Po kwitnieniu przytnij roślinę, żeby była krzaczasta. Nie tnij aż do starego, nagiego drewna, bo rzadko wypuszcza nowe pędy.",
+      "keeps": "Świeże gałązki wytrzymają w lodówce kilka dni. Żeby je ususzyć, powieś je w ciepłym, ciemnym i przewiewnym miejscu. Potem oberwij listki i przechowuj je w szczelnie zamkniętym słoiku.",
+      "problems": [
+        {
+          "name": "Złotka rozmarynowa",
+          "fix": "Od późnego lata do wiosny liście zjadają małe chrząszcze w metaliczne zielone i fioletowe paski, a także ich szare larwy. Zbieraj je ręcznie albo strząsaj z rośliny na rozłożoną kartkę papieru."
+        },
+        {
+          "name": "Uszkodzenia od mrozu i wilgoci",
+          "fix": "Po silnym mrozie, zimnym wietrze albo mokrej zimie pędy brązowieją i zamierają. W czasie dużych mrozów okryj roślinę agrowłókniną, a donice przenieś w osłonięte miejsce. Wiosną wytnij martwe pędy."
+        },
+        {
+          "name": "Pienik ślinianka",
+          "fix": "Późną wiosną na pędach pojawiają się kłębki białej piany. W każdym ukrywa się mały owad, który wysysa soki. Szkody są niewielkie, więc po prostu zetrzyj pianę albo spłucz ją wodą."
+        }
+      ],
+      "source": "Uprawa rozmarynu: RHS. pH: Texas A&M AgriLife Extension."
+    },
+    "oregano": {
+      "about": "Oregano możesz używać na świeżo albo po wysuszeniu. Z czasem się rozrasta i co roku odrasta. Zimą większość nadziemnej części zamiera, a wiosną wyrastają nowe pędy. Najwięcej aromatu ma w pełnym słońcu i w ubogiej glebie, z której woda szybko odpływa. Najlepiej zbierać je tuż przed otwarciem kwiatów.",
+      "water": "Gdy już się przyjmie, oregano dobrze znosi suszę. Świeżo posadzone rośliny podlewaj, gdy jest sucho. Rośliny, które już się przyjęły, w gruncie nie potrzebują dodatkowej wody. W donicy podlewaj je w upalne, suche dni, ale nie dopuszczaj, żeby podłoże długo było rozmokłe.",
+      "feed": "Oregano ma bardzo małe wymagania pokarmowe. Roślin w gruncie nie trzeba nawozić. Roślinę, która rośnie w tej samej donicy dłużej niż rok, możesz późną wiosną albo wczesnym latem posypać odrobiną granulowanego nawozu uniwersalnego.",
+      "harvest": "Od późnej wiosny do jesieni zrywaj pędy i obrywaj z nich listki. Smak jest najlepszy przed otwarciem kwiatów. Po kwitnieniu przytnij roślinę, a wypuści nową porcję liści. Pod koniec zimy usuń stare łodygi.",
+      "keeps": "Dobrze się suszy. Powieś gałązki na kilka tygodni w ciemnym, przewiewnym miejscu. Potem oberwij listki i przechowuj je w szczelnie zamkniętym słoiku.",
+      "problems": [
+        {
+          "name": "Rdza mięty",
+          "fix": "Pod liśćmi pojawiają się pomarańczowe albo brązowe, pyliste plamki, a wiosną pędy wyrastają poskręcane. Zetnij porażone łodygi przy samej ziemi. Wyrzuć je do śmieci, nie na kompost."
+        },
+        {
+          "name": "Skoczki",
+          "fix": "Małe skaczące owady wysysają soki i zostawiają na liściach jasne, nieregularne plamy. Szkody są tylko estetyczne, więc możesz zostawić je w spokoju."
+        },
+        {
+          "name": "Płomienka złota",
+          "fix": "Latem małe gąsienice zjadają liście i spinają je przędzą. Szkody są zwykle niewielkie. Jeśli ci to przeszkadza, zbieraj gąsienice."
+        }
+      ],
+      "source": "Uprawa oregano: RHS. pH: laboratorium badania gleby University of Connecticut (majeranek) i NC State Extension."
+    },
+    "sage": {
+      "about": "Szałwia to krzewinka, która przez cały rok ma miękkie, szarozielone liście, więc możesz ją zbierać o każdej porze roku. Potrzebuje słońca i gleby, w której nigdy nie stoi woda. Po sześciu lub siedmiu latach rośliny drewnieją, rzedną i wyciągają się. Wtedy zastąp je nowymi, wyhodowanymi z sadzonek.",
+      "water": "Gdy szałwia się przyjmie, dobrze znosi suszę. W pierwszym roku podlewaj ją w suche dni. Potem rośliny w gruncie poradzą sobie nawet w suszy. W donicy utrzymuj podłoże lekko wilgotne, ale nie rozmokłe. Zimą przestaw donicę pod mur, w miejsce osłonięte od deszczu.",
+      "feed": "Ma bardzo małe wymagania pokarmowe. Roślin w gruncie w ogóle nie nawoź. Jeśli roślina rośnie w tej samej donicy dłużej niż rok, późną wiosną albo wczesnym latem posyp ją odrobiną granulowanego nawozu uniwersalnego.",
+      "harvest": "Zrywaj młode liście albo całe pędy, kiedy tylko ich potrzebujesz. Najsmaczniejsze są przyrosty z wiosny i lata. Częste zrywanie sprawia, że roślina pozostaje krzaczasta. Co roku w połowie lub pod koniec wiosny lekko ją przytnij.",
+      "keeps": "Żeby ususzyć szałwię, powieś gałązki w ciepłym, ciemnym i przewiewnym miejscu. Potem przechowuj liście w szczelnie zamkniętym słoiku. Możesz też posiekać liście i zamrozić je w foremce do lodu.",
+      "problems": [
+        {
+          "name": "Złotka rozmarynowa",
+          "fix": "Od późnego lata do wiosny liście zjadają małe chrząszcze w metaliczne zielone i fioletowe paski. Tak samo robią ich szare larwy. Zbieraj je ręcznie albo strząsaj z rośliny na rozłożoną kartkę papieru."
+        },
+        {
+          "name": "Skoczki",
+          "fix": "Jasne, nieregularne plamy na liściach to sprawka małych skaczących owadów, które wysysają soki. Szkody rzadko są poważne. Wystarczy zerwać najbardziej uszkodzone liście."
+        },
+        {
+          "name": "Zdrewniała, wyciągnięta roślina",
+          "fix": "Stare rośliny wypuszczają długie, nagie łodygi z nielicznymi liśćmi. Co wiosnę lekko je przycinaj. Co kilka lat późną wiosną pobierz sadzonki z miękkich, młodych pędów, żeby zastąpić nimi starą roślinę."
+        }
+      ],
+      "source": "Uprawa szałwii: RHS. pH: UC Master Gardeners, University of California."
+    },
+    "mint": {
+      "about": "Mięta szybko rośnie, żyje wiele lat i przydaje się do herbaty, napojów i w kuchni. Jej korzenie szybko rozchodzą się pod ziemią i opanowują całą grządkę. Dlatego uprawiaj ją w donicy albo wkop w ziemię donicę bez dna tak, żeby jej brzeg wystawał ponad glebę. Zimą zamiera, a wiosną odrasta.",
+      "water": "Mięta potrzebuje dużo wody. Utrzymuj glebę równomiernie wilgotną, bo w suchej donicy szybko więdnie. Latem często sprawdzaj donice, a w upały przestaw je w lekki cień.",
+      "feed": "Mięta ma średnie wymagania pokarmowe, ale głównie w donicach. W gruncie potrzebuje niewiele. Mięcie w donicy podaj wiosną nawóz w płynie, a potem podawaj go co 4–6 tygodni w okresie wzrostu.",
+      "harvest": "Od późnej wiosny do jesieni często zrywaj młode wierzchołki pędów. Regularne zrywanie sprawia, że roślina jest zwarta i pełna świeżych przyrostów. Kwitnące pędy przytnij, a pojawią się nowe liście.",
+      "keeps": "Świeże gałązki wytrzymają kilka dni w szklance z wodą albo w lodówce. Mrożenie lepiej zachowuje smak niż suszenie. Zamroź liście w kostkach lodu.",
+      "problems": [
+        {
+          "name": "Rdza mięty",
+          "fix": "Pod liśćmi pojawiają się pomarańczowe, pyliste plamki, a wiosną pędy wyrastają poskręcane i zgrubiałe. Zetnij porażone łodygi przy samej ziemi i wyrzuć je do śmieci. Jeśli choroba wraca co roku, zacznij od nowa ze zdrowymi roślinami w innym miejscu."
+        },
+        {
+          "name": "Rozrasta się wszędzie",
+          "fix": "Płożące się pędy wyskakują na całej grządce. Trzymaj miętę w donicy, której brzeg wystaje ponad glebę, żeby rozłogi nie mogły przez niego przerosnąć. Co kilka lat podziel roślinę na części i posadź je ponownie w donicy."
+        },
+        {
+          "name": "Złotka miętówka",
+          "fix": "Latem małe, błyszczące, niebieskozielone chrząszcze i ich larwy wygryzają dziury w liściach. Zbieraj je. Roślina zwykle odrasta."
+        }
+      ],
+      "source": "Uprawa mięty: RHS. pH: NSW Department of Primary Industries. Nawożenie w donicach: University of Arizona Extension."
+    },
+    "tulip": {
+      "about": "Duże, jaskrawe tulipany kwitną od połowy do końca wiosny. Cebule sadź późną jesienią, w przepuszczalnej glebie, w której nie stoi woda. Cebule posadzone późno rzadziej chorują na szarą pleśń tulipana, chorobę grzybową. Wiele tulipanów dobrze kwitnie tylko w pierwszym roku. Tam, gdzie zależy ci na nich najbardziej, co roku sadź nowe cebule.",
+      "water": "Tulipany potrzebują umiarkowanego podlewania. Gdy pędy wyjdą już z ziemi, cebule w gruncie trzeba podlać dopiero po dwóch, trzech tygodniach bez deszczu. Tulipany w donicach podlewaj od chwili pojawienia się liści, bo susza skraca kwitnienie. Jeśli zimą podłoże w donicy jest stale przemoczone, przestaw ją w miejsce osłonięte od deszczu.",
+      "feed": "Mają średnie wymagania pokarmowe. Od wczesnej wiosny co tydzień podlewaj tulipany w donicach płynnym nawozem bogatym w potas, na przykład nawozem do pomidorów, aż liście zżółkną.",
+      "harvest": "Do wazonu ścinaj je, gdy pąk jest już wybarwiony, ale jeszcze się nie otworzył. W ogrodzie obcinaj przekwitłe kwiaty tuż nad liśćmi. Liście zostaw, aż nabiorą słomkowego koloru. Jeśli chcesz zachować cebule, wykop je mniej więcej sześć tygodni po kwitnieniu. Wysusz je i do jesieni przechowuj w ciepłym, ciemnym i przewiewnym miejscu.",
+      "keeps": "Cięte tulipany stoją w wazonie kilka dni. Nadal rosną i wyginają się w stronę światła. Dolewaj do wazonu zimnej wody.",
+      "problems": [
+        {
+          "name": "Szara pleśń tulipana",
+          "fix": "Pojawiają się brązowe plamy, a liście i kwiaty skręcają się i zasychają, czasem pokryte szarą pleśnią. Wykop chore rośliny razem z cebulami i wyrzuć je do śmieci. Sadź późną jesienią i przez co najmniej trzy lata uprawiaj tulipany w innym miejscu."
+        },
+        {
+          "name": "Wiewiórki i myszy",
+          "fix": "Jesienią i zimą wykopują i zjadają cebule. Przykryj rabatę albo donicę siatką drucianą, dopóki nie wyrosną liście. Pomagają też żonkile posadzone między tulipanami, bo wiewiórki ich unikają."
+        },
+        {
+          "name": "Słabe kwitnienie albo jego brak",
+          "fix": "Od drugiego roku pojawiają się liście, ale kwiatów nie ma albo są tylko małe. Sadź cebule na głębokość co najmniej trzy razy większą niż ich wysokość, a tulipany w donicach nawoź, dopóki mają liście. Wyczerpane cebule zastępuj nowymi."
+        }
+      ],
+      "source": "Uprawa tulipanów: RHS. pH: laboratorium badania gleby University of Connecticut. Wielkość donicy: Purdue University Extension."
+    },
+    "daffodil": {
+      "about": "Żółte i białe żonkile kwitną od końca zimy do połowy wiosny. W słońcu albo w lekkim cieniu wracają przez wiele lat i powoli rozrastają się w kępy. Zapamiętaj jedno: po kwitnieniu pozwól, żeby liście same zaschły, bo to one odżywiają przyszłoroczne kwiaty.",
+      "water": "Żonkilom wystarczy umiarkowane podlewanie. Cebule w gruncie rzadko potrzebują wody, tylko w czasie długiej suszy w okresie wzrostu. Donice szybko wysychają, więc podlewaj je, dopóki liście nie zaschną.",
+      "feed": "Mają małe wymagania pokarmowe. W gruncie w ogóle nie trzeba ich nawozić. W donicach podlewaj je płynnym nawozem bogatym w potas, na przykład nawozem do pomidorów, od pojawienia się pędów, aż liście zaczną zasychać.",
+      "harvest": "Odłamuj przekwitłe kwiaty, żeby siły wróciły do cebuli. Liście zostaw, aż zżółkną, mniej więcej sześć tygodni po kwitnieniu. Nie obcinaj ich, nie związuj ich razem i nie zawiązuj w supeł. Do wazonu ścinaj żonkile, gdy pąki są tuż przed rozwinięciem.",
+      "keeps": "Ścięte żonkile wydzielają sok, przez który inne kwiaty szybciej więdną. Zanim połączysz je z innymi, wstaw je na noc do osobnego naczynia z wodą. Potem już nie przycinaj łodyg.",
+      "problems": [
+        {
+          "name": "Brak kwiatów (ślepe cebule)",
+          "fix": "Liści jest dużo, ale kwiatów brak. Przyczyną bywa zbyt gęsta kępa, za płytko posadzone cebule albo za wcześnie obcięte liście. Gdy liście zaschną, wykop zbyt gęste kępy i rozdziel je. Posadź cebule głębiej."
+        },
+        {
+          "name": "Pobzyga cebularz",
+          "fix": "Wyrastają cienkie, trawiaste liście, ale nie ma kwiatów, a cebula jest miękka i siedzi w niej gruba larwa. Miękkie cebule wyrzucaj. Gdy liście zasychają, dociskaj glebę nad otworami po nich, żeby mucha nie dostała się do cebul."
+        },
+        {
+          "name": "Gnicie cebul",
+          "fix": "Cebule miękną i gniją od piętki, w mokrej glebie albo podczas przechowywania. Sadź tylko twarde cebule, w przepuszczalnej glebie. Wyrzucaj te, które są miękkie w dotyku."
+        }
+      ],
+      "source": "Uprawa żonkili: RHS. pH: laboratorium badania gleby University of Connecticut. Wielkość donicy: Purdue University Extension."
+    },
+    "crocus": {
+      "about": "Krokusy wyrastają z bulwocebul (przypominających małe cebule) i kwitną pod koniec zimy i wczesną wiosną. Dla pszczół to jeden z pierwszych pokarmów w roku. Co roku wracają i rozrastają się w szerokie łany na rabatach i w niskiej trawie. Po kwitnieniu pozwól liściom zaschnąć. Na trawniku nie koś, dopóki nie zaschną.",
+      "water": "Krokusy dobrze znoszą suszę i w gruncie rzadko potrzebują podlewania. W donicy, dopóki mają liście, utrzymuj podłoże wilgotne kilka centymetrów pod powierzchnią.",
+      "feed": "Mają małe wymagania pokarmowe, a w gruncie w ogóle nie trzeba ich nawozić. W donicy, dopóki mają liście, podlewaj je płynnym nawozem bogatym w potas. To pomaga przyszłorocznym kwiatom.",
+      "harvest": "Nie trzeba obcinać przekwitłych kwiatów. Liście zostaw, aż zaschną. Na trawniku do tego czasu nie koś, żeby bulwocebule mogły nabrać sił i się rozrosnąć. Gdy liście zaschną, krokusy z donic możesz wykopać. Do jesieni przechowuj je w papierowych torebkach w chłodnym, suchym miejscu.",
+      "problems": [
+        {
+          "name": "Wiewiórki i myszy",
+          "fix": "Po posadzeniu wykopują i zjadają bulwocebule. Nowe nasadzenia przykryj siatką drucianą albo metalową, dopóki nie wyjdą pędy."
+        },
+        {
+          "name": "Ptaki dziobią kwiaty",
+          "fix": "Wróble dziobią kwiaty (często żółte) i zostawiają je poszarpane i postrzępione. Czarna nitka albo siatka rozpięta nad kępą chroni je w czasie kwitnienia."
+        },
+        {
+          "name": "Mało kwiatów",
+          "fix": "Z roku na rok kwiatów jest mniej. Często liście zostały skoszone albo ścięte, zanim zaschły, albo miejsce zrobiło się zbyt cieniste. Nie ruszaj liści, a kępy przenieś w bardziej słoneczne miejsce, gdy liście w danym roku zaschną."
+        }
+      ],
+      "source": "Uprawa krokusów: RHS. pH: laboratorium badania gleby University of Connecticut. Wielkość donicy: Purdue University Extension."
+    },
+    "sunflower": {
+      "about": "Słoneczniki dają duże letnie kwiaty, a do tego nasiona dla ciebie albo dla ptaków. Wysokie odmiany trzeba przywiązać do mocnego palika albo do muru. Odmiany karłowe pozostają niskie i dobrze rosną w donicach. Chroń siewki przed ślimakami, dopóki się nie wzmocnią.",
+      "water": "Potrzebują umiarkowanego podlewania. W czasie suszy obficie podlewaj u nasady łodygi. Wysokie odmiany nie mogą przeschnąć. Rośliny w donicach trzeba podlewać częściej, w upały codziennie.",
+      "feed": "Słoneczniki mają średnie wymagania pokarmowe. Przed siewem wkop w grządkę kompost. Gdy pojawią się pąki kwiatowe, co dwa tygodnie podlewaj rośliny płynnym nawozem bogatym w potas, na przykład nawozem do pomidorów. Dzięki temu kwiaty będą większe.",
+      "harvest": "Do wazonu ścinaj je rano, gdy płatki zaczynają się rozchylać. Jeśli chcesz mieć nasiona, zostaw koszyczek na roślinie, aż jego tylna strona zbrązowieje. Osłoń go papierową torbą albo siatką, żeby ptaki się do niego nie dobrały. Potem zetnij go i dosusz w domu.",
+      "keeps": "Ścięty słonecznik postoi w wazonie około tygodnia. Co dwa dni zmieniaj wodę. Suche nasiona możesz przechowywać miesiącami w chłodnym, suchym i ciemnym miejscu.",
+      "problems": [
+        {
+          "name": "Ślimaki",
+          "fix": "W jedną noc objadają młode rośliny do samej łodygi. Otocz każdą siewkę kołnierzem ochronnym albo wysiej nasiona najpierw do doniczek i wysadź rośliny do gruntu, gdy się wzmocnią."
+        },
+        {
+          "name": "Ptaki",
+          "fix": "Ptaki wygrzebują nasiona po siewie albo do czysta wyjadają dojrzewające koszyczki. Świeże siewy przykryj siatką. Na koszyczki, które chcesz zachować, załóż torby."
+        },
+        {
+          "name": "Przewracanie się",
+          "fix": "Wysokie łodygi przechylają się albo łamią na wietrze lub po deszczu. Odpowiednio wcześnie przywiąż je do mocnego palika albo uprawiaj słoneczniki przy murze lub płocie."
+        }
+      ],
+      "source": "Uprawa słoneczników: RHS. pH: University of Minnesota Extension."
+    },
+    "marigold": {
+      "about": "Aksamitki rozpierzchłe i wzniesione kwitną na jaskrawopomarańczowo i żółto od początku lata do pierwszego przymrozku. Pasują na rabaty, do donic i w luki między warzywami. Łatwo je uprawiać, ale ślimaki uwielbiają młode rośliny. Obrywaj przekwitłe kwiaty, a będą się pojawiać nowe.",
+      "water": "Wystarczy umiarkowane podlewanie. W czasie suszy podlewaj u nasady rośliny, a nie po kwiatach. Latem donice szybko wysychają, więc sprawdzaj je codziennie.",
+      "feed": "Aksamitki mają małe wymagania pokarmowe. Wystarczy im zwykła ziemia ogrodowa. Na żyznej glebie albo po zbyt obfitym nawożeniu wyrastają liście zamiast kwiatów. W donicach co kilka tygodni podawaj im nawóz w płynie, żeby nie przestawały kwitnąć.",
+      "harvest": "Co kilka dni uszczykuj przekwitłe kwiaty tuż pod koszyczkiem. Do wazonu ścinaj je, gdy kwiaty są w pełni rozwinięte.",
+      "keeps": "Cięte kwiaty stoją w wazonie około tygodnia. Usuń liście, które znalazłyby się w wodzie.",
+      "problems": [
+        {
+          "name": "Ślimaki",
+          "fix": "W liściach pojawiają się dziury, a siewki znikają w jedną noc. Wysadzaj do gruntu silne, podrośnięte rośliny, a nie maleństwa. W deszczową pogodę chroń je nocą."
+        },
+        {
+          "name": "Szara pleśń",
+          "fix": "Przy chłodnej, mokrej pogodzie na kwiatach i łodygach pojawia się szary, puszysty nalot. Usuwaj gnijące kwiaty. Zostawiaj odstępy między roślinami, żeby szybko obsychały."
+        },
+        {
+          "name": "Przędziorki",
+          "fix": "Przy upalnej, suchej pogodzie liście jaśnieją i pokrywają się drobnymi plamkami i cienką pajęczynką, najczęściej w szklarniach i donicach. Pilnuj, żeby rośliny nie przesychały. Zraszaj albo spłukuj wężem spodnią stronę liści."
+        }
+      ],
+      "source": "Uprawa aksamitek: RHS. pH: laboratorium badania gleby University of Connecticut."
+    },
+    "calendula": {
+      "about": "Od początku lata do jesieni nagietek daje pomarańczowe i żółte kwiaty. Żyje jeden rok, ale dobrze znosi chłód. Płatki są jadalne i dodają koloru sałatkom i potrawom z ryżu. Rośnie w prawie każdej glebie i sam się wysiewa wszędzie dookoła. Wysiany jesienią przetrwa zimę i zakwitnie wcześnie w następnym roku.",
+      "water": "Gdy już się rozrośnie, nagietek dobrze znosi suszę. Podlewaj siewki i rośliny w donicach. Nie mocz liści, żeby spowolnić rozwój mączniaka prawdziwego.",
+      "feed": "Ma małe wymagania pokarmowe. Na żyznej glebie albo przy obfitym nawożeniu wyrastają miękkie liście i mniej kwiatów. Roślinom w donicach możesz raz w miesiącu podać nawóz w płynie.",
+      "harvest": "Rano ścinaj w pełni rozwinięte kwiaty do wazonu albo na płatki. Co kilka dni obcinaj przekwitłe. Inaczej rośliny zawiązują nasiona i przestają kwitnąć.",
+      "keeps": "Cięte kwiaty stoją w wazonie około tygodnia. Płatki wysusz na papierze w ciepłym, przewiewnym miejscu, a przetrwają w słoiku wiele miesięcy.",
+      "problems": [
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Od połowy lata liście pokrywa biały, mączysty nalot, najsilniej w suchej glebie. Podlewaj w czasie suszy, zostawiaj roślinom miejsce, a mocno porażone wyrywaj. Późne siewy pozostają zdrowsze."
+        },
+        {
+          "name": "Czarna mszyca",
+          "fix": "Małe czarne owady obsiadają wierzchołki pędów i pąki. Zetrzyj je albo zmyj strumieniem wody. Wkrótce pojawią się biedronki i inne drapieżniki."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "W deszczową pogodę w jedną noc zjadają siewki. Chroń młode rośliny nocą, dopóki dobrze nie podrosną."
+        }
+      ],
+      "source": "Uprawa nagietka: RHS. pH: Utah State University Extension."
+    },
+    "nasturtium": {
+      "about": "Nasturcje płożą się po ziemi albo się pną. Jadalne są zarówno ich jaskrawe kwiaty, jak i liście o pieprzowym smaku. Najlepiej rosną w ubogiej, przepuszczalnej glebie. Na żyznej glebie dają masę liści i mało kwiatów. Łatwo je wyhodować z nasion, nawet dzieciom.",
+      "water": "Gdy już rosną w gruncie, dobrze znoszą suszę. Podlewaj siewki i rośliny w donicach. Jeśli gleba długo jest bardzo sucha, nasturcje przestają kwitnąć.",
+      "feed": "Nasturcje mają bardzo małe wymagania pokarmowe, więc w ogóle ich nie nawoź. Po nawożeniu wyrastają liście zamiast kwiatów. Uprawiaj je w zwykłej albo ubogiej glebie, bez kompostu i obornika.",
+      "harvest": "Zrywaj młode liście i rozwinięte kwiaty rano, w miarę potrzeby. Zielone nasiona zbieraj, zanim stwardnieją, a możesz je zamarynować jak kapary. Obrywanie przekwitłych kwiatów sprawia, że pojawiają się nowe.",
+      "keeps": "Liście i kwiaty szybko więdną. Trzymaj je w woreczku w lodówce i zużyj w ciągu jednego, dwóch dni.",
+      "problems": [
+        {
+          "name": "Czarna mszyca",
+          "fix": "Gęste kolonie czarnych owadów siedzą pod liśćmi i na wierzchołkach pędów. Zerwij najbardziej opanowane pędy albo spłucz mszyce wężem. Wkrótce pojawią się biedronki i bzygi."
+        },
+        {
+          "name": "Gąsienice bielinków",
+          "fix": "Późnym latem zielone gąsienice ogołacają rośliny z liści. To te same, które zjadają kapustę. Zaglądaj pod liście i zbieraj je ręcznie."
+        },
+        {
+          "name": "Same liście, mało kwiatów",
+          "fix": "Wśród dużych, bujnych liści kryje się tylko kilka kwiatów, bo gleba jest za żyzna albo rośliny były nawożone. Przestań nawozić. W przyszłym roku wysiej je w uboższym, słonecznym miejscu."
+        }
+      ],
+      "source": "Uprawa nasturcji: RHS i University of Maryland Extension."
+    },
+    "zinnia": {
+      "about": "Cynie to kwiaty cięte w intensywnych kolorach, które kwitną od połowy lata do pierwszego przymrozku. Im więcej ich ścinasz, tym obficiej kwitną. Cynie uwielbiają ciepło i słońce, a w chłodną, mokrą pogodę słabo sobie radzą. Nie lubią naruszania korzeni, więc wysiewaj je od razu na miejsce stałe albo do małych doniczek.",
+      "water": "Cynie potrzebują umiarkowanego podlewania. W czasie suszy podlewaj obficie u nasady rośliny, bo mokre liście sprzyjają mączniakowi. Latem codziennie sprawdzaj rośliny w donicach.",
+      "feed": "Mają małe wymagania pokarmowe. Wystarczy zwykła gleba z dodatkiem kompostu, a nadmiar nawozu daje miękkie przyrosty. W donicach od początku kwitnienia co dwa tygodnie podawaj nawóz w płynie.",
+      "harvest": "Ścinaj kwiat, gdy jest w pełni rozwinięty, a łodyga tuż pod koszyczkiem jest sztywna. Prosty test: potrząśnij nim, a łodyga nie powinna się zginać. Tnij nisko, tuż nad parą liści. Resztę przekwitłych kwiatów obcinaj, żeby pojawiały się nowe pąki.",
+      "keeps": "Cięte cynie stoją w wazonie około tygodnia. Co dwa dni zmieniaj im wodę na świeżą.",
+      "problems": [
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Późnym latem na liściach pojawia się biały, mączysty nalot. Podlewaj glebę, a nie liście, zostawiaj miejsce na przepływ powietrza i usuwaj najbardziej porażone liście. Pomagają też odmiany odporne na mączniaka."
+        },
+        {
+          "name": "Plamistość liści",
+          "fix": "Przy mokrej pogodzie na liściach pojawiają się brązowe albo ciemne plamy z jasną obwódką. Usuwaj porażone liście i podlewaj u nasady. Pod koniec sezonu usuń rośliny z grządki."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "W jedną noc potrafią zjeść siewki. Chroń je nocą albo podchowaj rośliny w małych doniczkach i wysadź je do gruntu, gdy się wzmocnią."
+        }
+      ],
+      "source": "Uprawa cynii: RHS. pH: University of Florida IFAS Extension."
+    },
+    "cosmos": {
+      "about": "Onętek to wysoka, ażurowa roślina, która żyje jeden sezon. Ma pierzaste liście i kwiaty podobne do stokrotek, które pojawiają się od połowy lata do pierwszego przymrozku i dobrze nadają się na bukiety. Najlepiej kwitnie w ubogiej lub przeciętnej glebie. Na żyznej wyrasta wysoki i liściasty, a kwiatów ma niewiele. Odmiany karłowe nadają się do donic.",
+      "water": "Gdy już się przyjmie, onętek dobrze znosi suszę. Podlewaj siewki, świeżo posadzone rośliny i donice. Nadmiar wody, tak jak nadmiar nawozu, daje więcej liści niż kwiatów.",
+      "feed": "Onętek ma bardzo małe wymagania pokarmowe. W gruncie go nie nawoź. Roślinom w donicach możesz raz w miesiącu podać płynny nawóz bogaty w potas, na przykład nawóz do pomidorów.",
+      "harvest": "Do wazonu ścinaj pędy, gdy pąki właśnie się otwierają, skracając je do pędu bocznego. Co kilka dni obrywaj przekwitłe kwiaty, bo inaczej roślina zawiąże nasiona i przestanie kwitnąć.",
+      "keeps": "Cięte kwiaty stoją w wazonie od kilku dni do tygodnia. Ścinaj je rano, póki jest chłodno.",
+      "problems": [
+        {
+          "name": "Ślimaki",
+          "fix": "W jedną noc zjadają siewki i młode rośliny. Wysadzaj do gruntu tylko silne rośliny i chroń je nocą, dopóki dobrze nie podrosną."
+        },
+        {
+          "name": "Same liście, mało kwiatów",
+          "fix": "Rośliny wyrastają wysokie i bujne, ale kwitną późno i skąpo, bo gleba jest za żyzna, były nawożone albo rosną w cieniu. Przestań nawozić i dalej obrywaj przekwitłe kwiaty. W przyszłym roku wybierz bardziej słoneczne miejsce z uboższą glebą."
+        },
+        {
+          "name": "Przewracanie się",
+          "fix": "Wysokie rośliny przewracają się na wietrze i w deszczu. Uszczknij wierzchołek, gdy mają około 30 cm, żeby lepiej się rozkrzewiły. Podeprzyj je palikami albo chrustem."
+        }
+      ],
+      "source": "Uprawa onętka: RHS. pH: laboratorium badania gleby University of Connecticut."
+    },
+    "sweet_pea": {
+      "about": "Groszek pachnący to pnącze, które od początku lata daje pachnące kwiaty na bukiety. Daj mu tyczki, siatkę albo płot, po którym będzie się wspinał. Gdy rośliny mają około 10 cm, uszczknij wierzchołki, a lepiej się rozkrzewią. Jedna zasada: zrywaj kwiaty bez przerwy, bo gdy zawiążą się strąki z nasionami, groszek przestaje kwitnąć. Strąki wyglądają jak strąki zwykłego grochu, ale są trujące.",
+      "water": "Potrzebuje dużo wody. Utrzymuj glebę wilgotną przez cały sezon i obficie podlewaj w czasie suszy. Przesuszone korzenie skracają kwitnienie. W ciepłe dni donice trzeba podlewać codziennie.",
+      "feed": "Groszek pachnący ma średnie wymagania pokarmowe. Przed siewem albo sadzeniem wkop w glebę dużo kompostu albo dobrze przekompostowanego obornika. Gdy rośliny już rosną, co tydzień lub dwa podawaj im nawóz w płynie, a będą stale wypuszczać nowe kwiaty.",
+      "harvest": "Co kilka dni rano ścinaj pędy kwiatowe, gdy otworzą się na nich najniższe kwiaty. Usuwaj wszystkie strąki, jakie znajdziesz, bo inaczej roślina przestanie kwitnąć.",
+      "keeps": "Ścięte kwiaty stoją w wazonie kilka dni. Im więcej ścinasz, tym więcej pojawia się nowych kwiatów.",
+      "problems": [
+        {
+          "name": "Mszyce",
+          "fix": "Zielone owady na wierzchołkach pędów i pąkach mogą przenosić wirusy, od których roślina pokrywa się smugami i skręca. Jak najwcześniej rozgniataj je albo spłukuj wężem. Wyrywaj rośliny ze smugami i zahamowanym wzrostem."
+        },
+        {
+          "name": "Mączniak prawdziwy",
+          "fix": "Późnym latem liście pokrywa biały, mączysty nalot, silniejszy w suchej glebie i w zatłoczonych miejscach, gdzie powietrze stoi. Podlewaj w czasie suszy i zadbaj o przewiew. Wycinaj porażone pędy."
+        },
+        {
+          "name": "Opadanie pąków",
+          "fix": "Po zimnych nocach albo gdy korzenie są przesuszone, pąki kwiatowe żółkną i opadają, zanim się otworzą. Utrzymuj glebę wilgotną. Zwykle problem znika, gdy pogoda się ustabilizuje."
+        }
+      ],
+      "source": "Uprawa groszku pachnącego: RHS. pH: University of Missouri Extension. Mączniak prawdziwy: Oregon State University Extension."
+    },
+    "lavender": {
+      "about": "Lawenda to niewielki krzew, który przez cały rok pozostaje zielony. Pszczoły uwielbiają jej pachnące letnie kwiaty, które też dobrze się suszą. Potrzebuje pełnego słońca i ubogiej gleby, z której woda szybko odpływa. Odpowiada jej gleba wapienna. Zapamiętaj jedno: co roku po kwitnieniu ją przycinaj, bo inaczej robi się rzadka i zdrewniała.",
+      "water": "Gdy się przyjmie, lawenda dobrze znosi suszę. Świeżo posadzone rośliny regularnie podlewaj przez pierwsze lato. Potem rośliny w gruncie rzadko potrzebują wody. Donica szybko wysycha i latem trzeba ją regularnie podlewać.",
+      "feed": "Ma bardzo małe wymagania pokarmowe. Lawenda lubi glebę ubogą w składniki pokarmowe, więc jej nie nawoź. Po nawozie wyrastają miękkie, wiotkie pędy.",
+      "harvest": "Do suszenia ścinaj pędy w suchy poranek, gdy otworzą się pierwsze kwiaty w kłosie. Późnym latem, po kwitnieniu, obetnij stare pędy kwiatowe razem z około 2,5 cm ulistnionych przyrostów. Nigdy nie tnij aż do nagiego drewna.",
+      "keeps": "Małe pęczki powieś kwiatami w dół w ciemnym, przewiewnym miejscu, aż wyschną. W zamkniętym słoiku suszone kwiaty zachowują zapach przez wiele miesięcy.",
+      "problems": [
+        {
+          "name": "Zgnilizna korzeni",
+          "fix": "W mokrej, ciężkiej glebie rośliny szarzeją i zamierają, często zimą. Sadź je na kopczyku albo na podwyższonej grządce, a do donic dodawaj grubego żwirku. Nigdy nie zostawiaj donicy stojącej w wodzie."
+        },
+        {
+          "name": "Wyciągnięta, zdrewniała roślina",
+          "fix": "Pędy łysieją i drewnieją, a kwiaty pojawiają się tylko na ich końcach. Przycinaj lawendę co roku po kwitnieniu. Stara, ogołocona roślina nie odbije ze starego drewna, więc najlepiej ją wymienić."
+        },
+        {
+          "name": "Złotka rozmarynowa",
+          "fix": "Od późnego lata do wiosny liście i kwiaty zjadają małe chrząszcze w metaliczne zielone i fioletowe paski. Tak samo robią ich szare larwy. Zbieraj je ręcznie albo strząsaj z rośliny na rozłożoną kartkę papieru."
+        }
+      ],
+      "source": "Uprawa lawendy: RHS. pH: University of California IPM i UMass Extension."
+    },
+    "field_beans": {
+      "about": "Bobik to zimowy nawóz zielony, czyli roślina, którą uprawiasz po to, żeby potem wkopać ją z powrotem w glebę. Wysiany jesienią okrywa nagą ziemię przez całą zimę. Jego korzenie rozluźniają ciężką glebę, a jak wszystkie rośliny strączkowe wzbogaca ją w azot. Wiosną, przed następną uprawą, wkop go w ziemię.",
+      "water": "Bobik potrzebuje bardzo mało wody. Wystarczą mu jesienne i zimowe deszcze, więc podlewaj tylko wtedy, gdy przy siewie gleba jest sucha.",
+      "feed": "W ogóle nie trzeba go nawozić. Sam wytwarza azot, który zostaje w glebie dla następnej uprawy.",
+      "harvest": "Wiosną, w dowolnym momencie aż do kwitnienia, zetnij rośliny. Posiekaj je i zostaw do zwiędnięcia, a potem wkop w glebę na głębokość do 25 cm. Odczekaj około miesiąca, zanim cokolwiek wysiejesz albo posadzisz na tej grządce.",
+      "problems": [
+        {
+          "name": "Czarna mszyca",
+          "fix": "Wiosną na wierzchołkach pędów siedzą gęste kolonie czarnych mszyc. Zwykle możesz je zostawić, bo rośliny i tak wkrótce trafią do gleby. Jeśli mszyce się rozprzestrzeniają, zetnij rośliny trochę wcześniej."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Chowają się w gęstwinie roślin, a potem przenoszą się na następną uprawę. Po przekopaniu grządki chroń młode rośliny i w wilgotne wieczory sprawdzaj, czy nie ma ślimaków."
+        }
+      ],
+      "source": "Uprawa nawozów zielonych: RHS. pH: Oregon State University Extension."
+    },
+    "winter_rye": {
+      "about": "Żyto ozime to najbardziej odporny na mróz nawóz zielony, czyli roślina, którą uprawiasz po to, żeby potem wkopać ją z powrotem w glebę. Wysiane od późnego lata do jesieni, rośnie przez całą zimę. Chroni glebę i zagłusza chwasty. Jego gęste korzenie też poprawiają glebę. Gdy przyjdzie wiosna, wkop je w ziemię.",
+      "water": "Żyto potrzebuje mało wody i wystarczają mu opady. Podlewaj tylko w suchą jesień, żeby nasiona skiełkowały.",
+      "feed": "Nie trzeba go nawozić. Żyto rośnie nawet na ubogiej, piaszczystej albo kwaśnej glebie. Pobiera też azot, który inaczej wypłukałyby z gleby zimowe deszcze.",
+      "harvest": "Wiosną zetnij je, póki jest jeszcze niskie i miękkie. Posiekaj, zostaw do zwiędnięcia, a potem wkop w glebę na głębokość do 25 cm. Starsze żyto jest twarde i odrasta. Takie żyto hamuje wzrost następnej uprawy.",
+      "problems": [
+        {
+          "name": "Drobne nasiona nie wschodzą",
+          "fix": "Rozkładające się żyto nie pozwala wzejść drobnym nasionom, na przykład marchwi i cebuli. Po wkopaniu żyta odczekaj około miesiąca przed siewem. Możesz też zamiast tego posadzić rozsadę albo wysiać duże nasiona, na przykład fasolę."
+        },
+        {
+          "name": "Za późno ścięte",
+          "fix": "Zostawione zbyt długo żyto wyrasta wysokie i twarde. Po ścięciu odrasta i może się samo wysiać. Zetnij je, zanim osiągnie około 30 cm."
+        }
+      ],
+      "source": "Uprawa żyta: RHS i SARE. pH: University of Vermont Extension."
+    },
+    "crimson_clover": {
+      "about": "Koniczyna krwistoczerwona to nawóz zielony, czyli roślina, którą uprawiasz dla dobra gleby. Wzbogaca ją w azot i okrywa ziemię liśćmi oraz czerwonymi kwiatami, które odwiedzają pszczoły. Wysiewaj ją od wiosny do późnego lata. Wysiana mniej więcej sześć do ośmiu tygodni przed pierwszym przymrozkiem przetrwa zimę i wiosną dalej rośnie.",
+      "water": "Potrzebuje mało wody. Dopóki nie wzejdą siewki, utrzymuj grządkę wilgotną. Potem zwykle wystarczają opady.",
+      "feed": "Nie trzeba jej nawozić. Koniczyna sama wytwarza azot i zostawia go w glebie.",
+      "harvest": "Zetnij ją w czasie kwitnienia, zanim zawiąże nasiona. Ścięta przy samej ziemi już nie odrasta. Wkop ją w glebę na głębokość do 25 cm albo zostaw na powierzchni, żeby się rozłożyła. Potem odczekaj około miesiąca przed siewem.",
+      "problems": [
+        {
+          "name": "Koniczyna sama się wysiewa",
+          "fix": "Jeśli pozwolisz jej zawiązać nasiona, wróci jako chwast między kolejnymi uprawami. Zetnij ją w czasie kwitnienia."
+        },
+        {
+          "name": "Ślimaki",
+          "fix": "Chowają się w gęstych liściach, a potem przenoszą się na następną uprawę. Po ścięciu chroń młode rośliny i w wilgotne wieczory szukaj ślimaków."
+        }
+      ],
+      "source": "Uprawa koniczyny krwistoczerwonej: RHS i SARE. pH: University of California SAREP."
+    },
+    "phacelia": {
+      "about": "Facelia to szybko rosnący nawóz zielony o pierzastych liściach i niebieskich kwiatach, które uwielbiają pszczoły. Uprawiasz ją dla dobra gleby, a potem wkopujesz w ziemię. Okrywa nagą glebę, zatrzymuje resztki składników pokarmowych, a po wkopaniu wzbogaca glebę w materię organiczną. Nie jest spokrewniona z żadnym z popularnych warzyw, więc w płodozmianie pasuje wszędzie.",
+      "water": "Facelia potrzebuje mało wody i zwykle wystarczają jej opady. Podlewaj tylko po to, żeby nasiona wzeszły w suchej glebie.",
+      "feed": "Nie trzeba jej nawozić. Pobiera składniki pokarmowe, które zostały w glebie, i oddaje je, gdy ją wkopiesz.",
+      "harvest": "Zetnij ją, gdy zaczyna kwitnąć. Jeśli zostawiasz ją dla pszczół, zetnij ją tuż potem, ale zawsze zanim zawiąże nasiona. Posiekaj ją i zostaw na kilka dni do zwiędnięcia. Potem wkop ją w wierzchnią warstwę gleby i odczekaj dwa, trzy tygodnie przed siewem. Facelię wysianą jesienią możesz zostawić na zimę i wkopać, gdy przyjdzie wiosna.",
+      "problems": [
+        {
+          "name": "Siewki wszędzie",
+          "fix": "Gdy pozwolisz roślinom zawiązać nasiona, siewki wyrastają na całej grządce. Zetnij facelię, zanim kwiaty przekwitną. Siewki wyrywaj albo podcinaj motyką, póki są małe."
+        },
+        {
+          "name": "Swędząca skóra",
+          "fix": "Szczeciniaste łodygi i liście mogą u niektórych osób wywoływać swędzenie albo zaczerwienienie skóry. Gdy ją ścinasz i wkopujesz, zakładaj rękawice i ubranie z długimi rękawami."
+        }
+      ],
+      "source": "Facelia jako nawóz zielony: RHS. pH: USDA NRCS i Ministerstwo Rolnictwa Kolumbii Brytyjskiej."
+    },
+    "white_mustard": {
+      "about": "Na nagiej ziemi gorczyca biała w kilka tygodni okrywa glebę. To szybki nawóz zielony, czyli roślina, którą uprawiasz, a potem wkopujesz w glebę. Zagłusza chwasty, a po wkopaniu wzbogaca glebę w materię organiczną. Wysiewaj ją od wiosny do późnego lata w przerwach między uprawami. Należy do rodziny kapustowatych, więc nie uprawiaj jej tam, gdzie problemem jest kiła kapusty, choroba korzeni warzyw kapustnych. W płodozmianie traktuj ją jak kapustę.",
+      "water": "Potrzebuje mało wody i zwykle wystarczają jej opady. Grządkę po siewie podlewaj tylko w czasie suszy, żeby nasiona wzeszły równomiernie.",
+      "feed": "Gorczycy w ogóle nie trzeba nawozić. Pobiera składniki pokarmowe, które zostały w glebie, i oddaje je, gdy ją wkopiesz.",
+      "harvest": "Zetnij ją przed kwitnieniem, zwykle cztery do ośmiu tygodni po siewie. Posiekaj łodygi i zostaw je na kilka dni do zwiędnięcia. Potem wkop je w wierzchnią warstwę gleby. Odczekaj dwa, trzy tygodnie, zanim coś tam wysiejesz albo posadzisz.",
+      "problems": [
+        {
+          "name": "Kiła kapusty",
+          "fix": "Jest spokrewniona z kapustą, więc może przenosić kiłę i utrzymywać chorobę w glebie. Nie wysiewaj jej tam, gdzie pojawiła się kiła kapusty. Nie wysiewaj jej też tuż przed kapustą, rzepą ani rzodkiewką."
+        },
+        {
+          "name": "Zawiązywanie nasion",
+          "fix": "Przy ciepłej pogodzie zakwita w ciągu kilku tygodni, a nasiona wschodzą potem jak chwasty. Latem często ją sprawdzaj i zetnij przy pierwszych kwiatach."
+        }
+      ],
+      "source": "Nawozy zielone: RHS. pH: University of Connecticut Extension."
+    }
+  },
+  "map": {
+    "title": "Mapa siewu: co siać i sadzić w tym tygodniu w twojej okolicy",
+    "description": "Gdzie w tym tygodniu można siać i sadzić każdą uprawę, przymrozki w ciągu najbliższych trzech dni, temperatura gleby i podlewanie – miejsce po miejscu.",
+    "crop": "Uprawa",
+    "layer": "Warstwa mapy",
+    "place": "{{place}} i okolice",
+    "layers": {
+      "crop": "Siej lub sadź teraz",
+      "frost": "Przymrozki i zimne noce",
+      "soil": "Temperatura gleby",
+      "water": "Podlewanie w tym tygodniu",
+      "blight": "Ryzyko zarazy ziemniaka",
+      "downy": "Ryzyko mączniaka rzekomego",
+      "slugs": "Noce ślimaków",
+      "pests": "Szkodniki i choroby"
+    },
+    "legend": {
+      "now": "Siej lub sadź teraz",
+      "month": "Siej lub sadź w tym miesiącu",
+      "wait": "Jeszcze nie",
+      "over": "Za późno",
+      "none": "Tu nie rośnie w gruncie",
+      "frost": "Przymrozek w ciągu 3 dni",
+      "ground": "Przymrozek przygruntowy w ciągu 3 dni",
+      "soilLow": "0 °C",
+      "soilHigh": "26 °C",
+      "waterLow": "1 L/m²",
+      "waterHigh": "35 L/m² lub więcej",
+      "later": "Możliwy przymrozek później w tym tygodniu",
+      "cold": "Najzimniejsza noc, najbliższe 7 dni",
+      "coldLow": "−6 °C",
+      "coldHigh": "14 °C",
+      "balance": "Deszcz kontra słońce i wiatr, najbliższe 7 dni",
+      "balanceLow": "Trzeba podlać",
+      "balanceHigh": "Deszczu w bród",
+      "blight": "Dni sprzyjające zarazie na ziemniakach i pomidorach, najbliższe 7 dni",
+      "blightFew": "1 lub 2 dni",
+      "blightMany": "3 dni lub więcej",
+      "downy": "Dni sprzyjające mączniakowi rzekomemu na cebuli i sałacie, najbliższe 7 dni",
+      "downyFew": "1 lub 2 dni",
+      "downyMany": "3 dni lub więcej",
+      "slugs": "Noce ślimaków (sałata, kapusta i młode rośliny), najbliższe 7 dni",
+      "slugsFew": "1 lub 2 noce",
+      "slugsMany": "3 noce lub więcej"
+    },
+    "year": {
+      "label": "Miesiąc",
+      "month": "Typowy {{month}}",
+      "hint": "Przesuń, żeby zobaczyć nadchodzący rok",
+      "note": "Ten tydzień według prognozy, kolejne miesiące według typowego roku."
+    },
+    "use": "Ustaw jako mój ogród",
+    "close": "Zamknij",
+    "loadingPlace": "Wyszukiwanie miejsca…",
+    "noPlace": "Huerta nie ma porad dla tego miejsca.",
+    "failed": "Nie udało się wczytać mapy. Spróbuj ponownie za chwilę.",
+    "locateFailed": "Nie udało się ustalić twojej lokalizacji. Dotknij mapy w miejscu, gdzie jest twój ogród.",
+    "search": "Szukaj upraw",
+    "noResults": "Brak pasujących upraw",
+    "clearFilters": "Wyczyść filtry",
+    "useShort": "To mój ogród"
+  },
+  "planner": {
+    "family": {
+      "legumes": "Strączkowe",
+      "brassicas": "Kapustowate",
+      "leaves": "Liściowe i korzeniowe",
+      "alliums": "Cebulowe",
+      "fruiting": "Warzywa owocowe",
+      "flowers": "Kwiaty",
+      "herbs": "Zioła",
+      "fruit": "Owoce",
+      "cover": "Nawozy zielone",
+      "other": "Inne"
+    },
+    "view": {
+      "label": "Widok ogrodu",
+      "model": "3D",
+      "plan": "Plan"
+    },
+    "bedNo": "Zaznacz grządkę {{n}}",
+    "stripNo": "Zaznacz pas {{n}}",
+    "many": {
+      "join": "Połącz",
+      "split": "Podziel każdą na dwie"
+    },
+    "move": "Przesuń rysunek",
+    "area": {
+      "short": "Zaznacz",
+      "all": "Zaznacz wszystko",
+      "select": "Zaznacz obszar",
+      "done": "Gotowe",
+      "hint": "Przeciągnij po wybranych grządkach."
+    },
+    "pick": {
+      "bed_one": "Cała grządka ({{count}})",
+      "bed_few": "Cała grządka ({{count}})",
+      "bed_many": "Cała grządka ({{count}})",
+      "bed_other": "Cała grządka ({{count}})",
+      "strip_one": "Cały pas ({{count}})",
+      "strip_few": "Cały pas ({{count}})",
+      "strip_many": "Cały pas ({{count}})",
+      "strip_other": "Cały pas ({{count}})",
+      "crop_one": "{{crop}}: wszystkie ({{count}})",
+      "crop_few": "{{crop}}: wszystkie ({{count}})",
+      "crop_many": "{{crop}}: wszystkie ({{count}})",
+      "crop_other": "{{crop}}: wszystkie ({{count}})"
+    },
+    "mix": {
+      "empty": "Puste"
+    },
+    "list": {
+      "count": "Liczba części: {{crop}}",
+      "max": "Maks.",
+      "maxLabel": "Tyle, ile się zmieści: {{count}}",
+      "title": "Co tu rośnie",
+      "hint": "„Ułóż” umieszcza każdą uprawę w jednym kawałku, rodziny obok siebie i z dala od miejsc, w których rosły przez ostatnie trzy lata.",
+      "full": "Nie ma już wolnej części. Powiększ ogród albo usuń jakąś uprawę z planu.",
+      "empty": "Na razie nic nie zaplanowano. Dodaj uprawę albo użyj „Zaplanuj za mnie”, żeby wypełnić ogród.",
+      "add": "Dodaj uprawę",
+      "arrange": "Ułóż",
+      "sections_one": "{{count}} część",
+      "sections_few": "{{count}} części",
+      "sections_many": "{{count}} części",
+      "sections_other": "{{count}} części",
+      "area": "{{value}} m²",
+      "plants_one": "około {{count}} rośliny",
+      "plants_few": "około {{count}} roślin",
+      "plants_many": "około {{count}} roślin",
+      "plants_other": "około {{count}} rośliny",
+      "feeds_one": "wystarczy dla około {{count}} osoby",
+      "feeds_few": "wystarczy dla około {{count}} osób",
+      "feeds_many": "wystarczy dla około {{count}} osób",
+      "feeds_other": "wystarczy dla około {{count}} osoby",
+      "goesIn": "Trafi do gruntu {{date}}",
+      "goesNow": "Trafi do gruntu, gdy tylko będzie można",
+      "inSince": "W gruncie od {{date}}",
+      "ready": "zbiór około {{date}}",
+      "more": "O jedną część więcej",
+      "less": "O jedną część mniej",
+      "menu": "Więcej opcji: {{crop}}",
+      "show": "Pokaż na rysunku",
+      "rounds": "Siej sukcesywnie",
+      "remove": "Usuń z planu",
+      "addTitle": "Dodaj uprawę",
+      "addText": "Trafi obok swojej rodziny albo tam, gdzie w ogrodzie jest wolne miejsce.",
+      "roundsTitle": "Siew sukcesywny: {{crop}}",
+      "roundsText": "Każdy wysiew tak duży jak ten, obok poprzedniego.",
+      "every": "Co",
+      "weeks_one": "{{count}} tydzień",
+      "weeks_few": "{{count}} tygodnie",
+      "weeks_many": "{{count}} tygodni",
+      "weeks_other": "{{count}} tygodnia",
+      "times": "Wysiewy",
+      "fewer": "O jeden wysiew mniej",
+      "moreRounds": "O jeden wysiew więcej",
+      "dates": "Do gruntu: {{dates}}",
+      "room_one": "Miejsca starczyło tylko na {{count}} wysiew.",
+      "room_few": "Miejsca starczyło tylko na {{count}} wysiewy.",
+      "room_many": "Miejsca starczyło tylko na {{count}} wysiewów.",
+      "room_other": "Miejsca starczyło tylko na {{count}} wysiewu.",
+      "addRounds": "Dodaj wysiewy"
+    },
+    "title": "Mój ogród",
+    "seoTitle": "Planer ogrodu: twoje grządki tydzień po tygodniu",
+    "description": "Twój ogród grządka po grządce i to, czego co tydzień od ciebie potrzebuje: co gdzie wysiać, pielęgnacja, podlewanie i zbiory – wyliczone dla twojej okolicy.",
+    "sample": "Plan dla przykładowego miejsca: {{place}}.",
+    "choosePlace": "Wybierz swoją miejscowość",
+    "for": "Plan na ten tydzień: {{place}} i okolice.",
+    "width": "Szerokość",
+    "length": "Długość",
+    "metres": "m",
+    "shapeLabel": "Kształt",
+    "shape": {
+      "rect": "Prostokąt",
+      "L": "Kształt L"
+    },
+    "auto": "Zaplanuj za mnie",
+    "model": "Twój ogród na rysunku",
+    "noRoom": "Przy tym rozmiarze nie zmieści się żadna grządka.",
+    "beds_one": "{{count}} grządka",
+    "beds_few": "{{count}} grządki",
+    "beds_many": "{{count}} grządek",
+    "beds_other": "{{count}} grządki",
+    "plants_one": "{{count}} roślina",
+    "plants_few": "{{count}} rośliny",
+    "plants_many": "{{count}} roślin",
+    "plants_other": "{{count}} rośliny",
+    "allBeds": "Wszystkie grządki",
+    "bed": "Grządka {{n}}",
+    "part": {
+      "northHalf": "północna połowa",
+      "southHalf": "południowa połowa",
+      "northEnd": "północny koniec",
+      "southEnd": "południowy koniec",
+      "middle": "środek",
+      "eastHalf": "wschodnia połowa",
+      "westHalf": "zachodnia połowa",
+      "eastEnd": "wschodni koniec",
+      "westEnd": "zachodni koniec"
+    },
+    "unit": {
+      "plants_one": "{{count}} roślina",
+      "plants_few": "{{count}} rośliny",
+      "plants_many": "{{count}} roślin",
+      "plants_other": "{{count}} rośliny",
+      "cloves_one": "{{count}} ząbek",
+      "cloves_few": "{{count}} ząbki",
+      "cloves_many": "{{count}} ząbków",
+      "cloves_other": "{{count}} ząbka",
+      "sets_one": "{{count}} cebulka dymki",
+      "sets_few": "{{count}} cebulki dymki",
+      "sets_many": "{{count}} cebulek dymki",
+      "sets_other": "{{count}} cebulki dymki",
+      "seedPotatoes_one": "{{count}} sadzeniak",
+      "seedPotatoes_few": "{{count}} sadzeniaki",
+      "seedPotatoes_many": "{{count}} sadzeniaków",
+      "seedPotatoes_other": "{{count}} sadzeniaka",
+      "bulbs_one": "{{count}} cebulka",
+      "bulbs_few": "{{count}} cebulki",
+      "bulbs_many": "{{count}} cebulek",
+      "bulbs_other": "{{count}} cebulki",
+      "corms_one": "{{count}} bulwocebula",
+      "corms_few": "{{count}} bulwocebule",
+      "corms_many": "{{count}} bulwocebul",
+      "corms_other": "{{count}} bulwocebuli",
+      "crowns_one": "{{count}} karpa",
+      "crowns_few": "{{count}} karpy",
+      "crowns_many": "{{count}} karp",
+      "crowns_other": "{{count}} karpy"
+    },
+    "scattered": "Rozsiane po całej grządce",
+    "howMany": "Liczba",
+    "spacing": "Rozstawa",
+    "eachWay": "Co {{value}} cm w obu kierunkach",
+    "when": "Zbiór",
+    "readyNextSpring": "Następnej wiosny lub wczesnym latem",
+    "readyAround": "Mniej więcej {{month}}",
+    "nextYear": "Za rok",
+    "next": {
+      "cabbage": "Kapustowate: wykorzystają azot, który zostawiają groch i fasola.",
+      "roots": "Warzywa korzeniowe i liściowe, na przykład marchew albo burak.",
+      "alliums": "Cebula albo czosnek.",
+      "legumes": "Groch i fasola.",
+      "stays": "Zostaje: odrasta co roku.",
+      "cover": "Cokolwiek: nawóz zielony odżywi kolejną uprawę.",
+      "any": "Dowolna uprawa.",
+      "other": "Uprawa z innej rodziny."
+    },
+    "plantedOn": "Posadzono {{date}}",
+    "notPlanted": "Jeszcze nie w gruncie",
+    "sownToday": "Wysiano dziś",
+    "plantedToday": "Posadzono dziś",
+    "sownOrPlantedToday": "Wysiano lub posadzono dziś",
+    "neighbours": "Sąsiedzi",
+    "noNeighbours": "Obok nie ma nic, na co trzeba uważać.",
+    "nextTo": "Obok: {{crop}}",
+    "rule": {
+      "alliumLegume": "Cebula i czosnek mogą hamować wzrost grochu i fasoli.",
+      "blight": "Ziemniaki i pomidory chorują na tę samą zarazę: jedne zarażają drugie.",
+      "fennel": "Koper włoski hamuje wzrost większości warzyw: daj mu osobny kąt.",
+      "carrotFly": "Zapach cebuli pomaga ukryć marchew przed połyśnicą marchwianką.",
+      "flowers": "Kwiaty przyciągają zapylacze i owady zjadające szkodniki.",
+      "nasturtium": "Nasturcje odciągają mszyce i gąsienice od innych roślin.",
+      "threeSisters": "Trzy siostry: fasola wspina się po kukurydzy, a dynia okrywa glebę.",
+      "basil": "Klasyczna para: bazylia wypełnia miejsce pod pomidorami.",
+      "shade": "{{tall}} zacieni uprawę obok ({{short}}): wysokie rośliny sadź na północnym końcu."
+    },
+    "basis": {
+      "tradition": "Reguła ogrodników",
+      "disease": "Wspólna choroba",
+      "someTrials": "Nieliczne badania",
+      "trials": "Sprawdzone w badaniach",
+      "system": "Tradycyjny system",
+      "sun": "Nasłonecznienie"
+    },
+    "swap": "Zamień na",
+    "goesInNow": "Teraz do gruntu: {{place}} i okolice",
+    "later": "Później",
+    "split": "Podziel tę część na dwie",
+    "footnote": "Siew i sadzenie według stanu na {{date}}. Twój plan jest zapisany na twoim koncie.",
+    "sownOn": "Wysiano {{date}}",
+    "groundLabel": "Sposób uprawy",
+    "ground": {
+      "raised": "Podwyższone grządki",
+      "ground": "Grządki w gruncie",
+      "rows": "Uprawa w rzędach"
+    },
+    "runLabel": "Układ grządek",
+    "run": {
+      "along": "Wzdłuż",
+      "across": "W poprzek"
+    },
+    "undo": "Cofnij",
+    "mergePrev": "Połącz z poprzednią",
+    "mergeNext": "Połącz z następną",
+    "shorter": "Skróć",
+    "longer": "Wydłuż",
+    "lengthValue": "{{value}} m",
+    "deleteBed": "Usuń tę grządkę",
+    "deleteStrip": "Usuń ten pas",
+    "bare": "Wolna ziemia",
+    "bareText": "Była tu grządka. Przywróć ją albo zostaw wolną ziemię.",
+    "putBed": "Przywróć grządkę",
+    "strip": "Pas {{n}}",
+    "whereNorth": "Gdzie jest północ?",
+    "northLeft": "Obróć północ w lewo",
+    "northRight": "Obróć północ w prawo",
+    "zoomIn": "Powiększ",
+    "zoomOut": "Pomniejsz",
+    "zoomFit": "Pokaż cały ogród",
+    "styleLabel": "Co chcesz uprawiać",
+    "style": {
+      "mixed": "Ogród mieszany: warzywa, zioła i kwiaty",
+      "veg": "Tylko warzywa",
+      "vegFlowers": "Warzywa z kwiatami na końcu każdej grządki",
+      "fruit": "Najpierw owoce: truskawki, melony, pomidory, dynie",
+      "herbsFlowers": "Zioła i kwiaty"
+    },
+    "goodPairs_one": "✓ 1 para dobrych sąsiadów",
+    "goodPairs_few": "✓ {{count}} pary dobrych sąsiadów",
+    "goodPairs_many": "✓ {{count}} par dobrych sąsiadów",
+    "goodPairs_other": "✓ {{count}} pary dobrych sąsiadów",
+    "badPairs_one": "! 1 para do rozdzielenia",
+    "badPairs_few": "! {{count}} pary do rozdzielenia",
+    "badPairs_many": "! {{count}} par do rozdzielenia",
+    "badPairs_other": "! {{count}} pary do rozdzielenia",
+    "noBadPairs": "Brak sąsiadów do rozdzielenia",
+    "goodHint": "Uprawy, które pomagają sobie nawzajem, gdy rosną obok siebie, jak bazylia przy pomidorach albo kwiaty przy warzywach owocowych. Dotknij, aby je zaznaczyć.",
+    "badHint": "Uprawy, które nie powinny rosnąć obok siebie, jak cebula przy fasoli albo ziemniaki przy pomidorach, albo wysoka uprawa zacieniająca niską. Dotknij, aby je zaznaczyć.",
+    "faded": "Blade rośliny są zaplanowane, ale jeszcze nie posadzone",
+    "selected_one": "Zaznaczono {{count}} część",
+    "selected_few": "Zaznaczono {{count}} części",
+    "selected_many": "Zaznaczono {{count}} części",
+    "selected_other": "Zaznaczono {{count}} części",
+    "clearSelection": "Wyczyść zaznaczenie",
+    "noneSelected": "Dotknij grządki, żeby ją zobaczyć. Aby zmienić kilka naraz, dotknij „Zaznacz” i przeciągnij po nich.",
+    "palette": {
+      "title": "Uprawy",
+      "hint": "Przytrzymaj uprawę i przeciągnij ją na grządkę albo zaznacz grządki i dotknij uprawy.",
+      "toSelected_one": "Dotknij uprawy, aby umieścić ją w zaznaczonej części.",
+      "toSelected_few": "Dotknij uprawy, aby umieścić ją w {{count}} zaznaczonych częściach.",
+      "toSelected_many": "Dotknij uprawy, aby umieścić ją w {{count}} zaznaczonych częściach.",
+      "toSelected_other": "Dotknij uprawy, aby umieścić ją w {{count}} zaznaczonych częściach."
+    },
+    "strips_one": "{{count}} pas",
+    "strips_few": "{{count}} pasy",
+    "strips_many": "{{count}} pasów",
+    "strips_other": "{{count}} pasa",
+    "setup": "{{width}} × {{length}} m · {{ground}}",
+    "clear": "Wyczyść",
+    "soilLabel": "Gleba",
+    "soil": {
+      "sandy": "Gleba piaszczysta",
+      "loam": "Gleba średnia",
+      "clay": "Gleba gliniasta"
+    },
+    "acidityLabel": "pH gleby",
+    "acidity": {
+      "acid": "Gleba kwaśna",
+      "neutral": "Gleba obojętna",
+      "alkaline": "Gleba zasadowa"
+    },
+    "soilWord": {
+      "sandy": "piaszczysta",
+      "loam": "średnia",
+      "clay": "gliniasta"
+    },
+    "soilHint": "{{place}} i okolice: gleba jest tu przeważnie {{texture}}, pH {{ph}}.",
+    "sowIn": "Siew: {{month}}",
+    "plantIn": "Sadzenie: {{month}}",
+    "sownOnInput": "Data siewu",
+    "plantedOnInput": "Data posadzenia",
+    "forLabel": "Plan na",
+    "thisWeek": "Dziś",
+    "forMonth": "Plan na {{month}}: {{place}} i okolice.",
+    "forHint": "To, czego jeszcze nie ma w gruncie, trafi do niego w wybranym tu terminie, a oś czasu pokaże, jak rośnie od tej chwili.",
+    "readyOn": "Około {{date}}",
+    "timeline": {
+      "now": "Teraz",
+      "back": "Wróć do dziś",
+      "hint": "Przesuń, żeby zobaczyć swój ogród w nadchodzących tygodniach",
+      "ready": "Do zbioru: {{crops}}",
+      "growing": "Rośnie: {{crops}}",
+      "empty": "Nic w gruncie",
+      "lost": "Stracone: {{crops}}",
+      "resting": "Spoczynek do wiosny: {{crops}}"
+    },
+    "tab": {
+      "list": "Lista",
+      "week": "Zadania",
+      "garden": "Ogród"
+    },
+    "warn": {
+      "coldSeeds": "Gleba jest jeszcze za zimna: nasiona mogą zgnić, zanim wzejdą.",
+      "warmSeeds": "Gleba jest za ciepła: nasiona mogą nie wzejść."
+    },
+    "fate": {
+      "frost": "Przymrozek prawdopodobnie zniszczy tę uprawę około {{date}}, zanim będzie gotowa do zbioru.",
+      "frostNow": "Przymrozek może tu przyjść każdej nocy, a ta uprawa go nie przetrwa.",
+      "cold": "Mniej więcej od {{date}} noce będą tu dla tej uprawy za zimne: przestanie rosnąć i zginie, zanim będzie gotowa do zbioru.",
+      "coldNow": "Noce są tu teraz dla tej uprawy za zimne: nie będzie rosnąć i w ciągu kilku tygodni zginie.",
+      "winter": "Zima robi się tu mroźniejsza, niż ta uprawa wytrzymuje: prawdopodobnie zginie około {{date}}.",
+      "winterNow": "Zima jest tu już mroźniejsza, niż ta uprawa wytrzymuje: nie przetrwa.",
+      "ifNow": "Jeśli trafi do gruntu dziś",
+      "coverFrost": "Przymrozki są jeszcze prawdopodobne mniej więcej do {{date}}: w zimne noce okrywaj tę uprawę.",
+      "coverWinter": "Silne mrozy są jeszcze prawdopodobne mniej więcej do {{date}}: w zimne noce okrywaj tę uprawę.",
+      "lostAround": "Strata około {{date}}"
+    },
+    "end": {
+      "lost": "Stracone",
+      "why": "Co się stało?",
+      "cold": "Przymrozek lub zimno",
+      "pests": "Szkodniki lub choroba",
+      "sprout": "Nie wzeszły",
+      "dry": "Uschły",
+      "other": "Coś innego"
+    },
+    "before": "Wcześniej",
+    "beforeText": "{{crop}}, do {{date}}",
+    "aroundLabel": "Wokół ogrodu",
+    "aroundHint": "Huerta liczy, ile godzin słońca dostaje każda grządka, miesiąc po miesiącu. Sześć lub więcej to pełne słońce.",
+    "side": {
+      "n": "Północ",
+      "ne": "Północny wschód",
+      "e": "Wschód",
+      "se": "Południowy wschód",
+      "s": "Południe",
+      "sw": "Południowy zachód",
+      "w": "Zachód",
+      "nw": "Północny zachód"
+    },
+    "sideKind": {
+      "open": "Otwarte",
+      "fence": "Płot lub żywopłot",
+      "house": "Dom lub mur",
+      "trees": "Wysokie drzewa"
+    },
+    "sun": {
+      "here_one": "Około {{count}} godziny słońca dziennie w tym miejscu ({{month}}), {{when}}.",
+      "here_few": "Około {{count}} godzin słońca dziennie w tym miejscu ({{month}}), {{when}}.",
+      "here_many": "Około {{count}} godzin słońca dziennie w tym miejscu ({{month}}), {{when}}.",
+      "here_other": "Około {{count}} godziny słońca dziennie w tym miejscu ({{month}}), {{when}}.",
+      "none": "Prawie bez bezpośredniego słońca w tym miejscu ({{month}}).",
+      "when": {
+        "allDay": "przez większość dnia",
+        "morning": "głównie rano",
+        "afternoon": "głównie po południu",
+        "midday": "około południa",
+        "morningEvening": "rano i wieczorem"
+      },
+      "short": "To miejsce jest za bardzo zacienione dla tej uprawy ({{crop}}): potrzebuje co najmniej {{hours}} godz. słońca dziennie.",
+      "shortCount_one": "! 1 uprawa w zbyt dużym cieniu",
+      "shortCount_few": "! {{count}} uprawy w zbyt dużym cieniu",
+      "shortCount_many": "! {{count}} upraw w zbyt dużym cieniu",
+      "shortCount_other": "! {{count}} uprawy w zbyt dużym cieniu",
+      "shortHint": "Uprawy w miejscu, gdzie mają mniej słońca, niż potrzebują. Dotknij, aby je zaznaczyć."
+    },
+    "sideBand": {
+      "fence": "Płot",
+      "house": "Dom",
+      "trees": "Drzewa"
+    },
+    "shade": {
+      "label": "Cień w dniu {{date}}",
+      "time": {
+        "morning": "Rano",
+        "midday": "Południe",
+        "afternoon": "Popołudnie"
+      },
+      "when": {
+        "morning": "rano",
+        "midday": "w południe",
+        "afternoon": "po południu"
+      },
+      "key": "Cień {{when}} w dniu {{date}}"
+    },
+    "sunKey": {
+      "label": "Słońce ({{month}}):",
+      "full": "6 godzin lub więcej",
+      "part": "3–6 godzin",
+      "little": "Poniżej 3 godzin"
+    }
+  },
+  "year": {
+    "title": "Kalendarz siewu",
+    "seoTitle": "Kalendarz siewu dla twojej okolicy",
+    "failed": "Nie udało się wczytać kalendarza. Spróbuj ponownie za chwilę.",
+    "none": "Huerta nie ma tu kalendarza. Wybierz pobliską miejscowość.",
+    "description": "Kiedy siać, sadzić i zbierać każdą uprawę w twojej okolicy – wyliczone na podstawie tutejszego klimatu.",
+    "around": "{{place}} i okolice, w typowym roku.",
+    "noPlace": "Wybierz swoją miejscowość, żeby zobaczyć jej rok.",
+    "crop": "Uprawa",
+    "sow": "Siew lub sadzenie",
+    "harvest": "Zbiór lub kwitnienie",
+    "thisMonth": "Ten miesiąc ({{month}})",
+    "notHere": "Tu nie rosną w gruncie: {{crops}}.",
+    "backIn": "Następny termin: {{month}}",
+    "note": "Miesiące siewu wyznaczamy według tych samych zasad co cotygodniowe porady, dla typowego roku w twojej okolicy. Miesiące zbioru są przybliżone. Uprawa wysiewana w kilku porach roku ma osobny wiersz dla każdej z nich. Tę, która zimuje, zbiera się w następnym roku.",
+    "nextYear": "w następnym roku",
+    "season": {
+      "spring": "Wiosna",
+      "summer": "Lato",
+      "autumn": "Jesień",
+      "winter": "Zima",
+      "overwinter": "Zimu­jące"
+    }
+  },
+  "alerts": {
+    "more_one": "i jeszcze {{count}}",
+    "more_few": "i jeszcze {{count}}",
+    "more_many": "i jeszcze {{count}}",
+    "more_other": "i jeszcze {{count}}",
+    "title": "Poranne powiadomienia",
+    "text": "Jedno powiadomienie około 8:00, gdy twój ogród potrzebuje czegoś nowego.",
+    "kinds": {
+      "frost": "Przymrozki i nawałnice",
+      "care": "Pielęgnacja",
+      "water": "Podlewanie i deszcz",
+      "sow": "Pora siewu"
+    },
+    "homeScreen": "Na iPhonie najpierw dodaj Funges do ekranu początkowego („Udostępnij”, potem „Do ekranu początkowego”) i tam włącz powiadomienia.",
+    "unsupported": "Ta przeglądarka nie obsługuje powiadomień.",
+    "denied": "Powiadomienia z Funges są zablokowane. Zezwól na nie w ustawieniach przeglądarki."
+  },
+  "early": "Wczesny dostęp",
+  "signin": {
+    "title": "Funges Huerta",
+    "pitch": "Funges podpowie ci, co uprawiać, gdzie to posadzić, kiedy siać lub sadzić i czego twój ogród potrzebuje w tym tygodniu – na podstawie prawdziwego klimatu w miejscu, gdzie jest twój ogród.",
+    "button": "Zaloguj się przez Google",
+    "small": "Bezpłatnie w okresie wczesnego dostępu. Przechowujemy twój adres e-mail i twoje ogrody, nic więcej. W każdej chwili możesz je usunąć na swoim koncie.",
+    "privacy": "Prywatność",
+    "working": "Logowanie…",
+    "doneElsewhere": "Zalogowano. Wróć do aplikacji Funges.",
+    "failed": "Logowanie się nie powiodło.",
+    "retry": "Spróbuj ponownie"
+  },
+  "account": {
+    "title": "Konto Huerta",
+    "signedInAs": "Zalogowano jako {{email}}",
+    "signOut": "Wyloguj się",
+    "delete": "Usuń konto",
+    "deleteTitle": "Usunąć konto?",
+    "deleteText": "Razem z nim znikną twoje ogrody i powiadomienia, na wszystkich urządzeniach. Tego nie da się cofnąć.",
+    "deleteConfirm": "Usuń na zawsze",
+    "cancel": "Anuluj",
+    "failed": "Nie udało się. Sprawdź połączenie i spróbuj ponownie."
+  },
+  "gardens": {
+    "label": "Twoje ogrody",
+    "default": "Mój ogród",
+    "new": "Nowy ogród",
+    "rename": "Zmień nazwę",
+    "name": "Nazwa",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "delete": "Usuń ten ogród",
+    "deleteText": "Jego plan też zostanie usunięty, na wszystkich urządzeniach.",
+    "offline": "Brak połączenia z Funges. Spróbuj ponownie, gdy będziesz online.",
+    "numbered": "Ogród {{n}}"
+  },
+  "guide": {
+    "title": "Pierwsze kroki",
+    "hide": "Ukryj",
+    "place": {
+      "title": "Gdzie jest twój ogród?",
+      "text": "Użyj swojej lokalizacji albo znajdź ogród na mapie, żeby wszystko tutaj było wyliczone dla twojej okolicy.",
+      "action": "Znajdź go na mapie",
+      "failed": "Nie udało się ustalić twojej lokalizacji. Znajdź ogród na mapie."
+    },
+    "plan": {
+      "title": "Zaplanuj grządki",
+      "text": "Wypełniliśmy twoje grządki tym, co teraz można siać i sadzić w twojej okolicy. Żeby to zmienić, dotknij grządki, a potem uprawy.",
+      "keep": "Zostaw ten plan",
+      "empty": "W twojej okolicy nic teraz nie trafia do gruntu. Dotknij grządki, a potem uprawy: Huerta ustawi datę, od której będzie można ją siać lub sadzić."
+    },
+    "sow": {
+      "title": "Siej i odhaczaj",
+      "text": "Lista na ten tydzień podpowiada, co, gdzie i jak siać. Odhacz każdą uprawę, gdy będzie w gruncie, a Huerta będzie ją śledzić od tej chwili."
+    },
+    "step": "Krok {{n}} z 3"
+  },
+  "views": {
+    "all": "Wszystkie",
+    "harvest": "Zbieraj teraz",
+    "none": "Tu w tym tygodniu nic nie ma.",
+    "until": "Aż po {{month}}",
+    "allYear": "Cały rok",
+    "allGardens": "Wszystkie uprawy"
+  },
+  "landing": {
+    "headline": "Twój ogród tydzień po tygodniu",
+    "intro": "Co siać, sadzić, podlewać i zbierać w twojej okolicy – według prognozy z dzisiejszej nocy",
+    "live": {
+      "sow": "{{area}}: czas siać – {{crop}} w {{areas}} obszarach",
+      "plant": "{{area}}: czas sadzić – {{crop}} w {{areas}} obszarach"
+    },
+    "headerLink": "Co siać teraz",
+    "cta": "Zaplanuj mój ogród",
+    "week": {
+      "heading": "Podpowiada, co zrobić w tym tygodniu",
+      "body": "Każda praca z datą dla twojego ogrodu: kiedy siać, kiedy sadzić, kiedy podlewać i kiedy okryć przed przymrozkiem. Odhacz, gdy będzie zrobione",
+      "title": "W tym tygodniu",
+      "plant": {
+        "job": "Posadź czosnek",
+        "why": "Gleba ochłodziła się do 12 °C – w sam raz"
+      },
+      "water": {
+        "job": "Podlej sałatę",
+        "why": "Od sześciu dni bez deszczu"
+      },
+      "frost": {
+        "job": "Okryj boćwinę w czwartek",
+        "why": "Tej nocy prawdopodobny przymrozek"
+      }
+    },
+    "coverage": "Dla ogrodów w całej Europie i Ameryce Północnej",
+    "journey": "Od nasionka do talerza",
+    "plan": {
+      "heading": "Planuj",
+      "body": "Narysuj grządki, a dostaniesz plan dopasowany do twojej okolicy i pory roku",
+      "link": "Zaplanuj mój ogród"
+    },
+    "plant": {
+      "heading": "Siej i sadź",
+      "body": "Każda uprawa wtedy, gdy twoja gleba jest na nią gotowa, a nie wtedy, gdy każe torebka z nasionami",
+      "link": "Co siać teraz"
+    },
+    "care": {
+      "heading": "Pielęgnuj",
+      "body": "Nadchodzący przymrozek albo suchy tydzień: mapa pokazuje to dla twojej okolicy",
+      "link": "Otwórz mapę"
+    },
+    "harvest": {
+      "heading": "Zbieraj",
+      "body": "Zobacz, kiedy każda uprawa będzie gotowa do zbioru – zależnie od tego, jak ciepłe okażą się twoje tygodnie",
+      "link": "Otwórz kalendarz"
+    },
+    "closing": "Załóż swój ogród",
+    "early": "Huerta jest we wczesnej wersji: jej porady z każdym tygodniem są lepsze.",
+    "feedback": "Napisz mi, co jest nie tak!"
+  },
+  "page": {
+    "title": "{{name}}: {{start}}, pielęgnacja i {{end}}",
+    "description": "{{name}} w twojej okolicy: {{start}} i jego terminy, pielęgnacja, {{end}} i na co uważać.",
+    "start": {
+      "sow": "siew",
+      "plant": "sadzenie"
+    },
+    "end": {
+      "vegetable": "zbiór",
+      "fruit": "zbiór",
+      "herb": "zbiór",
+      "flower": "kwitnienie",
+      "cover": "wkopywanie"
+    },
+    "signIn": "Zaloguj się i zaplanuj swój ogród",
+    "home": "Huerta",
+    "allCrops": "Wszystkie uprawy"
+  }
+}

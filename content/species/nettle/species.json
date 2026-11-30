@@ -99,6 +99,20 @@
         "keeps": "Escalde-as, esprema-as e congele-as em porções, que duram meses. Para chá, seque as folhas num sítio arejado e à sombra.",
         "source": "Identificação, habitat e cozinha: NC State Extension e Woodland Trust. Época: Woodland Trust e registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Pokrzywa zwyczajna",
+      "description": "Pożywne dzikie warzywo z parzącymi włoskami, które przed jedzeniem zawsze się gotuje.",
+      "howTo": "Rośnie wiosną i latem na nieużytkach, przy żywopłotach i na skrajach lasów",
+      "guide": {
+        "identify": "Pokrzywa rośnie prosto, ma czworokanciastą łodygę i liście ułożone naprzeciwlegle parami. Liście są sercowate do jajowatych, zaostrzone i grubo piłkowane, a tak jak łodyga pokryte parzącymi włoskami. Od początku lata w kątach liści zwisają cienkie frędzle drobnych, zielonkawych kwiatów.\nJasnoty wyglądają podobnie, ale nie parzą, a przy tym mają okazałe, wargowe kwiaty, białe, żółte albo purpurowe.",
+        "habitat": "Pokrzywy rosną w gęstych łanach na żyznej, wilgotnej glebie. Szukaj ich na skrajach lasów, nad rzekami, w rowach, przy żywopłotach oraz wokół gospodarstw i starych budynków.\nSą pospolite w całej Europie, choć na południu trzymają się głównie wilgotnych, zacienionych miejsc. Rosną też w większej części USA, zwłaszcza wzdłuż strumieni i w wilgotnych, widnych lasach.",
+        "season": "Młode pędy pojawiają się od lutego tam, gdzie klimat jest łagodny, a dalej na północy od marca. Możesz je zbierać do kwitnienia, które zaczyna się mniej więcej w czerwcu.\nŚcięte albo skoszone łany wypuszczają świeże pędy, z których późnym latem i jesienią masz drugi zbiór.",
+        "picking": "Załóż rękawice, obetnij nożyczkami kilka górnych par liści i zostaw korzenie. Omijaj pobocza dróg, pryskane skraje pól i ścieżki, na których ludzie wyprowadzają psy.\nŁany pokrzyw karmią też gąsienice wielu motyli.",
+        "kitchen": "Przed jedzeniem pokrzywy zawsze ugotuj albo zblanszuj. Pod wpływem ciepła przestają parzyć, podobnie jak po dokładnym wysuszeniu.\nUmyte wierzchołki wrzuć na kilka minut do wrzącej, osolonej wody, a potem używaj jak szpinaku w zupie, risotto, omletach albo pesto. Smakują jak szpinak, tylko trochę bardziej ziemiście.",
+        "keeps": "Zblanszowane, odciśnięte i zamrożone w porcjach wytrzymają miesiącami. Na herbatę susz liście w zacienionym, przewiewnym miejscu.",
+        "source": "Rozpoznawanie, siedlisko i przyrządzanie: NC State Extension i Woodland Trust. Sezon: Woodland Trust i dane z GBIF."
+      }
     }
   },
   "identification": {

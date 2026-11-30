@@ -99,6 +99,20 @@
         "keeps": "A fruta madura só dura uns dias à temperatura ambiente e cerca de uma semana no frigorífico. A que se apanha pouco antes de estar bem madura aguenta até três semanas no frigorífico, e depois acaba de amadurecer à temperatura ambiente.\nA polpa tirada à colher aguenta até um ano no congelador.",
         "source": "Identificação e distribuição: University of Kentucky, Center for Crop Diversification. Maturação, preparação e conservação: serviço de extensão de Purdue. Reações: Memorial Sloan Kettering Cancer Center."
       }
+    },
+    "pl": {
+      "name": "Asymina trójklapowa",
+      "description": "Największy rodzimy owoc Ameryki Północnej: zielony, w kształcie mango, z miąższem miękkim jak budyń, o smaku banana i mango.",
+      "howTo": "Od końca sierpnia do października, gdy owoce miękną i spadają, szukaj jej w podszycie lasów w dolinach rzek na wschodzie USA. Jedz tylko miąższ: skórka i nasiona są trujące",
+      "guide": {
+        "identify": "Asymina to niewielkie drzewo podszytu, które z odrostów korzeniowych często tworzy kępy. Jej duże, zwisające liście są najszersze powyżej połowy długości, a roztarte pachną zieloną papryką. Wiosną, jeszcze przed liśćmi, rozwijają się ciemnobordowe kwiaty o sześciu płatkach.\nOwoc jest podłużny, zielony do żółtozielonego i rośnie pojedynczo albo w gronach po dwa do dziewięciu. W środku miękki, żółty miąższ o konsystencji budyniu otacza dwa rzędy dużych, płaskich, brązowych nasion.",
+        "habitat": "Asymina rośnie w wilgotnych, żyznych lasach na terenach zalewowych rzek, nad strumieniami i na zacienionych dolnych częściach zboczy.\nNaturalnie występuje na całym wschodzie USA, od północnej Florydy po Wielkie Jeziora i południowe Ontario, a na zachód sięga po wschodnią Nebraskę, Kansas, Oklahomę i Teksas. Na zachodzie USA dziko nie rośnie.",
+        "season": "Owoce dojrzewają na południu od końca sierpnia, a na północy we wrześniu i październiku. Na każdym drzewie owoce dojrzewają w ciągu tygodnia lub dwóch, a dojrzałe spadają na ziemię.",
+        "picking": "Dojrzały owoc ma intensywny, owocowy zapach i lekko ustępuje pod delikatnym naciskiem, jak brzoskwinia. Kolor skórki nie jest pewnym wskaźnikiem.\nZbieraj świeże spady albo delikatnie potrząśnij pniem, a w sezonie zaglądaj co dzień lub dwa. Obchodź się z owocami ostrożnie, bo łatwo się obijają.",
+        "kitchen": "Gdy masz pewność co do drzewa, jedz tylko miąższ. Przekrój owoc wzdłuż na pół i wybierz miąższ łyżką, oddzielając go od skórki i nasion. Nigdy nie jedz ani nie gryź skórki czy nasion.\nMiąższ smakuje bananem i mango i może zastąpić banana w chlebkach, lodach i deserach, choć dzikie owoce mogą mieć gorzki posmak.\nU niektórych osób wywołuje wymioty albo reakcję alergiczną, więc najpierw spróbuj niewielkiej ilości. Źródła medyczne odradzają też jedzenie jej owoców w dużych ilościach przez dłuższy czas. Miąższ zawiera anonacynę, związek, który w badaniach laboratoryjnych okazał się toksyczny dla komórek nerwowych.",
+        "keeps": "Dojrzałe owoce wytrzymują w temperaturze pokojowej zaledwie kilka dni, a w lodówce około tygodnia. Owoce zerwane tuż przed pełną dojrzałością przetrwają w lodówce do trzech tygodni, a potem dojrzeją w temperaturze pokojowej.\nWybrany łyżką miąższ można mrozić do roku.",
+        "source": "Rozpoznawanie i zasięg: University of Kentucky Center for Crop Diversification. Dojrzałość, przygotowanie i przechowywanie: Purdue Extension. Reakcje: Memorial Sloan Kettering Cancer Center."
+      }
     }
   },
   "identification": {

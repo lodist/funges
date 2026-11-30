@@ -99,6 +99,20 @@
         "keeps": "Num saco, aguenta bem no frigorífico: demora a apodrecer e os insetos deixam-no em paz.",
         "source": "Identificação e distribuição: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), o departamento de Biodiversidade da Austrália Ocidental e a Landcare Research (Nova Zelândia). Comestibilidade: Wild Mushrooming (Pouliot e May, recenseado no MykoWeb), o blogue de um apanhador da Austrália Ocidental e o Hidden Forest. Fungos de espinhos: Fungimap e Wikipédia. Regras de apanha: SBS, Gourmet Traveller e o Department of Conservation. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Kolczak australijski",
+      "description": "Rodzimy kolczak Australii i Nowej Zelandii: mały kapelusz od kremowego po pomarańczowy, a pod nim zamiast blaszek miękkie kolce. Przez zimę kryje się w ściółce rodzimych lasów.",
+      "howTo": "Od czerwca do września szukaj go w rodzimych lasach i zaroślach drzewa herbacianego. Odwróć kapelusz: pod spodem mają być miękkie kolce, nie blaszki",
+      "guide": {
+        "identify": "Mały kapelusz, zwykle o średnicy 1–6 cm, w Nowej Zelandii jest biały do kremowego, a w Australii często matowopomarańczowy, morelowy albo kasztanowobrązowy. Jest płaski albo lekko wklęsły, często asymetryczny, z falistym brzegiem.\nOdwróć go. Pod spodem zamiast blaszek są gęste, miękkie kolce długości około 3–5 mm, kremowobiałe i łatwo odłamujące się.\nTrzon jest krótki i pełny, ma do 4 cm długości i barwę kapelusza. Miąższ jest biały.\nNaukowcy uznają go za grupę około sześciu gatunków, wszystkich bardzo podobnych do europejskiego kolczaka obłączastego.\nKolczakówki (Hydnellum) i korkozęby (Phellodon) też mają kolce pod kapeluszem, ale ich kapelusze są małe i matowobrązowe, a miąższ twardy, zdrewniały albo skórzasty. Są zbyt twarde, żeby je jeść.\nKurka australijska ma tępe listewki, a nie kolce. Nic, co ma pod kapeluszem blaszki albo pory, nie jest kolczakiem.",
+        "habitat": "Rośnie na ziemi, w ściółce i mchu pod rodzimymi drzewami. Szukaj go w lasach eukaliptusowych z karri, jarrah czy messmate, a także w nadmorskich zadrzewieniach i zaroślach drzewa herbacianego. W Nowej Zelandii rośnie pod rodzimymi drzewami i krzewami, często przy drzewie herbacianym.\nWyrasta grupami, czasem w kręgach. Kapelusze są często małe i do połowy zagrzebane, więc patrz uważnie.\nSpotkasz go w całej wschodniej Australii i na Tasmanii, a także w Australii Zachodniej i w całej Nowej Zelandii.",
+        "season": "Pojawia się przez zimę aż do wczesnej wiosny, głównie od czerwca do września, choć pojedyncze okazy wyrastają już w maju. W lasach jarrah wokół Perth najlepszym miesiącem jest sierpień.\nOwocniki długo nie gniją, więc mogą stać w lesie całymi tygodniami.",
+        "picking": "Odcinaj go u podstawy, a maleńkie okazy zostaw, niech rosną.\nW parkach narodowych zbieranie jest zabronione. W Nowej Zelandii na gruntach Departamentu Ochrony Przyrody (Department of Conservation) potrzebujesz jego zgody. Gdzie indziej najpierw sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność, że to on, dobrze go przyrządź. Główny australijski przewodnik dla zbieraczy zalicza kolczaka australijskiego do swoich dziesięciu dzikich gatunków jadalnych. Spróbuj go gotować na wolnym ogniu w bulionie z kurczaka i czerwonym winie, aż płynu ubędzie o połowę, a potem dodaj kurczaka, warzywa i odrobinę śmietany.\nNowozelandzka baza danych Hidden Forest podaje jednak, że jego jadalność jest nieznana. Za pierwszym razem zjedz tylko trochę.",
+        "keeps": "W torebce dobrze się przechowuje w lodówce. Długo nie gnije, a owady go omijają.",
+        "source": "Rozpoznawanie i zasięg: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), Department of Biodiversity, Conservation and Attractions Australii Zachodniej i Landcare Research (Nowa Zelandia). Jadalność: Wild Mushrooming (Pouliot i May, recenzja w MykoWeb), blog zbieracza z Australii Zachodniej i Hidden Forest. Grzyby z kolcami: Fungimap i Wikipedia. Zasady zbioru: SBS, Gourmet Traveller i Department of Conservation. Sezon: dane z GBIF."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "Apanhe-as mesmo antes de as usar, porque as flores murcham depressa, e até lá guarde-as no frigorífico, entre folhas de papel de cozinha húmido.",
         "source": "Identificação e habitat: The Wildlife Trusts e extensão da NC State. Cozinha e segurança: extensão da Colorado State University e da NC State."
       }
+    },
+    "pl": {
+      "name": "Stokrotka pospolita",
+      "description": "Drobne białe kwiaty z żółtym środkiem, tuż przy ziemi.",
+      "howTo": "Wiosną i latem pospolita na trawnikach, łąkach i terenach trawiastych",
+      "guide": {
+        "identify": "Stokrotka pospolita to niska roślina, której łopatkowate, lekko owłosione liście tworzą płaską rozetę przyciśniętą do ziemi. Każda bezlistna, owłosiona szypułka niesie jeden koszyczek o średnicy około 2 cm, z białymi, często różowo zakończonymi kwiatami języczkowymi wokół żółtego środka. Koszyczki zamykają się na noc i przy pochmurnej pogodzie.\nNiektóre rośliny wyglądają podobnie, ale to inne gatunki. Jastrun właściwy i inne większe kwiaty podobne do stokrotki rosną na ulistnionych łodygach, a maruny i rumianki mają pierzaste liście.",
+        "habitat": "Rośnie na trawnikach, niskiej murawie, wypasanych pastwiskach, poboczach i ścieżkach, w słońcu, na wilgotnej glebie. Znajdziesz ją niemal wszędzie w Europie.\nDo Stanów Zjednoczonych trafiła z Europy i rośnie tam teraz na trawnikach i wilgotnych, rozkopanych terenach, zwłaszcza tam, gdzie lata są chłodne.",
+        "season": "Tam, gdzie zimy są łagodne, kwitnie prawie przez cały rok, najobficiej od wiosny do wczesnego lata. W chłodnych regionach i w dużej części USA kwitnie od wiosny do wczesnego lata, a potem aż do przymrozków widać już tylko pojedyncze kwiaty.",
+        "picking": "Urywaj palcami koszyczki i kilka młodych liści, po trochu z wielu roślin, a rozety zostaw na miejscu. Omijaj trawniki pryskane środkami chwastobójczymi lub nawożone, miejsca, gdzie wyprowadza się psy, i pobocza dróg.",
+        "kitchen": "Gdy oznaczysz ją z całą pewnością, możesz jeść kwiaty i młode liście na surowo, w małych ilościach, w sałatkach i kanapkach albo jako dekorację. W smaku są łagodne lub lekko gorzkie, a starsze liście są twarde. Delikatnie opłucz je w chłodnej wodzie.\nNa początek spróbuj tylko odrobiny. U osób uczulonych na rośliny z rodziny astrowatych może wystąpić reakcja, a duże ilości mogą wywołać rozstrój żołądka. Unikaj jej w ciąży i w okresie karmienia piersią.",
+        "keeps": "Zbieraj je tuż przed użyciem, bo kwiaty szybko więdną. Do tego czasu trzymaj je w lodówce między wilgotnymi ręcznikami papierowymi.",
+        "source": "Rozpoznawanie i siedlisko: The Wildlife Trusts i NC State Extension. Kuchnia i bezpieczeństwo: Colorado State University Extension i NC State Extension."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "Num cesto ao calor estragam-se depressa. Mantenha-os frescos e coma-os no próprio dia. Pode congelá-los, mas ao descongelar ficam moles.",
         "source": "Identificação e habitat: Woodland Trust e Botanical Society of Britain and Ireland (BSBI). Ténia-da-raposa: Serviço Estatal de Saúde e Segurança Alimentar da Baviera (LGL)."
       }
+    },
+    "pl": {
+      "name": "Poziomka pospolita",
+      "description": "Małe czerwone owoce pełne smaku, z białymi kwiatami i liśćmi złożonymi z trzech listków.",
+      "howTo": "Szukaj ich wiosną i latem na łąkach, skrajach lasów i w miejscach trawiastych",
+      "guide": {
+        "identify": "Poziomka to niska roślina, która rozrasta się za pomocą rozłogów ukorzeniających się na ziemi. Jej liście na długich ogonkach mają trzy ząbkowane listki, żywozielone i lekko błyszczące, a ząbek na szczycie każdego listka jest tak długi jak sąsiednie albo dłuższy.\nKwiaty są białe, z pięcioma zaokrąglonymi płatkami i żółtym środkiem. Owoc to mały czerwony stożek z drobnymi nasionkami na powierzchni, zwisający na cienkiej szypułce.\nPięciornik płonny (Potentilla sterilis) kwitnie wcześniej i nie ma mięsistych owoców. Jego wcięte płatki mają między sobą przerwy, a szczytowy ząbek każdego listka jest krótszy od sąsiednich.\nPoziomkówka indyjska (Potentilla indica) ma żółte kwiaty i okrągłe, gąbczaste owoce bez smaku.",
+        "habitat": "Szukaj na skrajach lasów i na polanach, na nasłonecznionych skarpach i poboczach ścieżek, u stóp żywopłotów i na starych łąkach. Często rośnie na suchej, kamienistej lub wapiennej glebie, w całej Europie od nizin po góry.\nW USA rośnie w widnych lasach i na polanach na północy oraz w górach na zachodzie, a typową dziką poziomką pól i łąk jest tam większa poziomka wirginijska (Fragaria virginiana).",
+        "season": "Kwitnie od kwietnia, a owoce dojrzewają w południowej Europie od końca maja, gdzie indziej od czerwca. Rośliny owocują przez całe lato, a w górach i na północy aż do sierpnia.",
+        "picking": "Zrywaj tylko całkiem czerwone owoce, odszczypując szypułkę, i nigdy nie wyrywaj roślin. W Anglii poziomka ma status gatunku bliskiego zagrożenia, więc zbieraj tam oszczędnie.\nBawarski urząd zdrowia (LGL) podaje, że w Europie Środkowej nie wykazano, by jedzenie dzikich owoców leśnych było czynnikiem ryzyka zakażenia tasiemcem lisim (bąblowcem), ale i tak zaleca dokładnie je myć. Jaja tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a domowe mrożenie ich nie zabija.",
+        "kitchen": "Kiedy już na pewno rozpoznasz roślinę, jedz owoce na surowo i niedługo po zebraniu, a opłucz je krótko tuż przed jedzeniem.\nMają intensywniejszy smak niż ogrodowe truskawki, choć różni się on w zależności od rośliny. Garść wystarczy, by nadać aromat śmietanie, jogurtowi albo tarcie.",
+        "keeps": "W ciepłym koszyku szybko się psują, więc trzymaj je w chłodzie i zjedz tego samego dnia. Możesz je zamrozić, ale po rozmrożeniu są miękkie.",
+        "source": "Rozpoznawanie i siedlisko: Woodland Trust i Botanical Society of Britain and Ireland (BSBI). Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+      }
     }
   },
   "identification": {

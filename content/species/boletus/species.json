@@ -99,6 +99,20 @@
         "keeps": "Todos secam bem em fatias finas.",
         "source": "Identificação e habitat: Regione Piemonte, First Nature e MushroomExpert. Época: registos do GBIF. Regras: BArtSchV (Alemanha). Césio: Serviço Federal alemão de Proteção contra Radiações (BfS)."
       }
+    },
+    "pl": {
+      "name": "Borowiki (prawdziwki i podgrzybek brunatny)",
+      "description": "Prawdziwki i podgrzybek brunatny razem: w Europie borowik szlachetny, sosnowy, ciemnobrązowy i usiatkowany oraz podgrzybek brunatny, a do tego prawdziwki z Ameryki Północnej.",
+      "howTo": "Każde miejsce pokazuje najwyższy z ich wyników. Szukaj w lasach bukowych, dębowych, kasztanowych, sosnowych i świerkowych dwa do czterech tygodni po porządnym deszczu",
+      "guide": {
+        "identify": "Ta grupa łączy kilka borowików. W Europie to prawdziwki: borowik szlachetny (Boletus edulis), sosnowy, ciemnobrązowy i usiatkowany, a Ameryka Północna dokłada borowika wschodnioamerykańskiego i borowika z Gór Skalistych. Należy tu też podgrzybek brunatny (Imleria badia).\nPrawdziwki i ich amerykańscy krewni mają za młodu białe pory, siateczkę na trzonie i biały miąższ, który nie sinieje. Podgrzybek brunatny ma żółte pory, które po uciśnięciu zasiniają się na niebieskozielono, i prążkowany trzon bez siateczki.\nRozróżnisz je po kapeluszu. U borowika szlachetnego jest brązowy i tłustawy, u sosnowego winnoczerwony, a u ciemnobrązowego prawie czarny i aksamitny. Borowik usiatkowany ma kapelusz jasny i spękany, wschodnioamerykański płowy do liliowobrązowego, borowik z Gór Skalistych ceglastoczerwony, a podgrzybek brunatny kasztanowy i lepki.\nCzerwone lub pomarańczowe pory oznaczają toksycznego borowika, na przykład borowika szatańskiego (Rubroboletus satanas). Różowe pory i ciemna siateczka na trzonie oznaczają goryczaka żółciowego (Tylopilus felleus).",
+        "habitat": "Wszystkie żyją w symbiozie z drzewami. Borowik szlachetny rośnie pod drzewami iglastymi, bukami i dębami, a sosnowy pod sosnami i świerkami. Ciemnobrązowy i usiatkowany lubią dęby i kasztany jadalne w ciepłych lasach, a podgrzybek brunatny rośnie pod drzewami iglastymi na kwaśnym piasku.\nBorowik wschodnioamerykański rośnie w dębowych lasach na wschodzie USA, a borowik z Gór Skalistych pod świerkami wysoko w górach.",
+        "season": "Razem pojawiają się od maja do pierwszych przymrozków. Borowik usiatkowany zaczyna w maju, a na drugim końcu sezonu podgrzybka brunatnego jest najwięcej w październiku. Borowik szlachetny wyrasta głównie od sierpnia do października.\nWysypy przychodzą dwa, trzy tygodnie po porządnym deszczu.",
+        "picking": "Zbieraj tylko to, co potrafisz z całą pewnością nazwać, i każdy gatunek trzymaj w koszyku osobno. W Niemczech borowika szlachetnego wolno zbierać tylko w małych ilościach na własny użytek, a borowik ciemnobrązowy jest chroniony. We Włoszech i w Hiszpanii często potrzebne jest pozwolenie.",
+        "kitchen": "Najpierw każdy okaz oznacz z całą pewnością, potem wszystkie oczyść szczoteczką, pokrój, żeby sprawdzić, czy nie są robaczywe, i poddaj dokładnej obróbce termicznej.\nPodgrzybek brunatny gromadzi radioaktywny cez. W niektórych częściach Bawarii i Austrii jedz go tylko od czasu do czasu.",
+        "keeps": "Wszystkie dobrze się suszą pokrojone w cienkie plasterki.",
+        "source": "Rozpoznawanie i siedlisko: Regione Piemonte, First Nature i MushroomExpert. Sezon: dane GBIF. Przepisy: BArtSchV (Niemcy). Cez: niemiecki Federalny Urząd Ochrony przed Promieniowaniem (BfS)."
+      }
     }
   },
   "identification": {

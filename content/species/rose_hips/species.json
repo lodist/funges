@@ -99,6 +99,20 @@
         "keeps": "Frescos, os cinórrodos aguentam cerca de uma semana no frigorífico, e também congelam bem. Sem sementes, as metades secas a 50 °C no máximo conservam-se muitos meses num frasco hermético.",
         "source": "Identificação e habitat: Woodland Trust e The Wildlife Trusts. Época, apanha e cozinha: extensão da University of Alaska Fairbanks e Bundeszentrum für Ernährung (BZfE, Alemanha)."
       }
+    },
+    "pl": {
+      "name": "Owoce dzikiej róży",
+      "description": "Czerwone jesienne owoce dzikich róż, bogate w witaminę C, z nasionami otulonymi w środku swędzącymi włoskami.",
+      "howTo": "Szukaj od końca sierpnia do listopada w żywopłotach, zaroślach i na skrajach lasów. Najbardziej miękkie są po pierwszych przymrozkach. Usuń nasiona i włoski, które podrażniają usta i przewód pokarmowy",
+      "guide": {
+        "identify": "Dzika róża to krzew o długich, łukowato wygiętych pędach, mocno zakrzywionych kolcach i liściach złożonych z 5–7 ząbkowanych listków.\nOwoce są owalne, gładkie i lśniąco szkarłatne, mają 1–2 cm długości, a dojrzałe nie mają już na sobie działek kielicha. W środku twarde nasiona tkwią wśród delikatnych, drażniących włosków.\nW tych samych żywopłotach rosną pochrzyn (Dioscorea communis), przestęp dwupienny i psianka słodkogórz: pnącza bez kolców, z których zwisają grona lśniących, czerwonych, trujących jagód.\nOwoc róży rośnie natomiast na kolczastym pędzie i jest pełen nasion otoczonych włoskami.",
+        "habitat": "Dzika róża rośnie w żywopłotach, zaroślach, na skrajach lasów i na zaniedbanych łąkach w całej Europie, od nizin po góry. W USA, gdzie ten gatunek tylko miejscami rośnie dziko, tak samo możesz wykorzystać owoce rodzimych dzikich róż i róży pomarszczonej.",
+        "season": "Owoce dojrzewają od września do listopada, a wiele z nich wisi na krzakach aż do zimy. Mróz sprawia, że miękną i słodnieją, ale im dłużej wiszą, tym mniej zostaje w nich witaminy C.",
+        "picking": "Zbieraj jędrne, w pełni wybarwione owoce, które lekko uginają się pod palcami. Bierz po kilka z każdego krzaka i zostaw dużo dla ptaków. Załóż rękawice i omijaj pobocza dróg oraz pryskane żywopłoty.",
+        "kitchen": "Kiedy masz pewność, że to owoce dzikiej róży, jedz tylko miąższ, bo nasiona i ich włoski podrażniają usta, przewód pokarmowy i skórę.\nOdetnij szypułkę i końcówkę, przekrój owoce na pół i wydrap wszystkie nasiona i włoski. Możesz też gotować je w całości na małym ogniu, przetrzeć przez gęste sito, a sok przecedzić jeszcze raz przez gazę.\nZ miąższu zrobisz syrop, galaretkę, dżem i herbatę. Dobrze pasuje do jabłek.",
+        "keeps": "Świeże owoce wytrzymają w lodówce około tygodnia i dobrze się mrożą. Połówki bez nasion, suszone w temperaturze najwyżej 50 °C, przechowasz w szczelnym słoiku przez wiele miesięcy.",
+        "source": "Rozpoznawanie i siedlisko: Woodland Trust i The Wildlife Trusts. Sezon, zbiór i kuchnia: University of Alaska Fairbanks Cooperative Extension i niemieckie Federalne Centrum Żywienia (Bundeszentrum für Ernährung, BZfE)."
+      }
     }
   },
   "identification": {

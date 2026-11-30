@@ -99,6 +99,20 @@
         "keeps": "Embrulhados num pano húmido, os talos aguentam uns dias no frigorífico, e depois de cozidos congelam bem.",
         "source": "Identificação, distribuição e época: IUCN Global Invasive Species Database e California Invasive Plant Council. Intoxicações por Atractylis: dados do centro antivenenos de Marrocos."
       }
+    },
+    "pl": {
+      "name": "Dziki karczoch",
+      "description": "Podobna do ostu roślina, krewniak karczocha ogrodowego, z jadalnymi pąkami kwiatowymi i łodygami.",
+      "howTo": "Rośnie na łąkach i polach. Młode pąki kwiatowe i delikatne łodygi zbieraj wiosną i wczesnym latem.",
+      "guide": {
+        "identify": "Dziki karczoch, zwany też dzikim kardem, tworzy dużą rozetę głęboko wcinanych liści, z wierzchu srebrzystych i szarozielonych, od spodu niemal białych, filcowato owłosionych. Każda łatka liścia kończy się sztywnym żółtym kolcem.\nPóźną wiosną wyrasta sztywna, rozgałęziona łodyga, sięgająca wysokości głowy, z koszyczkami podobnymi do małych karczochów. Okrywają je łuski zakończone kolcem, a rozwijają się z nich niebieskofioletowe kwiaty jak u ostu.\nUważaj na Atractylis gummifera, śmiertelnie trujący oset śródziemnomorski. Bywa mylony z dzikim karczochem i w Maroku doprowadził już do śmierci ludzi.\nAtractylis nie ma łodygi: różowy koszyczek siedzi płasko pośrodku kolczastej rozety. Kwitnie późnym latem i jesienią, a z korzenia sączy się lepka, gumowata wydzielina.\nNigdy nie jedz bezłodygowej rozety ostu ani korzenia ostu.",
+        "habitat": "Szukaj go na suchych, słonecznych, otwartych terenach: na pastwiskach, skrajach pól, poboczach dróg, odłogach i w zaroślach, często na glebie gliniastej.\nPochodzi z obszaru śródziemnomorskiego, od Portugalii po Grecję i Afrykę Północną. W północnej i środkowej Europie trafia się tylko jako roślina zdziczała z ogrodów.\nW Kalifornii to inwazyjny chwast terenów trawiastych i nadmorskich zarośli poniżej 500 m n.p.m., ale w pozostałych częściach USA rośnie w ogrodach.",
+        "season": "Rozeta rośnie po jesiennych deszczach i przez całą łagodną zimę. Jej ogonki liściowe zbierasz od późnej zimy do wiosny.\nKoszyczki pojawiają się późną wiosną i wczesnym latem. Kwitnie głównie w czerwcu i lipcu, a potem usycha w letniej suszy.",
+        "picking": "Załóż grube rękawice i odcinaj ogonki albo koszyczki nożem, a korzeń zostaw w ziemi.\nW naturalnym zasięgu zostaw część koszyczków, żeby zakwitły. W Kalifornii jest inaczej, bo tam to gatunek inwazyjny: zbieraj koszyczki, zanim wydadzą nasiona, i nigdy nie przenoś owocostanów w inne miejsca.\nNa terenach publicznych sprawdź miejscowe przepisy.",
+        "kitchen": "Zanim zaczniesz, musisz mieć całkowitą pewność co do oznaczenia. Obierz ogonki liściowe z kolców i włókien, a kawałki od razu wrzucaj do wody z cytryną, bo czernieją. Potem gotuj je do miękkości.\nSmakują jak gorzki karczoch, a dusi się je albo smaży w cieście.\nZ koszyczków oberwij kolczaste łuski i jedz delikatne dno i serce. Suszone kwiaty ścinają mleko przy wyrobie serów takich jak Serra da Estrela i Torta del Casar.",
+        "keeps": "Ogonki zawinięte w wilgotną ściereczkę wytrzymują w lodówce kilka dni, a po ugotowaniu dobrze się mrożą.",
+        "source": "Rozpoznawanie, zasięg i sezon: IUCN Global Invasive Species Database i California Invasive Plant Council. Zatrucia Atractylis: dane marokańskiego ośrodka toksykologicznego."
+      }
     }
   },
   "identification": {

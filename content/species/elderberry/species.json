@@ -100,6 +100,20 @@
         "keeps": "Os cachos frescos aguentam um ou dois dias no frigorífico. Se os congelar inteiros, as bagas soltam-se dos pés com uma simples sacudidela.\nCongeladas ou secas, as bagas têm na mesma de ser cozinhadas antes de se comerem.",
         "source": "Identificação e habitat: Woodland Trust. Toxicidade, cozedura e conservação: serviço de extensão da Oregon State University."
       }
+    },
+    "pl": {
+      "name": "Owoce czarnego bzu",
+      "description": "Drobne, ciemnofioletowe owoce, które zwisają kiściami z krzewów czarnego bzu.",
+      "howTo": "Jesienią szukaj czarnego bzu w żywopłotach i na skrajach lasów",
+      "guide": {
+        "identify": "Czarny bez to krzew lub niewielkie drzewo o szarobrązowej, korkowatej, bruzdowanej korze i miękkim białym rdzeniu w gałązkach. Liście są naprzeciwległe, z pięcioma do siedmiu ząbkowanymi listkami, choć bez kanadyjski może ich mieć aż jedenaście.\nWczesnym latem pojawiają się na nim płaskie kwiatostany kremowych, pachnących kwiatów, z których powstają szerokie kiście drobnych, fioletowoczarnych owoców na czerwonawych szypułkach. Dojrzałe kiście zwisają pod własnym ciężarem.\nBez hebd (Sambucus ebulus) to miękka roślina zielna, która co zimę zamiera, a jej kiście owoców sterczą prosto nad liśćmi.\nBez koralowy (Sambucus racemosa) ma czerwone owoce we wzniesionych, kopulastych kiściach.\nSzkarłatka amerykańska (Phytolacca americana) to wysoka roślina zielna o gładkich, purpurowoczerwonych łodygach i jagodach osadzonych wzdłuż długich kłosów, a nie w płaskich kiściach.",
+        "habitat": "Szukaj go w żywopłotach, na skrajach lasów, w zaroślach, nad rzekami, na nieużytkach i na obrzeżach wsi. Lubi żyzną, wilgotną glebę i rośnie w całej Europie z wyjątkiem dalekiej północy.\nNa wschodzie USA rodzimy bez kanadyjski rośnie nad strumieniami, przy mokrych rowach i na skrajach pól. Na zachodzie, na otwartych zboczach i w dolinach, spotkasz bez Sambucus cerulea, którego dojrzałe owoce pokrywa pylisty, niebieski nalot.",
+        "season": "Owoce dojrzewają wczesną jesienią: na ciepłych nizinach od końca sierpnia, a dalej na północy i w górach przez cały wrzesień aż do października. Kremowe kwiatostany pojawiają się wcześniej, od końca maja.",
+        "picking": "Ścinaj nożyczkami całe kiście, gdy wszystkie owoce są fioletowoczarne, a te, na których są jeszcze zielone lub czerwone owoce, zostaw. Omijaj ruchliwe pobocza i na każdym krzaku zostaw sporo dla ptaków.",
+        "kitchen": "Owoce czarnego bzu muszą przejść obróbkę termiczną. Surowe lub niedojrzałe owoce, szypułki, liście i nasiona zawierają związki, z których podczas trawienia uwalnia się cyjanowodór. Mogą wywołać nudności, wymioty i skurcze żołądka, ale dokładna obróbka termiczna rozkłada te związki.\nGdy oznaczysz je z całą pewnością, zdejmij owoce z szypułek widelcem i wyrzuć zielone owoce oraz każdy kawałek szypułki. Gotuj je na wolnym ogniu na syrop, galaretkę, sok, zupę albo nadzienie do ciasta.\nSmak jest głęboki, ziemisty i cierpki, dobrze pasuje do jabłek, gruszek, cynamonu i cytryny.\nCzerwonych owoców bzu koralowego nigdy nie używaj do jedzenia.",
+        "keeps": "Świeże kiście wytrzymają w lodówce dzień lub dwa. Jeśli zamrozisz je w całości, owoce łatwo strząśniesz z szypułek.\nMrożone i suszone owoce też trzeba przed jedzeniem poddać obróbce termicznej.",
+        "source": "Rozpoznawanie i siedlisko: Woodland Trust. Toksyczność, przyrządzanie i przechowywanie: Oregon State University Extension."
+      }
     }
   },
   "identification": {

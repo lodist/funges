@@ -99,6 +99,20 @@
         "keeps": "À temperatura ambiente, as castanhas frescas ganham bolor em cerca de duas semanas, mas no frigorífico aguentam uns dois meses. Também as pode congelar ou secar.",
         "source": "Identificação: Woodland Trust, ANSES e Oregon State University Extension. Colheita, confeção e conservação: Oregon State University Extension."
       }
+    },
+    "pl": {
+      "name": "Kasztan jadalny",
+      "description": "Duże, słodkie orzechy w kolczastych zielonych okrywach, które pękają, gdy dojrzeją.",
+      "howTo": "Jesienią znajdziesz go w kasztanowych gajach i lasach mieszanych, często przy ścieżkach",
+      "guide": {
+        "identify": "Kasztan jadalny ma długie, wąskie, błyszczące liście o długości 16–28 cm, z ostrymi ząbkami jak u piły i wieloma prostymi, równoległymi nerwami.\nOkrywa jest cała pokryta długimi, cienkimi kolcami ostrymi jak igły i zwykle mieści dwa lub trzy orzechy. Są spłaszczone z jednej lub obu stron i kończą się małym szpicem z pędzelkiem.\nNie myl go z toksycznym kasztanowcem zwyczajnym (Aesculus hippocastanum), który rośnie w parkach i przy ulicach. Ma on dłoniaste liście z pięciu do siedmiu listków i grubą zieloną okrywę z kilkoma krótkimi kolcami. W środku są jedno lub dwa okrągłe, lśniące nasiona bez szpica.\nW Ameryce Północnej toksyczne są też tamtejsze kasztanowce (inne gatunki Aesculus). Drzewo o dłoniastych liściach nigdy nie jest kasztanem jadalnym.",
+        "habitat": "Pochodzi z południowej Europy, zachodniej Azji i Afryki Północnej, a od dawna sadzi się go dla orzechów. Rośnie na kwaśnej, przepuszczalnej glebie i unika wapienia. Rozległe lasy kasztanowe porastają wzgórza od północnej Portugalii i Galicji po Sewenny, Korsykę i Apeniny.\nW Stanach Zjednoczonych, gdzie rak kory kasztana niemal wytępił rodzimy gatunek, większość kasztanów pochodzi z nasadzeń.",
+        "season": "Orzechy spadają od końca września do początku listopada, najwięcej w październiku, a na nizinach wcześniej niż w górach.",
+        "picking": "Chodź co kilka dni i zbieraj orzechy, które same spadły. Załóż grube rękawice albo otwieraj okrywy, tocząc je podeszwą buta. Zostaw orzechy z małymi dziurkami: to ślady po larwach ryjkowców lub motyli.\nWiele lasów kasztanowych to własność prywatna, a orzechy leżące na ziemi należą do właściciela, więc sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność, że to kasztany jadalne, przyrządź je na ciepło. Na surowo są cierpkie i ciężkostrawne.\nWyrzuć te, które pływają w wodzie, a w skorupce każdego zrób nacięcie, żeby nie pękły. Potem upiecz je albo gotuj na wolnym ogniu przez około 30 minut. Skorupkę i gorzką wewnętrzną skórkę zdejmij, póki są jeszcze ciepłe.\nSą słodkie i mączyste, dodaje się je do zup, farszów i purée.",
+        "keeps": "W temperaturze pokojowej świeże kasztany pleśnieją po mniej więcej dwóch tygodniach, ale w lodówce wytrzymują około dwóch miesięcy. Możesz je też zamrozić albo wysuszyć.",
+        "source": "Rozpoznawanie: Woodland Trust, ANSES (francuska agencja bezpieczeństwa żywności) i Oregon State University Extension. Zbiór, przyrządzanie i przechowywanie: Oregon State University Extension."
+      }
     }
   },
   "identification": {

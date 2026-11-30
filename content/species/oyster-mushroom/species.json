@@ -99,6 +99,20 @@
         "keeps": "Estraga-se depressa. Guarde-o uns dias no frigorífico, num saco de papel, ou cozinhe-o e congele-o.",
         "source": "Identificação e época: First Nature e MushroomExpert.com. Pleurocybella porrigens: Beaty Biodiversity Museum, Universidade da Colúmbia Britânica."
       }
+    },
+    "pl": {
+      "name": "Boczniak ostrygowaty",
+      "description": "Białoszary grzyb o wachlarzowatych kapeluszach, rosnący kępami na martwym drewnie.",
+      "howTo": "Jesienią i zimą szukaj ich na martwych drzewach, zwłaszcza na bukach i dębach",
+      "guide": {
+        "identify": "Boczniaki rosną na drewnie dachówkowato, piętro nad piętrem. Każdy kapelusz ma kształt muszli albo wachlarza, 5–18 cm średnicy i barwę niebieskoszarą, szarobrązową albo kremową.\nBiałe do kremowych blaszki zbiegają na krótki trzon, osadzony nie pośrodku, albo trzonu nie ma wcale. Miąższ jest biały i jędrny, zapach łagodny, a wysyp zarodników biały do bladoliliowego.\nUważaj na trzy podobne grzyby.\nTrujący kielichowiec (Omphalotus) rośnie kępami u stóp drzew i jest jaskrawopomarańczowy, łącznie z blaszkami.\nMaślanka wiązkowa (Hypholoma fasciculare) ma siarkowożółte kapelusze na centralnych trzonach i zielonkawożółte blaszki, które z czasem stają się fioletowobrązowe. Jest gorzka w smaku.\nBokówkę białą (Pleurocybella porrigens) łączono z przypadkami śmierci w Japonii. Jest czysto biała, cienka i prześwitująca i rośnie tylko na butwiejącym drewnie drzew iglastych.",
+        "habitat": "Rośnie na martwych albo zamierających drzewach liściastych, głównie na bukach, ale też na topolach, wierzbach, dębach i jesionach, a rzadko na iglastych. Szukaj go na stojących pniach, pniakach i leżących kłodach. Jest pospolity w całej Europie i Ameryce Północnej.",
+        "season": "To grzyb późnej jesieni i zimy, a do wzrostu pobudza go ochłodzenie albo pierwsze przymrozki po deszczu. Na południu Europy rośnie aż do stycznia albo lutego, a na wschodzie USA owocuje od października do początku kwietnia.",
+        "picking": "Odetnij kępę nożem u podstawy, zabierz jędrne, młode kapelusze, a stare albo podziurawione przez chrząszcze zostaw.\nW niektórych miejscach na zbieranie grzybów potrzebne jest pozwolenie albo obowiązują dzienne limity, więc sprawdź miejscowe przepisy.",
+        "kitchen": "Zanim trafi na patelnię, upewnij się, że to na pewno boczniak, a potem dobrze go przyrządź i nie jedz go na surowo.\nOdkrój twardą nasadę, porwij kapelusze na paski i smaż na mocnym ogniu, aż brzegi zrobią się chrupiące. Ma łagodny, lekko słodkawy smak i pasuje do czosnku, masła, sosu sojowego i jajek.",
+        "keeps": "Szybko się psuje. Trzymaj go w papierowej torbie w lodówce przez kilka dni albo przyrządź i zamroź.",
+        "source": "Rozpoznawanie i sezon: First Nature i MushroomExpert.com. Bokówka biała: Beaty Biodiversity Museum, University of British Columbia."
+      }
     }
   },
   "identification": {

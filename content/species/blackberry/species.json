@@ -99,6 +99,20 @@
         "keeps": "Sem lavar e espalhadas numa caixa baixa, aguentam um ou dois dias no frigorífico.\nPara as congelar, espalhe-as num tabuleiro e passe-as para sacos quando estiverem duras. Congeladas, são boas para cozinhar.",
         "source": "Identificação, habitat e usos: Woodland Trust. Ténia-da-raposa: Serviço Estatal de Saúde e Segurança Alimentar da Baviera (LGL)."
       }
+    },
+    "pl": {
+      "name": "Jeżyna",
+      "description": "Słodkie, ciemnofioletowe owoce na kolczastych krzakach.",
+      "howTo": "Późnym latem znajdziesz ją w żywopłotach, na skrajach lasów i w miejscach przekształconych przez człowieka",
+      "guide": {
+        "identify": "Jeżyny mają długie, łukowato wygięte pędy uzbrojone w haczykowate kolce. Każdy liść składa się z trzech lub pięciu ząbkowanych listków rozłożonych jak palce dłoni, ciemnozielonych z wierzchu i jaśniejszych od spodu. Kwiaty są białe lub różowe, pięciopłatkowe.\nOwoce składają się z wielu drobnych, okrągłych pestkowców i z zielonych stają się czerwone, a potem lśniąco czarne. Dojrzała jeżyna odrywa się razem z białym rdzeniem w środku, natomiast malina zostawia rdzeń na roślinie i jest pusta w środku.\nRubus fruticosus to zbiorcza grupa setek blisko spokrewnionych jeżyn, a wszystkie wykorzystuje się tak samo.",
+        "habitat": "Szukaj jej w żywopłotach, na skrajach lasów i polanach, w zaroślach, na nieużytkach i nasypach kolejowych. Rośnie niemal na każdej glebie, w całej Europie z wyjątkiem dalekiej północy.\nW Stanach Zjednoczonych rodzime jeżyny rosną na dawnych polach i skrajach lasów, a zawleczona jeżyna kaukaska (Rubus armeniacus) tworzy gęste zarośla na północnym zachodzie kraju, nad Pacyfikiem, i w Kalifornii.",
+        "season": "Na południu Europy i w USA owoce dojrzewają od lipca, a dalej na północy od końca lipca lub od sierpnia. Pojawiają się aż do pierwszych przymrozków we wrześniu i październiku.\nNa jednym krzaku często wiszą naraz kwiaty, zielone owoce i dojrzałe jeżyny.",
+        "picking": "Zrywaj tylko całkiem czarne owoce, które odchodzą przy lekkim pociągnięciu. Czerwone zostaw, a część dojrzałych zostaw też dla zwierząt. Omijaj ruchliwe pobocza i skraje pryskane środkami chwastobójczymi.\nW Europie Środkowej trzeba pamiętać o tasiemcu bąblowcu. Bawarski urząd zdrowia (LGL) podaje, że nie wykazano, by jedzenie dziko rosnących owoców było czynnikiem ryzyka zakażenia, ale i tak radzi je dokładnie myć. Jaja tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a domowe mrożenie ich nie zabija.",
+        "kitchen": "Gdy masz pewność co do rośliny, owoce możesz jeść na surowo albo na ciepło. Upiecz je z jabłkami pod kruszonką albo w plackach lub zrób z nich dżem, galaretkę, syrop i ocet.\nOpłucz je dopiero tuż przed użyciem i sprawdź, czy nie ma w nich owadów. Smak zależy od krzaka i bywa od słodkiego po cierpki.",
+        "keeps": "Nieumyte i rozłożone w płytkim pojemniku wytrzymają w lodówce dzień lub dwa.\nDo mrożenia rozłóż je na tacy, a gdy stwardnieją, przesyp do woreczków. Mrożone owoce dobrze sprawdzają się w kuchni na ciepło.",
+        "source": "Rozpoznawanie, siedlisko i zastosowanie: Woodland Trust. Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+      }
     }
   },
   "identification": {

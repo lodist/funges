@@ -99,6 +99,20 @@
         "keeps": "De todos os porcini, é o que pior se conserva. Cozinhe-o ou seque-o no próprio dia em que o apanhar.",
         "source": "Identificação, habitat e época: Regione Piemonte e First Nature; registos do GBIF. Cozinha: Regione Piemonte."
       }
+    },
+    "pl": {
+      "name": "Borowik usiatkowany",
+      "description": "Najwcześniejszy z prawdziwków, z jasnobrązowym, drobno popękanym kapeluszem i trzonem pokrytym siateczką od góry do dołu.",
+      "howTo": "Szukaj pod dębami i bukami od późnej wiosny, na długo przed pojawieniem się innych prawdziwków",
+      "guide": {
+        "identify": "Borowik usiatkowany ma matowy, suchy, aksamitny kapelusz, jasnoorzechowy do średniobrązowego, który w suchą pogodę pęka w drobną siateczkę. Nigdy nie jest tłustawy, a jego brzeg nie jest jaśniejszy od środka.\nNajwyraźniejszą cechą jest wypukła siateczka, która biegnie po trzonie niemal do samej podstawy. Pory są białe (później żółtooliwkowe) i nie zmieniają barwy po uciśnięciu. Biały miąższ jest bardziej miękki niż u prawdziwka.\nW tych samych lasach dębowych rosną dwa trujące borowiki: borowik szatański (Rubroboletus satanas) i krwistoborowik lubczykowy (Rubroboletus legaliae). Mają one jednak czerwone pory i miąższ, który sinieje.\nGoryczak żółciowy (Tylopilus felleus) ma różowe pory i ciemną siateczkę.",
+        "habitat": "Rośnie pod dębami i kasztanami jadalnymi, ale też pod bukami, lipami i brzozami. Szukaj go na skrajach lasów, w parkach i na nasłonecznionych zboczach, od nizin do około 1000 m.\nJest pospolity w środkowej i południowej Europie, zwłaszcza w południowo-zachodniej Francji i w Portugalii, ale w Wielkiej Brytanii rzadki.",
+        "season": "To pierwszy prawdziwek w roku: na nizinach pojawia się w maju, a w górach w czerwcu. Główny sezon trwa od lipca do początku września, po ciepłych deszczach, choć rośnie aż do pierwszych jesiennych chłodów.",
+        "picking": "Wytnij go albo wykręć i zostawiaj małe owocniki. W upały wiele z nich jest robaczywych, więc przekrawaj je na pół na miejscu, a zarobaczone zostawiaj w lesie.\nW wielu regionach Włoch i Hiszpanii potrzebne jest pozwolenie.",
+        "kitchen": "Wielu kucharzy uważa go za najlepszego z prawdziwków. Słodkawy, orzechowy i aromatyczny, nadaje się do suszenia, sosów i dań z jajek.\nKiedy już na pewno go rozpoznasz, wytnij robaczywe części i dobrze go przyrządź na ciepło.",
+        "keeps": "Ze wszystkich prawdziwków najgorzej się przechowuje, więc przyrządź go albo ususz w dniu zbioru.",
+        "source": "Rozpoznawanie, siedlisko i sezon: Regione Piemonte i First Nature oraz dane GBIF. Kuchnia: Regione Piemonte."
+      }
     }
   },
   "identification": {

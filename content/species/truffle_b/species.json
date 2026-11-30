@@ -99,6 +99,20 @@
         "keeps": "Embrulhe-a em papel de cozinha e guarde-a num frasco fechado, no frigorífico. Mude o papel todos os dias e use-a em poucos dias, porque o aroma esmorece.\nOs ovos guardados no mesmo frasco ganham o perfume da trufa. Para conservar o aroma, congelar é melhor do que secar.",
         "source": "Identificação e habitat: CRPF Languedoc-Roussillon e Trufamania. Regras: lei italiana das trufas 752/1985, normas regionais espanholas e regulamento federal alemão de proteção de espécies (BArtSchV). Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Trufla czarna",
+      "description": "Bardzo ceniony grzyb o intensywnym zapachu, który rośnie pod ziemią i którego kucharze używają oszczędnie.",
+      "howTo": "Rośnie pod ziemią przy korzeniach dębów i leszczyn, a zbiera się ją zimą, zwykle z pomocą wyszkolonych zwierząt.",
+      "guide": {
+        "identify": "Ta trufla to okrągła, guzowata bulwa, która rośnie pod ziemią i osiąga wielkość od orzecha włoskiego do pięści. Czarna skórka jest u młodych owocników czerwonawa i pokryta drobnymi, twardymi, wielobocznymi brodawkami.\nPrzekrój ją na pół: dojrzały miąższ jest fioletowoczarny i poprzerastany cienkimi białymi żyłkami, które na powietrzu stają się czerwonobrązowe. Pachnie mocno i ziemiście.\nTęgoskóry (Scleroderma) są trujące. Mają grubą, łuskowatą skórkę, żółtawą do brązowej, pachną gazem, a w środku są twarde i ciemne.\nTrufla zimowa (Tuber brumale) i importowana trufla chińska (Tuber indicum) wyglądają podobnie, ale są warte znacznie mniej.",
+        "habitat": "Rośnie pod ziemią wśród korzeni dębów (przede wszystkim dębu ostrolistnego i omszonego) oraz leszczyny. Potrzebuje przepuszczalnej, wapiennej gleby w słonecznych, pagórkowatych okolicach. Jej obecność często zdradza plama gołej, jakby wypalonej ziemi wokół drzewa.\nNaturalnie występuje w południowej Francji, wschodniej Hiszpanii i środkowych Włoszech, ale duża część zbiorów pochodzi dziś z zakładanych plantacji trufli.",
+        "season": "Dojrzewa zimą, od grudnia do marca, a szczyt sprzedaży na targach przypada na styczeń. O wielkości zbiorów decydują burze pod koniec lipca i w sierpniu, kiedy trufle rosną.",
+        "picking": "Znajdziesz ją z pomocą wyszkolonego psa. Kop tylko tam, gdzie pies wskaże, małą łopatką do trufli, bierz wyłącznie dojrzałe trufle i zasypuj dołek z powrotem.\nPoszukiwanie trufli jest uregulowane prawnie. We Włoszech potrzebna jest licencja zdobywana po egzaminie, a sezony wyznaczają poszczególne regiony. W Hiszpanii regiony określają zarówno sezony, jak i pozwolenia.\nWe Francji trufle należą do właściciela gruntu, a w Niemczech dziko rosnące trufle są chronione. Zanim zaczniesz szukać, sprawdź miejscowe przepisy.",
+        "kitchen": "Jeśli masz pewność co do oznaczenia, tuż przed użyciem oczyść ją szczoteczką pod zimną wodą. Ścieraj ją lub strugaj w płatki na surowo prosto na ciepłe dania albo delikatnie podgrzewaj w tłuszczu, z jajkami, masłem, makaronem, risotto czy ziemniakami. Długie gotowanie zabija aromat.",
+        "keeps": "Zawiń ją w ręcznik papierowy, włóż do zamkniętego słoika w lodówce i codziennie zmieniaj papier. Zużyj ją w ciągu kilku dni, bo aromat słabnie.\nJajka trzymane w tym samym słoiku przejmują jej zapach. Mrożenie zachowuje aromat lepiej niż suszenie.",
+        "source": "Rozpoznawanie i siedlisko: CRPF Languedoc-Roussillon i Trufamania. Przepisy: włoska ustawa o truflach nr 752/1985, przepisy regionalne w Hiszpanii i niemieckie federalne rozporządzenie o ochronie gatunków (Bundesartenschutzverordnung). Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

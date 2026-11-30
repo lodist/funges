@@ -99,6 +99,20 @@
         "keeps": "Frescos, aguentam uns dias no frigorífico, embrulhados em papel e não em plástico.\nAs trombetas e os cantarelos-de-inverno secam muito bem, mas o cantarelo dourado fica rijo depois de seco, e é melhor fritá-lo e congelá-lo.",
         "source": "Identificação e habitat: First Nature (Reino Unido), MushroomExpert.com e MykoWeb (California Fungi). Cortinarius rubellus: Instituto Norueguês de Saúde Pública. Proteção: regulamento federal alemão de proteção das espécies. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Kurki (wszystkie)",
+      "description": "Wszystkie kurki razem: zwykła kurka, lejkowiec dęty, pieprznik trąbkowy, a w Ameryce Północnej także kurka gładka i kurka pacyficzna.",
+      "howTo": "Każde miejsce pokazuje najwyższy z ich wyników. Kurek szukaj na omszałych zboczach pod dębami, bukami i drzewami iglastymi po ciepłym deszczu, lejkowców dętych w wilgotnej ściółce pod drzewami liściastymi, a pieprzników trąbkowych na mokrym mchu pod drzewami iglastymi pod koniec sezonu",
+      "guide": {
+        "identify": "Ta grupa obejmuje pięć gatunków: zwykłą kurkę, kurkę gładką i kurkę pacyficzną z Ameryki Północnej, lejkowca dętego i pieprznika trąbkowego. Dwa ostatnie należą do pokrewnego rodzaju Craterellus.\nU wszystkich spód zbiega na trzon i ma tępe, rozwidlone listewki albo jest prawie gładki, a nigdy nie ma cienkich blaszek o ostrych krawędziach.\nZwykła kurka, kurka gładka i kurka pacyficzna są żółte do pomarańczowych i mięsiste, z pełnym trzonem. Pieprznik trąbkowy jest mały, ma brązowy kapelusz i pusty w środku żółty trzon, a lejkowiec dęty to cienka, pusta w środku, szaroczarna trąbka.\nŻółte kurki i pieprznik trąbkowy mają po jednym groźnym sobowtórze.\nW przypadku żółtych kurek jest to kielichowiec (Omphalotus), który ma prawdziwe blaszki i rośnie kępami na drewnie.\nMiędzy pieprznikami trąbkowymi może się trafić śmiertelnie trujący zasłonak rudawy (Cortinarius rubellus) o rdzawobrązowych blaszkach.",
+        "habitat": "Wszystkie żyją w symbiozie z korzeniami drzew. Zwykła kurka rośnie pod drzewami liściastymi i iglastymi w całej Europie i Ameryce Północnej, a lejkowiec dęty lubi wilgotną ściółkę, głównie pod bukami i dębami. Pieprznik trąbkowy rośnie na mokrym mchu i zbutwiałym drewnie pod drzewami iglastymi.\nKurka gładka to grzyb dębowych lasów na wschodzie USA, a kurka pacyficzna lasów daglezjowych i choinowych na północnym zachodzie, nad Pacyfikiem.",
+        "season": "Razem pojawiają się od wczesnego lata do zimy. Zwykła kurka i kurka gładka wyrastają od wczesnego lata, po ciepłych deszczach, a po nich, od późnego lata przez całą jesień, przychodzą lejkowce dęte.\nKurka pacyficzna i pieprznik trąbkowy rosną od jesieni do zimy, aż do silnych mrozów. Na zachodzie USA pojawiają się po jesiennych i zimowych deszczach.",
+        "picking": "Odcinaj je albo wykręcaj u podstawy, małe zostaw i bierz tylko tyle, ile zjesz.\nW Niemczech kurka jest objęta szczególną ochroną i wolno tam zbierać tylko niewielkie ilości na własny użytek. Inne kraje, regiony i tereny publiczne w USA mają własne limity lub pozwolenia, więc sprawdź miejscowe przepisy.",
+        "kitchen": "Najpierw każdy grzyb oznacz z całą pewnością. Wszystkie dobrze przyrządzaj na ciepło i nigdy nie jedz ich na surowo.\nZwykła kurka, kurka gładka i kurka pacyficzna są owocowe w smaku i jędrne, najlepsze powoli smażone na maśle.\nLejkowce dęte mają dymny smak, a pieprzniki trąbkowe ziemisty. Oba gatunki świetnie nadają się do sosów, risotto i jajek. Przekrój je wzdłuż, żeby wypłukać piasek.",
+        "keeps": "Świeże wytrzymają w lodówce kilka dni w papierze, nie w plastiku. Lejkowce dęte i pieprzniki trąbkowe bardzo dobrze się suszą, ale kurki po wysuszeniu robią się łykowate i lepiej je usmażyć i zamrozić.",
+        "source": "Rozpoznawanie i siedlisko: First Nature (Wielka Brytania), MushroomExpert.com i MykoWeb (California Fungi). Zasłonak rudawy: Norweski Instytut Zdrowia Publicznego. Ochrona: niemieckie federalne rozporządzenie o ochronie gatunków. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

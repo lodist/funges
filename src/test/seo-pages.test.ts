@@ -132,11 +132,13 @@ describe('seo-pages', () => {
       'es',
       'it',
       'pt',
+      'pl',
       'x-default',
     ]);
     expect(fromEn[1].href).toBe('https://www.fung.es/de/species/porcini/');
     expect(fromEn[4].href).toBe('https://www.fung.es/it/species/porcini/');
-    expect(fromEn[6].href).toBe('https://www.fung.es/species/porcini/');
+    expect(fromEn[6].href).toBe('https://www.fung.es/pl/species/porcini/');
+    expect(fromEn[7].href).toBe('https://www.fung.es/species/porcini/');
   });
 
   it('formats titles once for the app and the static pages', () => {

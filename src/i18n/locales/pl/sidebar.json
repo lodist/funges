@@ -1,0 +1,37 @@
+{
+  "appName": "Funges",
+  "appDescription": "Przewodnik zbieracza",
+  "map": "Mapa",
+  "identify": "Rozpoznaj",
+  "worthForagingNow": "W sezonie",
+  "species": "Gatunki",
+  "recipes": "Przepisy",
+  "instructions": "Instrukcja",
+  "offlineMaps": "Mapy offline",
+  "support": "Wesprzyj projekt",
+  "impressum": "Nota prawna",
+  "privacyPolicy": "Polityka prywatności",
+  "termsOfUse": "Warunki korzystania",
+  "data": "Dane",
+  "settings": "Ustawienia",
+  "help": "Pomoc",
+  "googlePlay": "Pobierz z Google Play",
+  "huertaWeek": "Uprawy",
+  "spaces": {
+    "switch": "Przestrzeń: {{space}}. Zmień przestrzeń",
+    "open": "Otwórz przestrzeń {{space}}",
+    "terra": {
+      "name": "Terra",
+      "tagline": "Dzikie grzyby i rośliny"
+    },
+    "huerta": {
+      "name": "Huerta",
+      "tagline": "Warzywa, owoce i zioła"
+    },
+    "early": "Wczesna wersja"
+  },
+  "huertaMap": "Mapa",
+  "huertaPlanner": "Mój ogród",
+  "huertaYear": "Kalendarz",
+  "account": "Konto"
+}

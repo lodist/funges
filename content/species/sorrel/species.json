@@ -99,6 +99,20 @@
         "keeps": "No frigorífico, as folhas murcham em dois ou três dias. Cozinhada até se desfazer em puré, a azedinha congela bem.",
         "source": "Identificação e sósias: Woodland Trust e Wild Food UK. Área nos EUA: Flora of North America. Ácido oxálico: Wild Food UK. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Szczaw zwyczajny",
+      "description": "Liściasta roślina o wyraźnie kwaśnym, cytrynowym smaku, dobra do sałatek i zup.",
+      "howTo": "Wiosną i latem zbieraj młode liście na łąkach, murawach i przy ścieżkach.",
+      "guide": {
+        "identify": "Szczaw ma delikatne, strzałkowate liście, których dwa spiczaste płaty u nasady skierowane są do tyłu, w dół ogonka, a górne liście obejmują łodygę. W miejscu, gdzie liść łączy się z łodygą, owija ją cienka, błoniasta pochewka. Od maja kwitnące łodygi niosą luźne kłosy drobnych czerwonawych kwiatów.\nObrazki plamiste (Arum maculatum) są toksyczne, a ich młode liście mają podobny kształt, ale często pokrywają je ciemne plamy, a płaty u nasady są zaokrąglone. Rosną w lasach i żywopłotach, a nie na otwartych łąkach.\nNigdy nie próbuj liścia, żeby go sprawdzić, bo obrazki parzą usta.",
+        "habitat": "Szukaj na łąkach, pastwiskach, trawnikach, poboczach i w widnych lasach, od nizin po góry. W całej Europie jest bardzo pospolity.\nW USA jest gatunkiem obcym i rośnie w rozproszeniu, głównie na północnym wschodzie, wokół Wielkich Jezior, w Oregonie i na Alasce. Znacznie częstszy jest tam mniejszy szczaw polny.",
+        "season": "Liście rosną od wczesnej wiosny (w łagodnym klimacie niemal przez cały rok) i najlepsze są młode. Kiedy roślina zakwitnie, a dzieje się to od maja, stają się twardsze i bardziej gorzkie, choć skoszone rośliny wypuszczają nowe liście.",
+        "picking": "Z każdej rośliny zrywaj pojedyncze młode liście, a korzeń zostaw. Wybieraj łąki niepryskane i nienawożone, z dala od dróg i ścieżek, na których wyprowadza się psy.",
+        "kitchen": "Najpierw upewnij się co do oznaczenia. Liście są wyraźnie kwaśne, jak skórka cytryny. Młode pokrój w paski do sałatek albo pod koniec gotowania dodawaj do zup, omletów i sosów do ryb i jajek.\nKwaśny smak pochodzi od kwasu szczawiowego, więc jedz szczaw z umiarem, a jeśli masz kamicę nerkową, unikaj go. Przyrządzaj go w naczyniach ze stali nierdzewnej lub emaliowanych, a nie w aluminiowych czy żeliwnych.",
+        "keeps": "W lodówce liście więdną w ciągu dwóch, trzech dni, ale szczaw poduszony na przecier dobrze się mrozi.",
+        "source": "Rozpoznawanie i gatunki podobne: Woodland Trust i Wild Food UK. Zasięg w USA: Flora of North America. Kwas szczawiowy: Wild Food UK. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

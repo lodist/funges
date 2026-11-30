@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, no frigorífico, aguenta uns dias. Seco fica rijo. Para o guardar mais tempo, salteie-o em manteiga e congele-o.",
         "source": "Identificação e habitat: MushroomExpert.com e University of Florida IFAS Extension. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Kurka gładka",
+      "description": "Pomarańczowa kurka, która zamiast listewek ma od spodu niemal gładką powierzchnię. Mocno pachnie morelami.",
+      "howTo": "Szukaj przez całe parne lato w lasach dębowych na południowym wschodzie USA, często gromadnie na gołej ziemi",
+      "guide": {
+        "identify": "Kurka gładka jest jaskrawo pomarańczowożółta albo w kolorze żółtka i ma 2,5–8 cm średnicy. Na początku jest płaska, a później przybiera kształt płytkiego wazonu z falistym brzegiem.\nWyróżnia ją spód: gładki albo tylko płytko pomarszczony, bez prawdziwych blaszek. Jest jaśniejszy od kapelusza (często różowawy) i zbiega na trzon.\nTrzon zwęża się ku podstawie, a biały miąższ nie zmienia się po przekrojeniu. Pachnie zwykle mocno i słodko, jak morele.\nTrujący kielichowiec (Omphalotus illudens) jest pospolity w tych samych lasach dębowych. Ma ostre, gęste, prawdziwe blaszki, rośnie w zbitych kępach na drewnie albo z zakopanych korzeni i w środku też jest pomarańczowy.",
+        "habitat": "Rośnie pod dębami, a czasem pod orzesznikami, w lasach liściastych i dębowo-sosnowych na wschodzie USA (na wschód od Gór Skalistych), najczęściej na południowym wschodzie. Często wyrasta gromadnie na gołej lub omszałej ziemi wzdłuż ścieżek, na brzegach strumieni i na skarpach przy drogach.",
+        "season": "To letnia kurka: znajdziesz ją od czerwca do września, najczęściej od lipca. Wyrasta wkrótce po ciepłych, ulewnych deszczach, kiedy jest parno.",
+        "picking": "Ścinaj ją u podstawy, małe zostawiaj i bierz tylko tyle, ile zjesz.\nPrzepisy różnią się w zależności od stanu, parku i lasu narodowego. W wielu parkach stanowych zbiór jest zakazany, więc sprawdź to przed wyjściem.",
+        "kitchen": "Upewnij się co do oznaczenia, a potem oczyść ją szczoteczką z ziemi (gładki spód zatrzymuje niewiele piasku).\nNigdy nie jedz jej na surowo. Przyrządzaj ją porządnie i powoli, na maśle albo w sosie śmietanowym. Ma owocowy, łagodny smak jak inne kurki i pasuje do jajek, kaszy kukurydzianej, makaronu, kurczaka i wieprzowiny.",
+        "keeps": "W papierowej torebce w lodówce wytrzyma kilka dni. Po wysuszeniu robi się twarda, więc jeśli chcesz przechować ją dłużej, usmaż ją na maśle i zamroź.",
+        "source": "Rozpoznawanie i siedlisko: MushroomExpert.com i University of Florida IFAS Extension. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

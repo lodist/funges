@@ -99,6 +99,20 @@
         "keeps": "Por lavar e bem espalhadas, aguentam uns dias no frigorífico. Congele-as primeiro num tabuleiro e depois guarde-as em sacos.",
         "source": "Identificação e distribuição: Serviço Florestal dos EUA (Fire Effects Information System) e University of British Columbia. Regras de apanha: Gifford Pinchot National Forest. Bagas parecidas: Serviço de Parques Nacionais dos EUA."
       }
+    },
+    "pl": {
+      "name": "Huckleberry",
+      "description": "Fioletowoczarna górska jagoda z północnego zachodu USA, słodsza, a zarazem bardziej kwaskowa niż borówka amerykańska.",
+      "howTo": "Od lipca do września szukaj na subalpejskich zboczach i starych pogorzeliskach, na wysokości 1000–2000 m, w Montanie, Idaho i Górach Kaskadowych. Jagodowiska huckleberry to teren niedźwiedzi: hałasuj i noś gaz na niedźwiedzie",
+      "guide": {
+        "identify": "Huckleberry to krzew zrzucający liście na zimę, zwykle sięgający od pasa po ramiona, z lekko kanciastymi, żółtozielonymi młodymi gałązkami. Liście są cienkie i owalne, zaostrzone na końcu i drobno piłkowane na brzegach.\nWczesnym latem z kątów liści zwisają pojedynczo kremoworóżowe, dzbankowate kwiaty. Z każdego powstaje jedna jagoda, fioletowa do czerwonawoczarnej, z małym pierścieniem w kształcie korony na szczycie i zwykle bez jasnego nalotu.\nW tych samych lasach są też jagody, których nie należy jeść, ale rosną one inaczej.\nWiciokrzew skrytoowocowy (Lonicera involucrata) ma czarne jagody, osadzone parami w czerwonych przysadkach.\nCzerniec czerwony (Actaea rubra) to miękka roślina zielna z czerwonymi albo białymi jagodami zebranymi w grona.",
+        "habitat": "Szukaj w górskich lasach iglastych, na otwartych zboczach piętra subalpejskiego i na starych pogorzeliskach. Krzewy najlepiej owocują w słońcu.\nZasięg huckleberry ciągnie się od Kolumbii Brytyjskiej na południe, przez Góry Kaskadowe i północne Góry Skaliste, aż do Kalifornii i obejmuje Waszyngton, Oregon, Idaho, Montanę i Wyoming. Odosobnione stanowiska sięgają na wschód aż po Black Hills i rejon górnych Wielkich Jezior.\nNa wschodzie USA nazwą huckleberry określa się zwykle Gaylussacia, inny krzew, którego jagody zawierają po dziesięć małych, twardych nasion.",
+        "season": "Jagody dojrzewają niżej już od lipca, a wyżej dopiero we wrześniu, na każdym krzaku po kilka naraz. Późny przymrozek w czasie kwitnienia może zmniejszyć plon.",
+        "picking": "Zbieraj ręcznie, jagodę po jagodzie, nie łamiąc gałązek.\nW amerykańskich lasach państwowych zbieranie na własny użytek jest często dozwolone, czasem z bezpłatnym pozwoleniem oraz dziennymi i sezonowymi limitami, a zbiór na sprzedaż wymaga pozwolenia albo jest zakazany. Niektóre jagodowiska są zarezerwowane dla plemion rdzennych Amerykanów, na przykład część Sawtooth Berry Fields w stanie Waszyngton. Sprawdź zasady obowiązujące w danym lesie.\nJagodowiska huckleberry to teren niedźwiedzi, więc hałasuj i miej przy sobie gaz na niedźwiedzie.",
+        "kitchen": "Gdy masz pewność, że to huckleberry, jedz jagody surowe albo gotowane. Nadają się do ciast, dżemów, syropów i placuszków, a także do sosów do dziczyzny.\nMają intensywniejszy smak niż uprawne borówki amerykańskie, słodki z kwaskową nutą. Opłucz je dopiero tuż przed użyciem.",
+        "keeps": "Nieumyte i luźno rozłożone wytrzymają w lodówce kilka dni. Zamroź je na tacy, a potem przesyp do woreczków.",
+        "source": "Rozpoznawanie i zasięg: USDA Forest Service (Fire Effects Information System) i University of British Columbia. Zasady zbioru: Gifford Pinchot National Forest. Gatunki podobne: US National Park Service."
+      }
     }
   },
   "identification": {

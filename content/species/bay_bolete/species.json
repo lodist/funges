@@ -99,6 +99,20 @@
         "keeps": "Em fatias finas seca bem, e depois de cozinhado também congela bem.",
         "source": "Identificação e habitat: First Nature e MushroomExpert. Época: registos do GBIF. Césio: Serviço Federal alemão de Proteção contra Radiações (BfS) e LGL da Baviera."
       }
+    },
+    "pl": {
+      "name": "Podgrzybek brunatny",
+      "description": "Grzyb borowikowaty o kasztanowobrązowym kapeluszu, który w wilgoci robi się lepki. Pory po uciśnięciu zasiniają się na niebieskozielono, a prążkowany trzon nie ma siateczki.",
+      "howTo": "Szukaj go od sierpnia do pierwszych przymrozków w mchu pod sosnami i świerkami, ale też pod bukami i dębami, na kwaśnej, piaszczystej glebie. Najwięcej jest go w październiku, gdy prawdziwki się kończą. Gromadzi więcej czarnobylskiego cezu niż większość grzybów, więc w Bawarii i Austrii jedz go tylko od czasu do czasu",
+      "guide": {
+        "identify": "To grzyb borowikowaty bez siateczki na trzonie, jaką ma prawdziwek. Kasztanowobrązowy kapelusz na sucho przypomina w dotyku zamsz, a gdy jest mokry, robi się lepki.\nPory są kremowe do bladożółtych (później oliwkowe) i po uciśnięciu zasiniają się na niebieskozielono. Miąższ jest biały do bladożółtego i po przekrojeniu może lekko zsinieć. Trzon jest smuklejszy, z brązowymi smugami na jaśniejszym tle.\nCzerwone albo pomarańczowe pory go wykluczają: mają je borowik szatański (Rubroboletus satanas) i Neoboletus subvelutipes. To samo dotyczy różowych porów z siateczką na trzonie, jak u goryczaka żółciowego (Tylopilus felleus).\nWe wschodniej części Ameryki Północnej warto znać jeszcze dwa grzyby. Boletus sensibilis w mgnieniu oka sinieje cały na ciemnoniebiesko i ma żółty trzon. Boletus huronensis jest zbity, ma kształt prawdziwka i żółtawy trzon.",
+        "habitat": "Rośnie pod sosnami i świerkami, a także pod bukami, dębami i kasztanami jadalnymi. Lubi kwaśną, piaszczystą glebę i często siedzi w mchu przy starych pniakach.\nW północnej i środkowej Europie jest pospolity na nizinach. W Ameryce Północnej rośnie na północnym wschodzie, wokół Wielkich Jezior i w Appalachach, pod sosnami i choinami.",
+        "season": "W Europie pojawia się od sierpnia aż do pierwszych silnych przymrozków, najobficiej w październiku (po prawdziwkach), a na południu jeszcze w grudniu. W północno-wschodniej części Ameryki Północnej wyrasta wcześniej, głównie od lipca do września.",
+        "picking": "Wykręć go albo odetnij, a młode i stare okazy zostaw. Sprawdź miejscowe przepisy, bo w rezerwatach przyrody zbieranie grzybów jest często zakazane.",
+        "kitchen": "Najpierw upewnij się co do oznaczenia. Przetrzyj kapelusz, a jeśli jest śliski, obierz go ze skórki, potem usuń miękkie, stare rurki i poddaj grzyba dokładnej obróbce termicznej. Sinienie znika podczas obróbki, a smak jest łagodny.\nPodgrzybek gromadzi więcej radioaktywnego cezu niż większość grzybów. W niektórych częściach Bawarii i Austrii jedz go tylko od czasu do czasu.",
+        "keeps": "Pokrojony w cienkie plasterki dobrze się suszy, a przyrządzony także dobrze się mrozi.",
+        "source": "Rozpoznawanie i siedlisko: First Nature i MushroomExpert. Sezon: dane GBIF. Cez: niemiecki Federalny Urząd Ochrony przed Promieniowaniem (BfS) i bawarski urząd LGL."
+      }
     }
   },
   "identification": {

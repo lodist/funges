@@ -99,6 +99,20 @@
         "keeps": "Sem lavar e espalhados, aguentam uns dias no frigorífico. Pode congelá-los num tabuleiro e depois passá-los para sacos. Também secam bem.",
         "source": "Identificação e habitat: Woodland Trust; sósias venenosos: Yle (rádio e televisão pública finlandesa). Regras de apanha: Prefeitura de Vosges e Região da Toscana. Ténia-da-raposa: Serviço Estatal de Saúde e Segurança Alimentar da Baviera (LGL)."
       }
+    },
+    "pl": {
+      "name": "Borówka czarna",
+      "description": "Drobne, słodkie, granatowe owoce na niskich krzewinkach rosnących na kwaśnej glebie.",
+      "howTo": "Latem i wczesną jesienią znajdziesz ją na wrzosowiskach, torfowiskach i w lasach na kwaśnej glebie",
+      "guide": {
+        "identify": "Borówka czarna, zwana też czarną jagodą, to niska krzewinka, która zrzuca liście na zimę i zwykle nie sięga nawet do kolan. Pędy ma zielone i kanciaste, a małe owalne liście mają drobno ząbkowane brzegi.\nWiosną zwisają pojedynczo różowawe kwiaty w kształcie lampionów, a z każdego powstaje jedna granatowoczarna jagoda z jasnym nalotem i małym pierścieniem w kształcie korony na szczycie. Miąższ jest purpurowoczerwony na wskroś, podczas gdy uprawne borówki amerykańskie mają jasny miąższ.\nJej trujące sobowtóry to miękkie rośliny zielne, a nie zdrewniałe krzewinki.\nŚmiertelnie trujący pokrzyk wilcza jagoda (Atropa bella-donna) jest wysoki, a jego lśniące czarne jagody siedzą w zielonej gwiazdce z pięciu działek kielicha.\nCzworolist pospolity (Paris quadrifolia) ma jedną jagodę na szczycie łodygi z okółkiem czterech liści.\nKokoryczka (Polygonatum) ma granatowoczarne jagody zwisające pod łukowato wygiętą, nierozgałęzioną łodygą.",
+        "habitat": "Potrzebuje kwaśnej, ubogiej gleby. Szukaj jej w borach iglastych, lasach brzozowych i dębowych, na wrzosowiskach i torfowiskach, od nizin aż po strefę powyżej górnej granicy lasu.\nJest pospolita w całej północnej i środkowej Europie oraz w górach na południu, ale na wapieniu jej nie znajdziesz.\nW Ameryce Północnej rośnie dziko w górach na zachodzie. Na wschodzie dziko rosnące jagody, które ludzie zbierają, to borówka wąskolistna (Vaccinium angustifolium) i borówka wysoka (Vaccinium corymbosum), bliskie krewne o jasnym miąższu.",
+        "season": "Na nizinach owoce dojrzewają od lipca, a w górach i na północy sezon trwa przez sierpień aż do września. Późny przymrozek w czasie kwitnienia może zmniejszyć plon.",
+        "picking": "Zbieraj ręcznie, a nie zbierakiem do jagód, który zdziera liście i uszkadza krzewinki. W niektórych miejscach, na przykład w Wogezach we Francji i w Toskanii we Włoszech, zbieraki są zakazane albo obowiązują dzienne limity, więc sprawdź miejscowe przepisy.\nW Europie Środkowej bawarski urząd zdrowia (LGL) podaje, że nie wykazano, by jedzenie dziko rosnących owoców było czynnikiem ryzyka zakażenia tasiemcem bąblowcem, ale i tak radzi je dokładnie myć. Jaja tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a domowe mrożenie ich nie zabija.",
+        "kitchen": "Gdy masz pewność co do rośliny, jedz je na surowo, dodawaj do tart i naleśników albo rób z nich dżem i kompot. Są słodko-kwaśne i barwią palce, zęby i ubrania.\nOpłucz je krótko tuż przed użyciem i wybierz liście oraz zielone owoce.",
+        "keeps": "Nieumyte i rozłożone cienką warstwą wytrzymają w lodówce kilka dni. Zamrażaj je najpierw na tacy, a dopiero potem przesyp do woreczków. Dobrze się też suszą.",
+        "source": "Rozpoznawanie i siedlisko: Woodland Trust; sobowtóry: Yle (fiński nadawca publiczny). Zasady zbioru: prefektura departamentu Wogezy i Region Toskania. Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+      }
     }
   },
   "identification": {

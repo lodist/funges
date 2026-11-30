@@ -99,6 +99,20 @@
         "keeps": "Embrulhadas num pano húmido, as folhas aguentam dois ou três dias no frigorífico.\nPicadas ou em pesto, congelam bem. Guarde no frigorífico tudo o que puser em azeite ou óleo e gaste-o em poucos dias.",
         "source": "Identificação e sósias: Agência Austríaca para a Saúde e Segurança Alimentar (AGES), Instituto Federal Alemão de Avaliação de Riscos (BfR) e Woodland Trust. Época: Woodland Trust e registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Czosnek niedźwiedzi",
+      "description": "Silnie pachnąca dzika roślina o szerokich liściach i białych kwiatach.",
+      "howTo": "Wiosną rośnie w lasach liściastych, często tworząc duże płaty",
+      "guide": {
+        "identify": "Liście czosnku niedźwiedziego wyrastają z ziemi pojedynczo, każdy na własnym, cienkim ogonku. Są miękkie, soczyście zielone, owalne i zaostrzone, z równoległymi nerwami i matową spodnią stroną. Od kwietnia na bezlistnej łodyżce pojawia się kulisty baldach białych, gwiaździstych kwiatów.\nRoztarty liść mocno pachnie czosnkiem, a śmiertelnie trujące sobowtóry nie. Zapach zostaje jednak na palcach, więc po kilku pierwszych liściach ten test niczego już nie dowodzi.\nDlatego każdy liść sprawdzaj także po ogonku i kształcie.\nKonwalia majowa ma dwa lub trzy liście owinięte u nasady jeden wokół drugiego.\nZimowit jesienny ma twarde liście bez ogonków, wyrastające kępką.\nObrazki plamiste mają strzałkowate liście z siateczkowatym unerwieniem.\nCiemiężyca biała ma pofałdowane jak harmonijka liście wzdłuż prostej łodygi.\nKokoryczka ma liście ułożone naprzemiennie wzdłuż łukowato wygiętej łodygi.",
+        "habitat": "Tworzy kobierce w wilgotnych, cienistych lasach liściastych, zwłaszcza w buczynach i łęgach na żyznej glebie oraz nad zacienionymi strumieniami.\nJest pospolity w środkowej i północnej Europie, także w Wielkiej Brytanii. Na południu Europy rośnie głównie w lasach górskich.",
+        "season": "W łagodnym klimacie liście wychodzą już w lutym, gdzie indziej w marcu i kwietniu. Najlepsze są, zanim otworzą się kwiaty.\nKwitnie od kwietnia do czerwca (w górach później), a na początku lata liści już nie ma.",
+        "picking": "Zrywaj liść po liściu, nigdy garściami, żeby do koszyka nie trafił żaden sobowtór rosnący w tym samym płacie. Cebulki zostaw w ziemi.\nW Wielkiej Brytanii nie wolno wykopywać dziko rosnących roślin bez zgody właściciela terenu, a w Niemczech można zebrać tylko niewielką ilość na własny użytek. W wielu rezerwatach przyrody zbiór jest zakazany, więc sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność, że to czosnek niedźwiedzi, używaj liści na surowo albo dodawaj je do potraw na sam koniec: do pesto, zup, risotto i masła lub do jajek. Kwiaty pasują do sałatek.\nKażdy liść umyj pod bieżącą wodą. W Europie Środkowej zalecają to urzędy ze względu na tasiemca bąblowca, którego jaja przeżywają mrożenie, ale nie obróbkę termiczną.",
+        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce dwa, trzy dni.\nPosiekane liście i pesto dobrze się mrożą. Wszystko, co jest w oleju, trzymaj w lodówce i zużyj w ciągu kilku dni.",
+        "source": "Rozpoznawanie i sobowtóry: Austriacka Agencja Zdrowia i Bezpieczeństwa Żywności (AGES), niemiecki Federalny Instytut Oceny Ryzyka (BfR) i Woodland Trust. Sezon: Woodland Trust i dane GBIF."
+      }
     }
   },
   "identification": {

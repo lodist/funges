@@ -99,6 +99,20 @@
         "keeps": "É mole e frágil, por isso cozinhe-o num ou dois dias e, até lá, guarde-o no frigorífico, num saco de papel.",
         "source": "Identificação e habitat: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), Hidden Forest, Landcare Research e mycologic.nz (Nova Zelândia), MykoWeb, Zombie Myco e Wikipédia. Cozinha: ABC News e mycologic.nz. Fontes sobre os maoris: Landcare Research (Rauropi Whakaoranga) e Science Learning Hub. Regras de apanha: Gourmet Traveller, mycologic.nz e o Department of Conservation. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Soplówka bukowa",
+      "description": "Biały, rozgałęziony grzyb, z którego każdej gałązki zwisają miękkie kolce jak sople. Rośnie na butwiejących kłodach i martwych drzewach w lasach Australii i Nowej Zelandii.",
+      "howTo": "Od lutego do lipca szukaj jej na butwiejących kłodach i starych martwych drzewach. Sprawdź, czy z gałązek zwisają miękkie kolce i czy wyrasta z drewna, a nigdy z ziemi",
+      "guide": {
+        "identify": "Tworzy białą, gęsto rozgałęzioną masę, zwykle o średnicy 5–20 cm, bez kapelusza i bez blaszek. Z gałązek zwisają rzędami miękkie kolce długości 5–15 mm.\nMiąższ jest miękki i biały, a wysyp zarodników również biały. Z wiekiem kolce stają się kremowe, żółte lub brązowe, a gałązki kruche.\nW Nowej Zelandii nazywa się ją pekepeke-kiore, a jej obecna nazwa naukowa to Hericium novae-zealandiae. To mniejsza, bardziej kępkowa forma z krótszymi kolcami.\nGrzyby koralowate, na przykład koralówki (Ramaria), mają grubsze gałązki i nie mają zwisających kolców. Niektóre z nich wywołują rozstrój żołądka. Soplówka bukowa wyrasta tylko z drewna, nigdy z ziemi.",
+        "habitat": "Rośnie wyłącznie na drewnie. Szukaj jej w lesie na zwalonych kłodach i stojących martwych pniach.\nW Nowej Zelandii często wyrasta z rany w żywym drzewie rodzimego gatunku albo na starych drzewach uszkodzonych przez burze. Znajdziesz ją na bukanach, kāmahi i innych drzewach liściastych, często na mocno zbutwiałym drewnie i na pniach o średnicy ponad 30 cm.\nW Australii jest znana z Queenslandu, Nowej Południowej Walii, Wiktorii i Tasmanii. W Nowej Zelandii rośnie w całym kraju, głównie w nizinnych lasach z drzewami zastrzalinowatymi i liściastymi.",
+        "season": "To grzyb jesienny i zimowy, notowany od lutego do lipca, najczęściej w kwietniu, maju i czerwcu. Lubi chłodną, wilgotną pogodę, zwłaszcza po długim okresie deszczów.",
+        "picking": "Odetnij tylko część owocnika, a resztę zostaw, żeby dalej wytwarzała zarodniki. Nigdy nie zabieraj wszystkich owocników z jednego miejsca.\nW Nowej Zelandii to gatunek taonga i nie jest szczególnie pospolity, więc bierz niewiele.\nW parkach narodowych zbieranie jest zabronione. Na nowozelandzkich terenach chronionych potrzebujesz zgody Departamentu Ochrony Przyrody (Department of Conservation). W innych miejscach najpierw sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność, że to ona, przyrządź ją na ciepło. Zbieraj młode, białe okazy, bo starsze, z żółknącymi kolcami, mogą być gorzkie.\nSmaż ją na maśle, aż nabierze złotej skórki, a potem dodaj czosnek i cytrynę albo wmieszaj do makaronu, risotto lub gęstej zupy typu chowder. Smak jest łagodny i słodkawy, trochę jak krab albo homar.\nDawne zapiski wymieniają pekepeke-kiore jako grzyb jadalny, ale zachowało się niewiele relacji o tym, jak jedli go Maorysi.",
+        "keeps": "Jest miękka i delikatna, więc przyrządź ją w ciągu dnia lub dwóch, a do tego czasu trzymaj w lodówce w papierowej torbie.",
+        "source": "Rozpoznawanie i siedlisko: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), Hidden Forest, Landcare Research i mycologic.nz (Nowa Zelandia), MykoWeb, Zombie Myco i Wikipedia. Kuchnia: ABC News i mycologic.nz. Źródła o Maorysach: Landcare Research (Rauropi Whakaoranga) i Science Learning Hub. Zasady zbioru: Gourmet Traveller, mycologic.nz i Department of Conservation. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {
