@@ -1,0 +1,367 @@
+{
+  "title": "Instrukcja",
+  "subtitle": "Dowiedz się, jak bezpiecznie i skutecznie korzystać z Fung.es",
+  "seoTitle": "Jak korzystać z Funges",
+  "seoDescription": "Jak czytać mapę i prognozy, korzystać z Funges offline, rozpoznać znalezisko ze zdjęcia i na czym opierają się przewidywania.",
+  "downloadDataset": "Pobierz dzienny zbiór danych",
+  "mapDescription": {
+    "intro": "Mapa zaznacza obszary, w których warunki sprzyjają zbieraniu dziko rosnących grzybów i jadalnych roślin.",
+    "selection": "Wybierz interesujący cię gatunek z listy rozwijanej u góry strony.",
+    "colorCoding": "Każdy obszar ma kolor ze skali od bladożółtego do ciemnoczerwonego, która na podstawie danych środowiskowych pokazuje, jak prawdopodobne są tam dobre warunki do zbierania.",
+    "scale": "Skali barw towarzyszy ocena liczbowa od 0 do 10, przedstawiona poniżej.",
+    "scores": "Oceny wskazują potencjalną dostępność jadalnej części do zebrania (takiej jak orzechy, owoce czy grzyby), a nie samą obecność rośliny lub drzewa.",
+    "polygons": "Wielokąty i znaczniki pojawiają się tylko wtedy, gdy niosą przydatną informację o sezonie, dzięki czemu mapa pozostaje lekka i przejrzysta. Jeśli czegoś nie widać, być może jest po prostu za wcześnie albo za późno w sezonie."
+  },
+  "offline": {
+    "title": "Korzystanie z mapy offline",
+    "prepareTitle": "Zanim wyruszysz",
+    "prepare": "Póki jesteś online, otwórz Mapy offline i pobierz swój region. Pakiet zawiera mapę bazową oraz prognozy i jest ważny przez 7 dni. Poczekaj, aż zostanie oznaczony jako pobrany, a jeśli jego ważność minęła, zaktualizuj go przed wyjściem. Zainstaluj aplikację, a ponowne uruchomienie offline będzie najbardziej niezawodne.",
+    "availableTitle": "Co pozostaje dostępne",
+    "available": "Pobrana mapa bazowa, prognozy, wybór gatunku, suwak prognozy, szczegóły stref, wszystkie style mapy i przycisk lokalizacji pozostają dostępne. GPS nie potrzebuje danych mobilnych, choć może działać wolniej i nadal wymaga zgody na dostęp do lokalizacji.",
+    "unavailableTitle": "Co wymaga połączenia",
+    "unavailable": "Rozpoznawanie ze zdjęcia pozostaje dostępne po jednorazowym pobraniu modelu. Trasa po składniki, nawigacja w Mapach Google i dane obszaru są w trybie offline ukryte, bo wymagają połączenia z internetem."
+  },
+  "functions": {
+    "title": "Funkcje:",
+    "recipes": "Pokazuje pobliskie przepisy i trasy do miejsc ze składnikami",
+    "location": "Wyśrodkowuje mapę na twojej lokalizacji",
+    "theme": "Wybierz motyw mapy: Jasny, Ciemny, Biały, Dark Matter lub Topograficzny",
+    "numbers": "Pokazuje ocenę liczbową"
+  },
+  "mapInteraction": {
+    "title": "Kliknij strefę, aby zobaczyć gatunki i procentową szansę na ich znalezienie:",
+    "maps": "Otwórz miejsce docelowe w Mapach"
+  },
+  "about": {
+    "title": "Czym jest Funges",
+    "description": "Funges to platforma oparta na danych, która na podstawie informacji geograficznych i środowiskowych na bieżąco dostarcza wskazówek do zbierania dziko rosnących grzybów i jadalnych roślin.",
+    "dataCombination": "Łącząc różne zbiory danych – modele klimatyczne, zdjęcia satelitarne, dane o ukształtowaniu terenu i wskaźniki ekologiczne – Funges przewiduje optymalne warunki wzrostu zasobów naturalnych, takich jak grzyby i rośliny.",
+    "climateChange": "W miarę jak zmiany klimatu przekształcają ekosystemy, narzędzia takie jak Funges wspierają zrównoważone zbieranie i pozyskiwanie żywności prosto z natury.",
+    "currentStatus": "Na razie Funges dostarcza bieżących informacji dla ograniczonej liczby gatunków, a wkrótce dojdą kolejne dziko rosnące gatunki jadalne.",
+    "keyFeatures": {
+      "title": "Najważniejsze funkcje",
+      "environmentalData": "Integracja danych środowiskowych: wykorzystuje geolokalizację, modele klimatyczne i dane meteorologiczne.",
+      "probabilityModels": "Modele probabilistyczne: przewidują prawdopodobieństwo występowania zasobów naturalnych.",
+      "climateAdaptation": "Adaptacja do zmian klimatu: dostarcza bieżących informacji o zmieniających się ekosystemach.",
+      "scalability": "Skalowalność i dostępność: otwarty dostęp dla użytkowników bez konieczności podawania danych osobowych."
+    }
+  },
+  "mission": {
+    "title": "Nasza misja",
+    "commitment": "Funges stawia sobie za cel wykorzystanie technologii i danych środowiskowych, by dać ludziom i organizacjom narzędzia do zrównoważonego zbierania i pozyskiwania zasobów.",
+    "goal": "Dostarczając bieżących informacji i analiz predykcyjnych, chcemy ograniczać marnowanie zasobów, dostosowywać się do zmian klimatu i sprawić, by dary natury były bardziej dostępne dla wszystkich.",
+    "sustainability": "Zbieranie jest najbardziej zrównoważone, gdy podąża za naturalnym rytmem przyrody – kieruje się porami roku, lokalnymi warunkami i równowagą ekologiczną. Natura daje to, czego potrzeba, wtedy, kiedy jest to potrzebne; odpowiedzialne zbiory zaczynają się od uważności na te cykle.",
+    "community": "Innowacje i otwarty dostęp mają pomóc stworzyć społeczność odpowiedzialnych zbieraczy, którzy cenią zrównoważony rozwój i bioróżnorodność.",
+    "openAccess": "Otwarty dostęp do informacji pogłębia więź z miejscem i czasem, sprzyjając decyzjom, które szanują bioróżnorodność i zdolność ekosystemów do odnowy.",
+    "privacy": "Ta otwartość działa w obie strony: informacje płyną do ciebie, a w drugą stronę nie płynie nic. Nie ma konta, nie zbieramy żadnych danych osobowych, a rozpoznawanie zdjęć odbywa się na twoim własnym urządzeniu. Anonimowość nie jest tu ustawieniem, które trzeba włączyć – po prostu tak to zaprojektowano."
+  },
+  "prediction": {
+    "title": "Jak powstają prognozy dla dzikich gatunków jadalnych",
+    "description": "Funges analizuje szeroki zakres zmiennych środowiskowych, aby wskazać obszary najbardziej obiecujące dla zbieraczy dziko rosnących grzybów i jadalnych roślin. Nasze modele uwzględniają wiele warstw danych ekologicznych – śledzonych i łączonych w czasie – by odczytać naturalne cykle i ustalić najlepszy czas i miejsce zbioru.",
+    "monitorTitle": "Co śledzimy i łączymy:",
+    "variables": {
+      "temperature": "Temperatura, wilgotność i opady",
+      "soil": "pH gleby",
+      "vegetation": "Pokrycie terenu, typy lasów i drzewa żywicielskie",
+      "topography": "Wysokość nad poziomem morza i odległość od wody",
+      "trends": "Gdzie notowany jest każdy gatunek i kiedy przypada jego sezon"
+    },
+    "goal": "Celem jest naśladowanie doświadczonych zbieraczy, tyle że wzmocnione danymi. Innymi słowy: z szacunkiem próbujemy „zhakować” naturę, by dzikie zbiory były bardziej dostępne, precyzyjne i zrównoważone.",
+    "methodology": {
+      "title": "Źródła danych i metodologia",
+      "description": "Funges łączy dane środowiskowe, meteorologiczne i geoprzestrzenne, aby prognozować najlepsze miejsca i terminy zbioru dziko rosnących gatunków jadalnych.",
+      "datasets": "Należą do nich prognozy pogody, mapy wysokości i gleb, mapy pokrycia terenu i lasów oraz obserwacje każdego gatunku zgłaszane w ramach nauki obywatelskiej – analizowane w czasie, by odtworzyć cykle przyrody i na bieżąco wskazywać najbardziej obiecujące miejsca."
+    },
+    "keyDatasets": {
+      "title": "Najważniejsze zbiory danych",
+      "corine": {
+        "title": "1. CORINE Land Cover (CLC)",
+        "description": "CORINE Land Cover, udostępniany przez Europejską Agencję Środowiska (EEA), zawiera szczegółowe mapy roślinności i użytkowania terenu w całej Europie. Pomaga to określić ekosystemy odpowiednie dla poszczególnych gatunków grzybów i roślin.",
+        "source": "Źródło: Europejska Agencja Środowiska (EEA)",
+        "citation": "Cytowanie: Bossard, M., Feranec, J., & Otahel, J. (2000). CORINE Land Cover Technical Guide – Addendum 2000."
+      },
+      "nlcd": {
+        "title": "3. NLCD – lasy w USA",
+        "description": "National Land Cover Database (NLCD), udostępniana przez U.S. Geological Survey (USGS) we współpracy z konsorcjum MRLC, zawiera szczegółowe dane o pokryciu terenu i zwarciu koron drzew w całych Stanach Zjednoczonych w rozdzielczości 30 metrów. Pomaga to wskazać obszary leśne i potencjalne siedliska gatunków grzybów i roślin w Ameryce Północnej.",
+        "source": "Źródło: U.S. Geological Survey (USGS), konsorcjum Multi-Resolution Land Characteristics (MRLC)",
+        "citation": "Cytowanie: U.S. Geological Survey. Annual NLCD (National Land Cover Database) - The next generation of land cover mapping. Fact Sheet 2025-3001."
+      },
+      "eudem": {
+        "title": "4. EU-DEM (numeryczny model terenu)",
+        "description": "EU-DEM v1.1, udostępniany przez Copernicus Land Monitoring Service (Europejska Agencja Środowiska), to ogólnoeuropejski numeryczny model terenu w rozdzielczości 25 metrów. Wysokość wpływa na temperaturę, wilgotność i rozmieszczenie siedlisk grzybów i roślin w krajobrazie.",
+        "source": "Źródło: Copernicus Land Monitoring Service, Europejska Agencja Środowiska (EEA)",
+        "citation": "Cytowanie: European Environment Agency (2016). European Digital Elevation Model (EU-DEM), version 1.1. Copernicus Land Monitoring Service."
+      },
+      "hydrosheds": {
+        "title": "5. HydroSHEDS (model terenu USA)",
+        "description": "HydroSHEDS, opracowany przez World Wildlife Fund (WWF) na podstawie danych z misji SRTM agencji NASA, to hydrologicznie poprawny numeryczny model terenu Ameryki Północnej w rozdzielczości ok. 90 metrów (3 sekund kątowych). Dostarcza danych o ukształtowaniu i wysokości terenu dla obszarów zbieractwa w USA, uzupełniając EU-DEM w Europie.",
+        "source": "Źródło: World Wildlife Fund (WWF), HydroSHEDS (na podstawie danych NASA SRTM)",
+        "citation": "Cytowanie: Lehner, B., Verdin, K., & Jarvis, A. (2008). New global hydrography derived from spaceborne elevation data. Eos, Transactions AGU, 89(10), 93-94."
+      },
+      "soilgrids": {
+        "title": "2. SoilGrids (pH gleby)",
+        "description": "Globalne mapy gleb ISRIC, modelowane na podstawie profili glebowych z całego świata. Funges odczytuje z nich pH gleby w Europie i USA, odróżniając kwaśne gleby, które lubią borówki czarne i kurki, od żyźniejszych, na których rosną pokrzywy i tarnina.",
+        "source": "Źródło: ISRIC – World Soil Information",
+        "citation": "Cytowanie: Poggio, L., de Sousa, L.M., Batjes, N.H., et al. (2021). SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty. SOIL, 7, 217–240. CC BY 4.0."
+      },
+      "treeGenus": {
+        "title": "6. Europejska mapa rodzajów drzew",
+        "description": "Mapa dominującego rodzaju drzew w całej Europie (świerk, sosna, modrzew, buk, dąb i inne) w rozdzielczości 10 metrów, opracowana na podstawie danych z satelitów Sentinel-1 i Sentinel-2. Grzyby takie jak prawdziwki i kurki owocnikują tylko w pobliżu swoich drzew żywicielskich, dlatego każdy gatunek oceniamy według tego, ile jego drzew żywicielskich rośnie w okolicy.",
+        "source": "Źródło: projekt ForestPaths (wersja wczesnego dostępu w serwisie Zenodo)",
+        "citation": "Cytowanie: De Keersmaecker, W., Zanaga, D., Senf, C., et al. (2025). European Tree Genus Map 2020 (Early Access Release). Zenodo. https://doi.org/10.5281/zenodo.13341104. CC BY 4.0."
+      },
+      "forestTypes": {
+        "title": "7. Grupy typów lasu w USA",
+        "description": "Mapa typów lasu (np. lasów świerkowo-jodłowych, dębowo-hikorowych czy daglezjowych) w Stanach Zjednoczonych bez Alaski i Hawajów, w rozdzielczości 250 metrów, opracowana przez USDA Forest Service na podstawie powierzchni próbnych inwentaryzacji lasów. Dostarcza informacji o drzewach żywicielskich grzybów w USA.",
+        "source": "Źródło: USDA Forest Service, Forest Inventory and Analysis (FIA)",
+        "citation": "Cytowanie: Ruefenacht, B., Finco, M.V., Nelson, M.D., et al. (2008). Conterminous U.S. and Alaska forest type mapping using forest inventory and analysis data. Photogrammetric Engineering & Remote Sensing, 74(11), 1379–1388."
+      },
+      "gbif": {
+        "title": "8. Obserwacje gatunków z GBIF",
+        "description": "Global Biodiversity Information Facility gromadzi obserwacje z badań terenowych i z nauki obywatelskiej, w tym z iNaturalist. Funges uczy się z nich, gdzie może rosnąć każdy gatunek – biorąc pod uwagę, jak dokładnie obserwowany jest dany obszar – i w jakiej porze roku się pojawia.",
+        "source": "Źródło: Global Biodiversity Information Facility (GBIF.org)",
+        "citation": "Cytowanie: GBIF.org (2026). GBIF occurrence data, accessed via the GBIF API. https://www.gbif.org"
+      },
+      "era5": {
+        "title": "9. Reanaliza ERA5 (minione opady)",
+        "description": "Reanaliza ECMWF łączy modele pogody z obserwacjami z całego świata. Prognozy często mylą się co do tego, gdzie spadł deszcz, dlatego gdy ERA5 opublikuje dane z danego dnia (mniej więcej pięć dni później), Funges zastępuje prognozowane opady z tego dnia danymi z ERA5. Jej średnie miesięczne wyznaczają w każdym miejscu pogodę typową dla danej pory roku, a modele przewidujące, kiedy pojawią się grzyby, zostały wytrenowane na jej godzinowych szeregach czasowych.",
+        "source": "Źródło: Copernicus Climate Change Service (C3S), ECMWF",
+        "citation": "Cytowanie: Hersbach, H., Bell, B., Berrisford, P., et al. (2023). ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). https://doi.org/10.24381/cds.adbb2d47. Copernicus Climate Change Service (C3S) (2019). ERA5 monthly averaged data on single levels from 1940 to present. C3S Climate Data Store (CDS). https://doi.org/10.24381/cds.f17050d7. Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on single levels from 1940 to present. ECMWF. https://doi.org/10.24381/1cf1ad76. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+      },
+      "additional": "Codzienna pogoda pochodzi z prognoz WeatherAPI.com, a każdą zmianę modelu sprawdzamy na niedawnych obserwacjach, których model wcześniej nie widział."
+    }
+  },
+  "identify": {
+    "title": "Jak działa rozpoznawanie ze zdjęcia",
+    "intro": "Funkcja „Rozpoznaj” – na dolnym pasku na telefonie albo w panelu bocznym na komputerze – na podstawie zdjęcia zawęża wybór do około trzech możliwych gatunków, z których każdy jest oznaczony jako jadalny lub toksyczny. To krótka lista możliwości, a nie werdykt: niebezpieczny sobowtór może być właściwą odpowiedzią, nawet jeśli nie jest pierwszym wynikiem.",
+    "onDevice": "Rozpoznawanie działa w całości na twoim telefonie. Zdjęcia nigdy nie są wysyłane ani zapisywane przez aplikację. Dlatego przy pierwszym użyciu trzeba jednorazowo pobrać model: bez niego rozpoznawanie musiałoby wysyłać twoje zdjęcia na serwer.",
+    "howTo": "Otwórz „Rozpoznaj”, pozwól na jednorazowe pobranie przez Wi-Fi, a potem zrób zdjęcie albo wybierz je z galerii. Jeśli się da, wypełnij kadr całym okazem, razem z nasadą trzonu. Fotografuj okaz już wykopany lub zerwany, a nie odległą kępę. Dwa zdjęcia tego samego znaleziska – z góry i od spodu, razem z nasadą trzonu – dają wyraźnie lepsze dopasowanie niż jedno.",
+    "limits": "Rozpoznawanie trwa, zależnie od urządzenia, od około pięciu do dwudziestu sekund, bo cała praca odbywa się na twoim urządzeniu, a nie w centrum danych. Obejmuje gatunki z tej aplikacji i około dwóch i pół tysiąca innych, występujących w tych samych regionach; wszystko spoza tego zakresu jest pokazywane tylko pod nazwą naukową, bez informacji o bezpieczeństwie. Nigdy nie jedz niczego na podstawie tej aplikacji – pomyłka w rozpoznaniu może być śmiertelna."
+  },
+  "huerta": {
+    "title": "Instrukcja",
+    "seoTitle": "Huerta: jak z niej korzystać",
+    "subtitle": "Huerta: jak z niej korzystać i skąd się biorą jej porady",
+    "map": {
+      "intro": "Mapa pokazuje, miejsce po miejscu, co w tym tygodniu da się zrobić w twoim ogrodzie.",
+      "pick": "Wybierz roślinę w polu u góry. Przyciski po prawej przełączają między pięcioma warstwami.",
+      "layers": {
+        "crop": "Gdzie ta roślina może trafić do gruntu w tym tygodniu, gdzie jest na to jeszcze za wcześnie, a gdzie w tym roku jest już za późno. Przesuń pasek miesięcy pod mapą, aby zobaczyć nadchodzący rok.",
+        "frost": "Najzimniejsza noc w ciągu najbliższych siedmiu dni. Wrażliwe rośliny, takie jak pomidory i fasola, giną od przymrozku.",
+        "soil": "Jak ciepła jest teraz gleba. W zimnej glebie nasiona nie wschodzą, więc to od niej zależy, kiedy można siać poszczególne rośliny.",
+        "water": "Opady w najbliższych siedmiu dniach w porównaniu z tym, ile wody wysuszą słońce i wiatr. Tam, gdzie deszczu jest za mało, grządki trzeba podlewać.",
+        "pests": "Pogoda, która w najbliższych siedmiu dniach sprzyja szkodnikom i chorobom: zarazie ziemniaka (ziemniaki i pomidory), ślimakom (sałata i młode rośliny) oraz mączniakowi rzekomemu (cebula i sałata). Wybierz jedno z nich przyciskami, które pojawią się obok. Im ciemniejszy kolor, tym więcej takich dni."
+      },
+      "tap": "Stuknij miejsce, aby zobaczyć jego tydzień: glebę, noce, opady i to, kiedy zwykle przychodzą przymrozki. Przycisk „Ustaw jako mój ogród” zapisuje je jako miejsce twojego ogrodu.",
+      "coverage": "Huerta obejmuje Europę i Stany Zjednoczone bez Alaski i Hawajów."
+    },
+    "garden": {
+      "title": "Mój ogród",
+      "intro": "„Mój ogród” to miejsce, w którym rysujesz swój ogród, decydujesz, co gdzie rośnie, i śledzisz wszystko od siewu do zbioru. Ustaw go raz, a co tydzień podpowie ci, co robić.",
+      "phone": "Na telefonie ustawienia zwijają się do jednego wiersza nad rysunkiem (stuknij go, aby je otworzyć), a do dyspozycji masz trzy karty: Ogród (rysunek), Lista (plan roślina po roślinie) i Zadania (prace na ten tydzień).",
+      "place": {
+        "title": "Najpierw lokalizacja",
+        "text": "Stuknij „Wybierz swoją miejscowość” u góry ekranu „Mój ogród” i wyszukaj ją albo użyj swojej lokalizacji. Możesz też otworzyć mapę, stuknąć swoje miejsce i wybrać „Ustaw jako mój ogród”. Od lokalizacji zależy cała reszta: kiedy przychodzą przymrozki, jaka jest gleba i kiedy każda roślina może trafić do gruntu."
+      },
+      "picture": {
+        "alt": "„Mój ogród” na komputerze: u góry ustawienia, pośrodku ogród narysowany w 3D, po prawej wybrana grządka. Każdy ponumerowany element jest objaśniony poniżej.",
+        "caption": "„Mój ogród” na komputerze. Każdy numer jest objaśniony poniżej."
+      },
+      "steps": {
+        "size": {
+          "title": "Ogród i grządki",
+          "text": "Szerokość i długość w metrach, prostokąt albo kształt litery L, sposób uprawy (podwyższone grządki, grządki w gruncie albo uprawa w rzędach) i kierunek, w którym biegną grządki. Huerta rozmieszcza grządki i ścieżki między nimi."
+        },
+        "around": {
+          "title": "Wokół ogrodu",
+          "text": "Co stoi po każdej stronie: nic, płot lub żywopłot, dom lub mur albo wysokie drzewa. Huerta liczy, ile godzin słońca dostaje każda grządka, miesiąc po miesiącu. Sześć godzin lub więcej to pełne słońce."
+        },
+        "soil": {
+          "title": "Gleba",
+          "text": "Uzupełniana z map glebowych dla twojej lokalizacji: piaszczysta, średnia czy gliniasta i jak bardzo jest kwaśna. Zmień ją, jeśli wiesz, że twoja jest inna. Gleba piaszczysta wiosną szybciej się nagrzewa i częściej potrzebuje wody. Gleba gliniasta nagrzewa się później i dłużej trzyma wodę."
+        },
+        "when": {
+          "title": "Plan na",
+          "text": "Kiedy do gruntu ma trafić wszystko, czego jeszcze w nim nie ma: „Dziś” albo jeden z najbliższych dwunastu miesięcy. Od tego momentu zaczyna się oś czasu (12)."
+        },
+        "auto": {
+          "title": "Zaplanuj za mnie",
+          "text": "Wybierz, co chcesz uprawiać (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je."
+        },
+        "undo": {
+          "title": "Cofnij",
+          "text": "Cofa ostatnie zmiany, maksymalnie dwadzieścia, dopóki strona jest otwarta."
+        },
+        "north": {
+          "title": "Północ",
+          "text": "Obracaj igłę strzałkami, aż wskaże północ – tak, jak naprawdę położony jest twój ogród. Huerta potrzebuje tego, by policzyć słońce na każdej grządce i trzymać wysokie rośliny na północnym końcu."
+        },
+        "view": {
+          "title": "3D lub Plan",
+          "text": "Widok 3D rysuje rośliny w miarę, jak rosną. Plan pokazuje ogród z góry, z rodzinami roślin i nasłonecznieniem każdego miejsca. Przybliżaj przyciskami w prawym dolnym rogu albo dwoma palcami."
+        },
+        "shade": {
+          "title": "Cień",
+          "text": "Gdy coś stoi obok ogrodu, te przyciski pokazują, gdzie pada jego cień rano, w południe i po południu."
+        },
+        "bed": {
+          "title": "Stuknij grządkę",
+          "text": "Stuknij grządkę albo jej część, aby otworzyć ją po prawej. Wybrana grządka jest obrysowana, a jej etykieta mówi, co na niej rośnie. Możesz też przeciągnąć roślinę z listy pod rysunkiem na grządkę."
+        },
+        "select": {
+          "title": "Zaznacz",
+          "text": "Stuknij „Zaznacz” i przeciągnij po kilku grządkach, aby zmienić je razem: wstawić do wszystkich tę samą roślinę, połączyć je albo podzielić każdą na dwie. Na telefonie rysunek przesuwasz ikoną dłoni, a na komputerze po prostu go przeciągasz. „Wyczyść zaznaczenie” odznacza grządki."
+        },
+        "timeline": {
+          "title": "Oś czasu",
+          "text": "Przesuwaj ją, aby zobaczyć swój ogród w najbliższych tygodniach: co rośnie, co jest gotowe i co zmarznie. Blade rośliny są zaplanowane, ale jeszcze nie ma ich w gruncie."
+        },
+        "sun": {
+          "title": "To miejsce",
+          "text": "Która grządka i która jej część jest wybrana, ile godzin bezpośredniego słońca dostaje w tym miesiącu i o jakiej porze dnia. „Cała grządka” zaznacza resztę grządki."
+        },
+        "status": {
+          "title": "Roślina i stan",
+          "text": "Co jest tu zaplanowane i czy może trafić do gruntu: teraz, w zaplanowanym miesiącu czy wcale. Czerwona etykieta oznacza, że w zaplanowanym terminie nie może trafić do gruntu."
+        },
+        "facts": {
+          "title": "Jak tu rośnie",
+          "text": "Ile roślin się zmieści, w jakich odstępach rosną, kiedy będą gotowe i która rodzina powinna je zastąpić w przyszłym roku."
+        },
+        "ifNow": {
+          "title": "Jeśli trafi do gruntu dziś",
+          "text": "Co zrobi z nią tutejsza pogoda, zanim będzie gotowa: przymrozek, zimne noce albo zbyt ostra dla niej zima. Gdy już będzie w gruncie, w tym samym miejscu zobaczysz, kiedy ją okryć i czy gleba nie jest za zimna albo za ciepła dla jej nasion."
+        },
+        "sown": {
+          "title": "Wysiano dziś",
+          "text": "Stuknij ten przycisk w dniu, w którym roślina trafia do gruntu („Posadzono dziś” w przypadku rozsady). Huerta będzie wtedy śledzić jej wzrost na podstawie ciepła, które dostaje, i powie ci, kiedy będzie gotowa. Datę możesz później zmienić."
+        },
+        "neighbours": {
+          "title": "Sąsiedzi",
+          "text": "Rośliny obok, które jej pomagają albo ją hamują, i na ile to pewne: reguła ogrodników, wspólna choroba czy wynik badań."
+        },
+        "swap": {
+          "title": "Zamień na",
+          "text": "Wstawia w to miejsce inną roślinę. Na początku listy są te, które mogą trafić do gruntu już teraz."
+        }
+      },
+      "list": {
+        "title": "Plan według roślin",
+        "text": "Gdy żadna grządka nie jest zaznaczona, panel „Co tu rośnie” po prawej (na telefonie karta Lista) pokazuje plan roślina po roślinie: ile części grządek zajmuje, ile jest roślin i ile osób wyżywią. Dodaj roślinę, daj jakiejś o jedną część więcej lub mniej albo siej ją sukcesywnie, w kilku wysiewach. „Ułóż” umieszcza każdą roślinę w jednym kawałku, rodziny razem i z dala od miejsc, w których rosły przez ostatnie trzy lata."
+      },
+      "week": {
+        "title": "Co tydzień",
+        "todo": {
+          "title": "Siej i odhaczaj",
+          "text": "„Do zrobienia w tym tygodniu” wymienia każdą pracę i miejsce, w którym trzeba ją wykonać: co posiać lub posadzić, podlać, okryć przed przymrozkiem, przerwać, podeprzeć, nawieźć i zebrać, a do tego ostrzeżenia przed zarazą ziemniaka i szkodliwymi muchówkami. Stuknij „Wysiano dziś” albo „Posadzono dziś”, gdy roślina trafia do gruntu, a przy pozostałych pracach „Zrobione”. Od tej pory Huerta śledzi każdą roślinę według ciepła, które dostaje, i mówi ci, kiedy jest gotowa. „Wkrótce” pokazuje cztery kolejne tygodnie."
+        },
+        "finish": {
+          "title": "Gdy uprawa się kończy",
+          "text": "Gdy zbierzesz ostatnie plony albo roślina się nie uda, zaznacz to na jej grządce: zebrane albo stracone i dlaczego. Trafi to do sekcji „W tym sezonie”. W przyszłym roku Huerta będzie trzymać każdą rodzinę z dala od grządek, na których właśnie rosła."
+        }
+      }
+    },
+    "functions": {
+      "title": "Funkcje",
+      "crops": "Każda roślina: jak ją uprawiać i na co uważać",
+      "calendar": "Kiedy u ciebie siać, sadzić i zbierać każdą roślinę",
+      "place": "Wyszukaj swoją miejscowość albo użyj swojej lokalizacji",
+      "gardens": "Do trzech ogrodów, każdy z własną lokalizacją i planem",
+      "sheet": "Na stronie rośliny przyciski „Pokaż na mapie” i „Pokaż w kalendarzu” wyświetlają tylko tę roślinę"
+    },
+    "account": {
+      "title": "Twoje konto",
+      "intro": "Huerta prosi o zalogowanie się przez Google. Dzięki temu twoje ogrody są takie same na telefonie i na komputerze.",
+      "kept": "Huerta przechowuje twój adres e-mail i twoje ogrody: ich nazwy, plany i lokalizację zaokrągloną do ok. 1 km. Twojego adresu nie zna nigdy.",
+      "delete": "Konto ze wszystkim, co zawiera, możesz usunąć w każdej chwili: na komputerze w menu Pomoc → Konto, a na telefonie w menu Ustawienia."
+    },
+    "about": {
+      "title": "Czym jest Huerta",
+      "description": "Huerta to ogrodowa część Funges. Podpowiada, co uprawiać, gdzie to posadzić, kiedy siać lub sadzić i czego twój ogród potrzebuje w tym tygodniu – na podstawie rzeczywistego klimatu w miejscu, gdzie leży twój ogród.",
+      "packet": "Torebka z nasionami podaje jeden termin siewu dla całego kraju. Huerta co noc wylicza go dla twojej własnej lokalizacji – z nowej prognozy i z dziesięciu lat pogody w tym miejscu.",
+      "status": "Huerta jest we wczesnej wersji. Z każdym tygodniem jej porady są coraz lepsze, a kolejne rośliny są w drodze.",
+      "keyFeatures": {
+        "title": "Najważniejsze funkcje",
+        "forecast": "Porady dla twojej lokalizacji z dzisiejszej nocnej prognozy",
+        "frost": "Terminy przymrozków z dziesięciu lat pogody w twojej okolicy",
+        "soil": "Twoja gleba: piaszczysta czy gliniasta, kwaśna czy zasadowa",
+        "growth": "Każda roślina śledzona według ciepła, które dostaje"
+      }
+    },
+    "mission": {
+      "title": "Nasza misja",
+      "learn": "Uprawa własnego jedzenia nie powinna wymagać lat prób i błędów. Dobrzy ogrodnicy znają swój kawałek ziemi: wiedzą, kiedy gleba się nagrzewa, kiedy przychodzą ostatnie przymrozki i co dobrze tam rośnie. Huerta daje tę wiedzę każdemu, gdziekolwiek jest jego ogród.",
+      "climate": "Klimat się zmienia, a wraz z nim zmieniają się stare terminy z torebek z nasionami. Terminy, które podaje Huerta, wynikają z pogody z ostatnich lat w twojej okolicy, a nie z książki.",
+      "waste": "Gdy sieje się we właściwym czasie, mniej nasion gnije w zimnej glebie i mniej roślin ginie od późnego przymrozku. To oszczędza nasiona, pracę i wodę."
+    },
+    "advice": {
+      "title": "Jak powstają porady",
+      "description": "Co noc Huerta czyta nową prognozę pogody dla każdego miejsca, które obejmuje, i zestawia ją z potrzebami każdej rośliny.",
+      "monitorTitle": "Co bierze pod uwagę:",
+      "variables": {
+        "soil": "Temperatura gleby, od której zależy, kiedy wschodzą nasiona",
+        "frost": "Przymrozki i najzimniejsze noce w ciągu najbliższych siedmiu dni",
+        "water": "Opady w porównaniu z tym, co wysuszą słońce i wiatr",
+        "dates": "Kiedy w twojej okolicy zwykle przychodzą ostatnie i pierwsze przymrozki",
+        "ground": "Twoja gleba: piaszczysta czy gliniasta, kwaśna czy zasadowa",
+        "warmth": "Ciepło, które każda roślina dostała, odkąd trafiła do gruntu"
+      },
+      "goal": "Roślina trafia do gruntu, gdy gleba jest dla niej wystarczająco ciepła i jest dość czasu, by urosła, zanim przymrozek albo upał zakończą jej sezon. Nadchodzące miesiące pochodzą z typowego roku w twojej okolicy, wyliczonego w ten sam sposób.",
+      "methodology": {
+        "title": "Źródła danych i metodologia",
+        "description": "Porady na ten tydzień pochodzą z modeli pogody uruchamianych co noc. Kalendarz, terminy przymrozków i tempo wzrostu każdej rośliny wynikają z dziesięciu lat pogody z przeszłości. To, jak uprawiać każdą roślinę, pochodzi z poradników ogrodniczych."
+      },
+      "keyDatasets": {
+        "title": "Najważniejsze zbiory danych",
+        "icon": {
+          "title": "1. ICON-EU (prognoza dla Europy)",
+          "description": "Prognoza niemieckiej służby meteorologicznej dla Europy, z siatką o rozdzielczości ok. 7 km. Co noc Huerta pobiera z niej najbliższe pięć dni, godzina po godzinie: temperaturę powietrza i gleby, opady, wiatr i nasłonecznienie.",
+          "source": "Źródło: Deutscher Wetterdienst (DWD), Open Data",
+          "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts."
+        },
+        "ecmwf": {
+          "title": "2. ECMWF Open Data (prognoza do siódmego dnia)",
+          "description": "Globalna prognoza Europejskiego Centrum Prognoz Średnioterminowych. Przedłuża prognozę dla Europy do siódmego dnia i obejmuje daleką północ, dokąd nie sięga ICON-EU.",
+          "source": "Źródło: Europejskie Centrum Prognoz Średnioterminowych (ECMWF)",
+          "citation": "ECMWF open data, IFS forecasts. CC BY 4.0."
+        },
+        "nbm": {
+          "title": "3. National Blend of Models (prognoza dla USA)",
+          "description": "Połączenie modeli pogody NOAA dla Stanów Zjednoczonych, z siatką o rozdzielczości 2,5 km. To z niego ogrody w USA dostają swoje siedem dni prognozy.",
+          "source": "Źródło: NOAA National Weather Service, w ramach programu NOAA Open Data Dissemination",
+          "citation": "National Blend of Models (NBM), NOAA/NWS. U.S. public domain."
+        },
+        "era5": {
+          "title": "4. Reanaliza ERA5 (pogoda z przeszłości)",
+          "description": "Zapis dawnej pogody prowadzony przez ECMWF, oparty na modelach pogody i obserwacjach z całego świata. Dziesięć lat tych danych, od 2016 do 2025 roku, daje każdemu miejscu jego typowe terminy przymrozków, typowy rok, na którym opiera się kalendarz, i ciepło, według którego rosną rośliny.",
+          "source": "Źródło: Copernicus Climate Change Service (C3S), ECMWF",
+          "citation": "Cytowanie: Hersbach, H., Bell, B., Berrisford, P., et al. (2023). ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). https://doi.org/10.24381/cds.adbb2d47. Copernicus Climate Change Service (C3S) (2019). ERA5 monthly averaged data on single levels from 1940 to present. C3S Climate Data Store (CDS). https://doi.org/10.24381/cds.f17050d7. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
+        },
+        "soilgrids": {
+          "title": "5. SoilGrids (gleba)",
+          "description": "Globalne mapy gleb ISRIC, modelowane na podstawie profili glebowych z całego świata. Huerta odczytuje z nich zawartość iłu i piasku oraz pH wierzchniej warstwy gleby w twojej okolicy. Od nich zależy, jak często podlewać, jak szybko gleba nagrzewa się wiosną i które rośliny potrzebują wapnowania.",
+          "source": "Źródło: ISRIC – World Soil Information",
+          "citation": "Cytowanie: Poggio, L., de Sousa, L.M., Batjes, N.H., et al. (2021). SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty. SOIL, 7, 217–240. CC BY 4.0."
+        },
+        "guides": {
+          "title": "6. Poradniki ogrodnicze",
+          "description": "Jak uprawiać każdą roślinę: głębokość siewu, rozstawa, podlewanie, nawożenie, pH i to, ile roślin uprawiać. Strona każdej rośliny podaje własne źródła.",
+          "source": "Źródło: Royal Horticultural Society (RHS) i służby doradztwa ogrodniczego amerykańskich uniwersytetów (extension services)",
+          "citation": "Wśród nich służby doradcze Kansas State, Missouri, Virginia Tech, Cornell, Minnesota, Maryland, Connecticut, Georgia i Washington State."
+        },
+        "pests": {
+          "title": "7. Ostrzeżenia przed szkodnikami",
+          "description": "Ostrzeżenia przed zarazą ziemniaka pojawiają się, gdy następuje po sobie kilka ciepłych, wilgotnych dni i nocy. Ostrzeżenia przed muchówkami sumują ciepło od stycznia i zestawiają je z tym, kiedy w pułapki łapały się połyśnica marchwianka, śmietka kapuściana i śmietka cebulanka.",
+          "source": "Źródło: AHDB i James Hutton Institute; NIBIO; University of Wisconsin, Michigan State University i Cornell University (NEWA)",
+          "citation": "Hutton Criteria (AHDB and James Hutton Institute, 2017). VIPS carrot fly model (NIBIO; Markkula et al. 1998). Cabbage maggot and onion maggot degree days (University of Wisconsin, Michigan State University, NEWA)."
+        },
+        "towns": {
+          "title": "8. GeoNames i Natural Earth (miejscowości)",
+          "description": "Wyszukiwarka miejscowości znajduje każdą miejscowość liczącą co najmniej 5000 mieszkańców w pobliżu obszarów, które obejmuje Huerta – w twoim języku, jeśli nazwa ma tłumaczenie.",
+          "source": "Źródło: GeoNames; Natural Earth",
+          "citation": "GeoNames (geonames.org), CC BY 4.0. Made with Natural Earth, public domain."
+        }
+      }
+    }
+  }
+}

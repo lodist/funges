@@ -99,6 +99,20 @@
         "keeps": "As folhas murcham depressa. Guarde-as num saco no frigorífico durante um ou dois dias, ou seque-as à sombra para chá.",
         "source": "Identificação, habitat e época: NC State Extension, Michigan State University Extension e UC IPM. Confusão com a dedaleira: FDA dos EUA (1997). Cozinha: NC State Extension."
       }
+    },
+    "pl": {
+      "name": "Babka zwyczajna",
+      "description": "Niska roślina o szerokich, owalnych liściach i wysokich kłosach kwiatów.",
+      "howTo": "Rośnie przez cały sezon wegetacyjny na trawnikach, łąkach i nieużytkach",
+      "guide": {
+        "identify": "Babka zwyczajna tworzy płaską rozetę szerokich, owalnych liści na krótkich, szerokich ogonkach. Każdy liść ma od trzech do siedmiu mocnych nerwów, które biegną równolegle od nasady do szczytu, a gdy złamiesz ogonek, wyciągają się jak twarde nitki.\nOd początku lata bezlistne łodyżki niosą długie, wąskie kłosy jak szczurze ogony, złożone z drobnych, zielonkawych kwiatów. Później kłosy wypełniają się małymi, brązowymi nasionami.\nNaparstnica jest śmiertelnie trująca i to jej rozety z pierwszego roku trzeba się wystrzegać: ma miękkie, owłosione, pomarszczone liście z siateczką nerwów i bez nitek. Liście naparstnicy zdarzało się już sprzedawać przez pomyłkę jako babkę.",
+        "habitat": "Szukaj jej na trawnikach, ścieżkach, polnych drogach, skrajach pól, łąkach i w ogrodach, wszędzie tam, gdzie ziemia jest wydeptana i ubita.\nPochodzi z Europy i Azji i jest pospolita w całej Europie. Pospolita jest też w całych Stanach Zjednoczonych, dokąd przybyła z europejskimi osadnikami.",
+        "season": "Nowe liście wyrastają od wczesnej wiosny do jesieni, a najdelikatniejsze są wiosną i po koszeniu. Kłosy kwiatowe pojawiają się od początku lata, a nasiona dojrzewają aż do jesieni.",
+        "picking": "Zrywaj po kilka młodych liści ze środka każdej rozety, a korzeń zostaw w ziemi.\nOmijaj pobocza dróg, ścieżki, po których chodzą psy, oraz trawniki i przydrożne pasy zieleni, które mogły być pryskane środkami chwastobójczymi.",
+        "kitchen": "Gdy masz pewność, że to babka, młode liście możesz dodawać na surowo do sałatek. Starsze są twarde i łykowate, więc je zblanszuj albo przyrządź jak szpinak i powyciągaj z nich nitki. W smaku są łagodne, trawiaste i lekko gorzkie.\nNC State Extension zwraca uwagę, że bardzo duże ilości mogą obniżać ciśnienie krwi, więc jedz ją jako jedną z kilku zielenin.",
+        "keeps": "Liście szybko więdną, więc trzymaj je w woreczku w lodówce przez dzień lub dwa albo wysusz w cieniu na herbatę.",
+        "source": "Rozpoznawanie, siedlisko i sezon: NC State Extension, Michigan State University Extension i UC IPM. Pomyłka z naparstnicą: US FDA (1997). Kuchnia: NC State Extension."
+      }
     }
   },
   "identification": {

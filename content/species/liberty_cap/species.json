@@ -94,6 +94,19 @@
         "kitchen": "Não é um alimento. A psilocibina que contém está a ser testada como medicamento contra a depressão e as dependências, e nesses ensaios as pessoas recebem uma dose medida, com terapeutas presentes. Desde 2023, na Austrália, os psiquiatras autorizados podem receitá-la para a depressão que não melhorou com outros tratamentos.\nComido fora de um ensaio, pode causar vómitos, dores de barriga e ataques de pânico, e há quem acabe no hospital. Os cogumelos silvestres variam muito de potência, e um cogumelo parecido pode matar.\nNunca tome um cogumelo silvestre como medicamento.",
         "source": "Identificação, habitat e efeitos: First Nature. Medicina: TGA (Austrália) e ClinicalTrials.gov. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Łysiczka lancetowata",
+      "description": "Mały brązowy grzyb rosnący w trawie, o spiczastym kapeluszu, najpospolitszy z tak zwanych magicznych grzybów w Europie. Zawiera psylocybinę, którą testuje się w badaniach klinicznych jako lek na depresję.",
+      "howTo": "Od września do listopada, kilka dni po deszczu, szukaj jej na pastwiskach, których nikt nie nawozi. W większości krajów jej zbiór jest nielegalny. W tej samej trawie rosną śmiertelnie trujące sobowtóry",
+      "guide": {
+        "identify": "Mały kapelusz o średnicy 5–20 mm ma kształt spiczastego stożka, zwykle z małą brodawką na szczycie. Mokry jest brązowy i lekko lepki, a wysychając, jaśnieje do kremowego.\nBlaszki są oliwkowoszare, a w miarę dojrzewania zarodników stają się fioletowoczarne. Cienki, kremowy trzon ma 4–10 cm wysokości, zwykle jest pofalowany, a u nasady bywa niebieski. Wysyp zarodników jest bardzo ciemny, fioletowobrązowy.\nW tej samej trawie rosną inne małe, brązowe grzyby.\nŚmiertelnie trująca stożkówka pomarszczona (Pholiotina rugosa) ma pierścień na trzonie i rdzawobrązowe zarodniki.\nŚmiertelnie trujące hełmówki (Galerina) też mają rdzawobrązowe zarodniki.\nRozróżniać je powinien wyłącznie ekspert.",
+        "habitat": "Szukaj jej na terenach trawiastych wypasanych przez owce lub bydło, na ubogiej, kwaśnej glebie, której nikt nie nawozi: na pastwiskach na wzgórzach, skrajach wrzosowisk, starych łąkach, w parkach i na boiskach. Żyje na obumarłych korzeniach traw i nie rośnie na odchodach zwierząt.\nJest pospolita w Wielkiej Brytanii, Irlandii, Skandynawii i w Alpach. W USA rośnie na wybrzeżu Pacyfiku, od północnej Kalifornii po stan Waszyngton, a w Australii i Nowej Zelandii na Tasmanii, w Wiktorii i w całej Nowej Zelandii.",
+        "season": "Pojawia się od końca sierpnia do grudnia, najczęściej w październiku. Szukaj jej kilka dni po deszczu, gdy noce robią się chłodne.\nNa wybrzeżu Pacyfiku w USA pojawia się miesiąc później, najczęściej w listopadzie, a w Australii i Nowej Zelandii od marca do czerwca, najczęściej w maju.",
+        "picking": "W większości krajów zbieranie, posiadanie i sprzedaż tej łysiczki, świeżej czy suszonej, są nielegalne. Dotyczy to między innymi Wielkiej Brytanii, Irlandii, Szwajcarii, Holandii i większości stanów USA.\nJeśli chcesz ją odnaleźć, fotografuj ją tam, gdzie rośnie: kapelusz z góry, blaszki i nasadę trzonu.",
+        "kitchen": "Nie służy do jedzenia. Zawarta w niej psylocybina jest testowana jako lek na depresję i uzależnienia, w badaniach, w których uczestnicy dostają odmierzoną dawkę w obecności terapeutów. Od 2023 roku w Australii uprawnieni psychiatrzy mogą ją przepisywać na depresję, przy której inne leczenie nie pomogło.\nZjedzona poza badaniem może wywołać wymioty, ból brzucha i ataki paniki. Niektórzy trafiają do szpitala.\nDzikie grzyby bardzo różnią się mocą, a podobny do niej grzyb może zabić. Nigdy nie przyjmuj dzikiego grzyba jako leku.",
+        "source": "Rozpoznawanie, siedlisko i działanie: First Nature. Medycyna: australijski urząd TGA i ClinicalTrials.gov. Sezon: dane z GBIF."
+      }
     }
   },
   "identification": {

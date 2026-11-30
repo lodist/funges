@@ -99,6 +99,20 @@
         "keeps": "Pendurada em molhos num sítio escuro e arejado, seca bem para chá. As folhas picadas congelam-se em cubos de gelo.",
         "source": "Identificação e habitat: Botanical Society of Britain and Ireland, The Wildlife Trusts e Native Plant Trust (Go Botany). Poejo: Agência Europeia de Medicamentos e National Capital Poison Center. Fascíola: Organização Pan-Americana da Saúde. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Dzikie mięty",
+      "description": "Wszystkie dzikie mięty: nadwodna, długolistna, wonna, polna i polej. Każda ma czworokątną łodygę, liście w parach i po roztarciu pachnie miętą.",
+      "howTo": "Rosną na wilgotnej ziemi, w rowach i nad strumieniami. Mięta polej nadaje się na lekki napar (poleo menta), ale jako olejek lub w większych ilościach jest toksyczna: unikaj jej w ciąży",
+      "guide": {
+        "identify": "Wszystkie mięty mają czworokątne łodygi z liśćmi ustawionymi naprzeciwlegle parami, a roztarty liść wyraźnie pachnie miętą. Drobne liliowe, różowe lub białe kwiaty rosną w okółkach albo w główkach i kłosach na szczytach pędów.\nMięta nadwodna ma owłosione, owalne liście i zaokrągloną główkę kwiatów.\nMięta długolistna ma długie, szaro owłosione liście.\nMięta wonna, zwana też jabłkową, ma okrągłe, pomarszczone, miękkie liście.\nMięta polna kwitnie wyłącznie okółkami wzdłuż łodygi.\nMięta polej jest niska i płożąca się, ma drobne listki i ostry zapach.\nWśród mięt rosną również bezwonne rośliny o czworokątnych łodygach, na przykład karbieniec pospolity. Zapach mięty zostaje też na palcach, więc wąchaj każdą łodygę osobno i zostawiaj te, które nie pachną miętą.",
+        "habitat": "Większość dzikich mięt lubi mokre podłoże: szukaj ich nad brzegami strumieni i stawów, w rowach, na bagnach i wilgotnych łąkach. Mięta polna rośnie też na wilgotnych polach, a mięta polej na murawach zalewanych zimą, głównie w południowej i zachodniej Europie.\nW USA w większej części kraju w wilgotnych miejscach rośnie rodzima dzika mięta amerykańska (Mentha canadensis). Mięta zielona, mięta pieprzowa i mięta polej zdziczały tam z ogrodów.",
+        "season": "Pędy wyrastają wiosną i są najdelikatniejsze przed kwitnieniem, które u większości mięt trwa od połowy lata do jesieni. W południowej Europie rośliny ruszają wcześniej.",
+        "picking": "Odszczypuj kilka górnych par liści tuż nad węzłem, a korzenie zostaw. Zbieraj łodyga po łodydze, a nie garściami. W tych samych mokrych miejscach rosną śmiertelnie trujące kropidło szafranowe i szalej jadowity.\nOmijaj wodę poniżej gospodarstw i wylotów ścieków.",
+        "kitchen": "Kiedy już na pewno ją rozpoznasz, używaj liści do naparów albo do sałatek, sosów jogurtowych i dań z groszkiem, ziemniakami i jagnięciną.\nMięta ze strumieni, rowów albo z wypasanych, podmokłych pastwisk może przenosić motylicę wątrobową, podobnie jak dzika rukiew wodna, więc takiej mięty używaj tylko do gorących naparów albo po ugotowaniu.\nMięta polej zawiera pulegon, który uszkadza wątrobę. W Hiszpanii i Portugalii tradycyjnie pije się ją jako słaby napar, ale nigdy nie używaj olejku i nigdy nie pij jej ani mocno zaparzonej, ani często. Nigdy nie podawaj jej niemowlętom, dzieciom, kobietom w ciąży i karmiącym ani osobom z chorobami wątroby.",
+        "keeps": "Pęczki zawieszone w ciemnym, przewiewnym miejscu dobrze schną na herbatę. Posiekane liście zamroź w kostkach lodu.",
+        "source": "Rozpoznawanie i siedlisko: Botanical Society of Britain and Ireland, The Wildlife Trusts i Native Plant Trust (Go Botany). Mięta polej: Europejska Agencja Leków i National Capital Poison Center. Motylica wątrobowa: Panamerykańska Organizacja Zdrowia. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

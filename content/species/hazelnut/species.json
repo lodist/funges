@@ -99,6 +99,20 @@
         "keeps": "Seque-as com casca num sítio arejado, até o miolo ficar cor de creme até ao centro, e depois guarde-as num lugar fresco e seco. Secas, aguentam até um ano no frigorífico.",
         "source": "Identificação e habitat: Woodland Trust e Departamento de Recursos Naturais do Minnesota. Secagem e conservação: Oregon State University Extension."
       }
+    },
+    "pl": {
+      "name": "Orzech laskowy",
+      "description": "Słodkie, okrągłe orzechy z krzewów leszczyny.",
+      "howTo": "Jesienią szukaj leszczyn w żywopłotach i na skrajach lasów",
+      "guide": {
+        "identify": "Leszczyna to krzew albo niewielkie drzewo o wielu pniach. Liście ma okrągłe i podwójnie piłkowane, zakończone ostrym czubkiem, a od spodu miękkie i omszone. Pod koniec zimy z nagich gałązek zwisają żółte kotki.\nOrzechy rosną w gronkach po jednym do czterech i w miarę dojrzewania brązowieją. Każdy siedzi w zielonej, postrzępionej, liściastej okrywie, która zakrywa mniej więcej trzy czwarte orzecha.\nDzikie leszczyny Ameryki Północnej to jej bliskie krewniaczki. U leszczyny rogatej okrywa tworzy długą, szczecinkowatą rurkę.",
+        "habitat": "W całej Europie rośnie w podszycie lasów, w żywopłotach i zaroślach, choć na południu spotyka się ją głównie na wzgórzach i w górach. Najlepiej owocuje w słońcu, na skrajach lasów.\nW USA europejska leszczyna rośnie głównie w sadach w Oregonie, a tamtejsze dzikie gatunki w gąszczach, na polanach i na skrajach lasów.",
+        "season": "Orzechy dojrzewają od końca sierpnia do października. Są gotowe, gdy okrywa zbrązowieje, a one same spadają albo puszczają po lekkim potrząśnięciu gałęzią, ale wiewiórki, sójki i popielice często są szybsze.",
+        "picking": "Zbieraj opadłe orzechy albo lekko potrząsaj gałęziami i zostawiaj sporo dla dzikich zwierząt. Pomijaj orzechy z małą okrągłą dziurką (jądro zjadła larwa słonika) i te, które wydają się lekkie.\nOmijaj pobocza ruchliwych dróg i opryskiwane skraje pól.",
+        "kitchen": "Gdy masz pewność co do rośliny, jedz orzechy na surowo albo upraż je, aż skórki popękają, a potem zetrzyj skórki w szorstkiej ściereczce. Dodawaj je do ciast, pralinek, pesto i sałatek.\nOrzechy laskowe są częstą przyczyną alergii na orzechy.",
+        "keeps": "Susz je w łupinach w przewiewnym miejscu, aż jądra będą kremowe na wskroś, a potem przechowuj w chłodnym, suchym pomieszczeniu. Wysuszone orzechy wytrzymają w lodówce do roku.",
+        "source": "Rozpoznawanie i siedlisko: Woodland Trust i Minnesota Department of Natural Resources. Suszenie i przechowywanie: Oregon State University Extension."
+      }
     }
   },
   "identification": {

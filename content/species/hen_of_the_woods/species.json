@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, aguenta vários dias no frigorífico. Depois de cozinhado congela bem, e também seca bem.",
         "source": "Identificação e habitat: MushroomExpert.com. Estatuto na Europa: Lista Vermelha da UICN."
       }
+    },
+    "pl": {
+      "name": "Żagwica listkowata",
+      "description": "Duża rozeta zachodzących na siebie szarobrązowych kapelusików u stóp starych dębów, z białymi porami od spodu.",
+      "howTo": "Od końca sierpnia do października szukaj jej u podstawy starych lub zamierających dębów. Często rok po roku wraca do tego samego drzewa. W części Europy Środkowej i Północnej jest pod ochroną",
+      "guide": {
+        "identify": "Żagwica listkowata tworzy rozetę o średnicy 15–40 cm, złożoną z wielu zachodzących na siebie szarobrązowych kapeluszy, które rozgałęziają się ze wspólnej, białej podstawy. Każdy kapelusz ma kształt łyżki albo wachlarza i 3–14 cm szerokości.\nSpód jest biały, z drobnymi porami, a nie blaszkami. Miąższ jest biały i jędrny, a po przekrojeniu czy uciśnięciu nie zmienia barwy.\nFlagowiec olbrzymi (Meripilus) ma większe, grubsze kapelusze, które po uciśnięciu czernieją.\nŻagiew wielogłowa (Polyporus umbellatus) ma okrągłe kapelusiki na małych, centralnych trzonkach.",
+        "habitat": "Szukaj jej u podstawy starych dębów, choć czasem rośnie też na pniakach albo innych drzewach liściastych. Powoduje zgniliznę korzeni i latami wraca do tego samego drzewa.\nNa wschodzie USA jest pospolita, a na zachodzie rzadka. W Europie, gdzie rośnie pod starymi dębami i kasztanami jadalnymi, jest nieliczna i coraz rzadsza.",
+        "season": "Owocniki wyrastają od późnego lata do późnej jesieni, przeważnie we wrześniu i październiku, często po pierwszych chłodnych nocach, które przychodzą po deszczu.",
+        "picking": "Zbieraj tylko świeże, jędrne okazy. Odetnij rozetę nożem u podstawy i zostaw drzewo, żeby grzyb mógł na nim znów wyrosnąć.\nW Europie jest prawnie chroniona w Polsce, w Estonii, na Łotwie i na Litwie, a w Niemczech, Austrii i innych krajach figuruje na czerwonych listach. Sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność co do gatunku, przyrządzaj ją porządnie. Wytrząśnij i wypłucz ziemię i owady spomiędzy kapeluszy, odkrój twardy środek, a potem usmaż ją albo upiecz.\nKapelusze robią się chrupiące na brzegach i mają pełny, ziemisty, lekko pieprzny smak.",
+        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni, po przyrządzeniu dobrze się mrozi, a także dobrze się suszy.",
+        "source": "Rozpoznawanie i siedlisko: MushroomExpert.com. Status w Europie: Czerwona lista IUCN."
+      }
     }
   },
   "identification": {

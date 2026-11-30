@@ -99,6 +99,20 @@
         "keeps": "Seque as folhas ou as rodelas de raiz num sítio arejado e à sombra, e depois guarde-as num frasco fechado.",
         "source": "Identificação, habitat e época: Botanical Society of Britain and Ireland e floras alpinas. Arranque da raiz e aguardente: Ministério da Agricultura da Áustria (registo de alimentos tradicionais). Reações na pele: Botanical Dermatology Database."
       }
+    },
+    "pl": {
+      "name": "Gorysz miarz",
+      "description": "Wieloletnia roślina zielna o aromatycznych liściach i białych baldachach kwiatów, od dawna używana jako przyprawa i w medycynie ludowej.",
+      "howTo": "Rośnie na górskich łąkach i leśnych polanach, a liście i korzenie zbieraj wiosną i latem.",
+      "guide": {
+        "identify": "Gorysz miarz to nieowłosiona roślina baldaszkowata wysokości 30–100 cm, o obłej, bruzdowanej, pustej w środku łodydze. Liście dzielą się na trzy części, a każda z nich znów na trzy, i kończą się szerokimi, owalnymi, podwójnie piłkowanymi listkami długości 5–10 cm. Górne liście siedzą na dużych, rozdętych pochwach.\nBaldachy są płaskie, białe albo różowawe, i mają do 50 promieni. Owoce są okrągłe, płaskie i szeroko oskrzydlone. Roztarty liść albo grube, brązowe kłącze pachnie mocno i korzennie, selerem i marchwią.\nJego śmiertelnie trujące sobowtóry mają drobno podzielone liście, pierzaste albo podobne do liści paproci.\nSzczwół plamisty ma gładką łodygę w purpurowe plamy i pachnie myszami.\nBlekot pospolity ma pod każdym małym baldaszkiem długie, zwisające pokrywki.\nSzalej jadowity ma kłącze, które przecięte wzdłuż okazuje się podzielone na puste komory.\nKropidło szafranowe ma w mokrej ziemi jasne bulwy.\nBarszcz Mantegazziego jest dużo większy i ma szczeciniastą łodygę w purpurowe plamy. Jego sok w słońcu wywołuje oparzenia skóry. Również sok samego gorysza może uwrażliwiać skórę na słońce.",
+        "habitat": "Rośnie na wilgotnych górskich łąkach i w ziołoroślach, nad potokami, na piargach i w zaroślach olszy, głównie na wysokości 1400–2700 m.\nSpotkasz go w Alpach, Pirenejach, Karpatach i innych górach Europy Środkowej i Południowej. W Niemczech jest rodzimy tylko w Alpach Bawarskich. Niżej występuje rzadko i zwykle jako roślina zdziczała ze starych ogrodów, tak jak w Wielkiej Brytanii i Skandynawii.",
+        "season": "Liście wyrastają, gdy topnieje śnieg, i najlepsze są młode, wczesnym latem. Kwitnie od końca czerwca do sierpnia, a owoce dojrzewają we wrześniu i październiku.",
+        "picking": "Załóż rękawice, zbierz po kilka liści z dużego skupiska i zostaw kłącze w ziemi.\nNa wykopywanie korzenia często potrzebne jest pozwolenie, które w Tyrolu wydaje urząd powiatowy. W wielu rezerwatach i parkach narodowych zbiór jest zakazany.\nRośnie wśród tojadów i ciemiężycy białej, a obie te rośliny są śmiertelnie trujące. Zbieraj liść po liściu i tylko z rośliny, którą obejrzysz i rozpoznasz w całości.",
+        "kitchen": "Najpierw upewnij się, że to na pewno gorysz. Używaj go raczej jako przyprawy niż warzywa, bo jest mocno gorzki i korzenny, jak lubczyk. W Alpach korzeniem aromatyzuje się wódkę (Meisterwurzbrand) i sery ziołowe.\nKilka młodych liści drobno posiekaj i oszczędnie dodawaj do zup i twarożku. Po kontakcie z rośliną umyj ręce.",
+        "keeps": "Liście albo plasterki korzenia susz w przewiewnym, zacienionym miejscu, a potem przechowuj w zamkniętym słoiku.",
+        "source": "Rozpoznawanie, siedlisko i sezon: Botanical Society of Britain and Ireland i flory alpejskie. Wykopywanie korzenia i wódka: austriackie Ministerstwo Rolnictwa (rejestr produktów tradycyjnych). Reakcje skórne: Botanical Dermatology Database."
+      }
     }
   },
   "identification": {

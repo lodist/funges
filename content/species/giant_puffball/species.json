@@ -99,6 +99,20 @@
         "keeps": "Guarde-a no frigorífico e coma-a em dois dias, mas deite-a fora assim que a carne amarelecer. As fatias fritas congelam bem.",
         "source": "Identificação e habitat: Missouri Department of Conservation e First Nature. Conservação: ANSES. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Purchawica olbrzymia",
+      "description": "Gładka, biała kula wielkości piłki nożnej albo i większa, rosnąca na łąkach i pastwiskach. Ma jędrny, biały miąższ, jak świeża mozzarella.",
+      "howTo": "Szukaj jej od późnego lata do jesieni na łąkach, pastwiskach, w parkach i na skrajach lasów, często tam, gdzie rośnie pokrzywa. Każdą przekrój na pół od góry do dołu: w środku musi być czysto biała, bez śladu kapelusza czy trzonu",
+      "guide": {
+        "identify": "Purchawica olbrzymia to gładka, biała kula bez trzonu, często o średnicy 20–50 cm, z cienką, skórzastą okrywą. Z ziemią łączy ją sznur grzybni podobny do korzenia.\nKażdą przekrój na pół od góry do dołu. W środku musi być w całości jędrna i czysto biała, jak świeża mozzarella. Jeśli w przekroju widać choćby zarys kapelusza, blaszek albo trzonu, może to być młody muchomor (Amanita) w stadium jaja, a taki może być śmiertelnie trujący.\nGruba, łuskowata, żółtawa okrywa i ciemne, fioletowoczarne wnętrze zdradzają tęgoskóra (Scleroderma), który jest trujący.\nJeśli miąższ jest żółty, oliwkowy albo brązowy, zarodniki już dojrzewają i purchawica nie nadaje się do jedzenia.",
+        "habitat": "Szukaj jej na żyznej ziemi: na łąkach i pastwiskach, w parkach i ogrodach, przy żywopłotach i na skrajach lasów. Często rośnie wśród pokrzyw i często co roku wraca w to samo miejsce.\nJest rozpowszechniona w Europie i na wschodzie USA. Na suchym zachodzie USA, z dala od morza, wśród bylic i na otwartych stepach rośnie podobna zachodnia purchawica olbrzymia (Calvatia booniana).",
+        "season": "Pojawia się od lata do jesieni, w Europie głównie od lipca do października, a na wschodzie USA od późnego lata do wczesnej jesieni. Po ciepłym, obfitym deszczu szybko nabiera rozmiarów.",
+        "picking": "Odetnij ją u podstawy i zabieraj tylko jędrne okazy, białe w środku. Jedna purchawica zwykle wystarcza dla kilku osób.\nStare, żółknące zostaw, niech rozsieją zarodniki. Omijaj pobocza dróg i trawniki opryskiwane środkami chemicznymi.",
+        "kitchen": "Gdy masz pewność, że to purchawica olbrzymia, przed przyrządzeniem zdejmij z niej skórkę, która bywa ciężkostrawna. Grube plastry usmaż na maśle, bez panierki albo w panierce.\nPurchawica ma łagodny smak i chętnie przejmuje aromat innych składników. Za pierwszym razem spróbuj tylko odrobiny.",
+        "keeps": "Trzymaj ją w lodówce i zjedz w ciągu dwóch dni, ale gdy tylko miąższ zacznie żółknąć, wyrzuć ją. Usmażone plastry dobrze się mrożą.",
+        "source": "Rozpoznawanie i siedlisko: Missouri Department of Conservation i First Nature. Przechowywanie: ANSES. Sezon: dane z GBIF."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "Seque-o em fatias finas, ou salteie-o e congele-o.",
         "source": "Identificação e habitat: Arora e Frank (2014), MushroomExpert e Forage Colorado. Época: registos do GBIF. Regras: Serviço Florestal dos EUA."
       }
+    },
+    "pl": {
+      "name": "Borowik z Gór Skalistych",
+      "description": "Krępy borowik wysokich gór o kapeluszu od ceglastoczerwonego po czerwonobrązowy, białych porach i grubym, jasnym trzonie, u góry pokrytym siateczką.",
+      "howTo": "Szukaj pod świerkami i jodłami wysoko w południowej części Gór Skalistych, gdy nadejdą letnie deszcze monsunowe, od lipca do września",
+      "guide": {
+        "identify": "Ten duży, krępy borowik z wysokich partii Gór Skalistych ma kapelusz od ceglastoczerwonego po rudobrązowy, który na świeżo jest lekko lepki, a u młodych owocników często pokryty białawym nalotem. Jest bardziej czerwony niż rosnące tam również borowiki szlachetne (Boletus edulis).\nPory, które nie zmieniają barwy po uciśnięciu, są u młodych białe i jakby zatkane, a później żółkną i oliwkowieją. Gruby, jasny trzon pokrywa, przynajmniej u góry, delikatna biała siateczka. Biały miąższ nie sinieje.\nKoźlarze spod osik (Leccinum) mają na trzonie ciemne łuseczki. W Kolorado te o pomarańczowych kapeluszach powodowały ciężkie zatrucia przewodu pokarmowego.\nGrzyb rurkowy o czerwonych lub pomarańczowych porach jest toksyczny.",
+        "habitat": "Rośnie głównie pod świerkiem Engelmanna, ale też pod jodłami i daglezjami, od około 2400 m aż po górną granicę lasu. Szukaj go w Kolorado, Nowym Meksyku i w górach Arizony.",
+        "season": "Rośnie od lipca do września, a czasem jeszcze w październiku. Pojawia się razem z monsunowymi burzami i w miarę upływu sezonu wędruje coraz wyżej po zboczach. W suche lata prawie się nie pojawia.",
+        "picking": "Wykręcaj go delikatnie, bo duża część trzonu tkwi w ziemi. Mocno robaczywe zostawiaj w lesie.\nKażdy las narodowy ma własne przepisy, a niektóre wymagają bezpłatnego pozwolenia i wyznaczają dzienne limity.",
+        "kitchen": "Najpierw upewnij się co do oznaczenia. U dojrzałych owocników usuń miękkie żółte pory, które mogą być gorzkie i robić się oślizgłe, a potem dobrze go przyrządź na ciepło, jak prawdziwki, albo ususz.",
+        "keeps": "Susz go w cienkich plasterkach albo podsmaż i zamroź.",
+        "source": "Rozpoznawanie i siedlisko: Arora i Frank (2014), MushroomExpert i Forage Colorado. Sezon: dane GBIF. Przepisy: US Forest Service."
+      }
     }
   },
   "identification": {

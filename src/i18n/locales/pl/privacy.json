@@ -1,0 +1,81 @@
+{
+  "title": "Polityka prywatności",
+  "subtitle": "Prywatność Użytkownika i ochrona jego danych osobowych mają najwyższe znaczenie. Niniejsza Polityka prywatności wyjaśnia, w jaki sposób zarządzane są informacje Użytkownika, oraz zapewnia przejrzystość w zakresie usług podmiotów trzecich, które mogą zbierać dane.",
+  "seoDescription": "Jak Funges postępuje z danymi: co pozostaje na urządzeniu, co jest przechowywane i jakie usługi zewnętrzne biorą w tym udział.",
+  "scope": {
+    "title": "Zakres niniejszej Polityki prywatności",
+    "content": "Niniejsza Polityka prywatności dotyczy świadczonych usług. Nie obejmuje stron internetowych, usług ani produktów podmiotów trzecich, którymi nie zarządza Administrator."
+  },
+  "collection": {
+    "title": "Zbieranie i wykorzystywanie informacji",
+    "content": "Terra, część Funges dla zbieraczy, nie wymaga konta i bezpośrednio nie zbiera, nie przechowuje ani nie przetwarza żadnych danych osobowych. Huerta, część ogrodowa, wymaga konta: jakie dane przechowuje i dlaczego, opisano w sekcji „Konta Huerta”."
+  },
+  "location": {
+    "title": "Dane o lokalizacji",
+    "content": "Aby wyśrodkować mapę na pozycji Użytkownika i pokazać pobliskie miejsca do zbierania, aplikacja prosi o dostęp do lokalizacji urządzenia. Lokalizacja ta jest wykorzystywana wyłącznie na urządzeniu Użytkownika do wyświetlenia mapy i nigdy nie jest przesyłana na nasze serwery ani na nich przechowywana. Użytkownik może w każdej chwili odmówić zgody na ten dostęp lub ją cofnąć w ustawieniach przeglądarki albo urządzenia, nie tracąc dostępu do reszty aplikacji."
+  },
+  "photos": {
+    "title": "Zdjęcia i rozpoznawanie gatunków",
+    "content": "Rozpoznawanie gatunków na podstawie zdjęcia odbywa się w całości na urządzeniu Użytkownika. Zdjęcia zrobione lub wybrane przez Użytkownika są analizowane lokalnie w przeglądarce i nigdy nie są wysyłane, nigdy nie trafiają na żaden serwer i nigdy nie są przechowywane przez tę usługę. Nic, co dotyczy zdjęcia, w tym zapisane w nim przez aparat informacje o lokalizacji, nie opuszcza urządzenia Użytkownika.",
+    "model": "Aby rozpoznawanie na urządzeniu było możliwe, model rozpoznawania jest jednorazowo pobierany i przechowywany w pamięci przeglądarki. To pobranie jest zwykłym żądaniem pliku skierowanym do dostawcy usługi przechowywania plików, który – jak każdy serwer internetowy – prowadzi standardowe logi serwera, obejmujące m.in. adres IP; żądanie nie zawiera żadnych informacji o Użytkowniku ani o jego zdjęciach. Użytkownik może w każdej chwili usunąć model ze swojego urządzenia z poziomu ekranu rozpoznawania.",
+    "camera": "Aplikacja nie ma stałego dostępu do aparatu. Zrobienie zdjęcia otwiera aparat urządzenia, a do aplikacji trafia wyłącznie to jedno zdjęcie, które wybierze Użytkownik."
+  },
+  "rights": {
+    "title": "Prawa Użytkownika",
+    "intro": "Na podstawie unijnego ogólnego rozporządzenia o ochronie danych (RODO), hiszpańskiej ustawy o ochronie danych osobowych (LOPDGDD) oraz – w przypadku Użytkowników w Szwajcarii – szwajcarskiej federalnej ustawy o ochronie danych (FADP) Użytkownikowi przysługują następujące prawa w odniesieniu do danych osobowych, które Funges przechowuje na jego temat (wyłącznie konta Huerta), oraz do danych przechowywanych przez usługi podmiotów trzecich:",
+    "access": "Dostęp: prawo do informacji, jakie dane na temat Użytkownika przechowujemy, oraz do otrzymania ich kopii.",
+    "rectification": "Sprostowanie: prawo do żądania poprawienia nieprawidłowych danych.",
+    "erasure": "Usunięcie danych: prawo do żądania usunięcia danych. Konto Huerta Użytkownik może w każdej chwili usunąć samodzielnie.",
+    "restriction": "Ograniczenie przetwarzania: prawo do żądania, abyśmy w określonych sytuacjach ograniczyli wykorzystywanie danych Użytkownika.",
+    "objection": "Sprzeciw: prawo do wniesienia sprzeciwu wobec sposobu wykorzystywania danych Użytkownika.",
+    "portability": "Przenoszenie danych: prawo do otrzymania danych w ustrukturyzowanym formacie nadającym się do odczytu maszynowego.",
+    "exercise": "Aby usunąć konto Huerta, należy otworzyć stronę konta (na komputerze: Pomoc → Konto, na telefonie: Ustawienia) i wybrać „Usuń konto”; poszczególne kroki opisano na stronie fung.es/delete-account. We wszystkich innych sprawach dotyczących przechowywanych przez nas danych należy napisać na podany niżej adres kontaktowy; w sprawie danych przechowywanych przez usługę podmiotu trzeciego należy skontaktować się z tą usługą. Użytkownik może również wnieść skargę do organu ochrony danych: w Hiszpanii do Agencia Española de Protección de Datos (AEPD), w Szwajcarii do Federalnego Komisarza ds. Ochrony Danych i Informacji (FDPIC), a w pozostałych państwach UE do organu swojego kraju."
+  },
+  "protection": {
+    "title": "Ochrona danych",
+    "content": "Jedyne dane osobowe, które przechowuje Funges, to dane kont Huerta. Są one przesyłane wyłącznie szyfrowanymi połączeniami, przechowywane w Cloudflare i wykorzystywane wyłącznie po to, by Huerta mogła działać. Za bezpieczeństwo danych zbieranych przez usługi podmiotów trzecich odpowiadają te usługi.",
+    "security": "Choć dokładane są wszelkie starania, aby integrować wyłącznie niezawodne usługi, żadna metoda przesyłania ani przechowywania danych nie jest całkowicie bezpieczna."
+  },
+  "transfers": {
+    "title": "Międzynarodowe przekazywanie danych",
+    "content": "Baza danych Huerta jest przechowywana w Europie Zachodniej. Firma Cloudflare, która obsługuje serwer Huerta, oraz firma Google, która obsługuje logowanie, to spółki amerykańskie i mogą przetwarzać dane poza Szwajcarią i UE; robią to z zastosowaniem zabezpieczeń wymaganych przez prawo, takich jak ramy ochrony danych UE–USA i Szwajcaria–USA (Data Privacy Framework) lub standardowe klauzule umowne. Inne usługi podmiotów trzecich również mogą przetwarzać dane w innych krajach."
+  },
+  "changes": {
+    "title": "Zmiany niniejszej Polityki prywatności",
+    "content": "Niniejsza Polityka prywatności może być okresowo aktualizowana, aby uwzględnić zmiany przepisów lub zmiany w korzystaniu z usług podmiotów trzecich. Wszelkie istotne zmiany będą ogłaszane na tej stronie, a „data wejścia w życie” zostanie zaktualizowana."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "intro": "W przypadku pytań lub wątpliwości dotyczących niniejszej Polityki prywatności prosimy o kontakt:",
+    "email": "lorisdistefano@pm.me"
+  },
+  "lastUpdated": "Ostatnia aktualizacja: 07.11.2026",
+  "accounts": {
+    "title": "Konta Huerta",
+    "content": "Użytkownik loguje się do konta Huerta za pomocą swojego konta Google. Google przekazuje nam adres e-mail Użytkownika i numer identyfikujący jego konto Google; przechowujemy jedno i drugie wraz z językiem i strefą czasową Użytkownika, aby umożliwić mu logowanie się na dowolnym urządzeniu i otrzymywanie powiadomień o właściwej porze. Przechowujemy też ogrody Użytkownika: ich nazwy, plany i lokalizację zaokrągloną do ok. 1 km, nigdy natomiast jego adresu.",
+    "alerts": "Jeśli Użytkownik włączy poranne powiadomienia, przechowujemy adres powiadomień push, który przekazuje nam w tym celu jego przeglądarka lub telefon – do czasu wyłączenia powiadomień albo do chwili, gdy adres przestanie działać.",
+    "storage": "Dane te przechowuje firma Cloudflare (baza danych Cloudflare D1, Europa Zachodnia), która przetwarza je w naszym imieniu. Powiadomienia, jeśli są włączone, dostarcza usługa push producenta przeglądarki lub telefonu Użytkownika (Google, Apple lub Mozilla); ich treść jest szyfrowana tak, że odczytać ją może tylko urządzenie Użytkownika. Wykorzystujemy te dane wyłącznie po to, by Huerta mogła działać, i nigdy ich nie sprzedajemy ani nikomu nie udostępniamy.",
+    "delete": "Użytkownik może w każdej chwili usunąć konto: wystarczy otworzyć stronę konta (na komputerze: Pomoc → Konto, na telefonie: Ustawienia) i wybrać „Usuń konto” albo napisać na podany niżej adres kontaktowy z adresu e-mail przypisanego do konta. Adres e-mail, ogrody i powiadomienia Użytkownika zostają usunięte natychmiast, na wszystkich urządzeniach.",
+    "google": "Od Google otrzymujemy wyłącznie adres e-mail Użytkownika, informację, czy został on zweryfikowany przez Google, oraz numer identyfikujący konto Google. Nigdy nie widzimy hasła Użytkownika i nie mamy dostępu do jego kontaktów, plików ani niczego innego na koncie Google. Nie wykorzystujemy tych danych do celów reklamowych i nigdy ich nie sprzedajemy. Użytkownik może też w każdej chwili usunąć Funges z listy aplikacji połączonych z jego kontem Google.",
+    "legal": "Przetwarzamy te dane, aby zapewnić Użytkownikowi konto założone na jego prośbę (art. 6 ust. 1 lit. b RODO). Poranne powiadomienia są wysyłane tylko wtedy, gdy Użytkownik je włączy, a wyłączyć je może w każdej chwili.",
+    "outcomes": "Gdy Użytkownik oznaczy uprawę jako zebraną lub straconą, możemy wykorzystać jej daty, ocenę wystawioną przez Użytkownika oraz lokalizację ogrodu, w którym rosła (zaokrągloną do ok. 1 km), aby sprawdzać i poprawiać terminy, które podaje Huerta. Nigdy nie wykorzystujemy do tego imienia i nazwiska ani adresu e-mail Użytkownika. Robimy to w ramach naszego prawnie uzasadnionego interesu, jakim jest usługa podająca prawidłowe terminy (art. 6 ust. 1 lit. f RODO). Jeśli Użytkownik wnosi sprzeciw, wystarczy, że napisze na podany niżej adres kontaktowy, a pominiemy jego ogrody.",
+    "retention": "Przechowujemy dane Użytkownika, dopóki ma on konto. Sesja logowania na urządzeniu wygasa po roku nieużywania. Zapisy trwającego logowania są usuwane w ciągu kilku minut. Gdy Użytkownik usunie konto, wszystkie dane zostają usunięte natychmiast; historia przywracania u naszego dostawcy bazy danych przechowuje je jeszcze przez maksymalnie 7 dni, po czym znikają bezpowrotnie.",
+    "device": "Aby Użytkownik pozostawał zalogowany, a aplikacja działała offline, zapisuje ona na urządzeniu Użytkownika jego sesję logowania i kopię jego ogrodów (w pamięci przeglądarki). Jest to niezbędne do działania usługi; Funges nie używa śledzących plików cookie.",
+    "age": "Konta Huerta są przeznaczone dla osób, które ukończyły 16 lat."
+  },
+  "deleteAccount": {
+    "title": "Usuwanie konta Huerta",
+    "intro": "Konto Funges Huerta wraz ze wszystkimi danymi można usunąć w każdej chwili.",
+    "stepsTitle": "W aplikacji lub na stronie internetowej",
+    "steps": [
+      "Otwórz fung.es (lub aplikację Funges) i przejdź do przestrzeni Huerta.",
+      "Zaloguj się kontem Google, którego używasz w przestrzeni Huerta.",
+      "Otwórz swoje konto: na komputerze Pomoc → Konto, na telefonie Ustawienia.",
+      "Stuknij „Usuń konto” i potwierdź."
+    ],
+    "what": "Spowoduje to natychmiastowe usunięcie adresu e-mail, ogrodów i planów, ustawień powiadomień oraz wszystkich sesji logowania na wszystkich urządzeniach. Historia przywracania u naszego dostawcy bazy danych przechowuje kopię przez maksymalnie 7 dni, po czym znika ona bezpowrotnie.",
+    "other": "Nie można się już zalogować? Wystarczy napisać na adres {{email}} z adresu e-mail przypisanego do konta, a usuniemy je.",
+    "open": "Otwórz przestrzeń Huerta",
+    "privacy": "Polityka prywatności"
+  }
+}

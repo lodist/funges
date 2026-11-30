@@ -99,6 +99,20 @@
         "keeps": "Seca bem às fatias. Fresco, use-o num dia ou dois.",
         "source": "Identificação, habitat e época: Regione Piemonte e First Nature; registos do GBIF. Cozinha: Regione Piemonte."
       }
+    },
+    "pl": {
+      "name": "Borowik sosnowy",
+      "description": "Prawdziwek borów sosnowych o czerwonobrązowym kapeluszu, krępym, czerwonawym trzonie z siateczką i jędrnym miąższu.",
+      "howTo": "Szukaj go w omszałych borach sosnowych i świerczynach na kwaśnej, piaszczystej glebie, przy późnowiosennym wysypie i znów jesienią",
+      "guide": {
+        "identify": "To czerwony prawdziwek. Kapelusz ma barwę od winnoczerwonej po mahoniową i często jest guzowaty, za młodu aksamitny, a gdy mokry, tłustawy albo śliski, z białawym nalotem przy brzegu.\nTrzon jest krótki i krępy, czerwonobrązowo nabiegły, z delikatną siateczką od białawej po czerwonawą. Miąższ jest biały, ale tuż pod skórką kapelusza winnoczerwony. Pory są najpierw białe, potem żółte i oliwkowe, a po uciśnięciu prawie nie zmieniają barwy.\nBorowik ciemnobrązowy ma barwę od sepii po czerń, bez czerwieni.\nCzerwone albo pomarańczowe pory, jak u borowika szatańskiego (Rubroboletus satanas), wykluczają go, podobnie jak różowe pory z ciemną siateczką, typowe dla goryczaka żółciowego (Tylopilus felleus).",
+        "habitat": "Rośnie głównie z sosną zwyczajną i świerkiem na kwaśnym podłożu, często w mchu. W górach towarzyszy też kasztanom jadalnym, bukom i jodłom, przeważnie na wysokości 400–1400 m.\nJest pospolity w Skandynawii, w szkockich borach sosnowych i w górach Europy Środkowej i Południowej.",
+        "season": "Często to pierwszy prawdziwek w roku i zarazem ostatni. Tam, gdzie jest chłodno i wilgotno, pierwszy wysyp przychodzi w maju i czerwcu. Główne zbiory przypadają na wrzesień i październik i trwają do listopada, także po pierwszych przymrozkach.",
+        "picking": "Odetnij go albo wykręć i nie rozgrzebuj mchu, który chroni grzybnię.\nW wielu regionach Włoch i Hiszpanii potrzebne jest pozwolenie, a niektóre kantony szwajcarskie ograniczają ilość zbieranych grzybów. Sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność co do gatunku, przyrządzaj go dokładnie, tak jak inne prawdziwki, choć bardzo jędrne młode okazy trzeba przyrządzać dłużej. W smaku jest łagodniejszy i lekko żywiczny.\nWodę, w której się go gotuje, barwi na zielono i dobrze nadaje się do sosów, marynowania i suszenia.",
+        "keeps": "W plasterkach dobrze się suszy. Świeże okazy zużyj w ciągu dnia lub dwóch.",
+        "source": "Rozpoznawanie, siedlisko i sezon: Regione Piemonte i First Nature oraz dane z GBIF. Przyrządzanie: Regione Piemonte."
+      }
     }
   },
   "identification": {

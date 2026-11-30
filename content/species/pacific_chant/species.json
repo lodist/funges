@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, aguenta vários dias no frigorífico. Seco fica rijo. Para o guardar mais tempo, salteie-o em manteiga e congele-o.",
         "source": "Identificação: MushroomExpert.com e UBC Beaty Biodiversity Museum. Regras de apanha: Serviço Florestal dos EUA. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Kurka pacyficzna",
+      "description": "Duża, złocista kurka z północnego zachodu Ameryki Północnej, jaśniejsza i bardziej różowawa niż europejska.",
+      "howTo": "Szukaj jej w omszałych lasach daglezjowych i choinowych, gdy na dobre zaczną się jesienne deszcze",
+      "guide": {
+        "identify": "To duża kurka, jaśniejsza i bardziej różowawa niż europejska, o kapeluszu od pomarańczowożółtego po morelowy, który po uciśnięciu przebarwia się na żółtawo. Młode kapelusze mają często drobne, brązowawe łuseczki i różowawy odcień, które w mokrą pogodę mogą zniknąć.\nPod spodem są tępe, rozwidlające się listewki, zbiegające na trzon. Są jasnopomarańczowożółte, zwykle z różowym odcieniem. Trzon zwęża się ku dołowi, a miąższ jest białawy i jędrny.\nKielichowce (Omphalotus) i lisówka pomarańczowa mają cienkie, gęste, prawdziwe blaszki.\nTurbinellus floccosus, głęboki, pusty w środku, pomarańczowoczerwony lejek z grubymi łuskami, u wielu osób wywołuje rozstrój żołądka.",
+        "habitat": "Współżyje z drzewami iglastymi, głównie z daglezją i choiną zachodnią, ale też ze świerkiem sitkajskim. Szukaj jej w mchu i igliwiu, w lasach wtórnych i starych, przeważnie na nizinach i pogórzu.\nJej zasięg ciągnie się od Kolumbii Brytyjskiej przez Waszyngton i Oregon do północnej Kalifornii. W Oregonie jest oficjalnym grzybem stanowym.",
+        "season": "Znajdziesz ją od września do grudnia, czasem jeszcze w styczniu. Najpierw jesienne deszcze muszą nasączyć ziemię, więc w suchą jesień pojawia się później.\nKażdy owocnik rośnie powoli, a w chłodną, mokrą pogodę może rosnąć całymi tygodniami.",
+        "picking": "Odcinaj ją u podstawy, małe owocniki zostaw, niech rosną, i bierz tylko tyle, ile zjesz.\nPrzepisy różnią się w zależności od lasu państwowego, stanu i parku: w niektórych miejscach potrzebne jest bezpłatne pozwolenie i obowiązują dzienne limity, a w wielu parkach stanowych zbieranie jest zakazane. Na sprzedaż potrzebne jest pozwolenie handlowe. Zapytaj zarządcę terenu.",
+        "kitchen": "Gdy masz pewność co do gatunku, oczyść ją szczoteczką z igliwia i ziemi. Płucz tylko wtedy, gdy jest piaszczysta, a potem osusz, bo przemoczone deszczem kurki trzymają wodę.\nNigdy nie jedz jej na surowo. Najpierw podsmaż ją na suchej patelni, żeby odparowała woda, a potem dokończ na maśle. Ma łagodny, owocowy smak i jędrny miąższ, pasuje do jajek, śmietany, makaronu, łososia i dziczyzny.",
+        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni, ale po wysuszeniu robi się łykowata. Jeśli chcesz przechować ją dłużej, usmaż ją na maśle i zamroź.",
+        "source": "Rozpoznawanie: MushroomExpert.com i UBC Beaty Biodiversity Museum. Zasady zbioru: US Forest Service. Sezon: dane z GBIF."
+      }
     }
   },
   "identification": {

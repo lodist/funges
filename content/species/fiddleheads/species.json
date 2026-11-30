@@ -99,6 +99,20 @@
         "keeps": "Guarde-os no frigorífico e use-os no prazo de uma semana.\nPara os congelar, escalde-os em pequenas quantidades durante 2 minutos, arrefeça-os em água com gelo, escorra-os e congele-os. Mesmo assim, antes de os comer, precisam dos 15 minutos completos de fervura.",
         "source": "Identificação, época, apanha e cozinha: University of Maine Cooperative Extension. Intoxicações: CDC dos EUA. Distribuição nos EUA: Penn State Extension. Proteção na Alemanha: Bundesartenschutzverordnung."
       }
+    },
+    "pl": {
+      "name": "Pędy pióropusznika strusiego",
+      "description": "Ciasno zwinięte w pastorały młode liście pióropusznika strusiego, gładkie i jaskrawozielone, z brązowymi, papierowymi łuskami.",
+      "howTo": "Od końca kwietnia do maja szukaj ich w dolinach zalewowych rzek i wilgotnych lasach, póki liście są jeszcze zwinięte. Przed jedzeniem zawsze gotuj je w wodzie i nie zabieraj więcej niż połowy pastorałów z jednej kępy",
+      "guide": {
+        "identify": "Zbiera się tylko pióropusznik strusi. Rośnie w zwartych kępach, z których każda wypuszcza od około trzech do dwunastu pastorałów, czyli ciasno zwiniętych zielonych spiral o średnicy około 2,5 cm.\nOgonek jest gładki, z głęboką rynienką w kształcie litery U po wewnętrznej stronie. Pastorały pokrywają cienkie, brązowe, papierowe łuski, które łatwo się ścierają. W kępie często wciąż stoją zeszłoroczne liście zarodnionośne, ciemnobrązowe, sztywne i w kształcie piór.\nOrlica pospolita jest rakotwórcza. Wyrasta pojedynczo z płożących się pod ziemią kłączy, ma owłosiony, okrągły w przekroju ogonek, nie ma papierowych łusek, a jej szczyt rozgałęzia się na trzy.\nInne paprocie, na przykład długosz cynamonowy (Osmundastrum cinnamomeum), mają wełniste pastorały i nie są zalecane do jedzenia.",
+        "habitat": "Rośnie w zacienionych dolinach zalewowych rzek i na piaszczystych łachach oraz w żyznych, wilgotnych lasach, często pod klonami i jesionami.\nW USA jest pospolity na północnym wschodzie i wokół Wielkich Jezior, na południe sięga po Pensylwanię, a na zachód po obie Dakoty, ale na zachodzie kraju poza Alaską jest rzadki. W Europie rośnie nad strumieniami na północy i w środkowej części kontynentu.",
+        "season": "Pastorały wyrastają wiosną, gdy ziemia nagrzewa się po roztopach i wezbraniach rzek. W południowym Maine to koniec kwietnia, na dalekiej północy połowa i koniec maja, a miejscami nawet początek czerwca.\nZbieraj je, gdy mają 5–15 cm wysokości i są ciasno zwinięte. W ciągu kilku dni rozwijają się i nie nadają się już do jedzenia.",
+        "picking": "Zbieraj tylko ze zdrowych kęp, które mają co najmniej cztery pastorały. Bierz nie więcej niż połowę i nie wracaj do tej kępy w tym samym sezonie, bo zebranie wszystkich osłabia paproć albo ją zabija.\nNajpierw zapytaj właściciela terenu o zgodę. W Niemczech dziko rosnący pióropusznik strusi jest prawnie chroniony, więc tam go nie zbieraj.",
+        "kitchen": "Nigdy nie jedz pastorałów na surowo ani po krótkiej obróbce cieplnej. Wywoływały ogniska zatruć pokarmowych badane przez amerykańskie CDC, z nudnościami, wymiotami, biegunką i skurczami.\nNajpierw upewnij się co do oznaczenia. Zetrzyj brązowe łuski i umyj pastorały w kilku zmianach zimnej wody.\nPotem gotuj je małymi porcjami w dużej ilości osolonej wody przez 15 minut albo na parze przez 10–12 minut. Wodę wylej i dopiero wtedy podsmaż je albo dodaj do potraw.\nSmakują jak szparagi i fasolka szparagowa.",
+        "keeps": "Przechowuj je w lodówce i wykorzystaj w ciągu tygodnia.\nDo mrożenia blanszuj je małymi porcjami przez 2 minuty, potem schłodź w wodzie z lodem, odsącz i zamroź. Przed jedzeniem i tak trzeba je gotować w wodzie przez pełne 15 minut.",
+        "source": "Rozpoznawanie, sezon, zbiór i przyrządzanie: University of Maine Cooperative Extension. Zatrucia pokarmowe: amerykańskie CDC. Zasięg w USA: Penn State Extension. Ochrona w Niemczech: federalne rozporządzenie o ochronie gatunków (BArtSchV)."
+      }
     }
   },
   "identification": {

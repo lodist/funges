@@ -1,0 +1,51 @@
+{
+  "title": "Wesprzyj projekt",
+  "subtitle": "Pomóż nam utrzymać Fung.es jako darmowy serwis i poprawić jego dostępność",
+  "description": "Jeśli chcesz pomóc w utrzymaniu projektu i poprawie jego dostępności, rozważ wsparcie. Twoje wpłaty pomagają nam utrzymywać serwis i dodawać nowe funkcje.",
+  "seoTitle": "Wesprzyj Funges",
+  "seoDescription": "Pomóż utrzymać Funges w działaniu: dane pogodowe, serwery oraz pracę nad nowymi gatunkami i miejscami.",
+  "bitcoin": {
+    "name": "Bitcoin (BTC)",
+    "description": "Wesprzyj nas kryptowalutą Bitcoin"
+  },
+  "ethereum": {
+    "name": "Ethereum (ETH)",
+    "description": "Wesprzyj nas kryptowalutą Ethereum"
+  },
+  "iota": {
+    "name": "IOTA",
+    "description": "Wesprzyj nas kryptowalutą IOTA"
+  },
+  "buymeacoffee": {
+    "name": "Buy Me a Coffee",
+    "description": "Wesprzyj nas przez Buy Me a Coffee"
+  },
+  "github": {
+    "name": "Współtwórz na GitHubie",
+    "description": "Pomóż ulepszać Fung.es: dodawaj kod, zgłaszaj błędy albo proponuj nowe funkcje."
+  },
+  "copyAddress": "Kopiuj",
+  "showQR": "QR",
+  "copied": "Skopiowano!",
+  "whySupport": {
+    "reasons": [
+      "Bezpłatny serwis dla wszystkich",
+      "Lepsza dostępność i szybsze działanie mapy",
+      "Nowe funkcje i gatunki",
+      "Koszty serwerów i infrastruktury",
+      "Dalszy rozwój i aktualizacje"
+    ]
+  },
+  "contact": {
+    "title": "Kontakt",
+    "description": "W sprawie wsparcia lub darowizn napisz do nas:",
+    "email": "lorisdistefano@pm.me"
+  },
+  "address": "Adres",
+  "close": "Zamknij",
+  "thankYou": "Dziękujemy za wsparcie! 🍄",
+  "credits": "Szczególne podziękowania dla Alberta Forcato za wkład w rozwój aplikacji.",
+  "qrCode": "kod QR",
+  "keepsRunning": "Na co idzie twoje wsparcie",
+  "cryptoTitle": "Wesprzyj kryptowalutą"
+}

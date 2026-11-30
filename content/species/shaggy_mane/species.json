@@ -99,6 +99,20 @@
         "keeps": "Não se conserva: num dia desfaz-se em tinta, mesmo no frigorífico. Cozinhe-o logo.\nDepois de cozinhado, aguenta um ou dois dias no frigorífico, ou pode congelá-lo.",
         "source": "Identificação e habitat: First Nature e Missouri Department of Conservation. Reação ao álcool: First Nature. Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Czernidłak kołpakowaty",
+      "description": "Wysoki, biały walec w strzępiastych łuskach, z trawników i poboczy, który w ciągu doby od zebrania rozpływa się w czarny atrament.",
+      "howTo": "Szukaj na trawnikach, poboczach i rozkopanej ziemi kilka dni po jesiennych deszczach (a także po wiosennych). Zbieraj tylko młode, całkiem białe owocniki i przyrządź je tego samego dnia. Omijaj ruchliwe drogi, przy których wchłania metale ciężkie",
+      "guide": {
+        "identify": "Czernidłak kołpakowaty to wysoki na 5–15 cm biały walec, pokryty strzępiastymi, odstającymi łuskami i jasnobrązowy na szczycie. Z wiekiem rozchyla się w dzwonek.\nGęste blaszki z białych stają się różowe, a potem czarne, aż w końcu od brzegu kapelusza ku górze rozpływają się w czarny atrament. Biały trzon jest gładki i pusty w środku, z cienkim, przesuwalnym pierścieniem, który często zsuwa się na sam dół. Wysyp zarodników jest czarny.\nCzernidłak pospolity (Coprinopsis atramentaria) ma gładki, szarobrązowy, drobno bruzdowany kapelusz bez strzępiastych łusek i wyrasta kępami z zakopanego drewna.\nNa amerykańskich trawnikach podobnie może wyglądać młody, trujący czubajnik (Chlorophyllum molybdites) o zielonym wysypie zarodników, ale jego blaszki nigdy nie czernieją.",
+        "habitat": "Szukaj na trawnikach, poboczach, w parkach, przy ścieżkach, na placach budowy i w innych trawiastych miejscach o naruszonej glebie, gdzie często rośnie rzędami lub grupami. Jest pospolity w całej Europie i Ameryce Północnej.",
+        "season": "Pojawia się głównie późnym latem i jesienią, kilka dni po deszczu, a potem znowu wiosną. Na pacyficznym wybrzeżu USA rośnie dalej przez całą łagodną, deszczową zimę.",
+        "picking": "Zbieraj tylko młode, zamknięte kapelusze, całe białe i z białymi blaszkami. Nie bierz więcej, niż przyrządzisz tego samego dnia.\nOmijaj ruchliwe drogi, wysypiska i skażony teren, bo czernidłak wchłania metale ciężkie.",
+        "kitchen": "Kiedy masz pewność co do oznaczenia, przyrządź go w ciągu kilku godzin i wytnij wszystkie różowe lub czarne części, które robią się gorzkie. Podsmaż go na maśle albo dodaj do zup i omletów. Jest łagodny i delikatny.\nNie wiadomo, by reagował z alkoholem, ale czernidłak pospolity tak, nawet z alkoholem wypitym kilka dni przed posiłkiem lub po nim. Jeśli nie masz pewności, który to czernidłak, nie jedz go.",
+        "keeps": "Nie da się go przechować: w ciągu doby zamienia się w atrament, nawet w lodówce, więc przyrządź go od razu. Przyrządzony wytrzyma w lodówce dzień lub dwa, a możesz go też zamrozić.",
+        "source": "Rozpoznawanie i siedlisko: First Nature i Missouri Department of Conservation. Reakcja z alkoholem: First Nature. Sezon: dane GBIF."
+      }
     }
   },
   "identification": {

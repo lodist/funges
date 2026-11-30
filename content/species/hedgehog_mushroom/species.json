@@ -99,6 +99,20 @@
         "keeps": "Como é firme, conserva-se melhor do que a maioria dos cogumelos silvestres e, embrulhado em papel, dura vários dias no frigorífico. Para o guardar mais tempo, cozinhe-o e congele-o.",
         "source": "Identificação: First Nature (Reino Unido) e MykoWeb (California Fungi). Césio: Serviço Federal alemão de Proteção contra Radiações (BfS). Época: registos do GBIF."
       }
+    },
+    "pl": {
+      "name": "Kolczak obłączasty",
+      "description": "Kapelusz od płowego po pomarańczowy, a pod nim zamiast blaszek miękkie kolce. Jeden z najbezpieczniejszych dzikich grzybów dla początkujących.",
+      "howTo": "Szukaj go od późnego lata do późnej jesieni w omszałych lasach iglastych i liściastych, często w kręgach albo rzędach, a na wybrzeżu Pacyfiku w USA przez całą zimę. Odwróć go: pod spodem są kolce, a nie blaszki",
+      "guide": {
+        "identify": "Odwróć go. Pod kapeluszem nie ma blaszek ani listewek, tylko miękkie, kruche kolce długości 2–6 mm, które zwisają jak małe sople i łatwo się ścierają.\nSuchy, aksamitny kapelusz ma 4–15 cm średnicy, jest kremowy, płowy albo bladopomarańczowy i często guzowaty. Trzon jest biały, pełny i często przesunięty względem środka kapelusza. Jędrny, biały miąższ po uciśnięciu powoli żółknie albo przebarwia się na pomarańczowobrązowo.\nKolczak rudawy (Hydnum rufescens) jest mniejszy i bardziej pomarańczowy, ale ma takie same miękkie kolce, podobnie jak amerykańskie gatunki z rodzaju Hydnum.\nInne grzyby z kolcami pod kapeluszem, na przykład kolczakówki (Hydnellum) i sarniaki (Sarcodon), są twarde i korkowate albo brązowe i łuskowate. Wiele z nich jest gorzkich.",
+        "habitat": "Współżyje zarówno z drzewami iglastymi, jak i liściastymi, na przykład ze świerkiem, sosną, bukiem, dębem i brzozą. Szukaj go w mchu i ściółce, gdzie często rośnie w kręgach albo rzędach.\nJest pospolity w całej Europie, od nizin po góry, a także w całej Ameryce Północnej. Na wybrzeżu Pacyfiku w USA kilka gatunków z rodzaju Hydnum rośnie pod daglezjami, Notholithocarpus densiflorus i innymi drzewami.",
+        "season": "W Europie Środkowej i Północnej pojawia się od późnego lata do późnej jesieni, często aż do silnych mrozów, a na południu Europy sezon zaczyna się później, trwa dłużej i sięga zimy.\nNa wybrzeżu Pacyfiku w USA wyrasta wraz z jesiennymi deszczami i rośnie przez całą zimę.",
+        "picking": "Odcinaj go u podstawy i od razu na miejscu oczyść ze ściółki, żeby nic nie utknęło między kolcami. Małe okazy zostaw.\nW południowej Bawarii i w Lesie Bawarskim wciąż zawiera cez z Czarnobyla, więc jeśli pochodzi stamtąd, jedz go tylko od czasu do czasu.",
+        "kitchen": "Najpierw upewnij się, że to na pewno kolczak. Oczyść kapelusz szczoteczką, a z dużych okazów zetrzyj kolce, które na patelni się odłamują i mogą być gorzkie.\nNigdy nie jedz go na surowo. Przyrządzaj go porządnie, smażąc na maśle albo dusząc. Łagodny, orzechowy i słodkawy, o jędrnym, mięsistym miąższu, świetnie pasuje do jajek, ziemniaków, dziczyzny i do sosów.",
+        "keeps": "Dzięki jędrnemu miąższowi przechowuje się lepiej niż większość dzikich grzybów i owinięty w papier wytrzymuje w lodówce kilka dni. Jeśli chcesz go przechować dłużej, przyrządź go i zamroź.",
+        "source": "Rozpoznawanie: First Nature (Wielka Brytania) i MykoWeb (California Fungi). Cez: niemiecki Federalny Urząd Ochrony przed Promieniowaniem (BfS). Sezon: dane z GBIF."
+      }
     }
   },
   "identification": {

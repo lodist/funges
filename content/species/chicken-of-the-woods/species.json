@@ -99,6 +99,20 @@
         "keeps": "Num saco de papel, aguenta uns dias no frigorífico, e congela bem, cru ou cozinhado.",
         "source": "Identificação e árvores hospedeiras: Woodland Trust, First Nature e MushroomExpert.com. Espécies do oeste dos EUA: Bay Area Mycological Society. Reações: University of Florida (IFAS Extension)."
       }
+    },
+    "pl": {
+      "name": "Żółciak siarkowy",
+      "description": "Jaskrawo pomarańczowożółty grzyb hubiasty, który rośnie na drzewach.",
+      "howTo": "Szukaj go na martwych lub zamierających drzewach, zwłaszcza na dębach",
+      "guide": {
+        "identify": "Żółciak siarkowy tworzy nachodzące na siebie, wachlarzowate owocniki w kształcie półek, szerokie na 10–40 cm, bez trzonu. Młode są miękkie, soczyste i jaskrawożółte do pomarańczowych, ale z wiekiem bledną do barwy kremowej i stają się kredowe.\nSpód jest siarkowożółty, z drobnymi porami, a nie blaszkami. Miąższ jest biały do bladożółtego i po przekrojeniu nie zmienia barwy.\nPomarańczowa kępa grzybów na drewnie, która ma od spodu blaszki, to nie żółciak. Może to być trujący kielichowiec (Omphalotus).\nNa zachodzie USA rosną blisko spokrewnione z żółciakiem gatunki Laetiporus gilbertsonii i Laetiporus conifericola, które wyglądają bardzo podobnie.",
+        "habitat": "To grzyb rozkładający drewno, który rośnie na żywych i martwych drzewach liściastych, najczęściej na dębach. Spotkasz go też na kasztanach jadalnych, czereśniach, wierzbach i bukach (czasem na cisach).\nJest pospolity na nizinach Europy i na wschodzie USA, w lasach, parkach i przy ulicach. Na zachodzie USA jego krewniacy rosną na dębach, eukaliptusach i drzewach iglastych.",
+        "season": "Pojawia się od późnej wiosny do jesieni, najczęściej latem, kilka dni po ciepłym deszczu, choć na zachodzie USA wyrasta głównie jesienią. Na tym samym drzewie często owocnikuje przez kilka lat z rzędu.",
+        "picking": "Nożem odcinaj miękkie brzegi młodych owocników, a twardą nasadę i stare, kredowe owocniki zostaw.\nNigdy nie zbieraj go z cisu, który jest silnie trujący. Nie zbieraj go też z drzew przy ruchliwych drogach.\nTam, gdzie zbiór grzybów wymaga pozwolenia albo obowiązują dzienne limity, sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność, co to za grzyb, poddaj go dokładnej obróbce termicznej. Surowy lub niedogotowany wywołuje rozstrój żołądka.\nNawet dobrze przyrządzony niektórym szkodzi i wywołuje nudności, zawroty głowy i wymioty, więc najpierw spróbuj niewielkiej ilości.\nPokrój go w plastry i usmaż albo uduś. Jędrny miąższ, często porównywany do kurczaka, dobrze komponuje się z cytryną, czosnkiem i ziołami.",
+        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni i dobrze się mrozi, zarówno surowy, jak i przyrządzony.",
+        "source": "Rozpoznawanie i drzewa żywicielskie: Woodland Trust, First Nature i MushroomExpert.com. Gatunki z zachodu USA: Bay Area Mycological Society. Reakcje organizmu: University of Florida IFAS Extension."
+      }
     }
   },
   "identification": {

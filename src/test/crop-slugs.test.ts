@@ -6,8 +6,9 @@ import fr from '@/i18n/locales/fr/huerta.json';
 import es from '@/i18n/locales/es/huerta.json';
 import it_ from '@/i18n/locales/it/huerta.json';
 import pt from '@/i18n/locales/pt/huerta.json';
+import pl from '@/i18n/locales/pl/huerta.json';
 
-const NAMES = { de, fr, es, it: it_, pt };
+const NAMES = { de, fr, es, it: it_, pt, pl };
 
 // The name as a path word: lower case, umlauts and ligatures written out
 // (Swiss German has no ß), other accents dropped, anything else between
@@ -20,6 +21,7 @@ const word = (name: string) =>
     .replace(/ü/g, 'ue')
     .replace(/œ/g, 'oe')
     .replace(/æ/g, 'ae')
+    .replace(/ł/g, 'l')
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')

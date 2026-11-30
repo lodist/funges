@@ -6,7 +6,15 @@
  */
 import { CROP_SLUGS } from './crop-slugs';
 
-export const INDEXED_LANGUAGES = ['en', 'de', 'fr', 'es', 'it', 'pt'] as const;
+export const INDEXED_LANGUAGES = [
+  'en',
+  'de',
+  'fr',
+  'es',
+  'it',
+  'pt',
+  'pl',
+] as const;
 export type IndexedLanguage = (typeof INDEXED_LANGUAGES)[number];
 
 const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
@@ -37,6 +45,7 @@ export const HUERTA_PAGES = {
     es: '/es/huerta/cultivos',
     it: '/it/huerta/colture',
     pt: '/pt/huerta/culturas',
+    pl: '/pl/huerta/uprawy',
   },
   map: {
     en: '/huerta/map',
@@ -45,6 +54,7 @@ export const HUERTA_PAGES = {
     es: '/es/huerta/mapa',
     it: '/it/huerta/mappa',
     pt: '/pt/huerta/mapa',
+    pl: '/pl/huerta/mapa',
   },
   planner: {
     en: '/huerta/garden-planner',
@@ -53,6 +63,7 @@ export const HUERTA_PAGES = {
     es: '/es/huerta/planificador-huerto',
     it: '/it/huerta/pianificatore-orto',
     pt: '/pt/huerta/planejador-horta',
+    pl: '/pl/huerta/planer-ogrodu',
   },
   calendar: {
     en: '/huerta/planting-calendar',
@@ -61,6 +72,7 @@ export const HUERTA_PAGES = {
     es: '/es/huerta/calendario-siembra',
     it: '/it/huerta/calendario-semine',
     pt: '/pt/huerta/calendario-plantio',
+    pl: '/pl/huerta/kalendarz-siewu',
   },
 } as const satisfies Record<string, Record<IndexedLanguage, string>>;
 /** A Huerta page's path for an app language, in its words. Typed as a plain

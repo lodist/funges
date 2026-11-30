@@ -99,6 +99,20 @@
         "keeps": "As bagas frescas estragam-se depressa. Congele-as, ou congele o sumo em porções. A polpa que sobra depois de as espremer pode secar-se para chá.",
         "source": "Identificação e habitat: The Wildlife Trusts e Agência Europeia do Ambiente (EUNIS). Época, cozinha e conservação: Bundeszentrum für Ernährung (BZfE, Alemanha)."
       }
+    },
+    "pl": {
+      "name": "Rokitnik zwyczajny",
+      "description": "Kwaśne, jaskrawopomarańczowe owoce bogate w witaminę C, gęsto osadzone na ciernistych gałęziach o srebrzystych liściach.",
+      "howTo": "Szukaj od sierpnia do października na nadmorskich wydmach i żwirowych brzegach rzek. Załóż rękawice chroniące przed cierniami i sprawdź przepisy: w rezerwatach na wydmach zbiór jest często zabroniony",
+      "guide": {
+        "identify": "Rokitnik to ciernisty, gęsto rozgałęziony krzew, który tworzy zarośla. Jego wąskie liście, podobne do wierzbowych, pokrywają srebrzyste łuseczki, zwłaszcza od spodu. Kwiaty męskie i żeńskie rosną na osobnych krzewach, więc owocują tylko krzewy żeńskie.\nOkrągłe, jaskrawopomarańczowe owoce o średnicy 6–8 mm siedzą ciasno wzdłuż gałązek na bardzo krótkich szypułkach. Są soczyste i bardzo kwaśne, a przy dotknięciu pękają.\nJarzębina i ognik też mają pomarańczowe owoce, ale zebrane w kiście na szypułkach, wśród zielonych liści.",
+        "habitat": "Potrzebuje pełnego słońca i odsłoniętego piasku lub żwiru. Szukaj go na nadmorskich wydmach nad Morzem Północnym i Bałtykiem oraz we wschodniej Anglii. Rośnie też na suchych żwirowych brzegach i terasach rzek w Alpach i na ich przedgórzu.\nW południowej Europie rośnie głównie na żwirowiskach górskich rzek, w Alpach i Pirenejach. Sadzi się go też na nasypach i poboczach dróg.",
+        "season": "Owoce dojrzewają od sierpnia do października i są najbardziej aromatyczne tuż po dojrzeniu. Utrzymują się na krzewach aż do zimy, ale przejrzałe mają zjełczały smak.",
+        "picking": "Dzikie zarośla rokitnika często rosną w rezerwatach przyrody na wydmach i nad rzekami, gdzie zbiór jest zabroniony, więc najpierw sprawdź miejscowe przepisy.\nNigdy nie obcinaj gałęzi z dziko rosnących krzewów. Załóż rękawice i podczas zbioru trzymaj miskę pod gałązką, bo owoce pękają. Zostaw dużo dla zimujących drozdów.",
+        "kitchen": "Jeśli masz pewność co do oznaczenia, możesz jeść owoce na surowo, choć są bardzo kwaśne, lekko gorzkie i zostawiają plamy.\nWiększość osób krótko gotuje je z odrobiną wody i miodem lub cukrem, a potem przeciera przez sito na sok, syrop, galaretkę albo przecier. Jabłko lub morela łagodzą ich ostrą kwaśność. Przecier pasuje do jogurtu, musli, lodów i zup.",
+        "keeps": "Świeże owoce szybko się psują, więc zamroź je albo zamroź sok w porcjach. Wytłoki, które zostaną po wyciśnięciu soku, możesz wysuszyć na herbatę.",
+        "source": "Rozpoznawanie i siedlisko: The Wildlife Trusts i Europejska Agencja Środowiska (EUNIS). Sezon, kuchnia i przechowywanie: niemieckie Federalne Centrum Żywienia (Bundeszentrum für Ernährung, BZfE)."
+      }
     }
   },
   "identification": {

@@ -99,6 +99,20 @@
         "keeps": "Frescos, os abrunhos aguentam uns dias no frigorífico. Congelados em sacos fechados duram meses e passam diretamente do congelador para o frasco.",
         "source": "Identificação, habitat e a tradição da geada: Woodland Trust. Caroços: bases de dados fitoquímicas e etnobotânicas do USDA."
       }
+    },
+    "pl": {
+      "name": "Tarnina",
+      "description": "Małe, granatowoczarne owoce ciernistej tarniny, oprószone sinym nalotem, o wyjątkowo kwaśnym smaku.",
+      "howTo": "Szukaj owoców od września do listopada w żywopłotach i na zakrzewionych zboczach. Po pierwszych przymrozkach łagodnieją. Nie miażdż pestek i uważaj na podobne rośliny o lśniących czarnych owocach, takie jak szakłak i śmiertelnie trujący pokrzyk wilcza jagoda",
+      "guide": {
+        "identify": "Owoce tarniny rosną na gęstym, zdrewniałym krzewie o ciemnej korze, którego boczne gałązki kończą się ostrymi cierniami. Białe kwiaty rozwijają się w marcu i kwietniu, zanim pojawią się liście.\nOwoce są kuliste, mają około 1 cm średnicy i są granatowoczarne, z sinym nalotem, który łatwo się ściera. Rosną pojedynczo albo parami wzdłuż gałązek. W środku zielony, bardzo cierpki miąższ otacza jedną pestkę.\nSzakłak pospolity ma trujące, lśniące czarne owoce zebrane w pęczki, bez nalotu.\nŚmiertelnie trujący pokrzyk wilcza jagoda to miękka, ulistniona roślina zielna, a nie ciernisty krzew. Jego lśniące czarne jagody rosną pojedynczo, a każda siedzi w zielonej gwiazdce działek kielicha.",
+        "habitat": "Tarnina rośnie w żywopłotach, zaroślach, na skrajach lasów i na nasłonecznionych, kamienistych zboczach, często tworząc gąszcze, które rozrastają się dzięki odrostom korzeniowym. Spotkasz ją w większości Europy, na północy i na południu, od nizin po pogórza.",
+        "season": "Owoce tarniny dojrzewają od września do listopada i są gotowe, kiedy ściemnieją i zmiękną na tyle, że da się je rozgnieść w palcach.\nTradycyjnie zbiera się je po pierwszym przymrozku, który rozsadza skórkę i zmiękcza owoce, tak że wypływa z nich sok. Możesz też zebrać je wcześniej i zamrozić na noc, co daje ten sam efekt.",
+        "picking": "Załóż rękawice, bo ciernie są długie i ostre. Zbieraj po trochu z kilku krzewów, zostaw dużo dla ptaków i trzymaj się z dala od przydrożnych żywopłotów i opryskiwanych skrajów pól.",
+        "kitchen": "Najpierw upewnij się, że to owoce tarniny. Na surowo są zbyt kwaśne i cierpkie, ale nadają się na gin tarninowy i inne likiery, na przykład hiszpański pacharán na anyżówce, a także na galaretkę z jabłkami.\nDo ginu nakłuj owoce albo je zamroź, a potem zasyp cukrem i zalej ginem. Odstaw w ciemne miejsce na kilka miesięcy, od czasu do czasu potrząsając, a dopiero potem przecedź.\nNigdy nie miażdż ani nie rozłupuj pestek, bo nasiona w ich wnętrzu zawierają amigdalinę, z której uwalnia się cyjanek.",
+        "keeps": "Świeże owoce tarniny wytrzymają w lodówce kilka dni. Zamrożone w szczelnych woreczkach przetrwają wiele miesięcy i prosto z zamrażarki trafiają do słoja.",
+        "source": "Rozpoznawanie, siedlisko i tradycja zbioru po przymrozku: Woodland Trust. Pestki: USDA Phytochemical and Ethnobotanical Databases."
+      }
     }
   },
   "identification": {

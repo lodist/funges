@@ -99,6 +99,20 @@
         "keeps": "As folhas murcham num só dia. Guarde-as num saco no frigorífico, ou escalde-as e congele-as.\nSeque as espigas num saco de papel e depois debulhe as sementes, limpe-as ao vento e guarde-as num frasco fechado.",
         "source": "Identificação e época: Cornell University e NC State Extension. Nitratos e oxalatos: NC State Extension e Michigan State University Extension. Confusão com estramónio: centro antivenenos de Marselha."
       }
+    },
+    "pl": {
+      "name": "Szarłat szorstki",
+      "description": "Liściasta roślina, często brana za chwast, której liście i nasiona są jadalne i pełne składników odżywczych.",
+      "howTo": "Szukaj go latem na rozkopanej ziemi, w ogrodach i na polach. Młode liście najlepiej zbierać przed kwitnieniem.",
+      "guide": {
+        "identify": "Szarłat szorstki to krzepka, wyprostowana roślina jednoroczna. Łodyga jest u nasady czerwona i porośnięta drobnymi białymi włoskami, a palowy korzeń ma kolor od różowego do czerwonego.\nLiście wyrastają naprzemiennie na długich ogonkach. Są jajowate do rombowatych, o gładkich brzegach, często z płytkim wcięciem albo maleńkim ostrym czubkiem na końcu.\nDrobne zielone kwiaty siedzą w gęstych, szczeciniastych i kłujących kłosach, które później kryją maleńkie, lśniące czarne nasiona.\nW tych samych miejscach rosną dwa toksyczne chwasty.\nBieluń dziędzierzawa (Datura) ma duże, grubo ząbkowane, cuchnące liście, białe trąbkowate kwiaty i kolczaste torebki.\nPsianka czarna ma liście o falistych brzegach, małe białe kwiaty w kształcie gwiazdek i czarne jagody.",
+        "habitat": "Szukaj go w ogrodach, na polach, w gospodarskich obejściach i na nieużytkach. Lubi gołą, żyzną, rozkopaną ziemię w pełnym słońcu.\nPochodzi ze środkowej i wschodniej części Ameryki Północnej, a dziś jest pospolitym chwastem w całych Stanach Zjednoczonych i w dużej części Europy, zwłaszcza na ciepłych nizinach.",
+        "season": "Ta letnia roślina jednoroczna wschodzi późną wiosną, kiedy ziemia się nagrzeje, a kwitnie mniej więcej od lipca do września. Nasiona dojrzewają od sierpnia do października, aż do pierwszych przymrozków.\nNajlepsze są młode liście, zanim roślina zakwitnie.",
+        "picking": "Młode liście i delikatne wierzchołki zrywaj ręcznie, zanim roślina zakwitnie. Kiedy nasiona sczernieją, wykrusz je z kłosów.\nOmijaj pobocza dróg i pryskane pola. Unikaj też ziemi mocno nawożonej obornikiem lub nawozami i roślin osłabionych suszą, bo to one gromadzą najwięcej azotanów.",
+        "kitchen": "Gdy masz pewność co do oznaczenia, przyrządzaj liście jak szpinak. Krótko je obgotuj i wylej wodę, co obniża zawartość azotanów i szczawianów.\nJedz je z umiarem. Jeśli masz kamienie nerkowe albo chorujesz na nerki, nie jedz ich wcale.\nW smaku są łagodne i ziemiste, dobrze pasują do czosnku, fasoli i jajek. Nasiona możesz uprażyć albo ugotować jak kaszę.",
+        "keeps": "Liście więdną w ciągu doby. Trzymaj je w woreczku w lodówce albo zblanszuj i zamroź.\nKłosy z nasionami wysusz w papierowej torbie, potem wykrusz nasiona, odwiej je z plew i przechowuj w zamkniętym słoiku.",
+        "source": "Rozpoznawanie i sezon: Cornell University i NC State Extension. Azotany i szczawiany: NC State Extension i Michigan State University Extension. Pomyłki z bieluniem: ośrodek informacji toksykologicznej w Marsylii."
+      }
     }
   },
   "identification": {

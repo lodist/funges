@@ -99,6 +99,20 @@
         "keeps": "O melhor é comê-lo no próprio dia, mas, de pé num pouco de água, aguenta uns dias no frigorífico. Também o pode escaldar e congelar.",
         "source": "Identificação, habitat e época: floras mediterrânicas e herbário virtual da Universidade das Ilhas Baleares. Norças: RHS. Regras de apanha: Regione Toscana."
       }
+    },
+    "pl": {
+      "name": "Dziki szparag",
+      "description": "Roślina wieloletnia, której smukłe pędy wyrastają wiosną.",
+      "howTo": "Wiosną szukaj młodych pędów na otwartych polach, łąkach i wzdłuż żywopłotów.",
+      "guide": {
+        "identify": "Dziki szparag to splątany, zimozielony, zdrewniały krzew o wysokości do około 1,5 m. Zamiast prawdziwych liści ma pęczki krótkich, sztywnych, igiełkowatych zielonych gałązek, a każda z nich kończy się ostrym kolcem. Jego czarnych jagód się nie je.\nWiosną u podstawy starego, kolczastego krzaka wybijają cienkie pędy. Są ciemnozielone do fioletowawych, często cieńsze od ołówka, bez liści, z drobnymi, ostrymi łuskami przylegającymi do łodyżki.\nW tych samych żywopłotach rosną trujące pnącza, pochrzyn (Dioscorea communis) i przestęp dwupienny, które także wypuszczają pędy wiosną. Pochrzyn szybko rozwija błyszczące, sercowate liście, a przestęp jest owłosiony, ma klapowane liście i wąsy czepne.\nZrywaj tylko pędy wyrastające z krzaka szparaga, który masz przed oczami.",
+        "habitat": "Rośnie w śródziemnomorskich zaroślach, na skrajach lasów dębu ostrolistnego i sosny, w gajach oliwnych i żywopłotach, przy kamiennych murkach i poboczach dróg. Spotkasz go od wybrzeża po wzgórza Portugalii, Hiszpanii, południowej Francji, Włoch, Bałkanów i Grecji.\nW północnej i środkowej Europie nie rośnie dziko, a szparagi, które tam znajdziesz, to zdziczałe szparagi ogrodowe, najczęściej na piaszczystym gruncie.",
+        "season": "Pędy wyrastają od późnej zimy do wiosny, po jesiennych i zimowych deszczach. Na ciepłych wybrzeżach zaczynają wyrastać w lutym, a na wzgórzach pojawiają się jeszcze w kwietniu i maju.\nDeszcz, po którym przychodzą łagodne, słoneczne dni, przynosi nową falę pędów.",
+        "picking": "Każdy pęd ułam ręką w miejscu, w którym łatwo się łamie. Na każdym krzaku zostaw kilka i nigdy nie wycinaj ani nie wyrywaj krzaka.\nWe Włoszech każdy region ustala własne zasady: na przykład w Toskanii wolno zbierać tylko do 31 maja. W Hiszpanii decydują właściciel gruntu i władze regionu. W parkach zbiór jest często zakazany, więc sprawdź miejscowe przepisy.",
+        "kitchen": "Gdy masz pewność, że to szparag, używaj tylko delikatnej części powyżej miejsca, w którym pęd się łamie. Jest bardziej gorzki niż szparag ogrodowy i wystarczy mu chwila na ogniu.\nJest pyszny w omletach i jajecznicy, w risotto lub makaronie albo podsmażony z czosnkiem na oliwie.",
+        "keeps": "Najlepszy jest zjedzony tego samego dnia, ale postawiony w odrobinie wody wytrzyma w lodówce kilka dni. Możesz go też zblanszować i zamrozić.",
+        "source": "Rozpoznawanie, siedlisko i sezon: flory śródziemnomorskie i wirtualny zielnik Uniwersytetu Balearów. Pochrzyn i przestęp: RHS. Zasady zbioru: Regione Toscana."
+      }
     }
   },
   "identification": {

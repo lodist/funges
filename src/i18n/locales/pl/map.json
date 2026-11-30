@@ -1,0 +1,172 @@
+{
+  "title": "Mapa dla zbieraczy: gdzie teraz rosną dzikie grzyby i rośliny",
+  "description": "Gdzie warunki sprzyjają dzikim grzybom, roślinom i owocom dziś i w najbliższych dniach. Mapa jest przeliczana co noc na podstawie pogody w Europie i USA.",
+  "loading": "Wczytywanie mapy...",
+  "error": {
+    "title": "Błąd mapy",
+    "retry": "Spróbuj ponownie",
+    "reload": "Odśwież stronę",
+    "offline": "Jesteś offline",
+    "offlineMessage": "Sprawdź połączenie z internetem i spróbuj ponownie.",
+    "generic": "Podczas wczytywania mapy coś poszło nie tak.",
+    "waitingForConnection": "Oczekiwanie na połączenie..."
+  },
+  "noSpotsFound": "Brak miejsc do zbierania w pobliżu",
+  "spotsFound": "Miejsca do zbierania w pobliżu: {{count}}",
+  "tryMovingMap": "Przesuń mapę albo ustal swoją lokalizację",
+  "geolocation": {
+    "enable": "Włącz lokalizację",
+    "finding": "Ustalanie lokalizacji...",
+    "found": "Znaleziono lokalizację",
+    "error": "Nie udało się ustalić lokalizacji"
+  },
+  "overlays": {
+    "title": "Nakładki mapy",
+    "polygons": "Pokaż obszary do zbierania"
+  },
+  "region": {
+    "title": "Wybierz region",
+    "select": "Wybierz region",
+    "loading": "Wczytywanie regionu..."
+  },
+  "fallback": {
+    "title": "Mapa chwilowo niedostępna",
+    "message": "Interaktywna mapa jest obecnie niedostępna. Nadal możesz zobaczyć swoją lokalizację i informacje dla zbieraczy.",
+    "retryMap": "Wczytaj mapę ponownie",
+    "getLocation": "Ustal lokalizację",
+    "currentLocation": "Twoja lokalizacja",
+    "coordinates": "Szer.: {{lat}}, dł.: {{lng}}",
+    "spotsFound": "Miejsca do zbierania",
+    "support": "Wesprzyj projekt",
+    "limit_hit_message": "Witaj,<br>\nnie możemy wczytać kafelków mapy, bo wyczerpaliśmy miesięczny limit.<br><br>\nŻeby mapy pozostały dostępne, rozważ <strong>wsparcie projektu</strong>.<br>\nW międzyczasie ciesz się tą nie całkiem idealną mapą borowików – dopóki i ona nie wyczerpie swojego limitu 😅",
+    "tips": {
+      "title": "Rozwiązywanie problemów",
+      "checkConnection": "Sprawdź połączenie z internetem",
+      "refreshPage": "Odśwież stronę",
+      "tryLater": "Spróbuj ponownie za kilka minut"
+    }
+  },
+  "species": {
+    "select": "Wybierz gatunek",
+    "search": "Szukaj gatunku...",
+    "clear": "Wyczyść wybór",
+    "noResults": "Nie znaleziono gatunku",
+    "notAvailableOffline": "Niedostępne offline. Pobierz pakiet na stronie „Mapy offline”.",
+    "notForecastHere": "{{species}}: brak prognozy w tym miejscu."
+  },
+  "themes": {
+    "select": "Motyw mapy",
+    "light": {
+      "name": "Jasny",
+      "description": "Klasyczna, jasna mapa."
+    },
+    "dark": {
+      "name": "Ciemny",
+      "description": "Nie męczy oczu w nocy."
+    },
+    "white": {
+      "name": "Biały",
+      "description": "Czysty i minimalistyczny."
+    },
+    "darkmatter": {
+      "name": "Dark Matter",
+      "description": "Czarna mapa o wysokim kontraście."
+    },
+    "topographic": {
+      "name": "Topograficzny",
+      "description": "Mapa turystyczna ze szlakami."
+    },
+    "relief": "Cieniowanie terenu"
+  },
+  "getLocation": "Ustal moją lokalizację",
+  "toggleNumbers": "Pokaż/ukryj liczby",
+  "showOnboarding": "Pokaż wprowadzenie",
+  "dataFreshnessTooltip": "Dane aktualizowane codziennie",
+  "featureInfo": {
+    "title": "Gatunki na tym obszarze",
+    "getDirections": "Nawiguj",
+    "location": "Lokalizacja",
+    "dataNerd": "Zobacz dane obszaru"
+  },
+  "onboarding": {
+    "title": "Odkrywaj dzikie gatunki",
+    "description": "Na mapie odkryjesz miejsca do zbierania i gatunki.",
+    "features": {
+      "species": "Wybierz gatunek z listy",
+      "locate": "Wyśrodkuj mapę na swojej lokalizacji",
+      "numbers": "Pokaż lub ukryj wskaźnik liczbowy",
+      "theme": "Wybierz motyw mapy: Jasny, Ciemny, Biały, Dark Matter lub Topograficzny",
+      "zones": "Dotknij strefy, aby zobaczyć listę jej gatunków",
+      "recipes": "Otwórz przepisy z okolicy i wyznacz trasę do każdego miejsca ze składnikiem",
+      "offline": "Przed wyjazdem zapisz pakiet mapy, żeby korzystać z niej offline"
+    },
+    "instructions": "Przeczytaj pełną instrukcję",
+    "supportLink": "Wesprzyj projekt",
+    "dismiss": "Zacznij odkrywać"
+  },
+  "updatedAt": "Zaktualizowano",
+  "scale": {
+    "low": "Niski",
+    "label": "Wskaźnik obecności",
+    "high": "Wysoki"
+  },
+  "forecast": {
+    "label": "Prognoza",
+    "today": "Dziś"
+  },
+  "offline": {
+    "title": "Jesteś offline",
+    "noPackageMessage": "Żaden pobrany pakiet mapy nie obejmuje tego obszaru. Połącz się z internetem albo wróć do zapisanego obszaru.",
+    "forecastOnlyMessage": "Wczytano prognozę offline. Szczegółowa mapa bazowa wymaga połączenia."
+  },
+  "bloom": {
+    "name": "Kwitnące wiśnie",
+    "spectacles": "Spektakle przyrody",
+    "legend": "Pełnia kwitnienia",
+    "later": "3+ tygodnie",
+    "past": "Po szczycie",
+    "offSeason": "Prognoza kwitnienia wiśni zaczyna się 1 lutego.",
+    "offSeason_anz": "W Australii i Nowej Zelandii prognoza kwitnienia wiśni zaczyna się 1 sierpnia.",
+    "atPeak": "teraz w pełni",
+    "inDays_one": "za {{count}} dzień",
+    "inDays_few": "za {{count}} dni",
+    "inDays_many": "za {{count}} dni",
+    "inDays_other": "za {{count}} dnia",
+    "daysAgo_one": "{{count}} dzień temu",
+    "daysAgo_few": "{{count}} dni temu",
+    "daysAgo_many": "{{count}} dni temu",
+    "daysAgo_other": "{{count}} dnia temu"
+  },
+  "bluebell": {
+    "name": "Lasy pełne hiacyntowców",
+    "offSeason": "Prognoza kwitnienia hiacyntowców zaczyna się 1 marca."
+  },
+  "foliage": {
+    "name": "Jesienne liście",
+    "offSeason": "Prognoza jesiennych barw zaczyna się 1 września.",
+    "legend": "Pełnia barw"
+  },
+  "heather": {
+    "name": "Kwitnące wrzosy",
+    "offSeason": "Prognoza kwitnienia wrzosów zaczyna się 1 lipca."
+  },
+  "superbloom": {
+    "name": "Kwitnąca pustynia",
+    "offSeason": "Prognoza kwitnienia pustyni zaczyna się 1 stycznia.",
+    "dry": "Za mało zimowych opadów",
+    "levels": {
+      "none": "Brak kwitnienia",
+      "ordinary": "Zwykłe kwitnienie",
+      "good": "Dobre kwitnienie",
+      "superbloom": "Możliwy superbloom"
+    }
+  },
+  "wattle": {
+    "name": "Kwitnące akacje",
+    "offSeason": "Prognoza kwitnienia akacji zaczyna się 1 czerwca."
+  },
+  "mimosa": {
+    "name": "Kwitnące mimozy",
+    "offSeason": "Prognoza kwitnienia mimozy zaczyna się 1 grudnia."
+  }
+}
