@@ -969,7 +969,7 @@
       "water": "As cebolas precisam de uma rega normal. Regue nas secas longas, sobretudo enquanto as plantas são novas. Pare quando os bolbos tiverem engordado, a meio do verão. Com regas tardias, as cebolas guardam-se menos tempo.",
       "feed": "As cebolas precisam de uma quantidade normal de adubo. Composto enterrado antes de plantar costuma chegar. Em terra pobre, dê aos bolbinhos plantados no outono um adubo rico em azoto no fim do inverno.",
       "harvest": "Quando as folhas amarelarem e tombarem, arranque as cebolas antes de as folhas secarem de todo. Isto é de junho a julho para os bolbinhos de outono e de julho a outubro para os de primavera. Seque-as ao sol durante cerca de duas semanas.",
-      "keeps": "Guarde as cebolas secas em redes ou em caixas de ripas, num sítio fresco, seco, arejado e com luz. No escuro começam a grelar. As cebolas plantadas no outono aguentam até ao início do inverno, as da primavera até à primavera seguinte.",
+      "keeps": "Guarde as cebolas secas em redes ou em caixas de ripas, num sítio fresco, seco e arejado. As cebolas plantadas no outono aguentam até ao início do inverno, as da primavera até à primavera seguinte.",
       "problems": [
         {
           "name": "Espigamento",
@@ -991,7 +991,7 @@
       "water": "A cebola de semente precisa de uma rega normal. Mantenha as plantinhas húmidas. Mais tarde, regue só nas secas longas. Pare quando os bolbos tiverem engordado, a meio do verão, para se guardarem mais tempo.",
       "feed": "A cebola de semente precisa de uma quantidade normal de adubo. Composto enterrado antes de semear costuma chegar. Azoto a mais no fim dá cebolas moles, que se guardam mal.",
       "harvest": "De julho a outubro, as folhas amarelam e tombam. Arranque então as cebolas, antes de as folhas secarem de todo. Seque-as ao sol durante cerca de duas semanas.",
-      "keeps": "A cebola de semente aguenta até à primavera seguinte. Guarde-a em redes ou em caixas de ripas, num sítio fresco, seco, arejado e com luz. No escuro, as cebolas grelam.",
+      "keeps": "A cebola de semente aguenta até à primavera seguinte. Guarde-a em redes ou em caixas de ripas, num sítio fresco, seco e arejado.",
       "problems": [
         {
           "name": "Míldio",
@@ -1123,7 +1123,7 @@
       "problems": [
         {
           "name": "Podridão da coroa",
-          "fix": "A coroa fica mole e castanha e os gomos morrem, normalmente com a terra encharcada no inverno. Corte logo as partes podres. Se a coroa estiver toda afetada, volte a plantar pedaços sãos noutro sítio, em terra nova que escoe bem."
+          "fix": "A coroa fica mole e castanha e os gomos morrem, normalmente com a terra encharcada no inverno. Corte logo as partes podres. Se grande parte da coroa estiver afetada, volte a plantar os pedaços sãos noutro sítio, em terra nova que escoe bem. Se a coroa estiver toda podre, deite-a fora e recomece noutro sítio com uma planta nova."
         },
         {
           "name": "Hastes de flor",
@@ -1920,10 +1920,10 @@
       "source": "Cuidados da lavanda: RHS. pH: UC IPM (University of California) e extensão da UMass."
     },
     "field_beans": {
-      "about": "A fava forrageira é um adubo verde de inverno, ou seja, uma cultura que se semeia para depois enterrar na terra. Semeada no outono, cobre a terra nua durante o inverno. As raízes abrem os solos pesados. Como todos os feijões e favas, também junta azoto à terra. Enterre-a na primavera, antes da cultura seguinte.",
-      "water": "A fava forrageira precisa de muito pouca água. A chuva de outono e de inverno chega, por isso só regue se a terra estiver seca quando semear.",
+      "about": "A fava forrageira é um adubo verde, ou seja, uma cultura que se semeia para depois enterrar na terra. Semeada no outono, cobre a terra nua durante o inverno. Onde o inverno é demasiado frio para ela, semeie-a na primavera. As raízes abrem os solos pesados. Como todos os feijões e favas, também junta azoto à terra. Enterre-a antes da cultura seguinte.",
+      "water": "A fava forrageira precisa de muito pouca água. Normalmente a chuva chega, por isso só regue se a terra estiver seca quando semear.",
       "feed": "Não precisa de adubo nenhum. Produz o seu próprio azoto, que fica na terra para a cultura seguinte.",
-      "harvest": "Na primavera, em qualquer altura até à floração, corte as plantas. Pique-as e deixe-as murchar. Depois enterre-as nos primeiros 25 cm de terra. Espere cerca de um mês antes de semear ou plantar seja o que for nesse canteiro.",
+      "harvest": "Corte as plantas em qualquer altura até à floração. Pique-as e deixe-as murchar. Depois enterre-as nos primeiros 25 cm de terra. Espere cerca de um mês antes de semear ou plantar seja o que for nesse canteiro.",
       "problems": [
         {
           "name": "Pulgão-negro",
@@ -1974,7 +1974,7 @@
       "about": "A facélia é um adubo verde rápido, com folhas finas como penas e flores azuis que as abelhas adoram. Cultiva-se para bem da terra e depois enterra-se. Cobre o solo nu, segura os nutrientes que sobram e, quando é enterrada, junta matéria orgânica. Não é parente de nenhuma das hortícolas habituais, por isso pode entrar em qualquer ponto da rotação de culturas.",
       "water": "A facélia precisa de pouca água e a chuva costuma chegar. Só regue para fazer nascer uma sementeira em terra seca.",
       "feed": "Não precisa de adubo. Aproveita os nutrientes que ficaram na terra e devolve-os quando a enterrar.",
-      "harvest": "Corte-a quando começar a florir. Se a quiser deixar para as abelhas, corte-a pouco depois, mas sempre antes de fazer semente. Pique-a e deixe-a murchar uns dias. Depois enterre-a na camada de cima da terra e espere duas a três semanas antes de semear. Uma sementeira de outono pode passar o inverno e ser enterrada quando chegar a primavera.",
+      "harvest": "Corte-a quando começar a florir. Se for para as abelhas, deixe-a florir, mas corte-a antes de fazer semente. Pique-a e deixe-a murchar uns dias. Depois enterre-a na camada de cima da terra e espere duas a três semanas antes de semear. Uma sementeira de outono pode passar o inverno e ser enterrada quando chegar a primavera.",
       "problems": [
         {
           "name": "Plantinhas por todo o lado",

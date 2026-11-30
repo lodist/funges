@@ -985,7 +985,7 @@
       "water": "Cebula potrzebuje umiarkowanego podlewania. Podlewaj ją podczas długiej suszy, głównie gdy rośliny są młode. Przestań, gdy w połowie lata cebule osiągną pełną wielkość. Późne podlewanie sprawia, że cebula krócej się przechowuje.",
       "feed": "Cebula ma średnie wymagania pokarmowe. Zwykle wystarczy kompost wkopany przed sadzeniem. Na słabej glebie dymce sadzonej jesienią daj pod koniec zimy nawóz bogaty w azot.",
       "harvest": "Gdy szczypior żółknie i się pokłada, wykop cebule, zanim liście całkiem zaschną. Dymkę sadzoną jesienią zbierasz od czerwca do lipca, a wiosenną od lipca do października. Susz cebule na słońcu przez około dwa tygodnie.",
-      "keeps": "Wysuszone cebule przechowuj w siatkach albo ażurowych skrzynkach, w chłodnym, suchym, przewiewnym i jasnym miejscu. W ciemności zaczynają kiełkować. Cebule z dymki sadzonej jesienią wytrzymują do początku zimy, a z wiosennej do następnej wiosny.",
+      "keeps": "Wysuszone cebule przechowuj w siatkach albo ażurowych skrzynkach, w chłodnym, suchym i przewiewnym miejscu. Cebule z dymki sadzonej jesienią wytrzymują do początku zimy, a z wiosennej do następnej wiosny.",
       "problems": [
         {
           "name": "Wybijanie w pędy",
@@ -1007,7 +1007,7 @@
       "water": "Cebula potrzebuje umiarkowanego podlewania. Siewki utrzymuj w wilgoci. Później podlewaj tylko w czasie długiej suszy. Przestań, gdy w połowie lata cebule osiągną pełną wielkość, wtedy dłużej się przechowają.",
       "feed": "Cebula ma średnie wymagania pokarmowe. Zwykle wystarczy kompost wkopany przed siewem. Późne dokarmianie azotem daje miękkie cebule, które źle się przechowują.",
       "harvest": "Od lipca do października szczypior żółknie i się pokłada. Wtedy wyjmij cebule z ziemi, zanim liście całkiem zaschną. Susz je na słońcu przez około dwa tygodnie.",
-      "keeps": "Cebula z siewu przechowuje się do następnej wiosny. Trzymaj ją w siatkach albo ażurowych skrzynkach, w chłodnym, suchym, przewiewnym i jasnym miejscu. W ciemności kiełkuje.",
+      "keeps": "Cebula z siewu przechowuje się do następnej wiosny. Trzymaj ją w siatkach albo ażurowych skrzynkach, w chłodnym, suchym i przewiewnym miejscu.",
       "problems": [
         {
           "name": "Mączniak rzekomy",
@@ -1139,7 +1139,7 @@
       "problems": [
         {
           "name": "Zgnilizna karpy",
-          "fix": "Karpa mięknie i brązowieje, a pąki zamierają, zwykle zimą w mokrej glebie. Od razu wytnij zgniłe części. Jeśli porażona jest cała karpa, zdrowe kawałki posadź w nowym miejscu, w przepuszczalnej glebie."
+          "fix": "Karpa mięknie i brązowieje, a pąki zamierają, zwykle zimą w mokrej glebie. Od razu wytnij zgniłe części. Jeśli porażona jest duża część karpy, zdrowe kawałki posadź w nowym miejscu, w przepuszczalnej glebie. Jeśli zgniła cała karpa, wyrzuć ją i posadź nową roślinę w innym miejscu."
         },
         {
           "name": "Pędy kwiatostanowe",
@@ -1936,10 +1936,10 @@
       "source": "Uprawa lawendy: RHS. pH: University of California IPM i UMass Extension."
     },
     "field_beans": {
-      "about": "Bobik to zimowy nawóz zielony, czyli roślina, którą uprawiasz po to, żeby potem wkopać ją z powrotem w glebę. Wysiany jesienią okrywa nagą ziemię przez całą zimę. Jego korzenie rozluźniają ciężką glebę, a jak wszystkie rośliny strączkowe wzbogaca ją w azot. Wiosną, przed następną uprawą, wkop go w ziemię.",
-      "water": "Bobik potrzebuje bardzo mało wody. Wystarczą mu jesienne i zimowe deszcze, więc podlewaj tylko wtedy, gdy przy siewie gleba jest sucha.",
+      "about": "Bobik to nawóz zielony, czyli roślina, którą uprawiasz po to, żeby potem wkopać ją z powrotem w glebę. Wysiany jesienią okrywa nagą ziemię przez całą zimę. Tam, gdzie zima jest dla niego zbyt mroźna, wysiej go wiosną. Jego korzenie rozluźniają ciężką glebę, a jak wszystkie rośliny strączkowe wzbogaca ją w azot. Przed następną uprawą wkop go w ziemię.",
+      "water": "Bobik potrzebuje bardzo mało wody. Zwykle wystarczą mu deszcze, więc podlewaj tylko wtedy, gdy przy siewie gleba jest sucha.",
       "feed": "W ogóle nie trzeba go nawozić. Sam wytwarza azot, który zostaje w glebie dla następnej uprawy.",
-      "harvest": "Wiosną, w dowolnym momencie aż do kwitnienia, zetnij rośliny. Posiekaj je i zostaw do zwiędnięcia, a potem wkop w glebę na głębokość do 25 cm. Odczekaj około miesiąca, zanim cokolwiek wysiejesz albo posadzisz na tej grządce.",
+      "harvest": "Zetnij rośliny w dowolnym momencie aż do kwitnienia. Posiekaj je i zostaw do zwiędnięcia, a potem wkop w glebę na głębokość do 25 cm. Odczekaj około miesiąca, zanim cokolwiek wysiejesz albo posadzisz na tej grządce.",
       "problems": [
         {
           "name": "Czarna mszyca",
@@ -1990,7 +1990,7 @@
       "about": "Facelia to szybko rosnący nawóz zielony o pierzastych liściach i niebieskich kwiatach, które uwielbiają pszczoły. Uprawiasz ją dla dobra gleby, a potem wkopujesz w ziemię. Okrywa nagą glebę, zatrzymuje resztki składników pokarmowych, a po wkopaniu wzbogaca glebę w materię organiczną. Nie jest spokrewniona z żadnym z popularnych warzyw, więc w płodozmianie pasuje wszędzie.",
       "water": "Facelia potrzebuje mało wody i zwykle wystarczają jej opady. Podlewaj tylko po to, żeby nasiona wzeszły w suchej glebie.",
       "feed": "Nie trzeba jej nawozić. Pobiera składniki pokarmowe, które zostały w glebie, i oddaje je, gdy ją wkopiesz.",
-      "harvest": "Zetnij ją, gdy zaczyna kwitnąć. Jeśli zostawiasz ją dla pszczół, zetnij ją tuż potem, ale zawsze zanim zawiąże nasiona. Posiekaj ją i zostaw na kilka dni do zwiędnięcia. Potem wkop ją w wierzchnią warstwę gleby i odczekaj dwa, trzy tygodnie przed siewem. Facelię wysianą jesienią możesz zostawić na zimę i wkopać, gdy przyjdzie wiosna.",
+      "harvest": "Zetnij ją, gdy zaczyna kwitnąć. Jeśli zostawiasz ją dla pszczół, pozwól jej zakwitnąć, ale zetnij ją, zanim zawiąże nasiona. Posiekaj ją i zostaw na kilka dni do zwiędnięcia. Potem wkop ją w wierzchnią warstwę gleby i odczekaj dwa, trzy tygodnie przed siewem. Facelię wysianą jesienią możesz zostawić na zimę i wkopać, gdy przyjdzie wiosna.",
       "problems": [
         {
           "name": "Siewki wszędzie",
