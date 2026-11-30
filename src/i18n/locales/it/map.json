@@ -12,7 +12,8 @@
     "waitingForConnection": "In attesa della connessione..."
   },
   "noSpotsFound": "Nessun punto di raccolta trovato nelle vicinanze",
-  "spotsFound": "Trovato {{count}} punto di raccolta{{count > 1 ? 'i' : ''}} nelle vicinanze!",
+  "spotsFound_one": "Trovato {{count}} punto di raccolta nelle vicinanze!",
+  "spotsFound_other": "Trovati {{count}} punti di raccolta nelle vicinanze!",
   "tryMovingMap": "Prova a spostare la mappa o a ottenere la tua posizione",
   "geolocation": {
     "enable": "Abilita posizione",

@@ -39,7 +39,7 @@ export const RecipeModal = ({ recipe, isOpen, onClose }: RecipeModalProps) => {
             {recipe.title}
           </DialogTitle>
           <DialogDescription className='flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted-foreground'>
-            <span className='capitalize'>{recipe.difficulty}</span>
+            <span>{t(`tags.${recipe.difficulty}`)}</span>
             <span className='flex items-center gap-1.5'>
               <Clock className='h-4 w-4' />
               {recipe.prepTime}

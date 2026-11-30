@@ -220,7 +220,7 @@
       "cookTime": "15 min",
       "servings": "2–4",
       "tags": ["vegetarian", "sauce", "easy"],
-      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+      "safetyNotes": []
     },
     "chanterelle-herb-tart": {
       "title": "Tarta z kurkami i ziołami",
@@ -277,7 +277,7 @@
       "cookTime": "30 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "medium"],
-      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+      "safetyNotes": []
     },
     "chickweed-sorrel-salad-with-walnut-vinaigrette": {
       "title": "Sałatka z gwiazdnicy i szczawiu z winegretem orzechowym",
@@ -389,7 +389,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "soup", "medium"],
-      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+      "safetyNotes": []
     },
     "dandelion-flower-syrup": {
       "title": "Syrop z kwiatów mniszka",
@@ -550,7 +550,7 @@
       "cookTime": "6 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+      "safetyNotes": []
     },
     "masterwort-infused-honey-glaze": {
       "title": "Miodowa glazura z korzeniem gorysza miarza",
@@ -618,7 +618,7 @@
         "Zapiecz: przełóż farsz do naczynia żaroodpornego i piecz w piekarniku nagrzanym do 180 °C przez 20 minut, aż się zarumieni.",
         "Podawaj jako dodatek do pieczonego mięsa albo jako wegetariańskie danie główne."
       ],
-      "species": ["morel", "chestnut", "garlic", "bread"],
+      "species": ["morel", "chestnut", "garlic"],
       "steps": [
         {
           "step": 1,
@@ -653,7 +653,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "side", "medium"],
-      "safetyNotes": ["Zadbaj o pewne rozpoznanie zebranych grzybów."]
+      "safetyNotes": []
     },
     "nettle-potato-frittata": {
       "title": "Frittata z pokrzywą i ziemniakami",
@@ -762,10 +762,7 @@
       "cookTime": "20 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": [
-        "Przy pracy ze świeżą pokrzywą zakładaj rękawiczki.",
-        "Zadbaj o pewne rozpoznanie zebranych grzybów."
-      ]
+      "safetyNotes": ["Przy pracy ze świeżą pokrzywą zakładaj rękawiczki."]
     },
     "walnut-lingonberry-wild-tapenade": {
       "title": "Dzika tapenada z orzechów włoskich i borówki brusznicy",

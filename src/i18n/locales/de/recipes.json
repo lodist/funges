@@ -216,7 +216,7 @@
       "cookTime": "15 Min.",
       "servings": "2–4",
       "tags": ["vegetarian", "sauce", "easy"],
-      "safetyNotes": ["Sichere Bestimmung der gesammelten Pilze gewährleisten."]
+      "safetyNotes": []
     },
     "chanterelle-herb-tart": {
       "title": "Pfifferling-Kräuter-Tarte",
@@ -273,7 +273,7 @@
       "cookTime": "30 Min.",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "medium"],
-      "safetyNotes": ["Sichere Bestimmung der gesammelten Pilze gewährleisten."]
+      "safetyNotes": []
     },
     "chickweed-sorrel-salad-with-walnut-vinaigrette": {
       "title": "Vogelmiere-Sauerampfer-Salat mit Walnuss-Vinaigrette",
@@ -385,7 +385,7 @@
       "cookTime": "25 Min.",
       "servings": "2–4",
       "tags": ["vegetarian", "soup", "medium"],
-      "safetyNotes": ["Sichere Bestimmung der gesammelten Pilze gewährleisten."]
+      "safetyNotes": []
     },
     "dandelion-flower-syrup": {
       "title": "Löwenzahnblüten-Sirup",
@@ -548,7 +548,7 @@
       "cookTime": "6 Min.",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": ["Sichere Bestimmung der gesammelten Pilze gewährleisten."]
+      "safetyNotes": []
     },
     "masterwort-infused-honey-glaze": {
       "title": "Meisterwurz-Honigglasur",
@@ -616,7 +616,7 @@
         "Backen: In eine Auflaufform geben und bei 180°C 20 Min. goldbraun backen.",
         "Als Beilage zu Braten oder als vegetarisches Hauptgericht servieren."
       ],
-      "species": ["morel", "chestnut", "garlic", "bread"],
+      "species": ["morel", "chestnut", "garlic"],
       "steps": [
         {
           "step": 1,
@@ -651,7 +651,7 @@
       "cookTime": "25 Min.",
       "servings": "2–4",
       "tags": ["vegetarian", "side", "medium"],
-      "safetyNotes": ["Sichere Bestimmung der gesammelten Pilze gewährleisten."]
+      "safetyNotes": []
     },
     "nettle-potato-frittata": {
       "title": "Brennnessel-Kartoffel-Frittata",
@@ -763,8 +763,7 @@
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
       "safetyNotes": [
-        "Beim Umgang mit frischen Brennnesseln Handschuhe tragen.",
-        "Sichere Bestimmung der gesammelten Pilze gewährleisten."
+        "Beim Umgang mit frischen Brennnesseln Handschuhe tragen."
       ]
     },
     "walnut-lingonberry-wild-tapenade": {

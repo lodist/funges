@@ -969,7 +969,7 @@
       "water": "Zwiebeln brauchen normal viel Wasser. Giess sie bei langer Trockenheit, vor allem solange die Pflanzen jung sind. Hör auf, sobald die Zwiebeln im Hochsommer dick geworden sind. Giesst du spät noch, halten sie sich weniger lang.",
       "feed": "Steckzwiebeln brauchen durchschnittlich viel Dünger. Kompost, den du vor dem Stecken einarbeitest, reicht meistens. Auf magerem Boden gibst du Zwiebeln, die im Herbst gesteckt wurden, im Spätwinter einen stickstoffreichen Dünger.",
       "harvest": "Wenn die Blätter gelb werden und umfallen, gräbst du die Zwiebeln aus, bevor das Laub ganz abstirbt. Im Herbst gesteckte sind im Juni oder Juli so weit, im Frühling gesteckte von Juli bis Oktober. Lass sie etwa zwei Wochen in der Sonne trocknen.",
-      "keeps": "Lagere die getrockneten Zwiebeln in Netzen oder Lattenkisten an einem kühlen, trockenen, luftigen und hellen Ort. Im Dunkeln fangen sie an zu treiben. Im Herbst gesteckte Zwiebeln halten bis in den Frühwinter, im Frühling gesteckte bis zum nächsten Frühling.",
+      "keeps": "Lagere die getrockneten Zwiebeln in Netzen oder Lattenkisten an einem kühlen, trockenen und luftigen Ort. Im Herbst gesteckte Zwiebeln halten bis in den Frühwinter, im Frühling gesteckte bis zum nächsten Frühling.",
       "problems": [
         {
           "name": "Schossen",
@@ -991,7 +991,7 @@
       "water": "Zwiebeln brauchen normal viel Wasser. Halt die Sämlinge feucht. Später giesst du nur noch bei langer Trockenheit. Hör auf, sobald die Zwiebeln im Hochsommer dick geworden sind. Dann halten sie sich länger.",
       "feed": "Zwiebeln brauchen durchschnittlich viel Dünger. Kompost, den du vor der Saat einarbeitest, reicht meistens. Zusätzlicher Stickstoff spät in der Saison gibt weiche Zwiebeln, die sich schlecht halten.",
       "harvest": "Von Juli bis Oktober wird das Laub gelb und fällt um. Dann gräbst du die Zwiebeln aus, bevor die Blätter ganz absterben. Lass sie etwa zwei Wochen in der Sonne trocknen.",
-      "keeps": "Zwiebeln aus Samen halten bis zum nächsten Frühling. Lagere sie in Netzen oder Lattenkisten an einem kühlen, trockenen, luftigen und hellen Ort. Im Dunkeln treiben sie aus.",
+      "keeps": "Zwiebeln aus Samen halten bis zum nächsten Frühling. Lagere sie in Netzen oder Lattenkisten an einem kühlen, trockenen und luftigen Ort.",
       "problems": [
         {
           "name": "Falscher Mehltau",
@@ -1123,7 +1123,7 @@
       "problems": [
         {
           "name": "Kronenfäule",
-          "fix": "Die Krone wird weich und braun, und die Knospen sterben ab, meist im Winter in nasser Erde. Schneid die faulen Teile sofort heraus. Ist die ganze Krone befallen, pflanzt du gesunde Stücke an einer neuen Stelle mit durchlässigem Boden neu."
+          "fix": "Die Krone wird weich und braun, und die Knospen sterben ab, meist im Winter in nasser Erde. Schneid die faulen Teile sofort heraus. Ist ein grosser Teil der Krone befallen, pflanzt du die gesunden Stücke an einer neuen Stelle mit durchlässigem Boden neu. Ist die ganze Krone faul, wirf sie weg und fang an einer anderen Stelle mit einer neuen Pflanze an."
         },
         {
           "name": "Blütenstängel",
@@ -1920,10 +1920,10 @@
       "source": "Lavendelpflege: RHS. pH: University of California IPM und UMass Extension."
     },
     "field_beans": {
-      "about": "Ackerbohnen sind eine Gründüngung für den Winter. Du ziehst sie, um sie später wieder in den Boden einzuarbeiten. Säst du sie im Herbst, bedecken sie den offenen Boden den ganzen Winter. Ihre Wurzeln lockern schweren Boden, und wie alle Bohnen bringen sie Stickstoff in die Erde. Im Frühling, bevor das nächste Gemüse kommt, arbeitest du sie ein.",
-      "water": "Ackerbohnen brauchen sehr wenig Wasser. Regen im Herbst und Winter reicht. Giess nur, wenn der Boden bei der Saat trocken ist.",
+      "about": "Ackerbohnen sind eine Gründüngung. Du ziehst sie, um sie später wieder in den Boden einzuarbeiten. Säst du sie im Herbst, bedecken sie den offenen Boden den ganzen Winter. Wo der Winter für sie zu kalt ist, säst du sie stattdessen im Frühling. Ihre Wurzeln lockern schweren Boden, und wie alle Bohnen bringen sie Stickstoff in die Erde. Bevor das nächste Gemüse kommt, arbeitest du sie ein.",
+      "water": "Ackerbohnen brauchen sehr wenig Wasser. Meist reicht der Regen. Giess nur, wenn der Boden bei der Saat trocken ist.",
       "feed": "Ackerbohnen brauchen gar keinen Dünger. Sie bilden ihren eigenen Stickstoff, und der bleibt im Boden für das, was danach kommt.",
-      "harvest": "Im Frühling schneidest du die Pflanzen ab, irgendwann bis zur Blüte. Zerkleinere sie und lass sie welken. Dann arbeitest du sie in die obersten 25 cm Boden ein. Warte etwa einen Monat, bevor du in diesem Beet etwas säst oder pflanzt.",
+      "harvest": "Schneid die Pflanzen spätestens zur Blüte ab. Zerkleinere sie und lass sie welken. Dann arbeitest du sie in die obersten 25 cm Boden ein. Warte etwa einen Monat, bevor du in diesem Beet etwas säst oder pflanzt.",
       "problems": [
         {
           "name": "Schwarze Bohnenlaus",
@@ -1974,7 +1974,7 @@
       "about": "Phacelia ist eine schnelle Gründüngung mit fedrigen Blättern und blauen Blüten, die Bienen lieben. Du ziehst sie für den Boden und arbeitest sie später ein. Sie bedeckt offenen Boden, hält übrige Nährstoffe fest und bringt beim Einarbeiten Humus. Sie ist mit keinem der üblichen Gemüse verwandt. In der Fruchtfolge passt sie darum überall hin.",
       "water": "Phacelia braucht wenig Wasser. Meistens reicht der Regen. Giess nur, wenn der Boden bei der Saat trocken ist, damit sie aufgeht.",
       "feed": "Phacelia braucht keinen Dünger. Sie nimmt die Nährstoffe auf, die noch im Boden sind, und gibt sie beim Einarbeiten zurück.",
-      "harvest": "Schneid sie ab, wenn sie zu blühen beginnt. Lässt du sie für die Bienen stehen, schneidest du kurz danach, aber immer bevor sie Samen bildet. Zerkleinere sie und lass sie ein paar Tage welken. Dann arbeitest du sie oberflächlich in den Boden ein und wartest zwei bis drei Wochen, bevor du säst. Eine Herbstsaat kann über den Winter stehen bleiben. Im Frühling arbeitest du sie dann ein.",
+      "harvest": "Schneid sie ab, wenn sie zu blühen beginnt. Lässt du sie für die Bienen stehen, darf sie blühen, aber schneid sie ab, bevor sie Samen bildet. Zerkleinere sie und lass sie ein paar Tage welken. Dann arbeitest du sie oberflächlich in den Boden ein und wartest zwei bis drei Wochen, bevor du säst. Eine Herbstsaat kann über den Winter stehen bleiben. Im Frühling arbeitest du sie dann ein.",
       "problems": [
         {
           "name": "Sämlinge überall",

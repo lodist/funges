@@ -63,7 +63,6 @@ const recipes: Recipe[] = [
     cookTime: '15 min',
     servings: '2',
     tags: ['toast'],
-    safetyNotes: [],
     image: null,
   },
   {
@@ -79,7 +78,6 @@ const recipes: Recipe[] = [
     cookTime: '20 min',
     servings: '4',
     tags: ['soup'],
-    safetyNotes: [],
     image: null,
   },
 ];

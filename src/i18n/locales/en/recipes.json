@@ -216,7 +216,7 @@
       "cookTime": "15 min",
       "servings": "2–4",
       "tags": ["vegetarian", "sauce", "easy"],
-      "safetyNotes": ["Ensure safe identification of foraged mushrooms."]
+      "safetyNotes": []
     },
     "chanterelle-herb-tart": {
       "title": "Chanterelle and Herb Tart",
@@ -273,7 +273,7 @@
       "cookTime": "30 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "medium"],
-      "safetyNotes": ["Ensure safe identification of foraged mushrooms."]
+      "safetyNotes": []
     },
     "chickweed-sorrel-salad-with-walnut-vinaigrette": {
       "title": "Chickweed and Sorrel Salad with Walnut Vinaigrette",
@@ -385,7 +385,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "soup", "medium"],
-      "safetyNotes": ["Ensure safe identification of foraged mushrooms."]
+      "safetyNotes": []
     },
     "dandelion-flower-syrup": {
       "title": "Dandelion Flower Syrup",
@@ -546,7 +546,7 @@
       "cookTime": "6 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": ["Ensure safe identification of foraged mushrooms."]
+      "safetyNotes": []
     },
     "masterwort-infused-honey-glaze": {
       "title": "Masterwort Root Honey Glaze",
@@ -614,7 +614,7 @@
         "Bake: Transfer to a baking dish and bake at 180°C for 20 minutes until golden.",
         "Serve as a side for roast meats or as a main vegetarian dish."
       ],
-      "species": ["morel", "chestnut", "garlic", "bread"],
+      "species": ["morel", "chestnut", "garlic"],
       "steps": [
         {
           "step": 1,
@@ -649,7 +649,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "side", "medium"],
-      "safetyNotes": ["Ensure safe identification of foraged mushrooms."]
+      "safetyNotes": []
     },
     "nettle-potato-frittata": {
       "title": "Nettle and Potato Frittata",
@@ -758,10 +758,7 @@
       "cookTime": "20 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": [
-        "Use gloves when handling fresh nettles.",
-        "Ensure safe identification of foraged mushrooms."
-      ]
+      "safetyNotes": ["Use gloves when handling fresh nettles."]
     },
     "walnut-lingonberry-wild-tapenade": {
       "title": "Wild Walnut and Lingonberry Tapenade",

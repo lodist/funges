@@ -317,6 +317,7 @@ export function LiveLine() {
       <span aria-hidden='true' className={styles.liveDot} />
       <span>
         {t('home.live.line', {
+          count: top.areas,
           species: name,
           areas: top.areas.toLocaleString(i18n.language),
           area: t(

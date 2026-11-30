@@ -216,9 +216,7 @@
       "cookTime": "15 min",
       "servings": "2–4",
       "tags": ["vegetarian", "sauce", "easy"],
-      "safetyNotes": [
-        "Asegúrate de identificar correctamente los hongos recolectados."
-      ]
+      "safetyNotes": []
     },
     "chanterelle-herb-tart": {
       "title": "Tarta de rebozuelos y hierbas",
@@ -275,9 +273,7 @@
       "cookTime": "30 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "medium"],
-      "safetyNotes": [
-        "Asegúrate de identificar correctamente los hongos recolectados."
-      ]
+      "safetyNotes": []
     },
     "chickweed-sorrel-salad-with-walnut-vinaigrette": {
       "title": "Ensalada de pamplina y acedera con vinagreta de nuez",
@@ -389,9 +385,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "soup", "medium"],
-      "safetyNotes": [
-        "Asegúrate de identificar correctamente los hongos recolectados."
-      ]
+      "safetyNotes": []
     },
     "dandelion-flower-syrup": {
       "title": "Jarabe de flores de diente de león",
@@ -552,9 +546,7 @@
       "cookTime": "6 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": [
-        "Asegúrate de identificar correctamente los hongos recolectados."
-      ]
+      "safetyNotes": []
     },
     "masterwort-infused-honey-glaze": {
       "title": "Glaseado de miel con raíz de imperatoria",
@@ -622,7 +614,7 @@
         "Hornear: Pasar a una bandeja y hornear a 180°C durante 20 minutos hasta dorar.",
         "Servir como guarnición para carnes asadas o como plato principal vegetariano."
       ],
-      "species": ["morel", "chestnut", "garlic", "bread"],
+      "species": ["morel", "chestnut", "garlic"],
       "steps": [
         {
           "step": 1,
@@ -657,9 +649,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "side", "medium"],
-      "safetyNotes": [
-        "Asegúrate de identificar correctamente los hongos recolectados."
-      ]
+      "safetyNotes": []
     },
     "nettle-potato-frittata": {
       "title": "Tortilla de ortigas y patatas",
@@ -768,10 +758,7 @@
       "cookTime": "20 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": [
-        "Usar guantes al manipular ortigas frescas.",
-        "Asegúrate de identificar correctamente los hongos recolectados."
-      ]
+      "safetyNotes": ["Usar guantes al manipular ortigas frescas."]
     },
     "walnut-lingonberry-wild-tapenade": {
       "title": "Tapenade silvestre de nuez y arándano rojo",

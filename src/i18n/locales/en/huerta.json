@@ -969,7 +969,7 @@
       "water": "Onions need normal watering. Water them in long dry spells, mainly while the plants are young. Stop once the bulbs have swollen in midsummer. Late watering means the onions won't keep as long.",
       "feed": "Their food needs are average. Compost dug in before planting is usually enough. On poor soil, give autumn-planted sets a nitrogen-rich feed in late winter.",
       "harvest": "When the leaves turn yellow and flop over, dig up the bulbs before the leaves die off completely. That's June to July for autumn sets and July to October for spring ones. Dry them in the sun for about two weeks.",
-      "keeps": "Keep the dried onions in nets or slatted trays somewhere cool, dry, airy and light. In the dark they start to sprout. Autumn-planted onions keep until early winter, spring-planted ones into the next spring.",
+      "keeps": "Keep the dried onions in nets or slatted trays somewhere cool, dry and airy. Autumn-planted onions keep until early winter, spring-planted ones into the next spring.",
       "problems": [
         {
           "name": "Bolting",
@@ -991,7 +991,7 @@
       "water": "Onions need normal watering. Keep the seedlings moist. Later on, water only in long dry spells. Stop once the bulbs have swollen in midsummer, so they keep longer.",
       "feed": "Average feeding is fine. Compost dug in before sowing is usually enough. Extra nitrogen late on gives soft bulbs that keep badly.",
       "harvest": "From July to October the leaves turn yellow and fall over. Then lift the bulbs, before the leaves die off completely. Dry them in the sun for about two weeks.",
-      "keeps": "Onions from seed keep until the next spring. Store them in nets or slatted trays somewhere cool, dry, airy and light. In the dark they sprout.",
+      "keeps": "Onions from seed keep until the next spring. Store them in nets or slatted trays somewhere cool, dry and airy.",
       "problems": [
         {
           "name": "Downy mildew",
@@ -1123,7 +1123,7 @@
       "problems": [
         {
           "name": "Crown rot",
-          "fix": "The crown goes soft and brown and the buds die, usually in wet soil in winter. Cut out the rotten parts straight away. If the whole crown is affected, replant healthy pieces in fresh ground that drains well."
+          "fix": "The crown goes soft and brown and the buds die, usually in wet soil in winter. Cut out the rotten parts straight away. If much of the crown is affected, replant the healthy pieces in fresh ground that drains well. If all of it has rotted, throw it away and start again with a new plant somewhere else."
         },
         {
           "name": "Flower stalks",
@@ -1920,10 +1920,10 @@
       "source": "Lavender care: RHS. pH: University of California IPM and UMass extension."
     },
     "field_beans": {
-      "about": "Field beans are a winter green manure, a crop you grow to dig back into the soil. Sown in autumn, they cover bare ground through winter. Their roots open up heavy soil and like all beans they add nitrogen. Dig them in during spring, before the next crop.",
-      "water": "Field beans need very little water. Autumn and winter rain is enough, so only water if the soil is dry when you sow.",
+      "about": "Field beans are a green manure, a crop you grow to dig back into the soil. Sown in autumn, they cover bare ground through winter. Where winters are too cold for them, sow them in spring instead. Their roots open up heavy soil and like all beans they add nitrogen. Dig them in before the next crop.",
+      "water": "Field beans need very little water. Rain is usually enough, so only water if the soil is dry when you sow.",
       "feed": "They need no feeding at all. They make their own nitrogen and it stays in the soil for the next crop.",
-      "harvest": "In spring, any time up to flowering, cut the plants down. Chop them up and let them wilt, then dig them into the top 25 cm of soil. Wait about a month before you sow or plant anything in that bed.",
+      "harvest": "Cut the plants down any time up to flowering. Chop them up and let them wilt, then dig them into the top 25 cm of soil. Wait about a month before you sow or plant anything in that bed.",
       "problems": [
         {
           "name": "Blackfly",
@@ -1974,7 +1974,7 @@
       "about": "This fast green manure has feathery leaves and blue flowers that bees love. You grow it for the soil and dig it in later. It covers bare soil, holds on to leftover nutrients and adds organic matter when dug in. It isn't related to any of the usual vegetables, so it fits anywhere when you rotate crops.",
       "water": "Phacelia needs little water and rain is usually enough. Only water to get a sowing going in dry soil.",
       "feed": "It needs no feeding. It takes up the nutrients left in the soil and gives them back when you dig it in.",
-      "harvest": "Cut it down when it starts to flower. If you're leaving it for the bees, cut just after, but always before it sets seed. Chop it up and leave it to wilt for a few days. Then dig it into the top of the soil and wait two to three weeks before sowing. An autumn sowing can stay over winter and be dug in when spring comes.",
+      "harvest": "Cut it down when it starts to flower. If you're leaving it for the bees, let it flower, but cut it before it sets seed. Chop it up and leave it to wilt for a few days. Then dig it into the top of the soil and wait two to three weeks before sowing. An autumn sowing can stay over winter and be dug in when spring comes.",
       "problems": [
         {
           "name": "Seedlings everywhere",

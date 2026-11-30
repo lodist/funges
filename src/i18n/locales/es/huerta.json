@@ -969,7 +969,7 @@
       "water": "Las cebollas necesitan un riego normal. Riégalas en las sequías largas, sobre todo mientras las plantas son jóvenes. Deja de regar cuando las cebollas hayan engordado, a mediados del verano. Si riegas tarde, se conservan menos tiempo.",
       "feed": "Las cebollas piden un abonado normal. Con compost incorporado antes de plantar suele bastar. En suelo pobre, dales a los bulbillos plantados en otoño un abono rico en nitrógeno a finales de invierno.",
       "harvest": "Cuando las hojas amarilleen y se doblen, saca las cebollas antes de que las hojas se sequen del todo. Para los bulbillos de otoño es de junio a julio y para los de primavera de julio a octubre. Sécalas al sol unas dos semanas.",
-      "keeps": "Guarda las cebollas secas en redes o en cajas de listones, en un sitio fresco, seco, ventilado y con luz. A oscuras empiezan a brotar. Las de otoño aguantan hasta principios de invierno y las de primavera hasta la primavera siguiente.",
+      "keeps": "Guarda las cebollas secas en redes o en cajas de listones, en un sitio fresco, seco y ventilado. Las de otoño aguantan hasta principios de invierno y las de primavera hasta la primavera siguiente.",
       "problems": [
         {
           "name": "Subida a flor",
@@ -991,7 +991,7 @@
       "water": "Las cebollas necesitan un riego normal. Mantén húmedas las plantitas. Más adelante, riega solo en las sequías largas. Deja de regar cuando las cebollas hayan engordado, a mediados del verano, para que se conserven más tiempo.",
       "feed": "A las cebollas les va bien un abonado normal. Con compost incorporado antes de sembrar suele bastar. Si les das nitrógeno de más al final, las cebollas salen blandas y se conservan mal.",
       "harvest": "De julio a octubre, las hojas amarillean y se doblan. Entonces saca las cebollas, antes de que las hojas se sequen del todo. Sécalas al sol unas dos semanas.",
-      "keeps": "Las cebollas de semilla aguantan hasta la primavera siguiente. Guárdalas en redes o en cajas de listones, en un sitio fresco, seco, ventilado y con luz. A oscuras brotan.",
+      "keeps": "Las cebollas de semilla aguantan hasta la primavera siguiente. Guárdalas en redes o en cajas de listones, en un sitio fresco, seco y ventilado.",
       "problems": [
         {
           "name": "Mildiu",
@@ -1123,7 +1123,7 @@
       "problems": [
         {
           "name": "Podredumbre de la corona",
-          "fix": "La corona se pone blanda y marrón y las yemas se mueren, casi siempre en invierno con la tierra encharcada. Corta enseguida las partes podridas. Si está afectada toda la corona, planta trozos sanos en otra tierra que drene bien."
+          "fix": "La corona se pone blanda y marrón y las yemas se mueren, casi siempre en invierno con la tierra encharcada. Corta enseguida las partes podridas. Si está afectada buena parte de la corona, planta los trozos sanos en otra tierra que drene bien. Si se ha podrido entera, tírala y pon una planta nueva en otro sitio."
         },
         {
           "name": "Tallos de flor",
@@ -1920,10 +1920,10 @@
       "source": "Cuidados de la lavanda: RHS. pH: UC IPM (Universidad de California) y extensión de UMass."
     },
     "field_beans": {
-      "about": "Las habas forrajeras son un abono verde de invierno, es decir, un cultivo que siembras para luego enterrarlo en la tierra. Si las siembras en otoño, cubren el suelo desnudo durante el invierno. Sus raíces abren la tierra pesada y, como todas las habas, aportan nitrógeno. Entiérralas en primavera, antes del siguiente cultivo.",
-      "water": "Las habas forrajeras necesitan muy poca agua. Con la lluvia de otoño e invierno basta, así que riega solo si la tierra está seca cuando siembres.",
+      "about": "Las habas forrajeras son un abono verde, es decir, un cultivo que siembras para luego enterrarlo en la tierra. Si las siembras en otoño, cubren el suelo desnudo durante el invierno. Donde el invierno es demasiado frío para ellas, siémbralas en primavera. Sus raíces abren la tierra pesada y, como todas las habas, aportan nitrógeno. Entiérralas antes del siguiente cultivo.",
+      "water": "Las habas forrajeras necesitan muy poca agua. Normalmente basta con la lluvia, así que riega solo si la tierra está seca cuando siembres.",
       "feed": "Las habas forrajeras no necesitan nada de abono. Fabrican su propio nitrógeno, que se queda en la tierra para el siguiente cultivo.",
-      "harvest": "En primavera, en cualquier momento hasta la floración, corta las plantas. Trocéalas y déjalas marchitar. Luego entiérralas en los primeros 25 cm de tierra. Espera alrededor de un mes antes de sembrar o plantar nada en ese bancal.",
+      "harvest": "Corta las plantas en cualquier momento hasta la floración. Trocéalas y déjalas marchitar. Luego entiérralas en los primeros 25 cm de tierra. Espera alrededor de un mes antes de sembrar o plantar nada en ese bancal.",
       "problems": [
         {
           "name": "Pulgón negro",
@@ -1974,7 +1974,7 @@
       "about": "La facelia es un abono verde rápido, con hojas finas como plumas y flores azules que encantan a las abejas. La siembras para mejorar la tierra y luego la entierras. Cubre el suelo desnudo, retiene los nutrientes que sobran y aporta materia orgánica cuando la entierras. No es pariente de ninguna hortaliza habitual, así que puedes meterla en cualquier momento al rotar los cultivos.",
       "water": "La facelia necesita poca agua y normalmente le basta con la lluvia. Riega solo para que nazca la siembra si la tierra está seca.",
       "feed": "La facelia no necesita abono. Coge los nutrientes que quedan en la tierra y los devuelve cuando la entierras.",
-      "harvest": "Córtala cuando empiece a florecer. Si la dejas para las abejas, córtala un poco después, pero siempre antes de que haga semilla. Pícala y déjala marchitar unos días. Luego entiérrala en la capa de arriba de la tierra y espera de dos a tres semanas antes de sembrar. Si la siembras en otoño, puede pasar el invierno y la entierras cuando llegue la primavera.",
+      "harvest": "Córtala cuando empiece a florecer. Si es para las abejas, deja que florezca, pero córtala antes de que haga semilla. Pícala y déjala marchitar unos días. Luego entiérrala en la capa de arriba de la tierra y espera de dos a tres semanas antes de sembrar. Si la siembras en otoño, puede pasar el invierno y la entierras cuando llegue la primavera.",
       "problems": [
         {
           "name": "Nace por todas partes",

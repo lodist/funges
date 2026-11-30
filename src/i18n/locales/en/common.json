@@ -76,7 +76,8 @@
       "next": "Coming next: {{name}}"
     },
     "live": {
-      "line": "Worth a walk today: {{species}}, in {{areas}} areas across {{area}}",
+      "line_one": "Worth a walk today: {{species}}, in {{areas}} area across {{area}}",
+      "line_other": "Worth a walk today: {{species}}, in {{areas}} areas across {{area}}",
       "europe": "Europe",
       "northAmerica": "North America",
       "australiaNewZealand": "Australia and New Zealand"
