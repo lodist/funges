@@ -12,7 +12,8 @@
     "waitingForConnection": "Esperando conexión..."
   },
   "noSpotsFound": "No se encontraron puntos de recolección cercanos",
-  "spotsFound": "¡Se encontró{{count > 1 ? 'n' : ''}} {{count}} punto{{count > 1 ? 's' : ''}} de recolección cerca!",
+  "spotsFound_one": "¡Se encontró {{count}} punto de recolección cerca!",
+  "spotsFound_other": "¡Se encontraron {{count}} puntos de recolección cerca!",
   "tryMovingMap": "Intenta mover el mapa u obtener tu ubicación",
   "geolocation": {
     "enable": "Activar ubicación",

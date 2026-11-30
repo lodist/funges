@@ -76,7 +76,8 @@
       "next": "Próximamente: {{name}}"
     },
     "live": {
-      "line": "Hoy merece la pena salir: {{species}}, en {{areas}} zonas de {{area}}",
+      "line_one": "Hoy merece la pena salir: {{species}}, en {{areas}} zona de {{area}}",
+      "line_other": "Hoy merece la pena salir: {{species}}, en {{areas}} zonas de {{area}}",
       "europe": "Europa",
       "northAmerica": "Norteamérica",
       "australiaNewZealand": "Australia y Nueva Zelanda"

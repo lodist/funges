@@ -12,7 +12,8 @@
     "waitingForConnection": "Waiting for connection..."
   },
   "noSpotsFound": "No foraging spots found nearby",
-  "spotsFound": "Found {{count}} foraging spot{{count > 1 ? 's' : ''}} nearby!",
+  "spotsFound_one": "Found {{count}} foraging spot nearby!",
+  "spotsFound_other": "Found {{count}} foraging spots nearby!",
   "tryMovingMap": "Try moving the map or getting your location",
   "geolocation": {
     "enable": "Enable location",

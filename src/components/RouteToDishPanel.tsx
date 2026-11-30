@@ -59,7 +59,12 @@ export default function RouteToDishPanel({
   onClose,
   onOpenInGoogleMaps,
 }: RouteToDishPanelProps) {
-  const { t } = useTranslation('recipes');
+  const { t, i18n } = useTranslation('recipes');
+  const km = (n: number) =>
+    n.toLocaleString(i18n.language, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
   const topPlans = plans.slice(0, 5);
   const recipesHref = `${import.meta.env.BASE_URL}recipes`;
   const getSpeciesLabel = (speciesId: string) =>
@@ -116,7 +121,7 @@ export default function RouteToDishPanel({
                   : activeRouteSummary.status === 'straight'
                     ? t('routePanel.routingUnavailable')
                     : t('routePanel.walkingSummary', {
-                        distance: activeRouteSummary.distanceKm.toFixed(1),
+                        distance: km(activeRouteSummary.distanceKm),
                         duration: formatDuration(
                           activeRouteSummary.durationMinutes ?? 0
                         ),
@@ -125,7 +130,7 @@ export default function RouteToDishPanel({
               {activeRouteSummary.drive ? (
                 <p className='text-muted-foreground'>
                   {t('routePanel.drivingSummary', {
-                    distance: activeRouteSummary.drive.distanceKm.toFixed(1),
+                    distance: km(activeRouteSummary.drive.distanceKm),
                     duration: formatDuration(
                       activeRouteSummary.drive.durationMinutes
                     ),
@@ -248,7 +253,7 @@ export default function RouteToDishPanel({
                   {plan.orderedStops.length > 0
                     ? ` · ${t('routePanel.stopsEstimated', {
                         count: plan.orderedStops.length,
-                        distance: plan.estimatedDistanceKm.toFixed(1),
+                        distance: km(plan.estimatedDistanceKm),
                       })}`
                     : null}
                 </p>

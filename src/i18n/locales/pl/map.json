@@ -12,7 +12,10 @@
     "waitingForConnection": "Oczekiwanie na połączenie..."
   },
   "noSpotsFound": "Brak miejsc do zbierania w pobliżu",
-  "spotsFound": "Miejsca do zbierania w pobliżu: {{count}}",
+  "spotsFound_one": "Miejsca do zbierania w pobliżu: {{count}}",
+  "spotsFound_few": "Miejsca do zbierania w pobliżu: {{count}}",
+  "spotsFound_many": "Miejsca do zbierania w pobliżu: {{count}}",
+  "spotsFound_other": "Miejsca do zbierania w pobliżu: {{count}}",
   "tryMovingMap": "Przesuń mapę albo ustal swoją lokalizację",
   "geolocation": {
     "enable": "Włącz lokalizację",

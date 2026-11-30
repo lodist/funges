@@ -308,7 +308,12 @@ export default function FeatureInfoModal({
                     </span>
                   </div>
                   <div className='text-xs text-muted-foreground leading-tight'>
-                    {tCommon('common.score')}: {score.toFixed(1)}/10
+                    {tCommon('common.score')}:{' '}
+                    {score.toLocaleString(i18n.language, {
+                      minimumFractionDigits: 1,
+                      maximumFractionDigits: 1,
+                    })}
+                    /10
                   </div>
                 </div>
               </div>
