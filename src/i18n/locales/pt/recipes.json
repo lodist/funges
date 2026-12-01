@@ -216,9 +216,7 @@
       "cookTime": "15 min",
       "servings": "2–4",
       "tags": ["vegetarian", "sauce", "easy"],
-      "safetyNotes": [
-        "Certifique-se da identificação segura dos cogumelos colhidos."
-      ]
+      "safetyNotes": []
     },
     "chanterelle-herb-tart": {
       "title": "Tarte de cantarelos e ervas",
@@ -275,9 +273,7 @@
       "cookTime": "30 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "medium"],
-      "safetyNotes": [
-        "Certifique-se da identificação segura dos cogumelos colhidos."
-      ]
+      "safetyNotes": []
     },
     "chickweed-sorrel-salad-with-walnut-vinaigrette": {
       "title": "Salada de morugem e azedinha com vinagrete de nozes",
@@ -389,9 +385,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "soup", "medium"],
-      "safetyNotes": [
-        "Certifique-se da identificação segura dos cogumelos colhidos."
-      ]
+      "safetyNotes": []
     },
     "dandelion-flower-syrup": {
       "title": "Xarope de flores de dente-de-leão",
@@ -552,9 +546,7 @@
       "cookTime": "6 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": [
-        "Certifique-se da identificação segura dos cogumelos colhidos."
-      ]
+      "safetyNotes": []
     },
     "masterwort-infused-honey-glaze": {
       "title": "Glacê de mel com raiz de imperatória",
@@ -622,7 +614,7 @@
         "Assar: Transfira para uma assadeira e asse a 180°C por 20 minutos até dourar.",
         "Sirva como acompanhamento para carnes assadas ou como prato vegetariano principal."
       ],
-      "species": ["morel", "chestnut", "garlic", "bread"],
+      "species": ["morel", "chestnut", "garlic"],
       "steps": [
         {
           "step": 1,
@@ -657,9 +649,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "side", "medium"],
-      "safetyNotes": [
-        "Certifique-se da identificação segura dos cogumelos colhidos."
-      ]
+      "safetyNotes": []
     },
     "nettle-potato-frittata": {
       "title": "Fritada de urtiga e batata",
@@ -768,10 +758,7 @@
       "cookTime": "20 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": [
-        "Use luvas ao manusear urtigas frescas.",
-        "Certifique-se da identificação segura dos cogumelos colhidos."
-      ]
+      "safetyNotes": ["Use luvas ao manusear urtigas frescas."]
     },
     "walnut-lingonberry-wild-tapenade": {
       "title": "Tapenade selvagem de nozes e mirtilo-vermelho",

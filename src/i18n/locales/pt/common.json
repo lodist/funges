@@ -76,7 +76,8 @@
       "next": "Em breve: {{name}}"
     },
     "live": {
-      "line": "Hoje vale a saída: {{species}}, em {{areas}} áreas na {{area}}",
+      "line_one": "Hoje vale a saída: {{species}}, em {{areas}} área na {{area}}",
+      "line_other": "Hoje vale a saída: {{species}}, em {{areas}} áreas na {{area}}",
       "europe": "Europa",
       "northAmerica": "América do Norte",
       "australiaNewZealand": "Austrália e Nova Zelândia"

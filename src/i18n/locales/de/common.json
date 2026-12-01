@@ -76,7 +76,8 @@
       "next": "Als Nächstes: {{name}}"
     },
     "live": {
-      "line": "Heute lohnt sich der Weg: {{species}}, in {{areas}} Gebieten in {{area}}",
+      "line_one": "Heute lohnt sich der Weg: {{species}}, in {{areas}} Gebiet in {{area}}",
+      "line_other": "Heute lohnt sich der Weg: {{species}}, in {{areas}} Gebieten in {{area}}",
       "europe": "Europa",
       "northAmerica": "Nordamerika",
       "australiaNewZealand": "Australien und Neuseeland"

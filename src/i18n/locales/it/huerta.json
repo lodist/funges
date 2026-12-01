@@ -969,7 +969,7 @@
       "water": "Alle cipolle bastano annaffiature normali. Annaffiale nei lunghi periodi secchi, soprattutto finché le piante sono giovani. Smetti quando i bulbi si sono ingrossati, a metà estate. Se annaffi tardi, le cipolle si conservano meno a lungo.",
       "feed": "Alle cipolle basta una concimazione normale. Di solito è sufficiente il compost interrato prima di piantare. Se il terreno è povero, a fine inverno dai ai bulbilli piantati in autunno un concime ricco di azoto.",
       "harvest": "Quando le foglie ingialliscono e si piegano, tira su le cipolle prima che le foglie secchino del tutto. Per i bulbilli d'autunno succede tra giugno e luglio, per quelli di primavera tra luglio e ottobre. Lascia asciugare le cipolle al sole per circa due settimane.",
-      "keeps": "Conserva le cipolle secche in reti o cassette a listelli, in un posto fresco, asciutto, arieggiato e luminoso. Al buio cominciano a germogliare. Quelle piantate in autunno durano fino all'inizio dell'inverno, quelle di primavera fino alla primavera dopo.",
+      "keeps": "Conserva le cipolle secche in reti o cassette a listelli, in un posto fresco, asciutto e arieggiato. Quelle piantate in autunno durano fino all'inizio dell'inverno, quelle di primavera fino alla primavera dopo.",
       "problems": [
         {
           "name": "Salita a seme",
@@ -991,7 +991,7 @@
       "water": "Alle cipolle bastano annaffiature normali. Tieni umide le piantine. Più avanti annaffia solo nei lunghi periodi secchi. Smetti quando i bulbi si sono ingrossati, a metà estate, così si conservano più a lungo.",
       "feed": "Alle cipolle basta una concimazione normale. Di solito è sufficiente il compost interrato prima della semina. Se dai altro azoto verso la fine, i bulbi vengono molli e si conservano male.",
       "harvest": "Tra luglio e ottobre le foglie ingialliscono e si piegano. A quel punto tira su le cipolle, prima che le foglie secchino del tutto. Lasciale asciugare al sole per circa due settimane.",
-      "keeps": "Le cipolle da seme durano fino alla primavera dopo. Conservale in reti o cassette a listelli, in un posto fresco, asciutto, arieggiato e luminoso. Al buio germogliano.",
+      "keeps": "Le cipolle da seme durano fino alla primavera dopo. Conservale in reti o cassette a listelli, in un posto fresco, asciutto e arieggiato.",
       "problems": [
         {
           "name": "Peronospora",
@@ -1123,7 +1123,7 @@
       "problems": [
         {
           "name": "Marciume del colletto",
-          "fix": "Il colletto diventa molle e marrone e le gemme muoiono, di solito d'inverno nel terreno zuppo. Taglia subito le parti marce. Se è marcio tutto il colletto, ripianta dei pezzi sani in un terreno nuovo che drena bene."
+          "fix": "Il colletto diventa molle e marrone e le gemme muoiono, di solito d'inverno nel terreno zuppo. Taglia subito le parti marce. Se è colpita gran parte del colletto, ripianta i pezzi sani in un terreno nuovo che drena bene. Se è marcito tutto, buttalo e ricomincia altrove con una pianta nuova."
         },
         {
           "name": "Steli fiorali",
@@ -1920,10 +1920,10 @@
       "source": "Cura della lavanda: RHS. pH: UC IPM (University of California) e UMass Extension."
     },
     "field_beans": {
-      "about": "Il favino è un sovescio invernale, cioè una coltura che semini per poi interrarla. Seminato in autunno, copre il terreno nudo per tutto l'inverno. Le sue radici smuovono i terreni pesanti. Come tutti i legumi, arricchisce il terreno di azoto. In primavera interralo, prima della coltura successiva.",
-      "water": "Il favino vuole pochissima acqua. Bastano le piogge d'autunno e d'inverno, quindi annaffia solo se il terreno è secco quando semini.",
+      "about": "Il favino è un sovescio, cioè una coltura che semini per poi interrarla. Seminato in autunno, copre il terreno nudo per tutto l'inverno. Dove l'inverno è troppo rigido, seminalo invece in primavera. Le sue radici smuovono i terreni pesanti. Come tutti i legumi, arricchisce il terreno di azoto. Interralo prima della coltura successiva.",
+      "water": "Il favino vuole pochissima acqua. Di solito bastano le piogge, quindi annaffia solo se il terreno è secco quando semini.",
       "feed": "Non ha bisogno di nessun concime. L'azoto se lo produce da solo e poi resta nel terreno per la coltura successiva.",
-      "harvest": "In primavera, in qualsiasi momento fino alla fioritura, taglia le piante. Sminuzzale e lasciale appassire. Poi interrale nei primi 25 cm di terreno. Prima di seminare o trapiantare qualcosa in quell'aiuola, aspetta circa un mese.",
+      "harvest": "Taglia le piante in qualsiasi momento fino alla fioritura. Sminuzzale e lasciale appassire. Poi interrale nei primi 25 cm di terreno. Prima di seminare o trapiantare qualcosa in quell'aiuola, aspetta circa un mese.",
       "problems": [
         {
           "name": "Afidi neri",
@@ -1974,7 +1974,7 @@
       "about": "La facelia è un sovescio che cresce in fretta, con foglie piumose e fiori azzurri che le api adorano. La semini per il terreno e poi la interri. Copre il terreno nudo, trattiene i nutrienti rimasti e porta sostanza organica quando la interri. Non è parente di nessuno degli ortaggi comuni, quindi nella rotazione sta bene ovunque.",
       "water": "La facelia vuole poca acqua e di solito basta la pioggia. Annaffia solo per far nascere la semina, se il terreno è secco.",
       "feed": "Non ha bisogno di concime. Assorbe i nutrienti rimasti nel terreno e li restituisce quando la interri.",
-      "harvest": "Tagliala quando comincia a fiorire. Se la lasci per le api, tagliala poco dopo, ma sempre prima che faccia i semi. Sminuzzala e lasciala appassire per qualche giorno. Poi interrala nello strato superficiale del terreno e aspetta due o tre settimane prima di seminare. Se l'hai seminata in autunno, può restare tutto l'inverno ed essere interrata all'arrivo della primavera.",
+      "harvest": "Tagliala quando comincia a fiorire. Se è per le api, lasciala fiorire, ma tagliala prima che faccia i semi. Sminuzzala e lasciala appassire per qualche giorno. Poi interrala nello strato superficiale del terreno e aspetta due o tre settimane prima di seminare. Se l'hai seminata in autunno, può restare tutto l'inverno ed essere interrata all'arrivo della primavera.",
       "problems": [
         {
           "name": "Piantine dappertutto",

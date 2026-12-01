@@ -969,7 +969,7 @@
       "water": "Les oignons demandent un arrosage normal. Arrosez-les pendant les longues périodes sèches, surtout quand les plants sont jeunes. Arrêtez dès que les bulbes ont grossi, au milieu de l'été. Si vous arrosez tard, les oignons se gardent moins longtemps.",
       "feed": "Les oignons sont moyennement gourmands. Du compost incorporé avant la plantation suffit en général. En sol pauvre, donnez un engrais riche en azote à la fin de l'hiver aux bulbilles plantées en automne.",
       "harvest": "Quand les feuilles jaunissent et se couchent, arrachez les bulbes avant que les feuilles soient complètement sèches. C'est de juin à juillet pour les bulbilles d'automne, et de juillet à octobre pour celles de printemps. Faites-les sécher au soleil pendant environ deux semaines.",
-      "keeps": "Rangez les oignons secs en filets ou en cagettes, dans un endroit frais, sec, aéré et clair. Dans le noir, ils se mettent à germer. Ceux plantés en automne se gardent jusqu'au début de l'hiver, ceux de printemps jusqu'au printemps suivant.",
+      "keeps": "Rangez les oignons secs en filets ou en cagettes, dans un endroit frais, sec et aéré. Ceux plantés en automne se gardent jusqu'au début de l'hiver, ceux de printemps jusqu'au printemps suivant.",
       "problems": [
         {
           "name": "Montée en graines",
@@ -991,7 +991,7 @@
       "water": "Les oignons demandent un arrosage normal. Gardez les semis humides. Plus tard, arrosez seulement pendant les longues périodes sèches. Arrêtez dès que les bulbes ont grossi, au milieu de l'été, pour qu'ils se gardent plus longtemps.",
       "feed": "Les oignons sont moyennement gourmands. Du compost incorporé avant le semis suffit en général. Un apport d'azote tardif donne des bulbes mous qui se gardent mal.",
       "harvest": "De juillet à octobre, les feuilles jaunissent et se couchent. Arrachez alors les bulbes, avant que les feuilles soient complètement sèches. Faites-les sécher au soleil pendant environ deux semaines.",
-      "keeps": "Les oignons de semis se gardent jusqu'au printemps suivant. Rangez-les en filets ou en cagettes dans un endroit frais, sec, aéré et clair. Dans le noir, ils germent.",
+      "keeps": "Les oignons de semis se gardent jusqu'au printemps suivant. Rangez-les en filets ou en cagettes dans un endroit frais, sec et aéré.",
       "problems": [
         {
           "name": "Mildiou",
@@ -1123,7 +1123,7 @@
       "problems": [
         {
           "name": "Pourriture de la souche",
-          "fix": "La souche devient molle et brune et les bourgeons meurent, en général dans une terre détrempée en hiver. Coupez tout de suite les parties pourries. Si toute la souche est touchée, replantez des morceaux sains dans une terre neuve et bien drainée."
+          "fix": "La souche devient molle et brune et les bourgeons meurent, en général dans une terre détrempée en hiver. Coupez tout de suite les parties pourries. Si une grande partie de la souche est touchée, replantez les morceaux sains dans une terre neuve et bien drainée. Si toute la souche a pourri, jetez-la et recommencez ailleurs avec un nouveau plant."
         },
         {
           "name": "Hampes florales",
@@ -1920,10 +1920,10 @@
       "source": "Culture de la lavande : RHS. pH : UC IPM (université de Californie) et UMass Extension."
     },
     "field_beans": {
-      "about": "La féverole est un engrais vert d'hiver, c'est-à-dire une culture qu'on sème pour l'enfouir ensuite dans le sol. Semée à l'automne, elle couvre la terre nue tout l'hiver. Ses racines ameublissent les terres lourdes et, comme toutes les légumineuses, elle apporte de l'azote. Enfouissez-la au printemps, avant la culture suivante.",
-      "water": "La féverole n'a presque pas besoin d'eau. La pluie d'automne et d'hiver suffit, alors n'arrosez que si la terre est sèche au moment du semis.",
+      "about": "La féverole est un engrais vert, c'est-à-dire une culture qu'on sème pour l'enfouir ensuite dans le sol. Semée à l'automne, elle couvre la terre nue tout l'hiver. Là où l'hiver est trop froid pour elle, semez-la plutôt au printemps. Ses racines ameublissent les terres lourdes et, comme toutes les légumineuses, elle apporte de l'azote. Enfouissez-la avant la culture suivante.",
+      "water": "La féverole n'a presque pas besoin d'eau. La pluie suffit en général, alors n'arrosez que si la terre est sèche au moment du semis.",
       "feed": "La féverole n'a besoin d'aucun engrais. Elle fabrique son propre azote, qui reste dans le sol pour la culture suivante.",
-      "harvest": "Au printemps, à n'importe quel moment jusqu'à la floraison, coupez les plants. Hachez-les et laissez-les faner, puis enfouissez-les sur 25 cm de profondeur. Attendez environ un mois avant de semer ou de planter quoi que ce soit dans cette planche.",
+      "harvest": "Coupez les plants à n'importe quel moment jusqu'à la floraison. Hachez-les et laissez-les faner, puis enfouissez-les sur 25 cm de profondeur. Attendez environ un mois avant de semer ou de planter quoi que ce soit dans cette planche.",
       "problems": [
         {
           "name": "Puceron noir",
@@ -1974,7 +1974,7 @@
       "about": "La phacélie est un engrais vert rapide, au feuillage plumeux et aux fleurs bleues que les abeilles adorent. On la cultive pour le sol, et on l'enfouit ensuite. Elle couvre la terre nue, retient les éléments nutritifs qui restent et apporte de la matière organique une fois enfouie. Elle n'est parente d'aucun légume courant, alors elle trouve sa place partout dans la rotation des cultures.",
       "water": "La phacélie a besoin de peu d'eau, et la pluie suffit en général. N'arrosez que pour faire lever un semis en terre sèche.",
       "feed": "La phacélie n'a besoin d'aucun engrais. Elle récupère les éléments nutritifs restés dans le sol et les rend quand vous l'enfouissez.",
-      "harvest": "Coupez-la quand elle commence à fleurir. Si vous la laissez pour les abeilles, coupez-la juste après, mais toujours avant qu'elle fasse ses graines. Hachez-la et laissez-la faner quelques jours. Ensuite, enfouissez-la dans le haut du sol et attendez deux à trois semaines avant de semer. Un semis d'automne peut passer l'hiver et être enfoui à l'arrivée du printemps.",
+      "harvest": "Coupez-la quand elle commence à fleurir. Si c'est pour les abeilles, laissez-la fleurir, mais coupez-la avant qu'elle fasse ses graines. Hachez-la et laissez-la faner quelques jours. Ensuite, enfouissez-la dans le haut du sol et attendez deux à trois semaines avant de semer. Un semis d'automne peut passer l'hiver et être enfoui à l'arrivée du printemps.",
       "problems": [
         {
           "name": "Phacélie qui se ressème",

@@ -216,9 +216,7 @@
       "cookTime": "15 min",
       "servings": "2–4",
       "tags": ["vegetarian", "sauce", "easy"],
-      "safetyNotes": [
-        "Assurez-vous d'une identification sûre des champignons cueillis."
-      ]
+      "safetyNotes": []
     },
     "chanterelle-herb-tart": {
       "title": "Tarte aux girolles et herbes",
@@ -275,9 +273,7 @@
       "cookTime": "30 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "medium"],
-      "safetyNotes": [
-        "Assurez-vous d'une identification sûre des champignons cueillis."
-      ]
+      "safetyNotes": []
     },
     "chickweed-sorrel-salad-with-walnut-vinaigrette": {
       "title": "Salade de mouron et oseille, vinaigrette aux noix",
@@ -389,9 +385,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "soup", "medium"],
-      "safetyNotes": [
-        "Assurez-vous d'une identification sûre des champignons cueillis."
-      ]
+      "safetyNotes": []
     },
     "dandelion-flower-syrup": {
       "title": "Sirop de fleurs de pissenlit",
@@ -554,9 +548,7 @@
       "cookTime": "6 min",
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
-      "safetyNotes": [
-        "Assurez-vous d'une identification sûre des champignons cueillis."
-      ]
+      "safetyNotes": []
     },
     "masterwort-infused-honey-glaze": {
       "title": "Glaçage au miel et racine d'impératoire",
@@ -624,7 +616,7 @@
         "Cuire au four : Transférer dans un plat et cuire à 180°C pendant 20 min jusqu'à doré.",
         "Servir en accompagnement de viandes rôties ou comme plat végétarien principal."
       ],
-      "species": ["morel", "chestnut", "garlic", "bread"],
+      "species": ["morel", "chestnut", "garlic"],
       "steps": [
         {
           "step": 1,
@@ -659,9 +651,7 @@
       "cookTime": "25 min",
       "servings": "2–4",
       "tags": ["vegetarian", "side", "medium"],
-      "safetyNotes": [
-        "Assurez-vous d'une identification sûre des champignons cueillis."
-      ]
+      "safetyNotes": []
     },
     "nettle-potato-frittata": {
       "title": "Omelette d'orties et pommes de terre",
@@ -773,8 +763,7 @@
       "servings": "2–4",
       "tags": ["vegetarian", "main", "easy"],
       "safetyNotes": [
-        "Utiliser des gants lors de la manipulation des orties fraîches.",
-        "Assurez-vous d'une identification sûre des champignons cueillis."
+        "Utiliser des gants lors de la manipulation des orties fraîches."
       ]
     },
     "walnut-lingonberry-wild-tapenade": {

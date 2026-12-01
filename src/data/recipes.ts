@@ -23,7 +23,6 @@ export interface Recipe {
   cookTime: string;
   servings: string;
   tags: string[];
-  safetyNotes: string[];
   image: string | null; // Add image field back
 }
 
@@ -149,9 +148,15 @@ export const useRecipesData = (): Recipe[] => {
           steps: t(`${recipeId}.steps`, {
             returnObjects: true,
           }) as RecipeStep[],
-          warnings: t(`${recipeId}.warnings`, {
-            returnObjects: true,
-          }) as string[],
+          // The recipe's own safety notes first, then the general warning.
+          warnings: [
+            ...(t(`${recipeId}.safetyNotes`, {
+              returnObjects: true,
+            }) as string[]),
+            ...(t(`${recipeId}.warnings`, {
+              returnObjects: true,
+            }) as string[]),
+          ],
           species,
           difficulty: validDifficulty,
           prepTime: t(`${recipeId}.prepTime`) || '30 min',
@@ -160,10 +165,6 @@ export const useRecipesData = (): Recipe[] => {
           tags:
             (t(`${recipeId}.tags`, { returnObjects: true }) as string[]) ||
             defaultTags,
-          safetyNotes:
-            (t(`${recipeId}.safetyNotes`, {
-              returnObjects: true,
-            }) as string[]) || [],
           image: getRecipeImage(recipeId),
         };
 

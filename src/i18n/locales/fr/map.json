@@ -12,7 +12,8 @@
     "waitingForConnection": "En attente de connexion..."
   },
   "noSpotsFound": "Aucun site de cueillette trouvé à proximité",
-  "spotsFound": "{{count}} site{{count > 1 ? 's' : ''}} de cueillette trouvé{{count > 1 ? 's' : ''}} à proximité !",
+  "spotsFound_one": "{{count}} site de cueillette trouvé à proximité !",
+  "spotsFound_other": "{{count}} sites de cueillette trouvés à proximité !",
   "tryMovingMap": "Essayez de déplacer la carte ou d'obtenir votre position",
   "geolocation": {
     "enable": "Activer la localisation",

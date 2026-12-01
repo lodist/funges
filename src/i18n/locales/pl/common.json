@@ -76,7 +76,10 @@
       "next": "Wkrótce: {{name}}"
     },
     "live": {
-      "line": "{{area}}: dziś warto wyjść – {{species}} w {{areas}} obszarach",
+      "line_one": "{{area}}: dziś warto wyjść – {{species}} w {{areas}} obszarze",
+      "line_few": "{{area}}: dziś warto wyjść – {{species}} w {{areas}} obszarach",
+      "line_many": "{{area}}: dziś warto wyjść – {{species}} w {{areas}} obszarach",
+      "line_other": "{{area}}: dziś warto wyjść – {{species}} w {{areas}} obszarach",
       "europe": "Europa",
       "northAmerica": "Ameryka Północna",
       "australiaNewZealand": "Australia i Nowa Zelandia"

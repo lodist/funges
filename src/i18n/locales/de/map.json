@@ -12,7 +12,8 @@
     "waitingForConnection": "Warte auf Verbindung..."
   },
   "noSpotsFound": "Keine Sammelstellen in der Nähe gefunden",
-  "spotsFound": "{{count}} Sammelstelle{{count > 1 ? 'n' : ''}} in der Nähe gefunden!",
+  "spotsFound_one": "{{count}} Sammelstelle in der Nähe gefunden!",
+  "spotsFound_other": "{{count}} Sammelstellen in der Nähe gefunden!",
   "tryMovingMap": "Bewege die Karte oder ermittle deinen Standort",
   "geolocation": {
     "enable": "Standort aktivieren",
