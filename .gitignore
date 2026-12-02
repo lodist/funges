@@ -47,9 +47,6 @@ tests/subset_master_*.parquet
 # forecast-vs-actual longitudinal snapshot (generated)
 tests/forecast_vs_actual_snapshot.jsonl
 
-# Brainstorming session scratch (mockups/state, not project artifacts)
-.superpowers/
-
 # BioCLIP spike cache (downloaded photos + embeddings)
 spike_cache/
 
@@ -71,20 +68,22 @@ backend/generated/*
 test-results/
 playwright-report/
 
-# ~/.gitignore (global excludesFile) blanket-ignores CONTEXT.md and docs/*
-# for other projects' scratch/Claude-generated files. Findings (QA reports,
-# calibration notes, specs and plans) live in the private lodist/funges-lab repo,
-# so docs/* stays ignored; the docs that are tracked (adr, agents) were force-added.
+# Findings (QA reports, calibration notes, specs and plans) live in the private
+# lodist/funges-lab repo, so docs/* stays ignored; the docs that are tracked
+# (adr, offline-maps) were force-added.
 CONTEXT.md
 docs/*
-.claude/
-!.claude/skills/
-!.claude/skills/**
-.agents/
-!.agents/skills/
-!.agents/skills/**
 
+# Local editor and tool folders
+.agents/
+.claude/
+.codex/
+.cursor/
+.impeccable/
 .serena/
+.superpowers/
+AGENTS.md
+CLAUDE.md
 
 
 # Private: lives on R2 (scores/), CI fetches it with backend/r2.py

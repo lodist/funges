@@ -186,7 +186,7 @@ export const PROBLEM_PHOTOS: Record<string, ProblemPhoto> = {
     source:
       'https://commons.wikimedia.org/wiki/File:Kohlrabi_Kohlfliegen-Maden_im_Strunk--Josef_Schlaghecken.jpg',
   },
-  // No free photo of the damage exists: generated (Codex), checked against
+  // No free photo of the damage exists: generated image, checked against
   // the descriptions of carrot fly tunnels.
   carrot_fly: { file: 'carrot-fly' },
   onion_fly: {
@@ -228,7 +228,7 @@ export const PROBLEM_PHOTOS: Record<string, ProblemPhoto> = {
     ...inat('Daniel Ghyselinck', 601051606, 'CC BY'),
   },
   // The free photos show only the adult fly, never the grub in the bulb:
-  // generated (Codex).
+  // generated image.
   bulb_fly: { file: 'bulb-fly' },
   white_rot: { file: 'white-rot', ...inat('nebrooks', 624664192, 'CC BY') },
   grey_mould: {
@@ -267,7 +267,7 @@ export const PROBLEM_PHOTOS: Record<string, ProblemPhoto> = {
     file: 'zinnia-leaf-spots',
     ...inat('Julie Travaglini', 550584600, 'CC BY'),
   },
-  // No free photo of these exists: generated (Codex).
+  // No free photo of these exists: generated image.
   chocolate_spot: { file: 'chocolate-spot' },
   canker: { file: 'canker' },
   crown_rot: { file: 'crown-rot' },
