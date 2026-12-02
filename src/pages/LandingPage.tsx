@@ -57,8 +57,7 @@ const STEPS = [
 /* Colour blocks, one message each, hard edges and no fades: the forest-green
  * hero with tonight's live line and three choices, the forecast on sand under
  * the photograph that hangs into it, the walk from forest to table on bright
- * green, and a green close. Imagery lives in public/landing; its provenance
- * is in .impeccable/surfaces/src-pages-landingpage-tsx.md.
+ * green, and a green close. Imagery lives in public/landing.
  */
 export default function LandingPage() {
   const { t } = useTranslation('common');

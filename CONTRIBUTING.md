@@ -1,6 +1,6 @@
-# AGENTS
+# Contributing
 
-This repository is a modern React 19 + Vite rewrite of the original Fung.es foraging app. Use this file as a reference when working in the repo.
+This repository is a modern React 19 + Vite rewrite of the original Fung.es foraging app. Read this before you change anything.
 
 ## Tech Stack
 
@@ -125,17 +125,3 @@ the system Python with LightGBM, not `backend/.venv`.
 - Per-primitive bar: a `Default` story, one story per meaningful variant, size
   or state, `argTypes` with descriptions, `tags: ['autodocs']`, and one matrix
   story rendering every variant together.
-
-## Agent skills
-
-### Issue tracker
-
-Issues and specs live as GitHub issues in `lodist/funges`, using the `gh` CLI. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default five canonical labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context layout — `CONTEXT.md` + `docs/adr/` at the repo root (neither exists yet; created lazily by `/domain-modeling`). See `docs/agents/domain.md`.
