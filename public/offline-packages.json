@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T02:45:43.250842Z",
+  "generatedAt": "2026-12-03T05:18:53.883566Z",
   "packages": [
     {
       "id": "eu",
@@ -15,8 +15,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "9b10e548606d",
-      "updatedAt": "2026-12-02T03:17:17Z",
+      "version": "a84f1fa224fb",
+      "updatedAt": "2026-12-03T03:58:37Z",
       "published": true,
       "resources": [
         {
@@ -31,18 +31,18 @@
         {
           "id": "ne-forecast",
           "kind": "forecast",
-          "version": "f65040a7153e3b676ae18ce607cc3546",
+          "version": "378ae36af518e3bb7107f7f4a43da080",
           "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
-          "sizeBytes": 7995507,
-          "etag": "f65040a7153e3b676ae18ce607cc3546"
+          "sizeBytes": 8012684,
+          "etag": "378ae36af518e3bb7107f7f4a43da080"
         },
         {
           "id": "se-forecast",
           "kind": "forecast",
-          "version": "fb6d2be32e18e21cdfe79ae8665d2364",
+          "version": "f8886dc98a296f4ce4556e90909b13ea",
           "sourceUrl": "https://data.fung.es/EU/SE/se_forecast.pmtiles",
-          "sizeBytes": 11988765,
-          "etag": "fb6d2be32e18e21cdfe79ae8665d2364"
+          "sizeBytes": 11692716,
+          "etag": "f8886dc98a296f4ce4556e90909b13ea"
         }
       ]
     },
@@ -59,8 +59,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "b2d4364e22d7",
-      "updatedAt": "2026-12-02T04:27:32Z",
+      "version": "daaa71cfd275",
+      "updatedAt": "2026-12-03T04:56:32Z",
       "published": true,
       "resources": [
         {
@@ -75,10 +75,10 @@
         {
           "id": "use-forecast",
           "kind": "forecast",
-          "version": "8a0805c000099ddb1ac535fbaaee4c3b",
+          "version": "880e7e3c52356135f8463a2ddeb0598d",
           "sourceUrl": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
-          "sizeBytes": 6666579,
-          "etag": "8a0805c000099ddb1ac535fbaaee4c3b"
+          "sizeBytes": 6631909,
+          "etag": "880e7e3c52356135f8463a2ddeb0598d"
         },
         {
           "id": "usw-forecast",
