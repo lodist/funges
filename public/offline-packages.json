@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T05:18:53.883566Z",
+  "generatedAt": "2026-12-04T02:17:08.971759Z",
   "packages": [
     {
       "id": "eu",
@@ -59,8 +59,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "daaa71cfd275",
-      "updatedAt": "2026-12-03T04:56:32Z",
+      "version": "c7f53328bb2e",
+      "updatedAt": "2026-12-03T05:54:45Z",
       "published": true,
       "resources": [
         {
@@ -83,10 +83,10 @@
         {
           "id": "usw-forecast",
           "kind": "forecast",
-          "version": "d65b3b396967682fee732d9b3ec94c0c",
+          "version": "540100c18ccf673cf9e832f7ae90f5ca",
           "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
-          "sizeBytes": 7362627,
-          "etag": "d65b3b396967682fee732d9b3ec94c0c"
+          "sizeBytes": 7306188,
+          "etag": "540100c18ccf673cf9e832f7ae90f5ca"
         }
       ]
     }
