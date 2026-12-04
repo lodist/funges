@@ -39,6 +39,7 @@ import {
   MapPinned,
   Sprout,
 } from '@/lib/icons';
+import { speciesPage } from '@/lib/seo-pages';
 import { cn, getSpeciesImage } from '@/lib/utils';
 import {
   BAND_OUTLINE_CLASS as BAND_OUTLINE,
@@ -589,7 +590,7 @@ function PickActions({
   tone: Tone;
   className?: string;
 }) {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
   return (
     <div className={cn('flex flex-wrap gap-3', className)}>
       <Button asChild>
@@ -603,7 +604,7 @@ function PickActions({
         variant='outline'
         className={tone === 'band' ? BAND_OUTLINE : undefined}
       >
-        <Link to='/species/$id' params={{ id: pick.speciesId }}>
+        <Link to={speciesPage(pick.speciesId, i18n.language)}>
           {t('worthForagingNow.reviewSpecies')}
         </Link>
       </Button>

@@ -98,9 +98,17 @@ describe("Huerta's renamed pages", () => {
     expect(renamedPath('/de/huerta/crops/broad_beans')).toBe(
       '/de/huerta/pflanzen/dicke-bohnen/'
     );
+    // A species' page under its id: its language's words.
+    expect(renamedPath('/species/mushroom/')).toBe('/species/porcini/');
+    expect(renamedPath('/de/species/truffle_b')).toBe(
+      '/de/arten/schwarzer-trueffel/'
+    );
     for (const path of [
       '/huerta/crops/broad-beans',
       '/de/huerta/pflanzen/dicke-bohnen/',
+      '/species/porcini',
+      '/species/morel/',
+      '/de/arten/steinpilz/',
     ])
       expect(renamedPath(path)).toBe(path);
     for (const path of [

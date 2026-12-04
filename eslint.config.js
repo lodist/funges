@@ -19,7 +19,7 @@ export default tseslint.config(
       'storybook-static', // build artifact; linting it fails on vendored bundles
       'node_modules',
       'src/prototypes', // throwaway prototype code — see mattpocock-skills:prototype
-      '.claude', // local agent worktrees/state, not part of the repo
+      '.claude', // local tool state, not part of the repo
     ],
   },
   {

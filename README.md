@@ -90,7 +90,7 @@ backend/           the forecasting engine (proprietary, see below)
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) first. It covers code style, how to write a
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It covers code style, how to write a
 story, image size limits and the checks to run before a PR. In short:
 
 - Storybook is the design-system documentation. Look there before building a
