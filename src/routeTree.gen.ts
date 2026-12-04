@@ -39,8 +39,8 @@ import { Route as HuertaPlantingCalendarRouteImport } from './routes/huerta_.pla
 import { Route as HuertaSettingsRouteImport } from './routes/huerta_.settings'
 import { Route as HuertaSigninRouteImport } from './routes/huerta_.signin'
 import { Route as SpeciesIdRouteImport } from './routes/species_.$id'
+import { Route as LangFolderWordRouteImport } from './routes/$lang_.$folder_.$word'
 import { Route as LangHuertaPageRouteImport } from './routes/$lang_.huerta_.$page'
-import { Route as LangSpeciesIdRouteImport } from './routes/$lang_.species_.$id'
 import { Route as DataSeasonsIndexRouteImport } from './routes/data_.seasons.index'
 import { Route as HuertaCropsIdRouteImport } from './routes/huerta_.crops_.$id'
 import { Route as LangHuertaPageIdRouteImport } from './routes/$lang_.huerta_.$page_.$id'
@@ -196,14 +196,14 @@ const SpeciesIdRoute = SpeciesIdRouteImport.update({
   path: '/species/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangFolderWordRoute = LangFolderWordRouteImport.update({
+  id: '/$lang_/$folder_/$word',
+  path: '/$lang/$folder/$word',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LangHuertaPageRoute = LangHuertaPageRouteImport.update({
   id: '/$lang_/huerta_/$page',
   path: '/$lang/huerta/$page',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangSpeciesIdRoute = LangSpeciesIdRouteImport.update({
-  id: '/$lang_/species_/$id',
-  path: '/$lang/species/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataSeasonsIndexRoute = DataSeasonsIndexRouteImport.update({
@@ -258,8 +258,8 @@ export interface FileRoutesByFullPath {
   '/huerta/settings': typeof HuertaSettingsRoute
   '/huerta/signin': typeof HuertaSigninRoute
   '/species/$id': typeof SpeciesIdRoute
+  '/$lang/$folder/$word': typeof LangFolderWordRoute
   '/$lang/huerta/$page': typeof LangHuertaPageRoute
-  '/$lang/species/$id': typeof LangSpeciesIdRoute
   '/huerta/crops/$id': typeof HuertaCropsIdRoute
   '/data/seasons/': typeof DataSeasonsIndexRoute
   '/$lang/huerta/$page/$id': typeof LangHuertaPageIdRoute
@@ -296,8 +296,8 @@ export interface FileRoutesByTo {
   '/huerta/settings': typeof HuertaSettingsRoute
   '/huerta/signin': typeof HuertaSigninRoute
   '/species/$id': typeof SpeciesIdRoute
+  '/$lang/$folder/$word': typeof LangFolderWordRoute
   '/$lang/huerta/$page': typeof LangHuertaPageRoute
-  '/$lang/species/$id': typeof LangSpeciesIdRoute
   '/huerta/crops/$id': typeof HuertaCropsIdRoute
   '/data/seasons': typeof DataSeasonsIndexRoute
   '/$lang/huerta/$page/$id': typeof LangHuertaPageIdRoute
@@ -335,8 +335,8 @@ export interface FileRoutesById {
   '/huerta_/settings': typeof HuertaSettingsRoute
   '/huerta_/signin': typeof HuertaSigninRoute
   '/species_/$id': typeof SpeciesIdRoute
+  '/$lang_/$folder_/$word': typeof LangFolderWordRoute
   '/$lang_/huerta_/$page': typeof LangHuertaPageRoute
-  '/$lang_/species_/$id': typeof LangSpeciesIdRoute
   '/huerta_/crops_/$id': typeof HuertaCropsIdRoute
   '/data_/seasons/': typeof DataSeasonsIndexRoute
   '/$lang_/huerta_/$page_/$id': typeof LangHuertaPageIdRoute
@@ -375,8 +375,8 @@ export interface FileRouteTypes {
     | '/huerta/settings'
     | '/huerta/signin'
     | '/species/$id'
+    | '/$lang/$folder/$word'
     | '/$lang/huerta/$page'
-    | '/$lang/species/$id'
     | '/huerta/crops/$id'
     | '/data/seasons/'
     | '/$lang/huerta/$page/$id'
@@ -413,8 +413,8 @@ export interface FileRouteTypes {
     | '/huerta/settings'
     | '/huerta/signin'
     | '/species/$id'
+    | '/$lang/$folder/$word'
     | '/$lang/huerta/$page'
-    | '/$lang/species/$id'
     | '/huerta/crops/$id'
     | '/data/seasons'
     | '/$lang/huerta/$page/$id'
@@ -451,8 +451,8 @@ export interface FileRouteTypes {
     | '/huerta_/settings'
     | '/huerta_/signin'
     | '/species_/$id'
+    | '/$lang_/$folder_/$word'
     | '/$lang_/huerta_/$page'
-    | '/$lang_/species_/$id'
     | '/huerta_/crops_/$id'
     | '/data_/seasons/'
     | '/$lang_/huerta_/$page_/$id'
@@ -490,8 +490,8 @@ export interface RootRouteChildren {
   HuertaSettingsRoute: typeof HuertaSettingsRoute
   HuertaSigninRoute: typeof HuertaSigninRoute
   SpeciesIdRoute: typeof SpeciesIdRoute
+  LangFolderWordRoute: typeof LangFolderWordRoute
   LangHuertaPageRoute: typeof LangHuertaPageRoute
-  LangSpeciesIdRoute: typeof LangSpeciesIdRoute
   HuertaCropsIdRoute: typeof HuertaCropsIdRoute
   DataSeasonsIndexRoute: typeof DataSeasonsIndexRoute
   LangHuertaPageIdRoute: typeof LangHuertaPageIdRoute
@@ -710,18 +710,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpeciesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang_/$folder_/$word': {
+      id: '/$lang_/$folder_/$word'
+      path: '/$lang/$folder/$word'
+      fullPath: '/$lang/$folder/$word'
+      preLoaderRoute: typeof LangFolderWordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang_/huerta_/$page': {
       id: '/$lang_/huerta_/$page'
       path: '/$lang/huerta/$page'
       fullPath: '/$lang/huerta/$page'
       preLoaderRoute: typeof LangHuertaPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$lang_/species_/$id': {
-      id: '/$lang_/species_/$id'
-      path: '/$lang/species/$id'
-      fullPath: '/$lang/species/$id'
-      preLoaderRoute: typeof LangSpeciesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/data_/seasons/': {
@@ -786,8 +786,8 @@ const rootRouteChildren: RootRouteChildren = {
   HuertaSettingsRoute: HuertaSettingsRoute,
   HuertaSigninRoute: HuertaSigninRoute,
   SpeciesIdRoute: SpeciesIdRoute,
+  LangFolderWordRoute: LangFolderWordRoute,
   LangHuertaPageRoute: LangHuertaPageRoute,
-  LangSpeciesIdRoute: LangSpeciesIdRoute,
   HuertaCropsIdRoute: HuertaCropsIdRoute,
   DataSeasonsIndexRoute: DataSeasonsIndexRoute,
   LangHuertaPageIdRoute: LangHuertaPageIdRoute,

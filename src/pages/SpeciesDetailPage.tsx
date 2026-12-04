@@ -1,4 +1,4 @@
-import { Link, useParams } from '@tanstack/react-router';
+import { Link, useLocation } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { PageLinks } from '@/components/PageLinks';
 import SEO from '@/components/SEO';
@@ -6,12 +6,17 @@ import { SpeciesBody } from '@/components/SpeciesSheet';
 import { useRecipesData } from '@/data/recipes';
 import { useSpeciesData } from '@/data/species';
 import { ArrowLeft } from '@/lib/icons';
-import { alternates, localizedPath, pathLanguage } from '@/lib/seo-pages';
+import {
+  alternates,
+  localizedPath,
+  pathLanguage,
+  speciesOfPath,
+} from '@/lib/seo-pages';
 
-/** One species on a page of its own (/species/$id, /de/species/$id): what its
- *  sheet shows, for links and search. */
+/** One species on a page of its own (/species/porcini/, /de/arten/steinpilz/):
+ *  what its sheet shows, for links and search. */
 export default function SpeciesDetailPage() {
-  const { id } = useParams({ strict: false }) as { id: string };
+  const id = speciesOfPath(useLocation().pathname);
   const all = useSpeciesData();
   const species = all.find(s => s.id === id);
   const recipes = useRecipesData();

@@ -5,6 +5,7 @@
  * (scripts/seo-pages.ts), so it imports nothing through `@/`.
  */
 import { CROP_SLUGS } from './crop-slugs';
+import { SPECIES_WORDS } from '../generated/species-words';
 
 export const INDEXED_LANGUAGES = [
   'en',
@@ -128,11 +129,57 @@ export function cropOfPath(pathname: string): string | null {
   return id && CROP_IDS.has(id) ? id : null;
 }
 
+// A species' page, like a crop's, has the language's words in its path: the
+// folder and the species' name (/species/porcini/, /de/arten/steinpilz/).
+// Until Dec 2026 it was the species' id under /species/ in every language.
+export const SPECIES_FOLDER = {
+  en: 'species',
+  de: 'arten',
+  fr: 'especes',
+  es: 'especies',
+  it: 'specie',
+  pt: 'especies',
+  pl: 'gatunki',
+} as const satisfies Record<IndexedLanguage, string>;
+const SPECIES_PAGE = /^\/([^/]+)\/([^/]+)\/$/;
+const SPECIES_BY_WORD = Object.fromEntries(
+  INDEXED_LANGUAGES.map(lang => [
+    lang,
+    new Map(Object.entries(SPECIES_WORDS).map(([id, w]) => [w[lang], id])),
+  ])
+) as Record<IndexedLanguage, Map<string, string>>;
+const speciesPath = (id: string, lang: IndexedLanguage) =>
+  lang === 'en'
+    ? `/species/${SPECIES_WORDS[id].en}/`
+    : `/${lang}/${SPECIES_FOLDER[lang]}/${SPECIES_WORDS[id][lang]}/`;
+
+/** The species a page's path is for, in any language and under its old form
+ *  (its id under /species/); null for any other page. */
+export function speciesOfPath(pathname: string): string | null {
+  const match = SPECIES_PAGE.exec(stripLanguage(pathname));
+  if (!match) return null;
+  const [, folder, word] = match;
+  const lang = pathLanguage(pathname) ?? 'en';
+  const id =
+    folder === SPECIES_FOLDER[lang] ? SPECIES_BY_WORD[lang].get(word) : null;
+  if (id) return id;
+  return folder === 'species' &&
+    Object.prototype.hasOwnProperty.call(SPECIES_WORDS, word)
+    ? word
+    : null;
+}
+
+/** A species page's path for an app language, in its words. */
+export const speciesPage = (id: string, language: string): string =>
+  speciesPath(id, indexedLanguage(language));
+
 /** A page's path in a language, ending in a slash (GitHub Pages serves folders). */
 export function localizedPath(path: string, lang: IndexedLanguage): string {
   const bare = stripLanguage(path);
   const crop = cropOfPath(path);
   if (crop) return cropPath(crop, lang);
+  const species = speciesOfPath(path);
+  if (species) return speciesPath(species, lang);
   const huerta = HUERTA_PAGE.get(bare);
   if (huerta) return withSlash(huerta[lang]);
   return lang === 'en' ? bare : `/${lang}${bare}`;
