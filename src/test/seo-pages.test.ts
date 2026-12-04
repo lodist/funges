@@ -12,6 +12,8 @@ import {
   localizedPath,
   pageTitle,
   pathLanguage,
+  speciesOfPath,
+  speciesPage,
   stripLanguage,
 } from '@/lib/seo-pages';
 import { SPECIES_DATA } from '@/data/species';
@@ -21,25 +23,53 @@ import {
   appShell,
   atlasPages,
   buildPages,
+  movedPage,
+  movedPages,
   renderPage,
   sitemap,
 } from '../../scripts/seo-pages';
 
 describe('seo-pages', () => {
   it('puts English at the root and each other language under its code, always with a slash', () => {
-    expect(localizedPath('/species/porcini', 'en')).toBe('/species/porcini/');
-    expect(localizedPath('/species/porcini/', 'de')).toBe(
-      '/de/species/porcini/'
-    );
-    expect(localizedPath('/de/species/porcini/', 'en')).toBe(
-      '/species/porcini/'
-    );
+    expect(localizedPath('/map', 'en')).toBe('/map/');
+    expect(localizedPath('/map/', 'de')).toBe('/de/map/');
+    expect(localizedPath('/de/map/', 'en')).toBe('/map/');
     expect(localizedPath('/', 'de')).toBe('/de/');
     expect(localizedPath('/', 'en')).toBe('/');
     expect(localizedPath('/de/terra/', 'pt')).toBe('/pt/terra/');
-    expect(localizedPath('/it/species/porcini/', 'fr')).toBe(
-      '/fr/species/porcini/'
+    expect(localizedPath('/it/recipes/', 'fr')).toBe('/fr/recipes/');
+  });
+
+  it("gives a species' page the language's words, from its old path too", () => {
+    expect(localizedPath('/species/mushroom/', 'en')).toBe('/species/porcini/');
+    expect(localizedPath('/species/mushroom', 'de')).toBe(
+      '/de/arten/steinpilz/'
     );
+    expect(localizedPath('/de/species/truffle_b/', 'de')).toBe(
+      '/de/arten/schwarzer-trueffel/'
+    );
+    expect(localizedPath('/de/arten/steinpilz/', 'pl')).toBe(
+      localizedPath('/species/porcini/', 'pl')
+    );
+    expect(speciesOfPath('/fr/especes/cepe-de-bordeaux')).toBe('mushroom');
+    expect(speciesOfPath('/species/morel/')).toBe('morel');
+    for (const path of [
+      '/species/',
+      '/species/steinpilz/',
+      '/de/arten/porcini/',
+      '/arten/steinpilz/',
+      '/de/especes/steinpilz/',
+      '/species/constructor/',
+      '/huerta/crops/tomato/',
+    ])
+      expect(speciesOfPath(path), path).toBeNull();
+    // Each page found again from its path, in every language.
+    for (const s of SPECIES_DATA)
+      for (const lang of INDEXED_LANGUAGES) {
+        const page = speciesPage(s.id, lang);
+        expect(speciesOfPath(page), page).toBe(s.id);
+        expect(localizedPath(`/species/${s.id}/`, lang)).toBe(page);
+      }
   });
 
   it("gives Huerta's pages the language's words", () => {
@@ -101,7 +131,7 @@ describe('seo-pages', () => {
       '/fr/huerta/pflanzen/tomate/',
       '/de/huerta/cultures/ail/',
       '/huerta/cultures/ail/',
-      '/species/porcini/',
+      '/species/mushroom/',
     ])
       expect(cropOfPath(path), path).toBeNull();
   });
@@ -114,15 +144,15 @@ describe('seo-pages', () => {
     expect(pathLanguage('/species/porcini/')).toBeNull();
     expect(pathLanguage('/delete-account/')).toBeNull();
     expect(pathLanguage('/')).toBeNull();
-    expect(stripLanguage('/de/species/porcini/')).toBe('/species/porcini/');
+    expect(stripLanguage('/de/arten/steinpilz/')).toBe('/arten/steinpilz/');
     expect(stripLanguage('/de')).toBe('/');
   });
 
   it('lists every language and x-default, the same set from each version', () => {
     const fromEn = alternates('/species/porcini/', 'https://www.fung.es');
-    const fromDe = alternates('/de/species/porcini/', 'https://www.fung.es');
+    const fromDe = alternates('/de/arten/steinpilz/', 'https://www.fung.es');
     expect(fromEn).toEqual(fromDe);
-    expect(alternates('/es/species/porcini/', 'https://www.fung.es')).toEqual(
+    expect(alternates('/species/mushroom/', 'https://www.fung.es')).toEqual(
       fromEn
     );
     expect(fromEn.map(a => a.hreflang)).toEqual([
@@ -135,9 +165,11 @@ describe('seo-pages', () => {
       'pl',
       'x-default',
     ]);
-    expect(fromEn[1].href).toBe('https://www.fung.es/de/species/porcini/');
-    expect(fromEn[4].href).toBe('https://www.fung.es/it/species/porcini/');
-    expect(fromEn[6].href).toBe('https://www.fung.es/pl/species/porcini/');
+    expect(fromEn[1].href).toBe('https://www.fung.es/de/arten/steinpilz/');
+    expect(fromEn[4].href).toBe('https://www.fung.es/it/specie/porcino/');
+    expect(fromEn[6].href).toBe(
+      `https://www.fung.es${speciesPage('mushroom', 'pl')}`
+    );
     expect(fromEn[7].href).toBe('https://www.fung.es/species/porcini/');
   });
 
@@ -189,12 +221,12 @@ describe('buildPages', () => {
   it('writes each page in its language with its links and text', () => {
     const shell =
       '<html lang="en"><head><title>x</title>\n<meta name="description" content="y" />\n</head><body><div id="root"></div></body></html>';
-    const page = pages.find(p => p.path === '/de/species/mushroom/')!;
+    const page = pages.find(p => p.path === '/de/arten/steinpilz/')!;
     const html = renderPage(shell, page, 'https://www.fung.es');
     expect(html).toContain('<html lang="de"');
     expect(html).toContain('<h1>Steinpilz</h1>');
     expect(html).toContain(
-      'rel="canonical" href="https://www.fung.es/de/species/mushroom/"'
+      'rel="canonical" href="https://www.fung.es/de/arten/steinpilz/"'
     );
     expect(html).toContain('hreflang="x-default"');
     expect(html).not.toContain('<title>x</title>');
@@ -208,7 +240,7 @@ describe('buildPages', () => {
       expect(page.description).toMatch(/Psilocybin/i);
       expect(page.description).not.toMatch(/kitchen|Küche/);
     }
-    const en = pages.find(p => p.path === '/species/liberty_cap/')!;
+    const en = pages.find(p => p.path === speciesPage('liberty_cap', 'en'))!;
     expect(en.body).toContain('<h2>Medicine</h2>');
     expect(en.body).not.toContain('<h2>Cooking</h2>');
     expect(en.body).toContain('Pholiotina rugosa');
@@ -302,7 +334,8 @@ describe('every page the site serves', () => {
       `hreflang="de" href="${ORIGIN}/de/huerta/pflanzkalender/"`
     );
     expect(xml).toContain(`<loc>${ORIGIN}/es/huerta/cultivos/habas/</loc>`);
-    expect(xml).toContain(`<loc>${ORIGIN}/fr/species/mushroom/</loc>`);
+    expect(xml).toContain(`<loc>${ORIGIN}/fr/especes/cepe-de-bordeaux/</loc>`);
+    expect(xml).not.toContain('/species/mushroom/');
   });
 
   it('writes share tags with full URLs, and noindex where asked', () => {
@@ -332,7 +365,7 @@ describe('every page the site serves', () => {
     });
     expect(front).toContain('rel="canonical" href="https://www.fung.es/"');
     expect(front).toContain('rel="preload" as="image" href="/landing/');
-    const porcini = renderPage(shell, page('/de/species/mushroom/'), ORIGIN);
+    const porcini = renderPage(shell, page('/de/arten/steinpilz/'), ORIGIN);
     expect(porcini).toContain('"item":"https://www.fung.es/de/terra/"');
     expect(porcini).toContain('"name":"Steinpilz"');
   });
@@ -340,7 +373,7 @@ describe('every page the site serves', () => {
   it("names a species' photo and shares it, when the build knows it", () => {
     const [chant] = buildPages(
       new Map([['chant', '/assets/chant-x.webp']])
-    ).filter(p => p.path === '/species/chant/');
+    ).filter(p => p.path === speciesPage('chant', 'en'));
     const html = renderPage(shell, chant, ORIGIN);
     expect(html).toContain(
       '<img src="/assets/chant-x.webp" alt="Golden Chanterelle (Cantharellus cibarius)"'
@@ -349,6 +382,33 @@ describe('every page the site serves', () => {
       `property="og:image" content="${ORIGIN}/assets/chant-x.webp"`
     );
     expect(html).toContain('name="twitter:card" content="summary"');
+  });
+
+  it("sends each species' old path on to its new page", () => {
+    const moved = movedPages();
+    const paths = new Set(pages.map(p => p.path));
+    expect(moved).toContainEqual({
+      from: '/species/mushroom/',
+      to: '/species/porcini/',
+      lang: 'en',
+    });
+    expect(moved).toContainEqual({
+      from: '/de/species/truffle_b/',
+      to: '/de/arten/schwarzer-trueffel/',
+      lang: 'de',
+    });
+    // An English id that is already its word keeps its page.
+    expect(moved.some(m => m.from === '/species/morel/')).toBe(false);
+    for (const m of moved) {
+      expect(paths.has(m.to), m.to).toBe(true);
+      expect(paths.has(m.from), m.from).toBe(false);
+    }
+    const html = movedPage('/de/arten/steinpilz/', 'de', ORIGIN);
+    expect(html).toContain('<html lang="de">');
+    expect(html).toContain(
+      `rel="canonical" href="${ORIGIN}/de/arten/steinpilz/"`
+    );
+    expect(html).toContain('content="0; url=/de/arten/steinpilz/"');
   });
 
   it("writes the season atlas's pages from its files, none without them", () => {

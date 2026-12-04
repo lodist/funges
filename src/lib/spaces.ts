@@ -2,6 +2,7 @@ import {
   cropOfPath,
   localizedPath,
   pathLanguage,
+  speciesOfPath,
   stripLanguage,
   type IndexedLanguage,
 } from '@/lib/seo-pages';
@@ -26,9 +27,9 @@ export function renamedPath(path: string) {
     /(^|\/)huerta\/(species|planner|year)(?=\/|$)/,
     (_, before: string, page: string) => `${before}huerta/${RENAMED[page]}`
   );
-  // A crop's page under an older path (its id's underscore, English words
-  // under /de): the path its language gives it now.
-  if (!cropOfPath(renamed)) return renamed;
+  // A crop's or species' page under an older path (its id's underscore,
+  // English words under /de, a species' id): the path its language gives it now.
+  if (!cropOfPath(renamed) && !speciesOfPath(renamed)) return renamed;
   const page = localizedPath(renamed, pathLanguage(renamed) ?? 'en');
   const bare = (p: string) => p.replace(/\/$/, '');
   return bare(page) === bare(renamed) ? renamed : page;
