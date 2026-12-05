@@ -32,7 +32,7 @@
   "species_scoring.json": "381eddc19da1fec86be9c1b557e31b282f2d18de6ab89b30c9ca8ec913da4e62",
   "summer_rain_EU.npz": "955b437b527831c918cac6179f66c230bb40a142d8396403efbd34fdf09cff07",
   "superbloom_ground_US.geojson": "dd29d930bc7a8c84f23a001a6d4c67a89ef9dbe234fc8e3a4c5521ff834b09a3",
-  "wattle_mask_ANZ.npz": "8ce5edad0ede932542b1a06466d7428ea2751dcb3cc8546ed6c474277fc405eb",
-  "wattle_mask_EU.npz": "e852c1e353c7ce90e75be6ee13e8874301914d00d37a880b90c6023f4b19c18a",
-  "wattle_mask_US.npz": "6d83818a64e5a197e2346a96f00d1d1bacd02b6deed26c37b2a934b55a47743d"
+  "wattle_mask_ANZ.npz": "d2e5239ac9b7dd24ccf232b1eed23ad73c98777308b99a8303cfb14fc37d2e84",
+  "wattle_mask_EU.npz": "6f5eadf782108819b91240005c386a170eb84272c9267a2292c14ef7e7adcb31",
+  "wattle_mask_US.npz": "a307b6c1dc50c3c8624af058b28cc9514e3b31cb157e6c639a6e585a345aaec6"
 }
