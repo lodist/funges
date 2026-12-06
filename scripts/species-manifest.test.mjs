@@ -33,7 +33,8 @@ function manifest(overrides = {}) {
       LOCALES.map(locale => [
         locale,
         {
-          name: `Chant ${locale}`,
+          // Its own name per species: two can't share a page's word.
+          name: `${overrides.id === undefined ? 'Chant' : overrides.id} ${locale}`,
           description: 'Description',
           howTo: 'Instructions',
         },
@@ -331,7 +332,7 @@ test('forecast generation emits only available regional parameters and map layer
     'utf8'
   );
   assert.match(routeConfig, /new-species_score/);
-  assert.match(routeConfig, /Chant en/);
+  assert.match(routeConfig, /'new-species en'/);
   for (const name of [
     'funges_style.json',
     'funges_style_dark.json',

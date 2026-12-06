@@ -305,7 +305,7 @@ describe('species guide link', () => {
     );
 
     const link = screen.getByRole('link', { name: /chanterelle/i });
-    expect(link).toHaveAttribute('href', '/species/chant');
+    expect(link).toHaveAttribute('href', '/species/golden-chanterelle/');
   });
 
   // Genus-level entries are the ones this is easiest to get wrong: the catalog
@@ -320,7 +320,7 @@ describe('species guide link', () => {
 
     expect(
       screen.getByRole('link', { name: /species guide/i })
-    ).toHaveAttribute('href', '/species/morel');
+    ).toHaveAttribute('href', '/species/morel/');
   });
 
   // The other half of the same rule. Boletus used to be a genus entry and is
@@ -333,7 +333,7 @@ describe('species guide link', () => {
 
     expect(
       screen.getByRole('link', { name: /species guide/i })
-    ).toHaveAttribute('href', '/species/bronze_bolete');
+    ).toHaveAttribute('href', '/species/bronze-bolete/');
   });
 
   // A link to a page that would show nothing is worse than no link.

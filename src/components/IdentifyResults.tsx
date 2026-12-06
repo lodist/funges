@@ -11,6 +11,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SPECIES_DATA } from '@/data/species';
+import { speciesPage } from '@/lib/seo-pages';
 import {
   findCriticalConfusions,
   hasToxicCandidate,
@@ -146,6 +147,7 @@ function CandidateRow({
   t: (key: string, options?: Record<string, unknown>) => string;
   tSpecies: (key: string) => string;
 }) {
+  const { i18n } = useTranslation('identify');
   const isToxic = candidate.kind === 'toxic';
   const isCaution = candidate.kind === 'caution';
   const severity = candidate.toxic?.severity;
@@ -313,8 +315,7 @@ function CandidateRow({
           className='shrink-0 self-center'
         >
           <Link
-            to='/species/$id'
-            params={{ id: candidate.catalogSpecies[0].id }}
+            to={speciesPage(candidate.catalogSpecies[0].id, i18n.language)}
             aria-label={t('results.openSpecies', {
               species: catalogName(candidate, tSpecies),
             })}

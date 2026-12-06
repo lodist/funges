@@ -38,7 +38,7 @@ import {
 } from '../src/lib/seo-pages';
 
 export interface Page {
-  /** Ends in a slash: /de/species/mushroom/ */
+  /** Ends in a slash: /de/arten/steinpilz/ */
   path: string;
   lang: IndexedLanguage;
   title: string;
@@ -426,6 +426,36 @@ export function buildPages(photos: Photos = new Map()): Page[] {
   ]);
 }
 
+/** Each species page's old path (its id under /species/, in each language)
+ *  that is not the page any more, and the path it moved to. */
+export function movedPages() {
+  return INDEXED_LANGUAGES.flatMap(lang =>
+    GENERATED_SPECIES_DATA.map(species => {
+      const from = `${lang === 'en' ? '' : `/${lang}`}/species/${species.id}/`;
+      return { from, to: localizedPath(from, lang), lang };
+    })
+  ).filter(page => page.from !== page.to);
+}
+
+/** What an old path serves. GitHub Pages can't answer with a redirect, so
+ *  the page goes straight on: search engines read an instant refresh as a
+ *  permanent move, and the canonical names the new page. */
+export const movedPage = (
+  to: string,
+  lang: IndexedLanguage,
+  origin: string
+) => `<!doctype html>
+<html lang="${lang}">
+  <head>
+    <meta charset="utf-8" />
+    <title>Funges</title>
+    <link rel="canonical" href="${origin}${to}" />
+    <meta http-equiv="refresh" content="0; url=${to}" />
+  </head>
+  <body><a href="${to}">${origin}${to}</a></body>
+</html>
+`;
+
 /** The app's own pages (APP_PAGES): a head and no text, the app draws them. */
 export function appPages(): Page[] {
   return APP_PAGES.flatMap(page => {
@@ -624,6 +654,14 @@ export function seoPages({ origin }: { origin: string }): Plugin {
         fs.writeFileSync(
           path.join(dir, 'index.html'),
           renderPage(shell, page, origin)
+        );
+      }
+      for (const { from, to, lang } of movedPages()) {
+        const dir = path.join(outDir, from);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(
+          path.join(dir, 'index.html'),
+          movedPage(to, lang, origin)
         );
       }
       fs.writeFileSync(
