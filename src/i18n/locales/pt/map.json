@@ -126,8 +126,8 @@
     "legend": "Floração plena",
     "later": "3+ semanas",
     "past": "Passada",
-    "offSeason": "A previsão da floração das cerejeiras começa a 1 de fevereiro.",
-    "offSeason_anz": "Na Austrália e na Nova Zelândia, a previsão da floração das cerejeiras começa a 1 de agosto.",
+    "offSeason": "A previsão da floração das cerejeiras começa a 1 de fevereiro e termina a 30 de junho.",
+    "offSeason_anz": "Na Austrália e na Nova Zelândia, a previsão da floração das cerejeiras começa a 1 de agosto e termina a 31 de dezembro.",
     "atPeak": "em plena floração",
     "inDays_one": "daqui a {{count}} dia",
     "inDays_other": "daqui a {{count}} dias",
@@ -136,20 +136,22 @@
   },
   "bluebell": {
     "name": "Bosques de jacintos",
-    "offSeason": "A previsão dos jacintos-dos-bosques começa a 1 de março."
+    "offSeason": "A previsão dos jacintos-dos-bosques começa a 1 de março e termina a 30 de junho."
   },
   "foliage": {
     "name": "Folhagem de outono",
-    "offSeason": "A previsão da folhagem de outono começa a 1 de setembro.",
+    "offSeason": "A previsão da folhagem de outono começa a 1 de setembro e termina a 31 de dezembro.",
+    "offSeason_use": "A previsão da folhagem de outono começa a 1 de setembro e termina a 30 de novembro.",
+    "offSeason_usw": "A previsão da folhagem de outono começa a 1 de setembro e termina a 30 de novembro.",
     "legend": "Pico das cores"
   },
   "heather": {
     "name": "Urze em flor",
-    "offSeason": "A previsão da floração da urze começa a 1 de julho."
+    "offSeason": "A previsão da floração da urze começa a 1 de julho e termina a 30 de setembro."
   },
   "superbloom": {
     "name": "Floração do deserto",
-    "offSeason": "A previsão da floração do deserto começa a 1 de janeiro.",
+    "offSeason": "A previsão da floração do deserto começa a 1 de janeiro e termina a 31 de maio.",
     "dry": "Pouca chuva este inverno",
     "levels": {
       "none": "Sem floração",
@@ -160,10 +162,10 @@
   },
   "wattle": {
     "name": "Acácia-dourada em flor",
-    "offSeason": "A previsão da floração da acácia-dourada começa a 1 de junho."
+    "offSeason": "A previsão da floração da acácia-dourada começa a 1 de junho e termina a 31 de outubro."
   },
   "mimosa": {
     "name": "Mimosa em flor",
-    "offSeason": "A previsão da floração da mimosa começa a 1 de dezembro."
+    "offSeason": "A previsão da floração da mimosa começa a 1 de dezembro e termina a 30 de abril."
   }
 }

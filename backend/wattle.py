@@ -14,7 +14,7 @@ Drawn as fall foliage is, on the land pieces the region's species layers are dra
 handed over by the MapLayer script: the bush and woods of LAND, where the wattles are
 recorded en masse (backend/generated/wattle_mask_<ANZ|EU|US>.npz, from data_tools'
 build_spectacle_ground.py: their share of plant records within 50 km at least a tenth of
-their typical share, and at least 250 of their records within 50 km).
+their typical share, and at least 100 of their records within 50 km).
 """
 from __future__ import annotations
 
