@@ -126,8 +126,8 @@
     "legend": "Peak bloom",
     "later": "3+ weeks",
     "past": "Past",
-    "offSeason": "The cherry blossom forecast starts on 1 February.",
-    "offSeason_anz": "In Australia and New Zealand the cherry blossom forecast starts on 1 August.",
+    "offSeason": "The cherry blossom forecast starts on 1 February and ends on 30 June.",
+    "offSeason_anz": "In Australia and New Zealand the cherry blossom forecast starts on 1 August and ends on 31 December.",
     "atPeak": "at peak now",
     "inDays_one": "in {{count}} day",
     "inDays_other": "in {{count}} days",
@@ -136,20 +136,20 @@
   },
   "bluebell": {
     "name": "Bluebell woods",
-    "offSeason": "The bluebell forecast starts on 1 March."
+    "offSeason": "The bluebell forecast starts on 1 March and ends on 30 June."
   },
   "foliage": {
     "name": "Fall foliage",
-    "offSeason": "The fall foliage forecast starts on 1 September.",
+    "offSeason": "The fall foliage forecast starts on 1 September and ends on 30 November.",
     "legend": "Peak colour"
   },
   "heather": {
     "name": "Heather in bloom",
-    "offSeason": "The heather forecast starts on 1 July."
+    "offSeason": "The heather forecast starts on 1 July and ends on 30 September."
   },
   "superbloom": {
     "name": "Desert superbloom",
-    "offSeason": "The desert bloom forecast starts on 1 January.",
+    "offSeason": "The desert bloom forecast starts on 1 January and ends on 31 May.",
     "dry": "Too little winter rain",
     "levels": {
       "none": "No bloom",
@@ -164,6 +164,6 @@
   },
   "mimosa": {
     "name": "Mimosa in bloom",
-    "offSeason": "The mimosa forecast starts on 1 December."
+    "offSeason": "The mimosa forecast starts on 1 December and ends on 30 April."
   }
 }

@@ -126,8 +126,8 @@
     "legend": "Plena floración",
     "later": "3+ semanas",
     "past": "Pasada",
-    "offSeason": "La previsión de la floración de los cerezos empieza el 1 de febrero.",
-    "offSeason_anz": "En Australia y Nueva Zelanda, la previsión de la floración de los cerezos empieza el 1 de agosto.",
+    "offSeason": "La previsión de la floración de los cerezos empieza el 1 de febrero y termina el 30 de junio.",
+    "offSeason_anz": "En Australia y Nueva Zelanda, la previsión de la floración de los cerezos empieza el 1 de agosto y termina el 31 de diciembre.",
     "atPeak": "en plena floración",
     "inDays_one": "en {{count}} día",
     "inDays_other": "en {{count}} días",
@@ -136,20 +136,20 @@
   },
   "bluebell": {
     "name": "Bosques de jacintos",
-    "offSeason": "La previsión de los jacintos silvestres empieza el 1 de marzo."
+    "offSeason": "La previsión de los jacintos silvestres empieza el 1 de marzo y termina el 30 de junio."
   },
   "foliage": {
     "name": "Follaje de otoño",
-    "offSeason": "La previsión del follaje de otoño empieza el 1 de septiembre.",
+    "offSeason": "La previsión del follaje de otoño empieza el 1 de septiembre y termina el 30 de noviembre.",
     "legend": "Máximo color"
   },
   "heather": {
     "name": "Brezo en flor",
-    "offSeason": "La previsión de la floración del brezo empieza el 1 de julio."
+    "offSeason": "La previsión de la floración del brezo empieza el 1 de julio y termina el 30 de septiembre."
   },
   "superbloom": {
     "name": "Floración del desierto",
-    "offSeason": "La previsión de la floración del desierto empieza el 1 de enero.",
+    "offSeason": "La previsión de la floración del desierto empieza el 1 de enero y termina el 31 de mayo.",
     "dry": "Poca lluvia este invierno",
     "levels": {
       "none": "Sin floración",
@@ -164,6 +164,6 @@
   },
   "mimosa": {
     "name": "Mimosa en flor",
-    "offSeason": "La previsión de la floración de la mimosa empieza el 1 de diciembre."
+    "offSeason": "La previsión de la floración de la mimosa empieza el 1 de diciembre y termina el 30 de abril."
   }
 }

@@ -126,8 +126,8 @@
     "legend": "Piena fioritura",
     "later": "3+ settimane",
     "past": "Passata",
-    "offSeason": "La previsione della fioritura dei ciliegi parte il 1° febbraio.",
-    "offSeason_anz": "In Australia e Nuova Zelanda la previsione della fioritura dei ciliegi parte il 1° agosto.",
+    "offSeason": "La previsione della fioritura dei ciliegi parte il 1° febbraio e finisce il 30 giugno.",
+    "offSeason_anz": "In Australia e Nuova Zelanda la previsione della fioritura dei ciliegi parte il 1° agosto e finisce il 31 dicembre.",
     "atPeak": "in piena fioritura",
     "inDays_one": "tra {{count}} giorno",
     "inDays_other": "tra {{count}} giorni",
@@ -136,20 +136,20 @@
   },
   "bluebell": {
     "name": "Boschi di giacinti",
-    "offSeason": "La previsione dei giacinti dei boschi parte il 1° marzo."
+    "offSeason": "La previsione dei giacinti dei boschi parte il 1° marzo e finisce il 30 giugno."
   },
   "foliage": {
     "name": "Foliage autunnale",
-    "offSeason": "La previsione del foliage parte il 1° settembre.",
+    "offSeason": "La previsione del foliage parte il 1° settembre e finisce il 30 novembre.",
     "legend": "Picco dei colori"
   },
   "heather": {
     "name": "Brugo in fiore",
-    "offSeason": "La previsione della fioritura del brugo parte il 1° luglio."
+    "offSeason": "La previsione della fioritura del brugo parte il 1° luglio e finisce il 30 settembre."
   },
   "superbloom": {
     "name": "Fioritura del deserto",
-    "offSeason": "La previsione della fioritura del deserto parte il 1° gennaio.",
+    "offSeason": "La previsione della fioritura del deserto parte il 1° gennaio e finisce il 31 maggio.",
     "dry": "Poca pioggia quest'inverno",
     "levels": {
       "none": "Nessuna fioritura",
@@ -164,6 +164,6 @@
   },
   "mimosa": {
     "name": "Mimosa in fiore",
-    "offSeason": "La previsione della fioritura della mimosa parte il 1° dicembre."
+    "offSeason": "La previsione della fioritura della mimosa parte il 1° dicembre e finisce il 30 aprile."
   }
 }

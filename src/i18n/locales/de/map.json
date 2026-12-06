@@ -126,8 +126,8 @@
     "legend": "Vollblüte",
     "later": "3+ Wochen",
     "past": "Vorbei",
-    "offSeason": "Die Kirschblüten-Prognose beginnt am 1. Februar.",
-    "offSeason_anz": "In Australien und Neuseeland beginnt die Kirschblüten-Prognose am 1. August.",
+    "offSeason": "Die Kirschblüten-Prognose beginnt am 1. Februar und endet am 30. Juni.",
+    "offSeason_anz": "In Australien und Neuseeland beginnt die Kirschblüten-Prognose am 1. August und endet am 31. Dezember.",
     "atPeak": "jetzt in Vollblüte",
     "inDays_one": "in {{count}} Tag",
     "inDays_other": "in {{count}} Tagen",
@@ -136,20 +136,20 @@
   },
   "bluebell": {
     "name": "Hasenglöckchen-Wälder",
-    "offSeason": "Die Hasenglöckchen-Prognose beginnt am 1. März."
+    "offSeason": "Die Hasenglöckchen-Prognose beginnt am 1. März und endet am 30. Juni."
   },
   "foliage": {
     "name": "Herbstlaub",
-    "offSeason": "Die Herbstlaub-Prognose beginnt am 1. September.",
+    "offSeason": "Die Herbstlaub-Prognose beginnt am 1. September und endet am 30. November.",
     "legend": "Farbhöhepunkt"
   },
   "heather": {
     "name": "Heideblüte",
-    "offSeason": "Die Heideblüten-Prognose beginnt am 1. Juli."
+    "offSeason": "Die Heideblüten-Prognose beginnt am 1. Juli und endet am 30. September."
   },
   "superbloom": {
     "name": "Wüstenblüte",
-    "offSeason": "Die Wüstenblüten-Prognose beginnt am 1. Januar.",
+    "offSeason": "Die Wüstenblüten-Prognose beginnt am 1. Januar und endet am 31. Mai.",
     "dry": "Zu wenig Winterregen",
     "levels": {
       "none": "Keine Blüte",
@@ -164,6 +164,6 @@
   },
   "mimosa": {
     "name": "Mimosenblüte",
-    "offSeason": "Die Mimosenblüten-Prognose beginnt am 1. Dezember."
+    "offSeason": "Die Mimosenblüten-Prognose beginnt am 1. Dezember und endet am 30. April."
   }
 }

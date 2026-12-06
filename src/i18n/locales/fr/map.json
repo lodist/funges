@@ -126,8 +126,8 @@
     "legend": "Pleine floraison",
     "later": "3 sem. et +",
     "past": "Passée",
-    "offSeason": "La prévision de la floraison des cerisiers commence le 1er février.",
-    "offSeason_anz": "En Australie et en Nouvelle-Zélande, la prévision de la floraison des cerisiers commence le 1er août.",
+    "offSeason": "La prévision de la floraison des cerisiers commence le 1er février et se termine le 30 juin.",
+    "offSeason_anz": "En Australie et en Nouvelle-Zélande, la prévision de la floraison des cerisiers commence le 1er août et se termine le 31 décembre.",
     "atPeak": "en pleine floraison",
     "inDays_one": "dans {{count}} jour",
     "inDays_other": "dans {{count}} jours",
@@ -136,20 +136,20 @@
   },
   "bluebell": {
     "name": "Bois de jacinthes",
-    "offSeason": "La prévision des jacinthes des bois commence le 1er mars."
+    "offSeason": "La prévision des jacinthes des bois commence le 1er mars et se termine le 30 juin."
   },
   "foliage": {
     "name": "Couleurs d'automne",
-    "offSeason": "La prévision des couleurs d'automne commence le 1er septembre.",
+    "offSeason": "La prévision des couleurs d'automne commence le 1er septembre et se termine le 30 novembre.",
     "legend": "Pic des couleurs"
   },
   "heather": {
     "name": "Bruyère en fleurs",
-    "offSeason": "La prévision de la floraison de la bruyère commence le 1er juillet."
+    "offSeason": "La prévision de la floraison de la bruyère commence le 1er juillet et se termine le 30 septembre."
   },
   "superbloom": {
     "name": "Floraison du désert",
-    "offSeason": "La prévision de la floraison du désert commence le 1er janvier.",
+    "offSeason": "La prévision de la floraison du désert commence le 1er janvier et se termine le 31 mai.",
     "dry": "Trop peu de pluie cet hiver",
     "levels": {
       "none": "Pas de floraison",
@@ -164,6 +164,6 @@
   },
   "mimosa": {
     "name": "Mimosa en fleurs",
-    "offSeason": "La prévision de la floraison du mimosa commence le 1er décembre."
+    "offSeason": "La prévision de la floraison du mimosa commence le 1er décembre et se termine le 30 avril."
   }
 }

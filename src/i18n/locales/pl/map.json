@@ -128,8 +128,8 @@
     "legend": "Pełnia kwitnienia",
     "later": "3+ tygodnie",
     "past": "Po szczycie",
-    "offSeason": "Prognoza kwitnienia wiśni zaczyna się 1 lutego.",
-    "offSeason_anz": "W Australii i Nowej Zelandii prognoza kwitnienia wiśni zaczyna się 1 sierpnia.",
+    "offSeason": "Prognoza kwitnienia wiśni zaczyna się 1 lutego i kończy się 30 czerwca.",
+    "offSeason_anz": "W Australii i Nowej Zelandii prognoza kwitnienia wiśni zaczyna się 1 sierpnia i kończy się 31 grudnia.",
     "atPeak": "teraz w pełni",
     "inDays_one": "za {{count}} dzień",
     "inDays_few": "za {{count}} dni",
@@ -142,20 +142,20 @@
   },
   "bluebell": {
     "name": "Lasy pełne hiacyntowców",
-    "offSeason": "Prognoza kwitnienia hiacyntowców zaczyna się 1 marca."
+    "offSeason": "Prognoza kwitnienia hiacyntowców zaczyna się 1 marca i kończy się 30 czerwca."
   },
   "foliage": {
     "name": "Jesienne liście",
-    "offSeason": "Prognoza jesiennych barw zaczyna się 1 września.",
+    "offSeason": "Prognoza jesiennych barw zaczyna się 1 września i kończy się 30 listopada.",
     "legend": "Pełnia barw"
   },
   "heather": {
     "name": "Kwitnące wrzosy",
-    "offSeason": "Prognoza kwitnienia wrzosów zaczyna się 1 lipca."
+    "offSeason": "Prognoza kwitnienia wrzosów zaczyna się 1 lipca i kończy się 30 września."
   },
   "superbloom": {
     "name": "Kwitnąca pustynia",
-    "offSeason": "Prognoza kwitnienia pustyni zaczyna się 1 stycznia.",
+    "offSeason": "Prognoza kwitnienia pustyni zaczyna się 1 stycznia i kończy się 31 maja.",
     "dry": "Za mało zimowych opadów",
     "levels": {
       "none": "Brak kwitnienia",
@@ -170,6 +170,6 @@
   },
   "mimosa": {
     "name": "Kwitnące mimozy",
-    "offSeason": "Prognoza kwitnienia mimozy zaczyna się 1 grudnia."
+    "offSeason": "Prognoza kwitnienia mimozy zaczyna się 1 grudnia i kończy się 30 kwietnia."
   }
 }
