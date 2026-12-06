@@ -188,7 +188,9 @@ describe('bluebell and superbloom', () => {
     expect(bloomInSeason(new Date(2027, 9, 1), HEATHER)).toBe(false);
     expect(spectacleOfLayer('heather_ne')).toBe(HEATHER);
     expect(bloomInSeason(new Date(2026, 8, 1), FOLIAGE)).toBe(true);
-    expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE)).toBe(false);
+    expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE, 'use')).toBe(false);
+    expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE, 'se')).toBe(true);
+    expect(bloomInSeason(new Date(2027, 0, 1), FOLIAGE, 'se')).toBe(false);
     expect(spectacleOfLayer('foliage_usw')).toBe(FOLIAGE);
     expect(bloomTilesUrl('ne', FOLIAGE)).toBe(
       'pmtiles://https://data.fung.es/EU/NE/ne_foliage.pmtiles'
