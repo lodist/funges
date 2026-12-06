@@ -140,7 +140,9 @@
   },
   "foliage": {
     "name": "Couleurs d'automne",
-    "offSeason": "La prévision des couleurs d'automne commence le 1er septembre et se termine le 30 novembre.",
+    "offSeason": "La prévision des couleurs d'automne commence le 1er septembre et se termine le 31 décembre.",
+    "offSeason_use": "La prévision des couleurs d'automne commence le 1er septembre et se termine le 30 novembre.",
+    "offSeason_usw": "La prévision des couleurs d'automne commence le 1er septembre et se termine le 30 novembre.",
     "legend": "Pic des couleurs"
   },
   "heather": {

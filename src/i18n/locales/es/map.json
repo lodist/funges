@@ -140,7 +140,9 @@
   },
   "foliage": {
     "name": "Follaje de otoño",
-    "offSeason": "La previsión del follaje de otoño empieza el 1 de septiembre y termina el 30 de noviembre.",
+    "offSeason": "La previsión del follaje de otoño empieza el 1 de septiembre y termina el 31 de diciembre.",
+    "offSeason_use": "La previsión del follaje de otoño empieza el 1 de septiembre y termina el 30 de noviembre.",
+    "offSeason_usw": "La previsión del follaje de otoño empieza el 1 de septiembre y termina el 30 de noviembre.",
     "legend": "Máximo color"
   },
   "heather": {

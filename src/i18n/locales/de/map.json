@@ -140,7 +140,9 @@
   },
   "foliage": {
     "name": "Herbstlaub",
-    "offSeason": "Die Herbstlaub-Prognose beginnt am 1. September und endet am 30. November.",
+    "offSeason": "Die Herbstlaub-Prognose beginnt am 1. September und endet am 31. Dezember.",
+    "offSeason_use": "Die Herbstlaub-Prognose beginnt am 1. September und endet am 30. November.",
+    "offSeason_usw": "Die Herbstlaub-Prognose beginnt am 1. September und endet am 30. November.",
     "legend": "Farbhöhepunkt"
   },
   "heather": {

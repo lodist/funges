@@ -140,7 +140,9 @@
   },
   "foliage": {
     "name": "Folhagem de outono",
-    "offSeason": "A previsão da folhagem de outono começa a 1 de setembro e termina a 30 de novembro.",
+    "offSeason": "A previsão da folhagem de outono começa a 1 de setembro e termina a 31 de dezembro.",
+    "offSeason_use": "A previsão da folhagem de outono começa a 1 de setembro e termina a 30 de novembro.",
+    "offSeason_usw": "A previsão da folhagem de outono começa a 1 de setembro e termina a 30 de novembro.",
     "legend": "Pico das cores"
   },
   "heather": {

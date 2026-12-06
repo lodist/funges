@@ -140,7 +140,9 @@
   },
   "foliage": {
     "name": "Foliage autunnale",
-    "offSeason": "La previsione del foliage parte il 1° settembre e finisce il 30 novembre.",
+    "offSeason": "La previsione del foliage parte il 1° settembre e finisce il 31 dicembre.",
+    "offSeason_use": "La previsione del foliage parte il 1° settembre e finisce il 30 novembre.",
+    "offSeason_usw": "La previsione del foliage parte il 1° settembre e finisce il 30 novembre.",
     "legend": "Picco dei colori"
   },
   "heather": {

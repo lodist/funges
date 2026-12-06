@@ -140,7 +140,9 @@
   },
   "foliage": {
     "name": "Fall foliage",
-    "offSeason": "The fall foliage forecast starts on 1 September and ends on 30 November.",
+    "offSeason": "The fall foliage forecast starts on 1 September and ends on 31 December.",
+    "offSeason_use": "The fall foliage forecast starts on 1 September and ends on 30 November.",
+    "offSeason_usw": "The fall foliage forecast starts on 1 September and ends on 30 November.",
     "legend": "Peak colour"
   },
   "heather": {

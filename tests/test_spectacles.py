@@ -211,6 +211,11 @@ def test_foliage_season_runs_september_to_november():
     assert foliage.season(date(2026, 8, 31)) is None and foliage.season(date(2026, 12, 1)) is None
 
 
+def test_foliage_season_in_europe_runs_to_december():
+    assert foliage.season_eu(date(2026, 12, 31)) == (date(2026, 7, 1), date(2026, 12, 31))
+    assert foliage.season_eu(date(2026, 8, 31)) is None and foliage.season_eu(date(2027, 1, 1)) is None
+
+
 def test_foliage_counts_cooling_from_15_august_with_a_requirement_per_row():
     # 13 °C adds 20 a day from 15 August (index 45): 1,031 is reached on its 52nd day
     # (5 October), the aspens' 897 on its 45th.
@@ -293,7 +298,7 @@ def test_build_foliage_colours_the_woods_only(tmp_path):
 def test_every_spectacle_is_registered():
     names = [name for name, *_ in bloom._spectacles()]
     assert names == ["cherry_blossom", "cherry_blossom", "bluebell", "heather", "superbloom", "foliage",
-                     "wattle", "mimosa"]
+                     "foliage", "wattle", "mimosa"]
 
 
 def test_cherry_blossom_runs_on_the_southern_year_in_australia_and_new_zealand():

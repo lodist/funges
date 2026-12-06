@@ -146,7 +146,9 @@
   },
   "foliage": {
     "name": "Jesienne liście",
-    "offSeason": "Prognoza jesiennych barw zaczyna się 1 września i kończy się 30 listopada.",
+    "offSeason": "Prognoza jesiennych barw zaczyna się 1 września i kończy się 31 grudnia.",
+    "offSeason_use": "Prognoza jesiennych barw zaczyna się 1 września i kończy się 30 listopada.",
+    "offSeason_usw": "Prognoza jesiennych barw zaczyna się 1 września i kończy się 30 listopada.",
     "legend": "Pełnia barw"
   },
   "heather": {
