@@ -17,11 +17,12 @@ moved from POWER's grid elevation to the median ground elevation of its records 
 
 The records: both taxa flower for weeks, and iNaturalist's flowering annotation is thin
 (about 7% of the records). The plain records do not follow the bloom: the trees are recorded
-in every month (mimosa about as often in November and May as in February), so the median of
-the records in a window is that window's middle (16 February for 1 December - 30 April, 21
-February for 1 November - 31 May), and no model can beat a fixed date on it. The default set,
-`photo`, is the records that show open flowers: as annotated where someone annotated them, else
-as their first photo shows. data_tools' wattle_flower_photos.py scores each photo with CLIP
+in every month (mimosa most often in March, half as often in November as in February), so the
+median of the records in a window moves with the window (Europe: 18, 22 and 24 February for
+15 January - 15 March, 1 December - 30 April and 1 November - 31 May), and on that target no
+weather model beat one fixed date. The default set, `photo`, is the records that show open
+flowers: as annotated where someone annotated them, else as their first photo shows.
+data_tools' wattle_flower_photos.py scores each photo with CLIP
 against prompts for yellow flowers and for leaves, buds, pods and faded flowers, into
 <cache>/flower_labels.parquet, and a photo counts from PHOTO_FLOWER up. The proxy tables
 compare the sets (annotated flowering, photo, 15 Jul-15 Sep / 15 Jan-15 Mar, the window
@@ -271,7 +272,8 @@ def season(series, macro, year):
 
 
 def select(df, macro, which):
-    """The records a set uses: annotated flowering, or the records in a window not annotated otherwise."""
+    """The records a set uses: annotated flowering, the records in flower (photo), or the records in a
+    window not annotated otherwise."""
     if which == "flowering":
         return df[df.flowering]
     if which == "photo":

@@ -37,7 +37,7 @@ import r2
 
 # peak_index's constants by normals. `start` is a day of the series the model reads: from
 # 1 January in the south, from 1 October before the winter in the north.
-MODEL = {"ANZ": dict(start=181, base=0.0, forcing=425.0),  # 1 July
+MODEL = {"ANZ": dict(start=181, base=0.0, forcing=425.0),  # 1 July (30 June in a leap year)
          "EU": dict(start=31, below=16.0, days=40, base=0.0, forcing=562.0),  # 1 November
          "US": dict(start=31, below=16.0, days=60, base=0.0, forcing=412.0)}
 # Month, day: where a normal year (1991-2020) peaks later, the layer draws nothing. Colder than
