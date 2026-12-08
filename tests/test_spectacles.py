@@ -296,6 +296,24 @@ def test_build_foliage_colours_the_woods_only(tmp_path):
     assert foliage.build_foliage(tmp_path / "m.parquet", "use", "USA/USE", to_pmtiles, upload, today=today) is None
 
 
+def test_build_foliage_does_not_fill_a_cell_it_leaves_out(tmp_path):
+    # Eight cells peak on 30 October; the middle one, warm all autumn, has no peak. Its wood is
+    # not coloured, though the lattice fills such a hole from its neighbours.
+    today = date(2026, 12, 24)
+    cells = {(round(50.0 + dy, 1), round(8.0 + dx, 1)): 13.0 for dy in (-0.1, 0.0, 0.1) for dx in (-0.1, 0.0, 0.1)}
+    cells[(50.0, 8.0)] = 30.0
+    _master(tmp_path / "m.parquet", date(2026, 7, 1), today + timedelta(days=6), cells)
+    land = gpd.GeoDataFrame({"raster_val": [311, 311]}, geometry=[box(7.96, 49.96, 8.04, 50.04),
+                                                                  box(8.06, 49.96, 8.14, 50.04)], crs="EPSG:4326")
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = foliage.build_foliage(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, land=land,
+                                build_mbtiles=build_mbtiles, today=today, normals=_normals(13.0))
+    assert out["drawn"] == 8 and out["pieces"] == 1
+    [feature] = layers[0][0]["features"]
+    assert feature["geometry"]["coordinates"][0][0][0] > 8.05  # the eastern wood, in a cell that peaks
+    assert feature["properties"]["peak"] == (date(2026, 10, 30) - bloom.EPOCH).days
+
+
 def test_every_spectacle_is_registered():
     names = [name for name, *_ in bloom._spectacles()]
     assert names == ["cherry_blossom", "cherry_blossom", "bluebell", "heather", "superbloom", "foliage",

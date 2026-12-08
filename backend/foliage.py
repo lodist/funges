@@ -163,7 +163,7 @@ def build_foliage(master_path, region_code, r2_prefix, to_pmtiles, upload,
     features = []
     if drawn.any():
         features = bloom._sample(cy[drawn], cx[drawn], {"peak": peak[drawn], "elev": np.nan_to_num(elev[drawn])},
-                                 woods, {"peak": bloom.PEAK_STEP})
+                                 woods, {"peak": bloom.PEAK_STEP}, empty=(cy[~drawn], cx[~drawn]))
         if europe:
             middle = features.geometry.representative_point()
             conifer = features["raster_val"].to_numpy() == LARCH_LAND

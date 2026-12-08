@@ -261,21 +261,27 @@ def _bands(cy, cx, props, ground, steps=None):
     return bands.dissolve(by=list(props), as_index=False)
 
 
-def _sample(cy, cx, props, pieces, steps=None):
+def _sample(cy, cx, props, pieces, steps=None, empty=None):
     """`pieces` (the land-cover polygons a species layer is drawn on, with their own
     columns) each with the cells' `props` at its middle, interpolated as for _bands and
     rounded to `steps` (1); pieces off the drawn area are dropped. For a ground too fine
-    to cut into bands."""
+    to cut into bands. `empty`: the (cy, cx) of cells left out on purpose (outside the
+    spectacle's climate, or no peak this year); _fine would fill them from their neighbours
+    like a hole in the lattice, so a piece whose middle lies in one is dropped too."""
     import geopandas as gpd
 
     south, west, grids = _fine(cy, cx, props)
     step = CELL / FINE
     middle = pieces.geometry.representative_point()
-    i = np.floor((middle.y.to_numpy() - south) / step).astype(np.int64)
-    j = np.floor((middle.x.to_numpy() - west) / step).astype(np.int64)
+    my, mx = middle.y.to_numpy(), middle.x.to_numpy()
+    i = np.floor((my - south) / step).astype(np.int64)
+    j = np.floor((mx - west) / step).astype(np.int64)
     first = next(iter(grids.values()))
     ok = (i >= 0) & (i < first.shape[0]) & (j >= 0) & (j < first.shape[1])
     ok[ok] = np.isfinite(first[i[ok], j[ok]])
+    if empty is not None:  # cells packed as _cells packs them
+        cell = np.rint(my / CELL).astype(np.int64) * 100_000 + np.rint(mx / CELL).astype(np.int64)
+        ok &= ~np.isin(cell, np.asarray(empty[0], np.int64) * 100_000 + np.asarray(empty[1], np.int64))
     steps = {k: (steps or {}).get(k, 1) for k in props}
     values = {k: np.rint(grids[k][i[ok], j[ok]] / steps[k]) * steps[k] for k in props}
     own = {c: pieces[c].to_numpy()[ok] for c in pieces.columns if c != pieces.geometry.name}
