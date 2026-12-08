@@ -126,6 +126,6 @@ def build_superbloom(master_path, region_code, r2_prefix, to_pmtiles, upload,
     features = []
     if drawn.any():
         features = bloom._bands(cy[drawn], cx[drawn], {"peak": peak[drawn], "level": level[drawn]}, ground,
-                                {"peak": bloom.PEAK_STEP, "level": LEVEL_STEP})
+                                {"peak": bloom.PEAK_STEP, "level": LEVEL_STEP}, empty=(cy[~drawn], cx[~drawn]))
     bands = bloom.publish(features, region_code, "superbloom", r2_prefix, to_pmtiles, upload, build_mbtiles)
     return {"cells": len(peak), "drawn": int(drawn.sum()), "bands": bands, "levels": counts}

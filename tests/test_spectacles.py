@@ -6,7 +6,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pytest
-from shapely.geometry import box
+from shapely.geometry import Point, box
 
 import bloom
 import bluebell
@@ -176,6 +176,24 @@ def test_build_superbloom_end_to_end(tmp_path, normal_mm, level):
     assert out["drawn"] == 1
 
 
+def test_build_superbloom_does_not_fill_a_cell_it_leaves_out(tmp_path):
+    # Desert over nine cells. The middle one, a peak at 3,000 m below freezing, has no
+    # bloom by 31 May: it stays blank, though the lattice fills such a hole from its neighbours.
+    today = date(2027, 2, 10)
+    cells = {(round(33.5 + dy, 1), round(-116.0 + dx, 1)): 15.0 for dy in (-0.1, 0.0, 0.1) for dx in (-0.1, 0.0, 0.1)}
+    cells[(33.5, -116.0)] = -5.0
+    _master(tmp_path / "m.parquet", date(2026, 10, 1), today + timedelta(days=6), cells, rain=_rain(today),
+            elevation={(33.5, -116.0): 3000.0})
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = superbloom.build_superbloom(tmp_path / "m.parquet", "usw", "USA/USW", to_pmtiles, upload,
+                                      build_mbtiles=build_mbtiles, today=today, normals=_normals(15.0, prec=0.8),
+                                      ground=gpd.GeoDataFrame(geometry=[box(-116.14, 33.36, -115.86, 33.64)],
+                                                              crs="EPSG:4326"))
+    drawn = gpd.GeoDataFrame.from_features(layers[0][0]["features"]).union_all()
+    assert out["drawn"] == 8
+    assert drawn.contains(Point(-115.9, 33.5)) and not drawn.contains(Point(-116.0, 33.5))
+
+
 def test_superbloom_refuses_a_master_without_measured_rain(tmp_path):
     today = date(2027, 2, 10)
     _master(tmp_path / "m.parquet", date(2026, 10, 1), today, {(33.5, -116.0): 15.0})
@@ -202,6 +220,14 @@ def test_bands_fill_a_hole_in_the_lattice_but_not_past_its_edge():
     keep = ~((cy == 500) & (cx == 80))
     out = bloom._bands(cy[keep], cx[keep], {"peak": np.full(keep.sum(), 100.0)}, ground)
     assert out.contains(gpd.points_from_xy([8.0], [50.0])[0]).any()
+    assert np.allclose(out.total_bounds, [7.75, 49.75, 8.25, 50.25])
+    # The centre left out on purpose (outside the climate, no peak) is not filled: the drawn
+    # area ends halfway to it, as at the block's edge.
+    out = bloom._bands(cy[keep], cx[keep], {"peak": np.full(keep.sum(), 100.0)}, ground,
+                       empty=(np.array([500]), np.array([80])))
+    drawn = out.union_all()
+    assert not drawn.contains(Point(8.0, 50.0))
+    assert drawn.contains(Point(7.955, 49.955)) and drawn.contains(Point(8.045, 50.045))  # its corners, as at an edge
     assert np.allclose(out.total_bounds, [7.75, 49.75, 8.25, 50.25])
 
 
