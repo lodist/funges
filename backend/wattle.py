@@ -143,13 +143,8 @@ def build_wattle(master_path, region_code, r2_prefix, to_pmtiles, upload,
     pieces = pieces[~pieces.is_empty]
     features = []
     if drawn.any() and len(pieces):
-        features = bloom._sample(cy[drawn], cx[drawn], {"peak": peak[drawn]}, pieces, {"peak": bloom.PEAK_STEP})
-        # _sample fills small holes in the lattice from their neighbours: a cell left out here
-        # (too cold, or no peak this year) must not come back with a neighbour's date.
-        middle = features.geometry.representative_point()
-        cell = (np.rint(middle.y.to_numpy() / bloom.CELL).astype(np.int64) * 100_000
-                + np.rint(middle.x.to_numpy() / bloom.CELL).astype(np.int64))
-        features = features[~np.isin(cell, cy[~drawn] * 100_000 + cx[~drawn])]
+        features = bloom._sample(cy[drawn], cx[drawn], {"peak": peak[drawn]}, pieces, {"peak": bloom.PEAK_STEP},
+                                 empty=(cy[~drawn], cx[~drawn]))
     print(f"{tiles.capitalize()} {region_code}: {int(drawn.sum())} of {len(peak)} cells drawn, "
           f"{len(features)} of {len(pieces)} pieces of bush and woods drawn")
     return {"cells": len(peak), "drawn": int(drawn.sum()),

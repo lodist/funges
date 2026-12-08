@@ -187,11 +187,13 @@ def _local_master(path):
     return r2.download_to_temp(path, ".parquet"), True
 
 
-def _fine(cy, cx, props):
+def _fine(cy, cx, props, empty=None):
     """The cells' `props` (name -> a number per cell) interpolated bilinearly to FINE x
     FINE sub-cells: (south, west, {name: grid}), grids with row 0 south and NaN off the
     drawn area. Small holes in the lattice are filled from their neighbours; past the
-    region's edge the drawn area ends halfway to the next cell, its corners cut."""
+    region's edge the drawn area ends halfway to the next cell, its corners cut. It ends
+    so too next to `empty`, the (cy, cx) of cells left out on purpose (outside the
+    spectacle's climate, or no peak this year), which are never filled."""
     from scipy.ndimage import binary_closing, distance_transform_edt, map_coordinates
 
     cy, cx = np.asarray(cy), np.asarray(cx)
@@ -205,6 +207,10 @@ def _fine(cy, cx, props):
     have = np.zeros(shape, bool)
     have[cy - y0, cx - x0] = True
     filled = binary_closing(have, np.ones((3, 3), bool), iterations=GAP)
+    if empty is not None:
+        ey, ex = np.asarray(empty[0], np.int64) - y0, np.asarray(empty[1], np.int64) - x0
+        on = (ey >= 0) & (ey < shape[0]) & (ex >= 0) & (ex < shape[1])
+        filled[ey[on], ex[on]] = False
     nearest = distance_transform_edt(~have, return_distances=False, return_indices=True)
 
     def fine(values):
@@ -220,12 +226,13 @@ def _fine(cy, cx, props):
     return (y0 - 0.5) * CELL, (x0 - 0.5) * CELL, grids
 
 
-def _bands(cy, cx, props, ground, steps=None):
+def _bands(cy, cx, props, ground, steps=None, empty=None):
     """One feature per combination of `props` (name -> a number per cell, such as the
     peak day), on `ground` (towns, woods, desert), each rounded to its `steps` (1).
 
     The values are interpolated to sub-cells (_fine) and rounded, so a band's edge runs
-    smoothly between the cells instead of along their squares.
+    smoothly between the cells instead of along their squares. `empty`: the cells left
+    out on purpose, which _fine does not fill.
     """
     import geopandas as gpd
     import shapely
@@ -235,7 +242,7 @@ def _bands(cy, cx, props, ground, steps=None):
     near = np.unique(shapely.STRtree(ground.geometry.values).query(squares, predicate="intersects")[0])
     if not len(near):
         return gpd.GeoDataFrame({k: [] for k in props}, geometry=[], crs="EPSG:4326")
-    south, west, grids = _fine(cy[near], cx[near], {k: np.asarray(v, float)[near] for k, v in props.items()})
+    south, west, grids = _fine(cy[near], cx[near], {k: np.asarray(v, float)[near] for k, v in props.items()}, empty)
     inside = np.isfinite(next(iter(grids.values())))
     steps = {k: (steps or {}).get(k, 1) for k in props}
     values = np.column_stack([np.rint(grids[k][inside] / steps[k]) for k in props]).astype(np.int64)
@@ -261,21 +268,28 @@ def _bands(cy, cx, props, ground, steps=None):
     return bands.dissolve(by=list(props), as_index=False)
 
 
-def _sample(cy, cx, props, pieces, steps=None):
+def _sample(cy, cx, props, pieces, steps=None, empty=None):
     """`pieces` (the land-cover polygons a species layer is drawn on, with their own
     columns) each with the cells' `props` at its middle, interpolated as for _bands and
     rounded to `steps` (1); pieces off the drawn area are dropped. For a ground too fine
-    to cut into bands."""
+    to cut into bands. `empty`: the (cy, cx) of cells left out on purpose (outside the
+    spectacle's climate, or no peak this year). A piece whose middle lies in one is
+    dropped: a piece is drawn whole, so it goes by the cell its middle lies in (a band
+    instead ends halfway to such a cell, see _fine)."""
     import geopandas as gpd
 
     south, west, grids = _fine(cy, cx, props)
     step = CELL / FINE
     middle = pieces.geometry.representative_point()
-    i = np.floor((middle.y.to_numpy() - south) / step).astype(np.int64)
-    j = np.floor((middle.x.to_numpy() - west) / step).astype(np.int64)
+    my, mx = middle.y.to_numpy(), middle.x.to_numpy()
+    i = np.floor((my - south) / step).astype(np.int64)
+    j = np.floor((mx - west) / step).astype(np.int64)
     first = next(iter(grids.values()))
     ok = (i >= 0) & (i < first.shape[0]) & (j >= 0) & (j < first.shape[1])
     ok[ok] = np.isfinite(first[i[ok], j[ok]])
+    if empty is not None:  # cells packed as _cells packs them
+        cell = np.rint(my / CELL).astype(np.int64) * 100_000 + np.rint(mx / CELL).astype(np.int64)
+        ok &= ~np.isin(cell, np.asarray(empty[0], np.int64) * 100_000 + np.asarray(empty[1], np.int64))
     steps = {k: (steps or {}).get(k, 1) for k in props}
     values = {k: np.rint(grids[k][i[ok], j[ok]] / steps[k]) * steps[k] for k in props}
     own = {c: pieces[c].to_numpy()[ok] for c in pieces.columns if c != pieces.geometry.name}
@@ -379,7 +393,8 @@ def build_peaks(master_path, region_code, r2_prefix, to_pmtiles, upload, *, labe
           f"{int((np.isfinite(peak) & ~grows).sum())} outside its climate)")
     features = []
     if drawn.any():
-        features = _bands(cy[drawn], cx[drawn], {"peak": peak[drawn]}, ground, {"peak": PEAK_STEP})
+        features = _bands(cy[drawn], cx[drawn], {"peak": peak[drawn]}, ground, {"peak": PEAK_STEP},
+                          empty=(cy[~drawn], cx[~drawn]))
     bands = publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload, build_mbtiles)
     return {"cells": len(peak), "drawn": int(drawn.sum()), "bands": bands}
 
