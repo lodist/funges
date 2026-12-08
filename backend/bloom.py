@@ -435,11 +435,7 @@ def build_spectacles(master_path, region_code, r2_prefix, to_pmtiles, upload, *,
     if not due:
         print(f"Spectacles: none in season on {today}, skipped.")
         return {}
-    # A spectacle on a fixed date (wattle, mimosa) reads no weather: alone, it downloads nothing.
-    if any(getattr(build, "needs_master", True) for _, build in due):
-        local, downloaded = _local_master(master_path)
-    else:
-        local, downloaded = master_path, False
+    local, downloaded = _local_master(master_path)
     out = {}
     try:
         for name, build in due:

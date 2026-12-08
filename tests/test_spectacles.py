@@ -319,41 +319,114 @@ def test_wattle_and_mimosa_seasons():
     assert wattle.season_north(date(2027, 5, 1)) is None and wattle.season_north(date(2026, 11, 30)) is None
 
 
-def test_build_wattle_draws_the_masked_bush_on_its_normal_date(tmp_path, monkeypatch):
+def _wattle_peak(first, t, model):
+    """The day a constant daily mean `t` (below the model's `below`, if any) brings the model to
+    its peak: its cool days counted from its start, then its degree-days."""
+    begin = model["start"] + max(model.get("days", 0) - 1, 0)
+    return first + timedelta(days=begin + int(np.ceil(model["forcing"] / (t - model["base"]))) - 1)
+
+
+def test_wattle_peak_counts_degree_days_once_the_autumn_has_cooled():
+    # Degree-days above 0 °C to 16, counted from the third day below 16 °C since day 2.
+    m = dict(start=2, below=16.0, days=3, base=0.0, forcing=16.0)
+    t = np.full((3, 30), 8.0)
+    t[1, :10] = 20.0  # a warm autumn: its cool days start on day 10
+    t[2] = 20.0  # never cool: no peak
+    # Days 2, 3 and 4 are cool: the count starts on day 4 (8) and reaches 16 on day 5. The warm
+    # autumn's starts on day 12 and peaks on day 13.
+    peak = wattle.peak_index(t, **m)
+    assert peak[:2].tolist() == [5.0, 13.0] and np.isnan(peak[2])
+    # Without a count of cool days the degree-days run from the start: 8 on day 2, 16 on day 3.
+    assert wattle.peak_index(t[:1], start=2, base=0.0, forcing=16.0).tolist() == [3.0]
+
+
+def test_build_wattle_forecasts_the_masked_bush_from_the_weather(tmp_path, monkeypatch):
     # Bush (611) inside the mask is drawn; grassland (631) and bush outside the mask are not.
     monkeypatch.setattr(wattle, "in_mask", lambda lat, lon, macro: np.asarray(lon) < 145.0)
+    today = date(2026, 7, 15)
+    _master(tmp_path / "m.parquet", date(2026, 1, 1), today + timedelta(days=6),
+            {(-38.0, 144.0): 11.0, (-38.0, 146.0): 11.0})
     land = gpd.GeoDataFrame({"raster_val": [611, 631, 611]},
-                            geometry=[box(144.0, -38.0, 144.1, -37.9), box(144.2, -38.0, 144.3, -37.9),
-                                      box(146.0, -38.0, 146.1, -37.9)], crs="EPSG:4326")
+                            geometry=[box(143.96, -38.04, 144.04, -37.96), box(144.0, -38.04, 144.04, -37.96),
+                                      box(145.96, -38.04, 146.04, -37.96)], crs="EPSG:4326")
     uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
     out = wattle.build_wattle(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload, land=land,
-                              build_mbtiles=build_mbtiles, today=date(2026, 7, 15))
+                              build_mbtiles=build_mbtiles, today=today, normals=_normals(11.0))
     assert set(uploads) == {"ANZ/anz_wattle.pmtiles"} and layers[0][1] == "anz_wattle"
-    peaks = [f["properties"]["peak"] for f in layers[0][0]["features"]]
-    assert peaks == [(date(2026, 8, 20) - bloom.EPOCH).days] and out == {"pieces": 1}
-    # The same tree in the north is mimosa, peaking on 15 February of the winter's year.
-    land_eu = gpd.GeoDataFrame({"raster_val": [323]}, geometry=[box(6.9, 43.5, 7.0, 43.6)], crs="EPSG:4326")
+    peak = _wattle_peak(date(2026, 1, 1), 11.0, wattle.MODEL["ANZ"])
+    assert [f["properties"]["peak"] for f in layers[0][0]["features"]] == [(peak - bloom.EPOCH).days]
+    # The bush at 146 E has its own weather cell and a peak, but lies outside the mask.
+    assert out == {"cells": 2, "drawn": 2, "pieces": 1}
+    # The same tree in the north is mimosa: its series starts on 1 October before the winter, and
+    # a warmer winter peaks earlier. At 9 °C the 40th cool day since 1 November is 10 December;
+    # 17 days at 9 °C to 26 December, then the normals' 10 °C, reach 562 on 5 February.
+    land_eu = gpd.GeoDataFrame({"raster_val": [323, 323]}, geometry=[box(7.96, 49.96, 8.04, 50.04),
+                                                                     box(8.06, 49.96, 8.14, 50.04)], crs="EPSG:4326")
     monkeypatch.setattr(wattle, "in_mask", lambda lat, lon, macro: np.ones(len(lat), bool))
-    wattle.build_wattle(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, land=land_eu,
-                        build_mbtiles=build_mbtiles, today=date(2026, 12, 20))
+    today = date(2026, 12, 20)
+    _master(tmp_path / "eu.parquet", date(2026, 10, 1), today + timedelta(days=6), {(50.0, 8.0): 9.0, (50.0, 8.1): 12.0})
+    wattle.build_wattle(tmp_path / "eu.parquet", "se", "EU/SE", to_pmtiles, upload, land=land_eu,
+                        build_mbtiles=build_mbtiles, today=today, normals=_normals(10.0))
     assert "EU/SE/se_mimosa.pmtiles" in uploads
-    assert layers[1][0]["features"][0]["properties"]["peak"] == (date(2027, 2, 15) - bloom.EPOCH).days
+    cold, warm = [f["properties"]["peak"] for f in layers[1][0]["features"]]
+    assert cold == (date(2027, 2, 5) - bloom.EPOCH).days and warm < cold
     assert wattle.build_wattle(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload, land=land,
                                today=date(2026, 12, 1)) is None
+
+
+# Normals at which a normal year peaks after LATEST_NORMAL_PEAK (15 April, 15 October) but before
+# the season ends: 19 April in Europe, 23 April in the US, 23 October in Australia/New Zealand.
+@pytest.mark.parametrize("region, prefix, tiles, first, today, lat, lon, raster, late", [
+    ("se", "EU/SE", "mimosa", date(2026, 10, 1), date(2027, 3, 1), 50.0, 8.0, 323, 4.3),
+    ("usw", "USA/USW", "mimosa", date(2026, 10, 1), date(2027, 3, 1), 34.0, -116.0, 41, 3.6),
+    ("anz", "ANZ", "wattle", date(2027, 1, 1), date(2027, 8, 1), -38.0, 144.0, 611, 3.7)])
+def test_build_wattle_draws_nothing_where_a_normal_year_peaks_too_late(tmp_path, monkeypatch, region, prefix, tiles,
+                                                                       first, today, lat, lon, raster, late):
+    # A mild season so far, the same in both runs, peaks well inside the season: only the normals
+    # differ. Where a normal year peaks after the gate the place is too cold to draw.
+    monkeypatch.setattr(wattle, "in_mask", lambda lat, lon, macro: np.ones(len(lat), bool))
+    _master(tmp_path / "m.parquet", first, today + timedelta(days=6), {(lat, lon): 12.0})
+    land = gpd.GeoDataFrame({"raster_val": [raster]}, geometry=[box(lon - 0.04, lat - 0.04, lon + 0.04, lat + 0.04)],
+                            crs="EPSG:4326")
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    for t2m in (10.0, late):
+        out = wattle.build_wattle(tmp_path / "m.parquet", region, prefix, to_pmtiles, upload, land=land,
+                                  build_mbtiles=build_mbtiles, today=today, normals=_normals(t2m))
+        assert out["drawn"] == (1 if t2m == 10.0 else 0)
+    assert set(uploads) == {f"{prefix}/{region}_{tiles}.pmtiles"}
+
+
+def test_build_wattle_does_not_fill_a_cell_it_leaves_out(tmp_path, monkeypatch):
+    # Eight cells peak; the middle one, warm all winter, never counts its cool days and has no
+    # peak. Its piece is not drawn, though the lattice fills such a hole from its neighbours.
+    monkeypatch.setattr(wattle, "in_mask", lambda lat, lon, macro: np.ones(len(lat), bool))
+    today = date(2027, 4, 24)
+    cells = {(round(50.0 + dy, 1), round(8.0 + dx, 1)): 12.0 for dy in (-0.1, 0.0, 0.1) for dx in (-0.1, 0.0, 0.1)}
+    cells[(50.0, 8.0)] = 20.0
+    _master(tmp_path / "m.parquet", date(2026, 10, 1), today + timedelta(days=6), cells)
+    land = gpd.GeoDataFrame({"raster_val": [323, 323]}, geometry=[box(7.96, 49.96, 8.04, 50.04),
+                                                                  box(8.06, 49.96, 8.14, 50.04)], crs="EPSG:4326")
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = wattle.build_wattle(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, land=land,
+                              build_mbtiles=build_mbtiles, today=today, normals=_normals(10.0))
+    assert out["drawn"] == 8 and out["pieces"] == 1
+    [feature] = layers[0][0]["features"]
+    assert feature["geometry"]["coordinates"][0][0][0] > 8.05  # the eastern piece, in a cell that peaks
 
 
 def test_build_wattle_mends_invalid_pieces_whole(tmp_path, monkeypatch):
     from shapely.geometry import Polygon
 
     # A self-crossing bowtie: buffer(0) alone keeps one of its two triangles.
-    bowtie = Polygon([(144.0, -38.0), (144.2, -37.8), (144.2, -38.0), (144.0, -37.8)])
+    bowtie = Polygon([(143.96, -38.04), (144.04, -37.96), (144.04, -38.04), (143.96, -37.96)])
     monkeypatch.setattr(wattle, "in_mask", lambda lat, lon, macro: np.ones(len(lat), bool))
+    _master(tmp_path / "m.parquet", date(2026, 1, 1), date(2026, 8, 7), {(-38.0, 144.0): 11.0})
     land = gpd.GeoDataFrame({"raster_val": [611]}, geometry=[bowtie], crs="EPSG:4326")
     uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
     wattle.build_wattle(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload, land=land,
-                        build_mbtiles=build_mbtiles, today=date(2026, 8, 1))
+                        build_mbtiles=build_mbtiles, today=date(2026, 8, 1), normals=_normals(11.0))
     drawn = gpd.GeoDataFrame.from_features(layers[0][0]["features"])
-    assert drawn.geometry.is_valid.all() and drawn.area.sum() == pytest.approx(0.02)
+    assert drawn.geometry.is_valid.all() and drawn.area.sum() == pytest.approx(0.0032)  # both triangles
 
 
 def test_wattle_mask_lookup(monkeypatch, tmp_path):

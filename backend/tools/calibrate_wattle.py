@@ -16,13 +16,18 @@ moved from POWER's grid elevation to the median ground elevation of its records 
 90 m through Open-Meteo, at 0.02 degrees), and cells under MIN_LAND land are dropped.
 
 The records: both taxa flower for weeks, and iNaturalist's flowering annotation is thin
-(about 7% of the records), so the default set is the plain records of a window around the
-usual peak (Jul-Sep south, Dec-Apr north) not annotated as budding, fruiting or without
-flowers. Plain records are also seen when the plants flower, so a median of them follows
-the bloom, but a window pulls every median toward its own middle: the proxy tables compare
-the sets (annotated flowering, 15 Jul-15 Sep / 15 Jan-15 Mar, the window, the wide window
-Jun-Oct / Nov-May) with the annotated median, and the sensitivity table reruns the best
-models on each set, on research-grade records only and on wild records only.
+(about 7% of the records). The plain records do not follow the bloom: the trees are recorded
+in every month (mimosa about as often in November and May as in February), so the median of
+the records in a window is that window's middle (16 February for 1 December - 30 April, 21
+February for 1 November - 31 May), and no model can beat a fixed date on it. The default set,
+`photo`, is the records that show open flowers: as annotated where someone annotated them, else
+as their first photo shows. data_tools' wattle_flower_photos.py scores each photo with CLIP
+against prompts for yellow flowers and for leaves, buds, pods and faded flowers, into
+<cache>/flower_labels.parquet, and a photo counts from PHOTO_FLOWER up. The proxy tables
+compare the sets (annotated flowering, photo, 15 Jul-15 Sep / 15 Jan-15 Mar, the window
+Jul-Sep / Dec-Apr, the wide window Jun-Oct / Nov-May) with the annotated median, and the
+sensitivity table reruns the best models on each set, on research-grade records only and on
+wild records only.
 
 Models, per analysis (Australia; Europe; California; Europe + California pooled):
   fixed date          the median observed peak of the training cell-years (the baseline);
@@ -51,8 +56,8 @@ that was best over the other years.
         [--set SET] [--min-records N] [--tmaxmin] [--no-lapse] [--keep-sea] [--grid]
         [--quality research] [--wild]
 
---set: `std` (default: the window), `narrow`, `wide` or `flowering`. --only: analyses to run,
-from AU, AU-golden, AU-silver, EU, CA, EUCA. --normals: where bloom_normals_EU.npz and
+--set: `photo` (default: photos in flower), `std` (the window), `narrow`, `wide` or
+`flowering`. --only: analyses to run, from AU, AU-golden, AU-silver, EU, CA, EUCA. --normals: where bloom_normals_EU.npz and
 _US.npz are (default: backend/generated, from R2); the Australian normals are
 fetched from POWER's climatology the way build_bloom_normals.py does and kept in the cache.
 
@@ -89,6 +94,8 @@ D1, D2 = "2013-10-01", "2026-10-31"
 YEARS = range(2014, 2027)
 MIN_RECORDS = 8
 MIN_FLOWERING = 5  # annotated records a cell-year needs for the proxy tables
+PHOTO_LABELS = "flower_labels.parquet"  # in the cache: id, p_flower (data_tools/wattle_flower_photos.py)
+PHOTO_FLOWER = 0.5  # p_flower from which a record's photo counts as in flower
 NO_PEAK = 30.0  # days of error charged to a cell-year the model gives no peak
 MARGIN = 0.5  # days of total a model must gain on the fixed date to replace it
 MIN_LAND = 0.5
@@ -199,6 +206,15 @@ def records(cache, macro, strict_accuracy=False):
     df = pd.DataFrame(rows, columns=["id", "date", "lat", "lon", "phen", "taxon", "grade", "captive"])
     df = df.drop_duplicates("id")
     df["flowering"] = df.phen == "flowering"
+    labels = cache / PHOTO_LABELS
+    if not labels.exists():
+        print(f"No {PHOTO_LABELS} in {cache}: the photo set holds the annotated records only "
+              "(data_tools' wattle_flower_photos.py writes it).")
+    p = pd.read_parquet(labels).drop_duplicates("id").set_index("id").p_flower if labels.exists() else {}
+    df["p_flower"] = df.id.map(p)
+    # In flower: as annotated where someone annotated it, else as the photo shows (a record without a
+    # scored photo is not in flower).
+    df["photo"] = (df.phen == "flowering") | ((df.phen == "") & (df.p_flower >= PHOTO_FLOWER))
     df["date"] = pd.to_datetime(df.date, errors="coerce")
     df = df.dropna(subset=["date"])
     north = macro not in SOUTH
@@ -258,6 +274,8 @@ def select(df, macro, which):
     """The records a set uses: annotated flowering, or the records in a window not annotated otherwise."""
     if which == "flowering":
         return df[df.flowering]
+    if which == "photo":
+        return df[df.photo]
     return df[(df.phen != "other") & in_window(df.date, MACROS[macro]["windows"][which])]
 
 
@@ -549,9 +567,10 @@ def counts(allrec, macro):
           [(t, len(g), int((g.grade == "research").sum()), int((~g.captive).sum()), int(g.captive.sum()),
             int(g.flowering.sum()), int((g.phen == "other").sum())) for t, g in allrec.groupby("taxon")])
     mon = allrec.date.dt.month
-    table(["month", "records", "annotated flowering", "annotated otherwise"],
+    table(["month", "records", "annotated flowering", "annotated otherwise", "photo scored", "photo in flower"],
           [(k, int((mon == k).sum()), int((allrec.flowering & (mon == k)).sum()),
-            int(((allrec.phen == "other") & (mon == k)).sum())) for k in m["months"]])
+            int(((allrec.phen == "other") & (mon == k)).sum()), int((allrec.p_flower.notna() & (mon == k)).sum()),
+            int((allrec.photo & (mon == k)).sum())) for k in m["months"]])
     table(["bloom year", "records", "annotated flowering", "in the std window"],
           [(y, int((allrec.year == y).sum()), int((allrec.flowering & (allrec.year == y)).sum()),
             int(len(select(allrec[allrec.year == y], macro, "std")))) for y in YEARS])
@@ -568,8 +587,11 @@ def proxy_check(allrec, macro):
                               ("cell, all years", ["clat", "clon"], 15)):
         fl = a[a.flowering].groupby(keys).idx.agg(["median", "size"])
         fl = fl[fl["size"] >= minf]
-        for which in ("narrow", "std", "wide"):
-            p = select(a, macro, which).groupby(keys).idx.agg(["median", "size"])
+        for which in ("photo", "narrow", "std", "wide"):
+            # The photo set holds the annotated records too: here it keeps only the unannotated ones,
+            # the photos alone, so that it is checked against records it does not contain.
+            src = a[a.phen == ""] if which == "photo" else a
+            p = select(src, macro, which).groupby(keys).idx.agg(["median", "size"])
             j = fl.join(p, rsuffix="_p", how="inner")
             j = j[j.size_p >= (MIN_RECORDS if level == "cell-year" else 15)]
             if len(j) < 3:
@@ -832,14 +854,14 @@ def dry_run(res, recs, cache, args):
 
 def cutoff(res, recs, args):
     """The normal-year peak (normals only) at every 0.1 degree cell holding a window record, for the model's
-    own climate: a place is drawn only if a normal year peaks by LATEST_NORMAL_PEAK."""
+    own climate: a place is drawn only if a normal year peaks by wattle.LATEST_NORMAL_PEAK."""
     label, macros, taxa = ANALYSES[res["name"]]
     m, p = res["pick"]["model"], res["pick"]["params"]
     if family(m) in ("fixed", "shift", "shift-line"):
         own = forecast(m, p, res["nt"], res["nt"], res["c"].lat.to_numpy(), xmat(res["c"]))
         print(f"{label}: the recommended model's normal-year peak falls on {day_name(np.nanmin(own), macros[0])} - "
               f"{day_name(np.nanmax(own), macros[0])} at the calibration's cells: it reaches every place, so the "
-              f"ground, not the model, decides where it is drawn (LATEST_NORMAL_PEAK (12, 31)).")
+              f"ground, not the model, decides where it is drawn.")
         if "dd" not in res["best"]:
             return
         m, p = res["best"]["dd"]["model"], res["best"]["dd"]["params"]
@@ -871,9 +893,10 @@ def sensitivity(name, recs, cache, args):
     label, macros, taxa = ANALYSES[name]
     macro = macros[0]
     rows = []
-    sets = [("flowering", 5, None, False), ("narrow", args.min_records, None, False), ("std", 5, None, False),
-            ("std", args.min_records, None, False), ("std", 15, None, False), ("wide", args.min_records, None, False),
-            ("std", args.min_records, "research", False), ("std", args.min_records, None, True)]
+    sets = [("photo", 5, None, False), ("photo", args.min_records, None, False), ("photo", 15, None, False),
+            ("photo", args.min_records, "research", False), ("photo", args.min_records, None, True),
+            ("flowering", 5, None, False), ("narrow", args.min_records, None, False),
+            ("std", args.min_records, None, False), ("wide", args.min_records, None, False)]
     for which, mr, quality, wild in sets:
         a = argparse.Namespace(**{**vars(args), "quality": quality, "wild": wild, "min_records": mr})
         c, t, nt = build(name, recs, cache, a, which)
@@ -905,7 +928,7 @@ def main():
     ap.add_argument("--normals", type=Path, default=ROOT / "backend" / "generated",
                     help="where bloom_normals_EU.npz and bloom_normals_US.npz are (read only)")
     ap.add_argument("--only", help="analyses to run, comma separated, from " + ", ".join(ANALYSES))
-    ap.add_argument("--set", choices=("std", "narrow", "wide", "flowering"), default="std")
+    ap.add_argument("--set", choices=("photo", "std", "narrow", "wide", "flowering"), default="photo")
     ap.add_argument("--min-records", type=int, default=MIN_RECORDS, help="records a cell-year needs")
     ap.add_argument("--quality", choices=("research", "needs_id", "casual"), help="only records of this grade")
     ap.add_argument("--wild", action="store_true", help="only records not marked cultivated or captive")
