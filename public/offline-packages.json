@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T03:25:16.347076Z",
+  "generatedAt": "2026-12-10T18:39:17.152486Z",
   "packages": [
     {
       "id": "eu",
@@ -15,8 +15,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "4ac973920636",
-      "updatedAt": "2026-12-10T03:12:16Z",
+      "version": "6aae4deb459f",
+      "updatedAt": "2026-12-10T03:42:47Z",
       "published": true,
       "resources": [
         {
@@ -31,10 +31,10 @@
         {
           "id": "ne-forecast",
           "kind": "forecast",
-          "version": "6c271f9abb06c28fc881297768f531ab",
+          "version": "eb902374c45be33f1f6cd20a4ed93d08",
           "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
-          "sizeBytes": 7771001,
-          "etag": "6c271f9abb06c28fc881297768f531ab"
+          "sizeBytes": 7727005,
+          "etag": "eb902374c45be33f1f6cd20a4ed93d08"
         },
         {
           "id": "se-forecast",
@@ -59,8 +59,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "6e8c9eed3cdc",
-      "updatedAt": "2026-12-09T04:15:59Z",
+      "version": "b5f3c04c6fa5",
+      "updatedAt": "2026-12-10T05:19:17Z",
       "published": true,
       "resources": [
         {
@@ -75,18 +75,18 @@
         {
           "id": "use-forecast",
           "kind": "forecast",
-          "version": "5802287183ee2ad67c1800a4c6e29c1b",
+          "version": "ce49fa64346e00807b46ba2da54082f3",
           "sourceUrl": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
-          "sizeBytes": 6129456,
-          "etag": "5802287183ee2ad67c1800a4c6e29c1b"
+          "sizeBytes": 6081666,
+          "etag": "ce49fa64346e00807b46ba2da54082f3"
         },
         {
           "id": "usw-forecast",
           "kind": "forecast",
-          "version": "5ff7dc0e5462668e207e23b016b12ebb",
+          "version": "a2e39f3338e9fb8298791000c845cc16",
           "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
-          "sizeBytes": 7097378,
-          "etag": "5ff7dc0e5462668e207e23b016b12ebb"
+          "sizeBytes": 7047672,
+          "etag": "a2e39f3338e9fb8298791000c845cc16"
         }
       ]
     }
