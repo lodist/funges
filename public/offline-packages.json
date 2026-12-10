@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T11:47:40.079367Z",
+  "generatedAt": "2026-12-10T03:25:16.347076Z",
   "packages": [
     {
       "id": "eu",
@@ -15,8 +15,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "2c11da1b4a70",
-      "updatedAt": "2026-12-09T03:13:24Z",
+      "version": "4ac973920636",
+      "updatedAt": "2026-12-10T03:12:16Z",
       "published": true,
       "resources": [
         {
@@ -39,10 +39,10 @@
         {
           "id": "se-forecast",
           "kind": "forecast",
-          "version": "1d2fb85d3528e7baf49c942f9841d06a",
+          "version": "48207717c0b5d4284351102552eb3036",
           "sourceUrl": "https://data.fung.es/EU/SE/se_forecast.pmtiles",
-          "sizeBytes": 10937395,
-          "etag": "1d2fb85d3528e7baf49c942f9841d06a"
+          "sizeBytes": 10976639,
+          "etag": "48207717c0b5d4284351102552eb3036"
         }
       ]
     },
