@@ -39,6 +39,13 @@ def _master(path, first, last, cells, rain=None, elevation=None):
     pd.DataFrame(rows).to_parquet(path, index=False)
 
 
+@pytest.fixture
+def no_local_cutoff(monkeypatch):
+    """Wattle builds without the local cutoff: no recorded places, no limit."""
+    monkeypatch.setattr(wattle, "recorded", lambda macro: ())
+    monkeypatch.setattr(wattle, "local_limit", lambda lat, *a: np.full(len(lat), np.inf))
+
+
 def _capture():
     uploads, layers = {}, []
 
@@ -378,6 +385,7 @@ def test_wattle_peak_counts_degree_days_once_the_autumn_has_cooled():
     assert wattle.peak_index(t[:1], start=2, base=0.0, forcing=16.0).tolist() == [3.0]
 
 
+@pytest.mark.usefixtures("no_local_cutoff")
 def test_build_wattle_forecasts_the_masked_bush_from_the_weather(tmp_path, monkeypatch):
     # Bush (611) inside the mask is drawn; grassland (631) and bush outside the mask are not.
     monkeypatch.setattr(wattle, "in_mask", lambda lat, lon, macro: np.asarray(lon) < 145.0)
@@ -418,6 +426,7 @@ def test_build_wattle_forecasts_the_masked_bush_from_the_weather(tmp_path, monke
     ("se", "EU/SE", "mimosa", date(2026, 10, 1), date(2027, 3, 1), 50.0, 8.0, 323, 4.44, 4.40),
     ("usw", "USA/USW", "mimosa", date(2026, 10, 1), date(2027, 3, 1), 34.0, -116.0, 41, 3.87, 3.83),
     ("anz", "ANZ", "wattle", date(2027, 1, 1), date(2027, 8, 1), -38.0, 144.0, 611, 3.99, 3.95)])
+@pytest.mark.usefixtures("no_local_cutoff")
 def test_build_wattle_draws_nothing_where_a_normal_year_peaks_too_late(tmp_path, monkeypatch, region, prefix, tiles,
                                                                        first, today, lat, lon, raster, on_the_day,
                                                                        day_after):
@@ -444,6 +453,7 @@ def test_build_wattle_draws_nothing_where_a_normal_year_peaks_too_late(tmp_path,
      dict(t=20.0, elevation=100.0, piece=(-0.04, 0.04))),
     ("anz", "ANZ", 611, date(2027, 1, 1), date(2027, 10, 24), -38.0, 144.0,
      dict(t=12.0, elevation=2500.0, piece=(-0.04, 0.0)))])
+@pytest.mark.usefixtures("no_local_cutoff")
 def test_build_wattle_does_not_fill_a_cell_it_leaves_out(tmp_path, monkeypatch, region, prefix, raster, first, today,
                                                          lat, lon, middle):
     monkeypatch.setattr(wattle, "in_mask", lambda lat, lon, macro: np.ones(len(lat), bool))
@@ -462,6 +472,7 @@ def test_build_wattle_does_not_fill_a_cell_it_leaves_out(tmp_path, monkeypatch, 
     assert feature["geometry"]["coordinates"][0][0][0] > lon + 0.05  # the eastern piece, in a cell that peaks
 
 
+@pytest.mark.usefixtures("no_local_cutoff")
 def test_build_wattle_mends_invalid_pieces_whole(tmp_path, monkeypatch):
     from shapely.geometry import Polygon
 
@@ -479,8 +490,41 @@ def test_build_wattle_mends_invalid_pieces_whole(tmp_path, monkeypatch):
 
 def test_wattle_mask_lookup(monkeypatch, tmp_path):
     path = tmp_path / "wattle_mask_ANZ.npz"
-    np.savez_compressed(path, lat0=-40.0, lon0=140.0, step=1.0, mask=np.array([[True, False], [False, True]]))
+    np.savez_compressed(path, lat0=-40.0, lon0=140.0, step=1.0, mask=np.array([[True, False], [False, True]]),
+                        recorded=np.array([[False, True], [False, False]]))
     monkeypatch.setattr(wattle.r2, "generated", lambda p: path)
     assert wattle.in_mask([-39.5, -39.5, -38.5, -45.0], [140.5, 141.5, 141.5, 140.5], "ANZ").tolist() == [
         True, False, True, False]
+    lat, lon = wattle.recorded("ANZ")  # the middle of the one recorded cell
+    assert lat.tolist() == [-39.5] and lon.tolist() == [141.5]
+
+
+def test_local_limit_is_the_latest_recorded_place_within_reach():
+    # Place A (50.05, 8.05) sits between four cells and takes the earliest peak among them, the
+    # empty one left out: 100. Place B (50.05, 8.95) has one cell around it: 140. The cell at 8.5
+    # lies within 50 km of both and takes the later; 52 N has no place within reach.
+    lat = np.array([50.0, 50.0, 50.1, 50.1, 50.0, 50.0, 52.0])
+    lon = np.array([8.0, 8.1, 8.0, 8.1, 8.5, 8.9, 8.0])
+    peak = np.array([100.0, 110.0, 120.0, np.nan, 300.0, 140.0, 50.0])
+    limit = wattle.local_limit(lat, lon, peak, np.array([50.05, 50.05]), np.array([8.05, 8.95]))
+    assert limit[:6].tolist() == [100.0, 100.0, 100.0, 100.0, 140.0, 140.0] and np.isnan(limit[6])
+
+
+def test_build_wattle_drops_a_hill_far_colder_than_where_it_is_recorded(tmp_path, monkeypatch):
+    # The same mild winter at 100 m and at 900 m: by the normals the hill peaks in early April,
+    # inside the gate but weeks after the lowland where the bush is recorded. Recorded only far
+    # away, the hill keeps the gate alone.
+    monkeypatch.setattr(wattle, "in_mask", lambda lat, lon, macro: np.ones(len(lat), bool))
+    today = date(2027, 3, 1)
+    _master(tmp_path / "m.parquet", date(2026, 10, 1), today + timedelta(days=6), {(50.0, 8.0): 12.0, (50.0, 8.2): 12.0},
+            elevation={(50.0, 8.2): 900.0})
+    land = gpd.GeoDataFrame({"raster_val": [323, 323]}, geometry=[box(7.96, 49.96, 8.04, 50.04),
+                                                                 box(8.16, 49.96, 8.24, 50.04)], crs="EPSG:4326")
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    for place, drawn in (((49.95, 7.95), 1), ((45.05, 8.05), 2)):
+        monkeypatch.setattr(wattle, "recorded", lambda macro, p=place: (np.array([p[0]]), np.array([p[1]])))
+        out = wattle.build_wattle(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, land=land,
+                                  build_mbtiles=build_mbtiles, today=today, normals=_normals(10.0))
+        assert (out["drawn"], out["pieces"]) == (drawn, drawn)
+    assert [f["geometry"]["coordinates"][0][0][0] < 8.1 for f in layers[0][0]["features"]] == [True]
 
