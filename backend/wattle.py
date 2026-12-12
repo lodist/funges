@@ -9,8 +9,10 @@ mid-February in Galicia and later where the winter is colder; a mild winter brin
 The US West runs the same form fitted on Europe and California together (60 days, 412 °C·days):
 California alone, one climate, cannot tell a model from a date. Wattle in Australia/New
 Zealand: 425 °C·days above 0 °C from 1 July, early August in Adelaide, mid-August in Melbourne,
-late August in Canberra. Where a normal year peaks after LATEST_NORMAL_PEAK (15 April, in the
-south 15 October), mountains within the mask, nothing is drawn.
+late August in Canberra. Nothing is drawn where a normal year peaks more than MARGIN later than
+at every place within RADIUS_KM where the wattles are recorded, nor anywhere after
+LATEST_NORMAL_PEAK (15 April, in the south 15 October): the mask takes in hills and mountains
+around the stands where none grow.
 
 Fitted with backend/tools/calibrate_wattle.py on NASA POWER temperatures and the iNaturalist
 records that show the trees in flower (annotated, or by their photo: data_tools'
@@ -22,12 +24,13 @@ Drawn as fall foliage is, on the land pieces the region's species layers are dra
 handed over by the MapLayer script: the bush and woods of LAND, where the wattles are
 recorded en masse (backend/generated/wattle_mask_<ANZ|EU|US>.npz, from data_tools'
 build_spectacle_ground.py: their share of plant records within 50 km at least a tenth of
-their typical share, and at least 100 of their records within 50 km), each piece coloured
-by the forecast at its middle.
+their typical share, and at least 100 of their records within 50 km; the file also keeps the
+0.1° cells with a record at all), each piece coloured by the forecast at its middle.
 """
 from __future__ import annotations
 
 import os
+import warnings
 from datetime import date
 
 import numpy as np
@@ -45,6 +48,12 @@ MODEL = {"ANZ": dict(start=181, base=0.0, forcing=425.0),  # 1 July (30 June in 
 # California's, 0.3% of Australia's), it is mountains inside the mask, where the forecast would
 # be an extrapolation.
 LATEST_NORMAL_PEAK = {"ANZ": (10, 15), "EU": (4, 15), "US": (4, 15)}
+# And locally: a cell is drawn only if a normal year peaks there at most MARGIN days later than at
+# the latest of the places within RADIUS_KM where the wattles are recorded (the 0.1° cells with a
+# record in the mask's file). Around Rome that keeps the coast and the Alban Hills and drops the
+# Monti Cimini. MARGIN: places left out in turn, a week keeps 99% of the records in every region.
+RADIUS_KM = 50.0  # the mask's own scale
+MARGIN = 7.0  # days
 SOUTH = frozenset({"anz"})
 NORTH = frozenset({"se", "ne", "usw"})
 # Australia/New Zealand: native forest, trees outside it, shrub. Europe (CORINE): broadleaf,
@@ -78,6 +87,33 @@ def in_mask(lat, lon, macro):
     out = np.zeros(len(i), bool)
     out[inside] = grid[i[inside], j[inside]]
     return out
+
+
+def recorded(macro):
+    """(lat, lon) of the middles of the 0.1° cells where the wattles are recorded at all."""
+    m = np.load(r2.generated(bloom._BACKEND / "generated" / f"wattle_mask_{macro}.npz"))
+    i, j = np.nonzero(m["recorded"])
+    step = float(m["step"])
+    return float(m["lat0"]) + (i + 0.5) * step, float(m["lon0"]) + (j + 0.5) * step
+
+
+def local_limit(lat, lon, normal_peak, rlat, rlon, radius_km=RADIUS_KM):
+    """For each cell (lat, lon and its normal-year peak), the latest normal-year peak among the
+    recorded places (rlat, rlon) within radius_km, NaN where there is none. A place takes the
+    earliest peak of the four cells around it (the record grid is offset from the cells by half a
+    cell): its record may lie in the warmest, and one hill cell must not let the hills in."""
+    from scipy.spatial import cKDTree
+
+    cells = cKDTree(bloom._unit(lat, lon))
+    places = bloom._unit(rlat, rlon)
+    _, near = cells.query(places, k=4, distance_upper_bound=np.radians(bloom.CELL))
+    with np.errstate(invalid="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)  # a place without a peaking cell around it
+        place_peak = np.nanmin(np.append(np.asarray(normal_peak, float), np.nan)[near], axis=1)
+    pairs = cKDTree(places).sparse_distance_matrix(cells, radius_km / 6371.0, output_type="ndarray")
+    limit = np.full(len(cells.data), np.nan)
+    np.fmax.at(limit, pairs["j"], place_peak[pairs["i"]])
+    return limit
 
 
 def first_day(span, south):
@@ -129,7 +165,10 @@ def build_wattle(master_path, region_code, r2_prefix, to_pmtiles, upload,
     tmean = np.where(np.isfinite(obs), obs, normal)
     del obs
     macro = bloom.NORMALS_MACRO[region_code]
-    grows = peak_index(normal, **MODEL[macro]) <= (date(span[1].year, *LATEST_NORMAL_PEAK[macro]) - first).days
+    normal_peak = peak_index(normal, **MODEL[macro])
+    limit = local_limit(cy * bloom.CELL, cx * bloom.CELL, normal_peak, *recorded(macro)) + MARGIN
+    # fmin: a cell with no recorded place within RADIUS_KM keeps the gate alone.
+    grows = normal_peak <= np.fmin((date(span[1].year, *LATEST_NORMAL_PEAK[macro]) - first).days, limit)
     del normal
     peak = (first - bloom.EPOCH).days + peak_index(tmean, **MODEL[macro])
     drawn = np.isfinite(peak) & grows
