@@ -54,6 +54,22 @@ def test_a_species_must_be_possible_at_every_scale():
     assert prior[0] < 0.01
 
 
+def test_a_wider_scale_rules_out_what_thin_recording_left_open():
+    # Russia's east: too little looking at 50 and 150 km to tell; 700 km holds plenty and none of it.
+    targets = [np.array([0.0, 20.0])] * 3
+    backgrounds = [np.array([50.0, 1000.0]), np.array([400.0, 1000.0]), np.array([60000.0, 1000.0])]
+    assert brp.range_prior(targets[:2], backgrounds[:2])[0] > 0.5
+    assert brp.range_prior(targets, backgrounds)[0] < 0.01
+
+
+def test_a_macro_with_a_wider_scale_carries_it_in_its_stamp():
+    two = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
+    three = dict(two, scales_km=(50.0, 150.0, 700.0))
+    priors, taxa = {"amaranth": np.ones(brp.grid_shape(two))}, {"amaranth": [6109534]}
+    assert brp.built_from_other_inputs(brp.to_npz(two, priors, taxa), taxa, three)  # built before the 700 km test
+    assert not brp.built_from_other_inputs(brp.to_npz(three, priors, taxa), taxa, three)
+
+
 def test_regional_absence_does_not_overrule_records_nearby():
     # A mountain population (3 records) inside lowlands that never have it.
     local = (np.array([3.0, 20.0]), np.array([1000.0, 1000.0]))
