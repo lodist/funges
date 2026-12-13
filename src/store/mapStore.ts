@@ -272,7 +272,7 @@ export const REGION_BBOX: Record<string, [number, number, number, number]> = {
   use: [-125, 24, -66, 50], // US (whole): USE+USW always load together
   usw: [-125, 24, -66, 50],
   anz: [112, -48, 179, -10], // Australia and New Zealand, one region
-  ru: [19, 41, 45, 71], // Russia west of 44.75°E, Kaliningrad included
+  ru: [19, 41, 180, 82], // Russia to the antimeridian, Kaliningrad included
 };
 
 // Extract the region code (ne/se/use/usw/anz/ru) from a layer id like `mushroom_ne`

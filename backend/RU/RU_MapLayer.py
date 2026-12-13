@@ -235,8 +235,10 @@ for specie, valid_rasters in species_forest_mapping.items():
     )
 print("Assigning species scores (dominant-habitat, optimized)...")
 
-# --- 0) Compute DOMINANT raster per triangle (area-weighted in EPSG:3035) ---
-_proj = "EPSG:3035"
+# --- 0) Compute DOMINANT raster per triangle (area-weighted in EPSG:3576) ---
+# North Pole LAEA Russia: equal-area, and its distances (the KDTree below) stay within ~10% from
+# 41° N to the pole, Kaliningrad to Chukotka. Europe's EPSG:3035 is far off past the Urals.
+_proj = "EPSG:3576"
 _clipped_proj = clipped_tri_gdf.to_crs(_proj).copy()
 _clipped_proj["__area_m2"] = _clipped_proj.geometry.area
 
@@ -623,10 +625,10 @@ with tempfile.TemporaryDirectory() as tmpdir:
     build_mbtiles_from_geojson(fc_geojson_path, fc_mbtiles_path, f"{region_code}_forecast")
     if fc_mbtiles_path.exists():
         print(f"Forecast mbtiles: {fc_mbtiles_path.stat().st_size/1048576:.1f} MB")
-        upload_mbtiles_to_r2(fc_mbtiles_path, f"RU/{region_code}_forecast.mbtiles")
+        upload_mbtiles_to_r2(fc_mbtiles_path, f"RU/all/{region_code}_forecast.mbtiles")
         fc_pmtiles_path = Path(tmpdir) / f"{region_code}_forecast.pmtiles"
         if convert_mbtiles_to_pmtiles(fc_mbtiles_path, fc_pmtiles_path):
-            upload_mbtiles_to_r2(fc_pmtiles_path, f"RU/{region_code}_forecast.pmtiles")
+            upload_mbtiles_to_r2(fc_pmtiles_path, f"RU/all/{region_code}_forecast.pmtiles")
 
 # No spectacles here yet: bloom.py has no normals for Russia (NORMALS_MACRO), so the picker
 # says there is no forecast for them, as it does wherever a spectacle is not drawn.

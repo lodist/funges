@@ -45,7 +45,7 @@
     },
     "overlay-ru": {
       "type": "vector",
-      "url": "pmtiles://https://data.fung.es/RU/ru_forecast.pmtiles"
+      "url": "pmtiles://https://data.fung.es/RU/all/ru_forecast.pmtiles"
     },
     "hillshade": {
       "type": "raster",

@@ -41,7 +41,7 @@ REGION_URLS: dict[str, str] = {
     "USE": "https://data.fung.es/USA/USE/USE_weather_data.parquet",
     "USW": "https://data.fung.es/USA/USW/USW_weather_data.parquet",
     "ANZ": "https://data.fung.es/ANZ/ANZ_weather_data.parquet",
-    "RU": "https://data.fung.es/RU/RU_weather_data.parquet",
+    "RU": "https://data.fung.es/RU/all/RU_weather_data.parquet",
 }
 
 REGION_LABELS: dict[str, str] = {
