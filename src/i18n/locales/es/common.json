@@ -240,7 +240,16 @@
       "black_earth": "Tierras Negras",
       "central_russia": "Rusia central",
       "northwest_russia": "Noroeste de Rusia",
-      "russian_north": "Norte de Rusia"
+      "russian_north": "Norte de Rusia",
+      "middle_volga": "Volga Medio",
+      "urals": "Urales",
+      "altai": "Altái",
+      "west_siberia": "Siberia occidental",
+      "east_siberia": "Siberia oriental",
+      "yakutia": "Yakutia",
+      "far_east": "Lejano Oriente",
+      "sakhalin": "Sajalín",
+      "kamchatka": "Kamchatka"
     },
     "charts": {
       "rainfall": "Precipitación (mm)",

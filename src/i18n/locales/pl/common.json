@@ -247,7 +247,16 @@
       "black_earth": "Czarnoziem",
       "central_russia": "Rosja Centralna",
       "northwest_russia": "Północny Zachód Rosji",
-      "russian_north": "Północ Rosji"
+      "russian_north": "Północ Rosji",
+      "middle_volga": "Środkowa Wołga",
+      "urals": "Ural",
+      "altai": "Ałtaj",
+      "west_siberia": "Syberia Zachodnia",
+      "east_siberia": "Syberia Wschodnia",
+      "yakutia": "Jakucja",
+      "far_east": "Daleki Wschód",
+      "sakhalin": "Sachalin",
+      "kamchatka": "Kamczatka"
     },
     "charts": {
       "rainfall": "Opady (mm)",

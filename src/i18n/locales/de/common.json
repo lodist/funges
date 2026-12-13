@@ -240,7 +240,16 @@
       "black_earth": "Schwarzerdegebiet",
       "central_russia": "Zentralrussland",
       "northwest_russia": "Nordwestrussland",
-      "russian_north": "Russischer Norden"
+      "russian_north": "Russischer Norden",
+      "middle_volga": "Mittlere Wolga",
+      "urals": "Ural",
+      "altai": "Altai",
+      "west_siberia": "Westsibirien",
+      "east_siberia": "Ostsibirien",
+      "yakutia": "Jakutien",
+      "far_east": "Ferner Osten",
+      "sakhalin": "Sachalin",
+      "kamchatka": "Kamtschatka"
     },
     "charts": {
       "rainfall": "Niederschlag (mm)",

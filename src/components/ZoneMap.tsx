@@ -32,7 +32,7 @@ const REGION_BOUNDS: Record<string, LatLngBounds> = {
   ],
   RU: [
     [41, 19],
-    [71, 46],
+    [71, 180],
   ],
 };
 

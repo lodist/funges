@@ -247,7 +247,16 @@
       "black_earth": "Чернозёмье",
       "central_russia": "Центральная Россия",
       "northwest_russia": "Северо-Запад России",
-      "russian_north": "Русский Север"
+      "russian_north": "Русский Север",
+      "middle_volga": "Среднее Поволжье",
+      "urals": "Урал",
+      "altai": "Алтай",
+      "west_siberia": "Западная Сибирь",
+      "east_siberia": "Восточная Сибирь",
+      "yakutia": "Якутия",
+      "far_east": "Дальний Восток",
+      "sakhalin": "Сахалин",
+      "kamchatka": "Камчатка"
     },
     "charts": {
       "rainfall": "Осадки (мм)",

@@ -106,15 +106,25 @@ VISUAL_REGIONS: dict[str, dict[str, tuple]] = {
     },
     "RU": {
         # Order matters as above: Kaliningrad and the Caucasus first, central Russia before
-        # the north-west. The eastern edge north of Nizhny Novgorod is left out.
+        # the north-west, the Altai before West Siberia. Where few people live (Komi, the
+        # Arctic, Magadan and Chukotka) is left out, as Australia's outback is.
         "kaliningrad":      (21.0, 54.75, 1.6, 0.6, "Kaliningrad",       "#c8dff8"),
         "north_caucasus":   (42.4, 43.4,  3.0, 0.9, "North Caucasus",    "#e8e4c4"),
         "south_russia":     (40.0, 46.3,  5.2, 2.6, "South Russia",      "#fcd8b4"),
-        "lower_volga":      (43.2, 50.3,  2.4, 3.4, "Lower Volga",       "#dcd0fc"),
+        "lower_volga":      (44.0, 50.3,  3.2, 3.4, "Lower Volga",       "#dcd0fc"),
         "black_earth":      (38.5, 51.6,  4.6, 1.9, "Black Earth",       "#d4e4c8"),
         "central_russia":   (37.5, 55.4,  8.0, 2.6, "Central Russia",    "#fcc0c0"),
         "northwest_russia": (34.5, 59.6, 10.5, 2.4, "Northwest Russia",  "#b8ccf0"),
         "russian_north":    (37.0, 65.5,  9.5, 5.2, "Russian North",     "#fce8a8"),
+        "middle_volga":     (49.5, 56.0,  4.2, 3.0, "Middle Volga",      "#b4e0fc"),
+        "urals":            (57.8, 55.8,  4.8, 3.8, "Urals",             "#fcd4c0"),
+        "altai":            (85.8, 52.6,  4.0, 2.4, "Altai",             "#b8e8c4"),
+        "west_siberia":     (74.5, 56.8, 12.5, 4.8, "West Siberia",      "#dcd0fc"),
+        "east_siberia":     (103.0, 54.0, 13.0, 3.6, "East Siberia",     "#fcedb8"),
+        "yakutia":          (128.5, 61.8,  6.0, 3.0, "Yakutia",          "#c8dff8"),
+        "far_east":         (132.0, 47.0,  7.0, 5.2, "Far East",         "#fcc8d8"),
+        "sakhalin":         (142.9, 49.4,  1.6, 4.8, "Sakhalin",         "#b4ece0"),
+        "kamchatka":        (159.5, 55.5,  4.0, 5.0, "Kamchatka",        "#fcc0c0"),
     },
 }
 
