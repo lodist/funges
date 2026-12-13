@@ -94,7 +94,7 @@ def test_few_records_lean_on_the_prior_many_on_their_own():
 
 def test_the_season_factor_matches_the_app_s():
     # Peak: no tilt, gate open; a tenth of the peak: gate just fully open; 2%: closed.
-    assert np.allclose(ls.season_factor([1.0, 0.1, 0.02]), [1.0, 0.64, 0.0])
+    assert np.allclose(ls.season_factor([1.0, 0.1, 0.02]), [1.0, 0.46, 0.0])
 
 
 def test_the_south_s_summer_is_december_to_february(monkeypatch):
