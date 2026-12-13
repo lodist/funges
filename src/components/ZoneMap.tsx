@@ -30,6 +30,10 @@ const REGION_BOUNDS: Record<string, LatLngBounds> = {
     [-47.5, 113],
     [-15, 179],
   ],
+  RU: [
+    [41, 19],
+    [71, 46],
+  ],
 };
 
 const BASEMAP_URL = 'https://data.fung.es/basemap/world_z11_20260619.pmtiles';

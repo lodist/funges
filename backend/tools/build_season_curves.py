@@ -39,13 +39,16 @@ REGIONS = {
     "USE": {"env": "USE_SEASON_CURVES"},
     "USW": {"env": "USW_SEASON_CURVES"},
     "ANZ": {"env": "ANZ_SEASON_CURVES"},
+    "RU": {"env": "RU_SEASON_CURVES"},
 }
 
-# Macro-regions for zone curves (EU = NE∪SE, US = USE∪USW, ANZ on its own); both EU scripts share the EU file.
+# Macro-regions for zone curves (EU = NE∪SE, US = USE∪USW, ANZ and RU on their own); both EU
+# scripts share the EU file.
 MACROS = {
-    "EU": {"static_env": "EU_STATIC_INFO", "out_env": "EU_ZONE_SEASON_CURVES"},
-    "US": {"static_env": "US_STATIC_INFO", "out_env": "US_ZONE_SEASON_CURVES"},
-    "ANZ": {"static_env": "ANZ_STATIC_INFO", "out_env": "ANZ_ZONE_SEASON_CURVES"},
+    "EU": {"static_env": "EU_STATIC_INFO", "out_env": "EU_ZONE_SEASON_CURVES", "regions": ("NE", "SE")},
+    "US": {"static_env": "US_STATIC_INFO", "out_env": "US_ZONE_SEASON_CURVES", "regions": ("USE", "USW")},
+    "ANZ": {"static_env": "ANZ_STATIC_INFO", "out_env": "ANZ_ZONE_SEASON_CURVES", "regions": ("ANZ",)},
+    "RU": {"static_env": "RU_STATIC_INFO", "out_env": "RU_ZONE_SEASON_CURVES", "regions": ("RU",)},
 }
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -284,16 +287,19 @@ def sampling_boxes():
     South Europe's stopped at 12° E and reached 55.5° N, so its curve came from Poland
     and Czechia and none of it from Spain, Portugal or north-west Italy, and the
     Mediterranean zones (no zone curves) scored on it. East US stopped at 37.5° N; West
-    US reached 81.5° W, deep into the Midwest.
+    US reached 81.5° W, deep into the Midwest. A macro sets only its own regions' boxes: the
+    few places along Russia's border that infer_region gives the region next door would
+    otherwise shrink that region's box to themselves.
     """
     boxes = {}
     for code, macro in MACROS.items():
         lats, lons, _zones = load_static_coords(macro["static_env"])
         boxes[code] = _bounds(lats, lons)
         regions = np.array([infer_region(lon, lat) for lat, lon in zip(lats, lons)])
-        for region in np.unique(regions):
+        for region in macro["regions"]:
             mask = regions == region
-            boxes[str(region)] = _bounds(lats[mask], lons[mask])
+            if mask.any():
+                boxes[region] = _bounds(lats[mask], lons[mask])
     return boxes
 
 
@@ -369,7 +375,7 @@ def main():
 
     boxes = sampling_boxes()
 
-    # 1) Region curves (fallback layer): one curve set per NE/SE/USE/USW.
+    # 1) Region curves (fallback layer): one curve set per region.
     for region, reg in REGIONS.items():
         box = boxes[region]
         print(f"[{region}] GBIF box lat {box['lat']} lon {box['lon']}")

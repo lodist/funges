@@ -272,7 +272,7 @@ const REGIONS: ScoreRegionId[] = AMERICAS
   ? ['USE', 'USW']
   : ANZ
     ? ['ANZ']
-    : ['NE', 'SE'];
+    : ['NE', 'SE', 'RU'];
 
 /** What is up tonight, from the nightly forecast: the mushroom strong in the
  *  most areas, or, when no mushroom is (mid-winter), whatever is. Until the

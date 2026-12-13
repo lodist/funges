@@ -12,11 +12,11 @@ export default function PrivacyPolicyPage() {
         description={t('seoDescription')}
         canonicalUrl={`${import.meta.env.BASE_URL}privacy-policy`}
       />
-      <div className='privacy-policy-page max-w-4xl mx-auto px-4 py-8'>
+      <div className='privacy-policy-page max-w-4xl mx-auto px-4 py-8 [&_h2]:break-words [&_h2]:hyphens-auto'>
         <div className='space-y-8'>
           {/* Header */}
           <div className='text-center'>
-            <h1 className='text-3xl font-bold text-foreground dark:text-white mb-4'>
+            <h1 className='text-3xl font-bold text-foreground dark:text-white mb-4 break-words hyphens-auto'>
               {t('title')}
             </h1>
             <p className='text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto'>

@@ -264,7 +264,7 @@ function Band() {
           <dl className='grid grid-cols-3 gap-3 sm:gap-6'>
             {coverage.map(({ value, label }) => (
               <div key={label} className='flex min-w-0 flex-col'>
-                <dt className='order-2 text-xs text-happy-100 sm:text-sm'>
+                <dt className='order-2 text-xs break-words hyphens-auto text-happy-100 sm:text-sm'>
                   {label}
                 </dt>
                 <dd className='text-lg font-semibold tabular-nums text-happy-50 sm:text-2xl'>

@@ -1,4 +1,4 @@
-export type RegionId = 'NE' | 'SE' | 'USE' | 'USW' | 'ANZ';
+export type RegionId = 'NE' | 'SE' | 'USE' | 'USW' | 'ANZ' | 'RU';
 
 export interface ForagingRow {
   date: string;

@@ -55,7 +55,8 @@ export default function MapDock({
       <div
         role='group'
         aria-label={t('forecast.label', { defaultValue: 'Forecast' })}
-        className='grid grid-cols-7 gap-1'
+        // A day widens to fit a long "today" (Russian, French) instead of cutting it.
+        className='grid grid-cols-[repeat(7,minmax(min-content,1fr))] gap-1'
       >
         {days.map(({ day, name, date }) => {
           const active = day === activeDay;

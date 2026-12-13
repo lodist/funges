@@ -18,6 +18,12 @@ describe('forecastRegionForCoordinate', () => {
     [[-122.4, 37.8], 'USW'],
     [[151.2, -33.9], 'ANZ'], // Sydney
     [[174.8, -41.3], 'ANZ'], // Wellington
+    [[37.6, 55.75], 'RU'], // Moscow
+    [[30.3, 59.94], 'RU'], // St Petersburg
+    [[20.5, 54.71], 'RU'], // Kaliningrad
+    [[24.94, 60.17], 'NE'], // Helsinki, over the border
+    [[36.23, 49.99], 'NE'], // Kharkiv, Ukraine
+    [[33.52, 44.6], 'SE'], // Sevastopol: Crimea stays out
   ] as const)('maps %s to %s', (coordinate, expected) => {
     expect(forecastRegionForCoordinate([...coordinate])).toBe(expected);
   });
@@ -156,6 +162,7 @@ describe('resolveDataNerdRegion', () => {
     ['mushroom_usw', 'USW'],
     ['walnut_se_numbers', 'SE'],
     ['shaggy_mane_anz', 'ANZ'],
+    ['mushroom_ru', 'RU'],
   ])('resolves %s -> %s', (id, expected) => {
     expect(resolveDataNerdRegion(id)).toBe(expected);
   });

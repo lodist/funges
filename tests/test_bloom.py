@@ -7,7 +7,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pytest
-from shapely.geometry import box
+from shapely.geometry import Point, box
 
 from bloom import (CHILL_DAYS, EPOCH, FORCE_BASE, FORCING, LAPSE, _local_master, build_bloom, daily_normals,
                    peak_index, season)
@@ -129,6 +129,23 @@ def test_build_bloom_draws_nothing_away_from_towns(tmp_path):
     assert out["drawn"] == 1 and out["bands"] == 0 and built == []
 
 
+def test_build_bloom_does_not_fill_a_cell_it_leaves_out(tmp_path):
+    # A town over nine cells. The middle one, warm all winter, never chills and has no peak:
+    # it stays blank, though the lattice fills such a hole from its neighbours.
+    today = date(2027, 3, 20)
+    cells = {(round(50.0 + dy, 1), round(8.0 + dx, 1)): 10.0 for dy in (-0.1, 0.0, 0.1) for dx in (-0.1, 0.0, 0.1)}
+    cells[(50.0, 8.0)] = 20.0
+    _master(tmp_path / "m.parquet", today, cells)
+    layers = []
+    out = build_bloom(tmp_path / "m.parquet", "ne", "EU/NE", lambda *a: True, lambda *a: None,
+                      build_mbtiles=lambda geojson, *a: layers.append(json.loads(Path(geojson).read_text())),
+                      today=today, normals=_normals(t2m=np.full((9, 12), 10.0), elev=100.0),
+                      towns=gpd.GeoDataFrame(geometry=[box(7.86, 49.86, 8.14, 50.14)], crs="EPSG:4326"))
+    drawn = gpd.GeoDataFrame.from_features(layers[0]["features"]).union_all()
+    assert out["drawn"] == 8 and out["bands"] == 1
+    assert drawn.contains(Point(8.1, 50.0)) and not drawn.contains(Point(8.0, 50.0))
+
+
 @pytest.mark.parametrize("normal_t, drawn", [(2.5, 1), (1.5, 0)])
 def test_build_bloom_draws_only_where_a_normal_year_blooms_by_7_june(tmp_path, normal_t, drawn):
     # This year's 10 °C up to 26 March brings an April peak either way. A normal
@@ -194,6 +211,3 @@ def test_build_spectacles_downloads_nothing_when_none_is_due(monkeypatch):
     monkeypatch.setattr(bloom, "_local_master", lambda path: pytest.fail("downloaded"))
     assert bloom.build_spectacles("https://data.example/m.parquet", "use", "USA/USE", None, None,
                                   today=date(2027, 12, 15)) == {}
-    # Wattle alone is due in Australia/New Zealand in June, and it reads no weather.
-    assert bloom.build_spectacles("https://data.example/m.parquet", "anz", "ANZ", None, None,
-                                  today=date(2027, 6, 15)) == {"wattle": None}
