@@ -8,19 +8,27 @@ const PRETTIER_OPTIONS =
   (await prettier.resolveConfig(fileURLToPath(import.meta.url))) || {};
 
 export const LOCALES = ['en', 'it', 'fr', 'de', 'es', 'pt', 'pl'];
-export const REGIONS = ['NE', 'SE', 'USE', 'USW', 'ANZ'];
+export const REGIONS = ['NE', 'SE', 'USE', 'USW', 'ANZ', 'RU'];
 const REGION_SUFFIXES = REGIONS.map(region => region.toLowerCase());
 // Each region's land-cover map: CORINE (Europe), NLCD (US), and for Australia/New
-// Zealand ESA WorldCover with Forests of Australia and LCDB (611-632).
+// Zealand ESA WorldCover with Forests of Australia and LCDB (611-632). Russia, which
+// CORINE leaves out, has CORINE's codes made from ESA WorldCover and the Copernicus
+// LC100 forest type, so North Europe's lists apply there.
 const LAND_COVER_SCHEME = {
   NE: 'CORINE',
   SE: 'CORINE',
   USE: 'NLCD',
   USW: 'NLCD',
   ANZ: 'ANZ',
+  RU: 'CORINE',
 };
 // Each region's host-tree map in _host_classes.json; ANZ has none, so no hosts there.
-const HOST_MAP = { NE: 'EU', SE: 'EU', USE: 'US', USW: 'US' };
+// Russia's grid holds the EU genus classes, made from IIASA's Russian forest map.
+const HOST_MAP = { NE: 'EU', SE: 'EU', USE: 'US', USW: 'US', RU: 'EU' };
+// A region scored on another's parameters in backend/generated/species_scoring.json:
+// Russia on North Europe's (its finds rank with North Europe's models, funges-lab
+// species/2026-12-13-ru-region.md). Read by backend/species_registry.py too.
+export const SETTINGS_FROM = { RU: 'NE' };
 // Single source of truth for which region a coordinate belongs to. Generated into
 // src/generated/species-catalog.ts (frontend) and backend/generated/species_registry.json
 // (pipeline), so the TS map store and the Python scoring scripts cannot drift apart.
@@ -33,6 +41,16 @@ const REGION_BOUNDARIES = {
   // Australia/New Zealand: south of the equator and east of 100° E.
   anzMinLongitude: 100,
   anzMaxLatitude: 0,
+  // Russia west of 44.75° E: no latitude or longitude cut draws its border, so an
+  // outline (rings of [lon, lat]) does, in content/species/_region_outlines.json.
+  ruOutline: JSON.parse(
+    fs.readFileSync(
+      fileURLToPath(
+        new URL('../content/species/_region_outlines.json', import.meta.url)
+      ),
+      'utf8'
+    )
+  ).RU,
 };
 // The style layer every generated forecast layer is cloned from. Declared, not
 // inferred: "the first species layer that happens to exist" would silently spread a
@@ -607,8 +625,8 @@ export function validateManifests(
         if (scoring)
           validateScoring(
             errors,
-            `${m.id}.${region}`,
-            scoring[m.id]?.[region],
+            `${m.id}.${SETTINGS_FROM[region] ?? region}`,
+            scoring[m.id]?.[SETTINGS_FROM[region] ?? region],
             region
           );
         if (
@@ -905,7 +923,12 @@ function backendRegistry(manifests) {
       ),
     };
   }
-  return { schemaVersion: 1, regionBoundaries: REGION_BOUNDARIES, species };
+  return {
+    schemaVersion: 1,
+    regionBoundaries: REGION_BOUNDARIES,
+    settingsFrom: SETTINGS_FROM,
+    species,
+  };
 }
 
 function replaceDeep(value, from, to) {

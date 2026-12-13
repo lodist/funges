@@ -58,11 +58,12 @@ const REGIONS: { id: RegionId; label: string }[] = [
   { id: 'USW', label: 'US West' },
   { id: 'USE', label: 'US East' },
   { id: 'ANZ', label: 'Australia and New Zealand' },
+  { id: 'RU', label: 'Russia' },
 ];
 
 /** The region switch, one segmented control per part of the world. */
 const REGION_GROUPS: { key: string; label: string; ids: RegionId[] }[] = [
-  { key: 'europe', label: 'Europe', ids: ['NE', 'SE'] },
+  { key: 'europe', label: 'Europe', ids: ['NE', 'SE', 'RU'] },
   { key: 'unitedStates', label: 'United States', ids: ['USW', 'USE'] },
   { key: 'oceania', label: 'Oceania', ids: ['ANZ'] },
 ];

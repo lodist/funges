@@ -171,6 +171,16 @@
       },
       "ANZ": {
         "available": false
+      },
+      "RU": {
+        "available": true,
+        "landCover": [311, 312, 313, 324],
+        "scoringReferences": [
+          "https://www.gbif.org/species/7832732",
+          "https://github.com/lodist/funges-lab/blob/main/species/2026-10-23-bay-bolete.md",
+          "https://github.com/lodist/funges-lab/blob/master/species/2026-12-13-ru-region.md"
+        ],
+        "landCoverScheme": "CORINE"
       }
     },
     "empiricalSeason": {

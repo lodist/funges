@@ -198,6 +198,21 @@
           "https://github.com/lodist/funges-lab/blob/master/species/2026-11-12-anz-region.md"
         ],
         "landCoverScheme": "ANZ"
+      },
+      "RU": {
+        "available": true,
+        "landCover": [312, 313, 324],
+        "scoringReferences": [
+          "https://www.gbif.org/species/5248629",
+          "https://www.gbif.org/species/7925734",
+          "https://www.gbif.org/species/5248648",
+          "https://www.gbif.org/species/5463706",
+          "https://www.mushroomexpert.com/lactarius_deliciosus.html",
+          "https://github.com/lodist/funges-lab/blob/main/species/2026-09-29-step4-mushrooms.md",
+          "https://github.com/lodist/funges-lab/blob/main/species/2026-10-05-soil-ph.md",
+          "https://github.com/lodist/funges-lab/blob/master/species/2026-12-13-ru-region.md"
+        ],
+        "landCoverScheme": "CORINE"
       }
     },
     "empiricalSeason": {

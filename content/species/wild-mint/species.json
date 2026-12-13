@@ -179,6 +179,17 @@
           "https://github.com/lodist/funges-lab/blob/master/species/2026-11-12-anz-region.md"
         ],
         "landCoverScheme": "ANZ"
+      },
+      "RU": {
+        "available": true,
+        "landCover": [311, 312, 313, 321, 322, 323, 324, 333],
+        "scoringReferences": [
+          "https://www.gbif.org/species/2927173",
+          "https://github.com/lodist/funges-lab/blob/main/species/2026-09-27-quick-wins.md",
+          "https://github.com/lodist/funges-lab/blob/main/species/2026-10-05-soil-ph.md",
+          "https://github.com/lodist/funges-lab/blob/master/species/2026-12-13-ru-region.md"
+        ],
+        "landCoverScheme": "CORINE"
       }
     },
     "empiricalSeason": {

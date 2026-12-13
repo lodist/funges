@@ -88,4 +88,17 @@ for lon, lat, zone in [
 ]:
     assert _zone_of(VISUAL_REGIONS["ANZ"], lon, lat) == zone, (lon, lat, zone)
 
+# Russian cities land in their own zone.
+for lon, lat, zone in [
+    (37.62, 55.75, "central_russia"),  # Moscow
+    (30.31, 59.94, "northwest_russia"),  # St Petersburg
+    (20.51, 54.71, "kaliningrad"),
+    (39.20, 51.67, "black_earth"),  # Voronezh
+    (44.51, 48.71, "lower_volga"),  # Volgograd
+    (39.72, 47.23, "south_russia"),  # Rostov-on-Don
+    (43.61, 43.49, "north_caucasus"),  # Nalchik
+    (33.08, 68.97, "russian_north"),  # Murmansk
+]:
+    assert _zone_of(VISUAL_REGIONS["RU"], lon, lat) == zone, (lon, lat, zone)
+
 print("ok")

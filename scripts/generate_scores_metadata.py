@@ -18,6 +18,7 @@ FORECAST_TILES = [
     "https://data.fung.es/USA/USE/use_forecast.pmtiles",
     "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
     "https://data.fung.es/ANZ/anz_forecast.pmtiles",
+    "https://data.fung.es/RU/ru_forecast.pmtiles",
 ]
 JSON_PATH = Path("public/data/scores_metadata.json")
 

@@ -116,7 +116,8 @@
       "SE": "Sul da Europa",
       "USE": "Leste dos EUA",
       "USW": "Oeste dos EUA",
-      "ANZ": "Austrália e Nova Zelândia"
+      "ANZ": "Austrália e Nova Zelândia",
+      "RU": "Rússia"
     },
     "bestWindowByCategory": {
       "mushroom": "Melhor quando a humidade ainda está no solo.",
@@ -196,7 +197,8 @@
       "SE": "Sul da Europa",
       "USW": "EUA Oeste",
       "USE": "EUA Leste",
-      "ANZ": "Austrália e Nova Zelândia"
+      "ANZ": "Austrália e Nova Zelândia",
+      "RU": "Rússia"
     },
     "species": "Espécie",
     "zones": {
@@ -230,7 +232,15 @@
       "western_australia": "Austrália Ocidental",
       "north_queensland": "Norte de Queensland",
       "south_island": "Ilha do Sul",
-      "north_island": "Ilha do Norte"
+      "north_island": "Ilha do Norte",
+      "kaliningrad": "Kaliningrado",
+      "north_caucasus": "Cáucaso do Norte",
+      "south_russia": "Sul da Rússia",
+      "lower_volga": "Baixo Volga",
+      "black_earth": "Terras Negras",
+      "central_russia": "Rússia Central",
+      "northwest_russia": "Noroeste da Rússia",
+      "russian_north": "Norte da Rússia"
     },
     "charts": {
       "rainfall": "Precipitação (mm)",

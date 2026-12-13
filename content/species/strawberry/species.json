@@ -175,6 +175,17 @@
       },
       "ANZ": {
         "available": false
+      },
+      "RU": {
+        "available": true,
+        "landCover": [311, 313, 324],
+        "scoringReferences": [
+          "https://data.fung.es/EU/NE/NE_species_params.txt",
+          "https://github.com/lodist/funges-lab/blob/main/species/2026-09-27-quick-wins.md",
+          "https://github.com/lodist/funges-lab/blob/main/species/2026-10-05-soil-ph.md",
+          "https://github.com/lodist/funges-lab/blob/master/species/2026-12-13-ru-region.md"
+        ],
+        "landCoverScheme": "CORINE"
       }
     },
     "empiricalSeason": {

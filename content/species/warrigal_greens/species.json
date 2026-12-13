@@ -162,6 +162,9 @@
           "https://github.com/lodist/funges-lab/blob/master/species/2026-11-18-anz-wave2.md"
         ],
         "landCoverScheme": "ANZ"
+      },
+      "RU": {
+        "available": false
       }
     }
   }

@@ -41,6 +41,37 @@ def _require_region(region):
         )
 
 
+def in_outline(rings, longitude, latitude):
+    """Whether (longitude, latitude) is inside the rings of [lon, lat]: even-odd ray test, the
+    same as the app's (src/lib/region-outline.ts)."""
+    west, south, east, north = _outline_box(id(rings), rings)
+    if not (west <= longitude <= east and south <= latitude <= north):
+        return False
+    inside = False
+    for ring in rings:
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+            if (y1 > latitude) != (y2 > latitude) and longitude < x1 + (latitude - y1) * (x2 - x1) / (y2 - y1):
+                inside = not inside
+    return inside
+
+
+_BOXES = {}
+
+
+def _outline_box(key, rings):
+    """The rings' bounding box, once per outline (the curve builders test ~170k places)."""
+    if key not in _BOXES:
+        xs = [x for ring in rings for x, _ in ring]
+        ys = [y for ring in rings for _, y in ring]
+        _BOXES[key] = (min(xs), min(ys), max(xs), max(ys))
+    return _BOXES[key]
+
+
+def settings_region(region):
+    """The region whose scoring parameters `region` uses: Russia scores on North Europe's."""
+    return _registry().get("settingsFrom", {}).get(region, region)
+
+
 def infer_region(longitude, latitude):
     """Return the forecast region a coordinate belongs to.
 
@@ -51,6 +82,8 @@ def infer_region(longitude, latitude):
     boundaries = _registry()["regionBoundaries"]
     if latitude < boundaries["anzMaxLatitude"] and longitude > boundaries["anzMinLongitude"]:
         return "ANZ"
+    if in_outline(boundaries["ruOutline"], longitude, latitude):
+        return "RU"
     if longitude < boundaries["uswMaxLongitude"]:
         return "USW"
     if longitude < boundaries["usMaxLongitude"]:
@@ -85,9 +118,9 @@ def get_species_params(region):
         here = config["regions"].get(region)
         if here is None or "compositeOf" in here:
             continue
-        if region not in scoring.get(species_id, {}):
-            raise KeyError(f"{_SCORING_PATH.name} has no {region} parameters for {species_id}")
-        params[species_id] = copy.deepcopy(scoring[species_id][region])
+        if settings_region(region) not in scoring.get(species_id, {}):
+            raise KeyError(f"{_SCORING_PATH.name} has no {settings_region(region)} parameters for {species_id}")
+        params[species_id] = copy.deepcopy(scoring[species_id][settings_region(region)])
     return params
 
 

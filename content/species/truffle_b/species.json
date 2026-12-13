@@ -152,6 +152,9 @@
       },
       "ANZ": {
         "available": false
+      },
+      "RU": {
+        "available": false
       }
     },
     "empiricalSeason": {
