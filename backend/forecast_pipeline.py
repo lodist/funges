@@ -1474,6 +1474,19 @@ def attach_habitat(species_params, region, path=None, fetch=None):
             species_params[specie]["habitat"] = {"index": index, "factor": factor[:, column] / 255.0}
 
 
+def cold_floor(temp_week, line):
+    """1 from the species' cold line up, 0 at its coldest finds, linear between: after a week
+    colder than almost every find of it (tools/fit_cold_floor.py: the 1% and the 0.1% of its finds'
+    last-7-day mean temperature) it is not fruiting, whatever the weather part reads into the week.
+    A fitted part knows a day only against the place's normal and the month's other days, so a
+    week of frost at 2,000 m in December read as a good December day. 1.0 without a line or a
+    temperature."""
+    if not line:
+        return 1.0
+    zero, full = line
+    return np.nan_to_num(np.clip((temp_week - zero) / (full - zero), 0.0, 1.0), nan=1.0)
+
+
 def calculate_mushroom_score(df, species_params, zone_curves):
     if 'TotalPrecipitation_mm' not in df.columns:
         df['TotalPrecipitation_mm'] = np.nan
@@ -1491,6 +1504,7 @@ def calculate_mushroom_score(df, species_params, zone_curves):
             delay=int(params.get('rain_delay_days', 0)), inputs=moisture)
     del moisture
 
+    temp_week = _lag_matrix(df, 'Temperature (C)', 7).mean(axis=1)   # cold_floor's, as the finds' temp_1_7
     temp_days = min(12, len([c for c in df.columns if c.startswith('Temperature (C)_') and c.endswith('days_ago')]))
     hum_days = min(21, len([c for c in df.columns if c.startswith('Humidity (%)_') and c.endswith('days_ago')]))
     temp_lags = _filled_lags(df, 'Temperature (C)', temp_days) if temp_days > 0 else None
@@ -1617,6 +1631,7 @@ def calculate_mushroom_score(df, species_params, zone_curves):
         # allowed to reach zero, which is the only way the model can say "not this month".
         df[f'{specie}_score'] *= season_multiplier_for_species(df, specie, params, zone_curves)
         df[f'{specie}_score'] *= season_gate_for_species(df, specie, params, zone_curves)
+        df[f'{specie}_score'] *= cold_floor(temp_week, params.get("cold_floor"))
         # How good a whole season is, from the summer before it (summer_rain.py); 1.0 for most.
         df[f'{specie}_score'] = (df[f'{specie}_score'] * summer_rain.factor(df, params)).clip(0, 10)
 
