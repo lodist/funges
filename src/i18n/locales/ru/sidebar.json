@@ -1,0 +1,37 @@
+{
+  "appName": "Funges",
+  "appDescription": "Гид по дикоросам",
+  "map": "Карта",
+  "identify": "Определить",
+  "worthForagingNow": "В сезоне",
+  "species": "Виды",
+  "recipes": "Рецепты",
+  "instructions": "Инструкция",
+  "offlineMaps": "Офлайн-карты",
+  "support": "Поддержать проект",
+  "impressum": "Правовая информация",
+  "privacyPolicy": "Политика конфиденциальности",
+  "termsOfUse": "Условия использования",
+  "data": "Данные",
+  "settings": "Настройки",
+  "help": "Помощь",
+  "googlePlay": "Доступно в Google Play",
+  "huertaWeek": "Культуры",
+  "spaces": {
+    "switch": "Раздел: {{space}}. Сменить раздел",
+    "open": "Открыть раздел {{space}}",
+    "terra": {
+      "name": "Terra",
+      "tagline": "Дикие грибы и растения"
+    },
+    "huerta": {
+      "name": "Huerta",
+      "tagline": "Овощи, фрукты и травы"
+    },
+    "early": "Ранний доступ"
+  },
+  "huertaMap": "Карта",
+  "huertaPlanner": "Мой огород",
+  "huertaYear": "Календарь",
+  "account": "Аккаунт"
+}

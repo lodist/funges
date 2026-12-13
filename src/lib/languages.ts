@@ -6,6 +6,7 @@ export const LANGUAGES = [
   { code: 'es', name: 'Español' },
   { code: 'pt', name: 'Português' },
   { code: 'pl', name: 'Polski' },
+  { code: 'ru', name: 'Русский' },
 ] as const;
 
 export type Language = (typeof LANGUAGES)[number];
