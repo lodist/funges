@@ -138,6 +138,17 @@ def test_host_pixels_land_in_their_cells():
     assert counts["picea"][1, 0] == 1 and counts["picea"][0, 1] == 1 and counts["picea"].sum() == 2
 
 
+def test_russian_oak_is_stone_birch_where_no_oak_grows():
+    import build_host_cover as bhc
+
+    oak = {"Moscow": (37.6, 55.75), "Perm": (56.2, 58.0), "Vladivostok": (131.9, 43.1),
+           "Khabarovsk": (135.1, 48.5), "South Sakhalin": (142.7, 46.9), "Kunashir": (145.9, 44.0)}
+    birch = {"Kamchatka": (158.6, 53.0), "Magadan": (150.8, 59.6), "North Sakhalin": (142.8, 52.0),
+             "Urup": (150.0, 46.0), "Yakutsk": (129.7, 62.0)}
+    assert not any(bhc.no_oak(*p) for p in oak.values())
+    assert all(bhc.no_oak(*p) for p in birch.values())
+
+
 def test_a_new_method_rebuilds_the_published_priors(monkeypatch):
     macro = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
     raw = brp.to_npz(macro, {"amaranth": np.ones(brp.grid_shape(macro))}, {"amaranth": [6109534]})
