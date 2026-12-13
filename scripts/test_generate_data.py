@@ -98,6 +98,16 @@ for lon, lat, zone in [
     (39.72, 47.23, "south_russia"),  # Rostov-on-Don
     (43.61, 43.49, "north_caucasus"),  # Nalchik
     (33.08, 68.97, "russian_north"),  # Murmansk
+    (46.03, 51.53, "lower_volga"),  # Saratov
+    (49.12, 55.79, "middle_volga"),  # Kazan
+    (60.60, 56.84, "urals"),  # Yekaterinburg
+    (82.93, 55.03, "west_siberia"),  # Novosibirsk
+    (83.78, 53.35, "altai"),  # Barnaul
+    (104.28, 52.29, "east_siberia"),  # Irkutsk
+    (129.73, 62.03, "yakutia"),  # Yakutsk
+    (131.89, 43.12, "far_east"),  # Vladivostok
+    (142.73, 46.96, "sakhalin"),  # Yuzhno-Sakhalinsk
+    (158.65, 53.02, "kamchatka"),  # Petropavlovsk-Kamchatsky
 ]:
     assert _zone_of(VISUAL_REGIONS["RU"], lon, lat) == zone, (lon, lat, zone)
 

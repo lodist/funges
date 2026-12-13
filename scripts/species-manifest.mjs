@@ -41,7 +41,7 @@ const REGION_BOUNDARIES = {
   // Australia/New Zealand: south of the equator and east of 100° E.
   anzMinLongitude: 100,
   anzMaxLatitude: 0,
-  // Russia west of 44.75° E: no latitude or longitude cut draws its border, so an
+  // Russia, Kaliningrad to the antimeridian: no latitude or longitude cut draws its border, so an
   // outline (rings of [lon, lat]) does, in content/species/_region_outlines.json.
   ruOutline: JSON.parse(
     fs.readFileSync(

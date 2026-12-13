@@ -38,15 +38,17 @@ GRID = 0.25                     # ERA5's grid step in degrees, as Copernicus del
 # Copernicus queues two orders per account and dataset: from 22 Oct 2026 US West's order, the
 # night's fourth, was turned away, and on 24 Oct US East's too, with Europe's two still queued.
 # Each continent's two regions order one shared box, and only once (ordered()), and each region
-# also downloads the other's. Australia/New Zealand has a third box, its own: Europe's stretched
-# to New Zealand would be most of the world. So each night one of the three sits out, in turn
-# (TURNS), and the night still places two orders. An order asks for five days, so a box that
-# orders two nights in three still asks for each day at least three times.
+# also downloads the other's. Australia/New Zealand and Russia have a box each, their own:
+# Europe's stretched to New Zealand would be most of the world, and to the Pacific most of Asia.
+# So each night two of the four sit out, in turn (TURNS), and the night still places two orders.
+# An order asks for five days, so a box that orders every other night still asks for each day
+# at least twice.
 US_BOX = ((25.0, 49.5), (-124.75, -67.0))
 EU_BOX = ((27.5, 70.75), (-24.5, 44.75))
 ANZ_BOX = ((-47.5, -12.25), (114.5, 178.75))
-BOXES = {"US": US_BOX, "EU": EU_BOX, "ANZ": ANZ_BOX}
-TURNS = ("EU", "US", "ANZ")  # the box that sits out on a day, by its ordinal
+RU_BOX = ((41.0, 82.0), (19.0, 180.0))       # Kaliningrad to the antimeridian
+BOXES = {"US": US_BOX, "EU": EU_BOX, "ANZ": ANZ_BOX, "RU": RU_BOX}
+TURNS = (("US", "ANZ"), ("EU", "RU"))  # the boxes that sit out on a day, by its ordinal
 EMPTY = pd.DataFrame(columns=["Latitude", "Longitude", "Date", "TotalPrecipitation_mm",
                               "Rain Hours", "Rain Measured"])
 
@@ -66,14 +68,14 @@ def box(coords) -> tuple[tuple, tuple]:
 
 def continent(coords) -> str:
     """The shared box the coords order: the US west of 50° W, Australia/New Zealand south of the
-    equator, Europe otherwise."""
+    equator, Russia when they reach east of 50° E (Europe's stop at 44.75° E), Europe otherwise."""
     hi = np.ceil(np.asarray(coords, float).reshape(-1, 2).max(axis=0) / GRID) * GRID
-    return "US" if hi[1] < -50 else "ANZ" if hi[0] < 0 else "EU"
+    return "US" if hi[1] < -50 else "ANZ" if hi[0] < 0 else "RU" if hi[1] > 50 else "EU"
 
 
 def sits_out(name, today) -> bool:
-    """Whether the box places no order tonight: one of the three, in turn."""
-    return TURNS[today.toordinal() % len(TURNS)] == name
+    """Whether the box places no order tonight: two of the four, in turn."""
+    return name in TURNS[today.toordinal() % len(TURNS)]
 
 
 def area(lat_range, lon_range) -> list:
@@ -261,7 +263,7 @@ def start(coords, today):
         print(f"[warn] ERA5 rain skipped: {error}", flush=True)
         return lambda: EMPTY.copy()
     if sits_out(name, today):  # its finished orders are still downloaded below
-        print(f"ERA5: the {name} box places no order tonight (three boxes, two orders a night)", flush=True)
+        print(f"ERA5: the {name} box places no order tonight (four boxes, two orders a night)", flush=True)
     else:
         place_orders(key, lat_range, lon_range, today)
 
