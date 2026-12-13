@@ -767,6 +767,25 @@ test('a psychoactive species is flagged in the catalog and never routed to dishe
   assert.match(catalog, /psychoactive: true/);
 });
 
+test('a cold floor is two rising temperatures', () => {
+  const check = line =>
+    validateManifests(
+      [entry(manifest({ forecast: forecast() }))],
+      process.cwd(),
+      {
+        checkImages: false,
+        scoring: {
+          chant: Object.fromEntries(
+            REGIONS.map(region => [region, scoring({ cold_floor: line })])
+          ),
+        },
+      }
+    ).join(' ');
+  assert.doesNotMatch(check([-1.8, 1.5]), /cold_floor/);
+  assert.match(check([1.5, -1.8]), /cold_floor/);
+  assert.match(check([1.5]), /cold_floor/);
+});
+
 test('a climate gate maps known normals to two different values', () => {
   const check = gate =>
     validateManifests(
