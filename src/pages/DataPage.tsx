@@ -992,7 +992,9 @@ export default function DataPage() {
           <dl className='grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-6'>
             {narrativeInsight.statChips.map(chip => (
               <div key={chip.label} className='min-w-0'>
-                <dt className='type-micro text-happy-100'>{chip.label}</dt>
+                <dt className='type-micro break-words hyphens-auto text-happy-100'>
+                  {chip.label}
+                </dt>
                 <dd className='mt-1 text-lg leading-tight font-semibold text-happy-50 tabular-nums'>
                   {chip.value}
                 </dd>

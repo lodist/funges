@@ -333,7 +333,7 @@ function RecipeCard({
       >
         <span
           className={cn(
-            'leading-snug font-semibold text-foreground',
+            'leading-snug font-semibold break-words hyphens-auto text-foreground',
             compact ? 'text-base' : 'text-base sm:text-lg'
           )}
         >
