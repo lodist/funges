@@ -125,7 +125,6 @@ def load_counts(cache, code, name, periods):
 
 # ------------------------------------------------------------------ the curves ------------
 
-LOW, HIGH = 0.6, 1.0  # build_season_curves' multiplier range: the score's tilt across the season
 MIN_EFFORT = 1.0  # kernel-weighted fungi records below which a month's rate is unknown
 WIDE_KM = 500.0  # the "wide" prior: the species' own curve within this distance
 # Climate space: summer and winter mean temperature and the summer share of the year's rain,
@@ -285,10 +284,12 @@ def season_ratio(S, F, lats, variant, coords, caches):
 
 
 def season_factor(ratio):
-    """The app's season factor from a ratio: the multiplier's tilt times the gate."""
+    """The app's season factor from a ratio: the multiplier's tilt (from the app's own floor)
+    times the gate."""
     import seasonality as sn
     ratio = np.nan_to_num(np.asarray(ratio, float))
-    return (LOW + (HIGH - LOW) * ratio) * np.clip((ratio - sn.GATE_OFF) / (sn.GATE_FULL - sn.GATE_OFF), 0.0, 1.0)
+    tilt = sn.LOCAL_LOW + (1.0 - sn.LOCAL_LOW) * ratio
+    return tilt * np.clip((ratio - sn.GATE_OFF) / (sn.GATE_FULL - sn.GATE_OFF), 0.0, 1.0)
 
 
 def label(variant):
