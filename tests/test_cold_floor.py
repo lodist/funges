@@ -24,6 +24,8 @@ def test_each_species_gets_its_own_line_in_each_region_s_stored_terms():
     assert set(lines) == {"porcini", "oyster"}                     # too few finds: no line
     assert lines["porcini"][0] < lines["porcini"][1] < 1.3          # the 0.1% and the 1%
     assert lines["oyster"][1] < 0                                   # a winter species fruits in frost
+    lower = fc.lines(finds, fc.AIR_ZERO_BELOW)["porcini"]           # the line the true air is read on
+    assert np.allclose(lower, (lines["porcini"][0] - 3.0, lines["porcini"][1]))
     assert fc.in_stored_terms((1.0, 6.0), (1.0, 1.0)) == [0.0, 5.0]   # stored reads a degree colder
 
 

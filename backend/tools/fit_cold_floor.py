@@ -9,8 +9,9 @@ Written into species_scoring.json in each region's stored-temperature terms (the
 up to about a degree colder than ERA5's: era5_training/stored_corrections.json) as cold_floor.
 
 Where the cold floor reads the air at the place's forest (forest_air.REGIONS), cold_floor_air is the
-same line in true temperatures at that height: the finds made there, each moved from the ground of its
-ERA5 cell to its place's forest. Then shipped to R2: commit backend/generated/on_r2.json.
+line in true temperatures at that height: the finds made there, each moved from the ground of its
+ERA5 cell to its place's forest. Its zero lies AIR_ZERO_BELOW lower. Then shipped to R2: commit
+backend/generated/on_r2.json.
 
     python backend/tools/fit_cold_floor.py
 """
@@ -31,6 +32,10 @@ TRAINING = Path(__file__).resolve().parents[3] / "era5_training"
 GROUND = TRAINING / "era5_ground.npy"
 QUANTILES = (0.001, 0.01)  # nothing at the 0.1% of its finds' temperatures, all of it from the 1%
 MIN_FINDS = 300            # a species with fewer keeps no line
+# °C the zero lies lower on the true air: few finds in a cold week is partly few people walking, and against
+# perennial brackets logged on the same walks Europe's finds go on below their 0.1%. The stored temperature reads
+# cold weeks too warm, which hid it, so cold_floor keeps its zero (funges-lab/qa/cold-floor-air-2026-12-15).
+AIR_ZERO_BELOW = 3.0
 
 
 def finds(out):
@@ -44,9 +49,10 @@ def finds(out):
     return table[table.species != "placebo"].dropna(subset=["temp_1_7"])
 
 
-def lines(table):
-    """{species: (zero, full)} in ERA5's terms, for species with MIN_FINDS finds."""
-    return {species: tuple(float(v) for v in np.quantile(t.temp_1_7, QUANTILES))
+def lines(table, below=0.0):
+    """{species: (zero, full)} in ERA5's terms, the zero `below` °C under its quantile, for species with
+    MIN_FINDS finds."""
+    return {species: tuple(float(v) for v in np.quantile(t.temp_1_7, QUANTILES) - (below, 0.0))
             for species, t in table.groupby("species") if len(t) >= MIN_FINDS}
 
 
@@ -69,7 +75,7 @@ def in_stored_terms(lines_era5, correction):
 
 def main():
     table = finds(TRAINING)
-    era5, air = lines(table), lines(at_forests(table, np.load(GROUND)))
+    era5, air = lines(table), lines(at_forests(table, np.load(GROUND)), AIR_ZERO_BELOW)
     corrections = json.loads((TRAINING / "stored_corrections.json").read_text(encoding="utf-8"))
     path = r2.generated(r2.GENERATED / "species_scoring.json")
     scoring = json.loads(path.read_text(encoding="utf-8"))
