@@ -152,6 +152,23 @@ Attribution:
 - Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on
   single levels from 1940 to present. ECMWF. <https://doi.org/10.24381/1cf1ad76>
 
+## Weather forecasts and forest heights
+
+Two open forecasts, both CC BY 4.0, give Huerta its hourly weather in Europe
+(`backend/hourly_weather.py`) and the mushrooms the temperature at the height of each
+place's forest (`backend/forest_air.py`). Funges modifies both:
+
+- "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts."
+  <https://opendata.dwd.de/>
+- "ECMWF open data, IFS forecasts."
+  <https://www.ecmwf.int/en/forecasts/datasets/open-data>
+
+The heights (`backend/generated/forest_heights_EU.parquet`) are the mean ground of the AWS
+Terrain Tiles above where the Copernicus land cover map (CC BY 4.0) has forest:
+
+- Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service:
+  Land Cover 100m: collection 3: epoch 2019: Globe. <https://doi.org/10.5281/zenodo.3939050>
+
 ## Cherry blossom forecast
 
 The cherry blossom layer's normals are NASA POWER's 1991–2020 monthly mean

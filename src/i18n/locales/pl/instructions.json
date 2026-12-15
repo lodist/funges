@@ -128,6 +128,12 @@
         "source": "Źródło: Copernicus Climate Change Service (C3S), ECMWF",
         "citation": "Cytowanie: Hersbach, H., Bell, B., Berrisford, P., et al. (2023). ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). https://doi.org/10.24381/cds.adbb2d47. Copernicus Climate Change Service (C3S) (2019). ERA5 monthly averaged data on single levels from 1940 to present. C3S Climate Data Store (CDS). https://doi.org/10.24381/cds.f17050d7. Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on single levels from 1940 to present. ECMWF. https://doi.org/10.24381/1cf1ad76. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
       },
+      "forestAir": {
+        "title": "10. ICON-EU i ECMWF (temperatura w lesie)",
+        "description": "Prognoza niemieckiej służby meteorologicznej dla Europy, z siatką o rozdzielczości ok. 7 km, oraz globalna prognoza Europejskiego Centrum Prognoz Średnioterminowych. Po zimnym tygodniu większość grzybów przestaje rosnąć, a w dolinie bywa łagodnie, gdy wyżej, w lesie, panuje mróz. Dlatego w Europie Funges oblicza z tych prognoz, jak zimny był tydzień na wysokości lasu w każdym miejscu.",
+        "source": "Źródło: Deutscher Wetterdienst (DWD), Open Data; Europejskie Centrum Prognoz Średnioterminowych (ECMWF)",
+        "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
+      },
       "additional": "Codzienna pogoda pochodzi z prognoz WeatherAPI.com, a każdą zmianę modelu sprawdzamy na niedawnych obserwacjach, których model wcześniej nie widział."
     }
   },

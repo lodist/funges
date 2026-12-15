@@ -47,6 +47,7 @@ const KEY_DATASETS = [
   ['forestTypes', LAND],
   ['gbif', SIGHTINGS],
   ['era5', WEATHER],
+  ['forestAir', WEATHER],
 ] as const;
 
 /** A heading the copy ends with a colon reads without it. */
