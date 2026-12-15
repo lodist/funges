@@ -768,7 +768,7 @@ test('a psychoactive species is flagged in the catalog and never routed to dishe
 });
 
 test('a cold floor is two rising temperatures', () => {
-  const check = line =>
+  const check = (line, key = 'cold_floor') =>
     validateManifests(
       [entry(manifest({ forecast: forecast() }))],
       process.cwd(),
@@ -776,7 +776,7 @@ test('a cold floor is two rising temperatures', () => {
         checkImages: false,
         scoring: {
           chant: Object.fromEntries(
-            REGIONS.map(region => [region, scoring({ cold_floor: line })])
+            REGIONS.map(region => [region, scoring({ [key]: line })])
           ),
         },
       }
@@ -784,6 +784,8 @@ test('a cold floor is two rising temperatures', () => {
   assert.doesNotMatch(check([-1.8, 1.5]), /cold_floor/);
   assert.match(check([1.5, -1.8]), /cold_floor/);
   assert.match(check([1.5]), /cold_floor/);
+  assert.doesNotMatch(check([1, 4], 'cold_floor_air'), /cold_floor/);
+  assert.match(check([4, 1], 'cold_floor_air'), /cold_floor_air/);
 });
 
 test('a climate gate maps known normals to two different values', () => {

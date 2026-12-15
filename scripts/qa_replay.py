@@ -319,6 +319,7 @@ def score_region(region, finds, grid, masters, species, without, days):
         chunk = days[i:i + CHUNK_DAYS]
         lookup = inputs[(inputs.Date >= chunk[0] - pd.Timedelta(days=config.lag_days)) & (inputs.Date <= chunk[-1])]
         frame = fp.compute_lag_features(lookup, LAGS, days=config.lag_days, target=lookup[lookup.Date >= chunk[0]])
+        frame["forest_air_week"] = fp.forest_air.week(region, frame)   # for the cold floor, where it was kept
         scored = []
         for day in chunk:
             day_frame = fp.calculate_mushroom_score(frame[frame.Date == day].copy(), on_day(params, day), zone_curves)

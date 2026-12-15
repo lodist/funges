@@ -47,6 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # backend/ for seasona
 import era5_normals
 import summer_rain
 import era5_rain
+import forest_air
 import hourly_weather
 import huerta
 import process_priority
@@ -1487,6 +1488,18 @@ def cold_floor(temp_week, line):
     return np.nan_to_num(np.clip((temp_week - zero) / (full - zero), 0.0, 1.0), nan=1.0)
 
 
+def cold_factor(df, temp_week, params):
+    """The cold floor of each row: the week's air at the place's forest (forest_air_week: forest_air.py) on the
+    species' line in true air temperatures, cold_floor_air. Where either is missing, the stored temperature's week
+    (`temp_week`) on its line, cold_floor."""
+    stored = cold_floor(temp_week, params.get("cold_floor"))
+    line = params.get("cold_floor_air")
+    if not line or "forest_air_week" not in df:
+        return stored
+    air = df["forest_air_week"].to_numpy(float)
+    return np.where(np.isfinite(air), cold_floor(air, line), stored)
+
+
 def calculate_mushroom_score(df, species_params, zone_curves):
     if 'TotalPrecipitation_mm' not in df.columns:
         df['TotalPrecipitation_mm'] = np.nan
@@ -1631,7 +1644,7 @@ def calculate_mushroom_score(df, species_params, zone_curves):
         # allowed to reach zero, which is the only way the model can say "not this month".
         df[f'{specie}_score'] *= season_multiplier_for_species(df, specie, params, zone_curves)
         df[f'{specie}_score'] *= season_gate_for_species(df, specie, params, zone_curves)
-        df[f'{specie}_score'] *= cold_floor(temp_week, params.get("cold_floor"))
+        df[f'{specie}_score'] *= cold_factor(df, temp_week, params)
         # How good a whole season is, from the summer before it (summer_rain.py); 1.0 for most.
         df[f'{specie}_score'] = (df[f'{specie}_score'] * summer_rain.factor(df, params)).clip(0, 10)
 
@@ -1949,6 +1962,12 @@ def run_pipeline(config: RegionConfig):
             huerta.publish(config.region, hourly)
         except Exception as e:  # noqa: BLE001
             print(f"Huerta advice failed: {e!r}")
+        try:
+            days = forest_air.nightly(config.region, hourly)     # the next run's cold floor
+            if days is not None:
+                print(f"Air at the forests: {days} days")
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] Air at the forests failed: {e!r}")
     print(f"Script ended at {datetime.now()}")
 
 
@@ -2251,6 +2270,15 @@ def _merge_and_score(config, df, species_params, zone_curves, main_data_path,
     del lag_slice, target
     print(f"Scoring {len(forward)} forward rows (Date >= {today.date()}) "
           f"across {forward['Location_Id'].nunique()} locations")
+    if config.region in forest_air.REGIONS:
+        try:
+            forward["forest_air_week"] = forest_air.week(config.region, forward)
+            known = forward["forest_air_week"].notna().mean()
+        except Exception as error:      # the cold floor reads the stored temperature, as before
+            known = 0.0
+            print(f"[warn] no air at the forests: {error!r}")
+        print(f"{'' if known > 0.9 else '[warn] '}Cold floor: {known:.0%} of rows on the air at their forest, "
+              "the rest on the stored temperature")
     forward = calculate_mushroom_score(forward, species_params, zone_curves)
     try:
         forward = blend_neighbour_settings(forward, species_params, config)

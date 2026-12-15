@@ -128,6 +128,12 @@
         "source": "Fonte: Copernicus Climate Change Service (C3S), ECMWF",
         "citation": "Citazione: Hersbach, H., Bell, B., Berrisford, P., et al. (2023). ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). https://doi.org/10.24381/cds.adbb2d47. Copernicus Climate Change Service (C3S) (2019). ERA5 monthly averaged data on single levels from 1940 to present. C3S Climate Data Store (CDS). https://doi.org/10.24381/cds.f17050d7. Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on single levels from 1940 to present. ECMWF. https://doi.org/10.24381/1cf1ad76. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
       },
+      "forestAir": {
+        "title": "10. ICON-EU ed ECMWF (temperatura nel bosco)",
+        "description": "La previsione del servizio meteo tedesco per l'Europa, su una griglia di circa 7 km, e quella mondiale del Centro europeo. Dopo una settimana fredda la maggior parte dei funghi smette di spuntare, e a valle può essere mite mentre più su, nel bosco, gela. Per questo, in Europa, Funges calcola da queste previsioni quanto freddo ha fatto durante la settimana all'altitudine del bosco di ogni luogo.",
+        "source": "Fonte: Deutscher Wetterdienst (DWD), Open Data; Centro europeo per le previsioni meteorologiche a medio termine (ECMWF)",
+        "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
+      },
       "additional": "Il meteo giornaliero proviene dalle previsioni di WeatherAPI.com, e ogni modifica del modello viene verificata su avvistamenti recenti che il modello non ha mai visto."
     }
   },

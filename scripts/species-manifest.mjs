@@ -172,14 +172,15 @@ function validateScoring(errors, at, scoring, region) {
       scoring.pH_gate[0] >= scoring.pH_gate[1])
   )
     bad('.pH_gate must be two rising pH values');
-  if (
-    scoring.cold_floor !== undefined &&
-    (!Array.isArray(scoring.cold_floor) ||
-      scoring.cold_floor.length !== 2 ||
-      !scoring.cold_floor.every(Number.isFinite) ||
-      scoring.cold_floor[0] >= scoring.cold_floor[1])
-  )
-    bad('.cold_floor must be two rising temperatures (°C)');
+  for (const line of ['cold_floor', 'cold_floor_air'])
+    if (
+      scoring[line] !== undefined &&
+      (!Array.isArray(scoring[line]) ||
+        scoring[line].length !== 2 ||
+        !scoring[line].every(Number.isFinite) ||
+        scoring[line][0] >= scoring[line][1])
+    )
+      bad(`.${line} must be two rising temperatures (°C)`);
   if (
     scoring.climate_gate !== undefined &&
     (typeof scoring.climate_gate !== 'object' ||

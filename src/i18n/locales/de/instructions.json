@@ -128,6 +128,12 @@
         "source": "Quelle: Copernicus Climate Change Service (C3S), EZMW",
         "citation": "Zitierung: Hersbach, H., Bell, B., Berrisford, P., et al. (2023). ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS). https://doi.org/10.24381/cds.adbb2d47. Copernicus Climate Change Service (C3S) (2019). ERA5 monthly averaged data on single levels from 1940 to present. C3S Climate Data Store (CDS). https://doi.org/10.24381/cds.f17050d7. Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on single levels from 1940 to present. ECMWF. https://doi.org/10.24381/1cf1ad76. Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
       },
+      "forestAir": {
+        "title": "10. ICON-EU und ECMWF (Temperatur im Wald)",
+        "description": "Die Vorhersage des Deutschen Wetterdienstes für Europa, mit einem Raster von etwa 7 km, und die weltweite Vorhersage des Europäischen Zentrums. Nach einer kalten Woche wachsen die meisten Pilze nicht mehr, und im Tal kann es mild sein, während es oben im Wald friert. Deshalb berechnet Funges in Europa aus diesen Vorhersagen, wie kalt die Woche an jedem Ort auf der Höhe des Waldes war.",
+        "source": "Quelle: Deutscher Wetterdienst (DWD), Open Data; Europäisches Zentrum für mittelfristige Wettervorhersage (EZMW)",
+        "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
+      },
       "additional": "Das tägliche Wetter stammt aus Vorhersagen von WeatherAPI.com, und jede Modelländerung wird an aktuellen Sichtungen geprüft, die das Modell noch nicht kennt."
     }
   },
