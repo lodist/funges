@@ -100,6 +100,22 @@ def test_frame_has_a_row_per_hour_and_point_and_names_its_source():
     assert frame["source"].tolist() == ["coarse", "fine", "coarse", "fine"]
 
 
+def test_the_ground_is_that_of_the_model_each_temperature_is_from():
+    # ICON-EU puts Bolzano's cell at 680 m, ECMWF at 1140 m: past ICON-EU's last hour the temperature
+    # is ECMWF's, so it is at 1140 m, though ICON-EU has a ground for every hour.
+    icon = {"t2m_c": np.array([[8.0], [np.nan]]), "ground_m": np.full((2, 1), 680.0)}
+    ecmwf = {"t2m_c": np.full((2, 1), 5.0), "ground_m": np.full((2, 1), 1140.0)}
+    frame = hw.to_frame(_hours(1, 2), np.array([46.5]), np.array([11.35]), [icon, ecmwf], ["icon", "ecmwf"])
+    assert frame["t2m_c"].tolist() == [8.0, 5.0] and frame["ground_m"].tolist() == [680.0, 1140.0]
+    nbm = hw.to_frame(_hours(1, 1), np.array([40.0]), np.array([-105.0]), [{"t2m_c": np.array([[3.0]])}], ["nbm"])
+    assert np.isnan(nbm["ground_m"]).all()        # a model without a ground
+
+
+def test_a_fixed_field_holds_for_every_hour():
+    out = hw.to_hours("fixed", _at(0), np.array([[680.0, 1140.0]]), _hours(1, 3), INIT)
+    assert out.tolist() == [[680.0, 1140.0]] * 3
+
+
 def _night(region_dir, init, hours=48):
     """A night's file whose temperature is its lead minus one, so nights tell apart."""
     times = pd.date_range(init + H, periods=hours, freq="h")
@@ -200,6 +216,38 @@ def test_files_no_server_would_list_count_as_failed(tmp_path, monkeypatch):
         hw.read_source(source, INIT, 24, np.array([45.0]), np.array([7.0]), None, time.time() + 60)
 
 
+def test_files_without_coordinates_are_sampled_by_the_grid_s_own_files(tmp_path, monkeypatch):
+    # ICON-EU's triangular cells: each file is a bare list of values, the cells' places are two files more.
+    stored = {"lat": [45.0, 45.06, 45.12], "lon": [7.0, 7.0, 7.0], "t": [10.0, 20.0, 30.0]}
+    monkeypatch.setattr(hw, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(hw, "download", lambda session, url, span, folder: tmp_path / url)
+    for name in stored:
+        (tmp_path / name).write_text(name)
+
+    def decode(data, with_grid=False):
+        assert not with_grid
+        return INIT, np.array(stored[data.decode()], np.float32), None
+
+    monkeypatch.setattr(hw, "decode", decode)
+    source = Source(name="cells", cycles=(18,), ready=None, vars={}, grid=lambda init: ["lat", "lon"],
+                    files=lambda session, init, last: [("T", "t", None)])
+    fields = hw.read_source(source, INIT, 24, np.array([45.07, 60.0]), np.array([7.0, 7.0]), None, time.time() + 60)
+    assert fields["T"][INIT][0] == 20.0 and np.isnan(fields["T"][INIT][1])
+
+
+def test_decode_reads_a_grid_without_rows():
+    import eccodes
+    gid = eccodes.codes_grib_new_from_samples("GRIB2")
+    eccodes.codes_set(gid, "gridDefinitionTemplateNumber", 101)      # ICON's, as DWD's files since Dec 2026
+    eccodes.codes_set(gid, "numberOfDataPoints", 3)
+    eccodes.codes_set(gid, "dataDate", 20261215)
+    eccodes.codes_set(gid, "dataTime", 600)
+    eccodes.codes_set_values(gid, np.array([1.0, 2.5, 4.0]))
+    valid, values, grid = hw.decode(eccodes.codes_get_message(gid))
+    assert values.tolist() == [1.0, 2.5, 4.0] and grid is None
+    assert valid == pd.Timestamp("2026-12-15 06:00", tz="UTC")
+
+
 def test_a_model_past_the_deadline_is_given_up(tmp_path, monkeypatch):
     monkeypatch.setattr(hw, "OUT_DIR", tmp_path)
     monkeypatch.setattr(hw, "download", lambda *args: time.sleep(3))
@@ -243,6 +291,19 @@ def test_one_model_failing_does_not_cost_the_others(tmp_path, monkeypatch):
     frame = pd.read_parquet(tmp_path / "SE" / "forecast" / "2026101518.parquet")
     assert len(frame) == hw.HOURS and (frame["t2m_c"] == 10.0).all()
     assert set(frame["source"]) == {"good 2026-10-15 18z"}
+
+
+def test_a_slow_model_leaves_the_next_ones_time_to_answer(tmp_path, monkeypatch):
+    left = {}
+
+    def read(source, *args):
+        left[source.name] = args[-1] - time.time()
+        return _temperature(10.0)(source)
+
+    fine = Source(name="fine", cycles=(18,), ready=lambda session, init: True, files=None, vars=GOOD.vars)
+    _run(tmp_path, monkeypatch, (fine, GOOD), read)
+    assert left["fine"] == pytest.approx((hw.DEADLINE_MINUTES - hw.FALLBACK_MINUTES) * 60, abs=5)
+    assert left["good"] == pytest.approx(hw.DEADLINE_MINUTES * 60, abs=5)
 
 
 def test_a_night_without_temperature_is_not_written(tmp_path, monkeypatch):

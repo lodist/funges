@@ -121,7 +121,7 @@ def test_conditions_find_the_first_frost_night_later_in_the_week():
     temp[4 * 24 + 10] = -1.0                       # day 5 (the night of 24 Oct): a frost
     temp[3 * 24 + 10] = 1.5                        # day 4: only a ground frost
     forecast = pd.DataFrame({"time": hours, "lat": 40.0, "lon": -3.7, "t2m_c": temp, "soil_c": 12.0,
-                             "precip_mm": 0.0, "swdown_wm2": 100.0})
+                             "ground_m": np.nan, "precip_mm": 0.0, "swdown_wm2": 100.0})
     cond, _ = huerta.conditions(forecast)
     row = cond.iloc[0]
     assert row["frost3"] == 8.0 and row["frostw"] == -1.0
@@ -130,14 +130,15 @@ def test_conditions_find_the_first_frost_night_later_in_the_week():
 
 def test_conditions_move_the_forecast_to_the_villages_height():
     # Chur: ICON-EU's cell stands 615 m above the town, 4.0 C warmer by day there, 2.8 C at night.
-    place = pd.DataFrame({"Latitude": [46.86], "Longitude": [9.525], "forecast_lift": [4.0], "forecast_lift_min": [2.8]})
+    place = pd.DataFrame({"Latitude": [46.86], "Longitude": [9.525], "model_m": [1216.0],
+                          "forecast_lift": [4.0], "forecast_lift_min": [2.8]})
     lift = huerta.forecast_lift(place)
     hours = pd.date_range("2026-10-20 19:00", periods=7 * 24, freq="h", tz="UTC")
     temp = np.full(len(hours), 8.0)
     temp[10] = -1.0                                # a frost at the model's height: none in town
     temp[4 * 24 + 10] = -4.0                       # day 5: a frost in town too
     forecast = pd.DataFrame({"time": hours, "lat": 46.86, "lon": 9.525, "t2m_c": temp, "soil_c": np.nan,
-                             "precip_mm": 0.0, "swdown_wm2": 100.0})
+                             "ground_m": 1216.0, "precip_mm": 0.0, "swdown_wm2": 100.0})
     row = huerta.conditions(forecast, lift)[0].iloc[0]
     assert round(row["frost3"], 6) == 1.8 and round(row["soil3"], 2) == round(8.0 - 9 / 72 + 4.0, 2)   # no soil: air
     assert round(row["frostw"], 1) == -1.2 and row["frostw_night"] == "2026-10-24"
@@ -146,6 +147,47 @@ def test_conditions_move_the_forecast_to_the_villages_height():
                        index=pd.MultiIndex.from_tuples([(46.86, 9.525)], names=["key_lat", "key_lon"]))
     assert huerta.at_village(air, lift, "mean").iloc[0].tolist() == [12.0, 13.0]
     assert huerta.at_village(None, lift, "min") is None
+
+
+INNSBRUCK = pd.DataFrame({"Latitude": [47.27], "Longitude": [11.39], "model_m": [941.0],       # the town: 698 m
+                          "forecast_lift": [0.0065 * 243], "forecast_lift_min": [0.0045 * 243]})
+
+
+def test_conditions_move_each_day_from_the_ground_its_model_has():
+    # ICON-EU's hours end after five days: the last two are ECMWF's, whose ground there is at 1394 m.
+    hours = pd.date_range("2026-12-14 19:00", periods=7 * 24, freq="h", tz="UTC")
+    forecast = pd.DataFrame({"time": hours, "lat": 47.27, "lon": 11.39, "t2m_c": 2.0, "soil_c": 3.0, "precip_mm": 0.0,
+                             "swdown_wm2": 100.0, "ground_m": np.where(np.arange(len(hours)) < 5 * 24, 941.0, 1394.0)})
+    forecast.loc[6 * 24 + 10, "t2m_c"] = -2.5                       # the last night: no frost in town, 696 m below
+    row = huerta.conditions(forecast, huerta.forecast_lift(INNSBRUCK))[0].iloc[0]
+    assert round(row["frost3"], 2) == 3.09 and round(row["soil3"], 2) == 4.58 and round(row["frostw"], 2) == 0.63
+    unknown = huerta.conditions(forecast.assign(ground_m=np.nan), huerta.forecast_lift(INNSBRUCK))[0].iloc[0]
+    assert round(unknown["frostw"], 2) == -1.41 and "ground" not in unknown      # the table's ground
+
+
+def test_daily_air_moves_each_hour_from_the_ground_it_came_with(tmp_path, monkeypatch):
+    # Three pasts: a run from before the ground was kept (the table's), ICON-EU's new cells, a night of ECMWF alone.
+    import hourly_weather
+    monkeypatch.setattr(hourly_weather, "OUT_DIR", tmp_path)
+    past = tmp_path / "SE" / "past"
+    past.mkdir(parents=True)
+    at = {"lat": 47.27, "lon": 11.39}
+    _hours("2026-12-01 01:00", 24, 4.0, **at).to_parquet(past / "2026-12-01.parquet")
+    _hours("2026-12-02 01:00", 24, 4.0, **at).assign(ground_m=1041.0).to_parquet(past / "2026-12-02.parquet")
+    _hours("2026-12-03 01:00", 24, 4.0, **at).assign(ground_m=1394.0).to_parquet(past / "2026-12-03.parquet")
+    lift = huerta.forecast_lift(INNSBRUCK)
+    for tonight in (1394.0, 941.0):                 # whatever tonight's model, the past days keep their own ground
+        forecast = _hours("2026-12-04 01:00", 24, 4.0, **at).assign(ground_m=tonight)
+        for how, rate in (("mean", 0.0065), ("min", 0.0045)):
+            air = huerta.daily_air("SE", forecast, how=how, model_m=lift["model_m"])
+            town = huerta.at_village(air, lift, how).loc[(47.27, 11.39)]
+            right = [4 + rate * (ground - 698) for ground in (941, 1041, 1394, tonight)]
+            assert np.abs(town.to_numpy() - right).max() <= 0.25                   # the store's half degrees
+    # The day ICON-EU hands over to ECMWF: its coldest hour in town is the one before, at 941 m.
+    forecast = _hours("2026-12-04 01:00", 24, 4.0, **at).assign(ground_m=941.0)
+    forecast.loc[12:, ["t2m_c", "ground_m"]] = 2.0, 1394.0
+    low = huerta.at_village(huerta.daily_air("SE", forecast, how="min", model_m=lift["model_m"]), lift, "min")
+    assert round(low.loc[(47.27, 11.39), "2026-12-04"], 2) == 5.09
 
 
 def windows(rows, crops=("tomato", "peas")):
