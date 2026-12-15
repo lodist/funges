@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend" / "tools"))
 import build_local_season as ls  # noqa: E402
@@ -90,6 +91,70 @@ def test_few_records_lean_on_the_prior_many_on_their_own():
     assert np.allclose(ls.shrink(local, 0.0, prior, 30.0), prior)
     assert np.allclose(ls.shrink(local, 3000.0, prior, 30.0), local, atol=0.01)
     assert np.allclose(ls.shrink(np.array([np.nan, np.nan]), 5.0, prior, 30.0), prior)
+
+
+# Bay bolete and all fungi by month, GBIF human observations 2010-2026, 46.25-46.65 N 8.6-9.7 E (north
+# of Bellinzona), and the same one band south (45.85-46.25 N), whose curve stands in for the climate's.
+TICINO_BAY = np.array([0, 0, 0, 0, 0, 0, 1, 6, 9, 16, 1, 2], float)
+TICINO_FUNGI = np.array([86, 101, 91, 188, 7191, 5552, 3947, 3450, 4290, 2185, 254, 72], float)
+SOUTH = ls.month_shares(np.array([1, 0, 0, 0, 1, 2, 3, 26, 35, 62, 19, 0], float),
+                        np.array([418, 336, 495, 809, 1940, 1081, 735, 1804, 2967, 5782, 1542, 196], float))
+
+
+def _mixed(finds, fungi, prior, k=10.0):
+    return ls.to_ratio(ls.shrink(ls.month_shares(finds, fungi), finds.sum(axis=0), prior, k))
+
+
+def _layer(finds, fungi, prior, k=10.0, careful_k=ls.CAREFUL_K):
+    return ls.to_ratio(ls.layer_shares(finds, fungi, prior, k, careful_k))
+
+
+def test_two_finds_in_a_month_few_looked_in_do_not_make_it_the_peak():
+    assert _mixed(TICINO_BAY, TICINO_FUNGI, SOUTH)[11] == 1.0            # what the mixing alone makes of them
+    ratio = _layer(TICINO_BAY, TICINO_FUNGI, SOUTH)
+    assert np.argmax(ratio) == 9 and ratio[11] < 0.25
+
+
+def test_a_month_well_looked_in_keeps_its_own_rate():
+    finds, fungi = TICINO_BAY.copy(), TICINO_FUNGI.copy()
+    finds[11], fungi[11] = 60.0, 2160.0                                  # the same December rate, 30 times the looking
+    assert np.argmax(_layer(finds, fungi, SOUTH)) == 11
+
+
+def test_a_month_nobody_looked_in_is_not_opened_by_its_climate():
+    # The far north's oysters: found in September, no looking under the snow, a climate that peaks then.
+    finds, fungi, winter = np.zeros(12), np.full(12, 300.0), np.full(12, 0.02)
+    finds[8], fungi[[11, 0, 1, 2]], winter[[11, 0]] = 12.0, 0.0, 0.4
+    ratio = _layer(finds, fungi, winter)
+    assert np.argmax(ratio) == 8 and ratio[0] < _mixed(finds, fungi, winter)[0] + 0.1
+
+
+def test_with_the_same_looking_every_month_the_readings_differ_only_in_their_pull():
+    rng = np.random.default_rng(0)
+    finds, prior = rng.poisson(rng.uniform(0, 8, (12, 50))).astype(float), rng.dirichlet(np.ones(12), 50).T
+    finds[:, 0] = 0.0                                                    # no finds: the prior's curve
+    fungi = np.full_like(finds, 400.0)
+    assert np.allclose(_layer(finds, fungi, prior, 10.0, 10.0), _mixed(finds, fungi, prior))
+
+
+def test_a_climate_s_thin_month_does_not_become_its_peak_either():
+    # High valleys: found in August and September, one find among the 40 fungi of their Decembers.
+    fungi = np.full((12, 20, 40), 10.0)
+    species = np.zeros_like(fungi)
+    species[7:9, :, :20] = 0.05
+    fungi[11, :, :20], species[11, 10, 10] = 0.1, 1.0
+    coords = np.full((3, 20, 40), 5.5)
+    coords[:, :, 20:] = np.array([25.5, 30.5, 5.5])[:, None, None]       # the rest: another climate, found in October
+    species[9, :, 20:] = 0.5
+    ratio = ls.season_ratio(species, fungi, LATS[:20], ("climate only", None, 10.0, 1.0), coords, {"fungi": {}, "own": {}})
+    assert np.argmax(ratio[:, 10, 5]) in (7, 8) and ratio[11, 10, 5] < 0.5
+
+
+def test_a_continent_is_not_added_to_grids_built_without_the_careful_reading():
+    for variant in ls.VARIANTS:
+        assert ls.parse_variant(ls.label(variant)) == variant
+    with pytest.raises(ValueError, match="unknown variant"):
+        ls.parse_variant("joint: 50 km, k 10, climate kernel x1")        # what the grids of Oct-Dec 2026 say
 
 
 def test_the_season_factor_matches_the_app_s():

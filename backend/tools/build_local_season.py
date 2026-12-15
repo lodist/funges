@@ -8,7 +8,8 @@ early; central Italy's chanterelles peak in October, the Alps' in July.
 
 Every 0.1° cell gets its own curve, the species' records against all fungi records (all
 observations in ALL_OBSERVATIONS), month by
-month, from three layers, each leaning on the next where its records are few (k pseudo-records):
+month, from three layers, each leaning on the next where its records are few (k pseudo-records)
+and in months few fungi were recorded in (layer_shares):
   - here: a Gaussian kernel of `km` around the cell;
   - its climate: every place on the continent with a similar summer, winter and summer share of
     the year's rain (ERA5 normals), so central Italy borrows from Spain and Greece, not from the
@@ -165,6 +166,35 @@ def shrink(f, n, prior, k):
     return np.where(np.isfinite(f), w * np.nan_to_num(f) + (1 - w) * prior, prior)
 
 
+# Pseudo-records of the prior in the careful reading of the records around a cell (layer_shares). They
+# come from few people and outings, so one counts a third of what it does in a whole climate's.
+CAREFUL_K = 30.0
+
+
+def layer_shares(s, b, prior, k, careful_k):
+    """One layer's month shares (12, ...) from the species' records `s` among the fungi records `b`,
+    over the next layer's shares `prior`: month by month the lower of two readings.
+
+    shrink() mixes the records' shares with the prior n : k in every month alike, so a month hardly
+    anyone looked in weighs as much as the busiest: north of Bellinzona 2 bay boletes among
+    December's 72 fungi records outweighed 16 among October's 2,185, and December became the peak.
+    The careful reading is each month's own posterior mean (Gamma-Poisson), the prior worth
+    `careful_k` records at the rate that would bring this place its records with the looking it had:
+    a month leans on the prior the more, the fewer fungi were recorded in it. Alone it would hand a
+    month nobody looked in to the prior, and few fungi records are a sign of little growing: it gave
+    the Arctic's oysters an open winter. Hence the lower one, both as finds per fungi record against
+    the place's average."""
+    s = np.asarray(s, float)
+    n, effort = s.sum(axis=0), np.maximum(b, s)   # the species' records are fungi records too
+    with np.errstate(divide="ignore", invalid="ignore"):
+        looked = effort / effort.sum(axis=0)
+        expected = (prior * looked).sum(axis=0)   # the looking in the prior's months
+        careful = (s + careful_k * prior) / (n * looked + careful_k * np.where(expected > 0, expected, 1 / 12))
+        mixed = shrink(month_shares(s, b), n, prior, k)
+        lower = np.minimum(*(rate / (rate * looked).sum(axis=0) for rate in (mixed, careful)))
+        return np.where(n > 0, lower / lower.sum(axis=0), prior)
+
+
 def to_ratio(f):
     """Shares -> each month against the peak month (1.0), the form the season gate reads."""
     peak = np.nanmax(f, axis=0)
@@ -271,16 +301,13 @@ def season_ratio(S, F, lats, variant, coords, caches):
 
     f_macro = month_shares(S.sum(axis=(1, 2)), F.sum(axis=(1, 2)))[:, None, None]
     if prior == "wide":
-        s_wide = geo(own, S, WIDE_KM)
-        f_prior = shrink(month_shares(s_wide, geo(fungi, F, WIDE_KM)), s_wide.sum(axis=0), f_macro, k)
+        f_prior = layer_shares(geo(own, S, WIDE_KM), geo(fungi, F, WIDE_KM), f_macro, k, k)
     else:
-        s_c, b_c = clim(own, S), clim(fungi, F)
-        f_bins = shrink(month_shares(s_c, b_c), s_c.sum(axis=0), f_macro[:, :, 0], k)
+        f_bins = layer_shares(clim(own, S), clim(fungi, F), f_macro[:, :, 0], k, k)
         f_prior = climate_lookup(f_bins, coords, f_macro)
     if prior == "climate only":
         return to_ratio(f_prior)
-    s_here = geo(own, S, km)
-    return to_ratio(shrink(month_shares(s_here, geo(fungi, F, km)), s_here.sum(axis=0), f_prior, k))
+    return to_ratio(layer_shares(geo(own, S, km), geo(fungi, F, km), f_prior, k, CAREFUL_K))
 
 
 def season_factor(ratio):
@@ -296,7 +323,8 @@ def label(variant):
     prior, km, k, scale = variant
     where = "" if km is None else f"{km:g} km, "
     clim = "" if scale is None else f", climate kernel x{scale:g}"
-    return f"{prior}: {where}k {k:g}{clim}"
+    # The careful reading is in the name, so that no continent is added to grids built without it.
+    return f"{prior}: {where}k {k:g}, careful k {CAREFUL_K:g}{clim}"
 
 
 # ------------------------------------------------------------------ the test --------------
