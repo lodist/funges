@@ -11,18 +11,21 @@ say that is too generous for most mushrooms. Two kinds of such ground, each with
                    deep in a forest)
 Scoring multiplies the score by them (range_prior.local_records_values).
 
-Walks are counted with perennial brackets (the fruiting fits' placebo, logged wherever people walk,
-all year). Per region and species, records before SPLIT give the local evidence, and its finds from
-SPLIT to last year are compared:
+The looking is all fungi records of the same years, as in the range prior. (The perennial brackets
+of the fruiting fits are northern species: per 1,000 fungi records there are 0.3 to 2 of them in
+the US south of 42° N and 36 north of it, so they miss the looking in the south.) Per region and
+species, records before SPLIT give the local evidence, and its finds from SPLIT to last year are
+compared:
 
-    factor = (finds / walks on that ground) / (finds / walks near its records)
+    factor = (finds / fungi records on that ground) / (finds / fungi records near its records)
 
-each walk weighted by the range and host priors at its cell, so ground they already lower is not
-lowered twice. Clipped to [FLOOR, 1]: a species found as often away from its records keeps its
-score, and none loses more than half (as with the habitat factor). Ground that would expect fewer
-than MIN_EXPECTED finds keeps 1, as does a species with fewer near its records (one find there
-would set the rate for all its ground: the black truffle). Written into species_scoring.json as local_records = [too few
-records, looked, none] and shipped to R2: commit backend/generated/on_r2.json.
+each fungi record weighted by the range and host priors at its cell, so ground they already lower
+is not lowered twice. Clipped to [FLOOR, 1]: a species found as often away from its records keeps
+its score, and none loses more than half (as with the habitat factor). Ground that would expect
+fewer than MIN_EXPECTED finds keeps 1, as does a species with fewer near its records (one find
+there would set the rate for all its ground: the black truffle). Written into species_scoring.json
+as local_records = [too few records, looked, none] and shipped to R2: commit
+backend/generated/on_r2.json.
 
     python backend/tools/fit_local_records.py [--split 2023] [--dry-run]
 """
@@ -45,11 +48,8 @@ from species_registry import get_species_params, infer_region  # noqa: E402
 FLOOR = 0.5
 MIN_EXPECTED = 20
 FUNGI = 5  # GBIF kingdom key
-# The placebo of scripts/qa_weather_skill.py (not imported: it loads pyarrow before LightGBM).
-PLACEBO_KEYS = [8068867, 2542395, 2549834, 10825597]
 HOST_COVER = {"EU": "EU_HOST_COVER", "US": "US_HOST_COVER"}
-# Not ANZ: the brackets are northern species, and in 2026 none were recorded there near a
-# mushroom's records, so a factor could not be tested. Its mushrooms keep their score.
+# Not ANZ yet: no replay covers it (scripts/qa_replay.py), so its mushrooms keep their score.
 FITTED = ("EU", "US")
 
 
@@ -77,7 +77,7 @@ def fit_macro(code, split, last, species):
     cells = pd.DataFrame({"Latitude": np.repeat(lats, cols),
                           "Longitude": np.tile(macro["lon"][0] + (np.arange(cols) + 0.5) * brp.STEP, rows)})
     region = np.array([infer_region(lon, lat) for lat, lon in zip(cells.Latitude, cells.Longitude)])
-    walks = counts(macro, PLACEBO_KEYS, f"{split},{last}").ravel()
+    looking = counts(macro, [FUNGI], f"{split},{last}").ravel()
     priors = load_range_priors(fetch(macro["env"]))
     cover = load_host_cover(fetch(HOST_COVER[code])) if code in HOST_COVER else None
     params = {r: get_species_params(r) for r in macro["regions"]}
@@ -98,7 +98,7 @@ def fit_macro(code, split, last, species):
             if p is None:
                 continue
             here = region == reg
-            weight = walks * grid_values(cells, priors.get(sp))
+            weight = looking * grid_values(cells, priors.get(sp))
             if cover is not None and p.get("hosts"):
                 weight = weight * grid_values(cells, host_prior(cover, p["hosts"]))
             f = [finds[here & (state == c)].sum() for c in (0, 1, 2)]
