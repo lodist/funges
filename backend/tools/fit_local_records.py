@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Each mushroom's local-records factor: how much less often it is found, for the same looking,
-where it has no GBIF record within RECORDED_KM (build_range_priors.recorded_near) than near one.
+"""Each mushroom's local-records factors: how much less often it is found, for the same looking,
+where it has no GBIF record within RECORDED_KM than near one (build_range_priors.local_evidence).
 
-The range prior rules a species out only where people recorded many fungi and never it, so ground
-with too few fungi records passes. Later finds say that is too generous for most mushrooms: there
-they are found per walk a fraction as often as near their records. Scoring multiplies the score
-there by this factor (range_prior.local_records_values).
+The range prior rules a species out only where its kingdom is recorded at 50 and 150 km so much
+that even a rare population would show, so ground with no record of it nearby passes. Later finds
+say that is too generous for most mushrooms. Two kinds of such ground, each with its own factor:
+  too few records  too few fungi recorded within RECORDED_KM to tell: no record means little
+  looked, none     enough recorded there that it would have shown at its typical share: likely
+                   not growing there, even if it does in the wider area (a grassland species
+                   deep in a forest)
+Scoring multiplies the score by them (range_prior.local_records_values).
 
 Walks are counted with perennial brackets (the fruiting fits' placebo, logged wherever people walk,
-all year). Per region and species, records before SPLIT mark where it was recorded, and its finds
-from SPLIT to last year are compared:
+all year). Per region and species, records before SPLIT give the local evidence, and its finds from
+SPLIT to last year are compared:
 
-    factor = (finds / walks with no record near) / (finds / walks near one)
+    factor = (finds / walks on that ground) / (finds / walks near its records)
 
 each walk weighted by the range and host priors at its cell, so ground they already lower is not
 lowered twice. Clipped to [FLOOR, 1]: a species found as often away from its records keeps its
-score, and none loses more than half (as with the habitat factor). One whose unrecorded ground
-would expect fewer than MIN_EXPECTED finds keeps no factor. Written into species_scoring.json as
-local_records and shipped to R2: commit backend/generated/on_r2.json.
+score, and none loses more than half (as with the habitat factor). Ground that would expect fewer
+than MIN_EXPECTED finds keeps 1. Written into species_scoring.json as local_records = [too few
+records, looked, none] and shipped to R2: commit backend/generated/on_r2.json.
 
     python backend/tools/fit_local_records.py [--split 2023] [--dry-run]
 """
@@ -39,6 +43,7 @@ from species_registry import get_species_params, infer_region  # noqa: E402
 
 FLOOR = 0.5
 MIN_EXPECTED = 20
+FUNGI = 5  # GBIF kingdom key
 # The placebo of scripts/qa_weather_skill.py (not imported: it loads pyarrow before LightGBM).
 PLACEBO_KEYS = [8068867, 2542395, 2549834, 10825597]
 HOST_COVER = {"EU": "EU_HOST_COVER", "US": "US_HOST_COVER"}  # ANZ has no host map
@@ -60,7 +65,8 @@ def counts(macro, keys, years):
 
 
 def fit_macro(code, split, last, species):
-    """{(species, region): (factor or None, finds near records, finds away, expected away)}."""
+    """{(species, region): (finds near its records, [(factor or None, finds, expected finds) for too
+    few records, looked, none])}."""
     macro = brp.MACROS[code]
     lats = brp.lat_centers(macro)
     rows, cols = brp.grid_shape(macro)
@@ -71,11 +77,17 @@ def fit_macro(code, split, last, species):
     priors = load_range_priors(fetch(macro["env"]))
     cover = load_host_cover(fetch(HOST_COVER[code])) if code in HOST_COVER else None
     params = {r: get_species_params(r) for r in macro["regions"]}
+    fungi = counts(macro, [FUNGI], f"1990,{split - 1}")
+    background = brp.smooth_counts(fungi, lats)
     out = {}
     for sp, keys in brp.macro_taxa(macro).items():
         if sp not in species:
             continue
-        near = brp.recorded_near(counts(macro, keys, f"1990,{split - 1}"), lats).ravel() > 0
+        before = counts(macro, keys, f"1990,{split - 1}")
+        typical = brp.typical_share(brp.smooth_counts(before, lats), background)
+        if typical is None:
+            continue
+        state = brp.local_evidence(before, fungi, typical, lats).ravel()
         finds = counts(macro, keys, f"{split},{last}").ravel()
         for reg in macro["regions"]:
             p = params[reg].get(sp)
@@ -85,11 +97,12 @@ def fit_macro(code, split, last, species):
             weight = walks * grid_values(cells, priors.get(sp))
             if cover is not None and p.get("hosts"):
                 weight = weight * grid_values(cells, host_prior(cover, p["hosts"]))
-            f_near, f_away = finds[here & near].sum(), finds[here & ~near].sum()
-            w_near, w_away = weight[here & near].sum(), weight[here & ~near].sum()
-            expected = f_near / w_near * w_away if w_near else 0.0
-            factor = float(np.clip(f_away / expected, FLOOR, 1.0)) if expected >= MIN_EXPECTED else None
-            out[sp, reg] = factor, f_near, f_away, expected
+            f = [finds[here & (state == c)].sum() for c in (0, 1, 2)]
+            w = [weight[here & (state == c)].sum() for c in (0, 1, 2)]
+            rate = f[2] / w[2] if w[2] else 0.0
+            out[sp, reg] = f[2], [
+                (float(np.clip(f[c] / (rate * w[c]), FLOOR, 1.0)) if rate * w[c] >= MIN_EXPECTED else None,
+                 f[c], rate * w[c]) for c in (0, 1)]
     return out
 
 
@@ -105,9 +118,10 @@ def main():
     fits = {}
     for code in brp.MACROS:
         fits.update(fit_macro(code, args.split, args.last, mushrooms()))
-    for (sp, reg), (factor, near, away, expected) in sorted(fits.items(), key=lambda kv: kv[0][::-1]):
-        print(f"{reg:4} {sp:22} finds near records {near:7.0f}, away {away:6.0f} of {expected:7.1f} expected"
-              f" -> {'no factor' if factor is None else f'{factor:.2f}'}")
+    for (sp, reg), (near, classes) in sorted(fits.items(), key=lambda kv: kv[0][::-1]):
+        print(f"{reg:4} {sp:22} finds near records {near:7.0f}" + "".join(
+            f" | {name} {found:5.0f} of {expected:7.1f} -> {'-' if factor is None else f'{factor:.2f}'}"
+            for name, (factor, found, expected) in zip(("too few records", "looked, none"), classes)))
     if args.dry_run:
         return
     path = r2.generated(r2.GENERATED / "species_scoring.json")
@@ -115,9 +129,9 @@ def main():
     for species, regions in scoring.items():
         for region, p in regions.items():
             p.pop("local_records", None)
-            factor = fits.get((species, region), (None,))[0]
-            if factor is not None:
-                p["local_records"] = round(factor, 2)
+            factors = [1.0 if f is None else round(f, 2) for f, _, _ in fits.get((species, region), (0, []))[1]]
+            if factors and min(factors) < 1:
+                p["local_records"] = factors
     path.write_text(json.dumps(scoring, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     r2.ship(path)
 

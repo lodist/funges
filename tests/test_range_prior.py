@@ -88,19 +88,22 @@ def test_published_grid_round_trips_into_scoring():
     assert range_prior_for_species(rows, {}) == 1.0
 
 
-def test_a_mushroom_away_from_its_records_takes_its_local_records_factor():
+def test_a_mushroom_away_from_its_records_takes_the_factor_for_its_ground():
     macro = {"lat": (60.0, 61.0), "lon": (10.0, 12.0)}
-    counts = np.zeros(brp.grid_shape(macro))
-    counts[5, 10] = 1.0  # one record at 60.55 N, 11.05 E
-    near = brp.recorded_near(counts, brp.lat_centers(macro))
-    assert near[4:7, 8:13].all() and near.sum() == 15  # ±1 cell north-south, ±2 east-west at 60 N
-    raw = brp.to_npz(macro, {"sp": np.ones(counts.shape)}, {"sp": [1]}, {"sp": near})
+    target, background = np.zeros(brp.grid_shape(macro)), np.zeros(brp.grid_shape(macro))
+    target[5, 10] = 1.0  # one record of it at 60.55 N, 11.05 E
+    background[1, 5] = 1000.0  # 1000 fungi records at 60.15 N, 10.55 E: 10 of it at a 1% share
+    local = brp.local_evidence(target, background, 0.01, brp.lat_centers(macro))
+    assert local[4:7, 8:13].min() == 2 and (local == 2).sum() == 15  # ±1 cell north-south, ±2 east-west at 60 N
+    assert local[1, 5] == 1 and local[9, 0] == 0
+    raw = brp.to_npz(macro, {"sp": np.ones(target.shape)}, {"sp": [1]}, {"sp": local})
     prior = load_range_priors(raw)["sp"]
-    rows = pd.DataFrame({"Latitude": [60.55, 60.55, 60.95, 70.0], "Longitude": [11.05, 11.25, 11.05, 11.0]})
-    got = range_prior_for_species(rows, {"range_prior": prior, "local_records": 0.6})
-    assert got.tolist() == [1.0, 1.0, 0.6, 1.0]  # near the record, ~11 km east, ~45 km north, off the grid
+    rows = pd.DataFrame({"Latitude": [60.55, 60.15, 60.95, 70.0], "Longitude": [11.05, 10.55, 10.05, 11.0]})
+    got = range_prior_for_species(rows, {"range_prior": prior, "local_records": [0.8, 0.5]})
+    assert got.tolist() == [1.0, 0.5, 0.8, 1.0]  # near its record, looked and none, too few records, off the grid
     assert range_prior_for_species(rows, {"range_prior": prior}).tolist() == [1.0] * 4  # no factor fitted
-    assert range_prior_for_species(rows, {"range_prior": {**prior, "recorded": None}, "local_records": 0.6}).tolist() == [1.0] * 4
+    stale = {"range_prior": {**prior, "local": None}, "local_records": [0.8, 0.5]}  # priors built before the grid
+    assert range_prior_for_species(rows, stale).tolist() == [1.0] * 4
 
 
 def test_score_is_scaled_by_the_prior():
