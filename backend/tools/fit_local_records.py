@@ -49,8 +49,9 @@ FLOOR = 0.5
 MIN_EXPECTED = 20
 FUNGI = 5  # GBIF kingdom key
 HOST_COVER = {"EU": "EU_HOST_COVER", "US": "US_HOST_COVER"}
-# Not ANZ yet: no replay covers it (scripts/qa_replay.py), so its mushrooms keep their score.
-FITTED = ("EU", "US")
+# The macros whose factors were tested on later finds: a new one keeps its mushrooms' scores
+# until its own test.
+FITTED = ("EU", "US", "ANZ")
 
 
 def mushrooms():
