@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T10:11:39.922062Z",
+  "generatedAt": "2026-12-18T05:41:31.324101Z",
   "packages": [
     {
       "id": "eu",
@@ -15,8 +15,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "e309aea1262a",
-      "updatedAt": "2026-12-17T03:23:18Z",
+      "version": "5080ba5b6a32",
+      "updatedAt": "2026-12-18T03:24:28Z",
       "published": true,
       "resources": [
         {
@@ -31,18 +31,18 @@
         {
           "id": "ne-forecast",
           "kind": "forecast",
-          "version": "4217c78f2ca78abb27772c64da64de44",
+          "version": "75727f3e8b31c93c1a624fc34aa72388",
           "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
-          "sizeBytes": 6315883,
-          "etag": "4217c78f2ca78abb27772c64da64de44"
+          "sizeBytes": 6312134,
+          "etag": "75727f3e8b31c93c1a624fc34aa72388"
         },
         {
           "id": "se-forecast",
           "kind": "forecast",
-          "version": "23d96cf5d3ee06fd6b047ee3fe7c8aa5",
+          "version": "c9ca483e0a2f4ff94a75d50a1692588e",
           "sourceUrl": "https://data.fung.es/EU/SE/se_forecast.pmtiles",
-          "sizeBytes": 10694743,
-          "etag": "23d96cf5d3ee06fd6b047ee3fe7c8aa5"
+          "sizeBytes": 10990415,
+          "etag": "c9ca483e0a2f4ff94a75d50a1692588e"
         }
       ]
     },
@@ -59,8 +59,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "21ba426e1f28",
-      "updatedAt": "2026-12-17T04:42:23Z",
+      "version": "ea7e649321b2",
+      "updatedAt": "2026-12-18T04:33:01Z",
       "published": true,
       "resources": [
         {
@@ -75,18 +75,18 @@
         {
           "id": "use-forecast",
           "kind": "forecast",
-          "version": "0ccd78e6286829ff20a52ab60c009a4d",
+          "version": "d1cc10cbeb0e00cc68c24b0d679e2a9f",
           "sourceUrl": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
-          "sizeBytes": 5474976,
-          "etag": "0ccd78e6286829ff20a52ab60c009a4d"
+          "sizeBytes": 5442611,
+          "etag": "d1cc10cbeb0e00cc68c24b0d679e2a9f"
         },
         {
           "id": "usw-forecast",
           "kind": "forecast",
-          "version": "3baad925d4b3bd740a50099c8695f6fe",
+          "version": "fecef0f8f7eb2d33ddd6ddfb5a1f19ec",
           "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
-          "sizeBytes": 6091351,
-          "etag": "3baad925d4b3bd740a50099c8695f6fe"
+          "sizeBytes": 6054067,
+          "etag": "fecef0f8f7eb2d33ddd6ddfb5a1f19ec"
         }
       ]
     }
