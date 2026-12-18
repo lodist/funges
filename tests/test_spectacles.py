@@ -240,14 +240,10 @@ def test_bands_fill_a_hole_in_the_lattice_but_not_past_its_edge():
 
 # --- fall foliage -----------------------------------------------------------------
 
-def test_foliage_season_runs_september_to_november():
+def test_foliage_season_runs_september_to_december():
     assert foliage.season(date(2026, 9, 1)) == (date(2026, 7, 1), date(2026, 12, 31))
-    assert foliage.season(date(2026, 8, 31)) is None and foliage.season(date(2026, 12, 1)) is None
-
-
-def test_foliage_season_in_europe_runs_to_december():
-    assert foliage.season_eu(date(2026, 12, 31)) == (date(2026, 7, 1), date(2026, 12, 31))
-    assert foliage.season_eu(date(2026, 8, 31)) is None and foliage.season_eu(date(2027, 1, 1)) is None
+    assert foliage.season(date(2026, 12, 31)) == (date(2026, 7, 1), date(2026, 12, 31))
+    assert foliage.season(date(2026, 8, 31)) is None and foliage.season(date(2027, 1, 1)) is None
 
 
 def test_foliage_counts_cooling_from_15_august_with_a_requirement_per_row():
@@ -350,7 +346,7 @@ def test_build_foliage_does_not_fill_a_cell_it_leaves_out(tmp_path):
 def test_every_spectacle_is_registered():
     names = [name for name, *_ in bloom._spectacles()]
     assert names == ["cherry_blossom", "cherry_blossom", "bluebell", "heather", "superbloom", "foliage",
-                     "foliage", "wattle", "mimosa"]
+                     "wattle", "mimosa"]
 
 
 def test_cherry_blossom_runs_on_the_southern_year_in_australia_and_new_zealand():
