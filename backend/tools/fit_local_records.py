@@ -20,7 +20,8 @@ SPLIT to last year are compared:
 each walk weighted by the range and host priors at its cell, so ground they already lower is not
 lowered twice. Clipped to [FLOOR, 1]: a species found as often away from its records keeps its
 score, and none loses more than half (as with the habitat factor). Ground that would expect fewer
-than MIN_EXPECTED finds keeps 1. Written into species_scoring.json as local_records = [too few
+than MIN_EXPECTED finds keeps 1, as does a species with fewer near its records (one find there
+would set the rate for all its ground: the black truffle). Written into species_scoring.json as local_records = [too few
 records, looked, none] and shipped to R2: commit backend/generated/on_r2.json.
 
     python backend/tools/fit_local_records.py [--split 2023] [--dry-run]
@@ -104,7 +105,7 @@ def fit_macro(code, split, last, species):
             w = [weight[here & (state == c)].sum() for c in (0, 1, 2)]
             rate = f[2] / w[2] if w[2] else 0.0
             out[sp, reg] = f[2], [
-                (float(np.clip(f[c] / (rate * w[c]), FLOOR, 1.0)) if rate * w[c] >= MIN_EXPECTED else None,
+                (float(np.clip(f[c] / (rate * w[c]), FLOOR, 1.0)) if min(f[2], rate * w[c]) >= MIN_EXPECTED else None,
                  f[c], rate * w[c]) for c in (0, 1)]
     return out
 
