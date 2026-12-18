@@ -27,7 +27,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d, maximum_filter1d
 from scipy.special import gammaincc
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -79,8 +79,12 @@ CASUAL_DATASETS = (
 # score cannot penalise a false rescue (a planted tree photographed in 2026 is a
 # "real sighting"), so of the two the stricter one is used.
 RESCUE_SHARE = 0.1
+# "Recorded here": a record of the species within this many km (a box; the adhoc tiles
+# place records to ~0.2°, so less would be noise). Where it has none, scoring lowers a
+# mushroom by its fitted local-records factor (tools/fit_local_records.py).
+RECORDED_KM = 10.0
 # Stamped into the published files, so a change of method rebuilds them on the next run.
-METHOD = "possibility-2scale+casual-rescue-v1"
+METHOD = "possibility-2scale+casual-rescue-v1+recorded-10km"
 
 
 # --- GBIF vector tiles -----------------------------------------------------
@@ -267,6 +271,15 @@ def smooth_counts(grid, lats, sigma_km=SIGMA_KM, step=STEP):
     return out
 
 
+def recorded_near(grid, lats, km=RECORDED_KM):
+    """uint8 grid: 1 where `grid` has a record within ±km, 0 elsewhere."""
+    out = maximum_filter1d((grid > 0).astype(np.uint8), 2 * round(km / (KM_PER_DEG * STEP)) + 1, axis=0, mode="constant")
+    for r, lat in enumerate(lats):
+        half = round(km / (KM_PER_DEG * STEP * max(math.cos(math.radians(lat)), 0.2)))
+        out[r] = maximum_filter1d(out[r], 2 * half + 1, mode="constant")
+    return out
+
+
 def possibility(target, background):
     """P(no more than `target` records | the species grows here at TOLERANCE x its typical share).
 
@@ -323,9 +336,10 @@ def kingdom_key(taxon_key):
 
 
 def build_macro(macro, taxon_map, years, workers=4):
-    """{species: prior grid} for one macro region; species without evidence are left out."""
+    """({species: prior grid}, {species: recorded_near grid}) for one macro region; species
+    without evidence are left out."""
     lats = lat_centers(macro)
-    backgrounds, casual_backgrounds, priors = {}, {}, {}
+    backgrounds, casual_backgrounds, priors, recorded = {}, {}, {}, {}
     for species, keys in taxon_map.items():
         kingdom = kingdom_key(keys[0])
         if kingdom not in backgrounds:
@@ -346,19 +360,21 @@ def build_macro(macro, taxon_map, years, workers=4):
         casual = smooth_counts(sum(count_grid(macro, k, years, workers, CASUAL_DATASETS) for k in keys), lats)
         presence = casual_presence(casual, casual_backgrounds[kingdom])
         priors[species] = np.maximum(prior, presence)
+        recorded[species] = recorded_near(raw, lats)
         print(f"  {species:22s} {int(raw.sum()):7d} records  "
               f"land cells >0.5: {np.mean(priors[species] > 0.5):.0%}  "
               f"lifted by casual records: {np.mean(presence - prior > 0.1):.1%}")
-    return priors
+    return priors, recorded
 
 
-def to_npz(macro, priors, taxa):
+def to_npz(macro, priors, taxa, recorded):
     buf = io.BytesIO()
     species = sorted(priors)
     np.savez_compressed(
         buf, lat0=macro["lat"][0], lon0=macro["lon"][0], step=STEP,
         species=np.array(species), taxa=json.dumps(taxa, sort_keys=True), method=METHOD,
         priors=np.stack([np.rint(priors[s] * 255).astype(np.uint8) for s in species]),
+        recorded=np.stack([recorded[s] for s in species]),
     )
     return buf.getvalue()
 
@@ -436,10 +452,10 @@ def run(years=None, local_only=False, out_dir=".", force=False, workers=4):
     for code, macro in MACROS.items():
         taxa = macro_taxa(macro)
         print(f"[{code}] building range priors for {len(taxa)} species ({years})...")
-        priors = build_macro(macro, taxa, years, workers)
+        priors, recorded = build_macro(macro, taxa, years, workers)
         dest = (str(Path(out_dir) / f"{code}_range_priors.npz") if local_only
                 else curves.get_required_env(macro["env"]))
-        save(to_npz(macro, priors, taxa), dest)
+        save(to_npz(macro, priors, taxa, recorded), dest)
 
 
 def run_safely():

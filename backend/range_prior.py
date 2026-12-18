@@ -2,7 +2,9 @@
 
 Range priors are built by tools/build_range_priors.py from GBIF observation density:
 each species has a 0.1° uint8 grid over its macro region (EU or US); 255 means it
-can grow there and 0 means well-observed ground where it is not recorded.
+can grow there and 0 means well-observed ground where it is not recorded. A second
+grid marks where it has a record within ~10 km: elsewhere a mushroom is found less
+often for the same looking, by its fitted `local_records` factor.
 
 Host cover is built by tools/build_host_cover.py: per host class, the share of the
 ground around each 0.05° cell. A species' `hosts` (from its manifest) turn it into
@@ -23,11 +25,14 @@ COVER_SCALE = 65535
 
 
 def load_range_priors(raw):
-    """npz bytes -> {species: {"lat0", "lon0", "step", "grid"}}."""
+    """npz bytes -> {species: {"lat0", "lon0", "step", "grid", "recorded"}}; "recorded" is
+    None in a file built before it."""
     with np.load(BytesIO(raw)) as z:
         lat0, lon0, step = float(z["lat0"]), float(z["lon0"]), float(z["step"])
+        recorded = z["recorded"] if "recorded" in z.files else None
         return {
-            str(species): {"lat0": lat0, "lon0": lon0, "step": step, "grid": z["priors"][i]}
+            str(species): {"lat0": lat0, "lon0": lon0, "step": step, "grid": z["priors"][i],
+                           "recorded": None if recorded is None else recorded[i]}
             for i, species in enumerate(z["species"])
         }
 
@@ -75,11 +80,22 @@ def habitat_values(df, params):
     return np.where(position >= 0, habitat["factor"][np.clip(position, 0, None)], 1.0)
 
 
+def local_records_values(df, params):
+    """Per-row 1 where the species has a GBIF record within ~10 km, else its fitted
+    `local_records` factor (tools/fit_local_records.py); 1.0 without a factor or a grid."""
+    factor, prior = params.get("local_records"), params.get("range_prior")
+    if factor is None or prior is None or prior.get("recorded") is None:
+        return 1.0
+    near = grid_values(df, {**prior, "grid": prior["recorded"]})  # 1.0 outside the grid
+    return np.where(near > 0, 1.0, factor)
+
+
 def range_prior_for_species(df, params):
-    """Range prior times host prior times the learned habitat factor times the soil-pH and
-    climate gates, per row."""
+    """Range prior times host prior times the learned habitat factor times the local-records
+    factor times the soil-pH and climate gates, per row."""
     return (grid_values(df, params.get("range_prior")) * grid_values(df, params.get("host_prior"))
-            * habitat_values(df, params) * ph_gate_values(df, params) * climate_gate_values(df, params))
+            * habitat_values(df, params) * local_records_values(df, params)
+            * ph_gate_values(df, params) * climate_gate_values(df, params))
 
 
 SOUTH = {"ANZ"}   # summer December-February, autumn March-May
