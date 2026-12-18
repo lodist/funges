@@ -238,7 +238,7 @@ export interface Spectacle {
   monthsIn?: Partial<Record<BloomRegion, readonly number[]>>;
   /**
    * The months its peak falls in, where its months run on after the peak (fall
-   * foliage in Europe, to December): the landing ranks on these, so a late tail
+   * foliage, to December): the landing ranks on these, so a late tail
    * does not move its middle. Without it, its months.
    */
   peakMonths?: readonly number[];
@@ -305,9 +305,9 @@ export const FOLIAGE: Spectacle = {
   keys: 'foliage',
   tiles: 'foliage',
   regions: ['use', 'usw', 'ne', 'se'],
-  months: [8, 9, 10],
-  // Europe's south (Andalusia, Portugal, Sicily) peaks late in November, in December in a warm year.
-  monthsIn: { ne: [8, 9, 10, 11], se: [8, 9, 10, 11] },
+  // To December: Europe's south (Andalusia, Portugal, Sicily) peaks late in November,
+  // in December in a warm year; the US shows its leaves falling.
+  months: [8, 9, 10, 11],
   peakMonths: [8, 9, 10],
   ramp: peakRamp(
     ['#EE9A26', '#E2C23A', '#A8C24A'],
