@@ -188,7 +188,7 @@ describe('bluebell and superbloom', () => {
     expect(bloomInSeason(new Date(2027, 9, 1), HEATHER)).toBe(false);
     expect(spectacleOfLayer('heather_ne')).toBe(HEATHER);
     expect(bloomInSeason(new Date(2026, 8, 1), FOLIAGE)).toBe(true);
-    expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE, 'use')).toBe(false);
+    expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE, 'use')).toBe(true);
     expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE, 'se')).toBe(true);
     expect(bloomInSeason(new Date(2027, 0, 1), FOLIAGE, 'se')).toBe(false);
     expect(spectacleOfLayer('foliage_usw')).toBe(FOLIAGE);
@@ -229,6 +229,7 @@ describe('spectaclesInSeason: the Species page tiles', () => {
 
   it('lists what is on now in the region', () => {
     expect(on(9, ['ne'])).toEqual(['foliage']);
+    expect(on(11, ['use'])).toEqual(['foliage']);
     expect(on(3, ['ne'])).toEqual([BLOOM_CODE, 'bluebell', 'mimosa']);
     expect(on(3, ['usw'])).toEqual([BLOOM_CODE, 'superbloom', 'mimosa']);
     expect(on(7, ['anz'])).toEqual([BLOOM_CODE, 'wattle']);
@@ -236,7 +237,6 @@ describe('spectaclesInSeason: the Species page tiles', () => {
 
   it('nothing between seasons, nothing the region does not have', () => {
     expect(on(10, ['ne', 'se', 'use', 'usw'])).toEqual(['foliage']);
-    expect(on(11, ['use'])).toEqual([]);
     expect(on(7, ['use', 'usw'])).toEqual([]);
     expect(on(2, ['anz'])).toEqual([]);
   });

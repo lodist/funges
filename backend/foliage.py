@@ -65,21 +65,13 @@ LARCH_LAND = 312  # CORINE coniferous, drawn where it is larch: its middle in a 
 # the Alps from LARCH_ALPS_MIN_ELEV up (the host cover gives the Dolomites 2%).
 ALPS = (5.0, 43.5, 16.5, 48.2)  # west, south, east, north
 LARCH_ALPS_MIN_ELEV = 1300.0  # m, the cell's mean elevation at the piece's middle
-US = frozenset({"use", "usw"})
-EU = frozenset({"ne", "se"})
-REGIONS = US | EU
+REGIONS = frozenset({"use", "usw", "ne", "se"})
 
 
 def season(today):
-    """1 July - 31 December of `today`'s year, or None outside 1 September - 30 November: the US."""
-    if not 9 <= today.month <= 11:
-        return None
-    return date(today.year, 7, 1), date(today.year, 12, 31)
-
-
-def season_eu(today):
-    """As `season`, but shown to 31 December: Europe's south (Andalusia, Portugal, Sicily) peaks
-    in the second half of November in a normal year, and in December in a warm one."""
+    """1 July - 31 December of `today`'s year, or None before 1 September. Shown to 31 December:
+    Europe's south (Andalusia, Portugal, Sicily) peaks in the second half of November in a
+    normal year, and in December in a warm one; the US shows its leaves falling."""
     if today.month < 9:
         return None
     return date(today.year, 7, 1), date(today.year, 12, 31)
@@ -132,7 +124,7 @@ def build_foliage(master_path, region_code, r2_prefix, to_pmtiles, upload,
     None out of season or without land."""
     today = today or date.today()
     europe = bloom.NORMALS_MACRO[region_code] == "EU"
-    span = (season_eu if europe else season)(today)
+    span = season(today)
     if span is None:
         print(f"Foliage: out of season on {today}, skipped.")
         return None
