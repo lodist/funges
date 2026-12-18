@@ -46,7 +46,10 @@ MIN_EXPECTED = 20
 FUNGI = 5  # GBIF kingdom key
 # The placebo of scripts/qa_weather_skill.py (not imported: it loads pyarrow before LightGBM).
 PLACEBO_KEYS = [8068867, 2542395, 2549834, 10825597]
-HOST_COVER = {"EU": "EU_HOST_COVER", "US": "US_HOST_COVER"}  # ANZ has no host map
+HOST_COVER = {"EU": "EU_HOST_COVER", "US": "US_HOST_COVER"}
+# Not ANZ: the brackets are northern species, and in 2026 none were recorded there near a
+# mushroom's records, so a factor could not be tested. Its mushrooms keep their score.
+FITTED = ("EU", "US")
 
 
 def mushrooms():
@@ -116,7 +119,7 @@ def main():
     curves.load_dotenv(ROOT / ".env")
     curves.load_dotenv(ROOT / ".env.secret")
     fits = {}
-    for code in brp.MACROS:
+    for code in FITTED:
         fits.update(fit_macro(code, args.split, args.last, mushrooms()))
     for (sp, reg), (near, classes) in sorted(fits.items(), key=lambda kv: kv[0][::-1]):
         print(f"{reg:4} {sp:22} finds near records {near:7.0f}" + "".join(
