@@ -188,9 +188,14 @@ describe('bluebell and superbloom', () => {
     expect(bloomInSeason(new Date(2027, 9, 1), HEATHER)).toBe(false);
     expect(spectacleOfLayer('heather_ne')).toBe(HEATHER);
     expect(bloomInSeason(new Date(2026, 8, 1), FOLIAGE)).toBe(true);
-    expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE, 'use')).toBe(false);
+    expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE, 'use')).toBe(true);
     expect(bloomInSeason(new Date(2026, 11, 1), FOLIAGE, 'se')).toBe(true);
     expect(bloomInSeason(new Date(2027, 0, 1), FOLIAGE, 'se')).toBe(false);
+    // Half a year on in Australia and New Zealand: March to June.
+    expect(bloomInSeason(new Date(2027, 2, 1), FOLIAGE, 'anz')).toBe(true);
+    expect(bloomInSeason(new Date(2027, 5, 30), FOLIAGE, 'anz')).toBe(true);
+    expect(bloomInSeason(new Date(2027, 6, 1), FOLIAGE, 'anz')).toBe(false);
+    expect(bloomInSeason(new Date(2026, 9, 1), FOLIAGE, 'anz')).toBe(false);
     expect(spectacleOfLayer('foliage_usw')).toBe(FOLIAGE);
     expect(bloomTilesUrl('ne', FOLIAGE)).toBe(
       'pmtiles://https://data.fung.es/EU/NE/ne_foliage.pmtiles'
@@ -229,16 +234,17 @@ describe('spectaclesInSeason: the Species page tiles', () => {
 
   it('lists what is on now in the region', () => {
     expect(on(9, ['ne'])).toEqual(['foliage']);
+    expect(on(11, ['use'])).toEqual(['foliage']);
     expect(on(3, ['ne'])).toEqual([BLOOM_CODE, 'bluebell', 'mimosa']);
     expect(on(3, ['usw'])).toEqual([BLOOM_CODE, 'superbloom', 'mimosa']);
     expect(on(7, ['anz'])).toEqual([BLOOM_CODE, 'wattle']);
+    expect(on(4, ['anz'])).toEqual(['foliage']);
   });
 
   it('nothing between seasons, nothing the region does not have', () => {
     expect(on(10, ['ne', 'se', 'use', 'usw'])).toEqual(['foliage']);
-    expect(on(11, ['use'])).toEqual([]);
     expect(on(7, ['use', 'usw'])).toEqual([]);
-    expect(on(2, ['anz'])).toEqual([]);
+    expect(on(1, ['anz'])).toEqual([]);
   });
 });
 
@@ -259,6 +265,7 @@ describe('seasonalSpectacle: what the landing points at', () => {
     expect(on(11, europe)).toEqual({ spectacle: MIMOSA, inSeason: true });
     expect(on(0, america)).toEqual({ spectacle: MIMOSA, inSeason: true });
     expect(on(6, anz)).toEqual({ spectacle: WATTLE, inSeason: true });
+    expect(on(4, anz)).toEqual({ spectacle: FOLIAGE, inSeason: true });
   });
 
   it('of two in season, the one nearer its peak', () => {
@@ -266,11 +273,13 @@ describe('seasonalSpectacle: what the landing points at', () => {
     expect(on(4, europe).spectacle).toBe(BLUEBELL);
     // Heather is fading as foliage starts: a tie goes to the later start.
     expect(on(8, europe).spectacle).toBe(FOLIAGE);
+    // In June the southern foliage is falling as the wattle starts.
+    expect(on(5, anz).spectacle).toBe(WATTLE);
   });
 
   it('with none in season, the next to start', () => {
     expect(on(6, america)).toEqual({ spectacle: FOLIAGE, inSeason: false });
-    expect(on(0, anz)).toEqual({ spectacle: WATTLE, inSeason: false });
+    expect(on(0, anz)).toEqual({ spectacle: FOLIAGE, inSeason: false });
   });
 
   it('runs cherry blossom on the southern year in Australia and New Zealand', () => {
@@ -284,7 +293,7 @@ describe('seasonalSpectacle: what the landing points at', () => {
       expect([BLUEBELL, HEATHER, WATTLE]).not.toContain(
         on(month, america).spectacle
       );
-      expect([BLUEBELL, HEATHER, SUPERBLOOM, FOLIAGE, MIMOSA]).not.toContain(
+      expect([BLUEBELL, HEATHER, SUPERBLOOM, MIMOSA]).not.toContain(
         on(month, anz).spectacle
       );
     }

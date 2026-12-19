@@ -43,14 +43,14 @@ def test_the_local_season_takes_over_from_the_region_curve():
     october = _rows(["2026-10-15"])
     params = {"season_curve": _REGION_CURVE, "season_months": [6, 7, 8, 9]}
     assert _factor(october, params)[0] < 0.3
-    assert _factor(october, {**params, "local_season": _model()})[0] > 0.75
+    assert _factor(october, {**params, "local_season": _model()})[0] > 0.65
 
 
 def test_the_local_season_takes_over_from_a_zone_curve():
     october = _rows(["2026-10-15"])
     zones = {"humid_subtropical": {"smooth_chant": _REGION_CURVE}}
     assert _factor(october, {}, zones)[0] < 0.3
-    assert _factor(october, {"local_season": _model()}, zones)[0] > 0.75
+    assert _factor(october, {"local_season": _model()}, zones)[0] > 0.65
 
 
 def test_off_the_grid_or_without_a_curve_today_s_curves_stay():

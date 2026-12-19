@@ -91,7 +91,8 @@ def test_published_grid_round_trips_into_scoring():
     macro = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
     grid = np.ones(brp.grid_shape(macro))
     grid[:, :5] = 0.0  # western half: well observed, species absent
-    raw = brp.to_npz(macro, {"amaranth": grid}, {"amaranth": [6109534]})
+    raw = brp.to_npz(macro, {"amaranth": grid}, {"amaranth": [6109534]},
+                     {"amaranth": np.ones(brp.grid_shape(macro), np.uint8)})
     priors = load_range_priors(raw)
     assert not brp.built_from_other_inputs(raw, {"amaranth": [6109534]})
     assert brp.built_from_other_inputs(raw, {"amaranth": [6109534], "sorrel": [2888951]})  # species added
@@ -101,6 +102,24 @@ def test_published_grid_round_trips_into_scoring():
     got = range_prior_for_species(rows, {"range_prior": priors["amaranth"]})
     assert got.tolist() == [0.0, 1.0, 1.0, 1.0]  # outside the grid / no coordinate -> no evidence
     assert range_prior_for_species(rows, {}) == 1.0
+
+
+def test_a_mushroom_away_from_its_records_takes_the_factor_for_its_ground():
+    macro = {"lat": (60.0, 61.0), "lon": (10.0, 12.0)}
+    target, background = np.zeros(brp.grid_shape(macro)), np.zeros(brp.grid_shape(macro))
+    target[5, 10] = 1.0  # one record of it at 60.55 N, 11.05 E
+    background[1, 5] = 1000.0  # 1000 fungi records at 60.15 N, 10.55 E: 10 of it at a 1% share
+    local = brp.local_evidence(target, background, 0.01, brp.lat_centers(macro))
+    assert local[4:7, 8:13].min() == 2 and (local == 2).sum() == 15  # ±1 cell north-south, ±2 east-west at 60 N
+    assert local[1, 5] == 1 and local[9, 0] == 0
+    raw = brp.to_npz(macro, {"sp": np.ones(target.shape)}, {"sp": [1]}, {"sp": local})
+    prior = load_range_priors(raw)["sp"]
+    rows = pd.DataFrame({"Latitude": [60.55, 60.15, 60.95, 70.0], "Longitude": [11.05, 10.55, 10.05, 11.0]})
+    got = range_prior_for_species(rows, {"range_prior": prior, "local_records": [0.8, 0.5]})
+    assert got.tolist() == [1.0, 0.5, 0.8, 1.0]  # near its record, looked and none, too few records, off the grid
+    assert range_prior_for_species(rows, {"range_prior": prior}).tolist() == [1.0] * 4  # no factor fitted
+    stale = {"range_prior": {**prior, "local": None}, "local_records": [0.8, 0.5]}  # priors built before the grid
+    assert range_prior_for_species(rows, stale).tolist() == [1.0] * 4
 
 
 def test_score_is_scaled_by_the_prior():
@@ -167,7 +186,8 @@ def test_russian_oak_is_stone_birch_where_no_oak_grows():
 
 def test_a_new_method_rebuilds_the_published_priors(monkeypatch):
     macro = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
-    raw = brp.to_npz(macro, {"amaranth": np.ones(brp.grid_shape(macro))}, {"amaranth": [6109534]})
+    ones = np.ones(brp.grid_shape(macro))
+    raw = brp.to_npz(macro, {"amaranth": ones}, {"amaranth": [6109534]}, {"amaranth": ones.astype(np.uint8)})
     assert not brp.built_from_other_inputs(raw, {"amaranth": [6109534]})
     monkeypatch.setattr(brp, "METHOD", brp.METHOD + "-next")
     assert brp.built_from_other_inputs(raw, {"amaranth": [6109534]})

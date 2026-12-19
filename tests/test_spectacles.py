@@ -240,14 +240,10 @@ def test_bands_fill_a_hole_in_the_lattice_but_not_past_its_edge():
 
 # --- fall foliage -----------------------------------------------------------------
 
-def test_foliage_season_runs_september_to_november():
+def test_foliage_season_runs_september_to_december():
     assert foliage.season(date(2026, 9, 1)) == (date(2026, 7, 1), date(2026, 12, 31))
-    assert foliage.season(date(2026, 8, 31)) is None and foliage.season(date(2026, 12, 1)) is None
-
-
-def test_foliage_season_in_europe_runs_to_december():
-    assert foliage.season_eu(date(2026, 12, 31)) == (date(2026, 7, 1), date(2026, 12, 31))
-    assert foliage.season_eu(date(2026, 8, 31)) is None and foliage.season_eu(date(2027, 1, 1)) is None
+    assert foliage.season(date(2026, 12, 31)) == (date(2026, 7, 1), date(2026, 12, 31))
+    assert foliage.season(date(2026, 8, 31)) is None and foliage.season(date(2027, 1, 1)) is None
 
 
 def test_foliage_counts_cooling_from_15_august_with_a_requirement_per_row():
@@ -347,10 +343,95 @@ def test_build_foliage_does_not_fill_a_cell_it_leaves_out(tmp_path):
     assert feature["properties"]["peak"] == (date(2026, 10, 30) - bloom.EPOCH).days
 
 
+def test_foliage_southern_season_runs_march_to_june():
+    assert foliage.season_south(date(2027, 3, 1)) == (date(2027, 1, 1), date(2027, 6, 30))
+    assert foliage.season_south(date(2027, 6, 30)) == (date(2027, 1, 1), date(2027, 6, 30))
+    assert foliage.season_south(date(2027, 2, 28)) is None and foliage.season_south(date(2027, 7, 1)) is None
+    (_, north, north_season, _), (_, south, south_season, _) = [s for s in bloom._spectacles() if s[0] == "foliage"]
+    assert "anz" not in north and south == {"anz"} and south_season is foliage.season_south
+    assert north_season(date(2027, 4, 1)) is None
+    ground = np.load(r2.generated(bloom._BACKEND / "generated" / "foliage_ground_ANZ.npz"))
+    assert ground["colour"].any() and ground["fagus"].any()
+
+
+def _anz_ground(tmp_path, monkeypatch, towns=(), trees=None):
+    """Whole-degree ground cells from 40 S, 140 E: the colour trees recorded at 37-38 S, 144-146 E,
+    the beech at 145-147 E; `towns`; and the trees' height by lattice cell, {(cy, cx): metres}."""
+    colour, fagus = np.zeros((4, 10), bool), np.zeros((4, 10), bool)
+    colour[2, 4:6], fagus[2, 5:7] = True, True
+    trees = trees or {(0, 0): 0.0}  # none in reach
+    np.savez_compressed(tmp_path / "foliage_ground_ANZ.npz", lat0=-40.0, lon0=140.0, step=1.0, colour=colour,
+                        fagus=fagus, cells=np.array([cy * 100_000 + cx for cy, cx in trees], np.int64),
+                        tree_elev=np.array(list(trees.values())))
+    gpd.GeoDataFrame(geometry=list(towns), crs="EPSG:4326").to_parquet(tmp_path / "foliage_towns_ANZ.parquet")
+    monkeypatch.setattr(foliage.r2, "generated", lambda p: tmp_path / Path(p).name)
+
+
+def _pieces(*cells):
+    """Small side-by-side pieces in the weather cell at (-37.5, lon), one per land class."""
+    rasters, shapes = [], []
+    for lon, classes in cells:
+        for dx, raster in zip((-0.04, -0.01, 0.02), classes):
+            rasters.append(raster)
+            shapes.append(box(lon + dx, -37.52, lon + dx + 0.02, -37.48))
+    return gpd.GeoDataFrame({"raster_val": rasters}, geometry=shapes, crs="EPSG:4326")
+
+
+def test_build_foliage_in_australia_colours_the_planted_trees_and_the_beech(tmp_path, monkeypatch):
+    _anz_ground(tmp_path, monkeypatch, towns=[box(144.46, -37.47, 144.5, -37.45)])
+    today = date(2027, 4, 15)
+    _master(tmp_path / "m.parquet", date(2027, 1, 1), today + timedelta(days=6),
+            {(-37.5, 144.5): 13.0, (-37.5, 145.5): 13.0, (-37.5, 146.5): 13.0})
+    # Where the colour trees are recorded: trees outside native forest and parkland, not native
+    # forest, and the town (last, as a band). Where both are: the beech's. Where the beech alone
+    # is: native forest, not parkland.
+    land = _pieces((144.5, (612, 611, 632)), (145.5, (612, 621)), (146.5, (611, 632)))
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = foliage.build_foliage(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload, land=land,
+                                build_mbtiles=build_mbtiles, today=today, normals=_normals(13.0))
+    assert set(uploads) == {"ANZ/anz_foliage.pmtiles"} and layers[0][1] == "anz_foliage"
+    # 13 °C adds 20 a day from 15 February: the planted trees' 1,373 on 24 April, the beech's 1,784 on 15 May.
+    planted, beech = (date(2027, 4, 24) - bloom.EPOCH).days, (date(2027, 5, 15) - bloom.EPOCH).days
+    features = layers[0][0]["features"]
+    assert [f["properties"] for f in features] == [{"peak": d} for d in (planted, planted, beech, beech, planted)]
+    assert out == {"cells": 3, "drawn": 3, "pieces": 5}
+    assert foliage.build_foliage(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload, land=land,
+                                 today=date(2027, 7, 1)) is None
+
+
+def test_build_foliage_in_australia_reads_the_planted_trees_at_their_own_height(tmp_path, monkeypatch):
+    # The cell's base points stand at 500 m, its colour trees at 100 m: 2.6 °C warmer than the
+    # cell's 13 °C, 17.4 a day, 1,373 on 4 May instead of 24 April.
+    _anz_ground(tmp_path, monkeypatch, trees={(-375, 1445): 100.0})
+    today = date(2027, 6, 20)
+    _master(tmp_path / "m.parquet", date(2027, 1, 1), today + timedelta(days=6), {(-37.5, 144.5): 13.0},
+            elevation={(-37.5, 144.5): 500.0})
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    foliage.build_foliage(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload, land=_pieces((144.5, (612,))),
+                          build_mbtiles=build_mbtiles, today=today, normals=_normals(13.0))
+    assert [f["properties"]["peak"] for f in layers[0][0]["features"]] == [(date(2027, 5, 4) - bloom.EPOCH).days]
+    assert foliage.tree_elevation([-375, -375], [1445, 1446]).tolist()[0] == 100.0
+    assert np.isnan(foliage.tree_elevation([-375], [1446])[0])
+
+
+# Normals at which a normal year peaks on 7 June (20.8 °C: 12.2 a day) and on the day after.
+@pytest.mark.parametrize("t2m, drawn", [(13.0, 1), (20.8, 1), (20.9, 0)])
+def test_build_foliage_in_australia_draws_nothing_where_a_normal_year_peaks_after_7_june(tmp_path, monkeypatch,
+                                                                                       t2m, drawn):
+    _anz_ground(tmp_path, monkeypatch)
+    today = date(2027, 4, 15)
+    _master(tmp_path / "m.parquet", date(2027, 1, 1), today + timedelta(days=6), {(-37.5, 144.5): 13.0})
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = foliage.build_foliage(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload,
+                                land=_pieces((144.5, (612,))), build_mbtiles=build_mbtiles, today=today,
+                                normals=_normals(t2m))
+    assert (out["drawn"], out["pieces"]) == (drawn, drawn)
+
+
 def test_every_spectacle_is_registered():
     names = [name for name, *_ in bloom._spectacles()]
-    assert names == ["cherry_blossom", "cherry_blossom", "bluebell", "heather", "superbloom", "foliage",
-                     "foliage", "wattle", "mimosa"]
+    assert names == ["cherry_blossom", "cherry_blossom", "bluebell", "heather", "superbloom", "foliage", "foliage",
+                     "wattle", "mimosa"]
 
 
 def test_cherry_blossom_runs_on_the_southern_year_in_australia_and_new_zealand():
