@@ -68,7 +68,7 @@
       "heading": "Ready to explore?",
       "cta": "Open the map"
     },
-    "coverage": "Forecasts currently cover Northern and Southern Europe, western Russia, the eastern and western United States, temperate Australia and New Zealand",
+    "coverage": "Forecasts currently cover Northern and Southern Europe, Russia, the eastern and western United States, temperate Australia and New Zealand",
     "spectacles": {
       "heading": "Natural spectacles",
       "body": "Follow the seasons from cherry blossom and bluebell woods to autumn leaves, with forecasts for nature's fleeting displays",
@@ -245,7 +245,16 @@
       "black_earth": "Black Earth",
       "central_russia": "Central Russia",
       "northwest_russia": "Northwest Russia",
-      "russian_north": "Russian North"
+      "russian_north": "Russian North",
+      "middle_volga": "Middle Volga",
+      "urals": "Urals",
+      "altai": "Altai",
+      "west_siberia": "West Siberia",
+      "east_siberia": "East Siberia",
+      "yakutia": "Yakutia",
+      "far_east": "Far East",
+      "sakhalin": "Sakhalin",
+      "kamchatka": "Kamchatka"
     },
     "charts": {
       "rainfall": "Rainfall (mm)",

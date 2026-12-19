@@ -23,7 +23,7 @@ export function inOutline(
   return inside;
 }
 
-/** Russia west of 44.75° E, where the RU region scores. */
+/** Russia, Kaliningrad to the antimeridian, where the RU region scores. */
 export function inRussia(point: [number, number]): boolean {
   return inOutline(
     GENERATED_REGION_BOUNDARIES.ruOutline as readonly Ring[],

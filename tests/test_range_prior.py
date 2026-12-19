@@ -54,6 +54,23 @@ def test_a_species_must_be_possible_at_every_scale():
     assert prior[0] < 0.01
 
 
+def test_a_wider_scale_rules_out_what_thin_recording_left_open():
+    # Russia's east: too little looking at 50 and 150 km to tell; 700 km holds plenty and none of it.
+    targets = [np.array([0.0, 20.0])] * 3
+    backgrounds = [np.array([50.0, 1000.0]), np.array([400.0, 1000.0]), np.array([60000.0, 1000.0])]
+    assert brp.range_prior(targets[:2], backgrounds[:2])[0] > 0.5
+    assert brp.range_prior(targets, backgrounds)[0] < 0.01
+
+
+def test_a_macro_with_a_wider_scale_carries_it_in_its_stamp():
+    two = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
+    three = dict(two, scales_km=(50.0, 150.0, 700.0))
+    priors, taxa = {"amaranth": np.ones(brp.grid_shape(two))}, {"amaranth": [6109534]}
+    local = {"amaranth": np.zeros(brp.grid_shape(two), np.uint8)}
+    assert brp.built_from_other_inputs(brp.to_npz(two, priors, taxa, local), taxa, three)  # built before the 700 km test
+    assert not brp.built_from_other_inputs(brp.to_npz(three, priors, taxa, local), taxa, three)
+
+
 def test_regional_absence_does_not_overrule_records_nearby():
     # A mountain population (3 records) inside lowlands that never have it.
     local = (np.array([3.0, 20.0]), np.array([1000.0, 1000.0]))
@@ -155,6 +172,17 @@ def test_host_pixels_land_in_their_cells():
     bhc.bin_pixels(counts, total, macro, identity, transform, arr, 255, {"picea": 1})
     assert total.sum() == 3  # nodata is not ground
     assert counts["picea"][1, 0] == 1 and counts["picea"][0, 1] == 1 and counts["picea"].sum() == 2
+
+
+def test_russian_oak_is_stone_birch_where_no_oak_grows():
+    import build_host_cover as bhc
+
+    oak = {"Moscow": (37.6, 55.75), "Perm": (56.2, 58.0), "Vladivostok": (131.9, 43.1),
+           "Khabarovsk": (135.1, 48.5), "South Sakhalin": (142.7, 46.9), "Kunashir": (145.9, 44.0)}
+    birch = {"Kamchatka": (158.6, 53.0), "Magadan": (150.8, 59.6), "North Sakhalin": (142.8, 52.0),
+             "Urup": (150.0, 46.0), "Yakutsk": (129.7, 62.0)}
+    assert not any(bhc.no_oak(*p) for p in oak.values())
+    assert all(bhc.no_oak(*p) for p in birch.values())
 
 
 def test_a_new_method_rebuilds_the_published_priors(monkeypatch):

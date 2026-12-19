@@ -68,7 +68,7 @@
       "heading": "Bereit zum Erkunden?",
       "cta": "Karte öffnen"
     },
-    "coverage": "Prognosen decken derzeit Nord- und Südeuropa, Westrussland, den Osten und Westen der USA, das gemässigte Australien und Neuseeland ab",
+    "coverage": "Prognosen decken derzeit Nord- und Südeuropa, Russland, den Osten und Westen der USA, das gemässigte Australien und Neuseeland ab",
     "spectacles": {
       "heading": "Schauspiele der Natur",
       "body": "Von Kirschblüten und Hasenglöckchenwäldern bis zum bunten Herbstlaub: Folge den Jahreszeiten und entdecke Prognosen für die vergängliche Pracht der Natur",
@@ -240,7 +240,16 @@
       "black_earth": "Schwarzerdegebiet",
       "central_russia": "Zentralrussland",
       "northwest_russia": "Nordwestrussland",
-      "russian_north": "Russischer Norden"
+      "russian_north": "Russischer Norden",
+      "middle_volga": "Mittlere Wolga",
+      "urals": "Ural",
+      "altai": "Altai",
+      "west_siberia": "Westsibirien",
+      "east_siberia": "Ostsibirien",
+      "yakutia": "Jakutien",
+      "far_east": "Ferner Osten",
+      "sakhalin": "Sachalin",
+      "kamchatka": "Kamtschatka"
     },
     "charts": {
       "rainfall": "Niederschlag (mm)",
