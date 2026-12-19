@@ -141,6 +141,7 @@
   "foliage": {
     "name": "Foliage autunnale",
     "offSeason": "La previsione del foliage parte il 1° settembre e finisce il 31 dicembre.",
+    "offSeason_anz": "In Australia e Nuova Zelanda la previsione del foliage parte il 1° marzo e finisce il 30 giugno.",
     "legend": "Picco dei colori"
   },
   "heather": {
