@@ -66,8 +66,9 @@ def test_a_macro_with_a_wider_scale_carries_it_in_its_stamp():
     two = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
     three = dict(two, scales_km=(50.0, 150.0, 700.0))
     priors, taxa = {"amaranth": np.ones(brp.grid_shape(two))}, {"amaranth": [6109534]}
-    assert brp.built_from_other_inputs(brp.to_npz(two, priors, taxa), taxa, three)  # built before the 700 km test
-    assert not brp.built_from_other_inputs(brp.to_npz(three, priors, taxa), taxa, three)
+    local = {"amaranth": np.zeros(brp.grid_shape(two), np.uint8)}
+    assert brp.built_from_other_inputs(brp.to_npz(two, priors, taxa, local), taxa, three)  # built before the 700 km test
+    assert not brp.built_from_other_inputs(brp.to_npz(three, priors, taxa, local), taxa, three)
 
 
 def test_regional_absence_does_not_overrule_records_nearby():
