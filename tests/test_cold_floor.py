@@ -17,6 +17,15 @@ def test_a_week_colder_than_almost_every_find_closes_the_score():
     assert fp.cold_floor(week, None) == 1.0
 
 
+def test_a_week_with_missing_days_is_read_from_the_days_it_has():
+    lags = {f"Temperature (C)_{d}days_ago": [-20.0, np.nan, 4.0] if d < 3 else [-20.0, np.nan, np.nan]
+            for d in range(1, 8)}
+    df = pd.DataFrame({"Temperature (C)": [-30.0, -25.0, 10.0], **lags}, index=[7, 8, 9])
+    assert np.allclose(fp.week_temperature(df), [-20.0, -25.0, 4.0])   # full, none (the day), two days
+    assert fp.cold_floor(fp.week_temperature(df), [-8.6, -3.4]).max() == 1.0
+    assert fp.cold_floor(fp.week_temperature(df), [-8.6, -3.4])[1] == 0.0   # a first night in frost
+
+
 def test_each_species_gets_its_own_line_in_each_region_s_stored_terms():
     finds = pd.DataFrame({"species": ["porcini"] * 1000 + ["oyster"] * 1000 + ["rare"] * 10,
                           "temp_1_7": np.r_[np.linspace(1.0, 20.0, 1000), np.linspace(-7.0, 15.0, 1000), np.zeros(10)]})
