@@ -163,6 +163,7 @@ describe('seo-pages', () => {
       'it',
       'pt',
       'pl',
+      'ru',
       'x-default',
     ]);
     expect(fromEn[1].href).toBe('https://www.fung.es/de/arten/steinpilz/');
@@ -170,7 +171,8 @@ describe('seo-pages', () => {
     expect(fromEn[6].href).toBe(
       `https://www.fung.es${speciesPage('mushroom', 'pl')}`
     );
-    expect(fromEn[7].href).toBe('https://www.fung.es/species/porcini/');
+    expect(fromEn[7].href).toBe('https://www.fung.es/ru/vidy/belyy-grib/');
+    expect(fromEn[8].href).toBe('https://www.fung.es/species/porcini/');
   });
 
   it('formats titles once for the app and the static pages', () => {

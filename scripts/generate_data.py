@@ -41,6 +41,7 @@ REGION_URLS: dict[str, str] = {
     "USE": "https://data.fung.es/USA/USE/USE_weather_data.parquet",
     "USW": "https://data.fung.es/USA/USW/USW_weather_data.parquet",
     "ANZ": "https://data.fung.es/ANZ/ANZ_weather_data.parquet",
+    "RU": "https://data.fung.es/RU/RU_weather_data.parquet",
 }
 
 REGION_LABELS: dict[str, str] = {
@@ -49,6 +50,7 @@ REGION_LABELS: dict[str, str] = {
     "USE": "US East",
     "USW": "US West",
     "ANZ": "Australia and New Zealand",
+    "RU": "Russia",
 }
 
 # Visual oval regions: (cx_lon, cy_lat, rx_lon, ry_lat, label, hex_color[, tilt])
@@ -102,6 +104,18 @@ VISUAL_REGIONS: dict[str, dict[str, tuple]] = {
         "south_island":          (170.4, -43.8, 5.0, 2.3, "South Island",         "#b4e0fc", 42),
         "north_island":          (175.3, -38.2, 4.8, 3.3, "North Island",         "#fcd4c0", -60),
     },
+    "RU": {
+        # Order matters as above: Kaliningrad and the Caucasus first, central Russia before
+        # the north-west. The eastern edge north of Nizhny Novgorod is left out.
+        "kaliningrad":      (21.0, 54.75, 1.6, 0.6, "Kaliningrad",       "#c8dff8"),
+        "north_caucasus":   (42.4, 43.4,  3.0, 0.9, "North Caucasus",    "#e8e4c4"),
+        "south_russia":     (40.0, 46.3,  5.2, 2.6, "South Russia",      "#fcd8b4"),
+        "lower_volga":      (43.2, 50.3,  2.4, 3.4, "Lower Volga",       "#dcd0fc"),
+        "black_earth":      (38.5, 51.6,  4.6, 1.9, "Black Earth",       "#d4e4c8"),
+        "central_russia":   (37.5, 55.4,  8.0, 2.6, "Central Russia",    "#fcc0c0"),
+        "northwest_russia": (34.5, 59.6, 10.5, 2.4, "Northwest Russia",  "#b8ccf0"),
+        "russian_north":    (37.0, 65.5,  9.5, 5.2, "Russian North",     "#fce8a8"),
+    },
 }
 
 DAYS = 365
@@ -132,7 +146,7 @@ RAIN_MAX_MM_DAY = 300.0
 BASEMAP_URL = "https://data.fung.es/basemap/world_z11_20260619.pmtiles"
 PLACE_ZOOM = 7  # regional cities; bigger hotspots step down to fewer, larger places
 MAX_PLACE_TILES = 4
-PLACE_LANGS = ("en", "de", "es", "fr", "it", "pt", "pl")  # src/i18n/locales
+PLACE_LANGS = ("en", "de", "es", "fr", "it", "pt", "pl", "ru")  # src/i18n/locales
 BATCH_SIZE = 100_000
 OUTPUT_PATH = Path("public/data/data_nerd.json")
 

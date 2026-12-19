@@ -11,7 +11,10 @@ import pandas as pd
 import r2
 
 GENERATED = Path(__file__).resolve().parent / "generated"
-CONTINENT = {"NE": "EU", "SE": "EU", "USE": "US", "USW": "US", "ANZ": "ANZ"}
+CONTINENT = {"NE": "EU", "SE": "EU", "USE": "US", "USW": "US", "ANZ": "ANZ", "RU": "RU"}
+# Russia west of 44.75° E has grids of its own (local season, range priors) but lies inside
+# Europe's normals, which run to 46° E.
+NORMALS = {**CONTINENT, "RU": "EU"}
 STEP = 0.25
 
 
@@ -21,7 +24,7 @@ def relative_humidity(t, td):
 
 
 def load(region: str) -> dict:
-    with np.load(r2.generated(GENERATED / f"era5_normals_{CONTINENT[region]}.npz")) as z:
+    with np.load(r2.generated(GENERATED / f"era5_normals_{NORMALS[region]}.npz")) as z:
         return {name: z[name] for name in z.files}
 
 

@@ -63,6 +63,10 @@
       "type": "vector",
       "url": "pmtiles://https://data.fung.es/ANZ/anz_forecast.pmtiles"
     },
+    "overlay-ru": {
+      "type": "vector",
+      "url": "pmtiles://https://data.fung.es/RU/ru_forecast.pmtiles"
+    },
     "hillshade": {
       "type": "raster",
       "url": "pmtiles://https://data.fung.es/basemap/hillshade_z10.pmtiles",
@@ -712,6 +716,48 @@
       }
     },
     {
+      "id": "chant_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "chant_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "mushroom_ne",
       "type": "fill",
       "paint": {
@@ -905,6 +951,48 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "mushroom_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "mushroom_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -1120,6 +1208,48 @@
       }
     },
     {
+      "id": "morel_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "morel_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "blackberry_ne",
       "type": "fill",
       "paint": {
@@ -1325,6 +1455,48 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "blackberry_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "blackberry_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -1540,6 +1712,48 @@
       }
     },
     {
+      "id": "elderberry_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "elderberry_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "nettle_ne",
       "type": "fill",
       "paint": {
@@ -1745,6 +1959,48 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "nettle_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "nettle_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -1960,6 +2216,48 @@
       }
     },
     {
+      "id": "dandelion_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "dandelion_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "hazelnut_ne",
       "type": "fill",
       "paint": {
@@ -2128,6 +2426,48 @@
       }
     },
     {
+      "id": "hazelnut_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "hazelnut_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "garlic_ne",
       "type": "fill",
       "paint": {
@@ -2207,6 +2547,48 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "garlic_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "garlic_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -2380,6 +2762,48 @@
       }
     },
     {
+      "id": "chicken-of-the-woods_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "chicken-of-the-woods_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "oyster-mushroom_ne",
       "type": "fill",
       "paint": {
@@ -2543,6 +2967,48 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "oyster-mushroom_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "oyster-mushroom_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -2716,6 +3182,48 @@
       }
     },
     {
+      "id": "raspberry_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "raspberry_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "blueberry_ne",
       "type": "fill",
       "paint": {
@@ -2884,6 +3392,48 @@
       }
     },
     {
+      "id": "blueberry_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "blueberry_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "strawberry_ne",
       "type": "fill",
       "paint": {
@@ -3047,6 +3597,48 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "strawberry_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "strawberry_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -3262,6 +3854,48 @@
       }
     },
     {
+      "id": "wild-mint_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "wild-mint_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "chickweed_ne",
       "type": "fill",
       "paint": {
@@ -3467,6 +4101,48 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "chickweed_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "chickweed_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -3682,6 +4358,48 @@
       }
     },
     {
+      "id": "plantain_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "plantain_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "walnut_ne",
       "type": "fill",
       "paint": {
@@ -3850,6 +4568,48 @@
       }
     },
     {
+      "id": "walnut_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "walnut_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "chestnut_ne",
       "type": "fill",
       "paint": {
@@ -3929,6 +4689,48 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "chestnut_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "chestnut_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -4144,6 +4946,48 @@
       }
     },
     {
+      "id": "elderflower_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "elderflower_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "daisy_ne",
       "type": "fill",
       "paint": {
@@ -4349,6 +5193,48 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "daisy_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "daisy_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -4564,6 +5450,48 @@
       }
     },
     {
+      "id": "violets_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "violets_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "amaranth_ne",
       "type": "fill",
       "paint": {
@@ -4727,6 +5655,48 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "amaranth_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "amaranth_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -5194,6 +6164,48 @@
       }
     },
     {
+      "id": "black_chant_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "black_chant_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "lingonb_ne",
       "type": "fill",
       "paint": {
@@ -5362,6 +6374,48 @@
       }
     },
     {
+      "id": "lingonb_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "lingonb_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "masterwort_ne",
       "type": "fill",
       "paint": {
@@ -5525,6 +6579,48 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "parasol_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "parasol_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -5740,6 +6836,48 @@
       }
     },
     {
+      "id": "sorrel_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "sorrel_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "st_george_ne",
       "type": "fill",
       "paint": {
@@ -5819,6 +6957,48 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "st_george_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "st_george_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -5992,6 +7172,48 @@
       }
     },
     {
+      "id": "pine_bolete_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "pine_bolete_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "summer_bolete_ne",
       "type": "fill",
       "paint": {
@@ -6071,6 +7293,48 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "summer_bolete_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "summer_bolete_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -6239,6 +7503,48 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "winter_chant_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "winter_chant_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -6454,6 +7760,48 @@
       }
     },
     {
+      "id": "saffron_milk_cap_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "saffron_milk_cap_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "hedgehog_mushroom_ne",
       "type": "fill",
       "paint": {
@@ -6617,6 +7965,48 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "hedgehog_mushroom_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "hedgehog_mushroom_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -6832,6 +8222,48 @@
       }
     },
     {
+      "id": "shaggy_mane_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "shaggy_mane_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "giant_puffball_ne",
       "type": "fill",
       "paint": {
@@ -7042,6 +8474,48 @@
       }
     },
     {
+      "id": "giant_puffball_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "giant_puffball_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "matsutake_ne",
       "type": "fill",
       "paint": {
@@ -7205,6 +8679,48 @@
       },
       "source": "overlay-ne",
       "source-layer": "ne_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "cloudberry_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "cloudberry_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -7420,6 +8936,48 @@
       }
     },
     {
+      "id": "rose_hips_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "rose_hips_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "sloes_ne",
       "type": "fill",
       "paint": {
@@ -7504,6 +9062,48 @@
       }
     },
     {
+      "id": "sloes_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "sloes_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "sea_buckthorn_ne",
       "type": "fill",
       "paint": {
@@ -7583,6 +9183,48 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "sea_buckthorn_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "sea_buckthorn_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -7798,6 +9440,48 @@
       }
     },
     {
+      "id": "boletus_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "boletus_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "cantharellus_ne",
       "type": "fill",
       "paint": {
@@ -7966,6 +9650,48 @@
       }
     },
     {
+      "id": "cantharellus_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "cantharellus_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
       "id": "bay_bolete_ne",
       "type": "fill",
       "paint": {
@@ -8129,6 +9855,48 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "bay_bolete_ru",
+      "type": "fill",
+      "paint": {
+        "fill-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "bay_bolete_score"],
+          0,
+          "hsla(60, 92%, 95%, 0.18)",
+          0.5,
+          "#ffffcc",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "#ffe1b1",
+          3,
+          "#fecca4",
+          4,
+          "#feb383",
+          5,
+          "#fb9361",
+          6,
+          "#f85d40",
+          7,
+          "#ea5141",
+          8,
+          "#dc3233",
+          9,
+          "#a60310",
+          10,
+          "#800020"
+        ],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 8, 0.85],
+        "fill-antialias": ["step", ["zoom"], true, 8, false]
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "visibility": "none"
       }
@@ -10224,6 +11992,56 @@
       }
     },
     {
+      "id": "chant_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "chant_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "chant_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "chant_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "mushroom_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -10461,6 +12279,56 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "mushroom_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "mushroom_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "mushroom_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "mushroom_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -10724,6 +12592,56 @@
       }
     },
     {
+      "id": "morel_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "morel_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "morel_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "morel_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "blackberry_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -10961,6 +12879,56 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "blackberry_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "blackberry_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "blackberry_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "blackberry_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -11224,6 +13192,56 @@
       }
     },
     {
+      "id": "elderberry_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "elderberry_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "elderberry_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "elderberry_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "nettle_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -11461,6 +13479,56 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "nettle_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "nettle_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "nettle_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "nettle_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -11724,6 +13792,56 @@
       }
     },
     {
+      "id": "dandelion_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "dandelion_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "dandelion_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "dandelion_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "hazelnut_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -11924,6 +14042,56 @@
       }
     },
     {
+      "id": "hazelnut_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "hazelnut_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "hazelnut_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "hazelnut_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "garlic_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -12011,6 +14179,56 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "garlic_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "garlic_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "garlic_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "garlic_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -12224,6 +14442,56 @@
       }
     },
     {
+      "id": "chicken-of-the-woods_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "chicken-of-the-woods_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "chicken-of-the-woods_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "chicken-of-the-woods_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "oyster-mushroom_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -12411,6 +14679,56 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "oyster-mushroom_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "oyster-mushroom_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "oyster-mushroom_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "oyster-mushroom_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -12624,6 +14942,56 @@
       }
     },
     {
+      "id": "raspberry_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "raspberry_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "raspberry_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "raspberry_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "blueberry_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -12824,6 +15192,56 @@
       }
     },
     {
+      "id": "blueberry_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "blueberry_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "blueberry_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "blueberry_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "strawberry_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -13011,6 +15429,56 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "strawberry_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "strawberry_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "strawberry_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "strawberry_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -13274,6 +15742,56 @@
       }
     },
     {
+      "id": "wild-mint_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "wild-mint_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "wild-mint_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "wild-mint_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "chickweed_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -13511,6 +16029,56 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "chickweed_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "chickweed_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "chickweed_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "chickweed_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -13774,6 +16342,56 @@
       }
     },
     {
+      "id": "plantain_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "plantain_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "plantain_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "plantain_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "walnut_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -13974,6 +16592,56 @@
       }
     },
     {
+      "id": "walnut_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "walnut_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "walnut_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "walnut_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "chestnut_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -14061,6 +16729,56 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "chestnut_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "chestnut_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "chestnut_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "chestnut_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -14324,6 +17042,56 @@
       }
     },
     {
+      "id": "elderflower_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "elderflower_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "elderflower_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "elderflower_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "daisy_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -14561,6 +17329,56 @@
       },
       "source": "overlay-anz",
       "source-layer": "anz_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "daisy_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "daisy_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "daisy_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "daisy_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -14824,6 +17642,56 @@
       }
     },
     {
+      "id": "violets_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "violets_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "violets_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "violets_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "amaranth_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -15011,6 +17879,56 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "amaranth_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "amaranth_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "amaranth_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "amaranth_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -15574,6 +18492,56 @@
       }
     },
     {
+      "id": "black_chant_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "black_chant_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "black_chant_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "black_chant_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "lingonb_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -15774,6 +18742,56 @@
       }
     },
     {
+      "id": "lingonb_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "lingonb_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "lingonb_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "lingonb_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "masterwort_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -15961,6 +18979,56 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "parasol_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "parasol_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "parasol_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "parasol_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -16224,6 +19292,56 @@
       }
     },
     {
+      "id": "sorrel_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "sorrel_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "sorrel_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "sorrel_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "st_george_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -16311,6 +19429,56 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "st_george_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "st_george_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "st_george_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "st_george_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -16524,6 +19692,56 @@
       }
     },
     {
+      "id": "pine_bolete_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "pine_bolete_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "pine_bolete_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "pine_bolete_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "summer_bolete_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -16611,6 +19829,56 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "summer_bolete_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "summer_bolete_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "summer_bolete_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "summer_bolete_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -16811,6 +20079,56 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "winter_chant_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "winter_chant_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "winter_chant_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "winter_chant_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -17074,6 +20392,56 @@
       }
     },
     {
+      "id": "saffron_milk_cap_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "saffron_milk_cap_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "saffron_milk_cap_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "saffron_milk_cap_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "hedgehog_mushroom_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -17261,6 +20629,56 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "hedgehog_mushroom_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "hedgehog_mushroom_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "hedgehog_mushroom_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "hedgehog_mushroom_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -17524,6 +20942,56 @@
       }
     },
     {
+      "id": "shaggy_mane_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "shaggy_mane_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "shaggy_mane_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "shaggy_mane_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "giant_puffball_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -17774,6 +21242,56 @@
       }
     },
     {
+      "id": "giant_puffball_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "giant_puffball_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "giant_puffball_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "giant_puffball_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "matsutake_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -17961,6 +21479,56 @@
       },
       "source": "overlay-ne",
       "source-layer": "ne_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "cloudberry_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "cloudberry_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "cloudberry_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "cloudberry_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -18224,6 +21792,56 @@
       }
     },
     {
+      "id": "rose_hips_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "rose_hips_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "rose_hips_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "rose_hips_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "sloes_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -18324,6 +21942,56 @@
       }
     },
     {
+      "id": "sloes_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "sloes_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "sloes_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "sloes_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "sea_buckthorn_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -18411,6 +22079,56 @@
       },
       "source": "overlay-se",
       "source-layer": "se_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "sea_buckthorn_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "sea_buckthorn_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "sea_buckthorn_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "sea_buckthorn_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [
@@ -18674,6 +22392,56 @@
       }
     },
     {
+      "id": "boletus_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "boletus_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "boletus_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "boletus_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "cantharellus_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -18874,6 +22642,56 @@
       }
     },
     {
+      "id": "cantharellus_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "cantharellus_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "cantharellus_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "cantharellus_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
       "id": "bay_bolete_ne_numbers",
       "type": "symbol",
       "paint": {
@@ -19061,6 +22879,56 @@
       },
       "source": "overlay-usw",
       "source-layer": "usw_forecast",
+      "layout": {
+        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "case",
+          ["<", ["get", "bay_bolete_score"], 1],
+          "",
+          ["to-string", ["floor", ["get", "bay_bolete_score"]]]
+        ],
+        "text-size": 20,
+        "visibility": "none"
+      }
+    },
+    {
+      "id": "bay_bolete_ru_numbers",
+      "type": "symbol",
+      "paint": {
+        "text-color": "rgb(0, 0, 0)",
+        "text-opacity": 0.88,
+        "text-halo-color": [
+          "interpolate",
+          ["linear"],
+          ["get", "bay_bolete_score"],
+          0,
+          "rgb(254, 254, 230)",
+          1,
+          "rgb(255, 255, 204)",
+          2,
+          "rgb(255, 228, 181)",
+          3,
+          "rgb(255, 218, 185)",
+          4,
+          "rgb(254, 201, 154)",
+          5,
+          "rgb(251, 174, 126)",
+          6,
+          "rgb(250, 115, 61)",
+          7,
+          "rgb(251, 109, 81)",
+          8,
+          "rgb(251, 70, 70)",
+          9,
+          "rgb(166, 3, 16)",
+          10,
+          "rgb(128, 0, 32)"
+        ],
+        "text-halo-width": 40,
+        "text-halo-blur": 2
+      },
+      "source": "overlay-ru",
+      "source-layer": "ru_forecast",
       "layout": {
         "text-font": ["Noto Sans Medium"],
         "text-field": [

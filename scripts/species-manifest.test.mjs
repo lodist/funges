@@ -108,7 +108,9 @@ function forecast(availableIn = REGIONS) {
               available: true,
               landCover: [10],
               landCoverScheme:
-                { NE: 'CORINE', SE: 'CORINE', ANZ: 'ANZ' }[region] ?? 'NLCD',
+                { NE: 'CORINE', SE: 'CORINE', ANZ: 'ANZ', RU: 'CORINE' }[
+                  region
+                ] ?? 'NLCD',
               scoringReferences: ['https://example.test/research'],
             }
           : { available: false },

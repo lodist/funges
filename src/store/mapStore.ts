@@ -20,6 +20,7 @@ import {
   FORECAST_DAYS,
 } from '@/lib/forecast';
 import type { RegionId } from '@/lib/data';
+import { inRussia } from '@/lib/region-outline';
 import {
   SPECTACLES,
   bloomFillColor,
@@ -156,6 +157,7 @@ export function forecastRegionForCoordinate([longitude, latitude]: [
     anzMaxLatitude,
   } = GENERATED_REGION_BOUNDARIES;
   if (latitude < anzMaxLatitude && longitude > anzMinLongitude) return 'ANZ';
+  if (inRussia([longitude, latitude])) return 'RU';
   if (longitude < uswMaxLongitude) return 'USW';
   if (longitude < usMaxLongitude) return 'USE';
   return latitude < seMaxLatitude ? 'SE' : 'NE';
@@ -270,13 +272,14 @@ export const REGION_BBOX: Record<string, [number, number, number, number]> = {
   use: [-125, 24, -66, 50], // US (whole): USE+USW always load together
   usw: [-125, 24, -66, 50],
   anz: [112, -48, 179, -10], // Australia and New Zealand, one region
+  ru: [19, 41, 45, 71], // Russia west of 44.75°E, Kaliningrad included
 };
 
-// Extract the region code (ne/se/use/usw/anz) from a layer id like `mushroom_ne` or
-// `walnut_se_numbers`. Returns null for non-region layers.
+// Extract the region code (ne/se/use/usw/anz/ru) from a layer id like `mushroom_ne`
+// or `walnut_se_numbers`. Returns null for non-region layers.
 export function layerRegion(id: string): string | null {
   const base = id.replace(/_numbers$/, '');
-  for (const r of ['usw', 'use', 'ne', 'se', 'anz']) {
+  for (const r of ['usw', 'use', 'ne', 'se', 'anz', 'ru']) {
     if (base.endsWith(`_${r}`)) return r;
   }
   return null;

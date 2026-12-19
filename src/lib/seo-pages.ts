@@ -15,6 +15,7 @@ export const INDEXED_LANGUAGES = [
   'it',
   'pt',
   'pl',
+  'ru',
 ] as const;
 export type IndexedLanguage = (typeof INDEXED_LANGUAGES)[number];
 
@@ -47,6 +48,7 @@ export const HUERTA_PAGES = {
     it: '/it/huerta/colture',
     pt: '/pt/huerta/culturas',
     pl: '/pl/huerta/uprawy',
+    ru: '/ru/huerta/kultury',
   },
   map: {
     en: '/huerta/map',
@@ -56,6 +58,7 @@ export const HUERTA_PAGES = {
     it: '/it/huerta/mappa',
     pt: '/pt/huerta/mapa',
     pl: '/pl/huerta/mapa',
+    ru: '/ru/huerta/karta',
   },
   planner: {
     en: '/huerta/garden-planner',
@@ -65,6 +68,7 @@ export const HUERTA_PAGES = {
     it: '/it/huerta/pianificatore-orto',
     pt: '/pt/huerta/planejador-horta',
     pl: '/pl/huerta/planer-ogrodu',
+    ru: '/ru/huerta/planirovshchik-ogoroda',
   },
   calendar: {
     en: '/huerta/planting-calendar',
@@ -74,6 +78,7 @@ export const HUERTA_PAGES = {
     it: '/it/huerta/calendario-semine',
     pt: '/pt/huerta/calendario-plantio',
     pl: '/pl/huerta/kalendarz-siewu',
+    ru: '/ru/huerta/kalendar-posadok',
   },
 } as const satisfies Record<string, Record<IndexedLanguage, string>>;
 /** A Huerta page's path for an app language, in its words. Typed as a plain
@@ -140,6 +145,7 @@ export const SPECIES_FOLDER = {
   it: 'specie',
   pt: 'especies',
   pl: 'gatunki',
+  ru: 'vidy',
 } as const satisfies Record<IndexedLanguage, string>;
 const SPECIES_PAGE = /^\/([^/]+)\/([^/]+)\/$/;
 const SPECIES_BY_WORD = Object.fromEntries(

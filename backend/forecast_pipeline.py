@@ -54,7 +54,7 @@ import process_priority
 import r2
 from range_prior import attach_climate, host_prior, load_host_cover, load_range_priors, range_prior_for_species
 from seasonality import normalize_curve, season_gate_for_species, season_multiplier_for_species, split_curve
-from species_registry import get_composites, get_region_boundaries, get_species_params
+from species_registry import get_composites, get_region_boundaries, get_species_params, settings_region
 
 BASE_URL = "https://api.weatherapi.com/v1/forecast.json"
 FORECAST_DAYS = 7
@@ -1786,8 +1786,9 @@ def _load_species_and_curves(config):
             print(f"[warn] could not load host cover from {_cover_path}: {_e}; scoring without it")
 
     attach_local_season(species_params, config.region)   # first: the fits' scale follows it
-    attach_fruiting_models(species_params, config.region)
-    attach_fruiting_gbm(species_params, config.region, datetime.now())
+    # Fitted on a region's finds: Russia's species take North Europe's (settings_region).
+    attach_fruiting_models(species_params, settings_region(config.region))
+    attach_fruiting_gbm(species_params, settings_region(config.region), datetime.now())
     attach_habitat(species_params, config.region)
     attach_phenology(species_params, config.region)
     summer_rain.attach(species_params, config.region)

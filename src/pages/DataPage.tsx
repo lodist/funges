@@ -58,11 +58,12 @@ const REGIONS: { id: RegionId; label: string }[] = [
   { id: 'USW', label: 'US West' },
   { id: 'USE', label: 'US East' },
   { id: 'ANZ', label: 'Australia and New Zealand' },
+  { id: 'RU', label: 'Russia' },
 ];
 
 /** The region switch, one segmented control per part of the world. */
 const REGION_GROUPS: { key: string; label: string; ids: RegionId[] }[] = [
-  { key: 'europe', label: 'Europe', ids: ['NE', 'SE'] },
+  { key: 'europe', label: 'Europe', ids: ['NE', 'SE', 'RU'] },
   { key: 'unitedStates', label: 'United States', ids: ['USW', 'USE'] },
   { key: 'oceania', label: 'Oceania', ids: ['ANZ'] },
 ];
@@ -991,7 +992,9 @@ export default function DataPage() {
           <dl className='grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-6'>
             {narrativeInsight.statChips.map(chip => (
               <div key={chip.label} className='min-w-0'>
-                <dt className='type-micro text-happy-100'>{chip.label}</dt>
+                <dt className='type-micro break-words hyphens-auto text-happy-100'>
+                  {chip.label}
+                </dt>
                 <dd className='mt-1 text-lg leading-tight font-semibold text-happy-50 tabular-nums'>
                   {chip.value}
                 </dd>

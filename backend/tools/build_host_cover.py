@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build host-tree cover grids (EU tree genus map, US forest type groups) and upload to R2.
+"""Build host-tree cover grids (EU tree genus map, US forest type groups, Russia's forest map)
+and upload to R2.
 
 A mycorrhizal mushroom fruits only near its host trees. For every host class in
 content/species/_host_classes.json these grids hold the share of the ground
@@ -32,9 +33,15 @@ EU_RECORD = "https://zenodo.org/api/records/13341104"
 EU_OVERVIEW = 8  # read the 10 m COGs at their 80 m overview: ~3,000 pixels per cell
 US_ZIP = "https://data.fs.usda.gov/geodata/rastergateway/forest_type/conus_forestgroup.zip"
 US_MEMBER = "conus_forestgroup.img"
+RU_RECORD = "https://zenodo.org/api/records/6056054"
+# Russia takes Europe's classes (its species score on North Europe's hosts): the IIASA map
+# names each forest's leading tree, and every tree not named here is broadleaf.
+RU_GENUS = {"pine": "pinus", "pine siberian": "pinus", "spruce": "picea", "larch": "larix",
+            "fir": "other_needleleaf", "beech": "fagus", "oak": "quercus"}
 MACROS = {
     "EU": dict(brp.MACROS["EU"], env="EU_HOST_COVER"),
     "US": dict(brp.MACROS["US"], env="US_HOST_COVER"),
+    "RU": dict(brp.MACROS["RU"], env="RU_HOST_COVER"),
 }
 
 
@@ -111,6 +118,48 @@ def us_counts(cache, block_rows=512):
     return counts, total
 
 
+def ru_counts(cache, block_rows=512):
+    """IIASA's Map of Russian forest 2009 (Schepaschenko et al.): one forest per 5" pixel, its
+    leading tree in the attribute table. Its no-data is treeless ground and the land beyond
+    Russia alike, so the ground a cell covers is the part inside RU_BOUNDARIES_DATA."""
+    import shutil
+    import pyogrio
+    from rasterio.features import rasterize
+    from shapely.geometry import shape
+    macro, codes = MACROS["RU"], CLASSES["EU"]["classes"]
+    folder = cache / "RU"
+    if not (folder / "BCEF_RUS.tif").exists():
+        f = json.load(urllib.request.urlopen(RU_RECORD, timeout=60))["files"][0]
+        path = download(f["links"]["self"], folder / f["key"], f["size"])
+        with zipfile.ZipFile(path) as z:
+            for m in z.namelist():
+                if m.endswith(("BCEF_RUS.tif", "BCEF_RUS.tif.vat.dbf")):
+                    with z.open(m) as src, open(folder / Path(m).name, "wb") as dst:
+                        shutil.copyfileobj(src, dst)
+    vat = pyogrio.read_dataframe(folder / "BCEF_RUS.tif.vat.dbf", read_geometry=False)
+    lut = np.full(int(vat.Value.max()) + 1, -1, np.int64)        # forest ID -> class code; -1 treeless
+    for value, tree in zip(vat.Value.to_numpy(int), vat.species):
+        if isinstance(tree, str):
+            lut[value] = codes[RU_GENUS.get(tree, "other_broadleaf")]
+    curves = brp._curves()
+    russia = [shape(f["geometry"]) for f in json.loads(curves.r2_fetch(curves.get_required_env("RU_BOUNDARIES_DATA")))["features"]]
+    counts = {name: np.zeros(grid_shape(macro)) for name in codes}
+    total = np.zeros(grid_shape(macro))
+    with rasterio.open(folder / "BCEF_RUS.tif") as r:
+        to_lonlat = Transformer.from_crs(r.crs, "EPSG:4326", always_xy=True)
+        box = rasterio.windows.from_bounds(macro["lon"][0], macro["lat"][0], macro["lon"][1], macro["lat"][1],
+                                           r.transform).intersection(Window(0, 0, r.width, r.height))
+        box = box.round_offsets().round_lengths()
+        for row in range(0, int(box.height), block_rows):
+            window = Window(box.col_off, box.row_off + row, box.width, min(block_rows, int(box.height) - row))
+            transform = r.window_transform(window)
+            ids = r.read(1, window=window)
+            classes = np.where(ids == r.nodata, -1, lut[np.clip(ids, 0, len(lut) - 1)])
+            inside = rasterize(((g, 1) for g in russia), out_shape=ids.shape, transform=transform, dtype="uint8")
+            bin_pixels(counts, total, macro, to_lonlat, transform, np.where(inside == 1, classes, -2), -2, codes)
+    return counts, total
+
+
 def cover_grids(macro, counts, total):
     """{class: share of the surrounding ground}, smoothed over SMOOTH_KM."""
     lats = macro["lat"][0] + (np.arange(grid_shape(macro)[0]) + 0.5) * STEP
@@ -138,7 +187,7 @@ def main():
     ap.add_argument("--cache-dir", required=True, help="where the source maps are downloaded (~7 GB)")
     ap.add_argument("--local-only", action="store_true", help="write to --out-dir instead of R2")
     ap.add_argument("--out-dir", default=".")
-    ap.add_argument("--macro", choices=list(MACROS), action="append", help="default: both")
+    ap.add_argument("--macro", choices=list(MACROS), action="append", help="default: all")
     args = ap.parse_args()
     curves = brp._curves()
     curves.load_dotenv(_ROOT / ".env")
@@ -146,7 +195,7 @@ def main():
     for code in args.macro or list(MACROS):
         macro = MACROS[code]
         print(f"[{code}] binning host classes...", flush=True)
-        counts, total = (eu_counts if code == "EU" else us_counts)(Path(args.cache_dir))
+        counts, total = {"EU": eu_counts, "US": us_counts, "RU": ru_counts}[code](Path(args.cache_dir))
         payload = to_npz(macro, cover_grids(macro, counts, total), total)
         dest = (str(Path(args.out_dir) / f"{code}_host_cover.npz") if args.local_only
                 else curves.get_required_env(macro["env"]))

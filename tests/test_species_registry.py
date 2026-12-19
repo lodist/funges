@@ -112,10 +112,24 @@ def test_a_region_with_no_available_species_is_rejected(monkeypatch):
         (7.3, 47.8, "NE"),
         (151.2, -33.9, "ANZ"),  # Sydney; the map store has no ANZ yet
         (174.8, -41.3, "ANZ"),  # Wellington
+        (37.6, 55.75, "RU"),  # Moscow
+        (30.3, 59.94, "RU"),  # St Petersburg
+        (20.5, 54.71, "RU"),  # Kaliningrad
+        (24.94, 60.17, "NE"),  # Helsinki, over the border
+        (36.23, 49.99, "NE"),  # Kharkiv, Ukraine
+        (33.52, 44.6, "SE"),  # Sevastopol: Crimea stays out
     ],
 )
 def test_infer_region_follows_the_generated_boundaries(longitude, latitude, expected):
     assert species_registry.infer_region(longitude, latitude) == expected
+
+
+def test_russia_scores_on_north_europes_settings_with_its_own_species():
+    russia, north = species_registry.get_species_params("RU"), species_registry.get_species_params("NE")
+    assert russia["pine_bolete"] == north["pine_bolete"]
+    assert "liberty_cap" in north and "liberty_cap" not in russia
+    assert species_registry.get_composites("RU")["boletus"] == [
+        "mushroom", "pine_bolete", "summer_bolete", "bay_bolete"]  # no bronze bolete
 
 
 def test_a_composite_is_drawn_over_its_members_habitat_but_not_scored_itself():

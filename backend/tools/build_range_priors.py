@@ -49,6 +49,8 @@ MACROS = {
     "EU": {"lat": (34.0, 71.5), "lon": (-25.0, 42.5), "env": "EU_RANGE_PRIORS", "regions": ("NE", "SE")},
     "US": {"lat": (24.0, 49.5), "lon": (-125.5, -67.0), "env": "US_RANGE_PRIORS", "regions": ("USE", "USW")},
     "ANZ": {"lat": (-48.0, -10.0), "lon": (114.0, 179.0), "env": "ANZ_RANGE_PRIORS", "regions": ("ANZ",)},
+    # Russia west of 44.75° E; the box takes in the neighbours' finds along its borders too.
+    "RU": {"lat": (41.0, 70.5), "lon": (19.0, 45.0), "env": "RU_RANGE_PRIORS", "regions": ("RU",)},
 }
 
 SIGMA_KM = 50.0  # smoothing radius: wide enough that one empty cell is not evidence

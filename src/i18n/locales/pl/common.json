@@ -68,7 +68,7 @@
       "heading": "Ruszamy w teren?",
       "cta": "Otwórz mapę"
     },
-    "coverage": "Prognozy obejmują obecnie północną i południową Europę oraz wschodnią i zachodnią część Stanów Zjednoczonych",
+    "coverage": "Prognozy obejmują obecnie północną i południową Europę, zachodnią Rosję, wschodnią i zachodnią część Stanów Zjednoczonych, Australię o klimacie umiarkowanym i Nową Zelandię",
     "spectacles": {
       "heading": "Spektakle przyrody",
       "body": "Śledź pory roku – od kwitnących wiśni i lasów pełnych hiacyntowców po jesienne liście – z prognozami ulotnych spektakli przyrody",
@@ -118,7 +118,8 @@
       "SE": "Europa Południowa",
       "USE": "Wschodnie USA",
       "USW": "Zachodnie USA",
-      "ANZ": "Australia i Nowa Zelandia"
+      "ANZ": "Australia i Nowa Zelandia",
+      "RU": "Rosja"
     },
     "bestWindowByCategory": {
       "mushroom": "Najlepiej, póki w ziemi jest jeszcze wilgoć.",
@@ -203,7 +204,8 @@
       "SE": "Europa Południowa",
       "USW": "Zachodnie USA",
       "USE": "Wschodnie USA",
-      "ANZ": "Australia i Nowa Zelandia"
+      "ANZ": "Australia i Nowa Zelandia",
+      "RU": "Rosja"
     },
     "species": "Gatunek",
     "zones": {
@@ -237,7 +239,15 @@
       "western_australia": "Australia Zachodnia",
       "north_queensland": "Północny Queensland",
       "south_island": "Wyspa Południowa",
-      "north_island": "Wyspa Północna"
+      "north_island": "Wyspa Północna",
+      "kaliningrad": "Obwód królewiecki",
+      "north_caucasus": "Kaukaz Północny",
+      "south_russia": "Południe Rosji",
+      "lower_volga": "Dolna Wołga",
+      "black_earth": "Czarnoziem",
+      "central_russia": "Rosja Centralna",
+      "northwest_russia": "Północny Zachód Rosji",
+      "russian_north": "Północ Rosji"
     },
     "charts": {
       "rainfall": "Opady (mm)",

@@ -68,7 +68,7 @@
       "heading": "Ready to explore?",
       "cta": "Open the map"
     },
-    "coverage": "Forecasts currently cover Northern and Southern Europe and the eastern and western United States",
+    "coverage": "Forecasts currently cover Northern and Southern Europe, western Russia, the eastern and western United States, temperate Australia and New Zealand",
     "spectacles": {
       "heading": "Natural spectacles",
       "body": "Follow the seasons from cherry blossom and bluebell woods to autumn leaves, with forecasts for nature's fleeting displays",
@@ -116,7 +116,8 @@
       "SE": "South Europe",
       "USE": "US East",
       "USW": "US West",
-      "ANZ": "Australia and New Zealand"
+      "ANZ": "Australia and New Zealand",
+      "RU": "Russia"
     },
     "bestWindowByCategory": {
       "mushroom": "Best when moisture is still in the ground.",
@@ -201,7 +202,8 @@
       "SE": "South Europe",
       "USW": "US West",
       "USE": "US East",
-      "ANZ": "Australia and New Zealand"
+      "ANZ": "Australia and New Zealand",
+      "RU": "Russia"
     },
     "species": "Species",
     "zones": {
@@ -235,7 +237,15 @@
       "western_australia": "Western Australia",
       "north_queensland": "North Queensland",
       "south_island": "South Island",
-      "north_island": "North Island"
+      "north_island": "North Island",
+      "kaliningrad": "Kaliningrad",
+      "north_caucasus": "North Caucasus",
+      "south_russia": "South Russia",
+      "lower_volga": "Lower Volga",
+      "black_earth": "Black Earth",
+      "central_russia": "Central Russia",
+      "northwest_russia": "Northwest Russia",
+      "russian_north": "Russian North"
     },
     "charts": {
       "rainfall": "Rainfall (mm)",

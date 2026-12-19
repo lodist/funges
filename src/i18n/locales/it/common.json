@@ -28,7 +28,7 @@
       "heading": "Pronto a esplorare?",
       "cta": "Apri la mappa"
     },
-    "coverage": "Le previsioni coprono attualmente il Nord e il Sud Europa e l'Est e l'Ovest degli Stati Uniti",
+    "coverage": "Le previsioni coprono attualmente il Nord e il Sud Europa, la Russia occidentale, l'Est e l'Ovest degli Stati Uniti, l'Australia temperata e la Nuova Zelanda",
     "spectacles": {
       "heading": "Spettacoli naturali",
       "body": "Dai ciliegi in fiore e i boschi di giacinti alle foglie autunnali: segui le stagioni ed esplora le previsioni per questi spettacoli effimeri della natura",
@@ -76,7 +76,8 @@
       "SE": "Europa del Sud",
       "USE": "USA Est",
       "USW": "USA Ovest",
-      "ANZ": "Australia e Nuova Zelanda"
+      "ANZ": "Australia e Nuova Zelanda",
+      "RU": "Russia"
     },
     "bestWindowByCategory": {
       "mushroom": "Meglio quando l'umidità è ancora presente nel terreno.",
@@ -201,7 +202,8 @@
       "SE": "Sud Europa",
       "USW": "USA Ovest",
       "USE": "USA Est",
-      "ANZ": "Australia e Nuova Zelanda"
+      "ANZ": "Australia e Nuova Zelanda",
+      "RU": "Russia"
     },
     "species": "Specie",
     "zones": {
@@ -235,7 +237,15 @@
       "western_australia": "Australia Occidentale",
       "north_queensland": "Queensland settentrionale",
       "south_island": "Isola del Sud",
-      "north_island": "Isola del Nord"
+      "north_island": "Isola del Nord",
+      "kaliningrad": "Kaliningrad",
+      "north_caucasus": "Caucaso settentrionale",
+      "south_russia": "Russia meridionale",
+      "lower_volga": "Basso Volga",
+      "black_earth": "Terre Nere",
+      "central_russia": "Russia centrale",
+      "northwest_russia": "Russia nord-occidentale",
+      "russian_north": "Nord della Russia"
     },
     "charts": {
       "rainfall": "Precipitazioni (mm)",

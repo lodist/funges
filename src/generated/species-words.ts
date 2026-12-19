@@ -9,6 +9,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'rebozuelo',
     pt: 'cantarelo',
     pl: 'kurka',
+    ru: 'lisichka-obyknovennaya',
   },
   mushroom: {
     en: 'porcini',
@@ -18,6 +19,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boleto-comestible',
     pt: 'boleto-comestivel',
     pl: 'borowik-szlachetny',
+    ru: 'belyy-grib',
   },
   morel: {
     en: 'morel',
@@ -27,6 +29,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'colmenilla',
     pt: 'morchela',
     pl: 'smardz',
+    ru: 'smorchok',
   },
   blackberry: {
     en: 'blackberry',
@@ -36,6 +39,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'mora',
     pt: 'amora',
     pl: 'jezyna',
+    ru: 'ezhevika',
   },
   elderberry: {
     en: 'elderberry',
@@ -45,6 +49,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'sauco',
     pt: 'sabugueiro',
     pl: 'owoce-czarnego-bzu',
+    ru: 'yagody-buziny-chernoy',
   },
   nettle: {
     en: 'nettle',
@@ -54,6 +59,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'ortiga',
     pt: 'urtiga',
     pl: 'pokrzywa-zwyczajna',
+    ru: 'krapiva-dvudomnaya',
   },
   dandelion: {
     en: 'dandelion',
@@ -63,6 +69,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'diente-de-leon',
     pt: 'dente-de-leao',
     pl: 'mniszek-lekarski',
+    ru: 'oduvanchik-lekarstvennyy',
   },
   hazelnut: {
     en: 'hazelnut',
@@ -72,6 +79,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'avellana',
     pt: 'avela',
     pl: 'orzech-laskowy',
+    ru: 'lesnoy-orekh',
   },
   garlic: {
     en: 'wild-garlic',
@@ -81,6 +89,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'ajo-silvestre',
     pt: 'alho-selvagem',
     pl: 'czosnek-niedzwiedzi',
+    ru: 'medvezhiy-luk',
   },
   'chicken-of-the-woods': {
     en: 'chicken-of-the-woods',
@@ -90,6 +99,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'pollo-de-los-bosques',
     pt: 'frango-da-mata',
     pl: 'zolciak-siarkowy',
+    ru: 'trutovik-serno-zheltyy',
   },
   'oyster-mushroom': {
     en: 'oyster-mushroom',
@@ -99,6 +109,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'seta-de-ostra',
     pt: 'cogumelo-ostra',
     pl: 'boczniak-ostrygowaty',
+    ru: 'veshenka-obyknovennaya',
   },
   shiitake: {
     en: 'shiitake',
@@ -108,6 +119,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'shiitake',
     pt: 'shiitake',
     pl: 'twardnik-japonski',
+    ru: 'shiitake',
   },
   raspberry: {
     en: 'wild-raspberry',
@@ -117,6 +129,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'frambuesa-silvestre',
     pt: 'framboesa-selvagem',
     pl: 'dzika-malina',
+    ru: 'lesnaya-malina',
   },
   blueberry: {
     en: 'bilberry',
@@ -126,6 +139,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'arandano-silvestre',
     pt: 'mirtilo-selvagem',
     pl: 'borowka-czarna',
+    ru: 'chernika',
   },
   strawberry: {
     en: 'wild-strawberry',
@@ -135,6 +149,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'fresa-silvestre',
     pt: 'morangos-silvestres',
     pl: 'poziomka-pospolita',
+    ru: 'zemlyanika-lesnaya',
   },
   'wild-mint': {
     en: 'wild-mints',
@@ -144,6 +159,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'mentas-silvestres',
     pt: 'hortelas-selvagens',
     pl: 'dzikie-miety',
+    ru: 'dikaya-myata',
   },
   chickweed: {
     en: 'chickweed',
@@ -153,6 +169,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'pamplina',
     pt: 'morugem',
     pl: 'gwiazdnica-pospolita',
+    ru: 'mokritsa',
   },
   plantain: {
     en: 'common-plantain',
@@ -162,6 +179,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'llanten-comun',
     pt: 'tanchagem',
     pl: 'babka-zwyczajna',
+    ru: 'podorozhnik-bolshoy',
   },
   walnut: {
     en: 'walnut',
@@ -171,6 +189,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'nuez',
     pt: 'noz',
     pl: 'orzech-wloski',
+    ru: 'gretskiy-orekh',
   },
   chestnut: {
     en: 'chestnut',
@@ -180,6 +199,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'castana',
     pt: 'castanha',
     pl: 'kasztan-jadalny',
+    ru: 'kashtan-sedobnyy',
   },
   elderflower: {
     en: 'elderflower',
@@ -189,6 +209,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'flor-de-sauco',
     pt: 'flor-de-sabugueiro',
     pl: 'kwiaty-czarnego-bzu',
+    ru: 'tsvetki-buziny-chernoy',
   },
   daisy: {
     en: 'common-daisy',
@@ -198,6 +219,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'margarita-comun',
     pt: 'margarida-comum',
     pl: 'stokrotka-pospolita',
+    ru: 'margaritka-mnogoletnyaya',
   },
   violets: {
     en: 'sweet-violet',
@@ -207,6 +229,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'violeta-dulce',
     pt: 'violeta-doce',
     pl: 'fiolek-wonny',
+    ru: 'fialka-dushistaya',
   },
   amaranth: {
     en: 'amaranth',
@@ -216,6 +239,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'amaranto',
     pt: 'amaranto',
     pl: 'szarlat-szorstki',
+    ru: 'shchiritsa-zaprokinutaya',
   },
   artichoke: {
     en: 'wild-artichoke',
@@ -225,6 +249,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'alcachofa-silvestre',
     pt: 'alcachofra-silvestre',
     pl: 'dziki-karczoch',
+    ru: 'dikiy-artishok',
   },
   asparagus: {
     en: 'wild-asparagus',
@@ -234,6 +259,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'esparrago-silvestre',
     pt: 'espargo-silvestre',
     pl: 'dziki-szparag',
+    ru: 'dikaya-sparzha',
   },
   black_chant: {
     en: 'black-trumpet',
@@ -243,6 +269,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'trompeta-de-los-muertos',
     pt: 'trombeta-da-morte',
     pl: 'lejkowiec-dety',
+    ru: 'voronochnik-rozhkovidnyy',
   },
   lingonb: {
     en: 'lingonberry',
@@ -252,6 +279,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'arandano-rojo',
     pt: 'mirtilo-vermelho',
     pl: 'borowka-brusznica',
+    ru: 'brusnika',
   },
   masterwort: {
     en: 'masterwort',
@@ -261,6 +289,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'imperatoria',
     pt: 'imperatoria',
     pl: 'gorysz-miarz',
+    ru: 'gorichnik-nasturtsievyy',
   },
   parasol: {
     en: 'parasol-mushroom',
@@ -270,6 +299,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'parasol',
     pt: 'guarda-sol',
     pl: 'czubajka-kania',
+    ru: 'grib-zontik-pestryy',
   },
   sorrel: {
     en: 'common-sorrel',
@@ -279,6 +309,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'acedera-comun',
     pt: 'azedinha-comum',
     pl: 'szczaw-zwyczajny',
+    ru: 'shchavel-kislyy',
   },
   st_george: {
     en: 'st-georges-mushroom',
@@ -288,6 +319,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'seta-de-san-jorge',
     pt: 'cogumelo-de-sao-jorge',
     pl: 'gesnica-wiosenna',
+    ru: 'ryadovka-mayskaya',
   },
   truffle_b: {
     en: 'black-truffle',
@@ -297,6 +329,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'trufa-negra',
     pt: 'trufa-preta',
     pl: 'trufla-czarna',
+    ru: 'chernyy-tryufel',
   },
   bronze_bolete: {
     en: 'bronze-bolete',
@@ -306,6 +339,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boleto-negro',
     pt: 'boleto-bronzeado',
     pl: 'borowik-ciemnobrazowy',
+    ru: 'belyy-grib-bronzovyy',
   },
   pine_bolete: {
     en: 'pine-bolete',
@@ -315,6 +349,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boleto-de-pino',
     pt: 'boleto-do-pinheiro',
     pl: 'borowik-sosnowy',
+    ru: 'belyy-grib-sosnovyy',
   },
   summer_bolete: {
     en: 'summer-bolete',
@@ -324,6 +359,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boleto-de-verano',
     pt: 'boleto-de-verao',
     pl: 'borowik-usiatkowany',
+    ru: 'belyy-grib-setchatyy',
   },
   pacific_chant: {
     en: 'pacific-chanterelle',
@@ -333,6 +369,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'rebozuelo-del-pacifico',
     pt: 'cantarelo-do-pacifico',
     pl: 'kurka-pacyficzna',
+    ru: 'lisichka-tikhookeanskaya',
   },
   smooth_chant: {
     en: 'smooth-chanterelle',
@@ -342,6 +379,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'rebozuelo-liso',
     pt: 'cantarelo-liso',
     pl: 'kurka-gladka',
+    ru: 'lisichka-granenaya',
   },
   winter_chant: {
     en: 'winter-chanterelle',
@@ -351,6 +389,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'rebozuelo-de-invierno',
     pt: 'cantarelo-de-inverno',
     pl: 'pieprznik-trabkowy',
+    ru: 'lisichka-trubchataya',
   },
   eastern_king: {
     en: 'eastern-king-bolete',
@@ -360,6 +399,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boleto-rey-del-este',
     pt: 'boleto-rei-do-leste',
     pl: 'borowik-wschodnioamerykanski',
+    ru: 'belyy-grib-vostochnoamerikanskiy',
   },
   rocky_king: {
     en: 'rocky-mountain-king',
@@ -369,6 +409,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boleto-rey-de-las-rocosas',
     pt: 'boleto-rei-das-rochosas',
     pl: 'borowik-z-gor-skalistych',
+    ru: 'belyy-grib-skalistykh-gor',
   },
   lions_mane: {
     en: 'lions-mane',
@@ -378,6 +419,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'melena-de-leon',
     pt: 'juba-de-leao',
     pl: 'soplowka-jezowata',
+    ru: 'ezhovik-grebenchatyy',
   },
   hen_of_the_woods: {
     en: 'hen-of-the-woods',
@@ -387,6 +429,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'maitake',
     pt: 'maitake',
     pl: 'zagwica-listkowata',
+    ru: 'grib-baran',
   },
   saffron_milk_cap: {
     en: 'saffron-milk-cap',
@@ -396,6 +439,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'niscalo',
     pt: 'sancha',
     pl: 'mleczaj-rydz',
+    ru: 'ryzhik-nastoyashchiy',
   },
   hedgehog_mushroom: {
     en: 'hedgehog-mushroom',
@@ -405,6 +449,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'lengua-de-vaca',
     pt: 'pe-de-carneiro',
     pl: 'kolczak-oblaczasty',
+    ru: 'ezhovik-zheltyy',
   },
   shaggy_mane: {
     en: 'shaggy-mane',
@@ -414,6 +459,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'barbuda',
     pt: 'coprino-cabeludo',
     pl: 'czernidlak-kolpakowaty',
+    ru: 'navoznik-belyy',
   },
   giant_puffball: {
     en: 'giant-puffball',
@@ -423,6 +469,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'bejin-gigante',
     pt: 'bufa-do-diabo',
     pl: 'purchawica-olbrzymia',
+    ru: 'golovach-gigantskiy',
   },
   matsutake: {
     en: 'matsutake',
@@ -432,6 +479,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'matsutake',
     pt: 'matsutake',
     pl: 'matsutake',
+    ru: 'matsutake',
   },
   ramps: {
     en: 'ramps',
@@ -441,6 +489,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'puerro-silvestre-americano',
     pt: 'alho-selvagem-americano',
     pl: 'czosnek-amerykanski',
+    ru: 'amerikanskaya-cheremsha',
   },
   fiddleheads: {
     en: 'fiddleheads',
@@ -450,6 +499,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'helecho-avestruz',
     pt: 'feto-de-avestruz',
     pl: 'pedy-pioropusznika-strusiego',
+    ru: 'pobegi-strausnika',
   },
   cloudberry: {
     en: 'cloudberry',
@@ -459,6 +509,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'mora-de-los-pantanos',
     pt: 'amora-artica',
     pl: 'malina-moroszka',
+    ru: 'moroshka',
   },
   huckleberry: {
     en: 'huckleberry',
@@ -468,6 +519,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'huckleberry',
     pt: 'huckleberry',
     pl: 'huckleberry',
+    ru: 'geklberri',
   },
   pawpaw: {
     en: 'pawpaw',
@@ -477,6 +529,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'asimina',
     pt: 'asimina',
     pl: 'asymina-trojklapowa',
+    ru: 'azimina-trekhlopastnaya',
   },
   rose_hips: {
     en: 'rose-hips',
@@ -486,6 +539,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'escaramujos',
     pt: 'cinorrodos',
     pl: 'owoce-dzikiej-rozy',
+    ru: 'plody-shipovnika',
   },
   sloes: {
     en: 'sloes',
@@ -495,6 +549,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'endrinas',
     pt: 'abrunhos',
     pl: 'tarnina',
+    ru: 'tern',
   },
   sea_buckthorn: {
     en: 'sea-buckthorn',
@@ -504,6 +559,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'espino-amarillo',
     pt: 'espinheiro-maritimo',
     pl: 'rokitnik-zwyczajny',
+    ru: 'oblepikha',
   },
   boletus: {
     en: 'boletus',
@@ -513,6 +569,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boletus',
     pt: 'boletus',
     pl: 'borowiki',
+    ru: 'boroviki',
   },
   cantharellus: {
     en: 'chanterelles',
@@ -522,6 +579,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'rebozuelos',
     pt: 'cantarelos',
     pl: 'kurki',
+    ru: 'lisichki',
   },
   bay_bolete: {
     en: 'bay-bolete',
@@ -531,6 +589,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boleto-bayo',
     pt: 'boleto-baio',
     pl: 'podgrzybek-brunatny',
+    ru: 'polskiy-grib',
   },
   liberty_cap: {
     en: 'liberty-cap',
@@ -540,6 +599,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'mongui',
     pt: 'psilocybe-semilanceata',
     pl: 'lysiczka-lancetowata',
+    ru: 'psilotsibe-polulantsetovidnaya',
   },
   golden_cap: {
     en: 'golden-cap',
@@ -549,6 +609,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'hongo-de-san-isidro',
     pt: 'psilocybe-cubensis',
     pl: 'lysiczka-kubanska',
+    ru: 'psilotsibe-kubinskaya',
   },
   three_cornered_garlic: {
     en: 'three-cornered-garlic',
@@ -558,6 +619,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'ajo-triquetro',
     pt: 'alho-triquetro',
     pl: 'czosnek-trojkanciasty',
+    ru: 'luk-trekhgrannyy',
   },
   slippery_jack: {
     en: 'slippery-jack',
@@ -567,6 +629,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'boleto-anillado',
     pt: 'slippery-jack',
     pl: 'maslak-zwyczajny',
+    ru: 'maslenok-obyknovennyy',
   },
   wood_ear: {
     en: 'wood-ear',
@@ -576,6 +639,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'oreja-de-judas',
     pt: 'orelha-de-judas',
     pl: 'uszak-gestowlosy',
+    ru: 'aurikulyariya-gustovolosistaya',
   },
   pigface: {
     en: 'pigface',
@@ -585,6 +649,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'una-de-gato',
     pt: 'chorao',
     pl: 'karpobrotus',
+    ru: 'karpobrotus',
   },
   lilly_pilly: {
     en: 'lilly-pilly',
@@ -594,6 +659,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'lilly-pilly',
     pt: 'lilly-pilly',
     pl: 'lilly-pilly',
+    ru: 'lilli-pilli',
   },
   wild_fennel: {
     en: 'wild-fennel',
@@ -603,6 +669,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'hinojo-silvestre',
     pt: 'funcho',
     pl: 'dziki-koper-wloski',
+    ru: 'dikiy-fenkhel',
   },
   puha: {
     en: 'sow-thistle',
@@ -612,6 +679,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'cerraja',
     pt: 'serralha',
     pl: 'mlecz-zwyczajny',
+    ru: 'osot-ogorodnyy',
   },
   nasturtium: {
     en: 'nasturtium',
@@ -621,6 +689,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'capuchina',
     pt: 'capuchinha',
     pl: 'nasturcja-wieksza',
+    ru: 'nasturtsiya-bolshaya',
   },
   watercress: {
     en: 'watercress',
@@ -630,6 +699,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'berro',
     pt: 'agriao',
     pl: 'rukiew-wodna',
+    ru: 'vodyanoy-kress',
   },
   kawakawa: {
     en: 'kawakawa',
@@ -639,6 +709,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'kawakawa',
     pt: 'kawakawa',
     pl: 'kawakawa',
+    ru: 'kavakava',
   },
   native_raspberry: {
     en: 'native-raspberry',
@@ -648,6 +719,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'native-raspberry',
     pt: 'native-raspberry',
     pl: 'malina-australijska',
+    ru: 'malina-melkolistnaya',
   },
   australian_chanterelle: {
     en: 'australian-chanterelle',
@@ -657,6 +729,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'rebozuelo-australiano',
     pt: 'cantarelo-australiano',
     pl: 'kurka-australijska',
+    ru: 'avstraliyskaya-lisichka',
   },
   warrigal_greens: {
     en: 'warrigal-greens',
@@ -666,6 +739,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'espinaca-de-nueva-zelanda',
     pt: 'espinafre-da-nova-zelandia',
     pl: 'szpinak-nowozelandzki',
+    ru: 'novozelandskiy-shpinat',
   },
   native_hedgehog: {
     en: 'native-hedgehog',
@@ -675,6 +749,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'lengua-de-vaca-nativa',
     pt: 'pe-de-carneiro-nativo',
     pl: 'kolczak-australijski',
+    ru: 'ezhovik-avstraliyskiy',
   },
   coral_tooth: {
     en: 'coral-tooth',
@@ -684,6 +759,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'diente-de-coral',
     pt: 'dente-de-coral',
     pl: 'soplowka-bukowa',
+    ru: 'ezhovik-korallovidnyy',
   },
   cherry_plum: {
     en: 'cherry-plum',
@@ -693,6 +769,7 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'ciruelo-mirobolano',
     pt: 'ameixoeira-cereja',
     pl: 'alycza',
+    ru: 'alycha',
   },
   bunya: {
     en: 'bunya-nut',
@@ -702,5 +779,6 @@ export const SPECIES_WORDS: Record<string, Record<string, string>> = {
     es: 'nuez-de-bunya',
     pt: 'noz-de-bunya',
     pl: 'orzech-bunya',
+    ru: 'orekh-bunya',
   },
 };
