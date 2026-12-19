@@ -51,7 +51,10 @@ PHENOLOGY_LOW = 0.8
 # effort-corrected activity against the peak month there, from the records around it (uint8:
 # x 254, 255 where it has no curve). A day blends the months either side, as the region curves
 # do. It replaces the region and zone curves, which gave half a continent one season.
-LOCAL_LOW = 0.6  # the multiplier's floor, the region curves' (build_season_curves --low)
+# The multiplier's floor. The region curves' 0.6 (build_season_curves --low) kept a month at a
+# third of its peak at 73% of the score. Scored on the other period's finds, a lower floor places
+# them in their months better for nearly every species and worse for none (0.5, 0.4 and 0.3 tried).
+LOCAL_LOW = 0.4
 
 
 def local_season_ratio(df, model):

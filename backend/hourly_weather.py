@@ -33,8 +33,8 @@ from hourly_sources import SOURCES, WORKERS
 
 HOURS = 168
 HOUR = pd.Timedelta(hours=1)
-VARS = ("t2m_c", "td2m_c", "precip_mm", "wind10_kmh", "gust_kmh", "swdown_wm2", "cloud_pct", "soil_c")
-DECIMALS = {"t2m_c": 1, "td2m_c": 1, "precip_mm": 2, "wind10_kmh": 1, "gust_kmh": 0, "swdown_wm2": 0,
+VARS = ("t2m_c", "ground_m", "td2m_c", "precip_mm", "wind10_kmh", "gust_kmh", "swdown_wm2", "cloud_pct", "soil_c")
+DECIMALS = {"t2m_c": 1, "ground_m": 0, "td2m_c": 1, "precip_mm": 2, "wind10_kmh": 1, "gust_kmh": 0, "swdown_wm2": 0,
             "cloud_pct": 0, "soil_c": 1}
 OUT_DIR = Path(os.getenv("HOURLY_WEATHER_DIR") or Path(__file__).resolve().parents[2] / "hourly_weather")
 KEEP_CACHE_DAYS = 2
@@ -42,6 +42,8 @@ MAX_GAP = 6  # hours: the longest stretch between two steps we bridge; past it, 
 # A region's whole run. The regions score back to back and the scores upload at 04:10, so a
 # server that hangs must cost one night's hourly file, never the other regions' scores.
 DEADLINE_MINUTES = 10
+# Of those, what a model leaves each one after it: on 3 Dec 2026 a slow ICON-EU used all ten and ECMWF had none.
+FALLBACK_MINUTES = 2
 
 
 def _xyz(lats, lons):
@@ -92,7 +94,10 @@ def to_hours(kind, valid, values, hours, init):
     end of its hour). 'state': instant values, linear between steps. 'accum': amount since
     the run started; 'mean': mean since the run started (ICON's radiation); 'hourly': amount
     in the hour ending at the step. Those three come out as the amount in, or the mean over,
-    each hour. NaN where the model's steps do not reach, or lie more than MAX_GAP apart."""
+    each hour. NaN where the model's steps do not reach, or lie more than MAX_GAP apart.
+    'fixed': a field of the run's first step that holds for every hour (its ground)."""
+    if kind == "fixed":
+        return np.repeat(values[:1], len(hours), axis=0)
     t = np.asarray((valid - init) / HOUR, float)
     h = np.asarray((hours - init) / HOUR, float)
     out = np.full((len(h), values.shape[1]), np.nan)
@@ -153,7 +158,11 @@ def to_frame(hours, lats, lons, layers, names):
     frame = pd.DataFrame({"time": hours.repeat(n), "lat": np.tile(lats, len(hours)),
                           "lon": np.tile(lons, len(hours))})
     for var in VARS:
-        values, src = blend([layer.get(var, missing) for layer in layers])
+        given = [layer.get(var, missing) for layer in layers]
+        if var == "ground_m":  # of the model each temperature is from (src, t2m_c's), not of the finest
+            values = np.where(src >= 0, np.take_along_axis(np.stack(given), np.maximum(src, 0)[None], 0)[0], np.nan)
+        else:
+            values, src = blend(given)
         frame[var] = np.round(values.ravel(), DECIMALS[var]).astype(np.float32)
         if var == "t2m_c":  # categorical: as text it was 166 of the frame's 266 MiB
             frame["source"] = pd.Categorical.from_codes(src.ravel(), categories=names)
@@ -249,7 +258,8 @@ def decode(data, with_grid=False):
         values = eccodes.codes_get_values(gid).astype(np.float32)
         if eccodes.codes_get(gid, "numberOfMissing"):  # by bitmap or, as NBM may, by packing
             values[values == eccodes.codes_get(gid, "missingValue")] = np.nan
-        if eccodes.codes_get(gid, "alternativeRowScanning"):
+        # ICON's triangular cells have no rows (and list no coordinates: Source.grid).
+        if eccodes.codes_is_defined(gid, "alternativeRowScanning") and eccodes.codes_get(gid, "alternativeRowScanning"):
             # NBM's rows alternate direction. ecCodes 2.50 lists every row's coordinates west
             # to east but returns values in file order: put every other row back, or half the
             # points read the mirror place across the US (the Finger Lakes' 17 Oct 2026 read
@@ -274,8 +284,11 @@ def read_source(source, init, last, lats, lons, session, deadline):
     folder = OUT_DIR / "cache" / source.name / f"{init:%Y%m%d%H}"
     folder.mkdir(parents=True, exist_ok=True)
     fields, cells = {}, None
+    if source.grid:
+        grid = [decode(download(session, url, None, folder).read_bytes())[1] for url in source.grid(init)]
+        cells = blend_cells(*grid, lats, lons)
     failed = sum(url is None for _, url, _ in files)
-    pool = ThreadPoolExecutor(WORKERS)
+    pool = ThreadPoolExecutor(source.workers)
     try:
         jobs = {pool.submit(download, session, url, span, folder): field for field, url, span in files if url}
         for job in as_completed(jobs, timeout=max(0.0, deadline - time.time())):
@@ -349,7 +362,8 @@ def run(region, points, now=None):
         except Exception as e:  # noqa: BLE001
             init = None
             print(f"Hourly weather: {source.name} run unknown: {e!r}")
-        print(f"Hourly weather: {source.name} run {init}")
+        # Loud: ICON-EU was gone for 12 nights in Dec 2026 and ECMWF filled in without a word.
+        print(f"{'[warn] ' if init is None else ''}Hourly weather: {source.name} run {init}")
         if init is not None:
             runs.append((source, init))
     if not runs:
@@ -358,9 +372,10 @@ def run(region, points, now=None):
     hours = pd.date_range(start + HOUR, periods=HOURS, freq="h")
     end = hours[-1] + 6 * HOUR  # a step past the last hour, to interpolate up to it
     layers, names = [], []
-    for source, init in runs:
+    for after, (source, init) in zip(reversed(range(len(runs))), runs):
         try:
-            fields = read_source(source, init, int((end - init) / HOUR), lats, lons, session, deadline)
+            fields = read_source(source, init, int((end - init) / HOUR), lats, lons, session,
+                                 deadline - after * FALLBACK_MINUTES * 60)
             layers.append(source_vars(source, fields, hours, init))
             names.append(f"{source.name} {init:%Y-%m-%d %H}z")
         except Exception as e:  # noqa: BLE001

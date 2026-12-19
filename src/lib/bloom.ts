@@ -238,10 +238,12 @@ export interface Spectacle {
   monthsIn?: Partial<Record<BloomRegion, readonly number[]>>;
   /**
    * The months its peak falls in, where its months run on after the peak (fall
-   * foliage in Europe, to December): the landing ranks on these, so a late tail
+   * foliage, to December): the landing ranks on these, so a late tail
    * does not move its middle. Without it, its months.
    */
   peakMonths?: readonly number[];
+  /** Its peak months where they differ, as `monthsIn`. */
+  peakMonthsIn?: Partial<Record<BloomRegion, readonly number[]>>;
   /** Days to peak -> colour; [1] is the steady "done" colour. */
   ramp: readonly (readonly [number, string])[];
   statusColor: Record<BloomStatus, string>;
@@ -304,11 +306,14 @@ export const FOLIAGE: Spectacle = {
   emoji: '🍁',
   keys: 'foliage',
   tiles: 'foliage',
-  regions: ['use', 'usw', 'ne', 'se'],
-  months: [8, 9, 10],
-  // Europe's south (Andalusia, Portugal, Sicily) peaks late in November, in December in a warm year.
-  monthsIn: { ne: [8, 9, 10, 11], se: [8, 9, 10, 11] },
+  regions: ['use', 'usw', 'ne', 'se', 'anz'],
+  // To December: Europe's south (Andalusia, Portugal, Sicily) peaks late in November,
+  // in December in a warm year; the US shows its leaves falling. Australia and New
+  // Zealand half a year on: March to June.
+  months: [8, 9, 10, 11],
+  monthsIn: { anz: [2, 3, 4, 5] },
   peakMonths: [8, 9, 10],
+  peakMonthsIn: { anz: [2, 3, 4] },
   ramp: peakRamp(
     ['#EE9A26', '#E2C23A', '#A8C24A'],
     '#D6451B',
@@ -465,15 +470,18 @@ export function seasonalSpectacle(
     spectacle.regions.some(region => regions.includes(region))
   );
   // Its months in the first of `regions` it is drawn in; they may run over New Year.
+  const regionOf = (spectacle: Spectacle) =>
+    regions.find(region => spectacle.regions.includes(region));
   const months = (spectacle: Spectacle) =>
-    spectacleMonths(
-      spectacle,
-      regions.find(region => spectacle.regions.includes(region))
-    );
+    spectacleMonths(spectacle, regionOf(spectacle));
   const start = (spectacle: Spectacle) => months(spectacle)[0];
   // Months from now to the middle of its peak months, the short way round the year.
   const fromMiddle = (spectacle: Spectacle) => {
-    const peak = spectacle.peakMonths ?? months(spectacle);
+    const region = regionOf(spectacle);
+    const peak =
+      (region && spectacle.peakMonthsIn?.[region]) ??
+      spectacle.peakMonths ??
+      months(spectacle);
     const away = (peak[0] + peak.length / 2 - month - 0.5 + 12) % 12;
     return Math.min(away, 12 - away);
   };

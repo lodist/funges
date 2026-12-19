@@ -7,8 +7,9 @@ over the next 3 days (soil3; NBM has none, so in the US the air's three-day mean
 in), the week's mean night (night7), its rain (rain7) and reference evaporation (et07,
 Hargreaves' radiation formula). All at the height of the place's village: in mountain valleys the
 forecast's model stands far up the slopes (ICON-EU puts Chur, 601 m, at 1216 m), so its days move
-by the frost table's forecast_lift (means) and forecast_lift_min (minima); so do the advice's
-warm and lows, while blight reads the model's own hours. Per crop, the first rule that applies:
+by the frost table's forecast_lift (means) and forecast_lift_min (minima), from the ground the table
+has for the model (model_m); air that came with another ground (ground_m) moves there first. So do
+the advice's warm and lows, while blight reads the model's own hours. Per crop, the first rule that applies:
 - a crop that goes in only in autumn (bulbs, winter rye) -> wait_autumn before July; one that
   goes in only in spring (asparagus crowns) -> wait_spring from July;
 - tender: no warm-night season here -> not_here; an autumn frost before harvest in more
@@ -79,6 +80,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from bloom import LAPSE
+
 GENERATED = Path(__file__).resolve().parent / "generated"
 CROPS = GENERATED / "huerta_crops.csv"
 SAFE = 0.1      # tender crops: a frost before harvest in at most 1 year in 10
@@ -101,6 +104,7 @@ LOW_DAYS = 7      # days of coldest hours it carries back, for the frost check o
 # Each day's strongest gust (km/h) and rain (mm) from LOW_DAYS back through the forecast, for storm warnings
 # and the check after one: (advice field, hourly column, how a day sums it).
 STORMS = (("gusts", "gust_kmh", "max"), ("rains", "precip_mm", "sum"))
+RATE = {"mean": LAPSE, "min": 0.0045}   # C a metre: night minima fall more slowly with height than means
 FULL_DAY = 20     # hours a day's mean needs (the forecast's last day is cut short)
 # %: an hour this humid counts toward blight weather (Hutton criteria, AHDB 2017: 90). NBM runs humid against
 # US airports (1.7 times their humid hours, 17 Oct - 1 Nov 2026); at 92 % it keeps every blight day they had
@@ -133,12 +137,13 @@ MAP_LAYERS = ("frost", "soil", "water", "cold", "balance")
 def forecast_lift(place):
     """What moves the forecast from its model's height to each place's village's (the frost table's forecast_lift
     and forecast_lift_min, C: data_tools/build_frost_odds.py), as columns mean and min per (lat, lon) to 4
-    decimals; None for a table without them."""
+    decimals, with the height they start from (model_m); None for a table without them."""
     if "forecast_lift" not in place:
         return None
     at = pd.MultiIndex.from_arrays([place["Latitude"].round(4), place["Longitude"].round(4)], names=["lat", "lon"])
     lift = pd.DataFrame({"mean": place["forecast_lift"].to_numpy(float),
-                         "min": place["forecast_lift_min"].to_numpy(float)}, index=at)
+                         "min": place["forecast_lift_min"].to_numpy(float),
+                         "model_m": place["model_m"].to_numpy(float)}, index=at)
     return lift[~lift.index.duplicated()]
 
 
@@ -152,21 +157,24 @@ def at_village(frame, lift, kind):
 
 def conditions(forecast, lift=None):
     """Per place (lat, lon): frost3, soil3, night7, rain7, et07; and the forecast's first hour. With `lift`
-    (forecast_lift), its days at each place's village's height: means by its mean, minima by its min."""
+    (forecast_lift), its days at each place's village's height: means by its mean, minima by its min, each from
+    the ground of the model its hours came from (ground_m: past ICON-EU's last hour, ECMWF's)."""
     start = forecast["time"].min()
     f = forecast.assign(day=((forecast["time"] - start) // pd.Timedelta(hours=24)).astype("int8"))
     keys = ["lat", "lon"]
     soon = f[f["day"] < 3].groupby(keys, sort=False).agg(
-        frost3=("t2m_c", "min"), soil3=("soil_c", "mean"), air3=("t2m_c", "mean"))
+        frost3=("t2m_c", "min"), soil3=("soil_c", "mean"), air3=("t2m_c", "mean"), ground=("ground_m", "mean"))
     days = f.groupby([*keys, "day"], sort=False).agg(
-        tmin=("t2m_c", "min"), tmean=("t2m_c", "mean"), rain=("precip_mm", "sum"), sun=("swdown_wm2", "sum"))
+        tmin=("t2m_c", "min"), tmean=("t2m_c", "mean"), rain=("precip_mm", "sum"), sun=("swdown_wm2", "sum"),
+        ground=("ground_m", "mean"))
     if lift is not None:
         for frame, cols in ((soon, {"frost3": "min", "soil3": "mean", "air3": "mean"}),
                             (days, {"tmin": "min", "tmean": "mean"})):
             at = pd.MultiIndex.from_arrays([frame.index.get_level_values(k).round(4) for k in keys])
-            up = lift.reindex(at).fillna(0)
+            up = lift.reindex(at)
+            above = frame["ground"].to_numpy() - up["model_m"].to_numpy()
             for col, kind in cols.items():
-                frame[col] += up[kind].to_numpy()
+                frame[col] += np.nan_to_num(up[kind].to_numpy()) + RATE[kind] * np.nan_to_num(above)
     # Hargreaves (1985): ET0 = 0.0135 (T + 17.8) Rs, Rs in mm a day (MJ m-2 x 0.408); sun sums W m-2 over hours
     days["et0"] = 0.0135 * (days["tmean"] + 17.8) * days["sun"] * 3600e-6 * 0.408
     week = days.groupby(level=keys, sort=False).agg(night7=("tmin", "mean"), rain7=("rain", "sum"),
@@ -176,7 +184,7 @@ def conditions(forecast, lift=None):
     week["frostw"] = late.groupby(level=keys, sort=False).min()
     for limit, col in ((0, "first_f"), (2, "first_g")):
         week[col] = late[late <= limit].reset_index(level="day")["day"].groupby(level=keys, sort=False).min()
-    out = soon.join(week).reset_index()
+    out = soon.drop(columns="ground").join(week).reset_index()
     out["soil3"] = out["soil3"].fillna(out.pop("air3"))
     night = np.where(out["frostw"] <= 0, out.pop("first_f"), out.pop("first_g"))
     out["frostw_night"] = [None if np.isnan(d) else f"{start + pd.Timedelta(days=int(d)):%Y-%m-%d}" for d in night]
@@ -433,12 +441,16 @@ def level_bytes(v):
     return np.where(np.isnan(v), 255, np.clip(np.round(v), 0, 254)).astype(np.uint8)
 
 
-def day_means(rows, how="mean", column="t2m_c"):
+def day_means(rows, how="mean", column="t2m_c", model_m=None):
     """Hourly rows (time, lat, lon, `column`) as each place's daily mean air (`how` "min": its coldest hour;
     another column, as `how` sums its day), (key_lat, key_lon) x day: an hour belongs to the UTC day it starts
-    in, as the past days; a day of fewer than FULL_DAY hours is unknown."""
+    in, as the past days; a day of fewer than FULL_DAY hours is unknown. With `model_m` (forecast_lift's), the air
+    over that ground: each hour moves there from the one it came with (ground_m), where it has one."""
     rows = rows.assign(day=(rows["time"] - pd.Timedelta(hours=1)).dt.floor("D"),
                        key_lat=rows["lat"].round(4), key_lon=rows["lon"].round(4))
+    if model_m is not None and "ground_m" in rows:
+        there = model_m.reindex(pd.MultiIndex.from_arrays([rows["key_lat"], rows["key_lon"]])).to_numpy()
+        rows[column] += RATE[how] * np.nan_to_num(rows["ground_m"].to_numpy() - there)
     g = rows.groupby(["key_lat", "key_lon", "day"])[column]
     out = g.agg(how).where(g.count() >= FULL_DAY).unstack("day")
     out.columns = pd.DatetimeIndex(out.columns).strftime("%Y-%m-%d")  # the days, not 18M hours: ~70 s a pass
@@ -517,7 +529,7 @@ def downy_bits(hours, day, rh_wet=90):
 
 def _past_hours(region, day, s3=None, bucket=None, columns=("time", "lat", "lon", "t2m_c")):
     """One past day's hours at the region's places: here if kept, else from R2; None if neither has it, or it has
-    no such column (written before the column was fetched)."""
+    no such column (written before the column was fetched); without ground_m where only that is missing."""
     import hourly_weather
     path = hourly_weather.OUT_DIR / region / "past" / f"{day}.parquet"
     if not path.exists():
@@ -527,20 +539,23 @@ def _past_hours(region, day, s3=None, bucket=None, columns=("time", "lat", "lon"
             path = io.BytesIO(s3.get_object(Bucket=bucket, Key=f"hourly_weather/{region}/past/{day}.parquet")["Body"].read())
         except Exception:  # noqa: BLE001 - a night without weather
             return None
-    try:
-        return pd.read_parquet(path, columns=list(columns))
-    except (KeyError, ValueError):  # pyarrow: no such column
-        return None
+    for wanted in (list(columns), [c for c in columns if c != "ground_m"]):
+        try:
+            return pd.read_parquet(path, columns=wanted)
+        except (KeyError, ValueError):  # pyarrow: no such column
+            pass
+    return None
 
 
-def daily_air(region, forecast, s3=None, bucket=None, how="mean", back=WARM_DAYS, column="t2m_c"):
+def daily_air(region, forecast, s3=None, bucket=None, how="mean", back=WARM_DAYS, column="t2m_c", model_m=None):
     """Each place's daily mean air (C, NaN unknown; `how` "min": its coldest hour; another `column`, its day as
     `how` sums it: STORMS), (key_lat, key_lon) x every day from `back` days back to the forecast's last full day:
     the past days, kept here in HOURLY_WEATHER_DIR/<REGION>/daily_air.npz (daily_min.npz, daily_max_gust_kmh.npz
     ...) and topped up each night with those it lacks (here, else on R2); then today, its past hours with the
-    forecast's, and the forecast's days."""
+    forecast's, and the forecast's days. Air is kept and given over `model_m` (day_means)."""
     import hourly_weather
     air = column == "t2m_c"
+    cols = ["time", "lat", "lon", column, *(["ground_m"] if model_m is not None else [])]
     encode, decode = (warm_bytes, lambda b: b / 2 - 30) if air else (level_bytes, lambda b: b)
     name = "daily_air" if air and how == "mean" else f"daily_{how}" if air else f"daily_{how}_{column}"
     store = hourly_weather.OUT_DIR / region / f"{name}.npz"
@@ -557,9 +572,9 @@ def daily_air(region, forecast, s3=None, bucket=None, how="mean", back=WARM_DAYS
         pages = s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=f"hourly_weather/{region}/past/")
         days |= {o["Key"].rsplit("/", 1)[-1].removesuffix(".parquet") for page in pages for o in page.get("Contents", [])}
     for day in sorted(d for d in days if first <= d < today and d not in past.columns):
-        rows = _past_hours(region, day, s3, bucket, ("time", "lat", "lon", column))
+        rows = _past_hours(region, day, s3, bucket, cols)
         if rows is not None:
-            means = day_means(rows, how, column)
+            means = day_means(rows, how, column, model_m)
             if day in means:
                 past = past.join(means[[day]], how="outer")
     past = past[sorted(c for c in past.columns if first <= c < today)]
@@ -567,11 +582,11 @@ def daily_air(region, forecast, s3=None, bucket=None, how="mean", back=WARM_DAYS
     np.savez(store, lat=past.index.get_level_values(0).to_numpy(float),
              lon=past.index.get_level_values(1).to_numpy(float), days=np.array(past.columns, dtype=str),
              b=encode(past.to_numpy(float)).reshape(len(past), len(past.columns)))  # no past days yet: (0, 0)
-    now = forecast[["time", "lat", "lon", column]]
-    kept = _past_hours(region, today, columns=("time", "lat", "lon", column))
+    now = forecast[cols]
+    kept = _past_hours(region, today, columns=cols)
     if kept is not None:
         now = pd.concat([kept, now], ignore_index=True)
-    ahead = day_means(now, how, column)
+    ahead = day_means(now, how, column, model_m)
     ahead = ahead[[c for c in ahead.columns if c >= today and ahead[c].notna().any()]]
     air = past.join(ahead, how="outer")
     if not len(air.columns):
@@ -650,6 +665,7 @@ def publish(region, forecast):
         return 0
     place = pd.read_parquet(frost_path)
     lift = forecast_lift(place)
+    model_m = None if lift is None else lift["model_m"]
     cond, start = conditions(forecast, lift)
     day = start + pd.Timedelta(hours=12)                             # the morning after the run
     for frame, (la, lo) in ((place, ("Latitude", "Longitude")), (cond, ("lat", "lon"))):
@@ -664,7 +680,7 @@ def publish(region, forecast):
         place[column] = calendar_day(region, place[column])
     s3, bucket = r2.client(), os.environ["R2_BUCKET_NAME"]
     try:
-        air = daily_air(region, forecast, s3, bucket)
+        air = daily_air(region, forecast, s3, bucket, model_m=model_m)
     except Exception as e:  # noqa: BLE001 - the advice goes out without it
         air = None
         print(f"Huerta: no daily air: {e!r}")
@@ -681,7 +697,7 @@ def publish(region, forecast):
         print(f"Huerta: no downy mildew weather: {e!r}")
     hours = None
     try:
-        lows = daily_air(region, forecast, s3, bucket, "min", LOW_DAYS)
+        lows = daily_air(region, forecast, s3, bucket, "min", LOW_DAYS, model_m=model_m)
     except Exception as e:  # noqa: BLE001 - the advice goes out without it
         lows = None
         print(f"Huerta: no nightly lows: {e!r}")

@@ -27,7 +27,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d, uniform_filter1d
 from scipy.special import gammaincc
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -81,8 +81,15 @@ CASUAL_DATASETS = (
 # score cannot penalise a false rescue (a planted tree photographed in 2026 is a
 # "real sighting"), so of the two the stricter one is used.
 RESCUE_SHARE = 0.1
+# The local evidence scoring reads (range_prior.local_records_values): a record of the
+# species within this many km (a box; the adhoc tiles place records to ~0.2°, so less
+# would be noise), else whether its kingdom's records there would have held LOOKED_RECORDS
+# of it at its typical share (no record after that much looking: it likely does not grow
+# there; e^-3 = 5%). Each species' factor for the two is fitted by tools/fit_local_records.py.
+RECORDED_KM = 10.0
+LOOKED_RECORDS = 3.0
 # Stamped into the published files, so a change of method rebuilds them on the next run.
-METHOD = "possibility-2scale+casual-rescue-v1"
+METHOD = "possibility-2scale+casual-rescue-v1+local-10km"
 
 
 # --- GBIF vector tiles -----------------------------------------------------
@@ -269,6 +276,24 @@ def smooth_counts(grid, lats, sigma_km=SIGMA_KM, step=STEP):
     return out
 
 
+def near_counts(grid, lats, km=RECORDED_KM):
+    """Records within ±km of each cell (a box; its width in cells grows with latitude)."""
+    rows = 2 * round(km / (KM_PER_DEG * STEP)) + 1
+    out = uniform_filter1d(grid.astype(float), rows, axis=0, mode="constant") * rows
+    for r, lat in enumerate(lats):
+        cols = 2 * round(km / (KM_PER_DEG * STEP * max(math.cos(math.radians(lat)), 0.2))) + 1
+        out[r] = uniform_filter1d(out[r], cols, mode="constant") * cols
+    return out
+
+
+def local_evidence(target, background, typical, lats):
+    """uint8 per cell from raw counts: 2 = the species has a record within RECORDED_KM;
+    1 = it has none, though its kingdom's records there would have held LOOKED_RECORDS of
+    it at `typical` share; 0 = none, and too few records to tell."""
+    looked = near_counts(background, lats) * typical >= LOOKED_RECORDS
+    return np.select([near_counts(target, lats) >= 0.5, looked], [2, 1], 0).astype(np.uint8)
+
+
 def possibility(target, background):
     """P(no more than `target` records | the species grows here at TOLERANCE x its typical share).
 
@@ -325,13 +350,14 @@ def kingdom_key(taxon_key):
 
 
 def build_macro(macro, taxon_map, years, workers=4):
-    """{species: prior grid} for one macro region; species without evidence are left out."""
+    """({species: prior grid}, {species: local_evidence grid}) for one macro region; species
+    without evidence are left out."""
     lats = lat_centers(macro)
-    backgrounds, casual_backgrounds, priors = {}, {}, {}
+    raw_backgrounds, backgrounds, casual_backgrounds, priors, local = {}, {}, {}, {}, {}
     for species, keys in taxon_map.items():
         kingdom = kingdom_key(keys[0])
         if kingdom not in backgrounds:
-            raw_bg = count_grid(macro, kingdom, years, workers)
+            raw_bg = raw_backgrounds[kingdom] = count_grid(macro, kingdom, years, workers)
             backgrounds[kingdom] = [smooth_counts(raw_bg, lats, s) for s in SCALES_KM]
             casual_backgrounds[kingdom] = smooth_counts(
                 count_grid(macro, kingdom, years, workers, CASUAL_DATASETS), lats)
@@ -341,26 +367,30 @@ def build_macro(macro, taxon_map, years, workers=4):
         if not raw.sum():
             print(f"  [warn] {species}: no GBIF records -- check rangePrior.taxonKeys; no prior")
             continue
-        prior = range_prior([smooth_counts(raw, lats, s) for s in SCALES_KM], backgrounds[kingdom])
+        targets = [smooth_counts(raw, lats, s) for s in SCALES_KM]
+        prior = range_prior(targets, backgrounds[kingdom])
         if prior is None:
             print(f"  {species:22s} {int(raw.sum()):7d} records  SKIP (no cell with a record)")
             continue
         casual = smooth_counts(sum(count_grid(macro, k, years, workers, CASUAL_DATASETS) for k in keys), lats)
         presence = casual_presence(casual, casual_backgrounds[kingdom])
         priors[species] = np.maximum(prior, presence)
+        local[species] = local_evidence(raw, raw_backgrounds[kingdom],
+                                        typical_share(targets[0], backgrounds[kingdom][0]), lats)
         print(f"  {species:22s} {int(raw.sum()):7d} records  "
               f"land cells >0.5: {np.mean(priors[species] > 0.5):.0%}  "
               f"lifted by casual records: {np.mean(presence - prior > 0.1):.1%}")
-    return priors
+    return priors, local
 
 
-def to_npz(macro, priors, taxa):
+def to_npz(macro, priors, taxa, local):
     buf = io.BytesIO()
     species = sorted(priors)
     np.savez_compressed(
         buf, lat0=macro["lat"][0], lon0=macro["lon"][0], step=STEP,
         species=np.array(species), taxa=json.dumps(taxa, sort_keys=True), method=METHOD,
         priors=np.stack([np.rint(priors[s] * 255).astype(np.uint8) for s in species]),
+        local=np.stack([local[s] for s in species]),
     )
     return buf.getvalue()
 
@@ -438,10 +468,10 @@ def run(years=None, local_only=False, out_dir=".", force=False, workers=4):
     for code, macro in MACROS.items():
         taxa = macro_taxa(macro)
         print(f"[{code}] building range priors for {len(taxa)} species ({years})...")
-        priors = build_macro(macro, taxa, years, workers)
+        priors, local = build_macro(macro, taxa, years, workers)
         dest = (str(Path(out_dir) / f"{code}_range_priors.npz") if local_only
                 else curves.get_required_env(macro["env"]))
-        save(to_npz(macro, priors, taxa), dest)
+        save(to_npz(macro, priors, taxa, local), dest)
 
 
 def run_safely():

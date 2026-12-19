@@ -1,10 +1,16 @@
 """The free model runs hourly_weather reads, and which of their fields it takes.
 
-Europe: DWD's ICON-EU (0.0625°, about 7 km; hourly to 78 h, then 3-hourly to 120 h) and,
-beyond it and north of its 70.5° N edge, ECMWF's IFS (0.25°; 3-hourly to 144 h, then
-6-hourly), from ECMWF's own server or its AWS mirror. Australia/New Zealand: ECMWF's IFS alone (it is global). US: NOAA's National Blend of Models (2.5 km), the
+Europe: DWD's ICON-EU (its native triangular cells, about 6.5 km; hourly to 78 h, then 3-hourly
+to 120 h) and, beyond it, ECMWF's IFS (0.25°; 3-hourly to 144 h, then 6-hourly), from ECMWF's own
+server or its AWS mirror. Australia/New Zealand: ECMWF's IFS alone (it is global). US: NOAA's National Blend of Models (2.5 km), the
 01/07/13/19z runs, whose rain is hourly all the way out and the rest hourly to 48 h, then
 3-hourly. Probed 15-16 Oct 2026: funges-lab/superpowers/plans/2026-10-16-hourly-weather.md.
+DWD took its regular-grid ICON-EU files away on 3 Dec 2026; the new server layout (v1) was
+probed on 15 Dec 2026.
+
+Each model's temperature is the air over its own smoothed ground, hundreds of metres off the real
+one in mountains, so it comes with that ground's height (ground_m); NBM's 2.5 km grid follows the
+ground and has none.
 
 ICON-EU and ECMWF pack their fields with CCSDS, which the rasterio wheels cannot unpack;
 ecCodes reads all three (hourly_weather.decode).
@@ -24,6 +30,7 @@ import numpy as np
 import requests
 
 K = 273.15
+G = 9.80665  # m/s²: ECMWF gives its ground as a geopotential
 WORKERS = 8
 
 
@@ -36,6 +43,8 @@ class Source:
     # url None for a field no server would list, which read_source counts as failed.
     files: Callable
     vars: dict       # our variable -> (kind, fields, convert); kinds as in hourly_weather.to_hours
+    grid: Callable = None   # run start -> the urls of its cells' latitudes and longitudes, if its files list none
+    workers: int = WORKERS  # downloads at a time
 
 
 def answers(session, url):
@@ -51,48 +60,53 @@ def _map(fn, items):
         return list(pool.map(fn, items))
 
 
-ICON_EU_URL = ("https://opendata.dwd.de/weather/nwp/icon-eu/grib/{init:%H}/{field}/"
-               "icon-eu_europe_regular-lat-lon_single-level_{init:%Y%m%d%H}_{step:03d}_{FIELD}.grib2.bz2")
+ICON_EU_URL = ("https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/p/{field}/r/{init:%Y-%m-%dT%H}%3A00/s/"
+               "PT{step:03d}H00M.grib2")
 ICON_EU_STEPS = (*range(0, 79), *range(81, 121, 3))
-ICON_EU_FIELDS = ("t_2m", "td_2m", "tot_prec", "u_10m", "v_10m", "vmax_10m", "aswdir_s", "aswdifd_s", "clct",
-                  "t_so")
-
-
-ICON_EU_SOIL_URL = ("https://opendata.dwd.de/weather/nwp/icon-eu/grib/{init:%H}/t_so/"
-                    "icon-eu_europe_regular-lat-lon_soil-level_{init:%Y%m%d%H}_{step:03d}_6_T_SO.grib2.bz2")
+ICON_EU_SOIL = "T_SO/lvt1/106/lv1/0.06"   # soil temperature at 6 cm, where seeds sit
+ICON_EU_FIELDS = ("T_2M", "TD_2M", "TOT_PREC", "U_10M", "V_10M", "VMAX_10M", "ASWDIR_S", "ASWDIFD_S", "CLCT",
+                  ICON_EU_SOIL)
 
 
 def icon_eu_url(init, field, step):
-    if field == "t_so":   # soil temperature at 6 cm, where seeds sit (its file token is the depth)
-        return ICON_EU_SOIL_URL.format(init=init, step=step)
-    return ICON_EU_URL.format(init=init, field=field, step=step, FIELD=field.upper())
+    return ICON_EU_URL.format(init=init, field=field, step=step)
+
+
+def icon_eu_steps(field):
+    """The steps we read: for gusts every hour, as each is the strongest of its last hour alone."""
+    return range(121) if field == "VMAX_10M" else ICON_EU_STEPS
 
 
 ICON_EU = Source(
     name="icon_eu",
-    cycles=(0, 6, 12, 18),  # the 03/09/15/21z runs stop at 48 h
-    # DWD keeps one run per cycle hour, about a day, and writes a new one over ~45 minutes.
+    cycles=(0, 6, 12, 18),  # the 03/09/15/21z runs stop at 51 h
+    # DWD keeps about a day of runs and writes a new one over ~45 minutes.
     ready=lambda session, init: all(answers(session, icon_eu_url(init, field, 120)) for field in ICON_EU_FIELDS),
-    files=lambda session, init, last: [(field, icon_eu_url(init, field, step), None)
-                                       for field in ICON_EU_FIELDS
-                                       for step in ICON_EU_STEPS if step <= last],
+    files=lambda session, init, last: [("HSURF", icon_eu_url(init, "HSURF", 0), None),
+                                       *((field, icon_eu_url(init, field, step), None)
+                                         for field in ICON_EU_FIELDS
+                                         for step in icon_eu_steps(field) if step <= last)],
     vars={
-        "t2m_c": ("state", ("t_2m",), lambda t: t - K),
-        "td2m_c": ("state", ("td_2m",), lambda t: t - K),
-        "precip_mm": ("accum", ("tot_prec",), lambda p: p),
-        "wind10_kmh": ("state", ("u_10m", "v_10m"), lambda u, v: np.hypot(u, v) * 3.6),
-        "gust_kmh": ("state", ("vmax_10m",), lambda g: g * 3.6),   # the strongest gust since the last step
-        "swdown_wm2": ("mean", ("aswdir_s", "aswdifd_s"), lambda direct, diffuse: direct + diffuse),
-        "cloud_pct": ("state", ("clct",), lambda c: c),
-        "soil_c": ("state", ("t_so",), lambda t: t - K),
+        "t2m_c": ("state", ("T_2M",), lambda t: t - K),
+        "ground_m": ("fixed", ("HSURF",), lambda h: h),
+        "td2m_c": ("state", ("TD_2M",), lambda t: t - K),
+        "precip_mm": ("accum", ("TOT_PREC",), lambda p: p),
+        "wind10_kmh": ("state", ("U_10M", "V_10M"), lambda u, v: np.hypot(u, v) * 3.6),
+        "gust_kmh": ("state", ("VMAX_10M",), lambda g: g * 3.6),
+        "swdown_wm2": ("mean", ("ASWDIR_S", "ASWDIFD_S"), lambda direct, diffuse: direct + diffuse),
+        "cloud_pct": ("state", ("CLCT",), lambda c: c),
+        "soil_c": ("state", (ICON_EU_SOIL,), lambda t: t - K),
     },
+    grid=lambda init: [icon_eu_url(init, field, 0) for field in ("CLAT", "CLON")],
+    # ~960 files of 1 MB: 8 at a time took 5-12 minutes, past the region's deadline; 16 took 2-4.5 (15 Dec 2026).
+    workers=2 * WORKERS,
 )
 
 # ECMWF's own server first: its AWS mirror answered "SlowDown" (HTTP 503) even to single
 # requests on the night of 15-16 Oct 2026, when data.ecmwf.int served them.
 ECMWF_HOSTS = ("https://data.ecmwf.int/forecasts", "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com")
 ECMWF_STEPS = (*range(0, 145, 3), *range(150, 361, 6))
-ECMWF_FIELDS = ("2t", "2d", "tp", "10u", "10v", "10fg", "ssrd", "tcc", "sot")
+ECMWF_FIELDS = ("2t", "2d", "tp", "10u", "10v", "10fg", "ssrd", "tcc", "sot", "z")   # z: step 0 alone
 
 
 def ecmwf_url(host, init, step):
@@ -137,6 +151,7 @@ ECMWF = Source(
     files=_ecmwf_files,
     vars={
         "t2m_c": ("state", ("2t",), lambda t: t - K),
+        "ground_m": ("fixed", ("z",), lambda z: z / G),
         "td2m_c": ("state", ("2d",), lambda t: t - K),
         "precip_mm": ("accum", ("tp",), lambda p: p * 1000),      # metres
         "wind10_kmh": ("state", ("10u", "10v"), lambda u, v: np.hypot(u, v) * 3.6),
