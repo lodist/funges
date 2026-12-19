@@ -141,6 +141,7 @@
   "foliage": {
     "name": "Fall foliage",
     "offSeason": "The fall foliage forecast starts on 1 September and ends on 31 December.",
+    "offSeason_anz": "In Australia and New Zealand the fall foliage forecast starts on 1 March and ends on 30 June.",
     "legend": "Peak colour"
   },
   "heather": {

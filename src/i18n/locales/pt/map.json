@@ -141,6 +141,7 @@
   "foliage": {
     "name": "Folhagem de outono",
     "offSeason": "A previsão da folhagem de outono começa a 1 de setembro e termina a 31 de dezembro.",
+    "offSeason_anz": "Na Austrália e na Nova Zelândia, a previsão da folhagem de outono começa a 1 de março e termina a 30 de junho.",
     "legend": "Pico das cores"
   },
   "heather": {

@@ -427,6 +427,7 @@ def _spectacles():
             ("heather", heather.REGIONS, heather.season, heather.build_heather),
             ("superbloom", superbloom.REGIONS, superbloom.season, superbloom.build_superbloom),
             ("foliage", foliage.REGIONS, foliage.season, foliage.build_foliage),
+            ("foliage", foliage.SOUTH, foliage.season_south, foliage.build_foliage),
             ("wattle", wattle.SOUTH, wattle.season_south, wattle.build_wattle),
             ("mimosa", wattle.NORTH, wattle.season_north, wattle.build_wattle)]
 

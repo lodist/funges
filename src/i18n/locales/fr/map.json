@@ -141,6 +141,7 @@
   "foliage": {
     "name": "Couleurs d'automne",
     "offSeason": "La prévision des couleurs d'automne commence le 1er septembre et se termine le 31 décembre.",
+    "offSeason_anz": "En Australie et en Nouvelle-Zélande, la prévision des couleurs d'automne commence le 1er mars et se termine le 30 juin.",
     "legend": "Pic des couleurs"
   },
   "heather": {
