@@ -147,6 +147,7 @@
   "foliage": {
     "name": "Jesienne liście",
     "offSeason": "Prognoza jesiennych barw zaczyna się 1 września i kończy się 31 grudnia.",
+    "offSeason_anz": "W Australii i Nowej Zelandii prognoza jesiennych barw zaczyna się 1 marca i kończy się 30 czerwca.",
     "legend": "Pełnia barw"
   },
   "heather": {

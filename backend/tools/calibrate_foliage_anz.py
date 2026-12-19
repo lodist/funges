@@ -89,8 +89,10 @@ def day_name(idx):
 
 # --- Records ---------------------------------------------------------------------
 
-def pages(cache, country, taxa, tag):
-    q0 = {"taxon_id": ",".join(map(str, taxa)), "place_id": PLACES[country], "month": MONTHS, "d1": D1, "d2": D2,
+def pages(cache, country, taxa, tag, when=None):
+    """The records of `taxa` in `country`, February - July 2016-2026 unless `when` ({} for all)."""
+    when = {"month": MONTHS, "d1": D1, "d2": D2} if when is None else when
+    q0 = {"taxon_id": ",".join(map(str, taxa)), "place_id": PLACES[country], **when,
           "per_page": 200, "order_by": "id", "order": "asc", "fields": FIELDS}
     page, above = 1, 0
     while True:
