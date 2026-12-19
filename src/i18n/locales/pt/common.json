@@ -68,7 +68,7 @@
       "heading": "Pronto para explorar?",
       "cta": "Abrir o mapa"
     },
-    "coverage": "As previsões cobrem atualmente o Norte e o Sul da Europa, o oeste da Rússia, o Leste e o Oeste dos Estados Unidos, a Austrália temperada e a Nova Zelândia",
+    "coverage": "As previsões cobrem atualmente o Norte e o Sul da Europa, a Rússia, o Leste e o Oeste dos Estados Unidos, a Austrália temperada e a Nova Zelândia",
     "spectacles": {
       "heading": "Espetáculos naturais",
       "body": "Das cerejeiras em flor e dos bosques de jacintos às folhas de outono: acompanhe as estações e explore as previsões para estes momentos fugazes da natureza",
@@ -240,7 +240,16 @@
       "black_earth": "Terras Negras",
       "central_russia": "Rússia Central",
       "northwest_russia": "Noroeste da Rússia",
-      "russian_north": "Norte da Rússia"
+      "russian_north": "Norte da Rússia",
+      "middle_volga": "Médio Volga",
+      "urals": "Urais",
+      "altai": "Altai",
+      "west_siberia": "Sibéria Ocidental",
+      "east_siberia": "Sibéria Oriental",
+      "yakutia": "Iacútia",
+      "far_east": "Extremo Oriente",
+      "sakhalin": "Sacalina",
+      "kamchatka": "Kamchatka"
     },
     "charts": {
       "rainfall": "Precipitação (mm)",

@@ -115,6 +115,11 @@ def test_a_region_with_no_available_species_is_rejected(monkeypatch):
         (37.6, 55.75, "RU"),  # Moscow
         (30.3, 59.94, "RU"),  # St Petersburg
         (20.5, 54.71, "RU"),  # Kaliningrad
+        (49.12, 55.79, "RU"),  # Kazan
+        (82.92, 55.03, "RU"),  # Novosibirsk
+        (129.73, 62.03, "RU"),  # Yakutsk
+        (131.89, 43.12, "RU"),  # Vladivostok
+        (177.5, 64.73, "RU"),  # Anadyr
         (24.94, 60.17, "NE"),  # Helsinki, over the border
         (36.23, 49.99, "NE"),  # Kharkiv, Ukraine
         (33.52, 44.6, "SE"),  # Sevastopol: Crimea stays out

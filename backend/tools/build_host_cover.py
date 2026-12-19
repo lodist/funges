@@ -118,6 +118,14 @@ def us_counts(cache, block_rows=512):
     return counts, total
 
 
+def no_oak(lon, lat):
+    """Where no oak grows in Russia: east of the Urals north of 53° N, Sakhalin from its middle
+    north, Kamchatka and the Kurils past Iturup. The IIASA map's oak model also holds Erman's
+    stone birch, so its "oak" there is stone birch, broadleaf like every other birch."""
+    # ponytail: stone birch in the Sikhote-Alin and Bureya highlands still reads as oak.
+    return (lon >= 60) & ((lat >= 53) | ((lon >= 140) & (lat >= 48)) | ((lon >= 145) & (lat >= 45.7)))
+
+
 def ru_counts(cache, block_rows=512):
     """IIASA's Map of Russian forest 2009 (Schepaschenko et al.): one forest per 5" pixel, its
     leading tree in the attribute table. Its no-data is treeless ground and the land beyond
@@ -146,6 +154,7 @@ def ru_counts(cache, block_rows=512):
     counts = {name: np.zeros(grid_shape(macro)) for name in codes}
     total = np.zeros(grid_shape(macro))
     with rasterio.open(folder / "BCEF_RUS.tif") as r:
+        assert r.crs.is_geographic, r.crs
         to_lonlat = Transformer.from_crs(r.crs, "EPSG:4326", always_xy=True)
         box = rasterio.windows.from_bounds(macro["lon"][0], macro["lat"][0], macro["lon"][1], macro["lat"][1],
                                            r.transform).intersection(Window(0, 0, r.width, r.height))
@@ -155,6 +164,10 @@ def ru_counts(cache, block_rows=512):
             transform = r.window_transform(window)
             ids = r.read(1, window=window)
             classes = np.where(ids == r.nodata, -1, lut[np.clip(ids, 0, len(lut) - 1)])
+            lon = (transform.c + (np.arange(ids.shape[1]) + 0.5) * transform.a)[None, :]
+            lat = (transform.f + (np.arange(ids.shape[0]) + 0.5) * transform.e)[:, None]
+            birch = no_oak(lon, lat) & (classes == codes["quercus"])
+            classes = np.where(birch, codes["other_broadleaf"], classes)
             inside = rasterize(((g, 1) for g in russia), out_shape=ids.shape, transform=transform, dtype="uint8")
             bin_pixels(counts, total, macro, to_lonlat, transform, np.where(inside == 1, classes, -2), -2, codes)
     return counts, total

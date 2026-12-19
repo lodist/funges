@@ -28,7 +28,7 @@
       "heading": "Pronto a esplorare?",
       "cta": "Apri la mappa"
     },
-    "coverage": "Le previsioni coprono attualmente il Nord e il Sud Europa, la Russia occidentale, l'Est e l'Ovest degli Stati Uniti, l'Australia temperata e la Nuova Zelanda",
+    "coverage": "Le previsioni coprono attualmente il Nord e il Sud Europa, la Russia, l'Est e l'Ovest degli Stati Uniti, l'Australia temperata e la Nuova Zelanda",
     "spectacles": {
       "heading": "Spettacoli naturali",
       "body": "Dai ciliegi in fiore e i boschi di giacinti alle foglie autunnali: segui le stagioni ed esplora le previsioni per questi spettacoli effimeri della natura",
@@ -245,7 +245,16 @@
       "black_earth": "Terre Nere",
       "central_russia": "Russia centrale",
       "northwest_russia": "Russia nord-occidentale",
-      "russian_north": "Nord della Russia"
+      "russian_north": "Nord della Russia",
+      "middle_volga": "Medio Volga",
+      "urals": "Urali",
+      "altai": "Altai",
+      "west_siberia": "Siberia occidentale",
+      "east_siberia": "Siberia orientale",
+      "yakutia": "Jacuzia",
+      "far_east": "Estremo Oriente",
+      "sakhalin": "Sachalin",
+      "kamchatka": "Kamčatka"
     },
     "charts": {
       "rainfall": "Precipitazioni (mm)",
