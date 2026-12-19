@@ -5,7 +5,7 @@ each species has a 0.1° uint8 grid over its macro region (EU or US); 255 means 
 can grow there and 0 means well-observed ground where it is not recorded. A second
 grid holds the local evidence (build_range_priors.local_evidence): a record within
 ~10 km, none after much looking, or too few records to tell. Away from its records a
-mushroom is found less often for the same looking, by its fitted `local_records`.
+mushroom or plant is found less often for the same looking, by its fitted `local_records`.
 
 Host cover is built by tools/build_host_cover.py: per host class, the share of the
 ground around each 0.05° cell. A species' `hosts` (from its manifest) turn it into

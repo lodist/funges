@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""Each mushroom's local-records factors: how much less often it is found, for the same looking,
-where it has no GBIF record within RECORDED_KM than near one (build_range_priors.local_evidence).
+"""Each mushroom's and plant's local-records factors: how much less often it is found, for the
+same looking, where it has no GBIF record within RECORDED_KM than near one
+(build_range_priors.local_evidence).
 
 The range prior rules a species out only where its kingdom is recorded at 50 and 150 km so much
 that even a rare population would show, so ground with no record of it nearby passes. Later finds
-say that is too generous for most mushrooms. Two kinds of such ground, each with its own factor:
-  too few records  too few fungi recorded within RECORDED_KM to tell: no record means little
+say that is too generous for most mushrooms and plants. Two kinds of such ground, each with its
+own factor:
+  too few records  too few of its kingdom recorded within RECORDED_KM to tell: no record means little
   looked, none     enough recorded there that it would have shown at its typical share: likely
                    not growing there, even if it does in the wider area (a grassland species
                    deep in a forest)
 Scoring multiplies the score by them (range_prior.local_records_values).
 
-The looking is all fungi records of the same years, as in the range prior. (The perennial brackets
-of the fruiting fits are northern species: per 1,000 fungi records there are 0.3 to 2 of them in
-the US south of 42° N and 36 north of it, so they miss the looking in the south.) Per region and
-species, records before SPLIT give the local evidence, and its finds from SPLIT to last year are
-compared:
+The looking is all records of its kingdom (fungi or plants) of the same years, as in the range
+prior. (The perennial brackets of the fruiting fits are northern species: per 1,000 fungi records
+there are 0.3 to 2 of them in the US south of 42° N and 36 north of it, so they miss the looking in
+the south.) Per region and species, records before SPLIT give the local evidence, and its finds
+from SPLIT to last year are compared:
 
-    factor = (finds / fungi records on that ground) / (finds / fungi records near its records)
+    factor = (finds / kingdom records on that ground) / (finds / kingdom records near its records)
 
-each fungi record weighted by the range and host priors at its cell, so ground they already lower
+each kingdom record weighted by the range and host priors at its cell, so ground they already lower
 is not lowered twice. Clipped to [FLOOR, 1]: a species found as often away from its records keeps
 its score, and none loses more than half (as with the habitat factor). Ground that would expect
 fewer than MIN_EXPECTED finds keeps 1, as does a species with fewer near its records (one find
@@ -47,16 +49,17 @@ from species_registry import get_species_params, infer_region  # noqa: E402
 
 FLOOR = 0.5
 MIN_EXPECTED = 20
-FUNGI = 5  # GBIF kingdom key
+# GBIF kingdom key (fungi, plants) and the catalog categories its records are the looking for.
+KINGDOMS = {5: {"mushroom"}, 6: {"plant", "berry", "nut", "flower"}}
 HOST_COVER = {"EU": "EU_HOST_COVER", "US": "US_HOST_COVER"}
-# The macros whose factors were tested on later finds: a new one keeps its mushrooms' scores
+# The macros whose factors were tested on later finds: a new one keeps its species' scores
 # until its own test.
 FITTED = ("EU", "US", "ANZ")
 
 
-def mushrooms():
+def catalog(categories):
     return {p.parent.name for p in (ROOT / "content" / "species").glob("*/species.json")
-            if json.loads(p.read_text(encoding="utf-8"))["catalog"].get("category") == "mushroom"}
+            if json.loads(p.read_text(encoding="utf-8"))["catalog"].get("category") in categories}
 
 
 def fetch(env):
@@ -69,21 +72,21 @@ def counts(macro, keys, years):
     return sum(brp.count_grid(macro, k, years) for k in keys)
 
 
-def fit_macro(code, split, last, species):
+def fit_macro(code, split, last, species, kingdom):
     """{(species, region): (finds near its records, [(factor or None, finds, expected finds) for too
-    few records, looked, none])}."""
+    few records, looked, none])}, `kingdom`'s records being the looking."""
     macro = brp.MACROS[code]
     lats = brp.lat_centers(macro)
     rows, cols = brp.grid_shape(macro)
     cells = pd.DataFrame({"Latitude": np.repeat(lats, cols),
                           "Longitude": np.tile(macro["lon"][0] + (np.arange(cols) + 0.5) * brp.STEP, rows)})
     region = np.array([infer_region(lon, lat) for lat, lon in zip(cells.Latitude, cells.Longitude)])
-    looking = counts(macro, [FUNGI], f"{split},{last}").ravel()
+    looking = counts(macro, [kingdom], f"{split},{last}").ravel()
     priors = load_range_priors(fetch(macro["env"]))
     cover = load_host_cover(fetch(HOST_COVER[code])) if code in HOST_COVER else None
     params = {r: get_species_params(r) for r in macro["regions"]}
-    fungi = counts(macro, [FUNGI], f"1990,{split - 1}")
-    background = brp.smooth_counts(fungi, lats)
+    records = counts(macro, [kingdom], f"1990,{split - 1}")
+    background = brp.smooth_counts(records, lats)
     out = {}
     for sp, keys in brp.macro_taxa(macro).items():
         if sp not in species:
@@ -92,7 +95,7 @@ def fit_macro(code, split, last, species):
         typical = brp.typical_share(brp.smooth_counts(before, lats), background)
         if typical is None:
             continue
-        state = brp.local_evidence(before, fungi, typical, lats).ravel()
+        state = brp.local_evidence(before, records, typical, lats).ravel()
         finds = counts(macro, keys, f"{split},{last}").ravel()
         for reg in macro["regions"]:
             p = params[reg].get(sp)
@@ -122,7 +125,8 @@ def main():
     curves.load_dotenv(ROOT / ".env.secret")
     fits = {}
     for code in FITTED:
-        fits.update(fit_macro(code, args.split, args.last, mushrooms()))
+        for kingdom, categories in KINGDOMS.items():
+            fits.update(fit_macro(code, args.split, args.last, catalog(categories), kingdom))
     for (sp, reg), (near, classes) in sorted(fits.items(), key=lambda kv: kv[0][::-1]):
         print(f"{reg:4} {sp:22} finds near records {near:7.0f}" + "".join(
             f" | {name} {found:5.0f} of {expected:7.1f} -> {'-' if factor is None else f'{factor:.2f}'}"
