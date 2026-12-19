@@ -83,7 +83,7 @@ RESCUE_SHARE = 0.1
 # species within this many km (a box; the adhoc tiles place records to ~0.2°, so less
 # would be noise), else whether its kingdom's records there would have held LOOKED_RECORDS
 # of it at its typical share (no record after that much looking: it likely does not grow
-# there; e^-3 = 5%). Each mushroom's factor for the two is fitted by tools/fit_local_records.py.
+# there; e^-3 = 5%). Each species' factor for the two is fitted by tools/fit_local_records.py.
 RECORDED_KM = 10.0
 LOOKED_RECORDS = 3.0
 # Stamped into the published files, so a change of method rebuilds them on the next run.
