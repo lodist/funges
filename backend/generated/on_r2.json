@@ -11,7 +11,7 @@
   "era5_normals_RU.npz": "95e05513faf91d73ed25f19172accfa324bb6e8bd2f91007a6a6078f4424d933",
   "era5_normals_US.npz": "99a58d821ae4f049cf0b982ae36c2501b1ce71b8c8f28a8650322376f79204a1",
   "foliage_ground_ANZ.npz": "73af8b67febcb8128d623c1346e720f6d7533f6fc866aa1efe00bbd5d44f4057",
-  "foliage_towns_ANZ.geojson": "fb4e7bd4f6ec1fc266aeeee05042ede8fd0264566eb1883b4b5b51337e4b95ff",
+  "foliage_towns_ANZ.geojson": "112eadb2e233cee3d0aa4ba7c36c0985cc70b64058e4f5cc2ec394e8d9e818c7",
   "forest_heights_EU.parquet": "f01360ffab67b0e560ec04cb21eb7302673c91d7cb7e300482bf08387c01648a",
   "frost_odds_ANZ.parquet": "324ab04b18dd23ae48cfe9fd826305a5dbde5c3e308dfa7f524edbd3aaa52f07",
   "frost_odds_NE.parquet": "e743238a1df94b7485ac58ef969ca3734a46cf008651cd38fc441dc502e390f3",
