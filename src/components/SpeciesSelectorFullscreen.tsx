@@ -108,7 +108,7 @@ const SpeciesSelectorFullscreen: React.FC<SpeciesSelectorFullscreenProps> = ({
       };
     }),
     // Unlike a species, every spectacle is offered everywhere: people travel to
-    // see one, so an Australian can pick fall foliage and read "No forecast here".
+    // see one, so an Australian can pick bluebells and read "No forecast here".
     ...SPECTACLES.map(spectacle => ({
       code: spectacle.code,
       emoji: spectacle.emoji,

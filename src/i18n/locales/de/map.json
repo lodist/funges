@@ -141,6 +141,7 @@
   "foliage": {
     "name": "Herbstlaub",
     "offSeason": "Die Herbstlaub-Prognose beginnt am 1. September und endet am 31. Dezember.",
+    "offSeason_anz": "In Australien und Neuseeland beginnt die Herbstlaub-Prognose am 1. März und endet am 30. Juni.",
     "legend": "Farbhöhepunkt"
   },
   "heather": {

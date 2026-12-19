@@ -209,5 +209,6 @@ def test_build_spectacles_downloads_nothing_when_none_is_due(monkeypatch):
     import bloom
 
     monkeypatch.setattr(bloom, "_local_master", lambda path: pytest.fail("downloaded"))
+    # Mid-July: cherry blossom is over in the eastern US and fall foliage starts on 1 September.
     assert bloom.build_spectacles("https://data.example/m.parquet", "use", "USA/USE", None, None,
-                                  today=date(2027, 12, 15)) == {}
+                                  today=date(2027, 7, 15)) == {}
