@@ -21,12 +21,13 @@ at least 6 years), and if its learned season stays shut, in each latitude band w
 under a tenth of its peak per sighting (DEAD_MONTH): fruit that hangs on for months, nuts on
 the ground and green fruit tagged as fruiting can spread a stage over half the year. A plant in
 COLD_SHUT ships with the weeks below its cold line shut, and the band-months still dead after that.
+A plant in KEEP_MONTHS keeps its months fully open; its learned season decides only the rest.
 
 The stage people pick, per plant (STAGE): fruit for berries and nuts, flowers for elderflower
 and dandelion, flowers, buds or leaves for daisy and violets, the bud for wild artichoke, leaves
 and flower buds for ramps, leaves before flowering for nettle, sorrel and asparagus, leaves to
-green seed pods for wild garlic, and any sighting for the plants eaten whatever their stage (chickweed, plantain, amaranth, masterwort, wild mint), which with dandelion
-keep their months (SEASON). Fiddleheads carry no tags: ferns do not flower.
+green seed pods for wild garlic, and any sighting for the plants eaten whatever their stage (chickweed, plantain, amaranth, masterwort, wild mint),
+which keep their months (SEASON). Fiddleheads carry no tags: ferns do not flower.
 
     python backend/tools/fit_phenology.py --out ../plant_training --download   # iNaturalist, resumable
     python backend/tools/fit_phenology.py --out ../plant_training               # table, test, report
@@ -70,9 +71,18 @@ STAGE = {**dict.fromkeys(("blackberry", "cloudberry", "huckleberry", "lingonb", 
          **dict.fromkeys(("chickweed", "plantain", "amaranth", "masterwort", "wild-mint"), "any")}
 # A learned season only where the tagged stage is what people pick, in a window: a plant eaten
 # whatever its stage (chickweed, plantain, wild mint) is seen most when it flowers and stands
-# out, and dandelion's flowers are a short part of a leaf season; their learned seasons shut
-# them in their best months (wild mint, North Europe, 25 June: 100% of places at 4+ to 1%).
-SEASON = [s for s, stage in STAGE.items() if stage != "any" and s != "dandelion"]
+# out, and its learned season shut it in its best months (wild mint, North Europe, 25 June:
+# 100% of places at 4+ to 1%).
+SEASON = [s for s, stage in STAGE.items() if stage != "any"]
+# Dandelion's flowers are a short part of a leaf season: in July at 40-48 N in US East a photo
+# is a dandelion at a twentieth of April's share per sighting, one without flowers at a tenth,
+# though the leaves are there, so its months (February to November) stay fully open. December and January, which
+# they shut, are the South's peak: at 28-36 N in US East and 24-36 N in US West a December or
+# January photo is a dandelion in flower at 0.3-1.0 times the best month's share. There the
+# learned season decides, and is tested (decided): held out by year, shut below its cold line, it
+# ranks those months' flowering sightings above everyone's better than the months in 8 of 8 years
+# (0.604 against 0.491).
+KEEP_MONTHS = {"dandelion"}
 # Fruiting tags include green fruit. Where it hangs green for weeks the learned season opened
 # that early, at 35-80% of places at 4+ on 25 June for hazelnut, walnut, pawpaw and sloes, 45%
 # for elderberry, whose green berries are toxic. The dark berries now read only the sightings
@@ -94,14 +104,26 @@ SEASON = [s for s, stage in STAGE.items() if stage != "any" and s != "dandelion"
 # and its spring reads under half of that. Ramps' June buds stand on bare stalks, the leaves gone,
 # and are picked too: read with them, its season ranks its leaves and buds 0.711 against its
 # months' 0.583 and the unbudded leaves' 0.560 (held out by year); MONTHS_GUARD still shuts July.
-HELD_BACK = {"blueberry", "hazelnut", "pawpaw", "sloes", "sorrel", "walnut"}
+# Nettle's leaves are read off photos without flowers, which in autumn and winter are as often old
+# stems as new shoots: in Europe its learned season opened November and December from Milan to
+# Berlin and held Milan's April at 0.39. Its US tags are too few for a season by place (1,200, a
+# ninth of daisy's), and its band-months shut on zeros of a handful: shipped shut below 2 C
+# (held out 0.671 against its months' 0.502, 9 of 9 years) it opened Nashville in January between
+# a shut December and February, Philadelphia in mid-August, and San Francisco in November and
+# January but not December, though California's nettles do grow through the wet winter, which
+# its months shut.
+HELD_BACK = {"blueberry", "hazelnut", "nettle", "pawpaw", "sloes", "sorrel", "walnut"}
 # Learned seasons that may open only within a month of the plant's months. Ramps' leaves are
 # picked in spring, but where the plant is rare (Minnesota, the Dakotas) the ratio to a place's
 # own small spring peak rose to 0.4 from late September to mid-October, on one leaf tag in
 # October against 42 in April there: 856 US East places read 4+ on 14 Oct 2026. Its spring, which
 # shuts by late May as the tags do, is kept.
 MONTHS_GUARD = {"ramps"}
-HELD_BACK_IN = {("blackberry", "US")}
+# Europe's dandelions flower little in winter anywhere (December to February, 0.2-0.4 of the best
+# month's share per sighting even at a normal 6-15 C), and its December at 36-40 N in South Europe
+# reads dead on 144 sightings between a November and a January with flowers, so Lisbon, Seville and
+# Athens would shut in December and open in January: Europe keeps dandelion's months.
+HELD_BACK_IN = {("blackberry", "US"), ("dandelion", "EU")}
 # Daisy's US season opened the winter where the plant is rare: against a place's own small peak,
 # January read 0.87 in Minneapolis and 0.86 in Boise and Portland, Maine, and the sightings at a
 # normal -6 C or colder, none of them a daisy, sat at 0.81. Below a normal 2 C on the day its US
@@ -110,7 +132,13 @@ HELD_BACK_IN = {("blackberry", "US")}
 # still call dead (the results' "shut": January at 32-40 N and February at 32-36 N in US East, July
 # and September at 48-52 N in US West, where summer's swell of other plants dilutes the share). The
 # Pacific coast keeps its winter: at 48-52 N in US West, December's share per sighting is February's peak.
-COLD_SHUT = {("daisy", "US"): 2.0}
+# Dandelion's December and January are shut below the same line. Its US tags flower on through
+# mild spells in cold places (a normal 0-2 C, December to February: 0.6 of the best month's share
+# per sighting, from 54 sightings), and its learned season, against a place's own peak, opened
+# Minneapolis at 0.88 on 20 December and Boise at 0.83, where the snow lies. Left open it ranks
+# December and January a little better (held out, US: 0.64 against 0.61 with the line, the months
+# 0.50).
+COLD_SHUT = {("daisy", "US"): 2.0, ("dandelion", "EU"): 2.0, ("dandelion", "US"): 2.0}
 CONTINENTS = {"EU": ("NE", "SE"), "US": ("USE", "USW")}
 # Elderflower and elderberry are one plant: its sightings, read for flowers or for fruit.
 TAXA = {"elderflower": "elderberry"}
@@ -204,6 +232,23 @@ def shut_weeks(lats, lons, grid, band_months=(), cold=None) -> np.ndarray:
         r, b, m = name.split("-")
         shut[np.ix_(WEEK_MONTH == int(m), (region == r) & (band == int(b.rstrip("N"))))] = True
     return shut
+
+
+def kept_weeks(species: str, params: dict) -> dict:
+    """{continent: [week] inside the plant's months there} for a plant in KEEP_MONTHS: those
+    weeks read fully open, shut or not. {} for any other plant."""
+    if species not in KEEP_MONTHS:
+        return {}
+    return {c: np.isin(WEEK_MONTH, sorted({m for r in regions for m in params[r].get(species, {}).get("season_months", [])}))
+            for c, regions in CONTINENTS.items()}
+
+
+def decided(rows: pd.DataFrame, species: str, params: dict) -> np.ndarray:
+    """The sightings outside the plant's months in their region: where a KEEP_MONTHS plant's
+    learned season decides, and so where it is tested. Inside them it reads as its months do,
+    and those sightings would only tie the two (dandelion: 0.498 against 0.499 over the year)."""
+    months = {r: set(params[r].get(species, {}).get("season_months", [])) for r in params}
+    return np.array([m not in months[r] for r, m in zip(rows["region"], rows["date"].dt.month)])
 
 
 def download(out: Path) -> None:
@@ -327,10 +372,11 @@ def today_factor(rows: pd.DataFrame, species: str, params: dict) -> np.ndarray:
     return out
 
 
-def shipped_factor(model, rows: pd.DataFrame, grids: dict, shut=None) -> np.ndarray:
+def shipped_factor(model, rows: pd.DataFrame, grids: dict, shut=None, kept=None) -> np.ndarray:
     """The learned season as production computes it: each sighting's cell, its week ratio
     blended between weeks, then the curve multiplier and the plant gate. shut: {continent:
-    (band-months, cold line)}, the weeks export shuts there (shut_weeks)."""
+    (band-months, cold line)}, the weeks export shuts there (shut_weeks); kept: {continent:
+    [week]}, the weeks that read fully open (kept_weeks)."""
     out = np.full(len(rows), np.nan)
     for box, region in (("EU", "NE"), ("US", "USE")):
         here = rows.index[rows["box"] == box]
@@ -340,6 +386,8 @@ def shipped_factor(model, rows: pd.DataFrame, grids: dict, shut=None) -> np.ndar
         ratio = week_ratio(model, cells["cell_lat"].to_numpy(), cells["cell_lon"].to_numpy(), grids[region])
         if shut and box in shut:
             ratio[shut_weeks(cells["cell_lat"], cells["cell_lon"], grids[region], *shut[box]).T] = 0
+        if kept and box in kept:
+            ratio[:, kept[box]] = 1.0
         at = pd.MultiIndex.from_frame(cells).get_indexer(pd.MultiIndex.from_frame(rows.loc[here, ["cell_lat", "cell_lon"]]))
         r = sn.blend_weeks(lambda week: ratio[at, week], rows.loc[here, "doy"].to_numpy())
         out[rows.index.get_indexer(here)] = sn.phenology_multiplier(r) * sn.phenology_gate(r)
@@ -354,13 +402,13 @@ def fit(train: pd.DataFrame, species: str) -> lgb.Booster:
                      callbacks=[lgb.early_stopping(50, verbose=False)])
 
 
-def dead_months(t: pd.DataFrame, species: str, grids: dict, shut=None) -> list:
+def dead_months(t: pd.DataFrame, species: str, grids: dict, shut=None, kept=None) -> list:
     """Region-band-months where the tags show under DEAD_MONTH of the band's peak per sighting,
     yet the learned season, fitted on every year, is on average at least OPEN at the sightings and
     opens more than today's factor there: a month today's months open as well is no reason to keep
-    them (elderflower at 44-48 N in US West in May: learned 0.77, its months 1.0). shut: the weeks
-    shut as shipped_factor takes them."""
-    g = t.assign(factor=shipped_factor(fit(t, species), t, grids, shut), month=t["date"].dt.month,
+    them (elderflower at 44-48 N in US West in May: learned 0.77, its months 1.0). shut, kept: the
+    weeks shut and kept as shipped_factor takes them."""
+    g = t.assign(factor=shipped_factor(fit(t, species), t, grids, shut, kept), month=t["date"].dt.month,
                  band=(t["lat"] // BAND_DEGREES * BAND_DEGREES).astype(int)).groupby(["region", "band", "month"]).agg(
         n=(species, "size"), share=(species, "mean"), opened=("factor", "mean"), today=("today", "mean"))
     peak = g["share"].groupby(level=["region", "band"]).transform("max")
@@ -370,13 +418,13 @@ def dead_months(t: pd.DataFrame, species: str, grids: dict, shut=None) -> list:
     return [f"{region}-{band}N-{month}" for region, band, month in dead.index]
 
 
-def shutting(t: pd.DataFrame, species: str, grids: dict) -> dict:
+def shutting(t: pd.DataFrame, species: str, grids: dict, kept=None) -> dict:
     """{continent: (band-months, cold line)} for a season shipped shut (COLD_SHUT): the weeks
     below its cold line, then the band-months the tags still call dead once those are shut."""
     lines = {c: line for (sp, c), line in COLD_SHUT.items() if sp == species}
     if not lines:
         return {}
-    dead = dead_months(t, species, grids, {c: ((), line) for c, line in lines.items()})
+    dead = dead_months(t, species, grids, {c: ((), line) for c, line in lines.items()}, kept)
     return {c: ([d for d in dead if d.split("-")[0] in CONTINENTS[c]], line) for c, line in lines.items()}
 
 
@@ -394,17 +442,20 @@ def evaluate(s: pd.DataFrame, only=None) -> pd.DataFrame:
     for species in [sp for sp in SEASON if not only or sp in only]:
         t = scope(s, species, params)
         t["today"] = today_factor(t, species, params)
-        shut = shutting(t, species, grids)
+        kept = kept_weeks(species, params)
+        shut = shutting(t, species, grids, kept)
         years = []
         for year in sorted(t["year"].unique()):
             test, train = t[t["year"] == year], t[t["year"] != year]
+            if kept:
+                test = test[decided(test, species, params)]
             if test[species].sum() < MIN_TEST or train[species].sum() < MIN_TEST:
                 continue
             model = fit(train, species)
             years.append({"year": int(year), "today": roc_auc_score(test[species], test["today"]),
-                          "learned": roc_auc_score(test[species], shipped_factor(model, test, grids, shut))})
+                          "learned": roc_auc_score(test[species], shipped_factor(model, test, grids, shut, kept))})
         y = pd.DataFrame(years)
-        dead = dead_months(t, species, grids, shut) if len(y) else []
+        dead = dead_months(t, species, grids, shut, kept) if len(y) else []
         wins = int((y["learned"] > y["today"]).sum()) if len(y) else 0
         p = binomtest(wins, len(y), 0.5, alternative="greater").pvalue if len(y) else 1.0
         entry = {"species": species, "stage": STAGE[species], "stage_sightings": int(t[species].sum()),
@@ -474,6 +525,8 @@ def export(s: pd.DataFrame, result: pd.DataFrame) -> None:
                 block = ratio[k][:, mapped]
                 block[shut_weeks(lats[mapped], lons[mapped], grid, months, COLD_SHUT[sp, continent])] = 0
                 ratio[k][:, mapped] = block
+            if sp in KEEP_MONTHS:
+                ratio[k][np.ix_(kept_weeks(sp, params)[continent], mapped)] = 254
         buffer = io.BytesIO()
         np.savez_compressed(buffer, lat=grid["lat"], lon=grid["lon"], species=np.array(here),
                             ratio=ratio.reshape(len(here), weeks, len(grid["lat"]), len(grid["lon"])))
