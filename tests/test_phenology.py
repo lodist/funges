@@ -127,6 +127,26 @@ def test_a_season_shipped_shut_closes_its_cold_weeks_and_dead_band_months():
     assert not shut[np.isin(month, [4, 5, 6, 8, 9])].any()
 
 
+def test_a_plant_that_keeps_its_months_reads_open_in_them_and_learned_outside():
+    """Dandelion keeps February to November fully open; its learned season decides only December
+    and January (here open nowhere, so they shut)."""
+    import fit_phenology as fph
+
+    class Nowhere:
+        def predict(self, rows):
+            return np.zeros(len(rows))
+
+    params = {r: {"dandelion": {"season_months": list(range(2, 12))}} for r in ("NE", "SE", "USE", "USW")}
+    kept = fph.kept_weeks("dandelion", params)
+    assert fph.kept_weeks("nettle", params) == {}
+    assert set(fph.WEEK_MONTH[kept["US"]]) == set(range(2, 12))
+    grid = {"lat": np.array([33.0, 32.75]), "lon": np.array([-84.5, -84.25]),
+            "tmean": np.full((12, 2, 2), 10.0), "rain": np.ones((12, 2, 2)), "rh": np.ones((12, 2, 2))}
+    rows = pd.DataFrame({"box": "US", "cell_lat": 33.0, "cell_lon": -84.5, "doy": [15, 46, 196, 349]})
+    factor = fph.shipped_factor(Nowhere(), rows, {"USE": grid}, kept=kept)
+    assert np.allclose(factor, [0.0, 1.0, 1.0, 0.0])
+
+
 def test_ripe_keeps_the_fruit_photographed_ripe_and_unbudded_leaves_drop_the_buds():
     import fit_phenology as fph
     s = pd.DataFrame({"id": [1, 2, 3, 4], "fruiting": [True, True, False, False], "flowering": [False] * 4,
