@@ -112,6 +112,21 @@ def test_a_guarded_season_stays_within_a_month_of_its_months():
     assert not set(week_month[shut]) & {2, 3, 4, 5, 6}
 
 
+def test_a_season_shipped_shut_closes_its_cold_weeks_and_dead_band_months():
+    """US West: a mild coast and a cold inland at 48 N, a mild coast at 44 N. Below 2 C only the
+    inland winter shuts, and a dead July at 48-52 N only the two places in that band."""
+    import fit_phenology as fph
+    mild = [6, 7, 9, 11, 13, 15, 17, 17, 15, 12, 9, 7]
+    cold = [-6, -4, 3, 8, 12, 16, 19, 19, 14, 8, 3, -5]
+    grid = {"lat": np.array([48.0, 44.0]), "lon": np.array([-124.0, -117.0]),
+            "tmean": np.array([[[m, c], [m, m]] for m, c in zip(mild, cold)], float)}
+    shut = fph.shut_weeks([48.0, 48.0, 44.0], [-124.0, -117.0, -124.0], grid, ["USW-48N-7"], cold=2.0)
+    month = fph.WEEK_MONTH
+    assert shut[month == 7, :2].all() and not shut[month == 7, 2].any()
+    assert shut[month == 1, 1].all() and not shut[month == 1][:, [0, 2]].any()
+    assert not shut[np.isin(month, [4, 5, 6, 8, 9])].any()
+
+
 def test_ripe_keeps_the_fruit_photographed_ripe_and_unbudded_leaves_drop_the_buds():
     import fit_phenology as fph
     s = pd.DataFrame({"id": [1, 2, 3, 4], "fruiting": [True, True, False, False], "flowering": [False] * 4,

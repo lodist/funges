@@ -19,7 +19,8 @@ species' stage sightings above everyone's sightings that year better than today'
 factor? A species ships if it does in more years than chance would give (sign test p < 0.1,
 at least 6 years), and if its learned season stays shut, in each latitude band where it grows, in the months where the tags show
 under a tenth of its peak per sighting (DEAD_MONTH): fruit that hangs on for months, nuts on
-the ground and green fruit tagged as fruiting can spread a stage over half the year.
+the ground and green fruit tagged as fruiting can spread a stage over half the year. A plant in
+COLD_SHUT ships with the weeks below its cold line shut, and the band-months still dead after that.
 
 The stage people pick, per plant (STAGE): fruit for berries and nuts, flowers for elderflower
 and dandelion, flowers, buds or leaves for daisy and violets, the bud for wild artichoke, leaves
@@ -101,6 +102,16 @@ HELD_BACK = {"blueberry", "hazelnut", "pawpaw", "sloes", "sorrel", "walnut"}
 # shuts by late May as the tags do, is kept.
 MONTHS_GUARD = {"ramps"}
 HELD_BACK_IN = {("blackberry", "US")}
+# Daisy's US season opened the winter where the plant is rare: against a place's own small peak,
+# January read 0.87 in Minneapolis and 0.86 in Boise and Portland, Maine, and the sightings at a
+# normal -6 C or colder, none of them a daisy, sat at 0.81. Below a normal 2 C on the day its US
+# tags show under a tenth of the best month's share per sighting (45 of 3,348 sightings), while
+# Europe's stay above a tenth down to -4 C. Those weeks are shut, then the band-months the tags
+# still call dead (the results' "shut": January at 32-40 N and February at 32-36 N in US East, July
+# and September at 48-52 N in US West, where summer's swell of other plants dilutes the share). The
+# Pacific coast keeps its winter: at 48-52 N in US West, December's share per sighting is February's peak.
+COLD_SHUT = {("daisy", "US"): 2.0}
+CONTINENTS = {"EU": ("NE", "SE"), "US": ("USE", "USW")}
 # Elderflower and elderberry are one plant: its sightings, read for flowers or for fruit.
 TAXA = {"elderflower": "elderberry"}
 DEAD_MONTH, OPEN = 0.10, 0.5     # a month under a tenth of the peak per sighting must stay below half open
@@ -171,6 +182,28 @@ def week_ratio(model, lats, lons, grid):
     p = model.predict(rows[CALENDAR]).reshape(n, weeks)
     p = (np.roll(p, 1, axis=1) + p + np.roll(p, -1, axis=1)) / 3
     return p / np.maximum(p.max(axis=1, keepdims=True), 1e-9)
+
+
+# The month each learned-season week falls in.
+WEEK_MONTH = (pd.Timestamp("2026-01-01") + pd.to_timedelta(np.asarray(sn.PHENOLOGY_WEEK_DOY) - 1, unit="D")).month.to_numpy()
+
+
+def shut_weeks(lats, lons, grid, band_months=(), cold=None) -> np.ndarray:
+    """[week, place]: the weeks a season shipped shut is shut at these places. Those of the
+    band-months named ("USE-44N-12": US East, 44-48 N, December) in the place's region and band,
+    and those whose normal temperature on the day is below cold (C)."""
+    lats, lons = np.asarray(lats, float), np.asarray(lons, float)
+    n, weeks = len(lats), len(sn.PHENOLOGY_WEEK_DOY)
+    shut = np.zeros((weeks, n), bool)
+    if cold is not None:
+        t_day, _ = thermal(grid, np.repeat(lats, weeks), np.repeat(lons, weeks), np.tile(sn.PHENOLOGY_WEEK_DOY, n))
+        shut |= (t_day < cold).reshape(n, weeks).T
+    region = np.array([infer_region(lon, lat) for lat, lon in zip(lats, lons)])
+    band = (lats // BAND_DEGREES * BAND_DEGREES).astype(int)
+    for name in band_months:
+        r, b, m = name.split("-")
+        shut[np.ix_(WEEK_MONTH == int(m), (region == r) & (band == int(b.rstrip("N"))))] = True
+    return shut
 
 
 def download(out: Path) -> None:
@@ -294,9 +327,10 @@ def today_factor(rows: pd.DataFrame, species: str, params: dict) -> np.ndarray:
     return out
 
 
-def shipped_factor(model, rows: pd.DataFrame, grids: dict) -> np.ndarray:
+def shipped_factor(model, rows: pd.DataFrame, grids: dict, shut=None) -> np.ndarray:
     """The learned season as production computes it: each sighting's cell, its week ratio
-    blended between weeks, then the curve multiplier and the plant gate."""
+    blended between weeks, then the curve multiplier and the plant gate. shut: {continent:
+    (band-months, cold line)}, the weeks export shuts there (shut_weeks)."""
     out = np.full(len(rows), np.nan)
     for box, region in (("EU", "NE"), ("US", "USE")):
         here = rows.index[rows["box"] == box]
@@ -304,6 +338,8 @@ def shipped_factor(model, rows: pd.DataFrame, grids: dict) -> np.ndarray:
             continue
         cells = rows.loc[here, ["cell_lat", "cell_lon"]].drop_duplicates()
         ratio = week_ratio(model, cells["cell_lat"].to_numpy(), cells["cell_lon"].to_numpy(), grids[region])
+        if shut and box in shut:
+            ratio[shut_weeks(cells["cell_lat"], cells["cell_lon"], grids[region], *shut[box]).T] = 0
         at = pd.MultiIndex.from_frame(cells).get_indexer(pd.MultiIndex.from_frame(rows.loc[here, ["cell_lat", "cell_lon"]]))
         r = sn.blend_weeks(lambda week: ratio[at, week], rows.loc[here, "doy"].to_numpy())
         out[rows.index.get_indexer(here)] = sn.phenology_multiplier(r) * sn.phenology_gate(r)
@@ -318,12 +354,13 @@ def fit(train: pd.DataFrame, species: str) -> lgb.Booster:
                      callbacks=[lgb.early_stopping(50, verbose=False)])
 
 
-def dead_months(t: pd.DataFrame, species: str, grids: dict) -> list:
+def dead_months(t: pd.DataFrame, species: str, grids: dict, shut=None) -> list:
     """Region-band-months where the tags show under DEAD_MONTH of the band's peak per sighting,
     yet the learned season, fitted on every year, is on average at least OPEN at the sightings and
     opens more than today's factor there: a month today's months open as well is no reason to keep
-    them (elderflower at 44-48 N in US West in May: learned 0.77, its months 1.0)."""
-    g = t.assign(factor=shipped_factor(fit(t, species), t, grids), month=t["date"].dt.month,
+    them (elderflower at 44-48 N in US West in May: learned 0.77, its months 1.0). shut: the weeks
+    shut as shipped_factor takes them."""
+    g = t.assign(factor=shipped_factor(fit(t, species), t, grids, shut), month=t["date"].dt.month,
                  band=(t["lat"] // BAND_DEGREES * BAND_DEGREES).astype(int)).groupby(["region", "band", "month"]).agg(
         n=(species, "size"), share=(species, "mean"), opened=("factor", "mean"), today=("today", "mean"))
     peak = g["share"].groupby(level=["region", "band"]).transform("max")
@@ -331,6 +368,21 @@ def dead_months(t: pd.DataFrame, species: str, grids: dict) -> list:
     dead = g[(stage >= BAND_MIN_STAGE) & (g["n"] >= 30) & (g["share"] < DEAD_MONTH * peak)
              & (g["opened"] >= OPEN) & (g["opened"] > g["today"])]
     return [f"{region}-{band}N-{month}" for region, band, month in dead.index]
+
+
+def shutting(t: pd.DataFrame, species: str, grids: dict) -> dict:
+    """{continent: (band-months, cold line)} for a season shipped shut (COLD_SHUT): the weeks
+    below its cold line, then the band-months the tags still call dead once those are shut."""
+    lines = {c: line for (sp, c), line in COLD_SHUT.items() if sp == species}
+    if not lines:
+        return {}
+    dead = dead_months(t, species, grids, {c: ((), line) for c, line in lines.items()})
+    return {c: ([d for d in dead if d.split("-")[0] in CONTINENTS[c]], line) for c, line in lines.items()}
+
+
+def names(value) -> list:
+    """A results column's space-separated names; the CSV leaves an empty one blank."""
+    return value.split() if isinstance(value, str) else []
 
 
 def evaluate(s: pd.DataFrame, only=None) -> pd.DataFrame:
@@ -342,6 +394,7 @@ def evaluate(s: pd.DataFrame, only=None) -> pd.DataFrame:
     for species in [sp for sp in SEASON if not only or sp in only]:
         t = scope(s, species, params)
         t["today"] = today_factor(t, species, params)
+        shut = shutting(t, species, grids)
         years = []
         for year in sorted(t["year"].unique()):
             test, train = t[t["year"] == year], t[t["year"] != year]
@@ -349,15 +402,15 @@ def evaluate(s: pd.DataFrame, only=None) -> pd.DataFrame:
                 continue
             model = fit(train, species)
             years.append({"year": int(year), "today": roc_auc_score(test[species], test["today"]),
-                          "learned": roc_auc_score(test[species], shipped_factor(model, test, grids))})
+                          "learned": roc_auc_score(test[species], shipped_factor(model, test, grids, shut))})
         y = pd.DataFrame(years)
-        dead = dead_months(t, species, grids) if len(y) else []
+        dead = dead_months(t, species, grids, shut) if len(y) else []
         wins = int((y["learned"] > y["today"]).sum()) if len(y) else 0
         p = binomtest(wins, len(y), 0.5, alternative="greater").pvalue if len(y) else 1.0
         entry = {"species": species, "stage": STAGE[species], "stage_sightings": int(t[species].sum()),
                  "all_sightings": len(t), "years": len(y), "today": y["today"].mean() if len(y) else np.nan,
                  "learned": y["learned"].mean() if len(y) else np.nan, "wins": wins, "p": round(p, 4),
-                 "dead_months_open": " ".join(dead)}
+                 "dead_months_open": " ".join(dead), "shut": " ".join(d for months, _ in shut.values() for d in months)}
         entry["ships"] = bool(len(y) >= SHIP_MIN_YEARS and p < SHIP_P and entry["learned"] > entry["today"] and not dead)
         results.append(entry)
         print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in entry.items()}, flush=True)
@@ -366,8 +419,7 @@ def evaluate(s: pd.DataFrame, only=None) -> pd.DataFrame:
 
 def outside_months(months) -> np.ndarray:
     """Per learned-season week: more than a month from every one of these months (round the year)."""
-    week = (pd.Timestamp("2026-01-01") + pd.to_timedelta(np.asarray(sn.PHENOLOGY_WEEK_DOY) - 1, unit="D")).month
-    return np.array([min(min(abs(m - x), 12 - abs(m - x)) for x in months) > 1 for m in week])
+    return np.array([min(min(abs(m - x), 12 - abs(m - x)) for x in months) > 1 for m in WEEK_MONTH])
 
 
 def shipping(result: pd.DataFrame) -> dict:
@@ -376,11 +428,11 @@ def shipping(result: pd.DataFrame) -> dict:
     elderflower opens early at 44-48 N in US West in May and stays on its months there, not in Europe."""
     won = result[(result["years"] >= SHIP_MIN_YEARS) & (result["p"] < SHIP_P) & (result["learned"] > result["today"])]
     out = {}
-    for continent, regions in (("EU", ("NE", "SE")), ("US", ("USE", "USW"))):
+    for continent, regions in CONTINENTS.items():
         out[continent] = sorted(
             r.species for r in won.itertuples()
             if r.species not in HELD_BACK and (r.species, continent) not in HELD_BACK_IN
-            and not any(d.split("-")[0] in regions for d in str(r.dead_months_open if isinstance(r.dead_months_open, str) else "").split()))
+            and not any(d.split("-")[0] in regions for d in names(r.dead_months_open)))
     return out
 
 
@@ -402,21 +454,26 @@ def export(s: pd.DataFrame, result: pd.DataFrame) -> None:
             "shipped_if": f"ranks the species' stage sightings above all plant sightings better than today's season "
                           f"factor in more held-out years than chance (sign test p < {SHIP_P}, at least {SHIP_MIN_YEARS} years)",
             "continents": {}}
+    band_months = dict(zip(result["species"], result.get("shut", [None] * len(result))))
     for continent, region in (("EU", "NE"), ("US", "USE")):
-        here = [sp for sp in ships[continent]
-                if any(params[r].get(sp) for r in (("NE", "SE") if continent == "EU" else ("USE", "USW")))]
+        regions = CONTINENTS[continent]
+        here = [sp for sp in ships[continent] if any(params[r].get(sp) for r in regions)]
         grid = era5_normals.load(region)
         la, lo = np.meshgrid(grid["lat"], grid["lon"], indexing="ij")
         lats, lons = la.ravel(), lo.ravel()
         mapped = np.isfinite(calendar_rows(lats, lons, np.ones(len(lats)), grid)["norm_tmean_year"].to_numpy())
         weeks = len(sn.PHENOLOGY_WEEK_DOY)
         ratio = np.full((len(here), weeks, len(lats)), 255, np.uint8)
-        regions = ("NE", "SE") if continent == "EU" else ("USE", "USW")
         for k, sp in enumerate(here):
             ratio[k][:, mapped] = np.rint(week_ratio(models[sp], lats[mapped], lons[mapped], grid).T * 254).astype(np.uint8)
             if sp in MONTHS_GUARD:
                 shut = outside_months({m for r in regions for m in params[r].get(sp, {}).get("season_months", [])})
                 ratio[k][np.ix_(shut, mapped)] = 0
+            if (sp, continent) in COLD_SHUT:
+                months = [d for d in names(band_months[sp]) if d.split("-")[0] in regions]
+                block = ratio[k][:, mapped]
+                block[shut_weeks(lats[mapped], lons[mapped], grid, months, COLD_SHUT[sp, continent])] = 0
+                ratio[k][:, mapped] = block
         buffer = io.BytesIO()
         np.savez_compressed(buffer, lat=grid["lat"], lon=grid["lon"], species=np.array(here),
                             ratio=ratio.reshape(len(here), weeks, len(grid["lat"]), len(grid["lon"])))
