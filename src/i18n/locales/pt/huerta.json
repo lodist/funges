@@ -449,9 +449,9 @@
     "apart": "A {{value}} cm",
     "apartRows": "A {{value}} cm, fileiras a {{rows}} cm",
     "sun": {
-      "6": "Sol pleno: 6 horas por dia ou mais",
+      "3": "Aceita sombra leve: 3 horas de sol ou mais",
       "4": "Aceita meia-sombra: 4 horas de sol ou mais",
-      "3": "Aceita sombra leve: 3 horas de sol ou mais"
+      "6": "Sol pleno: 6 horas por dia ou mais"
     },
     "ready": {
       "weeks_one": "Em cerca de {{count}} semana",
@@ -2006,7 +2006,7 @@
     }
   },
   "map": {
-    "title": "Mapa de plantio: o que semear e plantar perto de você esta semana",
+    "title": "Mapa da horta: o que semear e plantar perto de você esta semana",
     "description": "Onde cada cultura vai para a terra esta semana, geadas nos próximos três dias, temperatura do solo e rega, lugar a lugar.",
     "crop": "Cultura",
     "layer": "Camada do mapa",
@@ -2490,7 +2490,23 @@
     "working": "Entrando…",
     "doneElsewhere": "Você entrou. Volte para o app Funges.",
     "failed": "Não foi possível entrar.",
-    "retry": "Tentar de novo"
+    "retry": "Tentar de novo",
+    "planner": {
+      "intro": "Você desenha seus canteiros e a Huerta diz o que plantar em cada um, quando semear e do que ele precisa a cada semana. Ela segue o tempo onde fica a sua horta, não a data no pacote de sementes.",
+      "points": [
+        "Desenhe seus canteiros e diga o que cresce neles, ou deixe a Huerta sugerir um plano.",
+        "Cada tarefa ganha uma data para a sua horta: semear, plantar, regar, proteger da geada e colher.",
+        "Suas culturas mudam de canteiro a cada ano, para o solo continuar saudável."
+      ]
+    },
+    "map": {
+      "intro": "O mapa mostra o que dá para fazer na horta esta semana, lugar por lugar. Escolha uma cultura e veja onde ela pode ir para a terra agora, onde vem geada e onde o solo está seco.",
+      "points": [
+        "Onde semear ou plantar cada cultura esta semana.",
+        "Onde pode gear nos próximos três dias.",
+        "Qual a temperatura do solo e quanto regar."
+      ]
+    }
   },
   "account": {
     "title": "Conta Huerta",

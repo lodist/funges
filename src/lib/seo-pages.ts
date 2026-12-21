@@ -273,17 +273,17 @@ export const APP_PAGES: AppPage[] = [
     description: 'huerta:description',
     noindex: true,
   },
+  // Behind sign-in too, but their sign-in screen says what they do under
+  // this title (HuertaSignIn), for searches like "garden planner".
   {
     path: '/huerta/map/',
     title: 'huerta:map.title',
     description: 'huerta:map.description',
-    noindex: true,
   },
   {
     path: '/huerta/garden-planner/',
     title: 'huerta:planner.seoTitle',
     description: 'huerta:planner.description',
-    noindex: true,
   },
   {
     path: '/huerta/instructions/',

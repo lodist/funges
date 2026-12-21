@@ -2,9 +2,31 @@ import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { ScopeHeader } from '@/components/ScopeHeader';
+import SEO from '@/components/SEO';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { startSignIn } from '@/lib/huerta-session';
+import { alternates, localizedPath, pathLanguage } from '@/lib/seo-pages';
+
+const base = import.meta.env.BASE_URL;
+
+/** The pages search engines find behind the gate: each says what it does
+ *  under its own title, the same head the build writes for it. */
+const PUBLIC = {
+  planner: {
+    path: '/huerta/garden-planner/',
+    title: 'planner.seoTitle',
+    description: 'planner.description',
+    photo: 'plan',
+  },
+  map: {
+    path: '/huerta/map/',
+    title: 'map.title',
+    description: 'map.description',
+    photo: 'care',
+  },
+} as const;
+export type PublicHuertaPage = keyof typeof PUBLIC;
 
 /** Google's "G", as its sign-in button guidelines ask for. */
 export function GoogleMark() {
@@ -30,9 +52,11 @@ export function GoogleMark() {
   );
 }
 
-/** Huerta before signing in: what it does, and the way in. */
-export function HuertaSignIn() {
+/** Huerta before signing in: what it does, and the way in. The planner and
+ *  the map say what they do, so that a search for a garden planner finds it. */
+export function HuertaSignIn({ page }: { page?: PublicHuertaPage }) {
   const { t } = useTranslation('huerta');
+  const about = page && PUBLIC[page];
   const [going, setGoing] = useState(false);
   const signIn = () => {
     setGoing(true);
@@ -40,13 +64,27 @@ export function HuertaSignIn() {
   };
   return (
     <div className='container mx-auto max-w-7xl px-4 py-8'>
+      {about ? (
+        <SEO
+          title={t(about.title)}
+          description={t(about.description)}
+          canonicalUrl={localizedPath(
+            about.path,
+            pathLanguage(window.location.pathname) ?? 'en'
+          )}
+          alternates={alternates(about.path, window.location.origin)}
+        />
+      ) : null}
       <header className='mb-8 flex flex-col gap-4'>
         <Badge variant='secondary' className='w-fit'>
           {t('early')}
         </Badge>
-        <ScopeHeader title={t('signin.title')} action={null} />
+        <ScopeHeader
+          title={t(about ? about.title : 'signin.title')}
+          action={null}
+        />
         <p className='max-w-2xl text-lg text-muted-foreground'>
-          {t('signin.pitch')}
+          {t(page ? `signin.${page}.intro` : 'signin.pitch')}
         </p>
       </header>
       <Button
@@ -68,6 +106,25 @@ export function HuertaSignIn() {
           {t('signin.privacy')}
         </Link>
       </p>
+      {page ? (
+        <ul className='mt-8 flex max-w-2xl list-disc flex-col gap-2 pl-5'>
+          {(
+            t(`signin.${page}.points`, { returnObjects: true }) as string[]
+          ).map(point => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      ) : null}
+      {about ? (
+        <img
+          className='mt-8 w-full max-w-2xl rounded-lg'
+          src={`${base}landing/huerta-step-${about.photo}.webp`}
+          alt=''
+          loading='lazy'
+          width='768'
+          height='576'
+        />
+      ) : null}
     </div>
   );
 }
