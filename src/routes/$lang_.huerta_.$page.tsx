@@ -7,7 +7,7 @@ import { huertaPageOf } from '@/lib/seo-pages';
 
 // Huerta's pages in another language, in its words (/de/huerta/karte,
 // /fr/huerta/carte): the path sets the language. The calendar is public, the
-// rest behind sign-in. Each page loads on its own, as under its English route.
+// rest behind sign-in, the planner and the map saying what they do there. Each page loads on its own, as under its English route.
 const PAGES = {
   crops: lazy(() => import('@/pages/HuertaPage')),
   map: lazy(() => import('@/pages/HuertaMapPage')),
@@ -31,7 +31,7 @@ export const Route = createFileRoute('/$lang_/huerta_/$page')({
         {page === 'calendar' ? (
           <Page />
         ) : (
-          <HuertaGate key={page}>
+          <HuertaGate key={page} page={page === 'crops' ? undefined : page}>
             <Page />
           </HuertaGate>
         )}

@@ -449,9 +449,9 @@
     "apart": "Tous les {{value}} cm",
     "apartRows": "Tous les {{value}} cm, rangs à {{rows}} cm",
     "sun": {
-      "6": "Plein soleil : 6 heures par jour ou plus",
+      "3": "Supporte l'ombre légère : 3 heures de soleil ou plus",
       "4": "Supporte la mi-ombre : 4 heures de soleil ou plus",
-      "3": "Supporte l'ombre légère : 3 heures de soleil ou plus"
+      "6": "Plein soleil : 6 heures par jour ou plus"
     },
     "ready": {
       "weeks_one": "Dans {{count}} semaine environ",
@@ -2490,7 +2490,23 @@
     "working": "Connexion en cours…",
     "doneElsewhere": "Vous êtes connecté. Revenez à l'application Funges.",
     "failed": "La connexion n'a pas abouti.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "planner": {
+      "intro": "Vous dessinez vos planches, et Huerta vous dit quoi cultiver dans chacune, quand semer et ce qu'il faut faire chaque semaine. Il se fie à la météo de votre jardin, pas à la date sur le sachet de graines.",
+      "points": [
+        "Dessinez vos planches et indiquez ce qui y pousse, ou laissez Huerta vous proposer un plan.",
+        "Chaque tâche a sa date pour votre jardin : semer, planter, arroser, protéger du gel et récolter.",
+        "Vos légumes changent de planche chaque année, pour garder une terre en bonne santé."
+      ]
+    },
+    "map": {
+      "intro": "La carte montre ce que le jardin permet cette semaine, lieu par lieu. Choisissez un légume et voyez où il peut aller en terre, où le gel arrive et où la terre est sèche.",
+      "points": [
+        "Où semer ou planter chaque légume cette semaine.",
+        "Où le gel est probable dans les trois prochains jours.",
+        "La température du sol et combien arroser."
+      ]
+    }
   },
   "account": {
     "title": "Compte Huerta",

@@ -449,9 +449,9 @@
     "apart": "A {{value}} cm",
     "apartRows": "A {{value}} cm, file a {{rows}} cm",
     "sun": {
-      "6": "Pieno sole: 6 ore al giorno o più",
+      "3": "Tollera l'ombra leggera: 3 ore di sole o più",
       "4": "Tollera la mezz'ombra: 4 ore di sole o più",
-      "3": "Tollera l'ombra leggera: 3 ore di sole o più"
+      "6": "Pieno sole: 6 ore al giorno o più"
     },
     "ready": {
       "weeks_one": "In circa {{count}} settimana",
@@ -2490,7 +2490,23 @@
     "working": "Accesso in corso…",
     "doneElsewhere": "Hai effettuato l'accesso. Torna all'app Funges.",
     "failed": "L'accesso non è riuscito.",
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "planner": {
+      "intro": "Disegni le tue aiuole e Huerta ti dice cosa coltivare in ognuna, quando seminarlo e di cosa ha bisogno ogni settimana. Segue il meteo di dove si trova il tuo orto, non la data sulla bustina dei semi.",
+      "points": [
+        "Disegna le tue aiuole e scrivi cosa ci cresce, oppure lascia che Huerta ti proponga un piano.",
+        "Ogni lavoro ha la sua data per il tuo orto: semina, trapianto, irrigazione, protezione dal gelo e raccolto.",
+        "Ogni anno le colture cambiano aiuola, così la terra resta sana."
+      ]
+    },
+    "map": {
+      "intro": "La mappa mostra cosa si può fare nell'orto questa settimana, luogo per luogo. Scegli una coltura e vedi dove si può mettere a dimora adesso, dove arriva il gelo e dove la terra è asciutta.",
+      "points": [
+        "Dove seminare o piantare ogni coltura questa settimana.",
+        "Dove è probabile il gelo nei prossimi tre giorni.",
+        "Quanto è calda la terra e quanta acqua dare."
+      ]
+    }
   },
   "account": {
     "title": "Account Huerta",

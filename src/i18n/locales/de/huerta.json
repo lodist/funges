@@ -449,9 +449,9 @@
     "apart": "{{value}} cm Abstand",
     "apartRows": "{{value}} cm Abstand, Reihen {{rows}} cm",
     "sun": {
-      "6": "Volle Sonne: 6 Stunden am Tag oder mehr",
+      "3": "Lichter Schatten geht: 3 Stunden Sonne oder mehr",
       "4": "Halbschatten geht: 4 Stunden Sonne oder mehr",
-      "3": "Lichter Schatten geht: 3 Stunden Sonne oder mehr"
+      "6": "Volle Sonne: 6 Stunden am Tag oder mehr"
     },
     "ready": {
       "weeks_one": "In etwa {{count}} Woche",
@@ -2490,7 +2490,23 @@
     "working": "Du wirst angemeldet…",
     "doneElsewhere": "Du bist angemeldet. Kehre zur Funges-App zurück.",
     "failed": "Die Anmeldung hat nicht geklappt.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "planner": {
+      "intro": "Du zeichnest deine Beete, und Huerta sagt dir, was in jedes Beet passt, wann du es säst und was es jede Woche braucht. Es richtet sich nach dem Wetter bei deinem Garten, nicht nach dem Datum auf der Samentüte.",
+      "points": [
+        "Zeichne deine Beete und trag ein, was darin wächst. Oder lass dir von Huerta einen Plan vorschlagen.",
+        "Jede Arbeit bekommt ein Datum für deinen Garten: säen, pflanzen, giessen, vor Frost schützen und ernten.",
+        "Deine Gemüse wandern jedes Jahr in ein anderes Beet. So bleibt der Boden gesund."
+      ]
+    },
+    "map": {
+      "intro": "Die Karte zeigt, was im Garten diese Woche geht, Ort für Ort. Wähl ein Gemüse und sieh, wo es jetzt in die Erde kann, wo Frost kommt und wo der Boden trocken ist.",
+      "points": [
+        "Wo du welches Gemüse diese Woche säen oder pflanzen kannst.",
+        "Wo in den nächsten drei Tagen Frost droht.",
+        "Wie warm der Boden ist und wie viel du giessen solltest."
+      ]
+    }
   },
   "account": {
     "title": "Huerta-Konto",

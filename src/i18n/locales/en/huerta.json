@@ -449,9 +449,9 @@
     "apart": "{{value}} cm apart",
     "apartRows": "{{value}} cm apart, rows {{rows}} cm apart",
     "sun": {
-      "6": "Full sun: 6 hours a day or more",
+      "3": "Light shade is fine: 3 hours of sun or more",
       "4": "Half a day of sun: 4 hours or more",
-      "3": "Light shade is fine: 3 hours of sun or more"
+      "6": "Full sun: 6 hours a day or more"
     },
     "ready": {
       "weeks_one": "In about {{count}} week",
@@ -2490,7 +2490,23 @@
     "working": "Signing you in…",
     "doneElsewhere": "You're signed in. Go back to the Funges app.",
     "failed": "Signing in didn't work.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "planner": {
+      "intro": "Draw your beds and Huerta tells you what to grow in each one, when to sow it and what it needs every week. It goes by the weather where your garden is, not by the date on the seed packet.",
+      "points": [
+        "Draw your beds and say what grows in them, or let Huerta suggest a plan.",
+        "Every job is dated for your garden: sowing, planting, watering, frost cover and harvest.",
+        "Your crops move to a new bed each year, so the soil stays healthy."
+      ]
+    },
+    "map": {
+      "intro": "The map shows what gardens can do this week, place by place. Pick a crop and see where it can go in now, where frost is coming and where the soil is dry.",
+      "points": [
+        "Where each crop can be sown or planted this week.",
+        "Where frost is likely in the next three days.",
+        "How warm the soil is and how much to water."
+      ]
+    }
   },
   "account": {
     "title": "Huerta account",

@@ -449,9 +449,9 @@
     "apart": "A {{value}} cm",
     "apartRows": "A {{value}} cm, filas a {{rows}} cm",
     "sun": {
-      "6": "Pleno sol: 6 horas al día o más",
+      "3": "Admite sombra ligera: 3 horas de sol o más",
       "4": "Admite media sombra: 4 horas de sol o más",
-      "3": "Admite sombra ligera: 3 horas de sol o más"
+      "6": "Pleno sol: 6 horas al día o más"
     },
     "ready": {
       "weeks_one": "En {{count}} semana aprox.",
@@ -2490,7 +2490,23 @@
     "working": "Iniciando sesión…",
     "doneElsewhere": "Ya has iniciado sesión. Vuelve a la app de Funges.",
     "failed": "No se ha podido iniciar sesión.",
-    "retry": "Intentar de nuevo"
+    "retry": "Intentar de nuevo",
+    "planner": {
+      "intro": "Dibujas tus bancales y Huerta te dice qué cultivar en cada uno, cuándo sembrarlo y qué necesita cada semana. Se guía por el tiempo que hace donde está tu huerto, no por la fecha del sobre de semillas.",
+      "points": [
+        "Dibuja tus bancales y apunta qué crece en ellos, o deja que Huerta te proponga un plan.",
+        "Cada tarea lleva su fecha para tu huerto: sembrar, plantar, regar, proteger de la helada y cosechar.",
+        "Tus cultivos cambian de bancal cada año, así la tierra se mantiene sana."
+      ]
+    },
+    "map": {
+      "intro": "El mapa muestra qué se puede hacer en el huerto esta semana, lugar a lugar. Elige un cultivo y mira dónde se puede sembrar ya, dónde viene helada y dónde la tierra está seca.",
+      "points": [
+        "Dónde sembrar o plantar cada cultivo esta semana.",
+        "Dónde puede helar en los próximos tres días.",
+        "Qué temperatura tiene la tierra y cuánto regar."
+      ]
+    }
   },
   "account": {
     "title": "Cuenta de Huerta",

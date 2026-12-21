@@ -2556,7 +2556,23 @@
     "working": "Logowanie…",
     "doneElsewhere": "Zalogowano. Wróć do aplikacji Funges.",
     "failed": "Logowanie się nie powiodło.",
-    "retry": "Spróbuj ponownie"
+    "retry": "Spróbuj ponownie",
+    "planner": {
+      "intro": "Rysujesz swoje grządki, a Huerta podpowiada, co uprawiać na każdej, kiedy siać i czego potrzebuje w każdym tygodniu. Kieruje się pogodą tam, gdzie jest twój ogród, a nie datą na torebce nasion.",
+      "points": [
+        "Narysuj swoje grządki i wpisz, co na nich rośnie, albo poproś Huertę o gotowy plan.",
+        "Każda praca dostaje datę dla twojego ogrodu: siew, sadzenie, podlewanie, okrywanie przed mrozem i zbiór.",
+        "Co roku warzywa przechodzą na inną grządkę, więc gleba pozostaje zdrowa."
+      ]
+    },
+    "map": {
+      "intro": "Mapa pokazuje, co można zrobić w ogrodzie w tym tygodniu, miejsce po miejscu. Wybierz roślinę i zobacz, gdzie można ją teraz posiać lub posadzić, gdzie nadchodzi mróz i gdzie ziemia jest sucha.",
+      "points": [
+        "Gdzie w tym tygodniu siać lub sadzić każdą roślinę.",
+        "Gdzie w ciągu trzech dni może być przymrozek.",
+        "Jak ciepła jest gleba i ile podlewać."
+      ]
+    }
   },
   "account": {
     "title": "Konto Huerta",

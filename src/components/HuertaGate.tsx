@@ -1,5 +1,5 @@
 import { Fragment, useEffect, type ReactNode } from 'react';
-import { HuertaSignIn } from '@/components/HuertaSignIn';
+import { HuertaSignIn, type PublicHuertaPage } from '@/components/HuertaSignIn';
 import {
   chooseGarden,
   gardens,
@@ -14,7 +14,14 @@ import { pickUpHandoff, useSession } from '@/lib/huerta-session';
  * screen until then. Signed in, the gardens sync on open and when back
  * online, and the page starts afresh when another garden is chosen.
  */
-export function HuertaGate({ children }: { children: ReactNode }) {
+export function HuertaGate({
+  children,
+  page,
+}: {
+  children: ReactNode;
+  /** A page search engines may find: its sign-in screen says what it does. */
+  page?: PublicHuertaPage;
+}) {
   const signedIn = Boolean(useSession());
   const garden = useCurrentGardenId();
 
@@ -41,6 +48,6 @@ export function HuertaGate({ children }: { children: ReactNode }) {
 
   // Builds without the Worker (tests, local without it) show the sample.
   if (!huertaApiConfigured) return <>{children}</>;
-  if (!signedIn) return <HuertaSignIn />;
+  if (!signedIn) return <HuertaSignIn page={page} />;
   return <Fragment key={garden}>{children}</Fragment>;
 }
