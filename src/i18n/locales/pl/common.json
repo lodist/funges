@@ -381,7 +381,8 @@
     "tabs": {
       "label": "Raporty danych",
       "conditions": "Warunki",
-      "seasons": "Atlas sezonów"
+      "seasons": "Atlas sezonów",
+      "lifetime": "Od twoich narodzin"
     },
     "atlas": {
       "subtitle": "Jak przebiega sezon każdego grzyba, miejsce po miejscu.",

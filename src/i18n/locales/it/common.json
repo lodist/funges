@@ -373,7 +373,8 @@
     "tabs": {
       "label": "Report dei dati",
       "conditions": "Condizioni",
-      "seasons": "Atlante delle stagioni"
+      "seasons": "Atlante delle stagioni",
+      "lifetime": "Dalla tua nascita"
     },
     "atlas": {
       "subtitle": "Come si svolge la stagione di ogni fungo, luogo per luogo.",

@@ -1,0 +1,131 @@
+{
+  "seoTitle": "Dalla tua nascita: come si è spostata la primavera nel luogo della tua infanzia",
+  "seoDescription": "Scegli il luogo in cui hai passato l'infanzia e il tuo anno di nascita: quanto tardi è arrivata quella primavera, com'è andata l'annata dei funghi e come si è spostata la primavera da allora.",
+  "subtitle": "La primavera del tuo anno di nascita, confrontata con quelle vicine, e come si è spostata da allora.",
+  "eyebrow": "Dalla tua nascita",
+  "title": "Come si è spostata la primavera dalla tua nascita?",
+  "intro": "Per gli anni di nascita dal {{from}} al {{to}}, in Europa e negli Stati Uniti.",
+  "form": {
+    "town": "Dove hai passato l'infanzia",
+    "townPlaceholder": "Città o paese",
+    "year": "Anno di nascita",
+    "submit": "Mostra la mia primavera",
+    "pickTown": "Scegli il tuo luogo dalla lista.",
+    "yearRange": "Scegli un anno dal {{from}} al {{to}}.",
+    "searchFailed": "L'elenco dei luoghi non si è caricato. Riprova tra un momento.",
+    "noTown": "Nessun luogo con questo nome."
+  },
+  "notCovered": "Non abbiamo questo luogo. Abbiamo quasi tutte le città e i paesi d'Europa e degli Stati Uniti.",
+  "failed": "I dati non si sono caricati. Riprova tra un momento.",
+  "verdict": {
+    "late": "La primavera del tuo anno di nascita è arrivata tardi.",
+    "fewLate": "La primavera del tuo anno di nascita è arrivata con qualche giorno di ritardo.",
+    "onTime": "La primavera del tuo anno di nascita è arrivata puntuale.",
+    "fewEarly": "La primavera del tuo anno di nascita è arrivata con qualche giorno di anticipo.",
+    "early": "La primavera del tuo anno di nascita è arrivata presto.",
+    "mixed": "La primavera del tuo anno di nascita è stata un po' in anticipo e un po' in ritardo."
+  },
+  "events": {
+    "hazel": "Nocciolo in fiore",
+    "cherry": "Ciliegio in fiore",
+    "chestnut": "Foglie dell'ippocastano",
+    "elder": "Sambuco in fiore",
+    "lilacLeaf": "Foglie del lillà",
+    "lilac": "Lillà in fiore",
+    "honeysuckle": "Caprifoglio in fiore",
+    "frost": "Ultima gelata"
+  },
+  "photos": {
+    "hazel": "Amenti di nocciolo in fiore su un ramo spoglio",
+    "cherry": "Fiori di ciliegio su un ramo",
+    "chestnut": "Gemme di ippocastano che si aprono in foglie",
+    "elder": "Fiori di sambuco",
+    "lilacLeaf": "Gemme di lillà che si aprono in foglie",
+    "lilac": "Lillà in fiore",
+    "honeysuckle": "Caprifoglio in fiore",
+    "frost": "Fiori bianchi di ciliegio orlati di brina"
+  },
+  "hero": {
+    "late_one": "Giorno di ritardo",
+    "late_other": "Giorni di ritardo",
+    "early_one": "Giorno di anticipo",
+    "early_other": "Giorni di anticipo",
+    "onTime": "Puntuale",
+    "usual": "di solito",
+    "weeks_one": "{{count}} sett.",
+    "weeks_other": "{{count}} sett.",
+    "later_one": "Più tardi che in {{beyond}} delle {{count}} primavere vicine.",
+    "later_other": "Più tardi che in {{beyond}} delle {{count}} primavere vicine.",
+    "earlier_one": "Più presto che in {{beyond}} delle {{count}} primavere vicine.",
+    "earlier_other": "Più presto che in {{beyond}} delle {{count}} primavere vicine.",
+    "usualCaption": "Più o meno come nelle primavere vicine."
+  },
+  "row": {
+    "late_one": "{{count}} giorno di ritardo",
+    "late_other": "{{count}} giorni di ritardo",
+    "early_one": "{{count}} giorno di anticipo",
+    "early_other": "{{count}} giorni di anticipo",
+    "onTime": "puntuale"
+  },
+  "spring": {
+    "title": "La primavera del {{year}}",
+    "lead": "Ognuno confrontato con il suo giorno abituale nelle primavere dal {{from}} al {{to}}.",
+    "earlier": "prima",
+    "usual": "di solito",
+    "later": "dopo"
+  },
+  "mushrooms": {
+    "title": "Il tempo per i funghi nel {{year}}",
+    "good": "Una buona annata per i funghi.",
+    "poor": "Una cattiva annata per i funghi.",
+    "mixed": "Un'annata per i funghi altalenante.",
+    "ordinary": "Un'annata per i funghi normale.",
+    "lead": "Ogni barra è un anno nei dintorni di {{town}}, dal {{from}} al {{to}}: sopra la linea uno migliore del solito, sotto uno peggiore.",
+    "best1": "il migliore in {{years}} anni",
+    "bestN": "il {{rank}} migliore in {{years}} anni",
+    "worst1": "il peggiore in {{years}} anni",
+    "worstN": "il {{rank}} peggiore in {{years}} anni",
+    "ordinaryYear": "un anno normale"
+  },
+  "since": {
+    "titleEarlier": "Da allora, la primavera arriva prima",
+    "titleLater": "Da allora, la primavera arriva dopo",
+    "titleSame": "Da allora, la primavera si è spostata appena",
+    "records_one": "Nei dintorni di {{town}}, dagli anni Cinquanta c'è chi annota ogni anno quando le piante fioriscono e mettono le foglie. Ecco cosa hanno visto {{count}} di loro nelle primavere attorno alla tua nascita ({{then}}) e nelle ultime dieci che abbiamo ({{now}}).",
+    "records_other": "Nei dintorni di {{town}}, dagli anni Cinquanta c'è chi annota ogni anno quando le piante fioriscono e mettono le foglie. Ecco cosa hanno visto {{count}} di loro nelle primavere attorno alla tua nascita ({{then}}) e nelle ultime dieci che abbiamo ({{now}}).",
+    "weather": "Calcolato dal tempo delle primavere attorno alla tua nascita ({{then}}) e delle ultime dieci che abbiamo ({{now}}).",
+    "earlierBy_one": "{{count}} giorno prima",
+    "earlierBy_other": "{{count}} giorni prima",
+    "laterBy_one": "{{count}} giorno dopo",
+    "laterBy_other": "{{count}} giorni dopo",
+    "aboutEarlier_one": "circa {{count}} giorno prima",
+    "aboutEarlier_other": "circa {{count}} giorni prima",
+    "aboutLater_one": "circa {{count}} giorno dopo",
+    "aboutLater_other": "circa {{count}} giorni dopo",
+    "monthEarlier": "un mese prima",
+    "monthLater": "un mese dopo",
+    "noChange": "più o meno uguale"
+  },
+  "frost": {
+    "contrast": "I fiori arrivano prima. Il gelo no.",
+    "later": "L'ultima gelata ora arriva più tardi.",
+    "earlier": "L'ultima gelata ora arriva prima.",
+    "same": "L'ultima gelata si è spostata appena.",
+    "textLater_one": "Nei dintorni di {{town}} l'ultima gelata di primavera ora arriva {{count}} giorno più tardi che nel {{then}} ({{stations}} stazioni meteo entro 100 km).",
+    "textLater_other": "Nei dintorni di {{town}} l'ultima gelata di primavera ora arriva {{count}} giorni più tardi che nel {{then}} ({{stations}} stazioni meteo entro 100 km).",
+    "textEarlier_one": "Nei dintorni di {{town}} l'ultima gelata di primavera ora arriva {{count}} giorno prima che nel {{then}} ({{stations}} stazioni meteo entro 100 km).",
+    "textEarlier_other": "Nei dintorni di {{town}} l'ultima gelata di primavera ora arriva {{count}} giorni prima che nel {{then}} ({{stations}} stazioni meteo entro 100 km).",
+    "textSame": "Nei dintorni di {{town}} l'ultima gelata di primavera arriva più o meno come nel {{then}} ({{stations}} stazioni meteo entro 100 km)."
+  },
+  "sources": {
+    "title": "Da dove viene",
+    "spring": "La primavera del {{year}} è calcolata dal tempo di quell'anno e confrontata con le primavere dal {{from}} al {{to}}.",
+    "mushrooms": "Il tempo per i funghi è la previsione di Funges, applicata al tempo di ciascuno di quegli anni.",
+    "lilacs": "I lillà e il caprifoglio seguono il tempo come li registra la USA National Phenology Network dal 1956.",
+    "records": "Da allora: ciò che hanno annotato gli osservatori dei servizi meteorologici tedesco e svizzero, e le stazioni meteo vicine.",
+    "weather": "Da allora: calcolato allo stesso modo, dal tempo del {{then}} e del {{now}}.",
+    "stations": "L'ultima gelata da allora: le stazioni meteo vicine.",
+    "era5": "Contiene informazioni modificate del Copernicus Climate Change Service (ERA5).",
+    "credits": "Dati su piante e stazioni: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSvizzera, NOAA GHCN."
+  }
+}

@@ -368,7 +368,8 @@
     "tabs": {
       "label": "Relatórios de dados",
       "conditions": "Condições",
-      "seasons": "Atlas de temporadas"
+      "seasons": "Atlas de temporadas",
+      "lifetime": "Desde que você nasceu"
     },
     "atlas": {
       "subtitle": "Como se desenrola a temporada de cada cogumelo, lugar por lugar.",

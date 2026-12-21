@@ -368,7 +368,8 @@
     "tabs": {
       "label": "Datenberichte",
       "conditions": "Bedingungen",
-      "seasons": "Saisonatlas"
+      "seasons": "Saisonatlas",
+      "lifetime": "Seit deiner Geburt"
     },
     "atlas": {
       "subtitle": "Wie die Saison jedes Pilzes verläuft, Ort für Ort.",
