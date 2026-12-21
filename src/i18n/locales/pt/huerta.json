@@ -2006,7 +2006,7 @@
     }
   },
   "map": {
-    "title": "Mapa de plantio: o que semear e plantar perto de você esta semana",
+    "title": "Mapa da horta: o que semear e plantar perto de você esta semana",
     "description": "Onde cada cultura vai para a terra esta semana, geadas nos próximos três dias, temperatura do solo e rega, lugar a lugar.",
     "crop": "Cultura",
     "layer": "Camada do mapa",

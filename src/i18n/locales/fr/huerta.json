@@ -2006,7 +2006,7 @@
     }
   },
   "map": {
-    "title": "Carte des semis : quoi semer et planter près de chez vous cette semaine",
+    "title": "Carte du potager : quoi semer et planter près de chez vous cette semaine",
     "description": "Où chaque culture se met en terre cette semaine, les gelées des trois prochains jours, la température du sol et l'arrosage, lieu par lieu.",
     "crop": "Culture",
     "layer": "Couche de la carte",

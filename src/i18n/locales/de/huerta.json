@@ -2006,7 +2006,7 @@
     }
   },
   "map": {
-    "title": "Pflanzkarte: was diese Woche in deiner Nähe in die Erde kommt",
+    "title": "Gartenkarte: was diese Woche in deiner Nähe in die Erde kommt",
     "description": "Wo jede Kultur diese Woche in die Erde kommt, Frost in den nächsten drei Tagen, Bodentemperatur und Giessen, Ort für Ort.",
     "crop": "Kultur",
     "layer": "Kartenebene",

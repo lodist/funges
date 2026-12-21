@@ -2006,7 +2006,7 @@
     }
   },
   "map": {
-    "title": "Mappa delle semine: cosa seminare e piantare vicino a te questa settimana",
+    "title": "Mappa dell'orto: cosa seminare e piantare vicino a te questa settimana",
     "description": "Dove va ogni coltura questa settimana, gelate nei prossimi tre giorni, temperatura del terreno e irrigazione, luogo per luogo.",
     "crop": "Coltura",
     "layer": "Livello della mappa",

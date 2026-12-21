@@ -2006,7 +2006,7 @@
     }
   },
   "map": {
-    "title": "Planting map: what to sow and plant near you this week",
+    "title": "Gardening map: what to sow and plant near you this week",
     "description": "Where each crop goes in this week, frost in the next three days, soil temperature and watering, place by place.",
     "crop": "Crop",
     "layer": "Map layer",

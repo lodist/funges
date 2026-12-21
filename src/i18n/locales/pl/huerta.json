@@ -2022,7 +2022,7 @@
     }
   },
   "map": {
-    "title": "Mapa siewu: co siać i sadzić w tym tygodniu w twojej okolicy",
+    "title": "Mapa ogrodu: co siać i sadzić w tym tygodniu w twojej okolicy",
     "description": "Gdzie w tym tygodniu można siać i sadzić każdą uprawę, przymrozki w ciągu najbliższych trzech dni, temperatura gleby i podlewanie – miejsce po miejscu.",
     "crop": "Uprawa",
     "layer": "Warstwa mapy",

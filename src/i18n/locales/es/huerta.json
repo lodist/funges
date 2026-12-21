@@ -2006,7 +2006,7 @@
     }
   },
   "map": {
-    "title": "Mapa de siembra: qué sembrar y plantar cerca de ti esta semana",
+    "title": "Mapa del huerto: qué sembrar y plantar cerca de ti esta semana",
     "description": "Dónde va cada cultivo esta semana, heladas en los próximos tres días, temperatura del suelo y riego, lugar a lugar.",
     "crop": "Cultivo",
     "layer": "Capa del mapa",
