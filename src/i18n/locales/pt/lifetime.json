@@ -1,0 +1,131 @@
+{
+  "seoTitle": "Desde que você nasceu: como a primavera mudou onde você cresceu",
+  "seoDescription": "Escolha a cidade onde você cresceu e o ano em que nasceu: quão tarde veio aquela primavera, como foi o ano dos cogumelos e como a primavera mudou desde então.",
+  "subtitle": "A primavera em que você nasceu, comparada com as de antes e de depois, e como ela mudou desde então.",
+  "eyebrow": "Desde que você nasceu",
+  "title": "Como a primavera mudou desde que você nasceu?",
+  "intro": "Para quem nasceu entre {{from}} e {{to}} e cresceu na Europa ou nos Estados Unidos.",
+  "form": {
+    "town": "Onde você cresceu",
+    "townPlaceholder": "Cidade",
+    "year": "Ano de nascimento",
+    "submit": "Ver minha primavera",
+    "pickTown": "Escolha sua cidade na lista.",
+    "yearRange": "Escolha um ano entre {{from}} e {{to}}.",
+    "searchFailed": "A lista de cidades não carregou. Tente de novo daqui a pouco.",
+    "noTown": "Nenhuma cidade com esse nome."
+  },
+  "notCovered": "Não temos esta cidade. Temos a maioria das cidades da Europa e dos Estados Unidos.",
+  "failed": "Os números não carregaram. Tente de novo daqui a pouco.",
+  "verdict": {
+    "late": "A primavera em que você nasceu chegou tarde.",
+    "fewLate": "A primavera em que você nasceu chegou alguns dias atrasada.",
+    "onTime": "A primavera em que você nasceu chegou na hora certa.",
+    "fewEarly": "A primavera em que você nasceu chegou alguns dias adiantada.",
+    "early": "A primavera em que você nasceu chegou cedo.",
+    "mixed": "A primavera em que você nasceu foi irregular."
+  },
+  "events": {
+    "hazel": "Aveleira em flor",
+    "cherry": "Cerejeira em flor",
+    "chestnut": "Folhas do castanheiro-da-índia",
+    "elder": "Sabugueiro em flor",
+    "lilacLeaf": "Folhas do lilás",
+    "lilac": "Lilás em flor",
+    "honeysuckle": "Madressilva em flor",
+    "frost": "Última geada"
+  },
+  "photos": {
+    "hazel": "Amentilhos de aveleira em flor num galho sem folhas",
+    "cherry": "Flores de cerejeira num galho",
+    "chestnut": "Brotos de castanheiro-da-índia se abrindo em folhas",
+    "elder": "Flores de sabugueiro",
+    "lilacLeaf": "Brotos de lilás se abrindo em folhas",
+    "lilac": "Lilás em flor",
+    "honeysuckle": "Madressilva em flor",
+    "frost": "Flores brancas de cerejeira com bordas de geada"
+  },
+  "hero": {
+    "late_one": "Dia mais tarde",
+    "late_other": "Dias mais tarde",
+    "early_one": "Dia mais cedo",
+    "early_other": "Dias mais cedo",
+    "onTime": "Na hora",
+    "usual": "o normal",
+    "weeks_one": "{{count}} sem.",
+    "weeks_other": "{{count}} sem.",
+    "later_one": "Mais tarde do que em {{beyond}} das {{count}} primaveras de antes e de depois.",
+    "later_other": "Mais tarde do que em {{beyond}} das {{count}} primaveras de antes e de depois.",
+    "earlier_one": "Mais cedo do que em {{beyond}} das {{count}} primaveras de antes e de depois.",
+    "earlier_other": "Mais cedo do que em {{beyond}} das {{count}} primaveras de antes e de depois.",
+    "usualCaption": "Mais ou menos como nas primaveras de antes e de depois."
+  },
+  "row": {
+    "late_one": "{{count}} dia mais tarde",
+    "late_other": "{{count}} dias mais tarde",
+    "early_one": "{{count}} dia mais cedo",
+    "early_other": "{{count}} dias mais cedo",
+    "onTime": "na hora"
+  },
+  "spring": {
+    "title": "A primavera de {{year}}",
+    "lead": "Cada um comparado com seu dia de costume nas primaveras de {{from}} a {{to}}.",
+    "earlier": "mais cedo",
+    "usual": "o normal",
+    "later": "mais tarde"
+  },
+  "mushrooms": {
+    "title": "O tempo para cogumelos em {{year}}",
+    "good": "Um bom ano de cogumelos.",
+    "poor": "Um ano fraco de cogumelos.",
+    "mixed": "Um ano de cogumelos irregular.",
+    "ordinary": "Um ano de cogumelos comum.",
+    "lead": "Cada barra é um ano nos arredores de {{town}}, de {{from}} a {{to}}: acima da linha, um melhor que o normal; abaixo, um pior.",
+    "best1": "o melhor em {{years}} anos",
+    "bestN": "o {{rank}} melhor em {{years}} anos",
+    "worst1": "o pior em {{years}} anos",
+    "worstN": "o {{rank}} pior em {{years}} anos",
+    "ordinaryYear": "um ano comum"
+  },
+  "since": {
+    "titleEarlier": "Desde então, a primavera chega mais cedo",
+    "titleLater": "Desde então, a primavera chega mais tarde",
+    "titleSame": "Desde então, a primavera quase não mudou",
+    "records_one": "Nos arredores de {{town}}, há pessoas que anotam todo ano, desde os anos 1950, quando as plantas florescem e soltam as folhas. Veja o que {{count}} delas viram nas primaveras em torno do seu nascimento ({{then}}) e nas dez últimas que temos ({{now}}).",
+    "records_other": "Nos arredores de {{town}}, há pessoas que anotam todo ano, desde os anos 1950, quando as plantas florescem e soltam as folhas. Veja o que {{count}} delas viram nas primaveras em torno do seu nascimento ({{then}}) e nas dez últimas que temos ({{now}}).",
+    "weather": "Calculado a partir do tempo das primaveras em torno do seu nascimento ({{then}}) e das dez últimas que temos ({{now}}).",
+    "earlierBy_one": "{{count}} dia mais cedo",
+    "earlierBy_other": "{{count}} dias mais cedo",
+    "laterBy_one": "{{count}} dia mais tarde",
+    "laterBy_other": "{{count}} dias mais tarde",
+    "aboutEarlier_one": "cerca de {{count}} dia mais cedo",
+    "aboutEarlier_other": "cerca de {{count}} dias mais cedo",
+    "aboutLater_one": "cerca de {{count}} dia mais tarde",
+    "aboutLater_other": "cerca de {{count}} dias mais tarde",
+    "monthEarlier": "um mês mais cedo",
+    "monthLater": "um mês mais tarde",
+    "noChange": "mais ou menos igual"
+  },
+  "frost": {
+    "contrast": "As flores chegam mais cedo. A geada, não.",
+    "later": "A última geada agora chega mais tarde.",
+    "earlier": "A última geada agora chega mais cedo.",
+    "same": "A última geada quase não mudou.",
+    "textLater_one": "Nos arredores de {{town}}, a última geada da primavera agora chega {{count}} dia mais tarde do que em {{then}} ({{stations}} estações meteorológicas num raio de 100 km).",
+    "textLater_other": "Nos arredores de {{town}}, a última geada da primavera agora chega {{count}} dias mais tarde do que em {{then}} ({{stations}} estações meteorológicas num raio de 100 km).",
+    "textEarlier_one": "Nos arredores de {{town}}, a última geada da primavera agora chega {{count}} dia mais cedo do que em {{then}} ({{stations}} estações meteorológicas num raio de 100 km).",
+    "textEarlier_other": "Nos arredores de {{town}}, a última geada da primavera agora chega {{count}} dias mais cedo do que em {{then}} ({{stations}} estações meteorológicas num raio de 100 km).",
+    "textSame": "Nos arredores de {{town}}, a última geada da primavera chega mais ou menos como em {{then}} ({{stations}} estações meteorológicas num raio de 100 km)."
+  },
+  "sources": {
+    "title": "De onde vem isto",
+    "spring": "A primavera de {{year}} é calculada a partir do tempo daquele ano e comparada com as primaveras de {{from}} a {{to}}.",
+    "mushrooms": "O tempo para cogumelos é a previsão do Funges, aplicada ao tempo de cada um desses anos.",
+    "lilacs": "Os lilases e a madressilva seguem o tempo como a USA National Phenology Network os registra desde 1956.",
+    "records": "Desde então: o que os observadores dos serviços meteorológicos alemão e suíço anotaram, e as estações meteorológicas próximas.",
+    "weather": "Desde então: calculado do mesmo jeito, a partir do tempo de {{then}} e de {{now}}.",
+    "stations": "A última geada desde então: as estações meteorológicas próximas.",
+    "era5": "Contém informações modificadas do Copernicus Climate Change Service (ERA5).",
+    "credits": "Dados de plantas e estações: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN."
+  }
+}

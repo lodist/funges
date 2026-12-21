@@ -1,0 +1,131 @@
+{
+  "seoTitle": "Seit deiner Geburt: wie sich der Frühling verschoben hat, wo du aufgewachsen bist",
+  "seoDescription": "Wähle den Ort, an dem du aufgewachsen bist, und dein Geburtsjahr: wie spät der Frühling damals kam, wie das Pilzjahr war und wie sich der Frühling seither verschoben hat.",
+  "subtitle": "Der Frühling deines Geburtsjahres, verglichen mit den Frühlingen davor und danach, und wie er sich seither verschoben hat.",
+  "eyebrow": "Seit deiner Geburt",
+  "title": "Wie hat sich der Frühling verschoben, seit du geboren bist?",
+  "intro": "Für alle, die zwischen {{from}} und {{to}} geboren und in Europa oder den USA aufgewachsen sind.",
+  "form": {
+    "town": "Wo du aufgewachsen bist",
+    "townPlaceholder": "Ort",
+    "year": "Geburtsjahr",
+    "submit": "Meinen Frühling zeigen",
+    "pickTown": "Wähle deinen Ort aus der Liste.",
+    "yearRange": "Wähle ein Jahr von {{from}} bis {{to}}.",
+    "searchFailed": "Die Ortsliste hat nicht geladen. Versuch es gleich nochmal.",
+    "noTown": "Kein Ort mit diesem Namen."
+  },
+  "notCovered": "Diesen Ort haben wir nicht. Wir haben die meisten Orte in Europa und den USA.",
+  "failed": "Die Zahlen haben nicht geladen. Versuch es gleich nochmal.",
+  "verdict": {
+    "late": "Der Frühling deines Geburtsjahres kam spät.",
+    "fewLate": "Der Frühling deines Geburtsjahres kam ein paar Tage später als sonst.",
+    "onTime": "Der Frühling deines Geburtsjahres kam pünktlich.",
+    "fewEarly": "Der Frühling deines Geburtsjahres kam ein paar Tage früher als sonst.",
+    "early": "Der Frühling deines Geburtsjahres kam früh.",
+    "mixed": "Der Frühling deines Geburtsjahres war mal früh, mal spät."
+  },
+  "events": {
+    "hazel": "Haselblüte",
+    "cherry": "Kirschblüte",
+    "chestnut": "Rosskastanie treibt aus",
+    "elder": "Holunderblüte",
+    "lilacLeaf": "Flieder treibt aus",
+    "lilac": "Fliederblüte",
+    "honeysuckle": "Geissblattblüte",
+    "frost": "Letzter Frost"
+  },
+  "photos": {
+    "hazel": "Blühende Haselkätzchen an einem kahlen Zweig",
+    "cherry": "Kirschblüten an einem Zweig",
+    "chestnut": "Knospen der Rosskastanie öffnen sich zu Blättern",
+    "elder": "Blühender Holunder",
+    "lilacLeaf": "Fliederknospen öffnen sich zu Blättern",
+    "lilac": "Blühender Flieder",
+    "honeysuckle": "Blühendes Geissblatt",
+    "frost": "Weisse Kirschblüten mit Raureif"
+  },
+  "hero": {
+    "late_one": "Tag später",
+    "late_other": "Tage später",
+    "early_one": "Tag früher",
+    "early_other": "Tage früher",
+    "onTime": "Pünktlich",
+    "usual": "üblich",
+    "weeks_one": "{{count}} Wo.",
+    "weeks_other": "{{count}} Wo.",
+    "later_one": "Später als in {{beyond}} von {{count}} Frühling davor und danach.",
+    "later_other": "Später als in {{beyond}} der {{count}} Frühlinge davor und danach.",
+    "earlier_one": "Früher als in {{beyond}} von {{count}} Frühling davor und danach.",
+    "earlier_other": "Früher als in {{beyond}} der {{count}} Frühlinge davor und danach.",
+    "usualCaption": "Etwa wie in den Frühlingen davor und danach."
+  },
+  "row": {
+    "late_one": "{{count}} Tag später",
+    "late_other": "{{count}} Tage später",
+    "early_one": "{{count}} Tag früher",
+    "early_other": "{{count}} Tage früher",
+    "onTime": "pünktlich"
+  },
+  "spring": {
+    "title": "Der Frühling {{year}}",
+    "lead": "Jedes verglichen mit seinem üblichen Tag in den Frühlingen von {{from}} bis {{to}}.",
+    "earlier": "früher",
+    "usual": "üblich",
+    "later": "später"
+  },
+  "mushrooms": {
+    "title": "Pilzwetter {{year}}",
+    "good": "Ein gutes Pilzjahr.",
+    "poor": "Ein schlechtes Pilzjahr.",
+    "mixed": "Ein gemischtes Pilzjahr.",
+    "ordinary": "Ein gewöhnliches Pilzjahr.",
+    "lead": "Jeder Balken ist ein Jahr rund um {{town}}, von {{from}} bis {{to}}: über der Linie ein besseres als üblich, darunter ein schlechteres.",
+    "best1": "das beste von {{years}} Jahren",
+    "bestN": "das {{rank}} beste von {{years}} Jahren",
+    "worst1": "das schlechteste von {{years}} Jahren",
+    "worstN": "das {{rank}} schlechteste von {{years}} Jahren",
+    "ordinaryYear": "ein gewöhnliches Jahr"
+  },
+  "since": {
+    "titleEarlier": "Seither kommt der Frühling früher",
+    "titleLater": "Seither kommt der Frühling später",
+    "titleSame": "Seither hat sich der Frühling kaum verschoben",
+    "records_one": "Rund um {{town}} schreiben Leute seit den 1950er-Jahren jedes Jahr auf, wann die Pflanzen blühen und austreiben. Das haben {{count}} von ihnen gesehen, in den Frühlingen rund um deine Geburt ({{then}}) und in den letzten zehn, die wir haben ({{now}}).",
+    "records_other": "Rund um {{town}} schreiben Leute seit den 1950er-Jahren jedes Jahr auf, wann die Pflanzen blühen und austreiben. Das haben {{count}} von ihnen gesehen, in den Frühlingen rund um deine Geburt ({{then}}) und in den letzten zehn, die wir haben ({{now}}).",
+    "weather": "Berechnet aus dem Wetter der Frühlinge rund um deine Geburt ({{then}}) und der letzten zehn, die wir haben ({{now}}).",
+    "earlierBy_one": "{{count}} Tag früher",
+    "earlierBy_other": "{{count}} Tage früher",
+    "laterBy_one": "{{count}} Tag später",
+    "laterBy_other": "{{count}} Tage später",
+    "aboutEarlier_one": "etwa {{count}} Tag früher",
+    "aboutEarlier_other": "etwa {{count}} Tage früher",
+    "aboutLater_one": "etwa {{count}} Tag später",
+    "aboutLater_other": "etwa {{count}} Tage später",
+    "monthEarlier": "einen Monat früher",
+    "monthLater": "einen Monat später",
+    "noChange": "etwa gleich"
+  },
+  "frost": {
+    "contrast": "Die Blüten kommen früher. Der Frost nicht.",
+    "later": "Der letzte Frost kommt heute später.",
+    "earlier": "Der letzte Frost kommt heute früher.",
+    "same": "Der letzte Frost hat sich kaum verschoben.",
+    "textLater_one": "Rund um {{town}} kommt der letzte Frühlingsfrost heute {{count}} Tag später als {{then}} ({{stations}} Wetterstationen im Umkreis von 100 km).",
+    "textLater_other": "Rund um {{town}} kommt der letzte Frühlingsfrost heute {{count}} Tage später als {{then}} ({{stations}} Wetterstationen im Umkreis von 100 km).",
+    "textEarlier_one": "Rund um {{town}} kommt der letzte Frühlingsfrost heute {{count}} Tag früher als {{then}} ({{stations}} Wetterstationen im Umkreis von 100 km).",
+    "textEarlier_other": "Rund um {{town}} kommt der letzte Frühlingsfrost heute {{count}} Tage früher als {{then}} ({{stations}} Wetterstationen im Umkreis von 100 km).",
+    "textSame": "Rund um {{town}} kommt der letzte Frühlingsfrost etwa wie {{then}} ({{stations}} Wetterstationen im Umkreis von 100 km)."
+  },
+  "sources": {
+    "title": "Woher das kommt",
+    "spring": "Der Frühling {{year}} ist aus dem Wetter jenes Jahres berechnet und mit den Frühlingen von {{from}} bis {{to}} verglichen.",
+    "mushrooms": "Das Pilzwetter ist die Funges-Prognose, gerechnet mit dem Wetter jedes dieser Jahre.",
+    "lilacs": "Flieder und Geissblatt folgen dem Wetter so, wie das USA National Phenology Network sie seit 1956 aufzeichnet.",
+    "records": "Seither: was Beobachterinnen und Beobachter des Deutschen Wetterdienstes und von MeteoSchweiz aufgeschrieben haben, und die Wetterstationen in der Nähe.",
+    "weather": "Seither: auf die gleiche Art berechnet, aus dem Wetter von {{then}} und von {{now}}.",
+    "stations": "Der letzte Frost seither: die Wetterstationen in der Nähe.",
+    "era5": "Enthält veränderte Informationen des Copernicus Climate Change Service (ERA5).",
+    "credits": "Pflanzen- und Stationsdaten: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSchweiz, NOAA GHCN."
+  }
+}

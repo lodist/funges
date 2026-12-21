@@ -1,0 +1,131 @@
+{
+  "seoTitle": "Depuis votre naissance : comment le printemps a bougé là où vous avez grandi",
+  "seoDescription": "Choisissez la ville où vous avez grandi et votre année de naissance : à quel point ce printemps est venu tard, comment s'est passée l'année des champignons et comment le printemps a bougé depuis.",
+  "subtitle": "Le printemps de votre naissance, comparé aux printemps d'avant et d'après, et comment il a bougé depuis.",
+  "eyebrow": "Depuis votre naissance",
+  "title": "Comment le printemps a-t-il bougé depuis votre naissance ?",
+  "intro": "Pour toute personne née entre {{from}} et {{to}} qui a grandi en Europe ou aux États-Unis.",
+  "form": {
+    "town": "Où vous avez grandi",
+    "townPlaceholder": "Ville",
+    "year": "Année de naissance",
+    "submit": "Voir mon printemps",
+    "pickTown": "Choisissez votre ville dans la liste.",
+    "yearRange": "Choisissez une année entre {{from}} et {{to}}.",
+    "searchFailed": "La liste des villes n'a pas chargé. Réessayez dans un instant.",
+    "noTown": "Aucune ville de ce nom."
+  },
+  "notCovered": "Nous n'avons pas cette ville. Nous avons la plupart des villes d'Europe et des États-Unis.",
+  "failed": "Les chiffres n'ont pas chargé. Réessayez dans un instant.",
+  "verdict": {
+    "late": "Le printemps de votre naissance est arrivé tard.",
+    "fewLate": "Le printemps de votre naissance est arrivé quelques jours en retard.",
+    "onTime": "Le printemps de votre naissance est arrivé à l'heure.",
+    "fewEarly": "Le printemps de votre naissance est arrivé quelques jours en avance.",
+    "early": "Le printemps de votre naissance est arrivé tôt.",
+    "mixed": "Le printemps de votre naissance a été tantôt précoce, tantôt tardif."
+  },
+  "events": {
+    "hazel": "Noisetier en fleur",
+    "cherry": "Cerisier en fleur",
+    "chestnut": "Feuilles du marronnier",
+    "elder": "Sureau en fleur",
+    "lilacLeaf": "Feuilles du lilas",
+    "lilac": "Lilas en fleur",
+    "honeysuckle": "Chèvrefeuille en fleur",
+    "frost": "Dernière gelée"
+  },
+  "photos": {
+    "hazel": "Chatons de noisetier en fleur sur un rameau nu",
+    "cherry": "Fleurs de cerisier sur une branche",
+    "chestnut": "Bourgeons de marronnier qui s'ouvrent en feuilles",
+    "elder": "Fleurs de sureau",
+    "lilacLeaf": "Bourgeons de lilas qui s'ouvrent en feuilles",
+    "lilac": "Lilas en fleur",
+    "honeysuckle": "Chèvrefeuille en fleur",
+    "frost": "Fleurs de cerisier blanches bordées de givre"
+  },
+  "hero": {
+    "late_one": "Jour de retard",
+    "late_other": "Jours de retard",
+    "early_one": "Jour d'avance",
+    "early_other": "Jours d'avance",
+    "onTime": "À l'heure",
+    "usual": "habituel",
+    "weeks_one": "{{count}} sem.",
+    "weeks_other": "{{count}} sem.",
+    "later_one": "Plus tard que dans {{beyond}} des {{count}} printemps d'avant et d'après.",
+    "later_other": "Plus tard que dans {{beyond}} des {{count}} printemps d'avant et d'après.",
+    "earlier_one": "Plus tôt que dans {{beyond}} des {{count}} printemps d'avant et d'après.",
+    "earlier_other": "Plus tôt que dans {{beyond}} des {{count}} printemps d'avant et d'après.",
+    "usualCaption": "À peu près comme les printemps d'avant et d'après."
+  },
+  "row": {
+    "late_one": "{{count}} jour de retard",
+    "late_other": "{{count}} jours de retard",
+    "early_one": "{{count}} jour d'avance",
+    "early_other": "{{count}} jours d'avance",
+    "onTime": "à l'heure"
+  },
+  "spring": {
+    "title": "Le printemps {{year}}",
+    "lead": "Chacun comparé à son jour habituel dans les printemps de {{from}} à {{to}}.",
+    "earlier": "plus tôt",
+    "usual": "habituel",
+    "later": "plus tard"
+  },
+  "mushrooms": {
+    "title": "La météo des champignons en {{year}}",
+    "good": "Une bonne année à champignons.",
+    "poor": "Une mauvaise année à champignons.",
+    "mixed": "Une année à champignons en dents de scie.",
+    "ordinary": "Une année à champignons ordinaire.",
+    "lead": "Chaque barre est une année autour de {{town}}, de {{from}} à {{to}} : au-dessus de la ligne, une meilleure que d'habitude, en dessous, une moins bonne.",
+    "best1": "meilleure année sur {{years}}",
+    "bestN": "{{rank}} meilleure année sur {{years}}",
+    "worst1": "pire année sur {{years}}",
+    "worstN": "{{rank}} pire année sur {{years}}",
+    "ordinaryYear": "une année ordinaire"
+  },
+  "since": {
+    "titleEarlier": "Depuis, le printemps arrive plus tôt",
+    "titleLater": "Depuis, le printemps arrive plus tard",
+    "titleSame": "Depuis, le printemps a à peine bougé",
+    "records_one": "Autour de {{town}}, des gens notent chaque année depuis les années 1950 quand les plantes fleurissent et prennent leurs feuilles. Voici ce que {{count}} d'entre eux ont vu dans les printemps autour de votre naissance ({{then}}) et dans les dix derniers que nous avons ({{now}}).",
+    "records_other": "Autour de {{town}}, des gens notent chaque année depuis les années 1950 quand les plantes fleurissent et prennent leurs feuilles. Voici ce que {{count}} d'entre eux ont vu dans les printemps autour de votre naissance ({{then}}) et dans les dix derniers que nous avons ({{now}}).",
+    "weather": "Calculé à partir de la météo des printemps autour de votre naissance ({{then}}) et des dix derniers que nous avons ({{now}}).",
+    "earlierBy_one": "{{count}} jour plus tôt",
+    "earlierBy_other": "{{count}} jours plus tôt",
+    "laterBy_one": "{{count}} jour plus tard",
+    "laterBy_other": "{{count}} jours plus tard",
+    "aboutEarlier_one": "environ {{count}} jour plus tôt",
+    "aboutEarlier_other": "environ {{count}} jours plus tôt",
+    "aboutLater_one": "environ {{count}} jour plus tard",
+    "aboutLater_other": "environ {{count}} jours plus tard",
+    "monthEarlier": "un mois plus tôt",
+    "monthLater": "un mois plus tard",
+    "noChange": "à peu près pareil"
+  },
+  "frost": {
+    "contrast": "Les fleurs arrivent plus tôt. Le gel, non.",
+    "later": "La dernière gelée arrive désormais plus tard.",
+    "earlier": "La dernière gelée arrive désormais plus tôt.",
+    "same": "La dernière gelée a à peine bougé.",
+    "textLater_one": "Autour de {{town}}, la dernière gelée de printemps arrive désormais {{count}} jour plus tard qu'en {{then}} ({{stations}} stations météo dans un rayon de 100 km).",
+    "textLater_other": "Autour de {{town}}, la dernière gelée de printemps arrive désormais {{count}} jours plus tard qu'en {{then}} ({{stations}} stations météo dans un rayon de 100 km).",
+    "textEarlier_one": "Autour de {{town}}, la dernière gelée de printemps arrive désormais {{count}} jour plus tôt qu'en {{then}} ({{stations}} stations météo dans un rayon de 100 km).",
+    "textEarlier_other": "Autour de {{town}}, la dernière gelée de printemps arrive désormais {{count}} jours plus tôt qu'en {{then}} ({{stations}} stations météo dans un rayon de 100 km).",
+    "textSame": "Autour de {{town}}, la dernière gelée de printemps arrive à peu près comme en {{then}} ({{stations}} stations météo dans un rayon de 100 km)."
+  },
+  "sources": {
+    "title": "D'où cela vient",
+    "spring": "Le printemps {{year}} est calculé à partir de la météo de cette année-là et comparé aux printemps de {{from}} à {{to}}.",
+    "mushrooms": "La météo des champignons est la prévision Funges, appliquée à la météo de chacune de ces années.",
+    "lilacs": "Les lilas et le chèvrefeuille suivent la météo comme l'USA National Phenology Network les relève depuis 1956.",
+    "records": "Depuis : ce qu'ont noté les observateurs des services météo allemand et suisse, et les stations météo proches.",
+    "weather": "Depuis : calculé de la même façon, à partir de la météo de {{then}} et de {{now}}.",
+    "stations": "La dernière gelée depuis : les stations météo proches.",
+    "era5": "Contient des informations modifiées du Copernicus Climate Change Service (ERA5).",
+    "credits": "Relevés des plantes et des stations : Deutscher Wetterdienst (DWD, CC BY 4.0), MétéoSuisse, NOAA GHCN."
+  }
+}

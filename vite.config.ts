@@ -64,6 +64,8 @@ export default defineConfig({
           '**/landing/spectacle-*.webp',
           // Hundreds of season maps; a visitor opens a few of them.
           '**/season-atlas/**',
+          // "Since you were born": a visitor sees two or three of its photos.
+          '**/lifetime/**',
           // Translations: a visitor needs one language, not six. Each file is
           // kept once loaded (runtimeCaching below, and src/lib/pwa.ts).
           '**/assets/locales/**',
