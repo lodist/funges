@@ -286,16 +286,16 @@ export function mushroomVerdict(row: MushroomRow): MushroomVerdict {
   return { kind: 'ordinary', years: n };
 }
 
-/** The year as a whole: good where only good years stood out, and so on. */
+/** The year as a whole: good where good years outnumber poor ones by two or more, and so on. */
 export function mushroomSummary(
   rows: readonly MushroomRow[]
 ): 'good' | 'poor' | 'mixed' | 'ordinary' {
   const kinds = rows.map(r => mushroomVerdict(r).kind);
   const good = kinds.filter(k => k === 'best').length;
   const poor = kinds.filter(k => k === 'worst').length;
-  if (good >= 2 && poor === 0) return 'good';
-  if (poor >= 2 && good === 0) return 'poor';
   if (good >= 2 && poor >= 2) return 'mixed';
+  if (good - poor >= 2) return 'good';
+  if (poor - good >= 2) return 'poor';
   return 'ordinary';
 }
 

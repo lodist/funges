@@ -18,12 +18,12 @@
   "notCovered": "Diesen Ort haben wir nicht. Wir haben die meisten Orte in Europa und den USA.",
   "failed": "Die Zahlen haben nicht geladen. Versuch es gleich nochmal.",
   "verdict": {
-    "late": "Der Frühling deines Geburtsjahres kam spät.",
-    "fewLate": "Der Frühling deines Geburtsjahres kam ein paar Tage später als sonst.",
-    "onTime": "Der Frühling deines Geburtsjahres kam pünktlich.",
-    "fewEarly": "Der Frühling deines Geburtsjahres kam ein paar Tage früher als sonst.",
-    "early": "Der Frühling deines Geburtsjahres kam früh.",
-    "mixed": "Der Frühling deines Geburtsjahres war mal früh, mal spät."
+    "late": "Der Frühling, in dem du geboren bist, kam spät.",
+    "fewLate": "Der Frühling, in dem du geboren bist, kam ein paar Tage später als sonst.",
+    "onTime": "Der Frühling, in dem du geboren bist, kam pünktlich.",
+    "fewEarly": "Der Frühling, in dem du geboren bist, kam ein paar Tage früher als sonst.",
+    "early": "Der Frühling, in dem du geboren bist, kam früh.",
+    "mixed": "Der Frühling, in dem du geboren bist, war mal früh, mal spät."
   },
   "events": {
     "hazel": "Haselblüte",
