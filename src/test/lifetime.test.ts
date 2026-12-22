@@ -150,6 +150,10 @@ describe('mushroom years', () => {
       years: 31,
     });
     expect(mushroomSummary([porcini, winter])).toBe('poor');
+    // Kassel 1985: one good year against three poor ones is a poor year.
+    expect(
+      mushroomSummary([porcini, chant, winter, { ...winter, rank: 29 }])
+    ).toBe('poor');
   });
 });
 

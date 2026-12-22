@@ -641,7 +641,13 @@ function Hero({
               <span
                 className={styles.count}
                 aria-hidden='true'
-                style={{ '--n': days } as CSSProperties}
+                // As wide as the final number while it counts up to it.
+                style={
+                  {
+                    '--n': days,
+                    minWidth: `${String(days).length}ch`,
+                  } as CSSProperties
+                }
               />
               <span className='sr-only'>{days}</span>
               <span className={styles.unit}>
