@@ -84,6 +84,52 @@
   margin-top: 2rem;
 }
 
+// "Since you were born": the year at one tree beside its question, on the
+// hero's sand; the photographs under the first door, the words under the
+// second, the edge between them hard.
+.born {
+  display: grid;
+  background: var(--sand);
+  color: var(--ink-green);
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.bornLoop {
+  aspect-ratio: 4 / 3;
+  @media (min-width: 768px) {
+    aspect-ratio: auto;
+    min-height: 30rem;
+  }
+}
+.bornBody {
+  --ring: var(--ink-green);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--page-gutter) clamp(3rem, 6vw, 5rem);
+  @media (min-width: 768px) {
+    padding-inline: clamp(1.5rem, 4vw, 4rem);
+  }
+  h2 {
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  }
+}
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bornText {
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+}
+
 // The close: the legal pages, as on the space front pages. 4rem below the
 // links clears the desktop language switcher, which floats 16px off the
 // bottom-right corner (as LandingPage's close).

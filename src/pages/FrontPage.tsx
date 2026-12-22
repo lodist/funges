@@ -14,6 +14,7 @@ import {
 import { isPlayApp } from '@/lib/platform';
 import { spaceDoor, visibleSpaces, type Space } from '@/lib/spaces';
 import { RunningSquirrel } from '@/components/RunningSquirrel';
+import { SeasonLoop } from '@/components/SeasonLoop';
 import { HuertaLiveLine } from './HuertaLandingPage';
 import { LiveLine } from './LandingPage';
 import styles from './FrontPage.module.scss';
@@ -62,6 +63,7 @@ function Door({ space, lang }: { space: Space; lang: IndexedLanguage }) {
 export default function FrontPage() {
   const { t } = useTranslation('common');
   const { t: tNav } = useTranslation('sidebar');
+  const { t: tBorn } = useTranslation('lifetime');
   const lang = pathLanguage(window.location.pathname) ?? 'en';
   return (
     <>
@@ -83,6 +85,22 @@ export default function FrontPage() {
             <Door key={space} space={space} lang={lang} />
           ))}
         </div>
+        {/* "Since you were born", a Terra page: the year at one tree beside
+            its question, on the hero's sand. */}
+        <section data-space='terra' className={styles.born}>
+          <SeasonLoop lazy className={styles.bornLoop} />
+          <div className={styles.bornBody}>
+            <p className={styles.eyebrow}>{tBorn('eyebrow')}</p>
+            <h2 className={styles.shout}>{tBorn('title')}</h2>
+            <p className={styles.bornText}>{tBorn('seoDescription')}</p>
+            <Button asChild size='lg' className={styles.cta}>
+              <Link to='/data/since-you-were-born'>
+                {tBorn('form.submit')}
+                <ArrowRight className='size-5' />
+              </Link>
+            </Button>
+          </div>
+        </section>
         <footer className={styles.footer}>
           <RunningSquirrel lane='bottom' />
           <Logo className='h-8' />
