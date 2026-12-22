@@ -7,6 +7,7 @@ import { DataTabs } from '@/components/DataTabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
+import { SeasonLoop } from '@/components/SeasonLoop';
 import { useSpeciesData } from '@/data/species';
 import { searchTowns, type Town } from '@/lib/huerta-api';
 import {
@@ -121,7 +122,6 @@ export default function LifetimePage() {
   const rows = town && asked ? springRows(town, asked.year) : [];
   const found = asked !== null && data && town !== null && rows.length > 0;
 
-  const heading = <h1>{found ? t(`verdict.${verdict(rows)}`) : t('title')}</h1>;
   return (
     <div className='container mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8'>
       <SEO title={t('seoTitle')} description={t('seoDescription')} />
@@ -136,20 +136,24 @@ export default function LifetimePage() {
       <DataTabs active='lifetime' />
 
       <article className={styles.story}>
+        {/* The question on the deep green, the year at one tree beside it.
+            The answer takes the question's place. */}
         <header className={styles.head}>
-          <p className={styles.eyebrow}>{t('eyebrow')}</p>
-          {found ? null : heading}
-          {asked ? null : (
-            <p className={styles.hint}>
-              {t('intro', { from: FIRST_YEAR, to: LAST_YEAR })}
-            </p>
-          )}
-          <LifetimeForm
-            key={JSON.stringify(search)}
-            asked={asked}
-            year={search.year}
-          />
-          {found ? heading : null}
+          <div className={styles.panel}>
+            <p className={styles.eyebrow}>{t('eyebrow')}</p>
+            <h1>{found ? t(`verdict.${verdict(rows)}`) : t('title')}</h1>
+            {asked ? null : (
+              <p className={styles.hint}>
+                {t('intro', { from: FIRST_YEAR, to: LAST_YEAR })}
+              </p>
+            )}
+            <LifetimeForm
+              key={JSON.stringify(search)}
+              asked={asked}
+              year={search.year}
+            />
+          </div>
+          <SeasonLoop className={styles.seasons} />
         </header>
         {!asked ? null : tile.isPending ? (
           <SkeletonGroup className='flex flex-col gap-4 p-6'>
@@ -371,113 +375,122 @@ function Story({
       <Hero row={hero} name={name} year={year} />
 
       <section className={styles.section}>
-        <div className='flex flex-col gap-2.5'>
+        <div className={styles.intro}>
           <h2>{t('spring.title', { year })}</h2>
           <p>{t('spring.lead', { from, to })}</p>
         </div>
-        <div className={styles.legend} aria-hidden='true'>
-          <span>{t('spring.earlier')}</span>
-          <span>{t('spring.usual')}</span>
-          <span>{t('spring.later')}</span>
+        <div className={styles.body}>
+          <div className={styles.legend} aria-hidden='true'>
+            <span>{t('spring.earlier')}</span>
+            <span>{t('spring.usual')}</span>
+            <span>{t('spring.later')}</span>
+          </div>
+          <ul className={styles.rows}>
+            {moments.map(m => (
+              <TrackRow
+                key={m.event}
+                event={m.event}
+                days={m.days}
+                reach={reach}
+                words={rowWords(m.days)}
+              />
+            ))}
+          </ul>
         </div>
-        <ul className={styles.rows}>
-          {moments.map(m => (
-            <TrackRow
-              key={m.event}
-              event={m.event}
-              days={m.days}
-              reach={reach}
-              words={rowWords(m.days)}
-            />
-          ))}
-        </ul>
       </section>
 
       {mushrooms.length > 0 ? (
         <section className={styles.section}>
-          <div className='flex flex-col gap-2.5'>
+          <div className={styles.intro}>
             <h2>{t('mushrooms.title', { year })}</h2>
             <p>
               {`${t(`mushrooms.${mushroomSummary(mushrooms)}`)} ${t('mushrooms.lead', { town: name, from, to })}`}
             </p>
           </div>
-          <ul className={styles.rows}>
-            {mushrooms.map(row => {
-              const v = mushroomVerdict(row);
-              const tone =
-                v.kind === 'best'
-                  ? styles.good
-                  : v.kind === 'worst'
-                    ? styles.early
-                    : styles.usual;
-              return (
-                <li key={row.species} className={styles.row}>
-                  <img
-                    src={getSpeciesImage(row.species) ?? ''}
-                    alt=''
-                    loading='lazy'
-                  />
-                  <div className={styles.rowBody}>
-                    <div className={styles.rowHead}>
-                      <span>
-                        {species.find(s => s.id === row.species)?.name ??
-                          row.species}
-                      </span>
-                      <span className={tone}>
-                        {v.kind === 'ordinary'
-                          ? t('mushrooms.ordinaryYear')
-                          : v.place === 1
-                            ? t(`mushrooms.${v.kind}1`, { years: v.years })
-                            : t(`mushrooms.${v.kind}N`, {
-                                rank: ordinal(v.place, language),
-                                years: v.years,
-                              })}
-                      </span>
-                    </div>
-                    <div className={cn(styles.years, tone)} aria-hidden='true'>
-                      {row.years.map((y, i) => (
-                        <span
-                          key={y.year}
-                          className={cn(
-                            styles.year,
-                            y.year === year && styles.birth
-                          )}
-                        >
-                          <span
-                            className={
-                              y.bar >= 0 ? styles.yearUp : styles.yearDown
-                            }
-                            style={{
-                              height: `${Math.abs(y.bar) * 1.25}rem`,
-                              animationDelay: `${(0.3 + i * 0.01).toFixed(2)}s`,
-                            }}
-                          />
+          <div className={styles.body}>
+            <ul className={styles.rows}>
+              {mushrooms.map(row => {
+                const v = mushroomVerdict(row);
+                const tone =
+                  v.kind === 'best'
+                    ? styles.good
+                    : v.kind === 'worst'
+                      ? styles.early
+                      : styles.usual;
+                return (
+                  <li key={row.species} className={styles.row}>
+                    <img
+                      src={getSpeciesImage(row.species) ?? ''}
+                      alt=''
+                      loading='lazy'
+                    />
+                    <div className={styles.rowBody}>
+                      <div className={styles.rowHead}>
+                        <span>
+                          {species.find(s => s.id === row.species)?.name ??
+                            row.species}
                         </span>
-                      ))}
+                        <span className={tone}>
+                          {v.kind === 'ordinary'
+                            ? t('mushrooms.ordinaryYear')
+                            : v.place === 1
+                              ? t(`mushrooms.${v.kind}1`, { years: v.years })
+                              : t(`mushrooms.${v.kind}N`, {
+                                  rank: ordinal(v.place, language),
+                                  years: v.years,
+                                })}
+                        </span>
+                      </div>
+                      <div
+                        className={cn(styles.years, tone)}
+                        aria-hidden='true'
+                      >
+                        {row.years.map((y, i) => (
+                          <span
+                            key={y.year}
+                            className={cn(
+                              styles.year,
+                              y.year === year && styles.birth
+                            )}
+                          >
+                            <span
+                              className={
+                                y.bar >= 0 ? styles.yearUp : styles.yearDown
+                              }
+                              style={{
+                                height: `${Math.abs(y.bar) * 1.25}rem`,
+                                animationDelay: `${(0.3 + i * 0.01).toFixed(2)}s`,
+                              }}
+                            />
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <div className={styles.axis} aria-hidden='true'>
-            {year - from >= 5 ? <span style={{ left: 0 }}>{from}</span> : null}
-            <span
-              className={styles.axisBirth}
-              style={{
-                left: `${((year - from + 0.5) / (to - from + 1)) * 100}%`,
-              }}
-            >
-              {year}
-            </span>
-            {to - year >= 5 ? <span style={{ right: 0 }}>{to}</span> : null}
+                  </li>
+                );
+              })}
+            </ul>
+            <div className={styles.axis} aria-hidden='true'>
+              {year - from >= 5 ? (
+                <span style={{ left: 0 }}>{from}</span>
+              ) : null}
+              <span
+                className={styles.axisBirth}
+                style={{
+                  left: `${((year - from + 0.5) / (to - from + 1)) * 100}%`,
+                }}
+              >
+                {year}
+              </span>
+              {to - year >= 5 ? <span style={{ right: 0 }}>{to}</span> : null}
+            </div>
           </div>
         </section>
       ) : null}
 
       {since.rows.length > 0 ? (
         <section className={styles.section}>
-          <div className='flex flex-col gap-2.5'>
+          <div className={styles.intro}>
             <h2>{t(`since.title${sinceWay}`)}</h2>
             <p>
               {since.from === 'records'
@@ -490,59 +503,61 @@ function Story({
                 : t('since.weather', { then, now })}
             </p>
           </div>
-          {since.from === 'records' ? (
-            <>
-              <div className={styles.key} aria-hidden='true'>
-                <span>
-                  <span className={styles.hollow} />
-                  {then}
-                </span>
-                <span className={KIND_CLASS[kindOf(sinceDays)]}>
-                  <span className={styles.filled} />
-                  {now}
-                </span>
-              </div>
-              <div className={styles.months} aria-hidden='true'>
-                {MONTH_STARTS.slice(0, -1).map((day, m) => (
-                  <span
-                    key={day}
-                    style={{
-                      left: `${calendarAt((day + MONTH_STARTS[m + 1]) / 2)}%`,
-                    }}
-                  >
-                    {monthWords(m, language)}
+          <div className={styles.body}>
+            {since.from === 'records' ? (
+              <>
+                <div className={styles.key} aria-hidden='true'>
+                  <span>
+                    <span className={styles.hollow} />
+                    {then}
                   </span>
-                ))}
-              </div>
+                  <span className={KIND_CLASS[kindOf(sinceDays)]}>
+                    <span className={styles.filled} />
+                    {now}
+                  </span>
+                </div>
+                <div className={styles.months} aria-hidden='true'>
+                  {MONTH_STARTS.slice(0, -1).map((day, m) => (
+                    <span
+                      key={day}
+                      style={{
+                        left: `${calendarAt((day + MONTH_STARTS[m + 1]) / 2)}%`,
+                      }}
+                    >
+                      {monthWords(m, language)}
+                    </span>
+                  ))}
+                </div>
+                <ul className={styles.rows}>
+                  {since.rows.map(r => (
+                    <CalendarRow
+                      key={r.event}
+                      row={r}
+                      language={language}
+                      words={shiftWords(r.days, false)}
+                    />
+                  ))}
+                </ul>
+              </>
+            ) : (
               <ul className={styles.rows}>
                 {since.rows.map(r => (
-                  <CalendarRow
+                  <TrackRow
                     key={r.event}
-                    row={r}
-                    language={language}
-                    words={shiftWords(r.days, false)}
+                    event={r.event}
+                    days={r.days}
+                    reach={reachOf(since.rows.map(s => s.days))}
+                    words={shiftWords(r.days, true)}
                   />
                 ))}
               </ul>
-            </>
-          ) : (
-            <ul className={styles.rows}>
-              {since.rows.map(r => (
-                <TrackRow
-                  key={r.event}
-                  event={r.event}
-                  days={r.days}
-                  reach={reachOf(since.rows.map(s => s.days))}
-                  words={shiftWords(r.days, true)}
-                />
-              ))}
-            </ul>
-          )}
+            )}
+          </div>
         </section>
       ) : null}
 
       {frostShift && frostTitle ? (
-        <>
+        <div className={cn(styles.pair, styles.flip)}>
           <figure className={styles.photo}>
             <img src={PHOTOS.frost} alt={t('photos.frost')} loading='lazy' />
           </figure>
@@ -577,7 +592,7 @@ function Story({
                   )}
             </p>
           </section>
-        </>
+        </div>
       ) : null}
 
       <footer className={styles.sources}>
@@ -623,7 +638,7 @@ function Hero({
   const weeks = Math.max(4, Math.ceil(days / 7));
   const share = `${(days / (weeks * 7)) * 100}%`;
   return (
-    <>
+    <div className={styles.pair}>
       <figure className={styles.photo}>
         <img src={PHOTOS[row.event]} alt={t(`photos.${row.event}`)} />
       </figure>
@@ -694,7 +709,7 @@ function Hero({
               })}
         </p>
       </section>
-    </>
+    </div>
   );
 }
 

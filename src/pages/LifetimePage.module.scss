@@ -1,6 +1,8 @@
-// "Since you were born": the landing's voice (sand, the band, shouted
-// headings) in a single column the width of a phone's story, wider screens
-// included. Late reads cool and early warm: the Data page's measurement hues.
+// "Since you were born": the landing's voice (the deep green, sand, shouted
+// headings) in colour blocks with hard edges. On a phone one column; from
+// 46rem of page the blocks go side by side, a photograph against a colour
+// block, and the sections set their heading beside their chart. Late reads
+// cool and early warm: the Data page's measurement hues.
 @property --n {
   syntax: '<integer>';
   inherits: false;
@@ -18,10 +20,11 @@
   --tick: color-mix(in oklch, var(--muted-foreground) 45%, var(--background));
   // The page's animations, on the motion scale's slowest step.
   --slow: var(--transition-duration-slow);
+  // Room for the blocks' words beside a photograph: about 2 × 23rem.
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 42rem;
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--card);
@@ -42,17 +45,43 @@
   overflow-wrap: break-word; // a word too long for a phone's line breaks rather than spill out
 }
 
-// 1 — Sand: the question, and the answer as the page's heading.
+// 1 — The deep green: the question (then the answer) and the form, with the
+// year at one tree beside it. Its photographs come first on a phone.
 .head {
+  display: grid;
+  @container (min-width: 46rem) {
+    // Halves, as the pairs below: the blocks' edges line up.
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(30rem, 64vh, 38rem);
+  }
+}
+.panel {
+  // The focus ring and every word in the panel's own light greens.
+  --ring: var(--happy-300);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1.375rem;
-  padding: 1.25rem 1.5rem 2rem;
-  background: var(--sand);
-  color: var(--happy-900);
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--band);
+  color: var(--band-foreground);
+  @container (min-width: 46rem) {
+    padding: 2.75rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
   h1 {
     @extend .shout;
     font-size: clamp(2.25rem, 9vw, 2.75rem);
+    @container (min-width: 46rem) {
+      font-size: clamp(2.5rem, 4.6cqw, 3.75rem);
+    }
+  }
+}
+.seasons {
+  order: -1;
+  aspect-ratio: 4 / 3;
+  @container (min-width: 46rem) {
+    order: 0;
+    aspect-ratio: auto;
   }
 }
 .eyebrow {
@@ -62,6 +91,7 @@
   font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--happy-300);
 }
 .form {
   display: flex;
@@ -87,12 +117,12 @@
   label {
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--happy-900);
+    color: var(--happy-100);
   }
-  // The sand is light in both themes, so its fields are too.
+  // The green is dark in both themes; its fields are light in both.
   input {
-    border-color: oklch(0.79 0.06 90);
-    background: oklch(1 0 0);
+    border-color: transparent;
+    background: var(--happy-50);
     color: var(--happy-900);
     &::placeholder {
       color: color-mix(in oklch, var(--happy-900) 55%, transparent);
@@ -101,12 +131,13 @@
 }
 .hint {
   margin: 0;
-  font-size: 0.875rem;
-  color: var(--happy-900);
+  font-size: 0.9375rem;
+  color: var(--happy-100);
 }
 .problem {
   @extend .hint;
   font-weight: 600;
+  color: var(--band-foreground);
 }
 .towns {
   display: flex;
@@ -115,9 +146,10 @@
   padding: 0.25rem;
   list-style: none;
   border-radius: var(--radius-card);
-  background: oklch(1 0 0);
+  background: var(--happy-50);
   color: var(--happy-900);
   button {
+    --ring: var(--happy-700);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -127,7 +159,7 @@
     border-radius: var(--radius-sm);
     text-align: left;
     &:hover {
-      background: color-mix(in oklch, var(--sand) 45%, transparent);
+      background: var(--happy-100);
     }
   }
   small {
@@ -137,7 +169,23 @@
   }
 }
 
-// 2 — A photograph, then the band with the one number.
+// 2 — A photograph beside a colour block, the edge between them hard. The
+// frost's pair turns the other way round, so the page zigzags.
+.pair {
+  display: grid;
+  @container (min-width: 46rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .photo {
+      height: auto;
+      min-height: 20rem;
+    }
+  }
+}
+.flip .photo {
+  @container (min-width: 46rem) {
+    order: 1;
+  }
+}
 .photo {
   height: clamp(13rem, 55vw, 20rem);
   margin: 0;
@@ -152,13 +200,18 @@
       alternate;
   }
 }
+// The one number, on sand: the green above has turned the colours round.
 .band {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.875rem;
   padding: 1.75rem 1.5rem 2rem;
-  background: var(--band);
-  color: var(--band-foreground);
+  background: var(--sand);
+  color: var(--happy-900);
+  @container (min-width: 46rem) {
+    padding: 2.75rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
 }
 .label {
   margin: 0;
@@ -166,7 +219,6 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--happy-300);
 }
 .number {
   @extend .shout;
@@ -197,6 +249,7 @@
   width: auto;
 }
 .scale {
+  --rail: color-mix(in oklch, var(--happy-900) 22%, var(--sand));
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -206,7 +259,7 @@
   position: relative;
   height: 1.125rem;
   font-size: 0.75rem;
-  color: var(--happy-100);
+  color: color-mix(in oklch, var(--happy-900) 82%, var(--sand));
   span {
     position: absolute;
     transform: translateX(-50%);
@@ -229,19 +282,19 @@
 .railLine {
   inset: 0.5rem 0 auto;
   height: 2px;
-  background: color-mix(in oklch, var(--happy-300) 35%, var(--band));
+  background: var(--rail);
 }
 .railTick {
   top: 0.25rem;
   width: 2px;
   height: 0.625rem;
-  background: color-mix(in oklch, var(--happy-300) 35%, var(--band));
+  background: var(--rail);
 }
 .railFill {
   top: 0.4375rem;
   left: 0;
   height: 4px;
-  background: var(--happy-500);
+  background: var(--happy-700);
   animation: grow calc(var(--slow) * 6) var(--ease-standard) both;
   animation-delay: 0.5s;
 }
@@ -251,9 +304,9 @@
   width: 1rem;
   height: 1rem;
   margin-left: -2px;
-  border: 2px solid var(--happy-100);
+  border: 2px solid var(--happy-900);
   border-radius: 9999px;
-  background: var(--band);
+  background: var(--sand);
 }
 .railDot {
   top: 0;
@@ -261,33 +314,51 @@
   height: 1.125rem;
   margin-left: -0.5625rem;
   border-radius: 9999px;
-  background: var(--happy-500);
+  background: var(--happy-700);
   animation: start calc(var(--slow) * 6) var(--ease-standard) both;
   animation-delay: 0.5s;
 }
 .caption {
   margin: 0;
   font-size: 0.9375rem;
-  color: var(--happy-100);
 }
 
-// 3 — The sections on the page's own ground.
+// 3 — The sections on the page's own ground: the heading and its few lines,
+// then the chart; side by side when there is room.
 .section {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  display: grid;
+  gap: 1.25rem 3rem;
   padding: 2.25rem 1.5rem 2rem;
   & + & {
     border-top: 1px solid var(--border);
+  }
+  @container (min-width: 46rem) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding: 3rem clamp(1.75rem, 4cqw, 3.5rem);
   }
   h2 {
     @extend .shout;
     font-size: clamp(1.75rem, 7.5vw, 1.875rem);
     color: var(--primary-text);
+    @container (min-width: 46rem) {
+      font-size: clamp(1.875rem, 3cqw, 2.5rem);
+    }
   }
   p {
     margin: 0;
   }
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  align-self: start;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
 }
 .legend {
   display: flex;
@@ -527,13 +598,28 @@
   }
 }
 
-// 4 — The frost, once more on the band.
+// 4 — The frost, on the deep green again.
 .frost {
-  @extend .band;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.875rem;
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--band);
+  color: var(--happy-100);
+  @container (min-width: 46rem) {
+    padding: 2.75rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
+  p {
+    margin: 0;
+  }
   p:first-child {
     @extend .shout;
     font-size: clamp(2rem, 9vw, 2.375rem);
     color: var(--happy-50);
+    @container (min-width: 46rem) {
+      font-size: clamp(2.125rem, 3.4cqw, 2.75rem);
+    }
   }
 }
 
@@ -547,6 +633,7 @@
   font-size: 0.8125rem;
   line-height: 1.55;
   p {
+    max-width: 75ch;
     margin: 0;
   }
   p:first-child {
