@@ -175,9 +175,15 @@
   display: grid;
   @container (min-width: 46rem) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    // The colour block sets the row's height; a tall photograph only fills it.
     .photo {
+      position: relative;
       height: auto;
       min-height: 20rem;
+      img {
+        position: absolute;
+        inset: 0;
+      }
     }
   }
 }
