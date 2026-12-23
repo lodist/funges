@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import styles from './SeasonLoop.module.scss';
 
@@ -40,8 +41,9 @@ export function SeasonLoop({
         (away || loaded < SEASONS.length) && styles.away,
         className
       )}
+      aria-hidden='true'
     >
-      <div className={styles.zoom} aria-hidden='true'>
+      <div className={styles.zoom}>
         {SEASONS.map((season, i) => (
           <img
             key={season}
@@ -61,24 +63,37 @@ export function SeasonLoop({
         ))}
         <span className={styles.front} />
       </div>
-      {/* The licence asks for this; NOTICE.md names each photograph. */}
-      <p className={styles.credit}>
-        <a
-          href='https://github.com/lodist/funges/blob/main/NOTICE.md#beech-avenue-photographs'
-          target='_blank'
-          rel='noreferrer'
-        >
-          {'Dietmar Rabich / Wikimedia Commons'}
-        </a>
-        {' / '}
-        <a
-          href='https://creativecommons.org/licenses/by-sa/4.0/'
-          target='_blank'
-          rel='noreferrer'
-        >
-          {'CC BY-SA 4.0'}
-        </a>
-      </p>
     </div>
+  );
+}
+
+/** The photographer's credit, which the licence asks for: at the foot of every
+ *  page that shows the loop. NOTICE.md names each photograph. */
+export function SeasonCredit({ className }: { className?: string }) {
+  const { t } = useTranslation('lifetime');
+  return (
+    <p
+      className={cn(
+        'text-xs text-muted-foreground [&_a]:text-inherit [&_a]:underline',
+        className
+      )}
+    >
+      {t('sources.photos')}{' '}
+      <a
+        href='https://github.com/lodist/funges/blob/main/NOTICE.md#beech-avenue-photographs'
+        target='_blank'
+        rel='noreferrer'
+      >
+        {'Dietmar Rabich / Wikimedia Commons'}
+      </a>
+      {' / '}
+      <a
+        href='https://creativecommons.org/licenses/by-sa/4.0/'
+        target='_blank'
+        rel='noreferrer'
+      >
+        {'CC BY-SA 4.0'}
+      </a>
+    </p>
   );
 }

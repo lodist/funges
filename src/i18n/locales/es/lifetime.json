@@ -126,6 +126,7 @@
     "weather": "Desde entonces: calculado del mismo modo, a partir del tiempo de {{then}} y de {{now}}.",
     "stations": "La última helada desde entonces: las estaciones meteorológicas cercanas.",
     "era5": "Contiene información modificada del Copernicus Climate Change Service (ERA5).",
-    "credits": "Datos de plantas y estaciones: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN."
+    "credits": "Datos de plantas y estaciones: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN.",
+    "photos": "Fotos de la avenida de hayas:"
   }
 }

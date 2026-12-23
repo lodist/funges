@@ -126,6 +126,7 @@
     "weather": "Since then: worked out the same way, from the weather of {{then}} and of {{now}}.",
     "stations": "The last frost since then: the weather stations nearby.",
     "era5": "Contains modified Copernicus Climate Change Service information (ERA5).",
-    "credits": "Plant and station records: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN."
+    "credits": "Plant and station records: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN.",
+    "photos": "Photos of the beech avenue:"
   }
 }
