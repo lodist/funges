@@ -93,7 +93,7 @@
     "titleSame": "Since then, spring has hardly moved",
     "records_one": "Around {{town}}, people have written down every year since the 1950s when the plants flower and leaf out. Here is what {{count}} of them saw in the springs around your birth ({{then}}) and in the last ten we have ({{now}}).",
     "records_other": "Around {{town}}, people have written down every year since the 1950s when the plants flower and leaf out. Here is what {{count}} of them saw in the springs around your birth ({{then}}) and in the last ten we have ({{now}}).",
-    "weather": "Worked out from the weather of the springs around your birth ({{then}}) and of the last ten we have ({{now}}).",
+    "weather": "The springs around your birth ({{then}}) compared with the last ten we have ({{now}}).",
     "earlierBy_one": "{{count}} day earlier",
     "earlierBy_other": "{{count}} days earlier",
     "laterBy_one": "{{count}} day later",
@@ -118,15 +118,8 @@
     "textSame": "Around {{town}} the last frost of spring comes about when it did in {{then}} ({{stations}} weather stations within 100 km)."
   },
   "sources": {
-    "title": "Where this comes from",
-    "spring": "The spring of {{year}} is worked out from that year's weather and set against the springs of {{from}} to {{to}}.",
-    "mushrooms": "The mushroom weather is the Funges forecast, run on the weather of each of those years.",
-    "lilacs": "The lilacs and honeysuckle follow the weather as the USA National Phenology Network has recorded them since 1956.",
-    "records": "Since then: what observers of the German and Swiss weather services wrote down, and the weather stations nearby.",
-    "weather": "Since then: worked out the same way, from the weather of {{then}} and of {{now}}.",
-    "stations": "The last frost since then: the weather stations nearby.",
-    "era5": "Contains modified Copernicus Climate Change Service information (ERA5).",
-    "credits": "Plant and station records: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN.",
+    "note": "We pieced {{year}} together from that year's weather. It is an estimate and can be about a week out.",
+    "link": "Sources",
     "photos": "Photos of the beech avenue:"
   }
 }

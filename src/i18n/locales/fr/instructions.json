@@ -134,6 +134,12 @@
         "source": "Source : Deutscher Wetterdienst (DWD), Open Data ; Centre européen pour les prévisions météorologiques à moyen terme (CEPMMT)",
         "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
       },
+      "lifetime": {
+        "title": "11. Relevés de plantes et de gelées (« Depuis votre naissance »)",
+        "description": "Depuis des décennies, des gens notent quand les plantes fleurissent et sortent leurs feuilles : en Allemagne et en Suisse depuis les années 1950, aux États-Unis depuis 1956. Les stations météo ont enregistré les nuits de gel. Funges y a appris comment les plantes suivent la météo et peut ainsi reconstituer le printemps de chaque année depuis 1951 à partir de la météo de l'époque. Là où assez d'observateurs vivent près d'une ville, « Depuis votre naissance » montre leurs propres dates.",
+        "source": "Source : Deutscher Wetterdienst (DWD), MétéoSuisse, USA National Phenology Network, NOAA, Open-Meteo",
+        "citation": "Citation: Deutscher Wetterdienst (DWD), Climate Data Center: phenological observations and daily station records, modified. CC BY 4.0. MeteoSwiss: phenological observations and daily station records, modified. Rosemartin, A. H., Denny, E. G., Weltzin, J. F., et al. (2015). Lilac and honeysuckle phenology data 1956–2014. Scientific Data, 2, 150038. https://doi.org/10.1038/sdata.2015.38. CC0. Menne, M. J., Durre, I., Korzeniewski, B., et al. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. NOAA National Climatic Data Center. https://doi.org/10.7289/V5D21VHZ. Daily weather since 1950: ERA5 (dataset 9), through Open-Meteo (https://open-meteo.com), CC BY 4.0."
+      },
       "additional": "La météo quotidienne provient des prévisions de WeatherAPI.com, et chaque changement du modèle est vérifié sur des observations récentes que le modèle n'a jamais vues."
     }
   },

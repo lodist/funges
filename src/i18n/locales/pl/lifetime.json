@@ -109,7 +109,7 @@
     "records_few": "{{town}} i okolice: od lat 50. ludzie co roku zapisują, kiedy rośliny kwitną i wypuszczają liście. Oto obserwacje {{count}} z nich z wiosen wokół twoich narodzin ({{then}}) i z ostatnich dziesięciu, które mamy ({{now}}).",
     "records_many": "{{town}} i okolice: od lat 50. ludzie co roku zapisują, kiedy rośliny kwitną i wypuszczają liście. Oto obserwacje {{count}} z nich z wiosen wokół twoich narodzin ({{then}}) i z ostatnich dziesięciu, które mamy ({{now}}).",
     "records_other": "{{town}} i okolice: od lat 50. ludzie co roku zapisują, kiedy rośliny kwitną i wypuszczają liście. Oto obserwacje {{count}} z nich z wiosen wokół twoich narodzin ({{then}}) i z ostatnich dziesięciu, które mamy ({{now}}).",
-    "weather": "Wyliczone z pogody wiosen wokół twoich narodzin ({{then}}) i ostatnich dziesięciu, które mamy ({{now}}).",
+    "weather": "Wiosny wokół twoich narodzin ({{then}}) w porównaniu z ostatnimi dziesięcioma, które mamy ({{now}}).",
     "earlierBy_one": "{{count}} dzień wcześniej",
     "earlierBy_few": "{{count}} dni wcześniej",
     "earlierBy_many": "{{count}} dni wcześniej",
@@ -146,15 +146,8 @@
     "textSame": "{{town}} i okolice: ostatni wiosenny przymrozek przychodzi mniej więcej tak jak w latach {{then}} ({{stations}} stacji meteorologicznych w promieniu 100 km)."
   },
   "sources": {
-    "title": "Skąd to pochodzi",
-    "spring": "Wiosna {{year}} jest wyliczona z pogody tamtego roku i porównana z wiosnami od {{from}} do {{to}}.",
-    "mushrooms": "Pogoda na grzyby to prognoza Funges, policzona na pogodzie każdego z tych lat.",
-    "lilacs": "Lilaki i wiciokrzew podążają za pogodą tak, jak notuje je USA National Phenology Network od 1956 roku.",
-    "records": "Od tamtej pory: to, co zapisali obserwatorzy niemieckiej i szwajcarskiej służby meteorologicznej, oraz pobliskie stacje meteorologiczne.",
-    "weather": "Od tamtej pory: wyliczone w ten sam sposób, z pogody lat {{then}} i {{now}}.",
-    "stations": "Ostatni przymrozek od tamtej pory: pobliskie stacje meteorologiczne.",
-    "era5": "Zawiera zmodyfikowane informacje Copernicus Climate Change Service (ERA5).",
-    "credits": "Dane o roślinach i ze stacji: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN.",
+    "note": "Rok {{year}} odtworzyliśmy z ówczesnej pogody. To szacunek, który może się mylić o około tydzień.",
+    "link": "Źródła",
     "photos": "Zdjęcia alei bukowej:"
   }
 }

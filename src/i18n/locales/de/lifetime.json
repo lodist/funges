@@ -93,7 +93,7 @@
     "titleSame": "Seither hat sich der Frühling kaum verschoben",
     "records_one": "Rund um {{town}} schreiben Leute seit den 1950er-Jahren jedes Jahr auf, wann die Pflanzen blühen und austreiben. Das haben {{count}} von ihnen gesehen, in den Frühlingen rund um deine Geburt ({{then}}) und in den letzten zehn, die wir haben ({{now}}).",
     "records_other": "Rund um {{town}} schreiben Leute seit den 1950er-Jahren jedes Jahr auf, wann die Pflanzen blühen und austreiben. Das haben {{count}} von ihnen gesehen, in den Frühlingen rund um deine Geburt ({{then}}) und in den letzten zehn, die wir haben ({{now}}).",
-    "weather": "Berechnet aus dem Wetter der Frühlinge rund um deine Geburt ({{then}}) und der letzten zehn, die wir haben ({{now}}).",
+    "weather": "Die Frühlinge rund um deine Geburt ({{then}}) im Vergleich mit den letzten zehn, die wir haben ({{now}}).",
     "earlierBy_one": "{{count}} Tag früher",
     "earlierBy_other": "{{count}} Tage früher",
     "laterBy_one": "{{count}} Tag später",
@@ -118,15 +118,8 @@
     "textSame": "Rund um {{town}} kommt der letzte Frühlingsfrost etwa wie {{then}} ({{stations}} Wetterstationen im Umkreis von 100 km)."
   },
   "sources": {
-    "title": "Woher das kommt",
-    "spring": "Der Frühling {{year}} ist aus dem Wetter jenes Jahres berechnet und mit den Frühlingen von {{from}} bis {{to}} verglichen.",
-    "mushrooms": "Das Pilzwetter ist die Funges-Prognose, gerechnet mit dem Wetter jedes dieser Jahre.",
-    "lilacs": "Flieder und Geissblatt folgen dem Wetter so, wie das USA National Phenology Network sie seit 1956 aufzeichnet.",
-    "records": "Seither: was Beobachterinnen und Beobachter des Deutschen Wetterdienstes und von MeteoSchweiz aufgeschrieben haben, und die Wetterstationen in der Nähe.",
-    "weather": "Seither: auf die gleiche Art berechnet, aus dem Wetter von {{then}} und von {{now}}.",
-    "stations": "Der letzte Frost seither: die Wetterstationen in der Nähe.",
-    "era5": "Enthält veränderte Informationen des Copernicus Climate Change Service (ERA5).",
-    "credits": "Pflanzen- und Stationsdaten: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSchweiz, NOAA GHCN.",
+    "note": "Das Jahr {{year}} haben wir aus dem Wetter von damals rekonstruiert. Es ist eine Schätzung und kann um etwa eine Woche danebenliegen.",
+    "link": "Quellen",
     "photos": "Fotos der Buchenallee:"
   }
 }
