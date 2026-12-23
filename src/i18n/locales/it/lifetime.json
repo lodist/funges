@@ -93,7 +93,7 @@
     "titleSame": "Da allora, la primavera si è spostata appena",
     "records_one": "Nei dintorni di {{town}}, dagli anni Cinquanta c'è chi annota ogni anno quando le piante fioriscono e mettono le foglie. Ecco cosa hanno visto {{count}} di loro nelle primavere attorno alla tua nascita ({{then}}) e nelle ultime dieci che abbiamo ({{now}}).",
     "records_other": "Nei dintorni di {{town}}, dagli anni Cinquanta c'è chi annota ogni anno quando le piante fioriscono e mettono le foglie. Ecco cosa hanno visto {{count}} di loro nelle primavere attorno alla tua nascita ({{then}}) e nelle ultime dieci che abbiamo ({{now}}).",
-    "weather": "Calcolato dal tempo delle primavere attorno alla tua nascita ({{then}}) e delle ultime dieci che abbiamo ({{now}}).",
+    "weather": "Le primavere attorno alla tua nascita ({{then}}) a confronto con le ultime dieci che abbiamo ({{now}}).",
     "earlierBy_one": "{{count}} giorno prima",
     "earlierBy_other": "{{count}} giorni prima",
     "laterBy_one": "{{count}} giorno dopo",
@@ -118,15 +118,8 @@
     "textSame": "Nei dintorni di {{town}} l'ultima gelata di primavera arriva più o meno come nel {{then}} ({{stations}} stazioni meteo entro 100 km)."
   },
   "sources": {
-    "title": "Da dove viene",
-    "spring": "La primavera del {{year}} è calcolata dal tempo di quell'anno e confrontata con le primavere dal {{from}} al {{to}}.",
-    "mushrooms": "Il tempo per i funghi è la previsione di Funges, applicata al tempo di ciascuno di quegli anni.",
-    "lilacs": "I lillà e il caprifoglio seguono il tempo come li registra la USA National Phenology Network dal 1956.",
-    "records": "Da allora: ciò che hanno annotato gli osservatori dei servizi meteorologici tedesco e svizzero, e le stazioni meteo vicine.",
-    "weather": "Da allora: calcolato allo stesso modo, dal tempo del {{then}} e del {{now}}.",
-    "stations": "L'ultima gelata da allora: le stazioni meteo vicine.",
-    "era5": "Contiene informazioni modificate del Copernicus Climate Change Service (ERA5).",
-    "credits": "Dati su piante e stazioni: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSvizzera, NOAA GHCN.",
+    "note": "Abbiamo ricostruito il {{year}} dal tempo che fece quell'anno. È una stima e può sbagliare di circa una settimana.",
+    "link": "Fonti",
     "photos": "Foto del viale di faggi:"
   }
 }

@@ -93,7 +93,7 @@
     "titleSame": "Desde entonces, la primavera apenas se ha movido",
     "records_one": "En los alrededores de {{town}}, hay gente que apunta cada año desde los años cincuenta cuándo florecen y echan hojas las plantas. Esto es lo que vieron {{count}} de ellos en las primaveras alrededor de tu nacimiento ({{then}}) y en las diez últimas que tenemos ({{now}}).",
     "records_other": "En los alrededores de {{town}}, hay gente que apunta cada año desde los años cincuenta cuándo florecen y echan hojas las plantas. Esto es lo que vieron {{count}} de ellos en las primaveras alrededor de tu nacimiento ({{then}}) y en las diez últimas que tenemos ({{now}}).",
-    "weather": "Calculado a partir del tiempo de las primaveras alrededor de tu nacimiento ({{then}}) y de las diez últimas que tenemos ({{now}}).",
+    "weather": "Las primaveras alrededor de tu nacimiento ({{then}}) comparadas con las diez últimas que tenemos ({{now}}).",
     "earlierBy_one": "{{count}} día antes",
     "earlierBy_other": "{{count}} días antes",
     "laterBy_one": "{{count}} día más tarde",
@@ -118,15 +118,8 @@
     "textSame": "En los alrededores de {{town}}, la última helada de primavera llega más o menos como en {{then}} ({{stations}} estaciones meteorológicas en 100 km a la redonda)."
   },
   "sources": {
-    "title": "De dónde sale esto",
-    "spring": "La primavera de {{year}} está calculada a partir del tiempo de ese año y comparada con las primaveras de {{from}} a {{to}}.",
-    "mushrooms": "El tiempo para setas es la previsión de Funges, aplicada al tiempo de cada uno de esos años.",
-    "lilacs": "Las lilas y la madreselva siguen el tiempo tal como las registra la USA National Phenology Network desde 1956.",
-    "records": "Desde entonces: lo que apuntaron los observadores de los servicios meteorológicos alemán y suizo, y las estaciones meteorológicas cercanas.",
-    "weather": "Desde entonces: calculado del mismo modo, a partir del tiempo de {{then}} y de {{now}}.",
-    "stations": "La última helada desde entonces: las estaciones meteorológicas cercanas.",
-    "era5": "Contiene información modificada del Copernicus Climate Change Service (ERA5).",
-    "credits": "Datos de plantas y estaciones: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN.",
+    "note": "Hemos reconstruido {{year}} a partir del tiempo que hizo aquel año. Es una estimación y puede desviarse alrededor de una semana.",
+    "link": "Fuentes",
     "photos": "Fotos de la avenida de hayas:"
   }
 }

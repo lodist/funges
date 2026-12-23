@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import SEO from '@/components/SEO';
 import { DataTabs } from '@/components/DataTabs';
@@ -597,27 +597,10 @@ function Story({
       ) : null}
 
       <footer className={styles.sources}>
-        <p>{t('sources.title')}</p>
-        <p>
-          {t('sources.spring', { year, from, to })}
-          {mushrooms.length > 0 ? ` ${t('sources.mushrooms')}` : null}
-        </p>
-        {town.k === 'US' ? <p>{t('sources.lilacs')}</p> : null}
-        {since.rows.length > 0 || frostShift ? (
-          <p>
-            {[
-              since.rows.length === 0
-                ? null
-                : since.from === 'records'
-                  ? t('sources.records')
-                  : t('sources.weather', { then, now }),
-              frostShift ? t('sources.stations') : null,
-            ]
-              .filter(Boolean)
-              .join(' ')}
-          </p>
-        ) : null}
-        <p>{`${t('sources.era5')} ${t('sources.credits')}`}</p>
+        {t('sources.note', { year })}{' '}
+        <Link to='/instructions' hash='source-lifetime'>
+          {t('sources.link')}
+        </Link>
       </footer>
     </>
   );
