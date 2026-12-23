@@ -118,7 +118,7 @@
     "textSame": "Nei dintorni di {{town}} l'ultima gelata di primavera arriva più o meno come nel {{then}} ({{stations}} stazioni meteo entro 100 km)."
   },
   "sources": {
-    "note": "Abbiamo ricostruito il {{year}} dal tempo che fece quell'anno. È una stima e può sbagliare di circa una settimana.",
+    "note": "L'analisi si basa sui nostri modelli e sui dati storici.",
     "link": "Fonti",
     "photos": "Foto del viale di faggi:"
   }

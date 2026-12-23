@@ -118,7 +118,7 @@
     "textSame": "Rund um {{town}} kommt der letzte Frühlingsfrost etwa wie {{then}} ({{stations}} Wetterstationen im Umkreis von 100 km)."
   },
   "sources": {
-    "note": "Das Jahr {{year}} haben wir aus dem Wetter von damals rekonstruiert. Es ist eine Schätzung und kann um etwa eine Woche danebenliegen.",
+    "note": "Die Auswertung beruht auf unseren Modellen und historischen Daten.",
     "link": "Quellen",
     "photos": "Fotos der Buchenallee:"
   }

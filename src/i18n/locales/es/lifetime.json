@@ -118,7 +118,7 @@
     "textSame": "En los alrededores de {{town}}, la última helada de primavera llega más o menos como en {{then}} ({{stations}} estaciones meteorológicas en 100 km a la redonda)."
   },
   "sources": {
-    "note": "Hemos reconstruido {{year}} a partir del tiempo que hizo aquel año. Es una estimación y puede desviarse alrededor de una semana.",
+    "note": "El análisis se basa en nuestros modelos y en datos históricos.",
     "link": "Fuentes",
     "photos": "Fotos de la avenida de hayas:"
   }
