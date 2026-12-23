@@ -4,6 +4,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
 import { alternates, localizedPath, pathLanguage } from '@/lib/seo-pages';
 import { Logo } from '@/components/Logo';
+import { SeasonCredit } from '@/components/SeasonLoop';
 import { SpaceTab } from '@/components/SpaceTab';
 import { Button } from '@/components/ui/button';
 import { useSpeciesData } from '@/data/species';
@@ -57,12 +58,14 @@ const STEPS = [
 /* Colour blocks, one message each, hard edges and no fades: the forest-green
  * hero with tonight's live line and three choices, the forecast on sand under
  * the photograph that hangs into it, the walk from forest to table on bright
- * green, and a green close. Imagery lives in public/landing.
+ * green, the year on one road above "Since you were born" on sand, and a green
+ * close. Imagery lives in public/landing, the road's in public/lifetime.
  */
 export default function LandingPage() {
   const { t } = useTranslation('common');
   const { t: tNav } = useTranslation('sidebar');
   const { t: tMap } = useTranslation('map');
+  const { t: tBorn } = useTranslation('lifetime');
 
   // The spectacle on now on the visitor's continent, else the next to start,
   // with its own photograph (foliage shares Support's beech road).
@@ -220,6 +223,31 @@ export default function LandingPage() {
           </ol>
         </section>
 
+        {/* "Since you were born" covers Europe and the US only. */}
+        {ANZ ? null : (
+          <section className={styles.born} aria-labelledby='born-title'>
+            <img
+              src={`${base}lifetime/beech-year.webp`}
+              alt=''
+              loading='lazy'
+              width='1920'
+              height='816'
+            />
+            <div className={styles.bornCopy}>
+              <h2 id='born-title'>{tBorn('title')}</h2>
+              <div>
+                <p>{tBorn('seoDescription')}</p>
+                <Button asChild size='lg'>
+                  <Link to='/data/since-you-were-born'>
+                    {tBorn('form.submit')}
+                    <ArrowRight className='size-5' />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
         <footer className={styles.closing}>
           <div className={styles.invite}>
             <h2>{t('home.closing.heading')}</h2>
@@ -256,6 +284,9 @@ export default function LandingPage() {
               </Link>
             ))}
           </nav>
+          {ANZ ? null : (
+            <SeasonCredit className='mt-4 text-(color:--happy-100)' />
+          )}
         </footer>
       </div>
     </>

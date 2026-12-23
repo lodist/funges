@@ -10,14 +10,7 @@ const SEASONS = ['winter', 'spring', 'summer', 'autumn'] as const;
 /** One beech avenue through a year (real photographs of the same road, in
  *  April, May, November and January), each season sweeping in behind a hard
  *  front the way a season moves across the land. It rests off screen. */
-export function SeasonLoop({
-  className,
-  lazy = false,
-}: {
-  className?: string;
-  /** Below the first screen: load the photos when it comes near. */
-  lazy?: boolean;
-}) {
+export function SeasonLoop({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [away, setAway] = useState(false);
   // It starts once every photograph is in: a season still loading would pop
@@ -55,10 +48,7 @@ export function SeasonLoop({
             onLoad={arrived}
             onError={arrived}
             decoding='async'
-            // The others wait behind the sweep, clipped away, and a browser never
-            // lazy-loads what it cannot see: they follow once winter is in.
-            loading={lazy && (i === 0 || loaded === 0) ? 'lazy' : undefined}
-            fetchPriority={!lazy && i === 0 ? 'high' : undefined}
+            fetchPriority={i === 0 ? 'high' : undefined}
           />
         ))}
         <span className={styles.front} />
@@ -68,7 +58,7 @@ export function SeasonLoop({
 }
 
 /** The photographer's credit, which the licence asks for: at the foot of every
- *  page that shows the loop. NOTICE.md names each photograph. */
+ *  page that shows the avenue. NOTICE.md names each photograph. */
 export function SeasonCredit({ className }: { className?: string }) {
   const { t } = useTranslation('lifetime');
   return (
