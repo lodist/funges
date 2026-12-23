@@ -85,7 +85,7 @@ export default function FrontPage() {
             <Door key={space} space={space} lang={lang} />
           ))}
         </div>
-        {/* "Since you were born", a Terra page: the year at one tree beside
+        {/* "Since you were born", a Terra page: the year on one road beside
             its question, on the hero's sand. */}
         <section data-space='terra' className={styles.born}>
           <SeasonLoop lazy className={styles.bornLoop} />
