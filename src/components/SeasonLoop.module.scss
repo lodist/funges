@@ -1,0 +1,172 @@
+// A year on one beech avenue. Winter lies underneath; spring, summer and autumn sweep
+// in over it behind a hard, slanted front, then all three sweep off together
+// and winter is back. Hard edges, no fades: the house's clean lines.
+//
+// Every edge leans the same way: its top runs 14% of the width ahead of its
+// foot. A front at E reaches from (E, top) to (E − 14%, foot); it travels
+// from −1% (just off the left) to 115% (just off the right). The layers'
+// polygons all list the same four corners, so each sweep interpolates.
+$cycle: 20s; // four seasons of 5 s
+$sweep: 8%; // 1.6 s of each 5
+$hidden-left: polygon(-1% 0, -1% 0, -15% 100%, -15% 100%);
+$shown: polygon(-1% 0, 115% 0, 101% 100%, -15% 100%);
+$hidden-right: polygon(115% 0, 115% 0, 101% 100%, 101% 100%);
+// The front itself: a 3px line just behind the edge.
+$line-start: polygon(
+  calc(-1% - 3px) 0,
+  -1% 0,
+  -15% 100%,
+  calc(-15% - 3px) 100%
+);
+$line-end: polygon(
+  calc(115% - 3px) 0,
+  115% 0,
+  101% 100%,
+  calc(101% - 3px) 100%
+);
+
+.loop {
+  position: relative;
+  overflow: hidden;
+  background: var(--muted);
+}
+.zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 72%; // where the road ends, in all four photographs
+  animation: zoom $cycle * 2 ease-in-out infinite alternate;
+  > * {
+    position: absolute;
+    inset: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.spring,
+.summer,
+.autumn,
+.front {
+  // A beat of winter first, while the other photographs arrive.
+  animation-delay: 1.2s;
+  animation-duration: $cycle;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.spring,
+.summer,
+.autumn {
+  clip-path: $hidden-left;
+}
+.spring {
+  animation-name: spring;
+}
+.summer {
+  animation-name: summer;
+}
+.autumn {
+  animation-name: autumn;
+}
+.front {
+  clip-path: $line-start;
+  background: oklch(0.89 0.05 90); // the pages' sand
+  animation-name: front;
+}
+
+.away,
+.away * {
+  animation-play-state: paused;
+}
+
+@keyframes spring {
+  0% {
+    clip-path: $hidden-left;
+  }
+  #{$sweep},
+  75% {
+    clip-path: $shown;
+  }
+  #{75% + $sweep},
+  100% {
+    clip-path: $hidden-right;
+  }
+}
+@keyframes summer {
+  0%,
+  25% {
+    clip-path: $hidden-left;
+  }
+  #{25% + $sweep},
+  75% {
+    clip-path: $shown;
+  }
+  #{75% + $sweep},
+  100% {
+    clip-path: $hidden-right;
+  }
+}
+@keyframes autumn {
+  0%,
+  50% {
+    clip-path: $hidden-left;
+  }
+  #{50% + $sweep},
+  75% {
+    clip-path: $shown;
+  }
+  #{75% + $sweep},
+  100% {
+    clip-path: $hidden-right;
+  }
+}
+// The line crosses with each of the four sweeps, then jumps back unseen.
+@keyframes front {
+  0%,
+  25%,
+  50%,
+  75% {
+    clip-path: $line-start;
+  }
+  #{$sweep},
+  #{25% + $sweep},
+  #{50% + $sweep},
+  #{75% + $sweep} {
+    clip-path: $line-end;
+  }
+  #{$sweep + 0.01%},
+  #{25% + $sweep + 0.01%},
+  #{50% + $sweep + 0.01%},
+  #{75% + $sweep + 0.01%},
+  100% {
+    clip-path: $line-start;
+  }
+}
+@keyframes zoom {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+// Still: the four seasons side by side, in slanted bands.
+@media (prefers-reduced-motion: reduce) {
+  .zoom,
+  .zoom > * {
+    animation: none;
+  }
+  .spring {
+    clip-path: polygon(32% 0, 115% 0, 101% 100%, 18% 100%);
+  }
+  .summer {
+    clip-path: polygon(57% 0, 115% 0, 101% 100%, 43% 100%);
+  }
+  .autumn {
+    clip-path: polygon(82% 0, 115% 0, 101% 100%, 68% 100%);
+  }
+  .front {
+    display: none;
+  }
+}

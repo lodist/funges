@@ -290,6 +290,11 @@ export const APP_PAGES: AppPage[] = [
     title: 'instructions:huerta.seoTitle',
     description: 'instructions:huerta.subtitle',
   },
+  {
+    path: '/data/since-you-were-born/',
+    title: 'lifetime:seoTitle',
+    description: 'lifetime:seoDescription',
+  },
   // Opens the atlas's first place and species, whose page is the one to find.
   {
     path: '/data/seasons/',

@@ -349,7 +349,8 @@
     "tabs": {
       "label": "Informes de datos",
       "conditions": "Condiciones",
-      "seasons": "Atlas de temporadas"
+      "seasons": "Atlas de temporadas",
+      "lifetime": "Desde que naciste"
     },
     "atlas": {
       "subtitle": "Cómo transcurre la temporada de cada seta, lugar por lugar.",

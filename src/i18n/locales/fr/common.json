@@ -349,7 +349,8 @@
     "tabs": {
       "label": "Rapports de données",
       "conditions": "Conditions",
-      "seasons": "Atlas des saisons"
+      "seasons": "Atlas des saisons",
+      "lifetime": "Depuis votre naissance"
     },
     "atlas": {
       "subtitle": "Comment la saison de chaque champignon se déroule, lieu par lieu.",

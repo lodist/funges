@@ -111,6 +111,28 @@ browser.
 
 The attribution is carried in the `hillshade` source of every MapLibre style.
 
+## Beech avenue photographs
+
+The four seasons on "Since you were born" and on Terra's front page
+(`public/lifetime/beech-*.webp`) are photographs of one road near Dülmen, Germany, by
+**Dietmar Rabich**, licensed CC BY-SA 4.0
+(<https://creativecommons.org/licenses/by-sa/4.0/>). Funges cropped them to the same
+view and made them smaller. `beech-year.webp` joins all four into one picture, side by
+side. The changed versions carry the same licence.
+
+- April: Dietmar Rabich / Wikimedia Commons /
+  ["Dülmen, Kirchspiel, Waldweg -- 2016 -- 2000"](https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_Waldweg_--_2016_--_2000.jpg) /
+  CC BY-SA 4.0
+- May: Dietmar Rabich / Wikimedia Commons /
+  ["Dülmen, Börnste, Waldgebiet -- 2018 -- 2348"](https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Waldgebiet_--_2018_--_2348.jpg) /
+  CC BY-SA 4.0
+- November: Dietmar Rabich / Wikimedia Commons /
+  ["Dülmen, Börnste, Waldweg -- 2015 -- 9911"](https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Waldweg_--_2015_--_9911.jpg) /
+  CC BY-SA 4.0
+- January: Dietmar Rabich / Wikimedia Commons /
+  ["Dülmen, Kirchspiel, Börnste, Neusträßer Bruch -- 2025 -- 7028"](https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_B%C3%B6rnste,_Neustr%C3%A4%C3%9Fer_Bruch_--_2025_--_7028.jpg) /
+  CC BY-SA 4.0
+
 ## Species occurrence data
 
 The regional species list used as the identification vocabulary was derived from

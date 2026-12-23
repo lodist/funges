@@ -1,0 +1,125 @@
+{
+  "seoTitle": "Desde que naciste: cómo se ha movido la primavera donde creciste",
+  "seoDescription": "Elige el lugar donde creciste y el año en que naciste: lo tarde que llegó esa primavera, cómo fue el año de setas y cómo se ha movido la primavera desde entonces.",
+  "subtitle": "La primavera en que naciste, comparada con las de antes y después, y cómo se ha movido desde entonces.",
+  "eyebrow": "Desde que naciste",
+  "title": "¿Cómo se ha movido la primavera desde que naciste?",
+  "intro": "Para quien nació entre {{from}} y {{to}} y creció en Europa o en Estados Unidos.",
+  "form": {
+    "town": "Dónde creciste",
+    "townPlaceholder": "Pueblo o ciudad",
+    "year": "Año de nacimiento",
+    "submit": "Ver mi primavera",
+    "pickTown": "Elige tu pueblo o ciudad de la lista.",
+    "yearRange": "Elige un año entre {{from}} y {{to}}.",
+    "searchFailed": "La lista de lugares no se ha cargado. Vuelve a intentarlo en un momento.",
+    "noTown": "No hay ningún lugar con ese nombre."
+  },
+  "notCovered": "No tenemos este lugar. Tenemos la mayoría de los pueblos y ciudades de Europa y Estados Unidos.",
+  "failed": "Los datos no se han cargado. Vuelve a intentarlo en un momento.",
+  "verdict": {
+    "late": "La primavera en que naciste llegó tarde.",
+    "fewLate": "La primavera en que naciste llegó unos días tarde.",
+    "onTime": "La primavera en que naciste llegó a su hora.",
+    "fewEarly": "La primavera en que naciste llegó unos días antes.",
+    "early": "La primavera en que naciste llegó pronto.",
+    "mixed": "La primavera en que naciste fue irregular."
+  },
+  "events": {
+    "hazel": "Avellano en flor",
+    "cherry": "Cerezo en flor",
+    "chestnut": "Hojas del castaño de Indias",
+    "elder": "Saúco en flor",
+    "lilacLeaf": "Hojas de la lila",
+    "lilac": "Lila en flor",
+    "honeysuckle": "Madreselva en flor",
+    "frost": "Última helada"
+  },
+  "photos": {
+    "hazel": "Amentos de avellano en flor en una rama desnuda",
+    "cherry": "Flores de cerezo en una rama",
+    "chestnut": "Yemas de castaño de Indias abriéndose en hojas",
+    "elder": "Flores de saúco",
+    "lilacLeaf": "Yemas de lila abriéndose en hojas",
+    "lilac": "Lila en flor",
+    "honeysuckle": "Madreselva en flor",
+    "frost": "Flores blancas de cerezo con escarcha"
+  },
+  "hero": {
+    "late_one": "Día tarde",
+    "late_other": "Días tarde",
+    "early_one": "Día antes",
+    "early_other": "Días antes",
+    "onTime": "A su hora",
+    "usual": "lo normal",
+    "weeks_one": "{{count}} sem.",
+    "weeks_other": "{{count}} sem.",
+    "later_one": "Más tarde que en {{beyond}} de las {{count}} primaveras de antes y después.",
+    "later_other": "Más tarde que en {{beyond}} de las {{count}} primaveras de antes y después.",
+    "earlier_one": "Antes que en {{beyond}} de las {{count}} primaveras de antes y después.",
+    "earlier_other": "Antes que en {{beyond}} de las {{count}} primaveras de antes y después.",
+    "usualCaption": "Más o menos como en las primaveras de antes y después."
+  },
+  "row": {
+    "late_one": "{{count}} día tarde",
+    "late_other": "{{count}} días tarde",
+    "early_one": "{{count}} día antes",
+    "early_other": "{{count}} días antes",
+    "onTime": "a su hora"
+  },
+  "spring": {
+    "title": "La primavera de {{year}}",
+    "lead": "Cada uno comparado con su día habitual en las primaveras de {{from}} a {{to}}.",
+    "earlier": "antes",
+    "usual": "lo normal",
+    "later": "más tarde"
+  },
+  "mushrooms": {
+    "title": "El tiempo para setas en {{year}}",
+    "good": "Un buen año de setas.",
+    "poor": "Un mal año de setas.",
+    "mixed": "Un año de setas desigual.",
+    "ordinary": "Un año de setas normal.",
+    "lead": "Cada barra es un año en los alrededores de {{town}}, de {{from}} a {{to}}: por encima de la línea, uno mejor de lo normal; por debajo, uno peor.",
+    "best1": "el mejor año de {{years}}",
+    "bestN": "el {{rank}} mejor año de {{years}}",
+    "worst1": "el peor año de {{years}}",
+    "worstN": "el {{rank}} peor año de {{years}}",
+    "ordinaryYear": "un año normal"
+  },
+  "since": {
+    "titleEarlier": "Desde entonces, la primavera llega antes",
+    "titleLater": "Desde entonces, la primavera llega más tarde",
+    "titleSame": "Desde entonces, la primavera apenas se ha movido",
+    "records_one": "En los alrededores de {{town}}, hay gente que apunta cada año desde los años cincuenta cuándo florecen y echan hojas las plantas. Esto es lo que vieron {{count}} de ellos en las primaveras alrededor de tu nacimiento ({{then}}) y en las diez últimas que tenemos ({{now}}).",
+    "records_other": "En los alrededores de {{town}}, hay gente que apunta cada año desde los años cincuenta cuándo florecen y echan hojas las plantas. Esto es lo que vieron {{count}} de ellos en las primaveras alrededor de tu nacimiento ({{then}}) y en las diez últimas que tenemos ({{now}}).",
+    "weather": "Las primaveras alrededor de tu nacimiento ({{then}}) comparadas con las diez últimas que tenemos ({{now}}).",
+    "earlierBy_one": "{{count}} día antes",
+    "earlierBy_other": "{{count}} días antes",
+    "laterBy_one": "{{count}} día más tarde",
+    "laterBy_other": "{{count}} días más tarde",
+    "aboutEarlier_one": "alrededor de {{count}} día antes",
+    "aboutEarlier_other": "unos {{count}} días antes",
+    "aboutLater_one": "alrededor de {{count}} día más tarde",
+    "aboutLater_other": "unos {{count}} días más tarde",
+    "monthEarlier": "un mes antes",
+    "monthLater": "un mes más tarde",
+    "noChange": "más o menos igual"
+  },
+  "frost": {
+    "contrast": "Las flores llegan antes. La helada, no.",
+    "later": "La última helada llega ahora más tarde.",
+    "earlier": "La última helada llega ahora antes.",
+    "same": "La última helada apenas se ha movido.",
+    "textLater_one": "En los alrededores de {{town}}, la última helada de primavera llega ahora {{count}} día más tarde que en {{then}} ({{stations}} estaciones meteorológicas en 100 km a la redonda).",
+    "textLater_other": "En los alrededores de {{town}}, la última helada de primavera llega ahora {{count}} días más tarde que en {{then}} ({{stations}} estaciones meteorológicas en 100 km a la redonda).",
+    "textEarlier_one": "En los alrededores de {{town}}, la última helada de primavera llega ahora {{count}} día antes que en {{then}} ({{stations}} estaciones meteorológicas en 100 km a la redonda).",
+    "textEarlier_other": "En los alrededores de {{town}}, la última helada de primavera llega ahora {{count}} días antes que en {{then}} ({{stations}} estaciones meteorológicas en 100 km a la redonda).",
+    "textSame": "En los alrededores de {{town}}, la última helada de primavera llega más o menos como en {{then}} ({{stations}} estaciones meteorológicas en 100 km a la redonda)."
+  },
+  "sources": {
+    "note": "El análisis se basa en nuestros modelos y en datos históricos.",
+    "link": "Fuentes",
+    "photos": "Fotos de la avenida de hayas:"
+  }
+}

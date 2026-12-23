@@ -48,6 +48,7 @@ const KEY_DATASETS = [
   ['gbif', SIGHTINGS],
   ['era5', WEATHER],
   ['forestAir', WEATHER],
+  ['lifetime', SIGHTINGS],
 ] as const;
 
 /** A heading the copy ends with a colon reads without it. */
@@ -321,7 +322,14 @@ export default function InstructionsPage() {
 
                 <div className='grid gap-4 md:grid-cols-2'>
                   {KEY_DATASETS.map(([key, tint]) => (
-                    <div key={key} className={cn('rounded-lg p-4', tint)}>
+                    <div
+                      key={key}
+                      id={`source-${key}`}
+                      className={cn(
+                        'scroll-mt-6 rounded-lg p-4 wrap-anywhere',
+                        tint
+                      )}
+                    >
                       <h5 className='font-semibold text-foreground mb-2'>
                         {t(`prediction.keyDatasets.${key}.title`)}
                       </h5>

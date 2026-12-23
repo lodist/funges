@@ -272,6 +272,7 @@ describe('every page the site serves', () => {
     for (const route of [
       'data',
       'data/seasons',
+      'data/since-you-were-born',
       'delete-account',
       'huerta',
       'huerta/account',

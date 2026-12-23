@@ -134,6 +134,12 @@
         "source": "Fonte: Deutscher Wetterdienst (DWD), Open Data; Centro Europeu de Previsões Meteorológicas a Médio Prazo (ECMWF)",
         "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
       },
+      "lifetime": {
+        "title": "11. Registos de plantas e geadas (\"Desde que você nasceu\")",
+        "description": "Há décadas que há quem anote quando as plantas florescem e ganham folhas: na Alemanha e na Suíça desde os anos 1950, nos Estados Unidos desde 1956. As estações meteorológicas registaram as noites de geada. Com esses dados a Funges aprendeu como as plantas seguem o tempo e assim pode reconstruir a primavera de qualquer ano desde 1951 a partir do tempo que fez. Onde há observadores suficientes perto de uma cidade, \"Desde que você nasceu\" mostra as datas deles.",
+        "source": "Fonte: Deutscher Wetterdienst (DWD), MeteoSwiss, USA National Phenology Network, NOAA, Open-Meteo",
+        "citation": "Citation: Deutscher Wetterdienst (DWD), Climate Data Center: phenological observations and daily station records, modified. CC BY 4.0. MeteoSwiss: phenological observations and daily station records, modified. Rosemartin, A. H., Denny, E. G., Weltzin, J. F., et al. (2015). Lilac and honeysuckle phenology data 1956–2014. Scientific Data, 2, 150038. https://doi.org/10.1038/sdata.2015.38. CC0. Menne, M. J., Durre, I., Korzeniewski, B., et al. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. NOAA National Climatic Data Center. https://doi.org/10.7289/V5D21VHZ. Daily weather since 1950: ERA5 (dataset 9), through Open-Meteo (https://open-meteo.com), CC BY 4.0."
+      },
       "additional": "O tempo diário vem das previsões do WeatherAPI.com, e cada alteração do modelo é verificada com avistamentos recentes que o modelo nunca viu."
     }
   },

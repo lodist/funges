@@ -2,12 +2,22 @@ import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
-/** The Data page's two reports: today's conditions (the main one) and the season atlas. */
-export function DataTabs({ active }: { active: 'conditions' | 'seasons' }) {
+/** The Data page's reports: today's conditions (the main one), the season
+ *  atlas and how spring has moved since a year of birth. */
+export function DataTabs({
+  active,
+}: {
+  active: 'conditions' | 'seasons' | 'lifetime';
+}) {
   const { t } = useTranslation('common');
   const tabs = [
     { id: 'conditions', to: '/data', label: t('data.tabs.conditions') },
     { id: 'seasons', to: '/data/seasons', label: t('data.tabs.seasons') },
+    {
+      id: 'lifetime',
+      to: '/data/since-you-were-born',
+      label: t('data.tabs.lifetime'),
+    },
   ] as const;
 
   return (
@@ -15,7 +25,7 @@ export function DataTabs({ active }: { active: 'conditions' | 'seasons' }) {
     // green halo with dark green text, the other readable green.
     <nav
       aria-label={t('data.tabs.label')}
-      className='-ml-1 inline-flex items-center gap-1 self-start rounded-full p-1'
+      className='-ml-1 inline-flex flex-wrap items-center gap-1 self-start rounded-full p-1'
     >
       {tabs.map(tab => {
         const isActive = tab.id === active;

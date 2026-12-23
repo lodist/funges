@@ -354,7 +354,8 @@
     "tabs": {
       "label": "Data reports",
       "conditions": "Conditions",
-      "seasons": "Season atlas"
+      "seasons": "Season atlas",
+      "lifetime": "Since you were born"
     },
     "atlas": {
       "subtitle": "How each mushroom's season plays out, place by place.",

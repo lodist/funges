@@ -1,0 +1,125 @@
+{
+  "seoTitle": "Since you were born: how spring has moved where you grew up",
+  "seoDescription": "Pick the town you grew up in and the year you were born: how late that spring came, how the mushroom year went and how spring has moved since.",
+  "subtitle": "The spring you were born, set against the springs around it, and how it has moved since.",
+  "eyebrow": "Since you were born",
+  "title": "How has spring moved since you were born?",
+  "intro": "For anyone born from {{from}} to {{to}} who grew up in Europe or the United States.",
+  "form": {
+    "town": "Where you grew up",
+    "townPlaceholder": "Town",
+    "year": "Born in",
+    "submit": "Show my spring",
+    "pickTown": "Pick your town from the list.",
+    "yearRange": "Pick a year from {{from}} to {{to}}.",
+    "searchFailed": "The town list did not load. Try again in a moment.",
+    "noTown": "No town by that name."
+  },
+  "notCovered": "We don't have this town. We have most towns in Europe and the United States.",
+  "failed": "The numbers did not load. Try again in a moment.",
+  "verdict": {
+    "late": "The spring you were born started late.",
+    "fewLate": "The spring you were born came a few days late.",
+    "onTime": "The spring you were born came on time.",
+    "fewEarly": "The spring you were born came a few days early.",
+    "early": "The spring you were born started early.",
+    "mixed": "The spring you were born was a mixed one."
+  },
+  "events": {
+    "hazel": "Hazel in flower",
+    "cherry": "Cherry blossom",
+    "chestnut": "Horse chestnut in leaf",
+    "elder": "Elder in flower",
+    "lilacLeaf": "Lilac in leaf",
+    "lilac": "Lilac in flower",
+    "honeysuckle": "Honeysuckle in flower",
+    "frost": "Last frost"
+  },
+  "photos": {
+    "hazel": "Hazel catkins in flower on a bare twig",
+    "cherry": "Cherry blossom on a branch",
+    "chestnut": "Horse chestnut buds opening into leaf",
+    "elder": "Elderflowers in bloom",
+    "lilacLeaf": "Lilac buds opening into leaf",
+    "lilac": "Lilac in flower",
+    "honeysuckle": "Honeysuckle in flower",
+    "frost": "White cherry blossom rimmed with frost"
+  },
+  "hero": {
+    "late_one": "Day late",
+    "late_other": "Days late",
+    "early_one": "Day early",
+    "early_other": "Days early",
+    "onTime": "On time",
+    "usual": "usual",
+    "weeks_one": "{{count}} wk",
+    "weeks_other": "{{count}} wks",
+    "later_one": "Later than in {{beyond}} of the {{count}} spring around it.",
+    "later_other": "Later than in {{beyond}} of the {{count}} springs around it.",
+    "earlier_one": "Earlier than in {{beyond}} of the {{count}} spring around it.",
+    "earlier_other": "Earlier than in {{beyond}} of the {{count}} springs around it.",
+    "usualCaption": "About as in the springs around it."
+  },
+  "row": {
+    "late_one": "{{count}} day late",
+    "late_other": "{{count}} days late",
+    "early_one": "{{count}} day early",
+    "early_other": "{{count}} days early",
+    "onTime": "on time"
+  },
+  "spring": {
+    "title": "The spring of {{year}}",
+    "lead": "Each one set against its usual day in the springs from {{from}} to {{to}}.",
+    "earlier": "earlier",
+    "usual": "usual",
+    "later": "later"
+  },
+  "mushrooms": {
+    "title": "Mushroom weather in {{year}}",
+    "good": "A good mushroom year.",
+    "poor": "A poor mushroom year.",
+    "mixed": "A mixed mushroom year.",
+    "ordinary": "An ordinary mushroom year.",
+    "lead": "Each bar is one year around {{town}}, from {{from}} to {{to}}: above the line a better one than usual, below a worse one.",
+    "best1": "best in {{years}} years",
+    "bestN": "{{rank}} best in {{years}} years",
+    "worst1": "worst in {{years}} years",
+    "worstN": "{{rank}} worst in {{years}} years",
+    "ordinaryYear": "an ordinary year"
+  },
+  "since": {
+    "titleEarlier": "Since then, spring comes earlier",
+    "titleLater": "Since then, spring comes later",
+    "titleSame": "Since then, spring has hardly moved",
+    "records_one": "Around {{town}}, people have written down every year since the 1950s when the plants flower and leaf out. Here is what {{count}} of them saw in the springs around your birth ({{then}}) and in the last ten we have ({{now}}).",
+    "records_other": "Around {{town}}, people have written down every year since the 1950s when the plants flower and leaf out. Here is what {{count}} of them saw in the springs around your birth ({{then}}) and in the last ten we have ({{now}}).",
+    "weather": "The springs around your birth ({{then}}) compared with the last ten we have ({{now}}).",
+    "earlierBy_one": "{{count}} day earlier",
+    "earlierBy_other": "{{count}} days earlier",
+    "laterBy_one": "{{count}} day later",
+    "laterBy_other": "{{count}} days later",
+    "aboutEarlier_one": "about {{count}} day earlier",
+    "aboutEarlier_other": "about {{count}} days earlier",
+    "aboutLater_one": "about {{count}} day later",
+    "aboutLater_other": "about {{count}} days later",
+    "monthEarlier": "a month earlier",
+    "monthLater": "a month later",
+    "noChange": "about the same"
+  },
+  "frost": {
+    "contrast": "The flowers come earlier. The frost doesn't.",
+    "later": "The last frost now comes later.",
+    "earlier": "The last frost now comes earlier.",
+    "same": "The last frost has hardly moved.",
+    "textLater_one": "Around {{town}} the last frost of spring now comes {{count}} day later than in {{then}} ({{stations}} weather stations within 100 km).",
+    "textLater_other": "Around {{town}} the last frost of spring now comes {{count}} days later than in {{then}} ({{stations}} weather stations within 100 km).",
+    "textEarlier_one": "Around {{town}} the last frost of spring now comes {{count}} day earlier than in {{then}} ({{stations}} weather stations within 100 km).",
+    "textEarlier_other": "Around {{town}} the last frost of spring now comes {{count}} days earlier than in {{then}} ({{stations}} weather stations within 100 km).",
+    "textSame": "Around {{town}} the last frost of spring comes about when it did in {{then}} ({{stations}} weather stations within 100 km)."
+  },
+  "sources": {
+    "note": "The analysis is based on our models and historical data.",
+    "link": "Sources",
+    "photos": "Photos of the beech avenue:"
+  }
+}
