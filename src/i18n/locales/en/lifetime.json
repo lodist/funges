@@ -118,7 +118,7 @@
     "textSame": "Around {{town}} the last frost of spring comes about when it did in {{then}} ({{stations}} weather stations within 100 km)."
   },
   "sources": {
-    "note": "We pieced {{year}} together from that year's weather. It is an estimate and can be about a week out.",
+    "note": "The analysis is based on our models and historical data.",
     "link": "Sources",
     "photos": "Photos of the beech avenue:"
   }

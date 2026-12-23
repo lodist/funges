@@ -597,7 +597,7 @@ function Story({
       ) : null}
 
       <footer className={styles.sources}>
-        {t('sources.note', { year })}{' '}
+        {t('sources.note')}{' '}
         <Link to='/instructions' hash='source-lifetime'>
           {t('sources.link')}
         </Link>

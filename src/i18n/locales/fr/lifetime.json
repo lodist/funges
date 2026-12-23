@@ -118,7 +118,7 @@
     "textSame": "Autour de {{town}}, la dernière gelée de printemps arrive à peu près comme en {{then}} ({{stations}} stations météo dans un rayon de 100 km)."
   },
   "sources": {
-    "note": "Nous avons reconstitué {{year}} à partir de la météo de l'époque. C'est une estimation, à une semaine près environ.",
+    "note": "L'analyse repose sur nos modèles et sur les données historiques.",
     "link": "Sources",
     "photos": "Photos de l'allée de hêtres :"
   }

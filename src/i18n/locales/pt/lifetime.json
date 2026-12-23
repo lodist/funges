@@ -118,7 +118,7 @@
     "textSame": "Nos arredores de {{town}}, a última geada da primavera chega mais ou menos como em {{then}} ({{stations}} estações meteorológicas num raio de 100 km)."
   },
   "sources": {
-    "note": "Reconstruímos {{year}} a partir do tempo que fez naquele ano. É uma estimativa e pode errar por cerca de uma semana.",
+    "note": "A análise se baseia nos nossos modelos e em dados históricos.",
     "link": "Fontes",
     "photos": "Fotos da alameda de faias:"
   }

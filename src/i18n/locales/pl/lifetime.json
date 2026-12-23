@@ -146,7 +146,7 @@
     "textSame": "{{town}} i okolice: ostatni wiosenny przymrozek przychodzi mniej więcej tak jak w latach {{then}} ({{stations}} stacji meteorologicznych w promieniu 100 km)."
   },
   "sources": {
-    "note": "Rok {{year}} odtworzyliśmy z ówczesnej pogody. To szacunek, który może się mylić o około tydzień.",
+    "note": "Analiza opiera się na naszych modelach i danych historycznych.",
     "link": "Źródła",
     "photos": "Zdjęcia alei bukowej:"
   }
