@@ -3,7 +3,7 @@
   "seoDescription": "Choisissez la ville où vous avez grandi et votre année de naissance : à quel point ce printemps est venu tard, comment s'est passée l'année des champignons et comment le printemps a bougé depuis.",
   "subtitle": "Le printemps de votre naissance, comparé aux printemps d'avant et d'après, et comment il a bougé depuis.",
   "eyebrow": "Depuis votre naissance",
-  "title": "Comment le printemps a-t-il bougé depuis votre naissance ?",
+  "title": "Comment a bougé le printemps depuis votre naissance ?",
   "intro": "Pour toute personne née entre {{from}} et {{to}} qui a grandi en Europe ou aux États-Unis.",
   "form": {
     "town": "Où vous avez grandi",
