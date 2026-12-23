@@ -136,7 +136,7 @@ export default function LifetimePage() {
       <DataTabs active='lifetime' />
 
       <article className={styles.story}>
-        {/* The question on the deep green, the year at one tree beside it.
+        {/* The question on the deep green, the year on one road beside it.
             The answer takes the question's place. */}
         <header className={styles.head}>
           <div className={styles.panel}>
