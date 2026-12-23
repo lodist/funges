@@ -126,6 +126,7 @@
     "weather": "Seither: auf die gleiche Art berechnet, aus dem Wetter von {{then}} und von {{now}}.",
     "stations": "Der letzte Frost seither: die Wetterstationen in der Nähe.",
     "era5": "Enthält veränderte Informationen des Copernicus Climate Change Service (ERA5).",
-    "credits": "Pflanzen- und Stationsdaten: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSchweiz, NOAA GHCN."
+    "credits": "Pflanzen- und Stationsdaten: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSchweiz, NOAA GHCN.",
+    "photos": "Fotos der Buchenallee:"
   }
 }

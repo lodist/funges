@@ -154,6 +154,7 @@
     "weather": "Od tamtej pory: wyliczone w ten sam sposób, z pogody lat {{then}} i {{now}}.",
     "stations": "Ostatni przymrozek od tamtej pory: pobliskie stacje meteorologiczne.",
     "era5": "Zawiera zmodyfikowane informacje Copernicus Climate Change Service (ERA5).",
-    "credits": "Dane o roślinach i ze stacji: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN."
+    "credits": "Dane o roślinach i ze stacji: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN.",
+    "photos": "Zdjęcia alei bukowej:"
   }
 }

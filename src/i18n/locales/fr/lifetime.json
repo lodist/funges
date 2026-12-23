@@ -126,6 +126,7 @@
     "weather": "Depuis : calculé de la même façon, à partir de la météo de {{then}} et de {{now}}.",
     "stations": "La dernière gelée depuis : les stations météo proches.",
     "era5": "Contient des informations modifiées du Copernicus Climate Change Service (ERA5).",
-    "credits": "Relevés des plantes et des stations : Deutscher Wetterdienst (DWD, CC BY 4.0), MétéoSuisse, NOAA GHCN."
+    "credits": "Relevés des plantes et des stations : Deutscher Wetterdienst (DWD, CC BY 4.0), MétéoSuisse, NOAA GHCN.",
+    "photos": "Photos de l'allée de hêtres :"
   }
 }

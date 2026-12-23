@@ -126,6 +126,7 @@
     "weather": "Da allora: calcolato allo stesso modo, dal tempo del {{then}} e del {{now}}.",
     "stations": "L'ultima gelata da allora: le stazioni meteo vicine.",
     "era5": "Contiene informazioni modificate del Copernicus Climate Change Service (ERA5).",
-    "credits": "Dati su piante e stazioni: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSvizzera, NOAA GHCN."
+    "credits": "Dati su piante e stazioni: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSvizzera, NOAA GHCN.",
+    "photos": "Foto del viale di faggi:"
   }
 }

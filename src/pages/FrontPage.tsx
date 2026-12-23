@@ -14,7 +14,7 @@ import {
 import { isPlayApp } from '@/lib/platform';
 import { spaceDoor, visibleSpaces, type Space } from '@/lib/spaces';
 import { RunningSquirrel } from '@/components/RunningSquirrel';
-import { SeasonLoop } from '@/components/SeasonLoop';
+import { SeasonCredit, SeasonLoop } from '@/components/SeasonLoop';
 import { HuertaLiveLine } from './HuertaLandingPage';
 import { LiveLine } from './LandingPage';
 import styles from './FrontPage.module.scss';
@@ -113,6 +113,7 @@ export default function FrontPage() {
               </Link>
             ))}
           </nav>
+          <SeasonCredit className='basis-full' />
         </footer>
       </div>
     </>

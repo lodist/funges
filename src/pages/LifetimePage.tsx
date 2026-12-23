@@ -7,7 +7,7 @@ import { DataTabs } from '@/components/DataTabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
-import { SeasonLoop } from '@/components/SeasonLoop';
+import { SeasonCredit, SeasonLoop } from '@/components/SeasonLoop';
 import { useSpeciesData } from '@/data/species';
 import { searchTowns, type Town } from '@/lib/huerta-api';
 import {
@@ -169,6 +169,7 @@ export default function LifetimePage() {
           <p className={styles.section}>{t('notCovered')}</p>
         )}
       </article>
+      <SeasonCredit className='mt-4' />
     </div>
   );
 }

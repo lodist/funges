@@ -126,6 +126,7 @@
     "weather": "Desde então: calculado do mesmo jeito, a partir do tempo de {{then}} e de {{now}}.",
     "stations": "A última geada desde então: as estações meteorológicas próximas.",
     "era5": "Contém informações modificadas do Copernicus Climate Change Service (ERA5).",
-    "credits": "Dados de plantas e estações: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN."
+    "credits": "Dados de plantas e estações: Deutscher Wetterdienst (DWD, CC BY 4.0), MeteoSwiss, NOAA GHCN.",
+    "photos": "Fotos da alameda de faias:"
   }
 }
