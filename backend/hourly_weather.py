@@ -137,7 +137,8 @@ def source_vars(source, fields, hours, init):
             continue
         valid = sorted(set.intersection(*(set(fields[name]) for name in names)))
         stacked = [np.stack([fields[name][v] for v in valid]) for name in names]
-        out[var] = to_hours(kind, pd.DatetimeIndex(valid), convert(*stacked), hours, init)
+        # As the file keeps them: in to_hours' float64 two models' hours were 2.5 GB.
+        out[var] = to_hours(kind, pd.DatetimeIndex(valid), convert(*stacked), hours, init).astype(np.float32)
     return out
 
 
@@ -152,13 +153,14 @@ def blend(layers):
 
 
 def to_frame(hours, lats, lons, layers, names):
-    """A row per hour and point; `source` names the run its temperature came from."""
+    """A row per hour and point; `source` names the run its temperature came from. Takes each variable out of
+    `layers` as it goes, so the two are never whole in memory together."""
     n = len(lats)
     missing = np.full((len(hours), n), np.nan, dtype=np.float32)
     frame = pd.DataFrame({"time": hours.repeat(n), "lat": np.tile(lats, len(hours)),
                           "lon": np.tile(lons, len(hours))})
     for var in VARS:
-        given = [layer.get(var, missing) for layer in layers]
+        given = [layer.pop(var, missing) for layer in layers]
         if var == "ground_m":  # of the model each temperature is from (src, t2m_c's), not of the finest
             values = np.where(src >= 0, np.take_along_axis(np.stack(given), np.maximum(src, 0)[None], 0)[0], np.nan)
         else:
@@ -195,8 +197,7 @@ def roll_past(region_dir, start):
     earlier = sorted(p for p in (region_dir / "forecast").glob("*.parquet") if p.stem < f"{start:%Y%m%d%H}")
     if not earlier:
         return []
-    rows = pd.read_parquet(earlier[-1])
-    rows = rows[rows["time"] <= start]
+    rows = pd.read_parquet(earlier[-1], filters=[("time", "<=", start)])   # not its other six days
     past_dir = region_dir / "past"
     past_dir.mkdir(exist_ok=True)
     days = sorted(past_dir.glob("*.parquet"))
@@ -371,9 +372,9 @@ def run(region, points, now=None):
     layers, names = [], []
     for after, (source, init) in zip(reversed(range(len(runs))), runs):
         try:
-            fields = read_source(source, init, int((end - init) / HOUR), lats, lons, session,
-                                 deadline - after * FALLBACK_MINUTES * 60)
-            layers.append(source_vars(source, fields, hours, init))
+            layers.append(source_vars(source, read_source(
+                source, init, int((end - init) / HOUR), lats, lons, session,
+                deadline - after * FALLBACK_MINUTES * 60), hours, init))
             names.append(f"{source.name} {init:%Y-%m-%d %H}z")
         except Exception as e:  # noqa: BLE001
             print(f"Hourly weather: {source.name} failed: {e!r}")

@@ -326,10 +326,35 @@ def test_blight_hours_take_the_runs_day_and_two_before_then_the_forecast(tmp_pat
     for day, n in (("2026-10-28", 24), ("2026-10-29", 24), ("2026-10-30", 24), ("2026-10-31", 18)):
         _hours(f"{day} 01:00", n, 8.0).assign(td2m_c=5.0, precip_mm=0.0, swdown_wm2=0.0).to_parquet(past / f"{day}.parquet")
     forecast = _hours("2026-10-31 19:00", 48, 14.0).assign(td2m_c=12.0, precip_mm=0.0, swdown_wm2=0.0)
-    hours = huerta.blight_hours("SE", forecast)
+    hours, = huerta.blight_hours("SE", forecast)                              # one band of latitudes
     assert hours["time"].min() == pd.Timestamp("2026-10-29 01:00", tz="UTC")   # not the 28th
     assert hours["time"].is_unique and len(hours) == 24 + 24 + 18 + 48
     assert list(hours.columns) == ["time", "lat", "lon", "t2m_c", "td2m_c", "precip_mm", "swdown_wm2"]
+
+
+def test_a_band_of_latitudes_at_a_time_gives_the_same_weather(monkeypatch):
+    rng = np.random.default_rng(0)
+    hours = pd.concat([_blight_hours("2026-11-02 00:00", 9 * 24, lon=float(k % 7)).assign(lat=36 + k / 8)
+                       for k in range(40)], ignore_index=True).sort_values(["time", "lat"], ignore_index=True)
+    hours["t2m_c"] = rng.uniform(np.where(hours["lat"] < 38, -4, 10), 18)         # frost in the south, blight north
+    hours["td2m_c"] = hours["t2m_c"] - rng.uniform(0, 1 + hours["lat"] % 3 * 4)
+    for column, most in (("soil_c", 14), ("precip_mm", 2), ("swdown_wm2", 400), ("ground_m", 900)):
+        hours[column] = rng.uniform(0, most, len(hours))
+
+    def weather():
+        at = ["lat", "lon"]
+        bits = [huerta.blight_bits(band, "2026-11-04") for band in huerta.by_band([hours[:4000], hours[4000:]], list(hours))]
+        return [huerta.conditions(hours)[0].sort_values(at, ignore_index=True), len(bits), pd.concat(bits).sort_index(),
+                *(huerta.day_means([hours[:4000], hours[4000:]], how).sort_index() for how in ("mean", "min"))]
+
+    conditions, bands, bits, *days = weather()
+    monkeypatch.setattr(huerta, "HOURS_AT_ONCE", 1500)
+    conditions2, bands2, bits2, *days2 = weather()
+    assert (bands, bands2) == (1, 6) and 0 < (bits > 0).mean() < 1 and conditions["frostw_night"].notna().any()
+    pd.testing.assert_frame_equal(conditions, conditions2, check_exact=True)
+    pd.testing.assert_series_equal(bits, bits2)
+    for whole, banded in zip(days, days2):
+        pd.testing.assert_frame_equal(whole, banded, check_exact=True)
 
 
 def test_area_files_carry_blight_bits_after_the_daily_air():
