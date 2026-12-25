@@ -184,6 +184,7 @@
     "toggle": "Toggle Sidebar"
   },
   "data": {
+    "loadFailed": "The data could not be loaded. Try again in a moment.",
     "europe": "Europe",
     "unitedStates": "United States",
     "oceania": "Oceania",

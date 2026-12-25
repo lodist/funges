@@ -134,11 +134,16 @@ export function RegionMap({
       );
       for (const shape of shapes) {
         const el = labels.current.get(shape.id);
-        if (el)
-          el.style.transform = `translate(${x + shape.at[0] * next.scale}px, ${y + shape.at[1] * next.scale}px) translate(-50%, -50%)`;
+        if (!el) continue;
+        const left = x + shape.at[0] * next.scale;
+        const top = y + shape.at[1] * next.scale;
+        el.style.transform = `translate(${left}px, ${top}px) translate(-50%, -50%)`;
+        // A name off the map can't be tabbed to.
+        const off = left < 0 || left > width || top < 0 || top > height;
+        el.style.visibility = off ? 'hidden' : '';
       }
     },
-    [originX, originY, shapes]
+    [originX, originY, width, height, shapes]
   );
 
   // Glide to the region chosen, or back out to them all.
@@ -177,34 +182,41 @@ export function RegionMap({
     return () => cancelAnimationFrame(frame);
   }, [target, sheet, apply]);
 
-  // The day's rain and snow. Drawn while the map is on screen; still under
-  // reduced motion.
-  useEffect(() => {
-    const el = canvas.current;
-    const ctx = el?.getContext('2d');
-    if (!el || !ctx || !width || !height) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    el.width = Math.round(width * dpr);
-    el.height = Math.round(height * dpr);
-    const falling = shapes
-      .map(shape => ({ ...shape, row: rows.get(shape.id) }))
-      .filter(s => s.path && (s.row?.precip_mm ?? 0) >= 0.2);
+  // The day's rain and snow. The days change faster than a loop could start
+  // over, so it reads what is on show from here.
+  const onShow = useRef({ rows, selected });
+  useLayoutEffect(() => {
+    onShow.current = { rows, selected };
+  }, [rows, selected]);
 
-    const draw = (seconds: number) => {
+  const drawWeather = useCallback(
+    (seconds: number) => {
+      const el = canvas.current;
+      const ctx = el?.getContext('2d');
+      const v = view.current;
+      if (!el || !ctx || !v || !width || !height) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.round(width * dpr);
+      const h = Math.round(height * dpr);
+      if (el.width !== w || el.height !== h) {
+        el.width = w;
+        el.height = h;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
-      const v = view.current;
-      if (!v) return;
       const dx = originX - v.x * v.scale;
       const dy = originY - v.y * v.scale;
-      for (const { id, path, box, row } of falling) {
+      const { rows, selected } = onShow.current;
+      for (const { id, path, box } of shapes) {
+        const row = rows.get(id);
+        const mm = Math.min(30, row?.precip_mm ?? 0);
+        if (!path || !row || mm < 0.2) continue;
         const x0 = Math.max(0, box[0] * v.scale + dx);
         const x1 = Math.min(width, box[2] * v.scale + dx);
         const y0 = Math.max(0, box[1] * v.scale + dy);
         const y1 = Math.min(height, box[3] * v.scale + dy);
         if (x1 <= x0 || y1 <= y0) continue;
-        const mm = Math.min(30, row!.precip_mm!);
-        const snow = (row!.temp_avg ?? 10) <= SNOW_C;
+        const snow = (row.temp_avg ?? 10) <= SNOW_C;
         const count = Math.min(
           MAX_STREAKS,
           Math.ceil((((x1 - x0) * (y1 - y0)) / 1e4) * mm * STREAKS_PER_MM) + 3
@@ -218,12 +230,12 @@ export function RegionMap({
           dpr * dx,
           dpr * dy
         );
-        ctx.clip(path!);
+        ctx.clip(path);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalAlpha = selected && selected !== id ? 0.35 : 0.85;
         ctx.beginPath();
         // Leaning with the day's wind.
-        const lean = Math.min(0.8, (row!.wind_ms ?? 0) / 14);
+        const lean = Math.min(0.8, (row.wind_ms ?? 0) / 14);
         for (let i = 0; i < count; i++) {
           const pace = snow ? 0.05 + 0.05 * scatter(i, 3) : 0.7 + scatter(i, 3);
           const fall = (scatter(i, 2) + seconds * pace) % 1;
@@ -254,40 +266,40 @@ export function RegionMap({
         }
         ctx.restore();
       }
-    };
+    },
+    [shapes, width, height, originX, originY]
+  );
 
-    if (!falling.length) {
-      draw(0);
-      return;
-    }
+  // It falls while the map is on screen.
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el || prefersReducedMotion()) return;
     let frame = 0;
     let last = 0;
-    let onScreen = true;
-    const still = prefersReducedMotion();
     const loop = (now: number) => {
       // 30 frames a second are plenty for rain.
       if (now - last > 30) {
         last = now;
-        draw(now / 1000);
+        drawWeather(now / 1000);
       }
-      if (onScreen) frame = requestAnimationFrame(loop);
+      frame = requestAnimationFrame(loop);
     };
-    if (still) {
-      // After the view has settled (it jumps there under reduced motion).
-      frame = requestAnimationFrame(() => draw(1));
-      return () => cancelAnimationFrame(frame);
-    }
     const watch = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
-      onScreen = entry.isIntersecting;
-      if (onScreen) frame = requestAnimationFrame(loop);
+      if (entry.isIntersecting) frame = requestAnimationFrame(loop);
     });
     watch.observe(el);
     return () => {
       watch.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [shapes, rows, selected, width, height, originX, originY, target]);
+  }, [drawWeather]);
+  // Under reduced motion it stands still, once the view has jumped there.
+  useEffect(() => {
+    if (!prefersReducedMotion()) return;
+    const frame = requestAnimationFrame(() => drawWeather(1));
+    return () => cancelAnimationFrame(frame);
+  }, [drawWeather, rows, selected, target]);
 
   return (
     <div

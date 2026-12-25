@@ -33,6 +33,9 @@ export function usePlay({
   const [onScreen, setOnScreen] = useState(true);
   const started = useRef(false);
   const position = useRef(rest);
+  /** At `rest` because a run ended there (or motion is off), not because the
+   *  reader chose that step. */
+  const resting = useRef(true);
 
   useEffect(() => {
     const el = stage.current;
@@ -49,9 +52,17 @@ export function usePlay({
     started.current = true;
     const still = prefersReducedMotion();
     position.current = still ? rest : from;
+    resting.current = still;
     setValue(position.current);
     setPlaying(!still);
   }, [ready, from, rest]);
+
+  // Another window, place or mushroom rests somewhere else.
+  useEffect(() => {
+    if (!resting.current) return;
+    position.current = rest;
+    setValue(rest);
+  }, [rest]);
 
   useEffect(() => {
     if (!playing || !onScreen) return;
@@ -66,6 +77,7 @@ export function usePlay({
         if (loop) position.current = first;
         else {
           position.current = rest;
+          resting.current = true;
           setValue(rest);
           setPlaying(false);
           return;
@@ -80,21 +92,25 @@ export function usePlay({
 
   const seek = useCallback((to: number) => {
     position.current = to;
+    resting.current = false;
     setValue(to);
     setPlaying(false);
   }, []);
   const toggle = useCallback(() => {
-    setPlaying(was => {
-      if (!was && !loop && position.current >= last) position.current = first;
-      return !was;
-    });
-  }, [first, last, loop]);
+    // A run that ended plays from the start again, not on from where it rests.
+    if (!playing && !loop && (resting.current || position.current >= last))
+      position.current = first;
+    resting.current = false;
+    setPlaying(!playing);
+  }, [playing, first, last, loop]);
   /** Plays from the start again: a new window or place. */
   const restart = useCallback(
     (from: number) => {
-      position.current = prefersReducedMotion() ? rest : from;
+      const still = prefersReducedMotion();
+      position.current = still ? rest : from;
+      resting.current = still;
       setValue(position.current);
-      setPlaying(!prefersReducedMotion());
+      setPlaying(!still);
     },
     [rest]
   );

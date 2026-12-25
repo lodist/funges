@@ -179,6 +179,7 @@
   },
   "close": "Fechar",
   "data": {
+    "loadFailed": "Não foi possível carregar os dados. Tente novamente daqui a pouco.",
     "europe": "Europa",
     "unitedStates": "Estados Unidos",
     "oceania": "Oceania",

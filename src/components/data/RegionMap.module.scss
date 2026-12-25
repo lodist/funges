@@ -1,7 +1,8 @@
 // The region map: outlines on the deep green, no shades.
 .map {
   position: relative;
-  overflow: hidden;
+  // Not `hidden`: that still scrolls to a name focused at the edge.
+  overflow: clip;
 }
 .sheet,
 .weather {

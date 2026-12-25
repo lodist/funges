@@ -184,6 +184,7 @@
     "toggle": "Attiva/Disattiva barra laterale"
   },
   "data": {
+    "loadFailed": "Non è stato possibile caricare i dati. Riprova tra un momento.",
     "europe": "Europa",
     "unitedStates": "Stati Uniti",
     "oceania": "Oceania",

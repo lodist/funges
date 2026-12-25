@@ -120,14 +120,18 @@ def load_zone_shapes(path: Path = ZONE_SHAPES_PATH) -> dict[str, dict[str, dict]
 
 
 def assign_zones(df: pd.DataFrame, zones: dict[str, dict]) -> pd.Series:
-    """Each row's zone: the first shape that holds its point, None outside them all."""
+    """Each row's zone: the shape that holds its point or, just off the shore, the first
+    within SHORE_DEG of it. None outside them all."""
     points = df[["Longitude", "Latitude"]].drop_duplicates()
     lon, lat = points["Longitude"].to_numpy(), points["Latitude"].to_numpy()
     owner = np.full(len(points), None, dtype=object)
-    for name, zone in zones.items():
-        geom = shapely.geometry.shape(zone["geometry"]).buffer(SHORE_DEG)
-        shapely.prepare(geom)
-        owner[(owner == None) & shapely.contains_xy(geom, lon, lat)] = name  # noqa: E711
+    # The margin is for the shore: first come the shapes themselves, or a zone would
+    # take a strip of its neighbour along every border.
+    for margin in (0, SHORE_DEG):
+        for name, zone in zones.items():
+            geom = shapely.geometry.shape(zone["geometry"]).buffer(margin)
+            shapely.prepare(geom)
+            owner[(owner == None) & shapely.contains_xy(geom, lon, lat)] = name  # noqa: E711
     lookup = pd.Series(owner, index=pd.MultiIndex.from_frame(points), dtype="object")
     rows = pd.MultiIndex.from_frame(df[["Longitude", "Latitude"]])
     return pd.Series(lookup.reindex(rows).to_numpy(), index=df.index, dtype="object")

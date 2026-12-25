@@ -79,6 +79,8 @@ for region, lon, lat, zone in [
     ("SE", 14.42, 50.09, "central_europe"),  # Prague
     ("SE", 7.45, 46.95, "alps_austria"),  # Bern
     ("SE", 9.19, 45.46, "italy"),  # Milan
+    ("SE", 9.08, 45.79, "italy"),  # Como, 5 km from Switzerland
+    ("SE", 7.61, 43.80, "italy"),  # Ventimiglia, 6 km from France
     ("NE", 13.00, 55.60, "scandinavia"),  # Malmo
     ("NE", 12.57, 55.68, "north_sea_coast"),  # Copenhagen, across the Sound
     ("NE", 4.90, 52.37, "north_sea_coast"),  # Amsterdam

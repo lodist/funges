@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
 import SEO from '@/components/SEO';
@@ -89,7 +89,7 @@ export default function DataPage() {
       {dataset ? (
         <Report dataset={dataset} />
       ) : failed ? (
-        <p className='text-muted-foreground'>{t('common:error.loadFailed')}</p>
+        <p className='text-muted-foreground'>{t('common:data.loadFailed')}</p>
       ) : (
         <SkeletonGroup>
           <Skeleton className='h-160 w-full rounded-card' />
@@ -192,12 +192,15 @@ function Report({ dataset }: { dataset: ForagingDataset }) {
     ]
   );
 
-  const dayLabel = (r: ForagingRow) =>
-    new Intl.DateTimeFormat(language, {
+  // One for all the days: the strip, the lanes and their table name each.
+  const dayLabel = useMemo(() => {
+    const words = new Intl.DateTimeFormat(language, {
       weekday: days <= 30 ? 'short' : undefined,
       day: 'numeric',
       month: 'short',
-    }).format(new Date(`${r.date}T12:00:00`));
+    });
+    return (r: ForagingRow) => words.format(new Date(`${r.date}T12:00:00`));
+  }, [language, days]);
   const figure = (value: number, digits = 0) =>
     value.toLocaleString(language, { maximumFractionDigits: digits });
   const readingWords = (value: number) =>
@@ -374,17 +377,7 @@ function Report({ dataset }: { dataset: ForagingDataset }) {
                 </Button>
               </div>
               <div className={styles.body}>
-                <TopSpecies
-                  days={now ? [now, ...ahead.filter(r => r.scores)] : []}
-                  top={top}
-                  dayLabel={r =>
-                    r === now
-                      ? t('now.today')
-                      : new Intl.DateTimeFormat(language, {
-                          weekday: 'short',
-                        }).format(new Date(`${r.date}T12:00:00`))
-                  }
-                />
+                <TopSpecies now={now} ahead={ahead} top={top} />
               </div>
             </section>
           ) : null}
@@ -433,7 +426,7 @@ function Report({ dataset }: { dataset: ForagingDataset }) {
 
 /** Days since the ground was last soaked, against the days mushrooms tend to
  *  take to follow. */
-function Soaked({
+const Soaked = memo(function Soaked({
   days,
   verdict,
   place,
@@ -504,20 +497,24 @@ function Soaked({
       </p>
     </section>
   );
-}
+});
 
 /** Today's best, each with its score today and over the forecast days. */
-function TopSpecies({
-  days,
+const TopSpecies = memo(function TopSpecies({
+  now,
+  ahead,
   top,
-  dayLabel,
 }: {
-  days: ForagingRow[];
+  now: ForagingRow | undefined;
+  ahead: ForagingRow[];
   top: ReturnType<typeof topSpecies>;
-  dayLabel: (row: ForagingRow) => string;
 }) {
   const { t, i18n } = useTranslation('reports');
   const language = i18n.resolvedLanguage ?? i18n.language;
+  const days = now ? [now, ...ahead.filter(r => r.scores)] : [];
+  const weekday = new Intl.DateTimeFormat(language, { weekday: 'short' });
+  const dayLabel = (r: ForagingRow) =>
+    r === now ? t('now.today') : weekday.format(new Date(`${r.date}T12:00:00`));
   return (
     <>
       <ul className={styles.rows}>
@@ -583,4 +580,4 @@ function TopSpecies({
       </div>
     </>
   );
-}
+});

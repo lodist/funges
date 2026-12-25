@@ -186,6 +186,7 @@
     "toggle": "Pokaż/ukryj panel boczny"
   },
   "data": {
+    "loadFailed": "Nie udało się wczytać danych. Spróbuj ponownie za chwilę.",
     "europe": "Europa",
     "unitedStates": "Stany Zjednoczone",
     "oceania": "Oceania",

@@ -1,4 +1,4 @@
-import { useMemo, type PointerEvent } from 'react';
+import { memo, useMemo, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ForagingRow } from '@/lib/data';
 import { cn } from '@/lib/utils';
@@ -59,6 +59,19 @@ const LANES: Lane[] = [
   },
 ];
 
+/** Each lane's figures in the page's language; no reading is a dash. */
+function figures(language: string) {
+  const formats = [0, 1].map(
+    digits =>
+      new Intl.NumberFormat(language, {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      })
+  );
+  return (value: number | undefined, digits: number) =>
+    value == null ? '–' : formats[digits].format(value);
+}
+
 /** Runs of days that have the value: a gap in the data is a gap in the line. */
 function runs(rows: ForagingRow[], keys: (keyof ForagingRow)[]) {
   const out: number[][] = [];
@@ -95,13 +108,7 @@ export function WeatherLanes({
 }) {
   const { t, i18n } = useTranslation(['reports', 'common']);
   const count = rows.length;
-  const number = (value: number | undefined, digits: number) =>
-    value == null
-      ? '–'
-      : value.toLocaleString(i18n.language, {
-          minimumFractionDigits: digits,
-          maximumFractionDigits: digits,
-        });
+  const number = useMemo(() => figures(i18n.language), [i18n.language]);
 
   const lanes = useMemo(
     () =>
@@ -182,47 +189,7 @@ export function WeatherLanes({
               onPointerMove={point}
               onPointerDown={point}
             >
-              <svg
-                viewBox={`0 0 ${count} 100`}
-                preserveAspectRatio='none'
-                aria-hidden='true'
-              >
-                {count - 1 > today ? (
-                  <rect
-                    className={styles.ahead}
-                    x={today + 1}
-                    width={count - 1 - today}
-                    height='100'
-                  />
-                ) : null}
-                {lane.key === 'temp_avg' && lane.low < 0 && lane.high > 0 ? (
-                  <path
-                    className={styles.freezing}
-                    d={`M0 ${lane.y(0)}H${count}`}
-                  />
-                ) : null}
-                {lane.key === 'precip_mm' ? (
-                  rows.map((r, i) =>
-                    r.precip_mm ? (
-                      <rect
-                        key={r.date}
-                        className={styles.bar}
-                        x={i + 0.12}
-                        width='0.76'
-                        y={lane.y(r.precip_mm)}
-                        height={100 - lane.y(r.precip_mm)}
-                      />
-                    ) : null
-                  )
-                ) : (
-                  <>
-                    {lane.band ? (
-                      <path className={styles.band} d={lane.band} />
-                    ) : null}
-                    <path className={styles.line} d={lane.line} />
-                  </>
-                )}
-              </svg>
+              <LaneDrawing lane={lane} rows={rows} today={today} />
               <span className={styles.top}>{number(lane.high, 0)}</span>
               <span className={styles.bottom}>{number(lane.low, 0)}</span>
               {lane.key === 'temp_avg' && lane.low < -2 && lane.high > 2 ? (
@@ -241,36 +208,110 @@ export function WeatherLanes({
           </div>
         );
       })}
-      <details className={styles.table}>
-        <summary className='focus-ring'>{t('now.lanes.table')}</summary>
-        <div>
-          <table>
-            <thead>
-              <tr>
-                <th scope='col'>{t('now.lanes.date')}</th>
-                {LANES.map(lane => (
-                  <th key={lane.key} scope='col'>
-                    {t(`now.lanes.${lane.name}`)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[...rows].reverse().map(r => (
-                <tr key={r.date}>
-                  <th scope='row'>{dayLabel(r)}</th>
-                  {LANES.map(lane => (
-                    <td key={lane.key}>
-                      {number(r[lane.key], lane.digits)}
-                      {r[lane.key] == null ? '' : lane.unit}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
+      <DayTable rows={rows} dayLabel={dayLabel} />
     </div>
   );
 }
+
+type Drawn = Pick<Lane, 'key'> & {
+  low: number;
+  high: number;
+  y: (value: number) => number;
+  line: string;
+  band: string | null;
+};
+
+// The drawings and the table stay as they are while the days play: a year has
+// 365 of each.
+const LaneDrawing = memo(function LaneDrawing({
+  lane,
+  rows,
+  today,
+}: {
+  lane: Drawn;
+  rows: ForagingRow[];
+  today: number;
+}) {
+  const count = rows.length;
+  return (
+    <svg
+      viewBox={`0 0 ${count} 100`}
+      preserveAspectRatio='none'
+      aria-hidden='true'
+    >
+      {count - 1 > today ? (
+        <rect
+          className={styles.ahead}
+          x={today + 1}
+          width={count - 1 - today}
+          height='100'
+        />
+      ) : null}
+      {lane.key === 'temp_avg' && lane.low < 0 && lane.high > 0 ? (
+        <path className={styles.freezing} d={`M0 ${lane.y(0)}H${count}`} />
+      ) : null}
+      {lane.key === 'precip_mm' ? (
+        rows.map((r, i) =>
+          r.precip_mm ? (
+            <rect
+              key={r.date}
+              className={styles.bar}
+              x={i + 0.12}
+              width='0.76'
+              y={lane.y(r.precip_mm)}
+              height={100 - lane.y(r.precip_mm)}
+            />
+          ) : null
+        )
+      ) : (
+        <>
+          {lane.band ? <path className={styles.band} d={lane.band} /> : null}
+          <path className={styles.line} d={lane.line} />
+        </>
+      )}
+    </svg>
+  );
+});
+
+const DayTable = memo(function DayTable({
+  rows,
+  dayLabel,
+}: {
+  rows: ForagingRow[];
+  dayLabel: (row: ForagingRow) => string;
+}) {
+  const { t, i18n } = useTranslation('reports');
+  const number = figures(i18n.language);
+  return (
+    <details className={styles.table}>
+      <summary className='focus-ring'>{t('now.lanes.table')}</summary>
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th scope='col'>{t('now.lanes.date')}</th>
+              {LANES.map(lane => (
+                <th key={lane.key} scope='col'>
+                  {t(`now.lanes.${lane.name}`)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {[...rows].reverse().map(r => (
+              <tr key={r.date}>
+                <th scope='row'>{dayLabel(r)}</th>
+                {LANES.map(lane => (
+                  <td key={lane.key}>
+                    {number(r[lane.key], lane.digits)}
+                    {r[lane.key] == null ? '' : lane.unit}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+});

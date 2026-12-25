@@ -39,8 +39,13 @@ const [NIGHT, DIM, LIT, , LIGHT, , PEAK] = ATLAS_RAMP;
 const ease = (f: number) => (f < 0.5 ? 4 * f ** 3 : 1 - (-2 * f + 2) ** 3 / 2);
 
 /** The 12 month frames of a species over the continent. */
-function useFrames(src: string, [width, height]: [number, number]) {
-  const [loaded, setLoaded] = useState<{ src: string; frames: Float32Array }>();
+function useFrames(
+  map: string,
+  species: string,
+  [width, height]: [number, number]
+) {
+  const src = `${ATLAS_BASE}${map}/${species}.webp`;
+  const [loaded, setLoaded] = useState<{ map: string; frames: Float32Array }>();
   useEffect(() => {
     let live = true;
     const image = new Image();
@@ -54,7 +59,7 @@ function useFrames(src: string, [width, height]: [number, number]) {
       ctx.drawImage(image, 0, 0);
       const { data } = ctx.getImageData(0, 0, width, height * 12);
       setLoaded({
-        src,
+        map,
         frames: spread(
           smooth(decodeFrames(data), width, height),
           width,
@@ -63,13 +68,16 @@ function useFrames(src: string, [width, height]: [number, number]) {
         ),
       });
     };
+    // No picture: no front, rather than the last mushroom's.
+    image.onerror = () => live && setLoaded(undefined);
     image.src = src;
     return () => {
       live = false;
     };
-  }, [src, width, height]);
-  // The last species' frames stay until the next ones are here.
-  return loaded?.frames ?? null;
+  }, [src, map, width, height]);
+  // The last species' frames stay until the next ones are here, but never on
+  // another continent's map.
+  return loaded?.map === map ? loaded.frames : null;
 }
 
 /**
@@ -110,10 +118,7 @@ export function SeasonMap({
   const view = useRef<View | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [hover, setHover] = useState<{ id: string; x: number; y: number }>();
-  const frames = useFrames(
-    `${ATLAS_BASE}${map.id}/${speciesKey}.webp`,
-    map.frame
-  );
+  const frames = useFrames(map.id, speciesKey, map.frame);
 
   useEffect(() => {
     const el = wrap.current;
@@ -386,6 +391,7 @@ export function SeasonMap({
       }
       onPointerLeave={() => setHover(undefined)}
       onPointerUp={event => {
+        if (event.button !== 0) return;
         const part = under(event);
         setHover(undefined);
         if (part) onOpen(part.id);

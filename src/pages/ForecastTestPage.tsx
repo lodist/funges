@@ -50,6 +50,8 @@ export default function ForecastTestPage() {
       <DataHeader active='test' />
       {card ? (
         <Report card={card} />
+      ) : card === null ? (
+        <Failed />
       ) : (
         <SkeletonGroup>
           <Skeleton className='h-160 w-full rounded-card' />
@@ -67,6 +69,17 @@ interface Row {
 }
 const ranked = <R extends Row>(rows: R[]) =>
   rows.sort((a, b) => b.share - a.share || a.name.localeCompare(b.name));
+
+/** No results to show, but still a way to the other reports. */
+function Failed() {
+  const { t } = useTranslation('common');
+  return (
+    <>
+      <p className='text-muted-foreground'>{t('data.loadFailed')}</p>
+      <MoreReports after='test' />
+    </>
+  );
+}
 
 function Report({ card }: { card: Scorecard }) {
   const { t, i18n } = useTranslation(['reports', 'common']);
@@ -128,7 +141,7 @@ function Report({ card }: { card: Scorecard }) {
       : season
         ? { share: season.all.auc, ...season, finds: season.all.finds }
         : null;
-  if (!all || !rows.length) return null;
+  if (!all || !rows.length) return <Failed />;
   const byName = (list: Row[]) =>
     [...list].sort((a, b) => a.name.localeCompare(b.name, language));
   // The season test compares days, not places: it has no result per country.

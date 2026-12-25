@@ -102,6 +102,15 @@ test.describe('data reports', () => {
     await expect(picker).toBeInViewport();
   });
 
+  test('a test that did not load says so', async ({ page }) => {
+    await page.route('**/data/scorecard.json', route => route.abort());
+    await page.goto('/data/forecast-test');
+    await expect(page.getByText('The data could not be loaded.')).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: /Season atlas/ }).last()
+    ).toBeVisible();
+  });
+
   test('a phone goes between the reports by a menu', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/data');

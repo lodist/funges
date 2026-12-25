@@ -236,6 +236,7 @@ function Atlas({
             summary={summary}
             speciesKey={speciesKey}
             curve={curve}
+            failed={continent.isError || place.isError}
             today={today}
             open={open}
           />
@@ -356,6 +357,7 @@ const Words = memo(function Words({
   summary,
   speciesKey,
   curve,
+  failed,
   today,
   open,
 }: {
@@ -363,6 +365,8 @@ const Words = memo(function Words({
   summary: AtlasPlaceSummary;
   speciesKey: string;
   curve: AtlasCurve | undefined;
+  /** The place's file, or its map's, did not load. */
+  failed: boolean;
   today: number;
   open: (to: AtlasPlaceSummary, key: string | undefined) => void;
 }) {
@@ -431,7 +435,9 @@ const Words = memo(function Words({
           ? [...seasonSentences(curve.curve, language, say), nowLine()]
               .filter(Boolean)
               .join(' ')
-          : ' '}
+          : failed
+            ? t('common:data.atlas.unavailable')
+            : ' '}
       </p>
       <p className={own.key}>
         <span aria-hidden='true' />
