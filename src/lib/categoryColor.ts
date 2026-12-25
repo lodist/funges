@@ -1,6 +1,6 @@
-/** Species-category colour, the single source of truth for both the map markers
- *  and the DataPage charts. DataPage and AdvancedMap used to hardcode a
- *  contradictory palette each for the same five categories.
+/** Species-category colour, the single source of truth. The data page and
+ *  AdvancedMap used to hardcode a contradictory palette each for the same five
+ *  categories.
  *
  *  The values live in `src/index.css` as `--category-*` so they follow the
  *  theme. Anything rendered through CSS or SVG should read them directly as

@@ -1,0 +1,181 @@
+{
+  "tabs": {
+    "conditions": "In questo momento",
+    "seasons": "Atlante delle stagioni",
+    "year": "Anno dei funghi",
+    "test": "Prova della previsione",
+    "lifetime": "Dalla tua nascita"
+  },
+  "more": {
+    "label": "Altri report dei dati",
+    "conditions": {
+      "title": "In questo momento",
+      "text": "La pioggia e il caldo delle ultime settimane, regione per regione, e cosa cresce dopo."
+    },
+    "seasons": {
+      "title": "Atlante delle stagioni",
+      "text": "Guarda la stagione di un fungo attraversare la mappa, da gennaio a dicembre."
+    },
+    "year": {
+      "title": "Anno dei funghi",
+      "text": "Tutti i funghi di un paese in un'immagine: cosa arriva quando, e cosa viene dopo."
+    },
+    "test": {
+      "title": "Prova della previsione",
+      "text": "Come è andata la previsione sui funghi trovati davvero."
+    },
+    "lifetime": {
+      "title": "Dalla tua nascita",
+      "text": "Come si è spostata la primavera dove hai passato l'infanzia."
+    }
+  },
+  "now": {
+    "region": "Regione",
+    "reading": "Cosa mostrano i contorni",
+    "map": "Mappa del tempo: {{place}}",
+    "pickZone": "Tocca un'area della mappa per vederla da vicino.",
+    "clearZone": "{{place}}: torna a tutta la regione",
+    "noData": "Nessun dato per quest'area.",
+    "today": "Oggi",
+    "forecast": "Previsione",
+    "day": "Giorno mostrato",
+    "verdict": {
+      "freezing": "Troppo freddo per i più",
+      "tooWarm": "Troppo caldo per i funghi",
+      "flush": "Ha piovuto. Vai a vedere",
+      "aligned": "Buon tempo per la raccolta",
+      "rainScarce": "In attesa di pioggia",
+      "tooCool": "Bagnato, ma troppo fresco",
+      "tooHot": "Bagnato, ma troppo caldo",
+      "dryAir": "Pioggia, ma aria secca",
+      "good": "Buoni giorni per uscire",
+      "slow": "Un periodo fiacco"
+    },
+    "soaked": {
+      "label": "Dall'ultima pioggia abbondante",
+      "days_one": "giorno fa",
+      "days_other": "giorni fa",
+      "today": "Oggi",
+      "none": "Nessuna pioggia abbondante registrata",
+      "window": "seguono i funghi",
+      "rain": "pioggia",
+      "weeks_one": "{{count}} settimana",
+      "weeks_other": "{{count}} settimane",
+      "early": "I funghi seguono spesso una pioggia abbondante dopo {{from}}-{{to}} giorni: dai loro ancora un po' di tempo.",
+      "flush": "I funghi seguono spesso una pioggia abbondante dopo {{from}}-{{to}} giorni: più o meno adesso.",
+      "late": "I funghi seguono spesso una pioggia abbondante dopo {{from}}-{{to}} giorni: i prossimi aspettano nuova pioggia.",
+      "cold": "I funghi seguono spesso una pioggia abbondante dopo {{from}}-{{to}} giorni, ma ora fa troppo freddo per la maggior parte.",
+      "hot": "I funghi seguono spesso una pioggia abbondante dopo {{from}}-{{to}} giorni, ma ora fa troppo caldo per la maggior parte.",
+      "measure": "Abbondante vuol dire almeno {{mm}} mm in un giorno, su almeno un decimo dell'area ({{place}})."
+    },
+    "top": {
+      "title": "Cosa cercare",
+      "text": "{{place}}: i punteggi più alti di oggi, su 10, e dove vanno nei prossimi giorni.",
+      "map": "{{species}} sulla mappa",
+      "rising": "in aumento",
+      "falling": "in calo",
+      "steady": "stabile"
+    },
+    "windows": {
+      "7": "7 g",
+      "14": "14 g",
+      "30": "30 g",
+      "90": "90 g",
+      "365": "1 anno"
+    },
+    "lanes": {
+      "title_one": "L'ultimo giorno",
+      "title_other": "Gli ultimi {{count}} giorni",
+      "titleYear": "L'ultimo anno",
+      "rain": "Pioggia",
+      "temperature": "Temperatura",
+      "humidity": "Umidità",
+      "wind": "Vento",
+      "pressure": "Pressione dell'aria",
+      "date": "Data",
+      "table": "Mostra come tabella"
+    }
+  },
+  "season": {
+    "whole": "Torna: {{place}}",
+    "front": "Dentro la linea: in stagione",
+    "countdown": {
+      "nowLabel": "{{species}}: in stagione",
+      "nextLabel": "{{species}}: fuori stagione",
+      "left_one": "giorno rimasto",
+      "left_other": "giorni rimasti",
+      "toGo_one": "giorno all'inizio",
+      "toGo_other": "giorni all'inizio",
+      "allYear": "Tutto l'anno",
+      "season": "stagione",
+      "ends": "{{place}}: in un anno normale la stagione principale finisce intorno a questa data: {{date}}. Il tempo può spostarla di settimane.",
+      "starts": "{{place}}: in un anno normale la stagione principale inizia intorno a questa data: {{date}}. Il tempo può spostarla di settimane.",
+      "allYearText": "{{place}}: nessun mese è molto più tranquillo degli altri."
+    },
+    "places": {
+      "title": "Come si sposta",
+      "text": "La stagione principale luogo per luogo, la più precoce per prima. Ci sono solo i luoghi con abbastanza ritrovamenti propri.",
+      "all_one": "Mostra tutti i {{count}} luoghi",
+      "all_other": "Mostra tutti i {{count}} luoghi",
+      "fewer": "Mostra meno"
+    },
+    "behind": "Dietro la mappa"
+  },
+  "year": {
+    "title": "L'anno dei funghi: {{place}}",
+    "seoTitle": "L'anno dei funghi: {{place}}, cosa è in stagione e quando",
+    "seoDescription": "La stagione di ogni fungo in un'immagine, da gennaio a dicembre: cosa è in stagione ora, cosa viene dopo e qual è il mese più ricco.",
+    "chart": "Le stagioni dell'anno, fungo per fungo",
+    "strip": "Funghi in stagione, giorno per giorno",
+    "nextUp": "Il prossimo: {{species}}",
+    "now": {
+      "title": "In stagione ora",
+      "text": "{{place}}: cosa è nella sua stagione principale oggi, per primo ciò che finisce prima.",
+      "none": "{{place}}: oggi niente è nella sua stagione principale.",
+      "left_one": "ancora {{count}} giorno circa",
+      "left_other": "ancora {{count}} giorni circa",
+      "allYear": "tutto l'anno"
+    },
+    "note": "Ogni collina è l'anno di un fungo: l'altezza mostra quando si trova più spesso, non quanti ce ne sono.",
+    "inSeason": "in stagione, {{date}}",
+    "lead": "Il mese più ricco è {{month}}: {{most}} funghi su {{total}} sono nella loro stagione principale.",
+    "next": {
+      "title": "In arrivo",
+      "text": "{{place}}: i prossimi funghi a iniziare la stagione principale.",
+      "in_one": "tra {{count}} giorno circa",
+      "in_other": "tra {{count}} giorni circa"
+    },
+    "seoTitleAll": "L'anno dei funghi: cosa è in stagione e quando"
+  },
+  "test": {
+    "title": "Giusta {{share}} volte su 100",
+    "seoTitle": "Prova della previsione: quante volte fung.es sceglie il punto giusto",
+    "seoDescription": "La previsione dei funghi, provata sui ritrovamenti segnalati: quante volte ha scelto il punto giusto e i giorni giusti, fungo per fungo e luogo per luogo.",
+    "choose": "Cosa si prova",
+    "pick": "Luogo o fungo",
+    "everything": "Tutti i ritrovamenti",
+    "mushrooms": "Funghi",
+    "place": "Dove andare",
+    "season": "Quando andare",
+    "placeLead": "Abbiamo confrontato il punto di ogni ritrovamento con un altro dove quel giorno c'era gente, ma nessuno ha trovato quella specie. La previsione ha valutato meglio il punto giusto {{share}} volte su 100.",
+    "seasonLead": "Abbiamo confrontato due giorni nello stesso punto: uno nella stagione di un fungo e uno fuori stagione. La previsione ha valutato meglio il giorno in stagione {{share}} volte su 100.",
+    "dots": "{{share}} punti accesi su 100; il lancio di una moneta ne accenderebbe 50",
+    "coin": "una moneta arriva fin qui",
+    "finds": "Provata su",
+    "findsUnit": "ritrovamenti di funghi",
+    "findsText": "Segnalati a GBIF, la banca dati mondiale della biodiversità. Primo giorno: {{since}}, ultimo giorno: {{until}}.",
+    "species": {
+      "title": "Fungo per fungo",
+      "text": "Il segno al centro è il lancio di una moneta. C'è ogni fungo con abbastanza ritrovamenti, che sia andato bene o no. Premi una voce per vederla nei punti in alto.",
+      "all_one": "Mostra tutti i {{count}} funghi",
+      "all_other": "Mostra tutti i {{count}} funghi"
+    },
+    "places": {
+      "title": "Luogo per luogo",
+      "text": "Quante volte ha scelto il punto giusto in ogni paese o stato USA con almeno 100 ritrovamenti. Premi una voce per vederla nei punti in alto.",
+      "all_one": "Mostra tutti i {{count}} luoghi",
+      "all_other": "Mostra tutti i {{count}} luoghi"
+    },
+    "fewer": "Mostra meno"
+  }
+}

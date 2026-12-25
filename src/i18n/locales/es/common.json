@@ -179,21 +179,13 @@
   },
   "close": "Cerrar",
   "data": {
-    "subtitle": "Explora los datos detrás de las recomendaciones de recolección.",
     "europe": "Europa",
     "unitedStates": "Estados Unidos",
     "oceania": "Oceanía",
-    "selectedZone": "Seleccionada: {{zone}}. Haz clic de nuevo para mostrar todas",
-    "clickZone": "Mostrando todas las zonas de {{region}}. Haz clic en una para filtrar",
     "timeRange": "Periodo",
-    "noData": "Sin datos para la zona seleccionada",
-    "score": "Puntuación",
-    "tempMax": "Máx",
-    "tempAvg": "Med",
-    "tempMin": "Mín",
     "regions": {
       "NE": "Norte de Europa",
-      "SE": "Sur de Europa",
+      "SE": "Centro y sur de Europa",
       "USW": "EE.UU. Oeste",
       "USE": "EE.UU. Este",
       "ANZ": "Australia y Nueva Zelanda"
@@ -230,18 +222,8 @@
       "western_australia": "Australia Occidental",
       "north_queensland": "Norte de Queensland",
       "south_island": "Isla Sur",
-      "north_island": "Isla Norte"
-    },
-    "charts": {
-      "rainfall": "Precipitación (mm)",
-      "temperature": "Temperatura (°C)",
-      "humidity": "Humedad (%)",
-      "topSpecies": "Especies destacadas — Puntuaciones actuales",
-      "speciesScore": "Puntuación en el tiempo",
-      "scoreTempScatter": "Puntuación vs Temperatura",
-      "windPressure": "Viento & Presión",
-      "wind": "Viento (m/s)",
-      "pressure": "Presión (hPa)"
+      "north_island": "Isla Norte",
+      "mid_south": "Sur central"
     },
     "narrative": {
       "freezing": "{{location}}: temperaturas cercanas a cero. La mayoría de las especies están en reposo. Un cambio de tendencia al calor lo transformaría todo rápidamente.",
@@ -257,10 +239,6 @@
       "rainGood": "Una media de {{totalRain}} mm de lluvia {{rainDesc}} en {{rainyDaysStr}} durante {{daysLabel}}.",
       "rainBare": "Apenas ha llovido en {{daysLabel}}, solo {{totalRain}} mm de media.",
       "tempContext": "La temperatura media fue de {{temp}}°C ({{tempDesc}}{{trendSuffix}}){{tempRange}}{{humidSuffix}}.",
-      "scorePeakNow": "Las puntuaciones están en su punto más alto en {{daysLabel}}{{climbSuffix}}.",
-      "scorePeakFalling": "Las mejores condiciones fueron {{peakStr}} y las puntuaciones están bajando. Actúa pronto o espera al próximo ciclo de lluvias.",
-      "scorePeakPast": "De media entre todas las especies, las puntuaciones fueron más altas {{peakStr}}.",
-      "scoreMomentumUp": "Las puntuaciones están subiendo. Las condiciones pueden estar entrando en una mejor ventana.",
       "windStrong": "Vientos fuertes (media {{wind}} m/s{{windRange}}).",
       "windModerate": "Vientos moderados (media {{wind}} m/s{{windRange}}).",
       "forecastRain": "Se prevé una media de {{rain}} mm de lluvia para {{nextDays}}.",
@@ -274,7 +252,6 @@
       "catSuffixLeadingWay": ", con {{catLabel}} liderando",
       "trendSuffix": ", {{trend}} recientemente",
       "humidSuffix": ", con una humedad media del {{humidity}}%",
-      "climbSuffix": " y sigue subiendo",
       "tempWarm": "cálido",
       "tempMild": "suave",
       "tempCool": "fresco",
@@ -298,11 +275,6 @@
       "catPlant": "plantas",
       "catFlower": "flores",
       "catNut": "nueces",
-      "chipRain": "Lluvia total",
-      "chipLastRain": "Última lluvia ≥ 8 mm",
-      "chipTemp": "Temp. media",
-      "chipHumidity": "Humedad",
-      "chipForecast": "Lluvia prevista",
       "today": "hoy",
       "nextDays_one": "mañana",
       "nextDays_other": "los próximos {{count}} días",
@@ -316,7 +288,6 @@
       "hotspotFlush": "Allí, a la lluvia le siguen días más secos, lo que favorece una fructificación.",
       "peakSuffix": " (hasta {{peak}} mm)",
       "whereAround": "en torno a {{places}}",
-      "chipWettest": "Zona más lluviosa",
       "whereC": "en el centro",
       "whereN": "en el norte",
       "whereNE": "en el noreste",
@@ -329,9 +300,6 @@
       "rainPatchyDry": "La lluvia fue irregular durante {{daysLabel}}: al menos la mitad de la zona siguió seca, pero {{where}} cayeron unos {{amount}} mm{{peakSuffix}}, con el máximo {{when}}."
     },
     "scorecard": {
-      "title": "Cómo le ha ido a la previsión",
-      "intro": "La previsión actual, comprobada con los hallazgos de setas registrados del {{since}} al {{until}}. Cada barra muestra cuántas veces valoró mejor el lugar del hallazgo que otro lugar donde la gente encontró setas ese día.",
-      "all": "Todas las setas",
       "finds_one": "{{finds}} hallazgo",
       "finds_other": "{{finds}} hallazgos",
       "howTitle": "Cómo lo comprobamos",
@@ -343,14 +311,11 @@
         "unseen": "En los {{finds}} hallazgos desde el {{since}}, posteriores a los últimos de los que aprendió la previsión, valoró mejor el lugar del hallazgo {{times}} de cada 10 veces.",
         "everything": "Aparecen todas las setas con al menos 30 hallazgos, les haya ido bien o no. En el atlas de temporadas, cada país o estado de EE. UU. con al menos 100 hallazgos muestra su propio resultado. Las plantas no están incluidas."
       },
-      "seasonTitle": "La temporada",
       "seasonIntro": "La previsión actual del {{since}} al {{until}}, en {{spots}} lugares donde la gente encontró setas. Cada barra muestra cuántas veces, en el mismo lugar, valoró mejor un día de la temporada de la seta que un día fuera de temporada."
     },
     "tabs": {
       "label": "Informes de datos",
-      "conditions": "Condiciones",
-      "seasons": "Atlas de temporadas",
-      "lifetime": "Desde que naciste"
+      "seasons": "Atlas de temporadas"
     },
     "atlas": {
       "subtitle": "Cómo transcurre la temporada de cada seta, lugar por lugar.",
@@ -368,7 +333,6 @@
       "windows": "Tiene más de una temporada: {{first}} y {{last}}.",
       "allYear": "Se encuentra todo el año.",
       "now": "Ahora está en temporada.",
-      "next": "Ahora está fuera de temporada; la próxima empieza en {{month}}.",
       "starting": "La temporada está empezando.",
       "ending": "La temporada está terminando.",
       "note": "El color indica cuándo, no cuánto: cada zona alcanza su máximo en su mejor mes, incluso donde {{species}} escasea.",
@@ -376,9 +340,6 @@
       "play": "Reproducir",
       "pause": "Pausa",
       "day": "Día del año",
-      "legendLow": "Poca actividad",
-      "legendHigh": "Máximo local",
-      "curveLabel": "Mes a mes",
       "mapLabel": "Mapa de temporada: {{species}}, {{place}}, {{date}}",
       "forecast": "Ver la previsión de hoy",
       "unavailable": "El atlas de temporadas no está disponible ahora. Inténtalo más tarde.",

@@ -216,20 +216,22 @@ Values live in `src/index.css`; `src/lib/categoryColor.ts` is the only way to re
 
 ### Measurement charts
 
-The DataPage charts are the one family where hue encodes a **quantity** rather than an identity, and the only place a third and fourth angle are sanctioned. Warm is heat and pressure, cool is water and cold, brand green is the middle: `--chart-warm` (hue 55), `--chart-brand` (hue 150), `--chart-cool` (hue 245). Three tokens, not five, because these are physical readings and not a taxonomy.
+The Data reports' measurements are the one family where hue encodes a **quantity** rather than an identity, and the only place a third and fourth angle are sanctioned. Warm is heat and pressure, cool is water and cold, brand green is the middle: `--chart-warm` (hue 55), `--chart-brand` (hue 150), `--chart-cool` (hue 245). Three tokens, not five, because these are physical readings and not a taxonomy.
+
+On the deep green the same two angles colour the region outlines (`readingColour` in `src/lib/region-map.ts`), at the lightness a line on `--band` needs.
 
 They used to alias the five category steps. That put max, avg and min on one axis at 0.07 apart in lightness with no hue difference at all, which is not separable at a 1.5px stroke — the defect that opened #246.
 
 Each sits at ~95% of the in-gamut chroma for its lightness, so the family is as saturated as sRGB allows rather than as saturated as a uniform rule would allow. **The two themes order their lightness differently on purpose**: hue 150 still holds 0.228 chroma at L 0.87 while hue 55 is down to 0.098 there, so a single shared ordering would wash out whichever hue lost. Dark leads with green at L 0.87, light leads with amber at L 0.66. Compose each theme; never invert one into the other.
 
-Each family member is also staggered **≥0.10 in lightness as well as hue**, and this is load bearing rather than cosmetic. Hue collapses twice: amber and green merge under red-green deficiency (normal separation 69 falls to 8 in light), green and blue under blue-yellow (27 to 15). Lightness is the channel that still separates the series there, and the dash patterns in `DataPage.tsx` are the third. Never flatten the stagger to make the family look tidier — the dark theme's wider 0.12 step is what lifts its worst pair from 8 to 31.
+Each family member is also staggered **≥0.10 in lightness as well as hue**, and this is load bearing rather than cosmetic. Hue collapses twice: amber and green merge under red-green deficiency (normal separation 69 falls to 8 in light), green and blue under blue-yellow (27 to 15). Lightness is the channel that still separates the series there, and the third is place: every measurement has a lane of its own (`WeatherLanes.tsx`), named beside its line, so no two ever share an axis. Never flatten the stagger to make the family look tidier — the dark theme's wider 0.12 step is what lifts its worst pair from 8 to 31.
 
 Verified on `--card` — light 3.21 / 4.28 / 6.95, dark 8.82 / 5.18 / 3.49 — all clear of the 3:1 floor a plotted line has to hold. `src/test/palette.test.ts` asserts both the stagger and the floor.
 Use `categoryVar()` wherever CSS resolves, and `categoryColor()` only for APIs that need a literal — maplibre's `Marker({ color })` writes into an SVG fill attribute and cannot take a `var()`.
 
 ### Season ramp
 
-The Data page's season atlas paints _when_ a mushroom fruits, not a score, so it must never be read as one. It adds no hue: it is the brand scale itself, `--happy-900` (the band's deep green, nothing fruiting) up to `--happy-50` (mint, the local peak), the same in both themes, so the season lights up out of the app's own dark green. Light-to-dark, a hue-170 teal and beetroot (whose dark end sits next to the score ramp's burgundy `#800020`) were tried and dropped. The canvas and the baked map frames need literal colours, so the steps live as `ATLAS_RAMP` (`src/lib/season-atlas.ts`) and `RAMP` (`scripts/build_season_atlas_site.py`); a test keeps them equal. It appears on the atlas map, its legend and its month bars, nowhere else.
+The Data page's season atlas paints _when_ a mushroom fruits, not a score, so it must never be read as one. It adds no hue: it is the brand scale itself, `--happy-900` (the band's deep green, nothing fruiting) up to `--happy-50` (mint, the local peak), the same in both themes, so the season lights up out of the app's own dark green. Light-to-dark, a hue-170 teal and beetroot (whose dark end sits next to the score ramp's burgundy `#800020`) were tried and dropped. The canvas and the baked map frames need literal colours, so the steps live as `ATLAS_RAMP` (`src/lib/season-atlas.ts`) and `RAMP` (`scripts/build_season_atlas_site.py`); a test keeps them equal. The atlas map takes its few tones from these steps, and the baked month frames are drawn in all of them; it appears nowhere else.
 
 ### Status
 
@@ -893,9 +895,22 @@ The meter and the compact look-alike tag are `SpeciesSignals` (Storybook: Molecu
 - **Frame states.** An empty frame is a Chlorophyll Tint (first) or muted (second) button. The second frame is an inert outline until the first holds a photo. On a desktop first visit, the frames show as a 3:2 outline strip above the download step. On a phone they are left out, so the download button stays in view. A photo carries a 44px dark remove disc, since a pale ghost over foliage is unreadable.
 - **Desktop layout.** The plate goes sticky at 5/11 of the width, beside the guide or the results at 6/11.
 - **Matches are equal plates.** There is no hero for the top match, because the interface never claims a certainty the model lacks. A toxic match keeps the `ring-destructive` ring with its `--destructive-border` dark twin and a muted tile, never the brand's go-green wash. A share that rounds to zero reads "<1% match", because "0%" beside a deadly badge reads as ruled out.
-- **The route is cross-origin isolated** so inference can use several CPU threads. Every way in or out is a full document load (`reloadDocument` on the nav items), and `lib/isolation` reloads on a client-side crossing. On the phone bar Identify takes the centre slot, and Data moves into the Settings hub, so six items stay above the 44px floor at 320px. The map's tool rail has no Identify button: the bar and the sidebar already show one on the map, and the rail holds only tools that act on the map.
+- **The route is cross-origin isolated** so inference can use several CPU threads. Every way in or out is a full document load (`reloadDocument` on the nav items), and `lib/isolation` reloads on a client-side crossing. On the phone bar Identify takes the centre slot, and Species moves into the Settings hub, so six items stay above the 44px floor at 320px. The map's tool rail has no Identify button: the bar and the sidebar already show one on the map, and the rail holds only tools that act on the map.
 
 The surface brief holds the direction contract.
+
+### Data reports (scoped extension)
+
+There are five Data reports: Right now, Season atlas, Mushroom year, Forecast test and Since you were born. The last has its own styles; the other four took its build and share it in `src/components/data/Report.module.scss`: a scene on the deep green, a sentence shouted over it, one number on sand beside a photograph, then sections with their heading beside their chart. `DATA_REPORTS` in `src/components/DataTabs.tsx` lists them; `MoreReports` leads from each to the next two.
+
+**The Outline-Not-Shade Rule.** A region's reading is the colour of its outline, never a fill over the map. The light around the line swells with the reading, so a wet day shows without the legend. What fell that day falls inside the outline: rain leaning with the wind, snow at or below 0.5 °C. The atlas follows the same rule: a line round every area in season, moving as the year plays, and a lighter line round the place chosen.
+
+- **Motion is the data.** What moves is the day, the season's front, the rain, or the view gliding to a place someone chose. Nothing else on these pages moves on its own, beyond the one count up to the number on sand. Playback stops when it leaves the screen, and any press on the strip takes over from it.
+- **Under reduced motion** nothing plays: Right now rests on today, the atlas on the season's peak (an empty winter map would say nothing), and the view jumps where it would glide. The strip still moves through every day.
+- **All five stay in reach.** The way between the reports is tabs where all five fit side by side in the longest language, and a menu below that. Never a strip that scrolls sideways: it cuts words off and hides the rest.
+- **The strip is the slider.** `DayStrip` and `YearStrip` are the time axis, the chart and the control in one, a 44px target with the arrow keys and a spoken date.
+- **Only what moves re-renders.** The day changes many times a second, so text and lists that don't depend on it are `memo` components beside the map. The atlas holds 60 frames a second because of it.
+- **No score is drawn over time.** The reports show weather, seasons and how the forecast did; a line of past scores would read as a promise.
 
 ## Do's and Don'ts
 

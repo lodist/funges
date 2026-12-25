@@ -1462,7 +1462,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     foragingSpots.forEach(spot => {
       // Was a red / emerald / violet / amber quartet - a four-hue semantic
       // palette the system rejects, and a second contradictory colouring
-      // of the same categories DataPage already coloured differently.
+      // of the same categories the data page already coloured differently.
       // maplibre writes this into an SVG fill attribute, so it needs the
       // resolved value rather than a var().
       const markerColor = categoryColor(spot.type);

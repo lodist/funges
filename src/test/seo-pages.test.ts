@@ -271,6 +271,8 @@ describe('every page the site serves', () => {
     const paths = new Set(pages.map(p => p.path));
     for (const route of [
       'data',
+      'data/forecast-test',
+      'data/mushroom-year',
       'data/seasons',
       'data/since-you-were-born',
       'delete-account',

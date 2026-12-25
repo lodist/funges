@@ -1,1535 +1,585 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  AreaChart,
-  Area,
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
-  ComposedChart,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Legend,
-  ReferenceLine,
-} from 'recharts';
-import { categoryVar, toCategory } from '@/lib/categoryColor';
-import {
-  TOOLTIP_CURSOR_BAND,
-  TOOLTIP_CURSOR_LINE,
-  TOOLTIP_STYLE,
-} from '@/lib/chart-chrome';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Link } from '@tanstack/react-router';
+import SEO from '@/components/SEO';
+import { CountUp } from '@/components/data/CountUp';
+import { DataHeader } from '@/components/data/DataHeader';
+import { DayStrip } from '@/components/data/DayStrip';
+import { MoreReports } from '@/components/data/MoreReports';
+import { RegionMap } from '@/components/data/RegionMap';
+import { WeatherLanes } from '@/components/data/WeatherLanes';
+import { usePlay } from '@/components/data/use-play';
+import { useAtlasPlace } from '@/components/data/use-atlas';
+import { useWordsWidth } from '@/components/data/use-words-width';
+import styles from '@/components/data/Report.module.scss';
+import own from './DataPage.module.scss';
+import { SegmentedControl } from '@/components/SegmentedControl';
+import { Button } from '@/components/ui/button';
 import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
+import { useSpeciesData } from '@/data/species';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Loader2, MapPin } from '@/lib/icons';
+  FLUSH_DAYS,
+  SOAKING_MM,
+  type Verdict,
+  describeConditions,
+  topSpecies,
+} from '@/lib/conditions';
 import {
   ALL_ZONE,
-  loadForagingDataset,
-  formatZoneLabel,
   type ForagingDataset,
-  type PlaceName,
-  type RainHotspot,
+  type ForagingRow,
   type RegionId,
+  formatZoneLabel,
+  loadForagingDataset,
 } from '@/lib/data';
-import { useSpeciesData } from '@/data/species';
-import SEO from '@/components/SEO';
-import { DataTabs } from '@/components/DataTabs';
-import { ForecastScorecard } from '@/components/ForecastScorecard';
+import { MapPin, Pause, Play, X } from '@/lib/icons';
+import {
+  READINGS,
+  READING_STOPS,
+  type Reading,
+  SHEETS,
+  readingColour,
+} from '@/lib/region-map';
+import { speciesPage } from '@/lib/seo-pages';
+import { cn, getSpeciesImage } from '@/lib/utils';
 import { Route as DataRoute } from '@/routes/data';
-import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
-import { cn } from '@/lib/utils';
-import { SegmentedControl } from '@/components/SegmentedControl';
 
-const ZoneMap = lazy(() => import('@/components/ZoneMap'));
+const REGIONS: RegionId[] = ['NE', 'SE', 'USW', 'USE', 'ANZ'];
+const WINDOWS = [7, 14, 30, 90, 365] as const;
+type Window = (typeof WINDOWS)[number];
+/** One run through the days on show, whatever their number. */
+const PLAY_SECONDS = 9;
+const TOP = 6;
+/** The rail behind the days since a soaking rain. */
+const RAIL_DAYS = 21;
+const UNITS: Record<Reading, string> = {
+  rain: ' mm',
+  temperature: '°',
+  humidity: ' %',
+};
+/** A score that moves less than this over the forecast days is steady. */
+const STEADY = 0.5;
 
-const REGIONS: { id: RegionId; label: string }[] = [
-  { id: 'NE', label: 'North Europe' },
-  { id: 'SE', label: 'South Europe' },
-  { id: 'USW', label: 'US West' },
-  { id: 'USE', label: 'US East' },
-  { id: 'ANZ', label: 'Australia and New Zealand' },
-];
-
-/** The region switch, one segmented control per part of the world. */
-const REGION_GROUPS: { key: string; label: string; ids: RegionId[] }[] = [
-  { key: 'europe', label: 'Europe', ids: ['NE', 'SE'] },
-  { key: 'unitedStates', label: 'United States', ids: ['USW', 'USE'] },
-  { key: 'oceania', label: 'Oceania', ids: ['ANZ'] },
-];
-
-const DAY_OPTIONS = [7, 14, 30, 90, 365] as const;
-
-// Hidden, with the summary's score-trend sentence, while the score history
-// spans several algorithm versions and species sets; flip back to true once
-// it is consistent
-const SHOW_SCORE_OVER_TIME = false;
-
-function dayLabel(d: number): string {
-  return d === 365 ? '1y' : `${d}d`;
-}
-
-function formatDate(iso: string) {
-  return iso.slice(5).replace('-', '/');
-}
-
-function tickInterval(days: number): number {
-  if (days <= 7) return 0;
-  if (days <= 14) return 1;
-  if (days <= 30) return 4;
-  if (days <= 90) return 9;
-  return 29;
-}
-
-function PillLegend({
-  payload,
-}: {
-  payload?: Array<{ color: string; value: string }>;
-}) {
-  if (!payload?.length) return null;
-  return (
-    <div className='flex flex-wrap gap-2 justify-center mt-1'>
-      {payload.map(entry => (
-        <span
-          key={entry.value}
-          className='flex items-center gap-1.5 text-xs text-muted-foreground'
-        >
-          <span
-            className='inline-block w-2 h-2 rounded-full flex-shrink-0'
-            style={{ backgroundColor: entry.color }}
-          />
-          {entry.value}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-interface ChartCardProps {
-  title: string;
-  children: React.ReactNode;
-}
-
-function ChartCard({ title, children }: ChartCardProps) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className='text-sm font-medium text-muted-foreground'>
-          {title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
-  );
-}
+/** A date as the visitor's calendar has it, YYYY-MM-DD. */
+const localToday = () => new Date().toLocaleDateString('en-CA');
 
 export default function DataPage() {
-  const { t, i18n } = useTranslation(['sidebar', 'common']);
-  const speciesData = useSpeciesData();
-  const { region: regionParam } = DataRoute.useSearch();
-
+  const { t } = useTranslation(['reports', 'common']);
   const [dataset, setDataset] = useState<ForagingDataset | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [region, setRegion] = useState<RegionId>(regionParam ?? 'NE');
-  const [zone, setZone] = useState<string>('');
-  const [days, setDays] = useState<7 | 14 | 30 | 90 | 365>(7);
-  const [selectedSpecies, setSelectedSpecies] = useState<string>('');
-
-  // Load once on mount — zone init is handled by the zones effect below
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    let cancelled = false;
-    setIsLoading(true);
-    setLoadError(null);
-    loadForagingDataset()
-      .then(data => {
-        if (cancelled) return;
-        setDataset(data);
-      })
-      .catch(err => {
-        if (cancelled) return;
-        setLoadError(
-          err instanceof Error ? err.message : 'Failed to load data'
-        );
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
-      });
+    let live = true;
+    loadForagingDataset().then(
+      data => live && setDataset(data),
+      () => live && setFailed(true)
+    );
     return () => {
-      cancelled = true;
+      live = false;
     };
   }, []);
 
-  const regionLabel = t(`common:data.regions.${region}`, {
-    defaultValue: REGIONS.find(r => r.id === region)?.label ?? region,
-  });
-
-  const regionData = dataset?.regions[region];
-  const zones = useMemo(() => regionData?.zones ?? [], [regionData]);
-
-  // Reset to "all zones" when region changes
-  useEffect(() => {
-    if (zone !== '' && zones.length > 0 && !zones.includes(zone)) {
-      setZone('');
-    }
-  }, [region, zones, zone]);
-
-  // Rows for the selected zone, or the region-wide ALL_ZONE rows the data
-  // script computes from every weather cell once, split at today: the dataset
-  // extends 6 days into the future (rolling forecast window). The page is
-  // retrospective (charts, narrative and "latest scores" read the history);
-  // only the summary's forecast sentence and chip read the forward rows.
-  const [zoneHistory, zoneForecast] = useMemo(() => {
-    const today = new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
-    const key = zone || ALL_ZONE;
-    const rows = regionData?.data.filter(row => row.zone === key) ?? [];
-    return [
-      rows.filter(row => row.date <= today),
-      rows.filter(row => row.date > today),
-    ] as const;
-  }, [regionData, zone]);
-
-  const zoneData = useMemo(() => zoneHistory.slice(-days), [zoneHistory, days]);
-
-  const spread = regionData?.spread?.[zone || ALL_ZONE];
-
-  const speciesMap = useMemo(
-    () => new Map(speciesData.map(s => [s.id, s.name])),
-    [speciesData]
-  );
-
-  const speciesCategoryMap = useMemo(
-    () => new Map(speciesData.map(s => [s.id, s.category])),
-    [speciesData]
-  );
-
-  // Was a private five-hex palette that contradicted AdvancedMap's palette for
-  // the same five categories. Both now read the --category-* tokens.
-
-  const availableSpecies = useMemo(() => {
-    const ids = new Set<string>();
-    for (const row of zoneData) {
-      for (const id of Object.keys(row.scores ?? {})) ids.add(id);
-    }
-    return Array.from(ids)
-      .map(id => ({ id, name: speciesMap.get(id) ?? id }))
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [zoneData, speciesMap]);
-
-  const resolvedSpecies = selectedSpecies || availableSpecies[0]?.id || '';
-
-  const speciesLineColor = categoryVar(
-    toCategory(speciesCategoryMap.get(resolvedSpecies))
-  );
-
-  const speciesOverTime = useMemo(
-    () =>
-      zoneData
-        .map(row => ({
-          date: row.date,
-          score: row.scores?.[resolvedSpecies] ?? null,
-        }))
-        .filter((r): r is { date: string; score: number } => r.score != null),
-    [zoneData, resolvedSpecies]
-  );
-
-  // Group layers (Boletus, Chanterelles) take their score from their members,
-  // so ranking them beside those members would list the same find twice.
-  const groupIds = useMemo(
-    () => new Set(speciesData.filter(s => s.compositeOf).map(s => s.id)),
-    [speciesData]
-  );
-
-  const topSpeciesToday = useMemo(() => {
-    const latest = zoneData[zoneData.length - 1];
-    if (!latest?.scores) return [];
-    return Object.entries(latest.scores)
-      .filter(([id, score]) => score > 0 && !groupIds.has(id))
-      .map(([id, score]) => ({ id, name: speciesMap.get(id) ?? id, score }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 8);
-  }, [zoneData, speciesMap, groupIds]);
-
-  const narrativeInsight = useMemo(() => {
-    if (zoneData.length === 0) return null;
-
-    const regionLabel = t(`common:data.regions.${region}`, {
-      defaultValue: REGIONS.find(r => r.id === region)?.label ?? region,
-    });
-    const zoneLabel = zone
-      ? (t(`common:data.zones.${zone}` as Parameters<typeof t>[0], {
-          defaultValue: formatZoneLabel(zone),
-        }) as unknown as string)
-      : null;
-    // daysLabel is computed below alongside other translated sub-parts
-    const location = zoneLabel ? `${zoneLabel} (${regionLabel})` : regionLabel;
-
-    const avg = (vals: number[]) =>
-      vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
-
-    // Weather stats
-    const rainVals = zoneData.map(r => r.precip_mm ?? 0);
-    const totalRain = rainVals.reduce((s, v) => s + v, 0);
-    // A zone mean over 1 mm needs rain almost everywhere; count a day as rainy
-    // when at least a tenth of the zone got over 1 mm instead.
-    const rainyDays = zoneData.filter(
-      r => (r.precip_p90 ?? r.precip_mm ?? 0) > 1
-    ).length;
-
-    // Across-area spread for the selected window. Only mention it when it is
-    // wide enough to change what a forager would do.
-    const win = spread?.[String(days)];
-    const rangeOf = (
-      low: number | undefined,
-      high: number | undefined,
-      minWidth: number
-    ) =>
-      low != null && high != null && high - low >= minWidth
-        ? { low: low.toFixed(0), high: high.toFixed(0) }
-        : null;
-    const tempRange = rangeOf(win?.temp_avg_p10, win?.temp_avg_p90, 3);
-    const humidRange = rangeOf(win?.humidity_p10, win?.humidity_p90, 10);
-    const windRange = rangeOf(win?.wind_ms_p10, win?.wind_ms_p90, 2);
-    const tempVals = zoneData
-      .map(r => r.temp_avg)
-      .filter((v): v is number => v != null);
-    const avgTemp = avg(tempVals);
-    const humidVals = zoneData
-      .map(r => r.humidity)
-      .filter((v): v is number => v != null);
-    const avgHumidity = avg(humidVals);
-    const windVals = zoneData
-      .map(r => r.wind_ms)
-      .filter((v): v is number => v != null);
-    const avgWind = avg(windVals);
-
-    // The averages above describe the selected window. The verdict and the
-    // temperature trend describe now, so they read the last 7 days whatever
-    // the window: a year's average or halves made "now" a season (90d said
-    // 22°C was the drag in October, 1y said "warming recently").
-    const last7 = zoneHistory.slice(-7);
-    const recentTemps = last7
-      .map(r => r.temp_avg)
-      .filter((v): v is number => v != null);
-    const recentTemp = avg(recentTemps);
-    const recentHumidity = avg(
-      last7.map(r => r.humidity).filter((v): v is number => v != null)
-    );
-
-    // Temp trend
-    const tHalf = Math.max(1, Math.floor(recentTemps.length / 2));
-    const tempTrend =
-      recentTemps.length >= 4
-        ? (avg(recentTemps.slice(tHalf)) ?? 0) -
-            (avg(recentTemps.slice(0, tHalf)) ?? 0) >
-          1.5
-          ? 'warming'
-          : (avg(recentTemps.slice(tHalf)) ?? 0) -
-                (avg(recentTemps.slice(0, tHalf)) ?? 0) <
-              -1.5
-            ? 'cooling'
-            : null
-        : null;
-
-    // Last soaking rain (chip only, labelled "≥ 8 mm"): a day when at
-    // least a tenth of the zone got 8 mm, since a zone mean rarely does.
-    // Searched in the full history so the answer does not depend on the
-    // selected window (7d used to hide a soaking rain 8 days ago).
-    const reversedData = [...zoneHistory].reverse();
-    const lastRainIdx = reversedData.findIndex(
-      r => (r.precip_p90 ?? r.precip_mm ?? 0) >= 8
-    );
-    const daysSinceRain = lastRainIdx === -1 ? null : lastRainIdx;
-
-    // Rain-first flush pattern — mirrors the algorithm's rain_first bonus:
-    // wet days 7–10 ago (hist[6:10]) + dry last 4 days (hist[0:4]) = fruiting conditions.
-    // Reads the full history: the default 7-day window never reaches 10 days back.
-    const minPrecip = 1.5;
-    const days7to10ago =
-      zoneHistory.length >= 10 ? zoneHistory.slice(-11, -7) : [];
-    const days1to4ago =
-      zoneHistory.length >= 5 ? zoneHistory.slice(-5, -1) : [];
-    const wetEarlyFrac = days7to10ago.length
-      ? days7to10ago.filter(r => (r.precip_mm ?? 0) >= minPrecip).length /
-        days7to10ago.length
-      : 0;
-    const dryRecentFrac = days1to4ago.length
-      ? days1to4ago.filter(r => (r.precip_mm ?? 0) < minPrecip).length /
-        days1to4ago.length
-      : 0;
-    const rainFirstPattern = wetEarlyFrac >= 0.5 && dryRecentFrac >= 0.75;
-
-    // Cumulative rain vs ~20mm species baseline (algorithm default for min_cumulative_rain)
-    // measured over last 14 days — the typical historical window the algorithm uses.
-    // Always 14 days of history, whatever window the page shows.
-    const last14 = zoneHistory.slice(-14);
-    const cumRain14 = last14.reduce((s, r) => s + (r.precip_mm ?? 0), 0);
-    const rainSufficient = cumRain14 >= 20;
-    const rainScarce = cumRain14 < 8;
-    // Scarce on average, but somewhere in the zone reached the 20mm baseline:
-    // the wettest such hotspot of the past two weeks.
-    const wetHotspot14 = (spread?.['14']?.hotspots ?? [])
-      .filter(h => h.rain_mm >= 20)
-      .sort((a, b) => b.rain_mm - a.rain_mm)[0];
-
-    const flushTempOk =
-      recentTemp != null && recentTemp >= 6 && recentTemp <= 22;
-    const flushHumidOk = recentHumidity != null && recentHumidity >= 65;
-
-    // Score stats
-    const topScore = topSpeciesToday[0]?.score ?? 0;
-    const topSpeciesName = topSpeciesToday[0]?.name ?? null;
-    // Without the group layers, which would count their members twice.
-    const latestScores = Object.entries(
-      zoneData[zoneData.length - 1]?.scores ?? {}
-    )
-      .filter(([id]) => !groupIds.has(id))
-      .map(([, score]) => score);
-    const scoringAbove5 = latestScores.filter(s => s >= 5).length;
-    const scoringAbove3 = latestScores.filter(s => s >= 3).length;
-
-    // Score peak within selected period
-    const scoreByDay = zoneData.map(row => ({
-      date: row.date,
-      mean: avg(Object.values(row.scores ?? {})) ?? 0,
-    }));
-    const peakDay = scoreByDay.reduce(
-      (best, cur) => (cur.mean > best.mean ? cur : best),
-      scoreByDay[0]
-    );
-    const peakDaysAgo = peakDay
-      ? zoneData.length - 1 - zoneData.findIndex(r => r.date === peakDay.date)
-      : 0;
-    const currentMeanScore = scoreByDay[scoreByDay.length - 1]?.mean ?? 0;
-
-    // Score momentum: last 3 days vs prior 3
-    const recentRows = zoneData.slice(-3);
-    const priorRows = zoneData.slice(-6, -3);
-    const avgScoreRecent = avg(
-      recentRows.flatMap(r => Object.values(r.scores ?? {}))
-    );
-    const avgScorePrior = avg(
-      priorRows.flatMap(r => Object.values(r.scores ?? {}))
-    );
-    const scoreMomentum =
-      avgScoreRecent != null && avgScorePrior != null && priorRows.length > 0
-        ? avgScoreRecent - avgScorePrior > 0.3
-          ? 'improving'
-          : avgScoreRecent - avgScorePrior < -0.3
-            ? 'declining'
-            : null
-        : null;
-
-    // Category breakdown of top 5
-    const top5 = topSpeciesToday.slice(0, 5);
-    const categoryCounts: Record<string, number> = {};
-    for (const s of top5) {
-      const cat = speciesCategoryMap.get(s.id) ?? 'other';
-      categoryCounts[cat] = (categoryCounts[cat] ?? 0) + 1;
-    }
-    const dominantCategory =
-      Object.entries(categoryCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ??
-      null;
-    // Translate category label
-    const catKey = dominantCategory
-      ? `cat${dominantCategory.charAt(0).toUpperCase()}${dominantCategory.slice(1)}`
-      : null;
-    const catLabel = catKey
-      ? t(`common:data.narrative.${catKey}` as Parameters<typeof t>[0], {
-          defaultValue: dominantCategory ?? '',
-        })
-      : null;
-
-    // Shorthand for narrative keys
-    const tn = (key: string, opts?: Record<string, unknown>): string =>
-      t(
-        `common:data.narrative.${key}` as Parameters<typeof t>[0],
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        opts as any
-      ) as unknown as string;
-
-    // Translated sub-parts. The label names the days the figures cover: 1y
-    // covers fewer while less than a year of history is stored.
-    const daysLabel =
-      zoneData.length >= 365
-        ? tn('yearLabel', { defaultValue: 'the past year' })
-        : tn('daysLabel', {
-            count: zoneData.length,
-            defaultValue: `the past ${zoneData.length} days`,
-          });
-
-    const catSuffixEsp = catLabel
-      ? tn('catSuffixEspecially', {
-          catLabel,
-          defaultValue: `, especially for ${catLabel}`,
-        })
-      : '';
-    const catSuffixLead = catLabel
-      ? tn('catSuffixLeading', {
-          catLabel,
-          defaultValue: `, with ${catLabel} leading`,
-        })
-      : '';
-    const catSuffixWay = catLabel
-      ? tn('catSuffixLeadingWay', {
-          catLabel,
-          defaultValue: `, with ${catLabel} leading the way`,
-        })
-      : '';
-
-    const tempDescT =
-      avgTemp == null
-        ? ''
-        : avgTemp > 22
-          ? tn('tempWarm', { defaultValue: 'warm' })
-          : avgTemp > 12
-            ? tn('tempMild', { defaultValue: 'mild' })
-            : avgTemp > 3
-              ? tn('tempCool', { defaultValue: 'cool' })
-              : tn('tempCold', { defaultValue: 'cold' });
-
-    const trendSuffixT = tempTrend
-      ? tn('trendSuffix', {
-          trend:
-            tempTrend === 'warming'
-              ? tn('trendWarming', { defaultValue: 'warming' })
-              : tn('trendCooling', { defaultValue: 'cooling' }),
-          defaultValue: `, ${tempTrend} recently`,
-        })
-      : '';
-
-    const humidSuffixT =
-      avgHumidity != null
-        ? tn('humidSuffix', {
-            humidity: avgHumidity.toFixed(0),
-            defaultValue: `, humidity averaging ${avgHumidity.toFixed(0)}%`,
-          }) + (humidRange ? tn('humidRange', humidRange) : '')
-        : '';
-
-    // Hotspots are named after the basemap labels in the reader's language,
-    // falling back to English and then the local name (or a direction when
-    // the map had no label there).
-    const lang = (i18n.resolvedLanguage ?? 'en').split('-')[0];
-    const listFormat = new Intl.ListFormat(lang, { type: 'conjunction' });
-    const placeName = (p: PlaceName) => p[lang] ?? p.en ?? p.name;
-    const whereOf = (h: RainHotspot) =>
-      h.places?.length
-        ? tn('whereAround', {
-            places: listFormat.format(h.places.map(placeName)),
-          })
-        : tn(`where${(h.dir ?? 'c').toUpperCase()}`);
-    const lastDate = zoneHistory[zoneHistory.length - 1]?.date;
-    const whenOf = (h: RainHotspot) => {
-      const ago = lastDate
-        ? Math.round((Date.parse(lastDate) - Date.parse(h.peak_date)) / 864e5)
-        : 0;
-      return ago <= 0
-        ? tn('today')
-        : ago === 1
-          ? tn('yesterday')
-          : tn('daysAgo', { count: ago });
-    };
-    const hotspotVars = (h: RainHotspot) => ({
-      where: whereOf(h),
-      amount: h.rain_mm.toFixed(0),
-      peakSuffix:
-        h.rain_high >= 1.5 * h.rain_mm
-          ? tn('peakSuffix', { peak: h.rain_high.toFixed(0) })
-          : '',
-      when: whenOf(h),
-    });
-    const capitalise = (text: string) =>
-      text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
-    let verdictHotspot: RainHotspot | undefined;
-
-    const rainyDaysStr = tn('rainyDays', {
-      count: rainyDays,
-      defaultValue: `${rainyDays} day${rainyDays !== 1 ? 's' : ''}`,
-    });
-
-    // Per week, so a long window's total does not read as heavy rain.
-    const rainPerWeek = (totalRain * 7) / zoneData.length;
-    const rainDescT =
-      rainPerWeek > 50
-        ? tn('rainHeavy', { defaultValue: 'heavy' })
-        : rainPerWeek > 15
-          ? tn('rainModerate', { defaultValue: 'moderate' })
-          : tn('rainLight', { defaultValue: 'light' });
-
-    const sentences: string[] = [];
-
-    // === SENTENCE 1: VERDICT ===
-    if (recentTemp != null && recentTemp < 3) {
-      sentences.push(tn('freezing', { location }));
-    } else if (recentTemp != null && recentTemp > 25) {
-      sentences.push(tn('tooWarm', { location }));
-    } else if (flushTempOk && rainFirstPattern && flushHumidOk) {
-      sentences.push(
-        tn('flushPattern', {
-          location,
-          temp: recentTemp?.toFixed(0),
-          humidity: recentHumidity?.toFixed(0),
-          catSuffix: catSuffixEsp,
-        })
-      );
-    } else if (flushTempOk && rainSufficient && flushHumidOk) {
-      sentences.push(
-        tn('wellAligned', {
-          location,
-          cumRain: cumRain14.toFixed(0),
-          temp: recentTemp?.toFixed(0),
-          humidity: recentHumidity?.toFixed(0),
-          catSuffix: catSuffixLead,
-        })
-      );
-    } else if (flushTempOk && rainScarce) {
-      sentences.push(
-        wetHotspot14
-          ? tn('rainScarceHotspot', {
-              location,
-              cumRain: cumRain14.toFixed(0),
-              where: capitalise(whereOf(wetHotspot14)),
-              amount: wetHotspot14.rain_mm.toFixed(0),
-            })
-          : tn('rainScarce', { location, cumRain: cumRain14.toFixed(0) })
-      );
-      verdictHotspot = wetHotspot14;
-      if (wetHotspot14?.flush) sentences.push(tn('hotspotFlush'));
-    } else if (!flushTempOk && rainSufficient) {
-      sentences.push(
-        tn('rainOkTempWrong', {
-          location,
-          cumRain: cumRain14.toFixed(0),
-          temp: recentTemp?.toFixed(0),
-        })
-      );
-    } else if (flushTempOk && rainSufficient && !flushHumidOk) {
-      sentences.push(
-        tn('rainOkHumidLow', {
-          location,
-          humidity: recentHumidity?.toFixed(0),
-        })
-      );
-    } else if (topScore >= 7) {
-      sentences.push(
-        tn('goodConditions', {
-          location,
-          catSuffix: catSuffixLead,
-          topSpecies: topSpeciesName ?? '',
-          topScore: topScore.toFixed(1),
-        })
-      );
-    } else {
-      const missingParts: string[] = [];
-      if (rainScarce)
-        missingParts.push(tn('missingRain', { cumRain: cumRain14.toFixed(0) }));
-      if (recentTemp != null && !flushTempOk)
-        missingParts.push(tn('missingTemp', { temp: recentTemp.toFixed(0) }));
-      if (recentHumidity != null && !flushHumidOk)
-        missingParts.push(
-          tn('missingHumidity', { humidity: recentHumidity.toFixed(0) })
-        );
-      sentences.push(
-        missingParts.length > 0
-          ? tn('slowMissing', { location, missing: missingParts.join(', ') })
-          : tn('slowSeasonal', { location })
-      );
-    }
-
-    // === SENTENCE 2: RAIN + TEMP CONTEXT ===
-    // Where it rained, not only how much on average. The hotspot the verdict
-    // already named (the same object when the 14d window is selected) is not
-    // repeated. Wettest first, as the chip ranks them: the data script orders
-    // hotspots by area times rain, so "the wettest area" could be a bigger,
-    // drier one than the chip's.
-    const [topHotspot, nextHotspot] = (win?.hotspots ?? [])
-      .filter(h => h !== verdictHotspot)
-      .sort((a, b) => b.rain_mm - a.rain_mm);
-    if (topHotspot && (win?.rain_p50 ?? 0) < 5) {
-      sentences.push(
-        // A median of 0 means at least half the zone stayed dry.
-        tn((win?.rain_p50 ?? 0) < 0.5 ? 'rainPatchyDry' : 'rainPatchy', {
-          daysLabel,
-          location,
-          p50: win?.rain_p50?.toFixed(1),
-          ...hotspotVars(topHotspot),
-        })
-      );
-    } else {
-      sentences.push(
-        totalRain > 3
-          ? tn('rainGood', {
-              totalRain: totalRain.toFixed(1),
-              rainDesc: rainDescT,
-              rainyDaysStr,
-              daysLabel,
-            })
-          : tn('rainBare', { daysLabel, totalRain: totalRain.toFixed(1) })
-      );
-      if (topHotspot)
-        sentences.push(tn('rainWettest', hotspotVars(topHotspot)));
-    }
-    if (nextHotspot)
-      sentences.push(
-        tn('rainHotspotMore', {
-          where: whereOf(nextHotspot),
-          amount: nextHotspot.rain_mm.toFixed(0),
-        })
-      );
-    if (avgTemp != null) {
-      sentences.push(
-        tn('tempContext', {
-          temp: avgTemp.toFixed(1),
-          tempDesc: tempDescT,
-          trendSuffix: trendSuffixT,
-          tempRange: tempRange ? tn('tempRange', tempRange) : '',
-          humidSuffix: humidSuffixT,
-        })
-      );
-    }
-
-    // === SENTENCE 3: SCORE PEAK + MOMENTUM ===
-    // Off with the Score Over Time chart: across days the stored scores mix
-    // algorithm versions and species sets, so a "peak" was often just a day
-    // species were added (Iberia, Oct 2026: 36 → 43 species on 5 Oct).
-    if (SHOW_SCORE_OVER_TIME) {
-      if (peakDaysAgo === 0 && topScore > 3) {
-        const climbSuffix =
-          scoreMomentum === 'improving' ? tn('climbSuffix') : '';
-        sentences.push(tn('scorePeakNow', { daysLabel, climbSuffix }));
-      } else if (peakDaysAgo > 0 && peakDay.mean > currentMeanScore + 0.4) {
-        const peakStr =
-          peakDaysAgo === 1
-            ? tn('yesterday')
-            : tn('daysAgo', { count: peakDaysAgo });
-        sentences.push(
-          scoreMomentum === 'declining'
-            ? tn('scorePeakFalling', { peakStr })
-            : tn('scorePeakPast', { peakStr })
-        );
-      } else if (scoreMomentum === 'improving') {
-        sentences.push(tn('scoreMomentumUp'));
-      }
-    }
-
-    // === SENTENCE 4: WIND ===
-    const windRangeT = windRange ? tn('windRange', windRange) : '';
-    if (avgWind != null && avgWind > 8)
-      sentences.push(
-        tn('windStrong', { wind: avgWind.toFixed(1), windRange: windRangeT })
-      );
-    else if (avgWind != null && avgWind > 4)
-      sentences.push(
-        tn('windModerate', { wind: avgWind.toFixed(1), windRange: windRangeT })
-      );
-
-    // === SENTENCE 5: FORECAST ===
-    // The forecast rows themselves. A pressure trend over the window's halves
-    // used to stand in, and flipped between "rain may be on the way" and
-    // "skies should clear" with the window.
-    const forecastRows = zoneForecast.filter(r => r.precip_mm != null);
-    const forecastRain = forecastRows.reduce(
-      (s, r) => s + (r.precip_mm ?? 0),
-      0
-    );
-    const nextDays = tn('nextDays', { count: forecastRows.length });
-    if (forecastRows.length > 0)
-      sentences.push(
-        forecastRain > 3
-          ? tn('forecastRain', { rain: forecastRain.toFixed(1), nextDays })
-          : tn('forecastDry', { nextDays })
-      );
-
-    // === SENTENCE 6: DIVERSITY ===
-    if (top5.length > 0) {
-      const diversityKey =
-        scoringAbove5 >= 6
-          ? 'diversityWide'
-          : scoringAbove5 >= 3
-            ? 'diversityGood'
-            : scoringAbove3 >= 2
-              ? 'diversityFew'
-              : 'diversitySlim';
-      sentences.push(tn(diversityKey, { catSuffix: catSuffixWay }));
-    }
-
-    const wettest = [...(win?.hotspots ?? [])].sort(
-      (a, b) => b.rain_mm - a.rain_mm
-    )[0];
-    const wettestPlace = wettest?.places?.[0];
-    const statChips = [
-      { label: tn('chipRain'), value: `${totalRain.toFixed(1)} mm` },
-      ...(wettest
-        ? [
-            {
-              label: tn('chipWettest'),
-              // The place goes under the figure: joined to it, the name
-              // outweighed the number it qualifies.
-              value: `${wettest.rain_mm.toFixed(0)} mm`,
-              detail: wettestPlace ? placeName(wettestPlace) : undefined,
-            },
-          ]
-        : []),
-      // Shown for long dry spells too: "23 days ago" is worth knowing.
-      ...(daysSinceRain != null
-        ? [
-            {
-              label: tn('chipLastRain'),
-              value:
-                daysSinceRain === 0
-                  ? tn('today')
-                  : daysSinceRain === 1
-                    ? tn('yesterday')
-                    : tn('daysAgo', { count: daysSinceRain }),
-            },
-          ]
-        : []),
-      ...(avgTemp != null
-        ? [{ label: tn('chipTemp'), value: `${avgTemp.toFixed(1)}°C` }]
-        : []),
-      ...(avgHumidity != null
-        ? [{ label: tn('chipHumidity'), value: `${avgHumidity.toFixed(0)}%` }]
-        : []),
-      ...(forecastRows.length > 0
-        ? [
-            {
-              label: tn('chipForecast'),
-              value: `${forecastRain.toFixed(1)} mm`,
-              detail: capitalise(nextDays),
-            },
-          ]
-        : []),
-    ];
-
-    return { sentences, statChips };
-  }, [
-    zoneData,
-    zoneHistory,
-    zoneForecast,
-    groupIds,
-    spread,
-    i18n.resolvedLanguage,
-    topSpeciesToday,
-    speciesCategoryMap,
-    region,
-    zone,
-    days,
-    t,
-  ]);
-
-  if (isLoading) {
-    return (
-      <SkeletonGroup className='container mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8'>
-        <div className='flex flex-col gap-2'>
-          <Skeleton className='h-10 w-40' />
-          <Skeleton className='h-4 w-72 max-w-full' />
-        </div>
-
-        <div className='flex flex-wrap items-end gap-4'>
-          {[0, 1].map(group => (
-            <div key={group} className='flex flex-col gap-1.5'>
-              <Skeleton className='mx-1 h-3 w-24' />
-              <Skeleton className='h-11 w-48 rounded-full' />
-            </div>
-          ))}
-        </div>
-
-        <Skeleton className='h-[280px] w-full rounded-card' />
-      </SkeletonGroup>
-    );
-  }
-
-  if (loadError || !dataset) {
-    return (
-      <div className='flex h-full items-center justify-center p-8 text-center'>
-        <p className='text-sm text-muted-foreground'>
-          {loadError ??
-            t('common:error.loadFailed', {
-              defaultValue: 'Unable to load data.',
-            })}
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <div className='container mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8'>
+    <div className='container mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 sm:py-8'>
       <SEO
         title={t('common:data.seoTitle')}
         description={t('common:data.seoDescription')}
       />
-
-      {/* Header */}
-      <div>
-        <h1 className='text-3xl leading-tight font-semibold text-balance text-foreground sm:text-4xl'>
-          {t('sidebar:data', { defaultValue: 'Data' })}
-        </h1>
-        <p className='mt-3 text-lg text-muted-foreground'>
-          {t('common:data.subtitle', {
-            defaultValue:
-              'Explore the data behind the foraging recommendations.',
-          })}
-        </p>
-      </div>
-
-      <DataTabs active='conditions' />
-
-      {/* Controls */}
-      <div className='flex flex-wrap items-end justify-between gap-4'>
-        <div className='flex flex-wrap items-end gap-4'>
-          {REGION_GROUPS.map(group => (
-            <div key={group.key} className='flex flex-col gap-1.5'>
-              <span className='type-micro text-muted-foreground px-1'>
-                {t(`common:data.${group.key}`, { defaultValue: group.label })}
-              </span>
-              <SegmentedControl
-                options={REGIONS.filter(r => group.ids.includes(r.id)).map(
-                  r => ({
-                    value: r.id,
-                    label: t(`common:data.regions.${r.id}`, {
-                      defaultValue: r.label,
-                    }),
-                  })
-                )}
-                value={region}
-                onChange={setRegion}
-              />
-            </div>
-          ))}
-
-          {/* Time range */}
-          <div className='flex flex-col gap-1.5'>
-            <span className='type-micro text-muted-foreground px-1'>
-              {t('common:data.timeRange', { defaultValue: 'Time range' })}
-            </span>
-            <SegmentedControl
-              options={DAY_OPTIONS.map(d => ({
-                value: d,
-                label: dayLabel(d),
-              }))}
-              value={days}
-              onChange={setDays}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Zone map */}
-      <div className='flex flex-col gap-1.5'>
-        <div
-          className={cn(
-            'inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
-            zone
-              ? 'bg-happy-100 text-happy-900'
-              : 'bg-muted text-muted-foreground'
-          )}
-        >
-          <MapPin className='h-3 w-3 shrink-0' />
-          {zone
-            ? t('common:data.selectedZone', {
-                defaultValue: 'Selected: {{zone}}. Click again to show all',
-                zone: t(
-                  `common:data.zones.${zone}` as Parameters<typeof t>[0],
-                  { defaultValue: formatZoneLabel(zone) }
-                ),
-              })
-            : t('common:data.clickZone', {
-                defaultValue:
-                  'Showing all zones in {{region}}. Click one to filter',
-                region: regionLabel,
-              })}
-        </div>
-        {regionData ? (
-          <Suspense
-            fallback={
-              <div className='flex items-center justify-center h-[280px] rounded-lg border bg-muted/30'>
-                <Loader2 className='h-5 w-5 animate-spin text-muted-foreground' />
-              </div>
-            }
-          >
-            <ZoneMap
-              zonesGeo={regionData.zones_geo}
-              selectedZone={zone}
-              onZoneSelect={z => setZone(prev => (prev === z ? '' : z))}
-              region={region}
-              zoneLabelFn={z =>
-                t(`common:data.zones.${z}` as Parameters<typeof t>[0], {
-                  defaultValue: formatZoneLabel(z),
-                }) as unknown as string
-              }
-            />
-          </Suspense>
-        ) : (
-          // Only in the hours before the night's data first carries a new region.
-          <div className='flex items-center justify-center h-[280px] rounded-lg border bg-muted/30 px-4 text-center text-sm text-muted-foreground'>
-            {t('common:data.noData', {
-              defaultValue: 'No data for selected zone',
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* Dynamic narrative */}
-      {narrativeInsight && (
-        // The KPI row on the green band the other pages lead with: same place,
-        // under the map, so the dashboard keeps its order.
-        <section
-          className={cn(
-            BAND_SURFACE_CLASS,
-            'flex flex-col gap-6 rounded-card p-6 sm:p-8'
-          )}
-        >
-          <dl className='grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-6'>
-            {narrativeInsight.statChips.map(chip => (
-              <div key={chip.label} className='min-w-0'>
-                <dt className='type-micro text-happy-100'>{chip.label}</dt>
-                <dd className='mt-1 text-lg leading-tight font-semibold text-happy-50 tabular-nums'>
-                  {chip.value}
-                </dd>
-                {chip.detail ? (
-                  <dd className='mt-0.5 text-sm break-words text-happy-100'>
-                    {chip.detail}
-                  </dd>
-                ) : null}
-              </div>
-            ))}
-          </dl>
-          <ul className='flex flex-col gap-1.5 text-sm leading-relaxed text-happy-100'>
-            {narrativeInsight.sentences.map((s, i) => (
-              // eslint-disable-next-line react/no-array-index-key
-              <li key={i}>{s}</li>
-            ))}
-          </ul>
-        </section>
+      <DataHeader active='conditions' />
+      {dataset ? (
+        <Report dataset={dataset} />
+      ) : failed ? (
+        <p className='text-muted-foreground'>{t('common:error.loadFailed')}</p>
+      ) : (
+        <SkeletonGroup>
+          <Skeleton className='h-160 w-full rounded-card' />
+        </SkeletonGroup>
       )}
+    </div>
+  );
+}
 
-      {/* Charts — row 1: rainfall + temperature */}
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-        {/* Rainfall */}
-        <ChartCard
-          title={t('common:data.charts.rainfall', {
-            defaultValue: 'Rainfall (mm)',
-          })}
-        >
-          <ResponsiveContainer width='100%' height={220}>
-            <BarChart
-              data={zoneData}
-              margin={{ top: 4, right: 8, left: -16, bottom: 0 }}
+function Report({ dataset }: { dataset: ForagingDataset }) {
+  const { t, i18n } = useTranslation(['reports', 'common']);
+  const language = i18n.resolvedLanguage ?? i18n.language;
+  const speciesData = useSpeciesData();
+  const { region: asked } = DataRoute.useSearch();
+  const [region, setRegion] = useState<RegionId>(asked ?? 'NE');
+  const [zone, setZone] = useState('');
+  const [days, setDays] = useState<Window>(30);
+  const [reading, setReading] = useState<Reading>('rain');
+  const [words, inset] = useWordsWidth();
+
+  const data = dataset.regions[region];
+  const sheet = SHEETS[region];
+  const land = useAtlasPlace(sheet.land);
+
+  const regionName = t(`common:data.regions.${region}`);
+  const zoneName = (id: string) =>
+    t(`common:data.zones.${id}`, { defaultValue: formatZoneLabel(id) });
+  const place = zone ? zoneName(zone) : regionName;
+
+  // The dataset runs a few days past today: what was, and what is forecast.
+  const { rows, today, byDay } = useMemo(() => {
+    const date = localToday();
+    const mine = (data?.data ?? []).filter(r => r.zone === (zone || ALL_ZONE));
+    const past = mine.filter(r => r.date <= date).slice(-days);
+    const shown = [...past, ...mine.filter(r => r.date > date)];
+    const first = shown[0]?.date ?? date;
+    const map = new Map<string, Map<string, ForagingRow>>();
+    for (const row of data?.data ?? []) {
+      if (row.date < first || row.zone === ALL_ZONE) continue;
+      if (!map.has(row.date)) map.set(row.date, new Map());
+      map.get(row.date)!.set(row.zone, row);
+    }
+    return { rows: shown, today: Math.max(0, past.length - 1), byDay: map };
+  }, [data, zone, days]);
+
+  const play = usePlay({
+    first: 0,
+    last: Math.max(0, rows.length - 1),
+    rest: today,
+    seconds: PLAY_SECONDS,
+    ready: rows.length > 0,
+  });
+  const day = play.value;
+  const row = rows[day] as ForagingRow | undefined;
+
+  const { history, ahead } = useMemo(() => {
+    const date = localToday();
+    const mine = (data?.data ?? []).filter(r => r.zone === (zone || ALL_ZONE));
+    return {
+      history: mine.filter(r => r.date <= date),
+      ahead: mine.filter(r => r.date > date),
+    };
+  }, [data, zone]);
+  const now = history[history.length - 1] as ForagingRow | undefined;
+  const top = useMemo(
+    () => topSpecies(now, speciesData, TOP),
+    [now, speciesData]
+  );
+
+  const conditions = useMemo(
+    () =>
+      describeConditions({
+        history,
+        forecast: ahead,
+        days,
+        spread: data?.spread?.[zone || ALL_ZONE],
+        location: zone ? `${place} (${regionName})` : regionName,
+        language,
+        top,
+        scores: topSpecies(now, speciesData, Infinity).map(s => s.score),
+        // The keys are built from the figures, so they can't be typed.
+        say: (key, vars) =>
+          t(`common:data.narrative.${key}` as 'common:data.narrative.today', {
+            ...vars,
+          }) as string,
+      }),
+    [
+      history,
+      ahead,
+      days,
+      data,
+      zone,
+      place,
+      regionName,
+      language,
+      top,
+      now,
+      speciesData,
+      t,
+    ]
+  );
+
+  const dayLabel = (r: ForagingRow) =>
+    new Intl.DateTimeFormat(language, {
+      weekday: days <= 30 ? 'short' : undefined,
+      day: 'numeric',
+      month: 'short',
+    }).format(new Date(`${r.date}T12:00:00`));
+  const figure = (value: number, digits = 0) =>
+    value.toLocaleString(language, { maximumFractionDigits: digits });
+  const readingWords = (value: number) =>
+    `${figure(value, reading === 'rain' && value < 10 ? 1 : 0)}${UNITS[reading]}`;
+
+  const pickRegion = (id: RegionId) => {
+    setRegion(id);
+    setZone('');
+  };
+  const stops = READING_STOPS[reading];
+  const lead = top[0];
+  // A mushroom for the photograph while any scores at all.
+  const pictured = top.find(s => s.category === 'mushroom') ?? lead;
+  const photo = pictured && getSpeciesImage(pictured.id);
+
+  return (
+    <article className={styles.report}>
+      <header className={styles.scene} ref={play.stage}>
+        <div className={styles.words} ref={words}>
+          <div
+            className={styles.choices}
+            role='group'
+            aria-label={t('now.region')}
+          >
+            {REGIONS.filter(id => dataset.regions[id]).map(id => (
+              <button
+                key={id}
+                type='button'
+                className='focus-ring'
+                aria-pressed={id === region}
+                onClick={() => pickRegion(id)}
+              >
+                {t(`common:data.regions.${id}`)}
+              </button>
+            ))}
+          </div>
+          <h1>
+            {conditions
+              ? t(`now.verdict.${conditions.verdict}`)
+              : t('now.noData')}
+          </h1>
+          {conditions ? <p className={styles.lead}>{conditions.lead}</p> : null}
+          <p className={own.zone}>
+            <MapPin aria-hidden='true' />
+            {zone ? (
+              <button
+                type='button'
+                className='focus-ring'
+                onClick={() => setZone('')}
+                aria-label={t('now.clearZone', { place })}
+              >
+                {place}
+                <X aria-hidden='true' />
+              </button>
+            ) : (
+              t('now.pickZone')
+            )}
+          </p>
+        </div>
+
+        {data ? (
+          <RegionMap
+            className={styles.stage}
+            sheet={sheet}
+            land={land.data?.land ?? []}
+            zones={data.zones_geo}
+            rows={byDay.get(row?.date ?? '') ?? new Map()}
+            reading={reading}
+            selected={zone}
+            onSelect={id => setZone(was => (was === id ? '' : id))}
+            label={t('now.map', { place: regionName })}
+            valueLabel={readingWords}
+            zoneLabel={zoneName}
+            insetLeft={inset}
+          />
+        ) : null}
+
+        <div className={own.legend}>
+          <div
+            className={styles.choices}
+            role='group'
+            aria-label={t('now.reading')}
+          >
+            {READINGS.map(id => (
+              <button
+                key={id}
+                type='button'
+                className='focus-ring'
+                aria-pressed={id === reading}
+                onClick={() => setReading(id)}
+              >
+                {t(`now.lanes.${id}`)}
+              </button>
+            ))}
+          </div>
+          <p className={own.key}>
+            <span>{`${figure(stops[0])}${UNITS[reading]}`}</span>
+            <span
+              aria-hidden='true'
+              style={{
+                background: `linear-gradient(90deg, ${Array.from(
+                  { length: 9 },
+                  (_, i) =>
+                    readingColour(
+                      reading,
+                      stops[0] + ((stops[stops.length - 1] - stops[0]) * i) / 8
+                    )
+                ).join(', ')})`,
+              }}
+            />
+            <span>{`${figure(stops[stops.length - 1])}${UNITS[reading]}`}</span>
+          </p>
+        </div>
+
+        {rows.length ? (
+          <div className={cn(styles.strip, own.strip)}>
+            <button
+              type='button'
+              className={cn(styles.play, 'focus-ring')}
+              onClick={play.toggle}
+              aria-label={t(
+                play.playing
+                  ? 'common:data.atlas.pause'
+                  : 'common:data.atlas.play'
+              )}
             >
-              <defs>
-                <linearGradient id='rainGrad' x1='0' y1='0' x2='0' y2='1'>
-                  <stop
-                    offset='0%'
-                    stopColor='var(--chart-cool)'
-                    stopOpacity={0.95}
-                  />
-                  <stop
-                    offset='100%'
-                    stopColor='var(--chart-cool)'
-                    stopOpacity={0.25}
-                  />
-                </linearGradient>
-              </defs>
-              <CartesianGrid
-                strokeDasharray='2 4'
-                vertical={false}
-                stroke='rgba(128,128,128,0.15)'
-              />
-              <XAxis
-                dataKey='date'
-                tickFormatter={formatDate}
-                tick={{ fontSize: 11 }}
-                axisLine={false}
-                tickLine={false}
-                interval={tickInterval(days)}
-              />
-              <YAxis
-                unit='mm'
-                tick={{ fontSize: 11 }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                formatter={(v: unknown) => [
-                  `${v} mm`,
-                  t('common:data.charts.rainfall', {
-                    defaultValue: 'Rainfall',
-                  }),
-                ]}
-                labelFormatter={(l: unknown) => formatDate(String(l))}
-                contentStyle={TOOLTIP_STYLE}
-                cursor={TOOLTIP_CURSOR_BAND}
-              />
-              <ReferenceLine
-                y={20}
-                stroke='var(--chart-cool)'
-                strokeDasharray='3 3'
-                strokeOpacity={0.5}
-                label={{
-                  value: '20mm',
-                  position: 'insideTopRight',
-                  fontSize: 10,
-                  fill: 'var(--chart-cool)',
-                  opacity: 0.7,
+              {play.playing ? <Pause /> : <Play />}
+            </button>
+            <p className={own.date}>
+              <strong>{row ? dayLabel(row) : ''}</strong>
+              <span>
+                {day > today
+                  ? t('now.forecast')
+                  : row?.precip_mm != null && row.temp_avg != null
+                    ? `${figure(row.precip_mm, 1)} mm, ${figure(row.temp_avg)}°`
+                    : ''}
+              </span>
+            </p>
+            <DayStrip
+              rows={rows}
+              day={day}
+              today={today}
+              onDay={play.seek}
+              label={t('now.day')}
+              dayLabel={dayLabel}
+              todayLabel={t('now.today')}
+            />
+          </div>
+        ) : null}
+      </header>
+
+      {conditions ? (
+        <>
+          <div className={styles.pair}>
+            <figure className={styles.photo}>
+              {photo ? <img src={photo} alt={pictured.name} /> : null}
+            </figure>
+            <Soaked
+              days={conditions.soakedDaysAgo}
+              verdict={conditions.verdict}
+              place={place}
+            />
+          </div>
+
+          {top.length ? (
+            <section className={styles.section}>
+              <div className={styles.intro}>
+                <h2>{t('now.top.title')}</h2>
+                <p>{t('now.top.text', { place })}</p>
+                <Button asChild variant='outline'>
+                  <Link to='/map' search={{ species: lead.id }}>
+                    {t('now.top.map', { species: lead.name })}
+                  </Link>
+                </Button>
+              </div>
+              <div className={styles.body}>
+                <TopSpecies
+                  days={now ? [now, ...ahead.filter(r => r.scores)] : []}
+                  top={top}
+                  dayLabel={r =>
+                    r === now
+                      ? t('now.today')
+                      : new Intl.DateTimeFormat(language, {
+                          weekday: 'short',
+                        }).format(new Date(`${r.date}T12:00:00`))
+                  }
+                />
+              </div>
+            </section>
+          ) : null}
+
+          <section className={styles.section}>
+            <div className={styles.intro}>
+              <h2>
+                {conditions.days >= 365
+                  ? t('now.lanes.titleYear')
+                  : t('now.lanes.title', { count: conditions.days })}
+              </h2>
+              <SegmentedControl
+                label={t('common:data.timeRange')}
+                options={WINDOWS.map(value => ({
+                  value,
+                  label: t(`now.windows.${value}`),
+                }))}
+                value={days}
+                onChange={value => {
+                  setDays(value);
+                  play.restart(0);
                 }}
               />
-              <Bar
-                dataKey='precip_mm'
-                fill='url(#rainGrad)'
-                radius={[4, 4, 0, 0]}
-                name={t('common:data.charts.rainfall', {
-                  defaultValue: 'Rainfall',
-                })}
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartCard>
-
-        {/* Temperature */}
-        <ChartCard
-          title={t('common:data.charts.temperature', {
-            defaultValue: 'Temperature (°C)',
-          })}
-        >
-          <ResponsiveContainer width='100%' height={220}>
-            <LineChart
-              data={zoneData}
-              margin={{ top: 4, right: 8, left: -16, bottom: 0 }}
-            >
-              <CartesianGrid
-                strokeDasharray='2 4'
-                vertical={false}
-                stroke='rgba(128,128,128,0.15)'
-              />
-              <XAxis
-                dataKey='date'
-                tickFormatter={formatDate}
-                tick={{ fontSize: 11 }}
-                axisLine={false}
-                tickLine={false}
-                interval={tickInterval(days)}
-              />
-              <YAxis
-                unit='°'
-                tick={{ fontSize: 11 }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                labelFormatter={(l: unknown) => formatDate(String(l))}
-                contentStyle={TOOLTIP_STYLE}
-                cursor={TOOLTIP_CURSOR_LINE}
-              />
-              <Legend
-                content={p => (
-                  <PillLegend
-                    payload={
-                      (p.payload ?? []) as Array<{
-                        color: string;
-                        value: string;
-                      }>
-                    }
-                  />
-                )}
-              />
-              {/* Warm, brand, cool — the reading itself, not three arbitrary
-                  slots. Each also carries its own dash pattern, because hue
-                  collapses for red-green and blue-yellow vision and lightness
-                  alone put these 0.07 apart. */}
-              <Line
-                type='monotone'
-                dataKey='temp_max'
-                stroke='var(--chart-warm)'
-                dot={false}
-                strokeWidth={1.5}
-                strokeDasharray='6 3'
-                activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }}
-                name={t('common:data.tempMax', { defaultValue: 'Max' })}
-              />
-              <Line
-                type='monotone'
-                dataKey='temp_avg'
-                stroke='var(--chart-brand)'
-                dot={false}
-                strokeWidth={2.5}
-                activeDot={{ r: 5, strokeWidth: 2, stroke: '#fff' }}
-                name={t('common:data.tempAvg', { defaultValue: 'Avg' })}
-              />
-              <Line
-                type='monotone'
-                dataKey='temp_min'
-                stroke='var(--chart-cool)'
-                dot={false}
-                strokeWidth={1.5}
-                strokeDasharray='2 3'
-                strokeLinecap='round'
-                activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }}
-                name={t('common:data.tempMin', { defaultValue: 'Min' })}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </ChartCard>
-      </div>
-
-      {/* Charts — row 2: humidity + wind & pressure */}
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-        {/* Humidity */}
-        <ChartCard
-          title={t('common:data.charts.humidity', {
-            defaultValue: 'Humidity (%)',
-          })}
-        >
-          <ResponsiveContainer width='100%' height={220}>
-            <AreaChart
-              data={zoneData}
-              margin={{ top: 4, right: 8, left: -16, bottom: 0 }}
-            >
-              <defs>
-                <linearGradient id='humidGrad' x1='0' y1='0' x2='0' y2='1'>
-                  <stop
-                    offset='0%'
-                    stopColor='var(--chart-cool)'
-                    stopOpacity={0.35}
-                  />
-                  <stop
-                    offset='100%'
-                    stopColor='var(--chart-cool)'
-                    stopOpacity={0.02}
-                  />
-                </linearGradient>
-              </defs>
-              <CartesianGrid
-                strokeDasharray='2 4'
-                vertical={false}
-                stroke='rgba(128,128,128,0.15)'
-              />
-              <XAxis
-                dataKey='date'
-                tickFormatter={formatDate}
-                tick={{ fontSize: 11 }}
-                axisLine={false}
-                tickLine={false}
-                interval={tickInterval(days)}
-              />
-              <YAxis
-                unit='%'
-                domain={[0, 100]}
-                tick={{ fontSize: 11 }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                formatter={(v: unknown) => [
-                  `${v}%`,
-                  t('common:data.charts.humidity', {
-                    defaultValue: 'Humidity',
-                  }),
-                ]}
-                labelFormatter={(l: unknown) => formatDate(String(l))}
-                contentStyle={TOOLTIP_STYLE}
-                cursor={TOOLTIP_CURSOR_LINE}
-              />
-              <Area
-                type='monotone'
-                dataKey='humidity'
-                stroke='var(--chart-cool)'
-                strokeWidth={2}
-                fill='url(#humidGrad)'
-                dot={false}
-                activeDot={{ r: 5, strokeWidth: 2, stroke: '#fff' }}
-                name={t('common:data.charts.humidity', {
-                  defaultValue: 'Humidity',
-                })}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </ChartCard>
-
-        {/* Wind & Pressure */}
-        <ChartCard
-          title={t('common:data.charts.windPressure', {
-            defaultValue: 'Wind & Pressure',
-          })}
-        >
-          <ResponsiveContainer width='100%' height={220}>
-            <ComposedChart
-              data={zoneData}
-              margin={{ top: 4, right: 0, left: -16, bottom: 0 }}
-            >
-              <defs>
-                <linearGradient id='windGrad' x1='0' y1='0' x2='0' y2='1'>
-                  <stop
-                    offset='0%'
-                    stopColor='var(--chart-brand)'
-                    stopOpacity={0.9}
-                  />
-                  <stop
-                    offset='100%'
-                    stopColor='var(--chart-brand)'
-                    stopOpacity={0.25}
-                  />
-                </linearGradient>
-              </defs>
-              <CartesianGrid
-                strokeDasharray='2 4'
-                vertical={false}
-                stroke='rgba(128,128,128,0.15)'
-              />
-              <XAxis
-                dataKey='date'
-                tickFormatter={formatDate}
-                tick={{ fontSize: 11 }}
-                axisLine={false}
-                tickLine={false}
-                interval={tickInterval(days)}
-              />
-              <YAxis
-                yAxisId='wind'
-                unit=' m/s'
-                tick={{ fontSize: 11 }}
-                width={52}
-                axisLine={false}
-                tickLine={false}
-              />
-              <YAxis
-                yAxisId='pressure'
-                orientation='right'
-                unit=' hPa'
-                tick={{ fontSize: 11 }}
-                width={60}
-                domain={['auto', 'auto']}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                labelFormatter={(l: unknown) => formatDate(String(l))}
-                contentStyle={TOOLTIP_STYLE}
-                cursor={TOOLTIP_CURSOR_BAND}
-              />
-              <Legend
-                content={p => (
-                  <PillLegend
-                    payload={
-                      (p.payload ?? []) as Array<{
-                        color: string;
-                        value: string;
-                      }>
-                    }
-                  />
-                )}
-              />
-              <Bar
-                yAxisId='wind'
-                dataKey='wind_ms'
-                fill='url(#windGrad)'
-                radius={[3, 3, 0, 0]}
-                name={t('common:data.charts.wind', {
-                  defaultValue: 'Wind (m/s)',
-                })}
-              />
-              <Line
-                type='monotone'
-                yAxisId='pressure'
-                dataKey='pressure_hpa'
-                stroke='var(--chart-warm)'
-                dot={false}
-                strokeWidth={2}
-                activeDot={{ r: 5, strokeWidth: 2, stroke: '#fff' }}
-                name={t('common:data.charts.pressure', {
-                  defaultValue: 'Pressure (hPa)',
-                })}
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
-        </ChartCard>
-      </div>
-
-      {/* Charts — row 3: score over time + top species */}
-      <div
-        className={`grid grid-cols-1 gap-4 ${SHOW_SCORE_OVER_TIME ? 'md:grid-cols-2' : ''}`}
-      >
-        {/* Score over time */}
-        {SHOW_SCORE_OVER_TIME && availableSpecies.length > 0 && (
-          <ChartCard
-            title={t('common:data.charts.speciesScore', {
-              defaultValue: 'Score Over Time',
-            })}
-          >
-            <div className='flex flex-wrap items-center gap-2 mb-3'>
-              <span
-                id='data-species-filter'
-                className='type-micro text-muted-foreground shrink-0'
-              >
-                {t('common:data.species', { defaultValue: 'Species' })}
-              </span>
-              <Select
-                value={resolvedSpecies}
-                onValueChange={setSelectedSpecies}
-              >
-                <SelectTrigger
-                  size='sm'
-                  className='w-44'
-                  aria-labelledby='data-species-filter'
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {availableSpecies.map(s => (
-                    <SelectItem key={s.id} value={s.id}>
-                      {s.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <ul className={styles.sentences}>
+                {conditions.sentences.map(sentence => (
+                  <li key={sentence}>{sentence}</li>
+                ))}
+              </ul>
             </div>
-            {speciesOverTime.length === 0 ? (
-              <div className='flex items-center justify-center h-[180px] text-sm text-muted-foreground'>
-                {t('common:data.noData', {
-                  defaultValue: 'No data for selected zone',
-                })}
-              </div>
-            ) : (
-              <ResponsiveContainer width='100%' height={180}>
-                <AreaChart
-                  data={speciesOverTime}
-                  margin={{ top: 4, right: 8, left: -16, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    strokeDasharray='2 4'
-                    vertical={false}
-                    stroke='rgba(128,128,128,0.15)'
-                  />
-                  <XAxis
-                    dataKey='date'
-                    tickFormatter={formatDate}
-                    tick={{ fontSize: 11 }}
-                    axisLine={false}
-                    tickLine={false}
-                    interval={tickInterval(days)}
-                  />
-                  <YAxis
-                    domain={[0, 10]}
-                    tick={{ fontSize: 11 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    formatter={(v: unknown) => [
-                      (v as number).toFixed(2),
-                      t('common:data.score', { defaultValue: 'Score' }),
-                    ]}
-                    labelFormatter={(l: unknown) => formatDate(String(l))}
-                    contentStyle={TOOLTIP_STYLE}
-                    cursor={TOOLTIP_CURSOR_LINE}
-                  />
-                  <Area
-                    type='monotone'
-                    dataKey='score'
-                    stroke={speciesLineColor}
-                    strokeWidth={2.5}
-                    fill={speciesLineColor}
-                    fillOpacity={0.12}
-                    dot={false}
-                    activeDot={{ r: 5, strokeWidth: 2, stroke: '#fff' }}
-                    name={t('common:data.score', { defaultValue: 'Score' })}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            )}
-          </ChartCard>
+            <div className={styles.body}>
+              <WeatherLanes
+                rows={rows}
+                day={day}
+                today={today}
+                onDay={play.seek}
+                dayLabel={dayLabel}
+              />
+            </div>
+          </section>
+        </>
+      ) : null}
+      <MoreReports after='conditions' />
+    </article>
+  );
+}
+
+/** Days since the ground was last soaked, against the days mushrooms tend to
+ *  take to follow. */
+function Soaked({
+  days,
+  verdict,
+  place,
+}: {
+  days: number | null;
+  verdict: Verdict;
+  place: string;
+}) {
+  const { t } = useTranslation('reports');
+  const [from, to] = FLUSH_DAYS;
+  const at = (day: number) =>
+    `${(Math.min(day, RAIL_DAYS) / RAIL_DAYS) * 100}%`;
+  // Rain alone brings nothing up in the cold or the heat.
+  const when =
+    verdict === 'freezing' || verdict === 'tooCool'
+      ? 'cold'
+      : verdict === 'tooWarm' || verdict === 'tooHot'
+        ? 'hot'
+        : days === null || days > to
+          ? 'late'
+          : days < from
+            ? 'early'
+            : 'flush';
+  return (
+    <section className={styles.sand}>
+      <p className={styles.label}>{t('now.soaked.label')}</p>
+      <p className={styles.number}>
+        {days === null ? (
+          <span className={styles.words2}>{t('now.soaked.none')}</span>
+        ) : days === 0 ? (
+          <span className={styles.words2}>{t('now.soaked.today')}</span>
+        ) : (
+          <>
+            <CountUp value={days} />
+            <span className={styles.unit}>
+              {t('now.soaked.days', { count: days })}
+            </span>
+          </>
         )}
+      </p>
+      {days === null ? null : (
+        <div className={styles.rail} aria-hidden='true'>
+          <span
+            className={styles.railWindowLabel}
+            style={{ left: at((from + to) / 2) }}
+          >
+            {t('now.soaked.window')}
+          </span>
+          <span className={styles.railLine} />
+          <span
+            className={styles.railWindow}
+            style={{ left: at(from), width: at(to - from) }}
+          />
+          <span
+            key={days}
+            className={styles.railDot}
+            style={{ left: at(days) }}
+          />
+          <span className={styles.railEnd}>{t('now.soaked.rain')}</span>
+          <span className={styles.railEnd}>
+            {t('now.soaked.weeks', { count: RAIL_DAYS / 7 })}
+          </span>
+        </div>
+      )}
+      <p>
+        {t(`now.soaked.${when}`, { from, to })}{' '}
+        {t('now.soaked.measure', { mm: SOAKING_MM, place })}
+      </p>
+    </section>
+  );
+}
 
-        {/* Top species */}
-        <ChartCard
-          title={t('common:data.charts.topSpecies', {
-            defaultValue: 'Top Foraging Species — Latest Scores',
-          })}
-        >
-          {topSpeciesToday.length === 0 ? (
-            <div className='flex items-center justify-center h-[220px] text-sm text-muted-foreground'>
-              {t('common:data.noData', {
-                defaultValue: 'No data for selected zone',
-              })}
-            </div>
-          ) : (
-            <ResponsiveContainer width='100%' height={220}>
-              <BarChart
-                data={topSpeciesToday}
-                layout='vertical'
-                margin={{ top: 4, right: 24, left: 4, bottom: 0 }}
+/** Today's best, each with its score today and over the forecast days. */
+function TopSpecies({
+  days,
+  top,
+  dayLabel,
+}: {
+  days: ForagingRow[];
+  top: ReturnType<typeof topSpecies>;
+  dayLabel: (row: ForagingRow) => string;
+}) {
+  const { t, i18n } = useTranslation('reports');
+  const language = i18n.resolvedLanguage ?? i18n.language;
+  return (
+    <>
+      <ul className={styles.rows}>
+        {top.map(species => {
+          const scores = days.map(d => d.scores?.[species.id] ?? 0);
+          const change = scores[scores.length - 1] - scores[0];
+          const trend =
+            change >= STEADY
+              ? 'rising'
+              : change <= -STEADY
+                ? 'falling'
+                : 'steady';
+          return (
+            <li key={species.id}>
+              <a
+                className={cn(styles.row, 'focus-ring')}
+                href={speciesPage(species.id, language)}
               >
-                <defs>
-                  <linearGradient id='topSpecGrad' x1='0' y1='0' x2='1' y2='0'>
-                    <stop
-                      offset='0%'
-                      stopColor='var(--chart-cool)'
-                      stopOpacity={0.45}
-                    />
-                    <stop
-                      offset='100%'
-                      stopColor='var(--chart-cool)'
-                      stopOpacity={0.95}
-                    />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid
-                  strokeDasharray='2 4'
-                  horizontal={false}
-                  stroke='rgba(128,128,128,0.15)'
+                <img
+                  src={getSpeciesImage(species.id) ?? ''}
+                  alt=''
+                  loading='lazy'
                 />
-                <XAxis
-                  type='number'
-                  domain={[0, 10]}
-                  ticks={[0, 2, 4, 6, 8, 10]}
-                  tick={{ fontSize: 11 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <YAxis
-                  type='category'
-                  dataKey='name'
-                  tick={{ fontSize: 11 }}
-                  width={90}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip
-                  formatter={(v: unknown) => [
-                    (v as number).toFixed(1),
-                    t('common:data.score', { defaultValue: 'Score' }),
-                  ]}
-                  contentStyle={TOOLTIP_STYLE}
-                  cursor={TOOLTIP_CURSOR_BAND}
-                />
-                <ReferenceLine
-                  x={5}
-                  stroke='rgba(128,128,128,0.25)'
-                  strokeDasharray='3 3'
-                />
-                <Bar
-                  dataKey='score'
-                  fill='url(#topSpecGrad)'
-                  radius={[0, 4, 4, 0]}
-                  name={t('common:data.score', { defaultValue: 'Score' })}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          )}
-        </ChartCard>
+                <div className={styles.rowBody}>
+                  <div className={styles.rowHead}>
+                    <span>{species.name}</span>
+                    <span className='text-sm'>
+                      <strong className='tabular-nums'>
+                        {species.score.toLocaleString(language, {
+                          minimumFractionDigits: 1,
+                          maximumFractionDigits: 1,
+                        })}
+                      </strong>
+                      {scores.length > 1 ? (
+                        <span className='text-muted-foreground'>
+                          {`, ${t(`now.top.${trend}`)}`}
+                        </span>
+                      ) : null}
+                    </span>
+                  </div>
+                  <div className={styles.days} aria-hidden='true'>
+                    {scores.map((score, i) => (
+                      <span key={days[i].date}>
+                        <span
+                          style={{
+                            height: `${Math.max(3, score * 10)}%`,
+                            animationDelay: `${(i * 0.05).toFixed(2)}s`,
+                          }}
+                        />
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div className={cn(styles.dayNames, 'mt-1.5')} aria-hidden='true'>
+        {days.map(d => (
+          <span key={d.date}>{dayLabel(d)}</span>
+        ))}
       </div>
-
-      {/* Last, and outside the controls: all regions together, its own
-          period, as the section's intro says. */}
-      <ForecastScorecard />
-    </div>
+    </>
   );
 }

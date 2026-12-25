@@ -1,17 +1,93 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('data page', () => {
+test.describe('data reports', () => {
   test('region search param pre-selects the region', async ({ page }) => {
     await page.goto('/data?region=USE', { waitUntil: 'domcontentloaded' });
 
     const button = page.getByRole('button', { name: 'US East' });
-    await expect(button).toHaveClass(/bg-primary/);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('with no region param, defaults to North Europe', async ({ page }) => {
     await page.goto('/data', { waitUntil: 'domcontentloaded' });
 
     const button = page.getByRole('button', { name: 'North Europe' });
-    await expect(button).toHaveClass(/bg-primary/);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('a press on the map looks closer, and back', async ({ page }) => {
+    await page.goto('/data', { waitUntil: 'domcontentloaded' });
+
+    const area = page
+      .getByRole('group', { name: 'Weather map: North Europe' })
+      .getByRole('button', { name: /Scandinavia/ });
+    await area.click();
+    await expect(area).toHaveAttribute('aria-pressed', 'true');
+    await page
+      .getByRole('button', { name: 'Scandinavia: back to the whole region' })
+      .click();
+    await expect(area).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('the days can be stepped through with the keyboard', async ({
+    page,
+  }) => {
+    await page.goto('/data', { waitUntil: 'domcontentloaded' });
+
+    const strip = page.getByRole('slider', { name: 'Day shown' });
+    await strip.press('Home');
+    await expect(strip).toHaveAttribute('aria-valuenow', '0');
+    await strip.press('ArrowRight');
+    await expect(strip).toHaveAttribute('aria-valuenow', '1');
+    await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+  });
+
+  test('the old address of the test leads to its page', async ({ page }) => {
+    await page.goto('/data#scorecard', { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(/\/data\/forecast-test/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: /times in 100/ })
+    ).toBeVisible();
+  });
+
+  test('the test can be narrowed to one place', async ({ page }) => {
+    await page.goto('/data/forecast-test');
+    const picker = page.getByRole('combobox', { name: 'Place or mushroom' });
+    await expect(picker).toHaveText('All finds');
+    await picker.click();
+    await page.getByRole('option', { name: 'Sweden' }).click();
+    await expect(picker).toHaveText('Sweden');
+
+    // Days have no result per country: back to all the finds, and Sweden
+    // again on return.
+    await page.getByRole('button', { name: 'When to go' }).click();
+    await expect(picker).toHaveText('All finds');
+    await page.getByRole('button', { name: 'Where to go' }).click();
+    await expect(picker).toHaveText('Sweden');
+  });
+
+  test('a place in the list shows its dots on the same page', async ({
+    page,
+  }) => {
+    await page.goto('/data/forecast-test');
+    const row = page.getByRole('button', { name: /^Sweden/ });
+    await row.click();
+    await expect(page).toHaveURL(/\/data\/forecast-test$/);
+    await expect(row).toHaveAttribute('aria-pressed', 'true');
+    const picker = page.getByRole('combobox', { name: 'Place or mushroom' });
+    await expect(picker).toHaveText('Sweden');
+    await expect(picker).toBeInViewport();
+  });
+
+  test('a phone goes between the reports by a menu', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/data');
+    await page.getByRole('button', { name: 'Data reports: Right now' }).click();
+    await expect(page.getByRole('menuitemradio')).toHaveCount(5);
+    await page.getByRole('menuitemradio', { name: 'Forecast test' }).click();
+    await expect(page).toHaveURL(/\/data\/forecast-test$/);
+    await expect(
+      page.getByRole('button', { name: 'Data reports: Forecast test' })
+    ).toBeVisible();
   });
 });

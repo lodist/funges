@@ -21,8 +21,9 @@ Live at [www.fung.es](https://www.fung.es) and on
   candidates and never says whether something is safe to eat.
 - **Seasonal spectacles**: cherry blossom, bluebells, desert superbloom,
   heather and autumn foliage, on the map like the species.
-- **Data**: the forecast scorecard and a season atlas for each place and
-  species.
+- **Data**: five animated reports. The weather region by region, a season atlas
+  for each place and species, the mushroom year, how the forecast did against
+  real finds, and how spring moved since you were born.
 - **Offline maps**: basemap packages to download before you lose signal.
 - Installable as a PWA, light and dark themes, and six languages (English,
   German, Spanish, French, Italian, Portuguese).

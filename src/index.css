@@ -90,7 +90,7 @@
 
   /* Species-category identity. The one place hue is allowed to carry meaning
      beyond the brand green and safety amber: five categories cannot be told
-     apart by lightness alone, and DataPage and AdvancedMap previously invented
+     apart by lightness alone, and the data page and AdvancedMap once invented
      a contradictory palette each for the same taxonomy. Warm-earth family, so
      it sits inside The Warm Ground Rule rather than fighting it. */
   --color-category-plant: var(--category-plant);
@@ -319,7 +319,7 @@
   /* Measurement charts — the second place hue carries meaning, and the only
      one that is not identity. Species categories above are *which thing*, so
      they stay on the brand ramp and keep matching their map markers. The
-     DataPage charts plot *physical quantities*, where warm and cool is the
+     Data reports plot *physical quantities*, where warm and cool is the
      reading itself: heat, water, air. Three angles rather than five steps of
      one, because max/avg/min on a single axis sat 0.07 apart in lightness and
      could not be told apart at a 1.5px stroke.
@@ -333,8 +333,8 @@
      Staggered ~0.10 in lightness as well as hue, so the series survive the two
      places hue collapses: amber and green merge for red-green vision (normal
      separation 69 falls to 8), green and blue for blue-yellow (27 to 15).
-     Lightness is the channel that still separates them there, and the dash
-     patterns in DataPage are the third. Verified on --card: 3.21, 4.28, 6.95,
+     Lightness is the channel that still separates them there, and a lane of
+     its own for every measurement is the third. Verified on --card: 3.21, 4.28, 6.95,
      all clear of the 3:1 non-text floor. */
   --chart-warm: oklch(0.66 0.156 55);
   --chart-brand: oklch(0.56 0.147 150);

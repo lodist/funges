@@ -1,43 +1,63 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useQuery } from '@tanstack/react-query';
 import SEO from '@/components/SEO';
-import { DataTabs } from '@/components/DataTabs';
 import { PlaceScorecardLine } from '@/components/ForecastScorecard';
+import { DataHeader } from '@/components/data/DataHeader';
+import { MoreReports } from '@/components/data/MoreReports';
+import { PlaceSelect } from '@/components/data/PlaceSelect';
+import { SeasonCountdown } from '@/components/data/SeasonCountdown';
+import { SeasonMap } from '@/components/data/SeasonMap';
+import { YearStrip } from '@/components/data/YearStrip';
+import {
+  CONTINENT_PLACE,
+  useAtlasCurves,
+  useAtlasIndex,
+  useAtlasPlace,
+  useDayWords,
+  usePlaceName,
+} from '@/components/data/use-atlas';
+import { usePlay } from '@/components/data/use-play';
+import { useWordsWidth } from '@/components/data/use-words-width';
+import styles from '@/components/data/Report.module.scss';
+import own from './SeasonAtlasPage.module.scss';
 import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
 import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
-import { Slider } from '@/components/ui/slider';
 import { useSpeciesData } from '@/data/species';
-import { ArrowRight, Pause, Play } from '@/lib/icons';
+import { ArrowLeft, ArrowRight, Pause, Play } from '@/lib/icons';
+import { prefersReducedMotion } from '@/lib/motion';
+import { SHEETS } from '@/lib/region-map';
 import {
-  ATLAS_RAMP,
+  type AtlasCurve,
   type AtlasIndex,
   type AtlasPlace,
   type AtlasPlaceSummary,
   IN_SEASON,
   type Say,
   atlasDescription,
-  blendMonths,
   curveAt,
   dayOfYear,
   mapView,
-  placeLabel,
-  projection,
   recordsSentence,
   seasonSentences,
-  seasonWindows,
 } from '@/lib/season-atlas';
-import { cn } from '@/lib/utils';
+import {
+  YEAR_DAYS,
+  type DaySpan,
+  openingDay,
+  ownCurves,
+  peakDay,
+  seasonRows,
+  seasonStatus,
+} from '@/lib/season-year';
+import { cn, getSpeciesImage } from '@/lib/utils';
 import { Route } from '@/routes/data_.seasons.$place.$species';
 
 /** The species a place opens on when the one in the URL has no curve there. */
@@ -45,164 +65,18 @@ const PREFERRED = ['mushroom', 'morel', 'chant'];
 /** Between this and IN_SEASON a season is starting or winding down, not over:
  *  a country's curve averages places that are still going. */
 const SHOULDER = 0.2;
-const ATLAS_BASE = `${import.meta.env.BASE_URL}season-atlas/`;
-
-async function fetchJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${ATLAS_BASE}${path}`);
-  if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  return (await response.json()) as T;
-}
-
-/** The ramp stop for a value, as on the map: the band's deep green for nothing, mint at the peak. */
-function rampColour(value: number) {
-  return ATLAS_RAMP[
-    Math.round(Math.min(Math.max(value, 0), 1) * (ATLAS_RAMP.length - 1))
-  ];
-}
-
-function useImage(src: string) {
-  const [loaded, setLoaded] = useState<{
-    src: string;
-    image: HTMLImageElement;
-  }>();
-  useEffect(() => {
-    let live = true;
-    const image = new Image();
-    image.onload = () => live && setLoaded({ src, image });
-    image.src = src;
-    return () => {
-      live = false;
-    };
-  }, [src]);
-  return loaded?.src === src ? loaded.image : null;
-}
-
-function usePlaceName() {
-  const { t, i18n } = useTranslation('common');
-  return (
-    place: Pick<AtlasPlaceSummary, 'kind' | 'iso' | 'name' | 'continent'>
-  ) => placeLabel(place, i18n.language, (key, vars) => t(`data.${key}`, vars));
-}
-
-function AtlasMap({
-  place,
-  speciesKey,
-  day,
-  label,
-}: {
-  place: AtlasPlace;
-  speciesKey: string;
-  day: number;
-  label: string;
-}) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [width, setWidth] = useState(0);
-  const image = useImage(`${ATLAS_BASE}${place.id}/${speciesKey}.webp`);
-
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const observer = new ResizeObserver(([entry]) =>
-      setWidth(entry.contentRect.width)
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const map = useMemo(() => {
-    if (!width) return null;
-    const proj = projection(
-      place.extent,
-      width,
-      Math.min(640, window.innerHeight * 0.7)
-    );
-    const land = new Path2D();
-    for (const ring of place.land) {
-      ring.forEach(([lon, lat], i) =>
-        i
-          ? land.lineTo(proj.x(lon), proj.y(lat))
-          : land.moveTo(proj.x(lon), proj.y(lat))
-      );
-      land.closePath();
-    }
-    return { proj, land };
-  }, [place, width]);
-
-  useEffect(() => {
-    const el = canvas.current;
-    const ctx = el?.getContext('2d');
-    if (!el || !ctx || !map) return;
-    const { proj, land } = map;
-    const dpr = window.devicePixelRatio || 1;
-    el.width = Math.round(proj.width * dpr);
-    el.height = Math.round(proj.height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, proj.width, proj.height);
-    // The ramp's "nothing" until the frames load, so the place never flashes empty.
-    ctx.fillStyle = ATLAS_RAMP[0];
-    ctx.fill(land, 'nonzero');
-    if (image) {
-      // The day between its two month mids: the earlier frame, the later one over it.
-      const [a, b, f] = blendMonths(day);
-      const [fw, fh] = place.frame;
-      ctx.save();
-      // Outer rings only (enclaves are filled), so any winding is land.
-      ctx.clip(land, 'nonzero');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(image, 0, a * fh, fw, fh, 0, 0, proj.width, proj.height);
-      if (f > 0) {
-        ctx.globalAlpha = f;
-        ctx.drawImage(image, 0, b * fh, fw, fh, 0, 0, proj.width, proj.height);
-      }
-      ctx.restore();
-    }
-    // Mid-ramp borders: they show on deep green, on lit land and against the page.
-    ctx.lineWidth = 0.75;
-    ctx.strokeStyle = 'rgba(71, 200, 110, 0.6)';
-    ctx.stroke(land);
-  }, [map, image, day, place]);
-
-  return (
-    <div ref={wrap} className='w-full'>
-      {map ? (
-        <canvas
-          ref={canvas}
-          role='img'
-          aria-label={label}
-          style={{ width: map.proj.width, height: map.proj.height }}
-        />
-      ) : (
-        <SkeletonGroup>
-          <Skeleton className='h-80 w-full rounded-xl' />
-        </SkeletonGroup>
-      )}
-    </div>
-  );
-}
+/** One year on the map. */
+const PLAY_SECONDS = 26;
+/** Places the calendar lists before "Show all". */
+const PLACES = 14;
+const SHEET = { EU: SHEETS.NE, US: SHEETS.USE, ANZ: SHEETS.ANZ } as const;
 
 export default function SeasonAtlasPage() {
-  const { t, i18n } = useTranslation(['common', 'sidebar']);
+  const { t } = useTranslation(['common', 'reports']);
   const { place: placeId, species: speciesSlug } = Route.useParams();
   const navigate = useNavigate();
-  const placeName = usePlaceName();
-  const speciesData = useSpeciesData();
-  const speciesName = (key: string) =>
-    speciesData.find(s => s.id === key)?.name ?? key;
-
-  const index = useQuery({
-    queryKey: ['season-atlas', 'index'],
-    queryFn: () => fetchJson<AtlasIndex>('index.json'),
-    staleTime: Infinity,
-  });
+  const index = useAtlasIndex();
   const summary = index.data?.places.find(p => p.id === placeId);
-  const place = useQuery({
-    queryKey: ['season-atlas', placeId],
-    queryFn: () => fetchJson<AtlasPlace>(`${placeId}.json`),
-    enabled: Boolean(summary),
-    staleTime: Infinity,
-  });
   const slugs = useMemo(() => index.data?.slugs ?? {}, [index.data]);
   const speciesKey = Object.keys(slugs).find(k => slugs[k] === speciesSlug);
 
@@ -215,10 +89,12 @@ export default function SeasonAtlasPage() {
       (key && to.species.includes(key) ? key : undefined) ??
       PREFERRED.find(k => to.species.includes(k)) ??
       to.species[0];
-    navigate({
+    void navigate({
       to: '/data/seasons/$place/$species',
       params: { place: to.id, species: slugs[pick] ?? pick },
       replace,
+      // The map glides on to the next place; the page stays where it is.
+      resetScroll: false,
     });
   };
 
@@ -230,123 +106,19 @@ export default function SeasonAtlasPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [missing, summary, speciesKey]);
 
-  const today = dayOfYear(new Date());
-  const [day, setDay] = useState(today);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(
-      () => setDay(d => ((d + 2) % 365) + 1),
-      80
-    );
-    return () => window.clearInterval(timer);
-  }, [playing]);
-
-  const language = i18n.language;
-  const monthLong = new Intl.DateTimeFormat(language, { month: 'long' });
-  const monthName = (m: number) => monthLong.format(new Date(2026, m, 15));
-  const monthLetter = new Intl.DateTimeFormat(language, { month: 'narrow' });
-  const dayLabel = (d: number) =>
-    new Intl.DateTimeFormat(language, {
-      day: 'numeric',
-      month: 'short',
-    }).format(new Date(2026, 0, d));
-
-  const pName = summary ? placeName(summary) : '';
-  const sName = speciesKey ? speciesName(speciesKey) : '';
-  const curve = speciesKey ? place.data?.species[speciesKey] : undefined;
-  const title =
-    summary && speciesKey
-      ? t('data.atlas.title', { species: sName, place: pName })
-      : t('data.tabs.seasons');
-
-  const say: Say = (key, vars) => t(`data.${key}`, vars);
-  const description = curve
-    ? atlasDescription(title, curve, language, say)
-    : t('data.atlas.subtitle');
-
-  const sentences = useMemo(() => {
-    if (!curve) return [];
-    const values = curve.curve;
-    const windows = seasonWindows(values, IN_SEASON);
-    const lines = seasonSentences(values, language, say);
-    const now = curveAt(values, today);
-    if (now >= IN_SEASON) lines.push(t('data.atlas.now'));
-    else if (now >= SHOULDER)
-      lines.push(
-        curveAt(values, ((today + 14) % 365) + 1) > now
-          ? t('data.atlas.starting')
-          : t('data.atlas.ending')
-      );
-    else {
-      const month = new Date().getMonth();
-      const next = windows
-        .map(w => w[0])
-        .sort((p, q) => ((p - month + 12) % 12) - ((q - month + 12) % 12))[0];
-      if (next !== undefined)
-        lines.push(t('data.atlas.next', { month: monthName(next) }));
-    }
-    return lines;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [curve, language, today, t]);
-
-  const [a, b, f] = blendMonths(day);
-  const dayMonth = f < 0.5 ? a : b;
-
-  const byName = (list: AtlasPlaceSummary[]) =>
-    list
-      .map(p => ({ ...p, label: placeName(p) }))
-      .sort((p, q) => p.label.localeCompare(q.label, language));
-  const places = index.data?.places ?? [];
-  const groups = [
-    {
-      id: 'continents',
-      items: byName(places.filter(p => p.kind === 'continent')),
-    },
-    {
-      id: 'countries',
-      items: byName(places.filter(p => p.kind === 'country')),
-    },
-    {
-      id: 'states',
-      items: byName(
-        places.filter(p => p.kind === 'state' && p.continent === 'US')
-      ),
-    },
-    {
-      id: 'auStates',
-      items: byName(
-        places.filter(p => p.kind === 'state' && p.continent === 'ANZ')
-      ),
-    },
-  ];
-  const speciesOptions = (summary?.species ?? [])
-    .map(key => ({ key, label: speciesName(key) }))
-    .sort((p, q) => p.label.localeCompare(q.label, language));
-
   return (
-    <div className='container mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8'>
-      <SEO title={title} description={description} />
-
-      <div>
-        {/* The page's heading is the place's season below; this names the section,
-            in the headings' face like the Data page's own h1. */}
-        <p className='font-display text-3xl leading-tight font-semibold text-balance text-foreground sm:text-4xl'>
-          {t('sidebar:data', { defaultValue: 'Data' })}
-        </p>
-        <p className='mt-3 text-lg text-muted-foreground'>
-          {t('data.atlas.subtitle')}
-        </p>
-      </div>
-
-      <DataTabs active='seasons' />
-
+    <div className='container mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 sm:py-8'>
+      <DataHeader active='seasons' />
       {index.isError || (index.data && !summary) ? (
         <div className='flex flex-col items-start gap-4'>
+          <SEO
+            title={t('common:data.tabs.seasons')}
+            description={t('common:data.atlas.subtitle')}
+          />
           <p className='text-muted-foreground'>
             {index.isError
-              ? t('data.atlas.unavailable')
-              : t('data.atlas.notFound')}
+              ? t('common:data.atlas.unavailable')
+              : t('common:data.atlas.notFound')}
           </p>
           {index.data ? (
             <Button asChild variant='outline'>
@@ -357,228 +129,511 @@ export default function SeasonAtlasPage() {
                   species: slugs.mushroom ?? 'porcini',
                 }}
               >
-                {t('data.atlas.openEurope')}
+                {t('common:data.atlas.openEurope')}
               </Link>
             </Button>
           ) : null}
         </div>
+      ) : index.data && summary && speciesKey && !missing ? (
+        <Atlas
+          index={index.data}
+          summary={summary}
+          speciesKey={speciesKey}
+          open={open}
+        />
       ) : (
-        <>
-          <div className='flex flex-wrap items-end gap-4'>
-            <div className='flex flex-col gap-1.5'>
-              <span className='type-micro px-1 text-muted-foreground'>
-                {t('data.atlas.place')}
-              </span>
-              <Select
-                value={summary?.id}
-                onValueChange={id => {
-                  const to = places.find(p => p.id === id);
-                  if (to) open(to, speciesKey);
-                }}
-              >
-                <SelectTrigger
-                  className='min-w-56'
-                  aria-label={t('data.atlas.place')}
-                >
-                  <SelectValue placeholder={t('data.atlas.place')} />
-                </SelectTrigger>
-                <SelectContent>
-                  {groups.map(group =>
-                    group.items.length ? (
-                      <SelectGroup key={group.id}>
-                        <SelectLabel>
-                          {t(`data.atlas.groups.${group.id}`)}
-                        </SelectLabel>
-                        {group.items.map(p => (
-                          <SelectItem key={p.id} value={p.id}>
-                            {p.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    ) : null
-                  )}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className='flex flex-col gap-1.5'>
-              <span className='type-micro px-1 text-muted-foreground'>
-                {t('data.atlas.species')}
-              </span>
-              <Select
-                value={speciesKey}
-                onValueChange={key => summary && open(summary, key)}
-              >
-                <SelectTrigger
-                  className='min-w-56'
-                  aria-label={t('data.atlas.species')}
-                >
-                  <SelectValue placeholder={t('data.atlas.species')} />
-                </SelectTrigger>
-                <SelectContent>
-                  {speciesOptions.map(s => (
-                    <SelectItem key={s.key} value={s.key}>
-                      {s.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <h1 className='text-xl font-semibold text-balance text-foreground'>
-            {title}
-          </h1>
-
-          <section className='grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]'>
-            <div className='flex min-w-0 flex-col gap-4'>
-              {/* The day sits above the map, so it stays in view with it. */}
-              <div className='flex items-center gap-4'>
-                <Button
-                  variant='outline'
-                  aria-pressed={playing}
-                  onClick={() => setPlaying(p => !p)}
-                >
-                  {playing ? <Pause /> : <Play />}
-                  {playing ? t('data.atlas.pause') : t('data.atlas.play')}
-                </Button>
-                <Slider
-                  className='flex-1'
-                  min={1}
-                  max={365}
-                  step={1}
-                  value={[day]}
-                  onValueChange={([d]) => {
-                    setPlaying(false);
-                    setDay(d);
-                  }}
-                  aria-label={t('data.atlas.day')}
-                  formatValue={dayLabel}
-                />
-                <span className='min-w-16 shrink-0 text-right text-base font-semibold whitespace-nowrap text-foreground tabular-nums'>
-                  {dayLabel(day)}
-                </span>
-              </div>
-
-              {place.data && speciesKey && !missing ? (
-                <AtlasMap
-                  place={place.data}
-                  speciesKey={speciesKey}
-                  day={day}
-                  label={t('data.atlas.mapLabel', {
-                    species: sName,
-                    place: pName,
-                    date: dayLabel(day),
-                  })}
-                />
-              ) : (
-                <SkeletonGroup>
-                  <Skeleton className='h-80 w-full rounded-xl' />
-                </SkeletonGroup>
-              )}
-
-              <div className='flex items-center gap-2 text-sm text-muted-foreground'>
-                <span>{t('data.atlas.legendLow')}</span>
-                <span
-                  aria-hidden='true'
-                  className='h-2.5 w-40 rounded-full ring-1 ring-border'
-                  style={{
-                    background: `linear-gradient(90deg, ${ATLAS_RAMP.join(', ')})`,
-                  }}
-                />
-                <span>{t('data.atlas.legendHigh')}</span>
-              </div>
-            </div>
-
-            <div className='flex flex-col gap-5'>
-              {curve ? (
-                <>
-                  <div className='flex flex-col gap-2'>
-                    <p className='type-micro text-muted-foreground'>
-                      {t('data.atlas.curveLabel')}
-                    </p>
-                    <ol
-                      aria-hidden='true'
-                      // On the map's "nothing", so a near-white peak still reads on paper.
-                      className='grid h-28 grid-cols-12 gap-1 rounded-lg p-1.5'
-                      style={{ backgroundColor: ATLAS_RAMP[0] }}
-                    >
-                      {Array.from({ length: 12 }, (_, m) => (
-                        <li
-                          key={m}
-                          className='flex items-end overflow-hidden rounded-sm'
-                          // The slider's month framed in the ramp's lightest step.
-                          style={
-                            m === dayMonth
-                              ? {
-                                  boxShadow: `inset 0 0 0 1.5px ${ATLAS_RAMP[ATLAS_RAMP.length - 1]}`,
-                                }
-                              : undefined
-                          }
-                        >
-                          <span
-                            className='w-full'
-                            style={{
-                              height: `${Math.max(curve.curve[m] * 100, 4)}%`,
-                              backgroundColor: rampColour(curve.curve[m]),
-                            }}
-                          />
-                        </li>
-                      ))}
-                    </ol>
-                    <ol aria-hidden='true' className='grid grid-cols-12 gap-1'>
-                      {Array.from({ length: 12 }, (_, m) => (
-                        <li
-                          key={m}
-                          className={cn(
-                            'text-center text-xs',
-                            m === dayMonth
-                              ? 'font-semibold text-foreground'
-                              : 'text-muted-foreground'
-                          )}
-                        >
-                          {monthLetter.format(new Date(2026, m, 15))}
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-
-                  <p className='leading-relaxed text-foreground'>
-                    {sentences.join(' ')}
-                  </p>
-                  <p className='text-sm leading-relaxed text-muted-foreground'>
-                    {t('data.atlas.note', { species: sName })}{' '}
-                    {recordsSentence(curve.records, language, say)}
-                  </p>
-                  <PlaceScorecardLine placeId={placeId} placeName={pName} />
-                  {speciesKey && place.data ? (
-                    <Button asChild variant='outline' className='self-start'>
-                      {/* Opens the map on this place, not where it was left. */}
-                      <Link
-                        to='/map'
-                        search={{
-                          species: speciesKey,
-                          ...mapView(
-                            place.data.extent,
-                            window.innerWidth,
-                            window.innerHeight
-                          ),
-                        }}
-                      >
-                        {t('data.atlas.forecast')}
-                        <ArrowRight />
-                      </Link>
-                    </Button>
-                  ) : null}
-                </>
-              ) : (
-                <SkeletonGroup>
-                  <Skeleton className='h-48 w-full rounded-xl' />
-                </SkeletonGroup>
-              )}
-            </div>
-          </section>
-        </>
+        <SkeletonGroup>
+          <Skeleton className='h-160 w-full rounded-card' />
+        </SkeletonGroup>
       )}
     </div>
   );
 }
+
+function Atlas({
+  index,
+  summary,
+  speciesKey,
+  open,
+}: {
+  index: AtlasIndex;
+  summary: AtlasPlaceSummary;
+  speciesKey: string;
+  open: (to: AtlasPlaceSummary, key: string | undefined) => void;
+}) {
+  const { t } = useTranslation(['common', 'reports']);
+  const placeName = usePlaceName();
+  const dayWords = useDayWords();
+  const speciesName = useSpeciesName();
+
+  const continentId = CONTINENT_PLACE[summary.continent];
+  const continent = useAtlasPlace(continentId);
+  const place = useAtlasPlace(summary.id);
+  const curves = useAtlasCurves();
+  const find = (id: string) => index.places.find(p => p.id === id);
+
+  const today = dayOfYear(new Date());
+  const curve = place.data?.species[speciesKey];
+  const play = usePlay({
+    first: 1,
+    last: YEAR_DAYS,
+    // Without motion the map stands still: at the peak, not on an empty map.
+    rest: curve && prefersReducedMotion() ? peakDay(curve.curve) : today,
+    from: curve ? openingDay(curve.curve, today) : today,
+    seconds: PLAY_SECONDS,
+    loop: true,
+    ready: Boolean(continent.data && curve),
+  });
+  const day = play.value;
+  // Another mushroom, out of season on the day shown: on to its season.
+  const shown = useRef(speciesKey);
+  const { playing, restart } = play;
+  useEffect(() => {
+    if (!curve || shown.current === speciesKey) return;
+    shown.current = speciesKey;
+    if (playing) restart(openingDay(curve.curve, day));
+  }, [curve, speciesKey, playing, restart, day]);
+  const [words, inset] = useWordsWidth();
+
+  const pName = placeName(summary);
+  const sName = speciesName(speciesKey);
+  const status = useMemo(
+    () => (curve ? seasonStatus(curve.curve, today) : null),
+    [curve, today]
+  );
+  const photo = getSpeciesImage(speciesKey);
+  const values = useMemo(
+    () =>
+      curve
+        ? Array.from({ length: YEAR_DAYS }, (_, i) =>
+            curveAt(curve.curve, i + 1)
+          )
+        : null,
+    [curve]
+  );
+
+  // The places of this continent whose own finds draw their curve.
+  const neighbours = useMemo(() => {
+    const all = curves.data;
+    if (!all) return [];
+    return ownCurves(
+      index.places
+        .filter(
+          p => p.continent === summary.continent && p.kind !== 'continent'
+        )
+        .map(p => [p.id, all[p.id]?.[speciesKey]])
+    );
+  }, [curves.data, index, summary.continent, speciesKey]);
+
+  const month = new Date(2026, 0, day).getMonth();
+
+  return (
+    <article className={styles.report}>
+      <header className={styles.scene} ref={play.stage}>
+        <div className={styles.words} ref={words}>
+          <Words
+            index={index}
+            summary={summary}
+            speciesKey={speciesKey}
+            curve={curve}
+            today={today}
+            open={open}
+          />
+        </div>
+
+        <div className={cn(styles.stage, own.stage)}>
+          {continent.data ? (
+            <SeasonMap
+              className={own.map}
+              map={continent.data}
+              sheet={SHEET[summary.continent]}
+              speciesKey={speciesKey}
+              day={day}
+              place={summary.id}
+              canOpen={id => Boolean(find(id)?.species.includes(speciesKey))}
+              onOpen={id => {
+                const to = find(id);
+                if (to) open(to, speciesKey);
+              }}
+              nameOf={id => {
+                const to = find(id);
+                return to ? placeName(to) : '';
+              }}
+              label={t('common:data.atlas.mapLabel', {
+                species: sName,
+                place: pName,
+                date: dayWords.day(day),
+              })}
+              insetLeft={inset}
+            />
+          ) : null}
+        </div>
+
+        <div className={cn(styles.strip, own.strip)}>
+          <p className={own.month} aria-hidden='true'>
+            {dayWords.month(month)}
+          </p>
+          <button
+            type='button'
+            className={cn(styles.play, 'focus-ring')}
+            onClick={play.toggle}
+            aria-label={t(
+              play.playing
+                ? 'common:data.atlas.pause'
+                : 'common:data.atlas.play'
+            )}
+          >
+            {play.playing ? <Pause /> : <Play />}
+          </button>
+          {values ? (
+            <YearStrip
+              values={values}
+              lit={IN_SEASON}
+              day={day}
+              today={today}
+              onDay={play.seek}
+              label={t('common:data.atlas.day')}
+            />
+          ) : null}
+        </div>
+      </header>
+
+      {curve && status ? (
+        <div className={styles.pair}>
+          <figure className={styles.photo}>
+            {photo ? <img src={photo} alt={sName} /> : null}
+          </figure>
+          <SeasonCountdown
+            label={t(
+              status.kind === 'next'
+                ? 'reports:season.countdown.nextLabel'
+                : 'reports:season.countdown.nowLabel',
+              { species: sName }
+            )}
+            place={pName}
+            curve={curve.curve}
+            status={status}
+            today={today}
+          />
+        </div>
+      ) : null}
+
+      {neighbours.length > 2 ? (
+        <PlacesCalendar
+          key={`${summary.continent}-${speciesKey}`}
+          curves={neighbours}
+          day={day}
+          current={summary.id}
+          nameOf={id => placeName(find(id)!)}
+          slug={index.slugs[speciesKey] ?? speciesKey}
+        />
+      ) : null}
+
+      {curve ? (
+        <Behind
+          curve={curve}
+          place={place.data}
+          placeId={summary.id}
+          placeName={pName}
+          speciesKey={speciesKey}
+          speciesName={sName}
+        />
+      ) : null}
+      <MoreReports after='seasons' />
+    </article>
+  );
+}
+
+function useSpeciesName() {
+  const species = useSpeciesData();
+  return (key: string) => species.find(s => s.id === key)?.name ?? key;
+}
+
+/** The choices, and what they come to in words. Apart from the page, like
+ *  `Behind`: neither changes with the day that plays. */
+const Words = memo(function Words({
+  index,
+  summary,
+  speciesKey,
+  curve,
+  today,
+  open,
+}: {
+  index: AtlasIndex;
+  summary: AtlasPlaceSummary;
+  speciesKey: string;
+  curve: AtlasCurve | undefined;
+  today: number;
+  open: (to: AtlasPlaceSummary, key: string | undefined) => void;
+}) {
+  const { t, i18n } = useTranslation(['common', 'reports']);
+  const language = i18n.language;
+  const placeName = usePlaceName();
+  const speciesName = useSpeciesName();
+  const continentId = CONTINENT_PLACE[summary.continent];
+  const whole =
+    summary.id === continentId
+      ? undefined
+      : index.places.find(p => p.id === continentId);
+  const title = t('common:data.atlas.title', {
+    species: speciesName(speciesKey),
+    place: placeName(summary),
+  });
+  const say: Say = (key, vars) => t(`common:data.${key}`, vars);
+
+  const nowLine = () => {
+    if (!curve) return '';
+    const now = curveAt(curve.curve, today);
+    if (now >= IN_SEASON) return t('common:data.atlas.now');
+    if (now >= SHOULDER)
+      return curveAt(curve.curve, ((today + 14) % YEAR_DAYS) + 1) > now
+        ? t('common:data.atlas.starting')
+        : t('common:data.atlas.ending');
+    return '';
+  };
+
+  const speciesOptions = summary.species
+    .map(key => ({ key, label: speciesName(key) }))
+    .sort((p, q) => p.label.localeCompare(q.label, language));
+
+  return (
+    <>
+      <SEO
+        title={title}
+        description={
+          curve
+            ? atlasDescription(title, curve, language, say)
+            : t('common:data.atlas.subtitle')
+        }
+      />
+      <div className={styles.picks}>
+        <PlaceSelect
+          places={index.places}
+          value={summary.id}
+          onSelect={to => open(to, speciesKey)}
+        />
+        <Select value={speciesKey} onValueChange={key => open(summary, key)}>
+          <SelectTrigger aria-label={t('common:data.atlas.species')}>
+            <SelectValue placeholder={t('common:data.atlas.species')} />
+          </SelectTrigger>
+          <SelectContent>
+            {speciesOptions.map(s => (
+              <SelectItem key={s.key} value={s.key}>
+                {s.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <h1>{title}</h1>
+      <p className={styles.lead}>
+        {curve
+          ? [...seasonSentences(curve.curve, language, say), nowLine()]
+              .filter(Boolean)
+              .join(' ')
+          : ' '}
+      </p>
+      <p className={own.key}>
+        <span aria-hidden='true' />
+        {t('reports:season.front')}
+      </p>
+      {whole ? (
+        <div className={styles.choices}>
+          <button
+            type='button'
+            className={cn(own.back, 'focus-ring')}
+            onClick={() => open(whole, speciesKey)}
+          >
+            <ArrowLeft aria-hidden='true' />
+            {t('reports:season.whole', { place: placeName(whole) })}
+          </button>
+        </div>
+      ) : null}
+    </>
+  );
+});
+
+/** Where the curve comes from, and on to the forecast. */
+const Behind = memo(function Behind({
+  curve,
+  place,
+  placeId,
+  placeName,
+  speciesKey,
+  speciesName,
+}: {
+  curve: AtlasCurve;
+  place: AtlasPlace | undefined;
+  placeId: string;
+  placeName: string;
+  speciesKey: string;
+  speciesName: string;
+}) {
+  const { t, i18n } = useTranslation(['common', 'reports']);
+  const say: Say = (key, vars) => t(`common:data.${key}`, vars);
+  return (
+    <section className={styles.section}>
+      <div className={styles.intro}>
+        <h2>{t('reports:season.behind')}</h2>
+      </div>
+      <div className={cn(styles.body, 'flex flex-col gap-5')}>
+        <p className='leading-relaxed'>
+          {t('common:data.atlas.note', { species: speciesName })}{' '}
+          {recordsSentence(curve.records, i18n.language, say)}
+        </p>
+        <PlaceScorecardLine placeId={placeId} placeName={placeName} />
+        {place ? (
+          <Button asChild className='self-start'>
+            {/* Opens the map on this place, not where it was left. */}
+            <Link
+              to='/map'
+              search={{
+                species: speciesKey,
+                ...mapView(place.extent, window.innerWidth, window.innerHeight),
+              }}
+            >
+              {t('common:data.atlas.forecast')}
+              <ArrowRight />
+            </Link>
+          </Button>
+        ) : null}
+      </div>
+    </section>
+  );
+});
+
+/** The season's days on a year-wide track; one over New Year is two pieces. */
+function spanPieces([from, to]: DaySpan): [number, number][] {
+  return from <= to
+    ? [[from, to]]
+    : [
+        [from, YEAR_DAYS],
+        [1, to],
+      ];
+}
+
+/** The same mushroom's main season place by place, with the day the map shows
+ *  running through them all. */
+function PlacesCalendar({
+  curves,
+  day,
+  current,
+  nameOf,
+  slug,
+}: {
+  curves: [string, AtlasCurve][];
+  day: number;
+  current: string;
+  nameOf: (id: string) => string;
+  slug: string;
+}) {
+  const { t } = useTranslation('reports');
+  const words = useDayWords();
+  const [all, setAll] = useState(false);
+  const rows = useMemo(() => {
+    // The best known places first; the one the map is on always among them.
+    const listed = all
+      ? curves
+      : [...curves]
+          .sort(
+            ([a, x], [b, y]) =>
+              Number(b === current) - Number(a === current) ||
+              y.records - x.records
+          )
+          .slice(0, PLACES);
+    return seasonRows(listed).rows;
+  }, [curves, all, current]);
+
+  return (
+    <section className={styles.section}>
+      <div className={styles.intro}>
+        <h2>{t('season.places.title')}</h2>
+        <p>{t('season.places.text')}</p>
+        {curves.length > PLACES ? (
+          <Button variant='outline' onClick={() => setAll(was => !was)}>
+            {all
+              ? t('season.places.fewer')
+              : t('season.places.all', { count: curves.length })}
+          </Button>
+        ) : null}
+      </div>
+      <div className={cn(styles.body, own.calendar)}>
+        <ul>
+          {rows.map(row => {
+            const on = row.spans.some(([from, to]) =>
+              from <= to ? day >= from && day <= to : day >= from || day <= to
+            );
+            return (
+              <PlaceRow
+                key={row.id}
+                id={row.id}
+                name={nameOf(row.id)}
+                spans={row.spans}
+                slug={slug}
+                current={row.id === current}
+                on={on}
+              />
+            );
+          })}
+        </ul>
+        <div className={own.months} aria-hidden='true'>
+          <span className={own.cursor} style={{ left: at(day) }} />
+          {Array.from({ length: 12 }, (_, m) => (
+            <span key={m}>{words.letter(m)}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const at = (day: number) => `${((day - 1) / YEAR_DAYS) * 100}%`;
+
+const PlaceRow = memo(function PlaceRow({
+  id,
+  name,
+  spans,
+  slug,
+  current,
+  on,
+}: {
+  id: string;
+  name: string;
+  spans: DaySpan[];
+  slug: string;
+  current: boolean;
+  /** In season on the day the map shows. */
+  on: boolean;
+}) {
+  const words = useDayWords();
+  return (
+    <li>
+      <Link
+        to='/data/seasons/$place/$species'
+        params={{ place: id, species: slug }}
+        aria-current={current ? 'true' : undefined}
+        className={cn(own.placeRow, on && own.on, 'focus-ring')}
+      >
+        <span>{name}</span>
+        <span className={own.track} aria-hidden='true'>
+          {spans.flatMap(spanPieces).map(([from, to]) => (
+            <span
+              key={from}
+              style={{
+                left: at(from),
+                width: `${((to - from + 1) / YEAR_DAYS) * 100}%`,
+              }}
+            />
+          ))}
+        </span>
+        <span className='sr-only'>
+          {spans
+            .map(
+              ([from, to]) => `${words.dayLong(from)} – ${words.dayLong(to)}`
+            )
+            .join(', ')}
+        </span>
+      </Link>
+    </li>
+  );
+});

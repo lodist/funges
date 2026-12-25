@@ -186,21 +186,13 @@
     "toggle": "Pokaż/ukryj panel boczny"
   },
   "data": {
-    "subtitle": "Poznaj dane, na których opierają się podpowiedzi, co warto zbierać.",
     "europe": "Europa",
     "unitedStates": "Stany Zjednoczone",
     "oceania": "Oceania",
-    "selectedZone": "Wybrano: {{zone}}. Kliknij ponownie, aby pokazać wszystkie",
-    "clickZone": "Wszystkie strefy ({{region}}). Kliknij jedną, aby zawęzić",
     "timeRange": "Okres",
-    "noData": "Brak danych dla wybranej strefy",
-    "score": "Ocena",
-    "tempMax": "Maks.",
-    "tempAvg": "Śr.",
-    "tempMin": "Min.",
     "regions": {
       "NE": "Europa Północna",
-      "SE": "Europa Południowa",
+      "SE": "Europa Środkowa i Południowa",
       "USW": "Zachodnie USA",
       "USE": "Wschodnie USA",
       "ANZ": "Australia i Nowa Zelandia"
@@ -237,18 +229,8 @@
       "western_australia": "Australia Zachodnia",
       "north_queensland": "Północny Queensland",
       "south_island": "Wyspa Południowa",
-      "north_island": "Wyspa Północna"
-    },
-    "charts": {
-      "rainfall": "Opady (mm)",
-      "temperature": "Temperatura (°C)",
-      "humidity": "Wilgotność (%)",
-      "topSpecies": "Najlepsze gatunki – najnowsze oceny",
-      "speciesScore": "Ocena w czasie",
-      "scoreTempScatter": "Ocena a temperatura",
-      "windPressure": "Wiatr i ciśnienie",
-      "wind": "Wiatr (m/s)",
-      "pressure": "Ciśnienie (hPa)"
+      "north_island": "Wyspa Północna",
+      "mid_south": "Środkowe Południe"
     },
     "narrative": {
       "freezing": "{{location}}: temperatury bliskie zera. Większość gatunków jest w spoczynku. Ocieplenie szybko by to zmieniło.",
@@ -264,10 +246,6 @@
       "rainGood": "W ciągu {{daysLabel}} spadło średnio {{totalRain}} mm deszczu (opady {{rainDesc}}); padało przez {{rainyDaysStr}}.",
       "rainBare": "W ciągu {{daysLabel}} prawie nie padało – średnio tylko {{totalRain}} mm.",
       "tempContext": "Średnia temperatura wyniosła {{temp}}°C ({{tempDesc}}{{trendSuffix}}){{tempRange}}{{humidSuffix}}.",
-      "scorePeakNow": "Oceny są teraz najwyższe w ciągu {{daysLabel}}{{climbSuffix}}.",
-      "scorePeakFalling": "Najlepsze warunki były {{peakStr}}, a teraz oceny spadają. Wybierz się wkrótce albo poczekaj na kolejną falę deszczu.",
-      "scorePeakPast": "Średnio dla wszystkich gatunków oceny były najwyższe {{peakStr}}.",
-      "scoreMomentumUp": "Oceny rosną. Warunki mogą się wkrótce poprawić.",
       "windStrong": "Silny wiatr (śr. {{wind}} m/s{{windRange}}).",
       "windModerate": "Umiarkowany wiatr (śr. {{wind}} m/s{{windRange}}).",
       "forecastRain": "Na {{nextDays}} prognoza przewiduje średnio {{rain}} mm deszczu.",
@@ -281,7 +259,6 @@
       "catSuffixLeadingWay": ", najwięcej wśród {{catLabel}}",
       "trendSuffix": ", ostatnio {{trend}}",
       "humidSuffix": ", średnia wilgotność {{humidity}}%",
-      "climbSuffix": " i wciąż rosną",
       "tempWarm": "ciepło",
       "tempMild": "łagodnie",
       "tempCool": "chłodno",
@@ -307,11 +284,6 @@
       "catPlant": "roślin",
       "catFlower": "kwiatów",
       "catNut": "orzechów",
-      "chipRain": "Suma opadów",
-      "chipLastRain": "Ostatni deszcz ≥ 8 mm",
-      "chipTemp": "Śr. temperatura",
-      "chipHumidity": "Wilgotność",
-      "chipForecast": "Prognoza opadów",
       "today": "dziś",
       "nextDays_one": "jutro",
       "nextDays_few": "najbliższe {{count}} dni",
@@ -327,7 +299,6 @@
       "hotspotFlush": "Tam po deszczu przyszły suchsze dni, co zapowiada wysyp.",
       "peakSuffix": " (miejscami do {{peak}} mm)",
       "whereAround": "w okolicach miejscowości {{places}}",
-      "chipWettest": "Najmokrzejszy obszar",
       "whereC": "w środkowej części",
       "whereN": "na północy",
       "whereNE": "na północnym wschodzie",
@@ -340,9 +311,6 @@
       "rainPatchyDry": "W ciągu {{daysLabel}} opady były nierówne: co najmniej połowa strefy {{location}} pozostała sucha, ale {{where}} spadło około {{amount}} mm{{peakSuffix}}, a najmocniej padało {{when}}."
     },
     "scorecard": {
-      "title": "Jak sprawdziła się prognoza",
-      "intro": "Obecna prognoza sprawdzona na znaleziskach grzybów, które ludzie zgłosili od {{since}} do {{until}}. Każdy pasek pokazuje, jak często oceniała miejsce znaleziska wyżej niż inne miejsce, w którym tego dnia znaleziono grzyby.",
-      "all": "Wszystkie grzyby",
       "finds_one": "{{finds}} znalezisko",
       "finds_few": "{{finds}} znaleziska",
       "finds_many": "{{finds}} znalezisk",
@@ -356,14 +324,11 @@
         "unseen": "Na {{finds}} znaleziskach od {{since}}, późniejszych niż ostatnie, na których prognoza się uczyła, oceniła miejsce znaleziska wyżej w {{times}} na 10 przypadków.",
         "everything": "Pokazujemy każdy grzyb, który ma co najmniej 30 znalezisk, niezależnie od tego, jak wypadł. W atlasie sezonów każdy kraj i każdy stan USA z co najmniej 100 znaleziskami ma własny wynik. Rośliny nie są uwzględnione."
       },
-      "seasonTitle": "Sezon",
       "seasonIntro": "Obecna prognoza od {{since}} do {{until}}, w {{spots}} miejscach, gdzie ludzie znaleźli grzyby. Każdy pasek pokazuje, jak często w tym samym miejscu oceniała dzień w sezonie danego grzyba wyżej niż dzień poza sezonem."
     },
     "tabs": {
       "label": "Raporty danych",
-      "conditions": "Warunki",
-      "seasons": "Atlas sezonów",
-      "lifetime": "Od twoich narodzin"
+      "seasons": "Atlas sezonów"
     },
     "atlas": {
       "subtitle": "Jak przebiega sezon każdego grzyba, miejsce po miejscu.",
@@ -381,7 +346,6 @@
       "windows": "W ciągu roku jest więcej niż jeden sezon: {{first}} i {{last}}.",
       "allYear": "Występuje przez cały rok.",
       "now": "Teraz jest sezon.",
-      "next": "Teraz nie ma sezonu; następny zacznie się, gdy nadejdzie {{month}}.",
       "starting": "Sezon właśnie się zaczyna.",
       "ending": "Sezon dobiega końca.",
       "note": "Kolor pokazuje kiedy, a nie ile: każdy obszar ma szczyt w swoim najlepszym miesiącu, nawet tam, gdzie {{species}} występuje rzadko.",
@@ -389,9 +353,6 @@
       "play": "Odtwórz",
       "pause": "Wstrzymaj",
       "day": "Dzień roku",
-      "legendLow": "Cisza",
-      "legendHigh": "Lokalny szczyt",
-      "curveLabel": "Miesiąc po miesiącu",
       "mapLabel": "Mapa sezonu: {{species}}, {{place}}, {{date}}",
       "forecast": "Zobacz dzisiejszą prognozę",
       "unavailable": "Atlas sezonów jest teraz niedostępny. Spróbuj ponownie później.",

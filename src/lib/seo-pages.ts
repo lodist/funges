@@ -295,6 +295,16 @@ export const APP_PAGES: AppPage[] = [
     title: 'lifetime:seoTitle',
     description: 'lifetime:seoDescription',
   },
+  {
+    path: '/data/mushroom-year/',
+    title: 'reports:year.seoTitleAll',
+    description: 'reports:year.seoDescription',
+  },
+  {
+    path: '/data/forecast-test/',
+    title: 'reports:test.seoTitle',
+    description: 'reports:test.seoDescription',
+  },
   // Opens the atlas's first place and species, whose page is the one to find.
   {
     path: '/data/seasons/',

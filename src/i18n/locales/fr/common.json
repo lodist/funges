@@ -179,21 +179,13 @@
   },
   "close": "Fermer",
   "data": {
-    "subtitle": "Explorez les données derrière les recommandations de cueillette.",
     "europe": "Europe",
     "unitedStates": "États-Unis",
     "oceania": "Océanie",
-    "selectedZone": "Sélectionnée : {{zone}}. Cliquez à nouveau pour tout afficher",
-    "clickZone": "Toutes les zones de {{region}} affichées. Cliquez sur une pour filtrer",
     "timeRange": "Période",
-    "noData": "Aucune donnée pour la zone sélectionnée",
-    "score": "Score",
-    "tempMax": "Max",
-    "tempAvg": "Moy",
-    "tempMin": "Min",
     "regions": {
       "NE": "Nord Europe",
-      "SE": "Sud Europe",
+      "SE": "Europe centrale et du Sud",
       "USW": "USA Ouest",
       "USE": "USA Est",
       "ANZ": "Australie et Nouvelle-Zélande"
@@ -230,18 +222,8 @@
       "western_australia": "Australie-Occidentale",
       "north_queensland": "Nord du Queensland",
       "south_island": "Île du Sud",
-      "north_island": "Île du Nord"
-    },
-    "charts": {
-      "rainfall": "Précipitations (mm)",
-      "temperature": "Température (°C)",
-      "humidity": "Humidité (%)",
-      "topSpecies": "Meilleures espèces — Scores actuels",
-      "speciesScore": "Score dans le temps",
-      "scoreTempScatter": "Score vs Température",
-      "windPressure": "Vent & Pression",
-      "wind": "Vent (m/s)",
-      "pressure": "Pression (hPa)"
+      "north_island": "Île du Nord",
+      "mid_south": "Centre-Sud"
     },
     "narrative": {
       "freezing": "{{location}} : températures proches de zéro. La plupart des espèces sont en dormance. Une tendance au réchauffement changerait rapidement la donne.",
@@ -257,10 +239,6 @@
       "rainGood": "En moyenne {{totalRain}} mm de pluie {{rainDesc}} sur {{rainyDaysStr}} durant {{daysLabel}}.",
       "rainBare": "Pratiquement pas de pluie durant {{daysLabel}}, seulement {{totalRain}} mm en moyenne.",
       "tempContext": "Les températures ont en moyenne {{temp}}°C ({{tempDesc}}{{trendSuffix}}){{tempRange}}{{humidSuffix}}.",
-      "scorePeakNow": "Les scores sont à leur plus haut niveau durant {{daysLabel}}{{climbSuffix}}.",
-      "scorePeakFalling": "Les meilleures conditions étaient {{peakStr}} et les scores sont maintenant en baisse. Agissez vite ou attendez le prochain cycle de pluie.",
-      "scorePeakPast": "En moyenne sur toutes les espèces, les scores étaient au plus haut {{peakStr}}.",
-      "scoreMomentumUp": "Les scores sont en hausse. Les conditions semblent s'orienter vers une meilleure fenêtre.",
       "windStrong": "Vents forts (moy. {{wind}} m/s{{windRange}}).",
       "windModerate": "Vents modérés (moy. {{wind}} m/s{{windRange}}).",
       "forecastRain": "En moyenne {{rain}} mm de pluie sont prévus pour {{nextDays}}.",
@@ -274,7 +252,6 @@
       "catSuffixLeadingWay": ", les {{catLabel}} au premier rang",
       "trendSuffix": ", {{trend}} récemment",
       "humidSuffix": ", humidité moyenne de {{humidity}}%",
-      "climbSuffix": " et en progression",
       "tempWarm": "chaud",
       "tempMild": "doux",
       "tempCool": "frais",
@@ -298,11 +275,6 @@
       "catPlant": "plantes",
       "catFlower": "fleurs",
       "catNut": "noix",
-      "chipRain": "Pluie totale",
-      "chipLastRain": "Dernière pluie ≥ 8 mm",
-      "chipTemp": "Temp. moy.",
-      "chipHumidity": "Humidité",
-      "chipForecast": "Pluie prévue",
       "today": "aujourd'hui",
       "nextDays_one": "demain",
       "nextDays_other": "les {{count}} prochains jours",
@@ -316,7 +288,6 @@
       "hotspotFlush": "Là-bas, la pluie suivie de jours plus secs favorise une poussée.",
       "peakSuffix": " (jusqu'à {{peak}} mm)",
       "whereAround": "vers {{places}}",
-      "chipWettest": "Secteur le plus arrosé",
       "whereC": "dans le centre",
       "whereN": "dans le nord",
       "whereNE": "dans le nord-est",
@@ -329,9 +300,6 @@
       "rainPatchyDry": "Pluie très inégale durant {{daysLabel}} : au moins la moitié de la zone est restée sèche, mais {{where}} il est tombé environ {{amount}} mm{{peakSuffix}}, au plus fort {{when}}."
     },
     "scorecard": {
-      "title": "Ce qu'a donné la prévision",
-      "intro": "La prévision actuelle, vérifiée sur les trouvailles de champignons signalées du {{since}} au {{until}}. Chaque barre montre combien de fois elle a mieux noté l'endroit de la trouvaille qu'un autre endroit où des champignons ont été trouvés ce jour-là.",
-      "all": "Tous les champignons",
       "finds_one": "{{finds}} trouvaille",
       "finds_other": "{{finds}} trouvailles",
       "howTitle": "Comment nous vérifions",
@@ -343,14 +311,11 @@
         "unseen": "Sur les {{finds}} trouvailles à partir du {{since}}, après les dernières dont la prévision a appris, elle a mieux noté l'endroit de la trouvaille {{times}} fois sur 10.",
         "everything": "Chaque champignon avec au moins 30 trouvailles figure ici, que le résultat soit bon ou non. Dans l'atlas des saisons, chaque pays ou État américain avec au moins 100 trouvailles affiche son propre résultat. Les plantes ne sont pas incluses."
       },
-      "seasonTitle": "La saison",
       "seasonIntro": "La prévision actuelle du {{since}} au {{until}}, en {{spots}} endroits où des gens ont trouvé des champignons. Chaque barre montre combien de fois, au même endroit, elle a mieux noté un jour dans la saison du champignon qu'un jour hors saison."
     },
     "tabs": {
       "label": "Rapports de données",
-      "conditions": "Conditions",
-      "seasons": "Atlas des saisons",
-      "lifetime": "Depuis votre naissance"
+      "seasons": "Atlas des saisons"
     },
     "atlas": {
       "subtitle": "Comment la saison de chaque champignon se déroule, lieu par lieu.",
@@ -368,7 +333,6 @@
       "windows": "Il y a plus d'une saison : {{first}} et {{last}}.",
       "allYear": "On le trouve toute l'année.",
       "now": "C'est la saison en ce moment.",
-      "next": "Hors saison pour le moment ; la prochaine commence en {{month}}.",
       "starting": "La saison commence.",
       "ending": "La saison touche à sa fin.",
       "note": "La couleur indique quand, pas combien : chaque zone culmine pendant son meilleur mois, même là où {{species}} est rare.",
@@ -376,9 +340,6 @@
       "play": "Lecture",
       "pause": "Pause",
       "day": "Jour de l'année",
-      "legendLow": "Peu d'activité",
-      "legendHigh": "Pic local",
-      "curveLabel": "Mois par mois",
       "mapLabel": "Carte de saison : {{species}}, {{place}}, {{date}}",
       "forecast": "Voir la prévision du jour",
       "unavailable": "L'atlas des saisons n'est pas disponible pour le moment. Réessayez plus tard.",
