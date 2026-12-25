@@ -8,8 +8,9 @@ import pandas as pd
 from generate_data import (
     REGION_LABELS,
     REGION_URLS,
-    VISUAL_REGIONS,
-    assign_visual_regions,
+    assign_zones,
+    build_zones_geo,
+    load_zone_shapes,
     window_spread,
 )
 
@@ -60,32 +61,47 @@ uniform = {(lat, lon): {3: 20.0} for lat in range(10) for lon in range(10)}
 assert window_spread(_cells(uniform), TODAY)["14"]["hotspots"] == []
 
 # Every region read has its label and its zones.
-assert REGION_URLS.keys() == REGION_LABELS.keys() == VISUAL_REGIONS.keys()
+ZONES = load_zone_shapes()
+assert REGION_URLS.keys() == REGION_LABELS.keys() == ZONES.keys()
 
 
-def _zone_of(regions: dict, lon: float, lat: float):
-    return assign_visual_regions(
-        pd.DataFrame({"Longitude": [lon], "Latitude": [lat]}), regions
+def _zone_of(region: str, lon: float, lat: float):
+    return assign_zones(
+        pd.DataFrame({"Longitude": [lon], "Latitude": [lat]}), ZONES[region]
     ).iloc[0]
 
 
-# A tilted oval holds the point 4 degrees along its long axis; level, it would not.
-flat = {"z": (0.0, 0.0, 5.0, 1.0, "Z", "#000")}
-tilted = {"z": (0.0, 0.0, 5.0, 1.0, "Z", "#000", 45)}
-assert pd.isna(_zone_of(flat, 2.8, 2.8))
-assert _zone_of(tilted, 2.8, 2.8) == "z"
-
-# AU/NZ towns near where two ovals overlap land in their own zone.
-for lon, lat, zone in [
-    (174.78, -41.29, "north_island"),  # Wellington
-    (173.28, -41.27, "south_island"),  # Nelson
-    (140.78, -37.83, "south_australia"),  # Mount Gambier
-    (149.75, -37.56, "victoria"),  # Mallacoota
-    (153.40, -28.00, "south_east_queensland"),  # Gold Coast
-    (153.60, -28.65, "new_south_wales"),  # Byron Bay
-    (145.77, -16.92, "north_queensland"),  # Cairns
-    (143.87, -39.93, "tasmania"),  # King Island
+# A town lands in the zone whose country or state it is in, in the file that
+# holds its weather.
+for region, lon, lat, zone in [
+    ("SE", 13.40, 52.52, "central_europe"),  # Berlin
+    ("SE", 21.01, 52.23, "central_europe"),  # Warsaw
+    ("SE", 14.42, 50.09, "central_europe"),  # Prague
+    ("SE", 7.45, 46.95, "alps_austria"),  # Bern
+    ("SE", 9.19, 45.46, "italy"),  # Milan
+    ("NE", 13.00, 55.60, "scandinavia"),  # Malmo
+    ("NE", 12.57, 55.68, "north_sea_coast"),  # Copenhagen, across the Sound
+    ("NE", 4.90, 52.37, "north_sea_coast"),  # Amsterdam
+    ("USW", -86.78, 36.16, "mid_south"),  # Nashville
+    ("USE", -78.64, 35.78, "appalachians"),  # Raleigh
+    ("ANZ", 174.78, -41.29, "north_island"),  # Wellington
+    ("ANZ", 173.28, -41.27, "south_island"),  # Nelson
+    ("ANZ", 140.78, -37.83, "south_australia"),  # Mount Gambier
+    ("ANZ", 149.75, -37.56, "victoria"),  # Mallacoota
+    ("ANZ", 153.40, -28.00, "south_east_queensland"),  # Gold Coast
+    ("ANZ", 153.60, -28.65, "new_south_wales"),  # Byron Bay
+    ("ANZ", 145.77, -16.92, "north_queensland"),  # Cairns
+    ("ANZ", 143.87, -39.93, "tasmania"),  # King Island
 ]:
-    assert _zone_of(VISUAL_REGIONS["ANZ"], lon, lat) == zone, (lon, lat, zone)
+    assert _zone_of(region, lon, lat) == zone, (lon, lat, zone)
+
+# A harbour cell just off the coast counts to it; the open sea is no zone's.
+assert _zone_of("SE", 7.27, 43.66) == "france"  # Nice's bay
+assert pd.isna(_zone_of("SE", 5.0, 40.5))
+
+# The page's shapes: each with its name and where the name goes.
+for zones in ZONES.values():
+    for feature in build_zones_geo(zones)["features"]:
+        assert {"zone", "label", "at"} <= feature["properties"].keys()
 
 print("ok")

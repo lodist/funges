@@ -1,8 +1,8 @@
 """Aggregate regional weather parquet files into a compact JSON for the Data Nerd page.
 
 Reads the R2 weather parquets (NE / SE / USE / USW / ANZ), assigns each grid
-point to a visually-meaningful oval region (ellipses, tilted where a coast runs
-diagonally), aggregates daily means per region, and writes
+point to one of the page's regions (countries and states merged, see
+build_zone_shapes.py), aggregates daily means per region, and writes
 public/data/data_nerd.json.
 
 Weather is first averaged into BIN_DEG cells so every patch of land counts once
@@ -10,10 +10,7 @@ however densely its wilderness points are mapped, then summarised per zone and
 region-wide (ALL_ZONE). A zone mean alone hides local weather -- a storm over
 Valencia averages to ~0 mm across Iberia -- so each zone also carries the
 across-cell spread for every page window (see ``window_spread``), including
-rain hotspots named after the places the page's own basemap labels there.
-
-The visual regions are defined here for display — they are NOT the ML climate
-zones used by the scoring model.
+rain hotspots named after the places the app's basemap labels there.
 """
 
 import gzip
@@ -30,6 +27,8 @@ import pandas as pd
 import pyarrow.parquet as pq
 import requests
 import mapbox_vector_tile
+import shapely
+import shapely.geometry
 from pmtiles.reader import Reader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
@@ -51,63 +50,18 @@ REGION_LABELS: dict[str, str] = {
     "ANZ": "Australia and New Zealand",
 }
 
-# Visual oval regions: (cx_lon, cy_lat, rx_lon, ry_lat, label, hex_color[, tilt])
-# These are purely for visualization and data selection — not ML zones. The
-# optional tilt turns the oval anticlockwise by that many degrees, for a coast
-# that runs diagonally (Queensland, New Zealand's islands).
-VISUAL_REGIONS: dict[str, dict[str, tuple]] = {
-    "NE": {
-        # Order matters: first match wins for overlapping ellipses
-        "iceland":          (-19.0, 64.5,  4.5,  3.5, "Iceland",           "#9bf5b9"),
-        "british_isles":    ( -3.5, 54.0,  6.0,  5.5, "British Isles",     "#96a8e4"),
-        "north_sea_coast":  (  7.0, 53.5,  7.0,  3.5, "North Sea Coast",   "#dcd0fc"),
-        "central_europe":   ( 15.0, 51.0,  9.0,  4.5, "Central Europe",    "#fcc0c0"),
-        "scandinavia":      ( 14.0, 63.0,  9.0,  8.0, "Scandinavia",       "#fce8a8"),
-        "finland_baltics":  ( 27.0, 61.0,  5.5,  7.5, "Finland & Baltics", "#c8dff8"),
-    },
-    "SE": {
-        # alps_austria before france so Switzerland/Austria are claimed first
-        "iberia":           ( -5.0, 40.0,  9.5,  5.5, "Iberia",            "#fcd8b4"),
-        "alps_austria":     ( 12.5, 47.5,  5.5,  2.0, "Alps & Austria",    "#e8e4c4"),
-        "france":           (  0.0, 46.5,  8.0,  5.0, "France",            "#b8ccf0"),
-        "balkans":          ( 22.0, 43.0,  8.0,  6.0, "Balkans",           "#d4e4c8"),
-        "italy":            ( 13.0, 42.5,  5.0,  7.0, "Italy",             "#b8e8c4"),
-        "turkey":           ( 35.0, 38.5,  8.0,  4.5, "Turkey",            "#fcc0c0"),
-    },
-    "USE": {
-        "northeast":        (-73.0, 42.5,  7.0,  5.0, "Northeast",         "#b8dcfc"),
-        "appalachians":     (-81.0, 38.5,  4.5,  7.0, "Appalachians",      "#b4ece0"),
-        "great_lakes":      (-88.0, 44.0,  8.0,  4.5, "Great Lakes",       "#dcd0fc"),
-        "deep_south":       (-88.0, 31.0,  8.0,  4.0, "Deep South",        "#fcedb8"),
-        "texas":            (-99.0, 31.0,  7.0,  5.0, "Texas",             "#fcc8c8"),
-    },
-    "USW": {
-        "pacific_nw":       (-122.0, 46.5,  4.0,  5.0, "Pacific NW",       "#b4e0fc"),
-        "california":       (-120.0, 37.0,  5.0,  6.0, "California",       "#fcd4c0"),
-        "rockies":          (-112.0, 43.0,  8.0,  7.0, "Rockies",          "#dcd0fc"),
-        "great_plains":     (-100.0, 39.0,  8.0,  7.0, "Great Plains",     "#fceabc"),
-        "desert_sw":        (-111.0, 33.0,  7.0,  4.5, "Desert SW",        "#fcc8d8"),
-    },
-    "ANZ": {
-        # Order matters as above: Tasmania takes the Bass Strait islands, South
-        # Australia the Limestone Coast, South Island Nelson and Marlborough.
-        # The outback and tropical towns (Darwin, Alice Springs) are left out.
-        "tasmania":              (145.8, -41.5, 3.1, 2.4, "Tasmania",             "#dcd0fc"),
-        "south_australia":       (138.0, -35.4, 3.9, 2.3, "South Australia",      "#fcd8b4", -35),
-        "south_east_queensland": (151.5, -26.4, 3.2, 2.4, "Southeast Queensland", "#fcc0c0"),
-        "new_south_wales":       (150.8, -32.4, 5.0, 5.0, "New South Wales",      "#b8e8c4"),
-        "victoria":              (145.3, -37.1, 4.9, 2.4, "Victoria",             "#b8ccf0"),
-        "western_australia":     (117.6, -32.2, 6.6, 4.0, "Western Australia",    "#fce8a8"),
-        "north_queensland":      (147.6, -20.4, 5.6, 3.4, "North Queensland",     "#b4ece0", -56.6),
-        "south_island":          (170.4, -43.8, 5.0, 2.3, "South Island",         "#b4e0fc", 42),
-        "north_island":          (175.3, -38.2, 4.8, 3.3, "North Island",         "#fcd4c0", -60),
-    },
-}
+# The page's regions, real shapes merged from countries and states
+# (scripts/build_zone_shapes.py): a weather cell counts for the shape that holds
+# it, and the page outlines the same shape. For display and averages only --
+# NOT the ML climate zones used by the scoring model.
+ZONE_SHAPES_PATH = Path(__file__).with_name("zone_shapes.json")
+# The shapes' coasts are simplified; a point this close (degrees) still counts.
+SHORE_DEG = 0.1
 
 DAYS = 365
 BIN_DEG = 0.25  # ~25 km cells: fine enough to resolve a regional storm
 ALL_ZONE = "_all"  # region-wide rows and spread, the page's "all zones" view
-WINDOWS = (7, 14, 30, 90, 365)  # must match DAY_OPTIONS in DataPage.tsx
+WINDOWS = (7, 14, 30, 90, 365)  # must match WINDOWS in DataPage.tsx
 COMPASS = ("e", "ne", "n", "nw", "w", "sw", "s", "se")
 
 # Rain hotspots: 8-connected groups of cells that got clearly more rain than
@@ -118,7 +72,7 @@ HOTSPOT_MIN_MM = 10.0
 HOTSPOT_MEDIAN_FACTOR = 3.0
 HOTSPOT_MIN_CELLS = 3  # a lone wet cell is a downpour, not an area worth naming
 MAX_HOTSPOTS = 2
-FLUSH_MIN_MM = 1.5  # minPrecip in DataPage.tsx's rain-first flush check
+FLUSH_MIN_MM = 1.5  # MIN_PRECIP in src/lib/conditions.ts
 
 # The US parquets carry impossible daily rain (up to 2415 mm on 2026-09-11,
 # over the world record) while Europe tops out near 125 mm. Treat anything
@@ -126,9 +80,8 @@ FLUSH_MIN_MM = 1.5  # minPrecip in DataPage.tsx's rain-first flush check
 # ponytail: a flat cap; fix the upstream values and this becomes a no-op.
 RAIN_MAX_MM_DAY = 300.0
 
-# Place names come from the basemap ZoneMap draws (keep in sync with
-# BASEMAP_URL in src/components/ZoneMap.tsx), so hotspots are named after the
-# labels the reader sees on the map, in every UI language.
+# Place names come from the world basemap's labels, so hotspots are named in
+# every UI language.
 BASEMAP_URL = "https://data.fung.es/basemap/world_z11_20260619.pmtiles"
 PLACE_ZOOM = 7  # regional cities; bigger hotspots step down to fewer, larger places
 MAX_PLACE_TILES = 4
@@ -161,47 +114,38 @@ def _safe_float(value: object, decimals: int) -> float | None:
         return None
 
 
-def make_ellipse_geojson(
-    cx: float, cy: float, rx: float, ry: float, tilt: float = 0.0, n: int = 72
-) -> dict:
-    """Return a smooth GeoJSON Polygon for an ellipse turned ``tilt`` degrees."""
-    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
-    x, y = rx * np.cos(t), ry * np.sin(t)
-    a = math.radians(tilt)
-    lons = (cx + x * math.cos(a) - y * math.sin(a)).tolist()
-    lats = (cy + x * math.sin(a) + y * math.cos(a)).tolist()
-    coords = [[lon, lat] for lon, lat in zip(lons, lats)]
-    coords.append(coords[0])  # close ring
-    return {"type": "Polygon", "coordinates": [coords]}
+def load_zone_shapes(path: Path = ZONE_SHAPES_PATH) -> dict[str, dict[str, dict]]:
+    """region -> zone -> {"label", "at" (its name's place), "geometry" (GeoJSON)}."""
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def assign_visual_regions(df: pd.DataFrame, regions: dict[str, tuple]) -> pd.Series:
-    """Vectorised: assign each row to the first ellipse it falls inside."""
-    result = pd.Series(None, index=df.index, dtype="object")
-    lon = df["Longitude"].to_numpy()
-    lat = df["Latitude"].to_numpy()
-    for name, (cx, cy, rx, ry, _label, _color, *tilt) in regions.items():
-        a = math.radians(tilt[0]) if tilt else 0.0
-        # The point in the ellipse's own axes: turned back by its tilt.
-        dx, dy = lon - cx, lat - cy
-        u = dx * math.cos(a) + dy * math.sin(a)
-        v = dy * math.cos(a) - dx * math.sin(a)
-        inside = (u / rx) ** 2 + (v / ry) ** 2 <= 1.0
-        unassigned = result.isna().to_numpy()
-        result.iloc[inside & unassigned] = name
-    return result
+def assign_zones(df: pd.DataFrame, zones: dict[str, dict]) -> pd.Series:
+    """Each row's zone: the first shape that holds its point, None outside them all."""
+    points = df[["Longitude", "Latitude"]].drop_duplicates()
+    lon, lat = points["Longitude"].to_numpy(), points["Latitude"].to_numpy()
+    owner = np.full(len(points), None, dtype=object)
+    for name, zone in zones.items():
+        geom = shapely.geometry.shape(zone["geometry"]).buffer(SHORE_DEG)
+        shapely.prepare(geom)
+        owner[(owner == None) & shapely.contains_xy(geom, lon, lat)] = name  # noqa: E711
+    lookup = pd.Series(owner, index=pd.MultiIndex.from_frame(points), dtype="object")
+    rows = pd.MultiIndex.from_frame(df[["Longitude", "Latitude"]])
+    return pd.Series(lookup.reindex(rows).to_numpy(), index=df.index, dtype="object")
 
 
-def build_zones_geo(regions: dict[str, tuple]) -> dict:
-    """GeoJSON FeatureCollection of ellipse polygons, one per visual region."""
-    features = []
-    for name, (cx, cy, rx, ry, label, color, *tilt) in regions.items():
-        features.append({
-            "type": "Feature",
-            "properties": {"zone": name, "label": label, "color": color},
-            "geometry": make_ellipse_geojson(cx, cy, rx, ry, *tilt),
-        })
-    return {"type": "FeatureCollection", "features": features}
+def build_zones_geo(zones: dict[str, dict]) -> dict:
+    """GeoJSON FeatureCollection of the zones' shapes, for the page's map."""
+    return {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"zone": name, "label": zone["label"], "at": zone["at"]},
+                "geometry": zone["geometry"],
+            }
+            for name, zone in zones.items()
+        ],
+    }
 
 
 def _parquet_batches(
@@ -416,7 +360,7 @@ def _daily_mean_over(rain: pd.Series, cells: set[tuple[int, int]]) -> pd.Series:
 
 
 def is_flush(daily: pd.Series, today: pd.Timestamp) -> bool:
-    """DataPage's rain-first check: wet 7-10 days ago, dry the last 1-4 days."""
+    """The page's rain-first check (src/lib/conditions.ts): wet 7-10 days ago, dry the last 1-4 days."""
 
     def share(days: range, wet: bool) -> float:
         vals = [daily.get(today - pd.Timedelta(days=d)) for d in days]
@@ -540,7 +484,7 @@ def summarise_zone(
 
 def aggregate_region(
     parquet_path: Path,
-    regions: dict[str, tuple],
+    zones: dict[str, dict],
     batch_size: int = BATCH_SIZE,
     places: PlaceIndex | None = None,
 ) -> tuple[list[dict], list[str], dict[str, dict]]:
@@ -569,7 +513,7 @@ def aggregate_region(
         if df.empty:
             continue
 
-        df["zone"] = assign_visual_regions(df, regions)
+        df["zone"] = assign_zones(df, zones)
         df = df[df["zone"].notna()]
         if df.empty:
             continue
@@ -591,7 +535,7 @@ def aggregate_region(
     cells = _mean_of(cell_totals, present_weather).rename(columns=WEATHER_COLS)
     del cell_totals
     today = pd.Timestamp(datetime.now(timezone.utc).date())
-    zones = sorted(cells.index.get_level_values("zone").unique())
+    names = sorted(cells.index.get_level_values("zone").unique())
 
     rows: list[dict] = []
     spread: dict[str, dict] = {}
@@ -602,14 +546,14 @@ def aggregate_region(
         )
         rows.extend(zone_rows)
 
-    for zone in zones:
+    for zone in names:
         add(
             zone,
             cells.xs(zone, level="zone"),
             _mean_of(score_totals.xs(zone, level="zone"), score_cols)
             if score_totals is not None else None,
         )
-    # A cell cut by two ellipses appears once per zone; average it back to one.
+    # A cell cut by two zones appears once per zone; average it back to one.
     add(
         ALL_ZONE,
         cells.groupby(level=["Date", "blat", "blon"]).mean(),
@@ -618,34 +562,33 @@ def aggregate_region(
     )
 
     rows.sort(key=lambda r: (r["zone"], r["date"]))
-    return rows, zones, spread
+    return rows, names, spread
 
 
 def main() -> None:
     updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     regions_payload: dict[str, dict] = {}
     places = PlaceIndex()
+    shapes = load_zone_shapes()
 
     with TemporaryDirectory(prefix="funges-data-") as temp_dir:
         temp_path = Path(temp_dir)
         for region_id, url in REGION_URLS.items():
             parquet_path = temp_path / f"{region_id}.parquet"
             download_parquet(url, parquet_path)
-            vis_regions = VISUAL_REGIONS[region_id]
             data, zones, spread = aggregate_region(
-                parquet_path, vis_regions, places=places
+                parquet_path, shapes[region_id], places=places
             )
-            zones_geo = build_zones_geo(vis_regions)
             regions_payload[region_id] = {
                 "label": REGION_LABELS[region_id],
                 "zones": zones,
-                "zones_geo": zones_geo,
+                "zones_geo": build_zones_geo(shapes[region_id]),
                 "data": data,
                 "spread": spread,
             }
             print(
                 f"  {region_id}: {len(data)} rows across "
-                f"{len(zones)} visual regions",
+                f"{len(zones)} regions",
                 flush=True,
             )
             parquet_path.unlink()

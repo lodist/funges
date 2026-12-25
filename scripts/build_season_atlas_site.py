@@ -3,8 +3,9 @@
 
 From backend/generated/season_atlas.json (build_season_atlas.py) and the season grids it was
 built from: index.json (the places and their species), <place>.json (outline, image extent,
-each species' 12-month curve) and per species one 12-frame image, the same in both themes. The
-browser gets coloured maps and curves only, never the grid itself.
+each species' 12-month curve) and per species one 12-frame image, the same in both themes, and
+curves.json (every place's curves together, for the reports that compare places). The browser
+gets coloured maps and curves only, never the grid itself.
 
     python scripts/build_season_atlas_site.py                # grids from R2 (CI: read-only key)
     python scripts/build_season_atlas_site.py --grids DIR    # local copies of the npz files
@@ -96,7 +97,12 @@ def species_slugs(registry):
     return {key: SLUG_OVERRIDES.get(key) or slug(s["name"]) for key, s in registry["species"].items()}
 
 
-def write_place(out, place, grid, rows, cols, extent, land, species):
+def compact(species):
+    """{species: [records, January's value 0-100, ..., December's]}"""
+    return {key: [s["records"], *(round(v * 100) for v in s["curve"])] for key, s in species.items()}
+
+
+def write_place(out, place, grid, rows, cols, extent, land, species, **extra):
     names = grid["species"]
     for key in species:
         ratio = coarsen(grid["ratio"][names.index(key)][:, rows, cols])
@@ -107,7 +113,7 @@ def write_place(out, place, grid, rows, cols, extent, land, species):
     h, w = -(-fine_h // CELLS), -(-fine_w // CELLS)
     d_lon, d_lat = (extent[2] - extent[0]) / fine_w, (extent[3] - extent[1]) / fine_h
     extent = [extent[0], round(extent[3] - h * CELLS * d_lat, 3), round(extent[0] + w * CELLS * d_lon, 3), extent[3]]
-    payload = {**place, "extent": extent, "frame": [w, h], "land": land, "species": species}
+    payload = {**place, "extent": extent, "frame": [w, h], "land": land, **extra, "species": species}
     (out / f"{place['id']}.json").write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
 
 
@@ -115,16 +121,21 @@ def write_site(atlas, grids, out, slugs):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    index = []
+    index, curves = [], {}
     for code, (cid, name) in CONTINENTS.items():
         if code not in grids:
             continue
         g = grids[code]
         species = atlas["continents"][code]
         rows, cols, extent = crop(g["lat"], g["lon"], [g["lon"][0], g["lat"][-1], g["lon"][-1], g["lat"][0]])
-        land = [ring for r in atlas["regions"] if r["continent"] == code for ring in r["rings"]]
+        # Greenland's cut-off corner is no part of the picture.
+        mine = [r for r in atlas["regions"] if r["continent"] == code and r["iso"] != "GL"]
+        land = [ring for r in mine for ring in r["rings"]]
+        # Whose rings `land` holds, in order: [place id or null, how many], to open a place by its shape.
+        parts = [[r["id"] if r["place"] else None, len(r["rings"])] for r in mine]
         place = {"id": cid, "kind": "continent", "name": name, "iso": None, "continent": code}
-        write_place(out, place, g, rows, cols, extent, land, species)
+        write_place(out, place, g, rows, cols, extent, land, species, parts=parts)
+        curves[cid] = compact(species)
         index.append({**place, "species": list(species)})
     regions = sorted((r for r in atlas["regions"] if r["place"] and r["continent"] in grids), key=lambda r: r["name"])
     for r in regions:
@@ -132,9 +143,11 @@ def write_site(atlas, grids, out, slugs):
         rows, cols, extent = crop(g["lat"], g["lon"], r["bbox"])
         place = {k: r[k] for k in ("id", "kind", "name", "iso", "continent")}
         write_place(out, place, g, rows, cols, extent, r["rings"], r["species"])
+        curves[r["id"]] = compact(r["species"])
         index.append({**place, "species": list(r["species"])})
     (out / "index.json").write_text(json.dumps({"places": index, "slugs": slugs}, separators=(",", ":")),
                                     encoding="utf-8")
+    (out / "curves.json").write_text(json.dumps(curves, separators=(",", ":")), encoding="utf-8")
     return index
 
 
