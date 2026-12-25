@@ -162,8 +162,10 @@ export function NavMain({
           const children = item.items ?? [];
           // A parent with children has no destination of its own, so its
           // active state comes from them.
+          // A page below an entry's own (a data report, a species) keeps it lit.
           const isActive =
             location.pathname === item.url ||
+            location.pathname.startsWith(`${item.url}/`) ||
             children.some(sub => location.pathname === sub.url);
 
           if (children.length === 0) {

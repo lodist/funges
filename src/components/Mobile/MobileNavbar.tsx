@@ -72,12 +72,16 @@ export default function MobileNavbar({ hidden }: MobileNavbarProps) {
           </li>
         )}
         {navItems(currentSpace(location.pathname), i18n.language).map(item => {
+          // The entry's own page, or one below it (a data report).
+          const isAt = (url: string) =>
+            location.pathname === url ||
+            location.pathname.startsWith(`${url}/`);
           const isActive =
             item.icon === SettingsIcon
-              ? location.pathname.startsWith(item.url) ||
+              ? isAt(item.url) ||
                 (shouldShowOfflineFeatures &&
                   location.pathname === `${basePath}offline`) ||
-                location.pathname === `${basePath}data` ||
+                isAt(`${basePath}species`) ||
                 location.pathname === `${basePath}instructions` ||
                 location.pathname === `${basePath}huerta/instructions` ||
                 location.pathname === `${basePath}support` ||
@@ -86,7 +90,7 @@ export default function MobileNavbar({ hidden }: MobileNavbarProps) {
                 location.pathname === `${basePath}termsuse`
               : item.url === IDENTIFY_PATH
                 ? isIsolatedPath(location.pathname)
-                : location.pathname === item.url;
+                : isAt(item.url);
           const Icon = item.icon;
           return (
             <li key={item.url} className='flex-1'>

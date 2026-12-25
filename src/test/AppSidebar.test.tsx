@@ -200,6 +200,15 @@ describe('AppSidebar', () => {
     expect(active[0]).toHaveAttribute('href', '/data');
   });
 
+  it('keeps an entry active on the pages below its own', () => {
+    pathname.current = '/data/mushroom-year';
+    renderSidebar();
+
+    const active = document.querySelectorAll('a[aria-current="page"]');
+    expect(active).toHaveLength(1);
+    expect(active[0]).toHaveAttribute('href', '/data');
+  });
+
   it('gives the active entry the accent styling and no other entry', () => {
     // The sidebar's accent rides on shadcn's `data-active`, which drives the
     // theme-aware --sidebar-accent-foreground tint. Unlike MobileNavbar's
