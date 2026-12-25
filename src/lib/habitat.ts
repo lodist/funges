@@ -1,3 +1,4 @@
+import type { ExpressionSpecification } from 'maplibre-gl';
 import type { ForecastRegion } from '@/data/species';
 
 /**
@@ -25,9 +26,24 @@ const HABITAT_REGIONS: ReadonlySet<ForecastRegion> = new Set(['NE', 'SE']);
 export const HABITAT_ATTRIBUTION =
   '© ESA WorldCover project 2021, European Tree Genus Map 2020';
 
-/** How far the map zooms in on a habitat. The spikes are sharp up to here; past
- *  it they would only be stretched, and the model has nothing finer to show. */
-export const HABITAT_MAX_ZOOM = 7;
+/** How far the map zooms in on a habitat: past it the model has nothing finer to
+ *  show. */
+export const HABITAT_MAX_ZOOM = 8;
+
+// The deepest zoom in the tiles, 512 px each.
+const HABITAT_TILE_ZOOM = 8;
+
+/** Where a tile pixel gets bigger than a screen pixel the columns are enlarged as
+ *  they are, with their straight edges; smoothed they would go out of focus. */
+export const habitatResampling = (
+  pixelRatio: number
+): ExpressionSpecification => [
+  'step',
+  ['zoom'],
+  'linear',
+  HABITAT_TILE_ZOOM - Math.log2(pixelRatio),
+  'nearest',
+];
 
 /** Whether `species` has a habitat map in the region the map is centred on. */
 export const hasHabitatMap = (

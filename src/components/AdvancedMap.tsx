@@ -78,6 +78,7 @@ import {
   HABITAT_MAX_ZOOM,
   habitatGradientCss,
   habitatLayerId,
+  habitatResampling,
   habitatTilesUrl,
   hasHabitatMap,
 } from '@/lib/habitat';
@@ -1423,7 +1424,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
         url: habitatTilesUrl(selectedSpecies, darkLayersVisible),
         // The tiles are 512 px: drawn at 256 they are sharp on a dense screen,
         // and a plain one needs only a quarter of them.
-        tileSize: window.devicePixelRatio > 1 ? 256 : 512,
+        tileSize: instance.getPixelRatio() > 1 ? 256 : 512,
         attribution: HABITAT_ATTRIBUTION,
       });
     }
@@ -1444,6 +1445,9 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
           type: 'raster',
           source: id,
           layout: { visibility: 'none' },
+          paint: {
+            'raster-resampling': habitatResampling(instance.getPixelRatio()),
+          },
         },
         layers.find(
           (layer, index) => index > lastOverlay && layer.type === 'symbol'

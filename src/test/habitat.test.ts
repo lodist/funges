@@ -3,8 +3,10 @@ import type { Map as MapLibreMap } from 'maplibre-gl';
 import { DEFAULT_MAP_SPECIES, SPECIES_DATA } from '@/data/species';
 import { SPECTACLES } from '@/lib/bloom';
 import {
+  HABITAT_MAX_ZOOM,
   habitatGradientCss,
   habitatLayerId,
+  habitatResampling,
   habitatTilesUrl,
   hasHabitatMap,
 } from '@/lib/habitat';
@@ -71,6 +73,17 @@ describe('habitat maps', () => {
     );
     expect(habitatTilesUrl('mushroom', true)).toMatch(/-night\.pmtiles$/);
     expect(habitatGradientCss(false)).not.toBe(habitatGradientCss(true));
+  });
+
+  it('are enlarged unsmoothed from where a tile pixel outgrows a screen pixel', () => {
+    expect(habitatResampling(2)).toEqual([
+      'step',
+      ['zoom'],
+      'linear',
+      7,
+      'nearest',
+    ]);
+    expect(habitatResampling(1)[3]).toBe(HABITAT_MAX_ZOOM);
   });
 
   // The store takes any layer id starting with a species code for a score layer.

@@ -85,8 +85,8 @@ export default function MapDock({
               onClick={() => onViewChange?.(option)}
               className={cn(
                 CHIP_CLASS,
-                // 32px to the eye, 44px to the thumb.
-                'relative h-8 rounded-lg px-3 text-sm font-medium before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2',
+                // 28px to the eye, 44px to the thumb.
+                'relative h-7 rounded-lg px-3 text-xs font-medium before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2',
                 chipState(option === view)
               )}
             >
