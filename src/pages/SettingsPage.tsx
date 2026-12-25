@@ -14,7 +14,7 @@ import {
   Gavel,
   Smartphone,
   Squirrel,
-  BarChart2,
+  Database,
 } from '@/lib/icons';
 import { shouldShowOfflineFeatures } from '@/lib/feature-flags';
 import { currentSpace } from '@/lib/spaces';
@@ -28,19 +28,19 @@ export default function SettingsPage() {
   const { t: tCommon } = useTranslation('common');
   const { t: tNav } = useTranslation('sidebar');
   const { pathname } = useLocation();
-  // Each space has its own Settings (/settings, /huerta/settings): Data and
+  // Each space has its own Settings (/settings, /huerta/settings): Species and
   // the offline maps are Terra's alone, the Huerta account Huerta's.
   const huerta = currentSpace(pathname) === 'huerta';
   const links = [
-    // On phones the bottom bar gave Data's slot to Identify, so the hub
-    // carries it; the desktop sidebar still lists it directly.
+    // The phone's bottom bar has no room for Species, so the hub carries it;
+    // the desktop sidebar still lists it directly.
     ...(huerta
       ? []
       : [
           {
-            url: '/data',
-            label: tNav('data'),
-            icon: BarChart2,
+            url: '/species',
+            label: tNav('species'),
+            icon: Database,
           },
         ]),
     {
@@ -132,7 +132,7 @@ export default function SettingsPage() {
           ))}
         </div>
 
-        {/* How fresh Terra's map data is: Terra's alone, like Data. */}
+        {/* How fresh Terra's map data is: Terra's alone, like Species. */}
         {huerta ? null : (
           <div className='flex justify-center'>
             <MapLastUpdated variant='mobile' />

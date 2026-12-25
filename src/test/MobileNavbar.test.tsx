@@ -84,7 +84,7 @@ describe('MobileNavbar', () => {
   it('renders only the six entries that fit a small screen', () => {
     render(<MobileNavbar hidden={false} />);
 
-    // Everything else (data, instructions, offline maps, legal pages) is
+    // Everything else (species, instructions, offline maps, legal pages) is
     // reachable through Settings rather than crowding the bar. Identify holds
     // the thumb's slot: it is the field action.
     expect(navLinks()).toEqual([
@@ -92,7 +92,7 @@ describe('MobileNavbar', () => {
       '/worth-foraging-now',
       '/identify',
       '/recipes',
-      '/species',
+      '/data',
       '/settings',
     ]);
   });
@@ -107,10 +107,17 @@ describe('MobileNavbar', () => {
   });
 
   it('marks the entry for the current route as active', () => {
-    pathname.current = '/species';
+    pathname.current = '/data';
     render(<MobileNavbar hidden={false} />);
 
-    expect(activeLink()).toHaveAttribute('href', '/species');
+    expect(activeLink()).toHaveAttribute('href', '/data');
+  });
+
+  it('keeps an entry active on the pages below its own', () => {
+    pathname.current = '/data/seasons/germany/porcini';
+    render(<MobileNavbar hidden={false} />);
+
+    expect(activeLink()).toHaveAttribute('href', '/data');
   });
 
   it('gives the active entry the accent tint and no other entry', () => {
@@ -143,7 +150,8 @@ describe('MobileNavbar', () => {
     // for them or the user loses their place entirely.
     for (const route of [
       '/settings',
-      '/data',
+      '/species',
+      '/species/porcini',
       '/instructions',
       '/support',
       '/impressum',

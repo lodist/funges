@@ -399,8 +399,7 @@ function ProofLine() {
         ) : null}
       </p>
       <Link
-        to='/data'
-        hash='scorecard'
+        to='/data/forecast-test'
         className={`${styles.textLink} focus-ring`}
       >
         {t('home.proof.link')}

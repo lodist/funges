@@ -328,7 +328,7 @@ export const ChartTokens: Story = {
       </p>
       <p className='text-muted-foreground max-w-2xl text-sm'>
         {
-          'The ≥0.10 lightness stagger is load bearing, not cosmetic. Hue collapses twice — amber and green merge for red-green vision, green and blue for blue-yellow — and lightness is what still separates the series there. The dash patterns in DataPage are the third channel. src/test/palette.test.ts asserts both the stagger and the 3:1 floor.'
+          'The ≥0.10 lightness stagger is load bearing, not cosmetic. Hue collapses twice — amber and green merge for red-green vision, green and blue for blue-yellow — and lightness is what still separates the series there. A lane of its own for every measurement is the third channel. src/test/palette.test.ts asserts both the stagger and the 3:1 floor.'
         }
       </p>
     </div>
@@ -374,7 +374,7 @@ export const ChartSeries: Story = {
         </div>
         <p className='text-muted-foreground max-w-2xl text-sm'>
           {
-            'The three tokens as DataPage actually draws them — max, avg and min temperature on one axis. Colour, lightness and dash pattern all separate them, so the reading survives a greyscale print, a colour-vision deficiency, and a 1.5px stroke. Squint, or flip the theme.'
+            'The hardest case for the three tokens: max, avg and min temperature on one axis. Colour, lightness and dash pattern all separate them, so the reading survives a greyscale print, a colour-vision deficiency, and a 1.5px stroke. Squint, or flip the theme.'
           }
         </p>
       </div>

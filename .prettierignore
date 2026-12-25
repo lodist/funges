@@ -108,6 +108,9 @@ public/data/data_nerd.json
 public/data/worth_foraging_now.json
 public/data/huerta_now.json
 
+# The data page's regions (emitted by scripts/build_zone_shapes.py)
+src/data/zone-shapes.json
+
 # Generated offline map artifacts (emitted by scripts/build_offline_packages.py
 # and the sprite build — not meant to be hand-formatted)
 public/offline-packages.json

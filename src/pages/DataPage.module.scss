@@ -1,0 +1,95 @@
+// Right now: what stands on its scene beside the shared parts.
+.zone {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  color: var(--happy-100);
+  font-size: 0.875rem;
+  > svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.875rem;
+    border-radius: 9999px;
+    background: var(--happy-50);
+    color: var(--happy-900);
+    font-weight: 600;
+    svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+}
+.legend {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 1.5rem 0.5rem;
+  @container (min-width: 58rem) {
+    grid-area: 1 / 2;
+    align-self: end;
+    justify-self: end;
+    padding: 0 clamp(1.75rem, 4cqw, 3.5rem) 0.5rem 0;
+  }
+}
+.key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--happy-100);
+  font-variant-numeric: tabular-nums;
+  > :nth-child(2) {
+    width: 6rem;
+    height: 0.25rem;
+    border-radius: 9999px;
+  }
+}
+// The day and its weather, beside the strip; on a phone above it.
+.strip {
+  flex-wrap: wrap;
+  @container (min-width: 46rem) {
+    flex-wrap: nowrap;
+  }
+}
+.date {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: baseline;
+  gap: 0.625rem;
+  order: -1;
+  margin: 0;
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  span {
+    font-size: 0.875rem;
+    color: var(--happy-100);
+    white-space: nowrap;
+  }
+  @container (min-width: 46rem) {
+    flex: 0 0 8.5rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    order: 0;
+    height: 3rem;
+    strong {
+      font-size: 1.125rem;
+    }
+  }
+}

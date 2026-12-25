@@ -43,6 +43,8 @@ export interface AtlasPlace extends Omit<AtlasPlaceSummary, 'species'> {
   frame: [number, number];
   /** outline rings, [lon, lat] points */
   land: [number, number][][];
+  /** A continent's `land` by place, in its order: [place id, ring count]. */
+  parts?: [string | null, number][];
   species: Record<string, AtlasCurve>;
 }
 

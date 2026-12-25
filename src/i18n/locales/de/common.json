@@ -179,21 +179,14 @@
   },
   "close": "Schliessen",
   "data": {
-    "subtitle": "Erkunde die Daten hinter den Sammelempfehlungen.",
+    "loadFailed": "Die Daten konnten nicht geladen werden. Versuche es gleich noch einmal.",
     "europe": "Europa",
     "unitedStates": "Vereinigte Staaten",
     "oceania": "Ozeanien",
-    "selectedZone": "Ausgewählt: {{zone}}. Erneut klicken, um alle anzuzeigen",
-    "clickZone": "Alle Zonen in {{region}} werden angezeigt. Klicke auf eine, um zu filtern",
     "timeRange": "Zeitraum",
-    "noData": "Keine Daten für die ausgewählte Zone",
-    "score": "Punktzahl",
-    "tempMax": "Max",
-    "tempAvg": "Ø",
-    "tempMin": "Min",
     "regions": {
       "NE": "Nordeuropa",
-      "SE": "Südeuropa",
+      "SE": "Mittel- und Südeuropa",
       "USW": "USA West",
       "USE": "USA Ost",
       "ANZ": "Australien und Neuseeland"
@@ -230,18 +223,8 @@
       "western_australia": "Westaustralien",
       "north_queensland": "Nord-Queensland",
       "south_island": "Südinsel",
-      "north_island": "Nordinsel"
-    },
-    "charts": {
-      "rainfall": "Niederschlag (mm)",
-      "temperature": "Temperatur (°C)",
-      "humidity": "Luftfeuchtigkeit (%)",
-      "topSpecies": "Top-Arten — Aktuelle Punkte",
-      "speciesScore": "Punktzahl im Zeitverlauf",
-      "scoreTempScatter": "Punktzahl vs. Temperatur",
-      "windPressure": "Wind & Luftdruck",
-      "wind": "Wind (m/s)",
-      "pressure": "Luftdruck (hPa)"
+      "north_island": "Nordinsel",
+      "mid_south": "Mittlerer Süden"
     },
     "narrative": {
       "freezing": "{{location}}: Temperaturen nahe dem Gefrierpunkt. Die meisten Arten ruhen. Ein Temperaturanstieg würde das schnell ändern.",
@@ -257,10 +240,6 @@
       "rainGood": "Im Schnitt {{totalRain}} mm Regen ({{rainDesc}}) an {{rainyDaysStr}} in {{daysLabel}}.",
       "rainBare": "Kaum Regen in {{daysLabel}}, im Schnitt nur {{totalRain}} mm.",
       "tempContext": "Durchschnittstemperatur {{temp}}°C ({{tempDesc}}{{trendSuffix}}){{tempRange}}{{humidSuffix}}.",
-      "scorePeakNow": "Die Scores sind auf dem höchsten Stand in {{daysLabel}}{{climbSuffix}}.",
-      "scorePeakFalling": "Der Höhepunkt war {{peakStr}}, die Scores fallen jetzt. Bald losziehen oder auf den nächsten Regenzyklus warten.",
-      "scorePeakPast": "Über alle Arten gemittelt waren die Scores {{peakStr}} am höchsten.",
-      "scoreMomentumUp": "Die Scores steigen. Die Bedingungen entwickeln sich möglicherweise in ein besseres Fenster.",
       "windStrong": "Starker Wind (Ø {{wind}} m/s{{windRange}}).",
       "windModerate": "Mässiger Wind (Ø {{wind}} m/s{{windRange}}).",
       "forecastRain": "Für {{nextDays}} sind im Schnitt {{rain}} mm Regen vorhergesagt.",
@@ -274,7 +253,6 @@
       "catSuffixLeadingWay": ", mit {{catLabel}} an der Spitze",
       "trendSuffix": ", zuletzt {{trend}}",
       "humidSuffix": ", durchschnittliche Luftfeuchtigkeit {{humidity}}%",
-      "climbSuffix": " und weiter steigend",
       "tempWarm": "warm",
       "tempMild": "mild",
       "tempCool": "kühl",
@@ -298,11 +276,6 @@
       "catPlant": "Pflanzen",
       "catFlower": "Blumen",
       "catNut": "Nüssen",
-      "chipRain": "Gesamtniederschlag",
-      "chipLastRain": "Letzter Regen ≥ 8 mm",
-      "chipTemp": "Ø Temperatur",
-      "chipHumidity": "Luftfeuchtigkeit",
-      "chipForecast": "Regenprognose",
       "today": "heute",
       "nextDays_one": "morgen",
       "nextDays_other": "die nächsten {{count}} Tage",
@@ -316,7 +289,6 @@
       "hotspotFlush": "Dort folgen auf Regen trockenere Tage, ideal für einen Fruchtkörperschub.",
       "peakSuffix": " (bis zu {{peak}} mm)",
       "whereAround": "rund um {{places}}",
-      "chipWettest": "Nassestes Gebiet",
       "whereC": "im Zentrum",
       "whereN": "im Norden",
       "whereNE": "im Nordosten",
@@ -329,9 +301,6 @@
       "rainPatchyDry": "Der Regen war ungleich verteilt in {{daysLabel}}: Mindestens die Hälfte des Gebiets blieb trocken, {{where}} fielen dagegen etwa {{amount}} mm{{peakSuffix}}, am stärksten {{when}}."
     },
     "scorecard": {
-      "title": "Wie gut die Vorhersage war",
-      "intro": "Die aktuelle Vorhersage, geprüft an Pilzfunden, die vom {{since}} bis zum {{until}} gemeldet wurden. Jeder Balken zeigt, wie oft sie die Fundstelle besser bewertete als eine andere Stelle, an der an diesem Tag Pilze gefunden wurden.",
-      "all": "Alle Pilze",
       "finds_one": "{{finds}} Fund",
       "finds_other": "{{finds}} Funde",
       "howTitle": "So prüfen wir",
@@ -343,14 +312,11 @@
         "unseen": "Bei den {{finds}} Funden ab dem {{since}}, nach den letzten Funden, aus denen die Vorhersage gelernt hat, bewertete sie die Fundstelle {{times}} von 10 Mal besser.",
         "everything": "Jeder Pilz mit mindestens 30 Funden steht hier, ob gut oder schlecht. Im Saisonatlas zeigt jedes Land und jeder US-Bundesstaat mit mindestens 100 Funden seinen eigenen Wert. Pflanzen sind nicht dabei."
       },
-      "seasonTitle": "Die Saison",
       "seasonIntro": "Die aktuelle Vorhersage vom {{since}} bis zum {{until}}, an {{spots}} Stellen, an denen Menschen Pilze gefunden haben. Jeder Balken zeigt, wie oft sie an derselben Stelle einen Tag in der Saison des Pilzes besser bewertete als einen Tag ausserhalb."
     },
     "tabs": {
       "label": "Datenberichte",
-      "conditions": "Bedingungen",
-      "seasons": "Saisonatlas",
-      "lifetime": "Seit deiner Geburt"
+      "seasons": "Saisonatlas"
     },
     "atlas": {
       "subtitle": "Wie die Saison jedes Pilzes verläuft, Ort für Ort.",
@@ -368,7 +334,6 @@
       "windows": "Mehr als eine Saison: {{first}} und {{last}}.",
       "allYear": "Das ganze Jahr über zu finden.",
       "now": "Gerade ist Saison.",
-      "next": "Gerade keine Saison; die nächste beginnt im {{month}}.",
       "starting": "Die Saison beginnt gerade.",
       "ending": "Die Saison geht zu Ende.",
       "note": "Die Farbe zeigt wann, nicht wie viel: Jede Gegend erreicht ihren Höhepunkt in ihrem besten Monat, auch wo {{species}} selten ist.",
@@ -376,9 +341,6 @@
       "play": "Abspielen",
       "pause": "Pause",
       "day": "Tag des Jahres",
-      "legendLow": "Wenig Aktivität",
-      "legendHigh": "Lokaler Höhepunkt",
-      "curveLabel": "Monat für Monat",
       "mapLabel": "Saisonkarte: {{species}}, {{place}}, {{date}}",
       "forecast": "Heutige Vorhersage ansehen",
       "unavailable": "Der Saisonatlas ist gerade nicht verfügbar. Versuche es später erneut.",

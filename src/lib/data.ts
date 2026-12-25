@@ -61,7 +61,6 @@ export interface ZoneSpread {
 export interface ForagingRegion {
   label: string;
   zones: string[];
-  zones_geo: GeoJSON.FeatureCollection;
   /** One row per zone per day, plus ALL_ZONE rows. */
   data: ForagingRow[];
   /** zone (or ALL_ZONE) → window length in days → spread. */

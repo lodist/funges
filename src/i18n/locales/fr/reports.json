@@ -1,0 +1,181 @@
+{
+  "tabs": {
+    "conditions": "En ce moment",
+    "seasons": "Atlas des saisons",
+    "year": "Année des champignons",
+    "test": "Test de la prévision",
+    "lifetime": "Depuis votre naissance"
+  },
+  "more": {
+    "label": "Autres rapports de données",
+    "conditions": {
+      "title": "En ce moment",
+      "text": "La pluie et la chaleur des dernières semaines, région par région, et ce qui pousse ensuite."
+    },
+    "seasons": {
+      "title": "Atlas des saisons",
+      "text": "Regardez la saison d'un champignon traverser la carte, de janvier à décembre."
+    },
+    "year": {
+      "title": "Année des champignons",
+      "text": "Tous les champignons d'un pays en une image : ce qui vient, quand, et la suite."
+    },
+    "test": {
+      "title": "Test de la prévision",
+      "text": "Ce que la prévision a donné sur des champignons vraiment trouvés."
+    },
+    "lifetime": {
+      "title": "Depuis votre naissance",
+      "text": "Comment le printemps a bougé là où vous avez grandi."
+    }
+  },
+  "now": {
+    "region": "Région",
+    "reading": "Ce que montrent les contours",
+    "map": "Carte météo : {{place}}",
+    "pickZone": "Touchez une zone de la carte pour la voir de plus près.",
+    "clearZone": "{{place}} : revenir à toute la région",
+    "noData": "Pas de données pour cette zone.",
+    "today": "Aujourd'hui",
+    "forecast": "Prévision",
+    "day": "Jour affiché",
+    "verdict": {
+      "freezing": "Trop froid pour la plupart",
+      "tooWarm": "Trop chaud pour les champignons",
+      "flush": "Il a plu. Allez voir",
+      "aligned": "Un bon temps pour la cueillette",
+      "rainScarce": "En attente de pluie",
+      "tooCool": "Humide, mais trop frais",
+      "tooHot": "Humide, mais trop chaud",
+      "dryAir": "De la pluie, mais l'air est sec",
+      "good": "De bons jours pour sortir",
+      "slow": "Une période creuse"
+    },
+    "soaked": {
+      "label": "Depuis la dernière bonne pluie",
+      "days_one": "jour",
+      "days_other": "jours",
+      "today": "Aujourd'hui",
+      "none": "Aucune bonne pluie enregistrée",
+      "window": "les champignons suivent",
+      "rain": "pluie",
+      "weeks_one": "{{count}} semaine",
+      "weeks_other": "{{count}} semaines",
+      "early": "Les champignons suivent souvent une bonne pluie de {{from}} à {{to}} jours : laissez-leur encore un peu de temps.",
+      "flush": "Les champignons suivent souvent une bonne pluie de {{from}} à {{to}} jours : c'est à peu près maintenant.",
+      "late": "Les champignons suivent souvent une bonne pluie de {{from}} à {{to}} jours : les prochains attendent une nouvelle pluie.",
+      "cold": "Les champignons suivent souvent une bonne pluie de {{from}} à {{to}} jours, mais il fait trop froid pour la plupart en ce moment.",
+      "hot": "Les champignons suivent souvent une bonne pluie de {{from}} à {{to}} jours, mais il fait trop chaud pour la plupart en ce moment.",
+      "measure": "Une bonne pluie : {{mm}} mm ou plus en un jour, sur au moins un dixième de la zone ({{place}})."
+    },
+    "top": {
+      "title": "Que chercher",
+      "text": "{{place}} : les meilleures notes du jour, sur 10, et leur tendance pour les prochains jours.",
+      "map": "{{species}} sur la carte",
+      "rising": "en hausse",
+      "falling": "en baisse",
+      "steady": "stable"
+    },
+    "windows": {
+      "7": "7 j",
+      "14": "14 j",
+      "30": "30 j",
+      "90": "90 j",
+      "365": "1 an"
+    },
+    "lanes": {
+      "title_one": "Le dernier jour",
+      "title_other": "Les {{count}} derniers jours",
+      "titleYear": "La dernière année",
+      "rain": "Pluie",
+      "temperature": "Température",
+      "humidity": "Humidité",
+      "wind": "Vent",
+      "pressure": "Pression de l'air",
+      "date": "Date",
+      "table": "Afficher en tableau"
+    }
+  },
+  "season": {
+    "whole": "Retour : {{place}}",
+    "front": "À l'intérieur de la ligne : en saison",
+    "countdown": {
+      "nowLabel": "{{species}} : en saison",
+      "nextLabel": "{{species}} : hors saison",
+      "left_one": "jour restant",
+      "left_other": "jours restants",
+      "toGo_one": "jour à attendre",
+      "toGo_other": "jours à attendre",
+      "allYear": "Toute l'année",
+      "season": "saison",
+      "ends": "{{place}} : une année ordinaire, la saison principale se termine vers le {{date}}. La météo peut la décaler de plusieurs semaines.",
+      "starts": "{{place}} : une année ordinaire, la saison principale commence vers le {{date}}. La météo peut la décaler de plusieurs semaines.",
+      "allYearText": "{{place}} : aucun mois n'est beaucoup plus calme que les autres."
+    },
+    "places": {
+      "title": "Comment elle se déplace",
+      "text": "La saison principale lieu par lieu, la plus précoce d'abord. Seuls les lieux avec assez de trouvailles à eux figurent ici.",
+      "all_one": "Voir les {{count}} lieux",
+      "all_other": "Voir les {{count}} lieux",
+      "fewer": "Voir moins"
+    },
+    "behind": "Derrière la carte"
+  },
+  "year": {
+    "title": "L'année des champignons : {{place}}",
+    "seoTitle": "L'année des champignons : {{place}}, ce qui est en saison et quand",
+    "seoDescription": "La saison de chaque champignon en une image, de janvier à décembre : ce qui est en saison, ce qui vient ensuite et le mois le plus riche.",
+    "chart": "Les saisons de l'année, champignon par champignon",
+    "strip": "Champignons en saison, jour après jour",
+    "nextUp": "Le prochain : {{species}}",
+    "now": {
+      "title": "En saison maintenant",
+      "text": "{{place}} : ce qui est dans sa saison principale aujourd'hui, en commençant par ce qui finit le plus tôt.",
+      "none": "{{place}} : rien n'est dans sa saison principale aujourd'hui.",
+      "left_one": "encore {{count}} jour environ",
+      "left_other": "encore {{count}} jours environ",
+      "allYear": "toute l'année"
+    },
+    "note": "Chaque colline est l'année d'un champignon : sa hauteur montre quand on le trouve le plus souvent, pas combien il y en a.",
+    "inSeason": "en saison le {{date}}",
+    "lead": "Le mois le plus riche : {{month}}, avec {{most}} champignons sur {{total}} dans leur saison principale.",
+    "next": {
+      "title": "Bientôt",
+      "text": "{{place}} : les prochains champignons à commencer leur saison principale.",
+      "in_one": "dans {{count}} jour environ",
+      "in_other": "dans {{count}} jours environ"
+    },
+    "seoTitleAll": "L'année des champignons : ce qui est en saison et quand"
+  },
+  "test": {
+    "title": "Juste {{share}} fois sur 100",
+    "seoTitle": "Test de la prévision : combien de fois fung.es choisit le bon endroit",
+    "seoDescription": "La prévision des champignons, testée sur des trouvailles signalées : combien de fois elle a choisi le bon endroit et les bons jours, champignon par champignon et lieu par lieu.",
+    "choose": "Ce qui est testé",
+    "pick": "Lieu ou champignon",
+    "everything": "Toutes les trouvailles",
+    "mushrooms": "Champignons",
+    "place": "Où aller",
+    "season": "Quand y aller",
+    "placeLead": "Nous avons comparé l'endroit de chaque trouvaille à un autre où des gens sont passés ce jour-là sans trouver cette espèce. La prévision a mieux noté le bon endroit {{share}} fois sur 100.",
+    "seasonLead": "Nous avons comparé deux jours au même endroit, l'un dans la saison d'un champignon, l'autre hors saison. La prévision a mieux noté le jour de saison {{share}} fois sur 100.",
+    "dots": "{{share}} points allumés sur 100 ; un pile ou face en allumerait 50",
+    "coin": "un pile ou face s'arrête ici",
+    "finds": "Testée sur",
+    "findsUnit": "trouvailles de champignons",
+    "findsText": "Signalées à GBIF, la base de données mondiale de la biodiversité, du {{since}} au {{until}}.",
+    "species": {
+      "title": "Champignon par champignon",
+      "text": "Le trait au milieu, c'est un pile ou face. Tous les champignons avec assez de trouvailles figurent ici, bons résultats ou non. Appuyez sur une ligne pour la voir dans les points en haut.",
+      "all_one": "Voir les {{count}} champignons",
+      "all_other": "Voir les {{count}} champignons"
+    },
+    "places": {
+      "title": "Lieu par lieu",
+      "text": "Combien de fois elle a choisi le bon endroit dans chaque pays ou État américain avec au moins 100 trouvailles. Appuyez sur une ligne pour la voir dans les points en haut.",
+      "all_one": "Voir les {{count}} lieux",
+      "all_other": "Voir les {{count}} lieux"
+    },
+    "fewer": "Voir moins"
+  }
+}
