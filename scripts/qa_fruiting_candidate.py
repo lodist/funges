@@ -77,7 +77,7 @@ def fitted_part(raw, lats, lons, dates, spec, model, region, stored) -> np.ndarr
     return fp._monthly_map(eta, dates, model["map"])
 
 
-def _patched_weather_part(df, model):
+def _patched_weather_part(df, model, inputs=None):   # `inputs` are production's features, not the file's
     return fitted_part(fp.fruiting_raw_features(df), df["Latitude"], df["Longitude"], df["Date"],
                        model["spec"], model, model["region"], stored=model["stored"])
 
