@@ -115,6 +115,16 @@
     "label": "Previsión",
     "today": "Hoy"
   },
+  "view": {
+    "label": "Vista del mapa",
+    "forecast": "Previsión",
+    "habitat": "Hábitat"
+  },
+  "habitat": {
+    "low": "Menos apto",
+    "high": "Más apto",
+    "note": "El relieve muestra lo apto que es el terreno, no la altitud. También puede crecer donde el mapa es plano."
+  },
   "offline": {
     "title": "Sin conexión",
     "noPackageMessage": "Ningún paquete descargado cubre esta zona. Vuelve a conectarte o regresa a una zona guardada.",

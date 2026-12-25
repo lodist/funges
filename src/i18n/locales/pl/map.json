@@ -117,6 +117,16 @@
     "label": "Prognoza",
     "today": "Dziś"
   },
+  "view": {
+    "label": "Widok mapy",
+    "forecast": "Prognoza",
+    "habitat": "Siedlisko"
+  },
+  "habitat": {
+    "low": "Mniej odpowiednie",
+    "high": "Bardziej odpowiednie",
+    "note": "Wysokość pokazuje, jak dobre są warunki, a nie wysokość nad poziomem morza. Gatunek może rosnąć także tam, gdzie mapa jest płaska."
+  },
   "offline": {
     "title": "Jesteś offline",
     "noPackageMessage": "Żaden pobrany pakiet mapy nie obejmuje tego obszaru. Połącz się z internetem albo wróć do zapisanego obszaru.",

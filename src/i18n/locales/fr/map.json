@@ -115,6 +115,16 @@
     "label": "Prévision",
     "today": "Aujourd'hui"
   },
+  "view": {
+    "label": "Vue de la carte",
+    "forecast": "Prévision",
+    "habitat": "Habitat"
+  },
+  "habitat": {
+    "low": "Moins adapté",
+    "high": "Plus adapté",
+    "note": "Le relief montre si le terrain lui convient, pas l'altitude. L'espèce peut aussi pousser là où la carte est plate."
+  },
   "offline": {
     "title": "Hors connexion",
     "noPackageMessage": "Aucun forfait téléchargé ne couvre cette zone. Reconnectez-vous ou revenez dans une zone enregistrée.",

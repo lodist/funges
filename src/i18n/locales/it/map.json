@@ -115,6 +115,16 @@
     "label": "Previsione",
     "today": "Oggi"
   },
+  "view": {
+    "label": "Vista della mappa",
+    "forecast": "Previsione",
+    "habitat": "Habitat"
+  },
+  "habitat": {
+    "low": "Meno adatto",
+    "high": "Più adatto",
+    "note": "Il rilievo mostra quanto il terreno è adatto, non l'altitudine. La specie può crescere anche dove la mappa è piatta."
+  },
   "offline": {
     "title": "Nessuna connessione",
     "noPackageMessage": "Nessun pacchetto scaricato copre quest'area. Riconnettiti o torna in un'area salvata.",

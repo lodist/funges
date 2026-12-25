@@ -115,6 +115,16 @@
     "label": "Vorhersage",
     "today": "Heute"
   },
+  "view": {
+    "label": "Kartenansicht",
+    "forecast": "Vorhersage",
+    "habitat": "Lebensraum"
+  },
+  "habitat": {
+    "low": "Weniger geeignet",
+    "high": "Besser geeignet",
+    "note": "Die Höhe zeigt, wie gut sich das Gebiet eignet, nicht die Meereshöhe. Die Art kann auch dort wachsen, wo die Karte flach ist."
+  },
   "offline": {
     "title": "Keine Verbindung",
     "noPackageMessage": "Kein heruntergeladenes Kartenpaket deckt dieses Gebiet ab. Stelle eine Verbindung her oder kehre zu einem gespeicherten Gebiet zurück.",

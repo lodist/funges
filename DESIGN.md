@@ -233,6 +233,10 @@ Use `categoryVar()` wherever CSS resolves, and `categoryColor()` only for APIs t
 
 The Data page's season atlas paints _when_ a mushroom fruits, not a score, so it must never be read as one. It adds no hue: it is the brand scale itself, `--happy-900` (the band's deep green, nothing fruiting) up to `--happy-50` (mint, the local peak), the same in both themes, so the season lights up out of the app's own dark green. Light-to-dark, a hue-170 teal and beetroot (whose dark end sits next to the score ramp's burgundy `#800020`) were tried and dropped. The canvas and the baked map frames need literal colours, so the steps live as `ATLAS_RAMP` (`src/lib/season-atlas.ts`) and `RAMP` (`scripts/build_season_atlas_site.py`); a test keeps them equal. The atlas map takes its few tones from these steps, and the baked month frames are drawn in all of them; it appears nowhere else.
 
+### Habitat relief
+
+The map's Habitat view paints _where_ a species can grow, as a relief of fine needles whose height and colour both carry the same value. On the light themes it is the score ramp, let down to cream at the foot and to near-black at the tips so the relief has light and shade. On the dark themes the ramp's burgundy sinks into the ground, so the needles run from ink through ember to gold: the one place gold appears. The colours are baked into the tiles; `HABITAT_RAMP` (`src/lib/habitat.ts`) repeats them for the legend and changes only together with the tiles. They appear nowhere else.
+
 ### Status
 
 - **Success** and **Info** (`--status-success`, `--status-info`) both resolve to `--primary-text`. They are not their own hues. The `#4cba73` and `#3b82f6` they used to hold were a fifth green family and a blue measuring 3.61:1 as text.

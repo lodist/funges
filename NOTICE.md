@@ -111,6 +111,21 @@ browser.
 
 The attribution is carried in the `hillshade` source of every MapLibre style.
 
+## Habitat tiles
+
+The Habitat view is a relief pre-rendered from the Funges model's own place
+scores (range, host trees, soil, altitude, land cover) and served from the app's
+own tile host. Beyond the sources above it is drawn from:
+
+- **ESA WorldCover 10 m 2021 v200**, CC BY 4.0:
+  <https://doi.org/10.5281/zenodo.7254221>. © ESA WorldCover project 2021.
+  Contains modified Copernicus Sentinel data (2021) processed by the ESA
+  WorldCover consortium.
+- **European Tree Genus Map 2020**, credited on the app's Instructions page.
+
+The attribution is carried in the source of every habitat layer
+(`HABITAT_ATTRIBUTION` in `src/lib/habitat.ts`).
+
 ## Beech avenue photographs
 
 The four seasons on "Since you were born" and on Terra's front page
