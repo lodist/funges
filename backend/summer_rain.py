@@ -50,7 +50,7 @@ def factor(df: pd.DataFrame, params: dict):
     grid = params.get("summer_rain")
     if grid is None:
         return 1.0
-    dates = pd.to_datetime(df["Date"])
+    dates = pd.to_datetime(df["Date"], cache=False)
     summer = (dates.dt.year - (dates.dt.month < 9)).to_numpy()
     k = np.clip(np.searchsorted(grid["years"], summer), 0, len(grid["years"]) - 1)
     i, j, inside = cells(grid, df["Latitude"], df["Longitude"])

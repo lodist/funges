@@ -29,6 +29,11 @@ import time
 import threading
 import tempfile
 
+# Read as the libraries load. numpy and scipy each bring an OpenBLAS that reserves ~32 MB a thread, 1.4 GB
+# on 22 threads for one small matrix product (fruiting_weather_part); Arrow's own allocator keeps what it
+# frees, ~1 GB after the master is read.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("ARROW_DEFAULT_MEMORY_POOL", "system")
 try:  # before pandas/pyarrow: pyarrow 17 bundles an old msvcp140.dll that crashes LightGBM 4.7
     import lightgbm as lgb
 except ImportError:  # no GBM then: the linear fits and hand-set settings still score
@@ -50,6 +55,7 @@ import era5_rain
 import forest_air
 import hourly_weather
 import huerta
+import memory_log
 import process_priority
 import r2
 from range_prior import attach_climate, host_prior, load_host_cover, load_range_priors, range_prior_for_species
@@ -503,10 +509,15 @@ def _table_with_schema(table, schema):
 ROW_GROUP_ROWS = 1_000_000
 
 
-def _resolve_output_schema(source_path, tail):
-    """Columns from the tail, types unified with the source: a tail-only schema
-    truncates history when a column happens to infer as int64 (1.7 -> 1)."""
+def _resolve_output_schema(source_path, tail, rain=None):
+    """Columns from the tail, in the source's order, types unified with the source: a tail-only
+    schema truncates history when a column happens to infer as int64 (1.7 -> 1). The columns of
+    `rain` (_measured_rain) take their type from its rows and the tail's together."""
     tail_schema = pa.Schema.from_pandas(tail, preserve_index=False)
+    if rain is not None:
+        both = pd.concat([rain[MEASURED_COLUMNS], tail[MEASURED_COLUMNS]], ignore_index=True)
+        for field in pa.Schema.from_pandas(both, preserve_index=False):
+            tail_schema = tail_schema.set(tail_schema.get_field_index(field.name), field)
     if source_path is None:
         return tail_schema
     source_file = pq.ParquetFile(source_path)
@@ -527,12 +538,31 @@ def _resolve_output_schema(source_path, tail):
             promote_options="permissive",
         )
         fields.append(unified.field(0))
-    return pa.schema(fields)
+    order = {name: i for i, name in enumerate(source_schema.names)}
+    return pa.schema(sorted(fields, key=lambda field: order.get(field.name, len(order))))
+
+
+def _measured_rain(source_path, measured, before):
+    """The frozen rows from the first day of `measured` (ERA5's rain) up to `before`, in the order they lie in
+    the file, with its rain in them; then the rows for the days the file lacks. Returns those two frames."""
+    stored = _read_recent_parquet(source_path, pd.to_datetime(measured["Date"]).min(), before=before,
+                                  columns=MEASURED_ROW)
+    rain = apply_measured_weather(stored.reindex(columns=MEASURED_ROW), measured)
+    return rain.iloc[:len(stored)], rain.iloc[len(stored):]
 
 
 def _write_streaming_parquet(source_path, output_path, updated_tail, split_date,
-                             cutoff_date):
-    """Write frozen history batchwise, then append the rebuilt mutable tail."""
+                             cutoff_date, measured=None):
+    """Write frozen history batchwise, `measured` rain (ERA5's) over the days it covers, then
+    append the rebuilt mutable tail."""
+    rain = None
+    if measured is not None and len(measured):
+        try:
+            rain, added = _measured_rain(source_path, measured, split_date)
+            if len(added):
+                updated_tail = pd.concat([updated_tail, added], ignore_index=True)
+        except Exception as error:  # the stored rain stays, as it did before ERA5
+            print(f"[warn] ERA5 rain not merged, stored rain kept: {error}", flush=True)
     keys = pd.MultiIndex.from_frame(updated_tail[["Location_Id", "Date"]])
     if keys.is_unique and keys.is_monotonic_increasing:
         # Sorted already, as _merge_and_score leaves it: sorting and renumbering were two
@@ -542,7 +572,22 @@ def _write_streaming_parquet(source_path, output_path, updated_tail, split_date,
     else:
         tail = updated_tail.sort_values(["Location_Id", "Date"]).reset_index(drop=True)
     del keys
-    schema = _resolve_output_schema(source_path, tail)
+    schema = _resolve_output_schema(source_path, tail, rain)
+    rain_used, rain_from = 0, None if rain is None else rain["Date"].min() - pd.Timedelta(nanoseconds=1)
+
+    def with_measured_rain(table):
+        """The next rows of `rain` over the rows of `table` from its first day on: the same rows, in the same order."""
+        nonlocal rain_used
+        if rain is None or not len(rain):
+            return table
+        covered = _arrow_date_mask(table, after=rain_from).combine_chunks()
+        row = rain_used + np.cumsum(covered.to_numpy(zero_copy_only=False)) - 1   # of `rain`, where covered
+        rain_used = row[-1] + 1
+        for column in MEASURED_COLUMNS:
+            at = schema.get_field_index(column)
+            values = pa.array(rain[column].iloc[np.maximum(row, 0)], type=schema.field(at).type, from_pandas=True)
+            table = table.set_column(at, schema.field(at), pc.if_else(covered, values, table[column]))
+        return table
 
     with pq.ParquetWriter(output_path, schema, compression="snappy") as writer:
         if source_path is not None:
@@ -566,11 +611,12 @@ def _write_streaming_parquet(source_path, output_path, updated_tail, split_date,
                     table = table.filter(_arrow_date_mask(
                         table, after=cutoff_date, before=split_date))
                     if len(table):
-                        pending.append(_table_with_schema(table, schema))
+                        pending.append(with_measured_rain(_table_with_schema(table, schema)))
                         pending_rows += len(table)
                         if pending_rows >= ROW_GROUP_ROWS:
                             flush_frozen()
             flush_frozen()
+            assert rain is None or rain_used == len(rain), "the measured rain and the frozen rows do not line up"
 
         # Sliced: one Arrow copy of the whole tail is a multi-GB allocation.
         for start in range(0, len(tail), ROW_GROUP_ROWS):
@@ -656,53 +702,46 @@ def compute_lag_features(df, columns, days, target=None):
     return out
 
 
-def compute_lag_features_by_coord(df, columns, days, coord_lat="_coord_lat", coord_lon="_coord_lon",
-                                  target=None):
-    """Same lag columns as compute_lag_features, but computed ONCE per (coord, Date)
-    and broadcast to every base point of that coord — not once per base point.
+class LagTable:
+    """Every value the lag columns of a run can take, once: an array [column, unit, day] from `first_day` on, NaN
+    where a day is missing. attach() writes out the columns compute_lag_features adds, for the rows being scored;
+    for all of a region's rows at once those 252 columns were 1.4 GB, held twice, and the array is ~30 MB.
 
-    Valid because the lag columns are weather fields, which _fetch_all attaches per
-    fetched coord, so they are identical across a coord's base points. The per-coord
-    representative therefore equals each base point's own value, making the result
-    bit-identical to the per-base computation while doing ~base/coord times less work.
+    `frames` hold Location_Id, Date and `columns`. Weather is attached per fetched coord (_fetch_all), so the
+    places that share one have the same, and with `place_coord` (Location_Id -> _coord_lat, _coord_lon) covering
+    every place the unit is the coord. Its value on a day is its last place's by Location_Id. Without it, or with
+    a place it does not know (one the base no longer lists), each place is a unit of its own."""
 
-    Every row must carry a non-null coord key; callers fall back to compute_lag_features
-    when that does not hold. `target` behaves as in compute_lag_features.
-    """
-    key = df[coord_lat].astype(str) + "_" + df[coord_lon].astype(str)
-    coord_series = df.assign(_coord_key=key)[["_coord_key", "Date"] + columns]
-    coord_series = (coord_series.drop_duplicates(["_coord_key", "Date"], keep="last")
-                                .rename(columns={"_coord_key": "Location_Id"}))
-    # Lagged only on the dates the target has (the forecast days): the other days of the
-    # 42-day window are looked up, never broadcast. Same values for ~1/7 of the rows.
-    coord_target = None if target is None else coord_series[coord_series["Date"].isin(target["Date"].unique())]
-    coord_lagged = compute_lag_features(coord_series, columns, days, target=coord_target)
+    def __init__(self, frames, columns, days, first_day, place_coord=None):
+        self.columns, self.days, self.first_day = columns, days, first_day
+        places = pd.Index(pd.unique(pd.concat([f["Location_Id"] for f in frames], ignore_index=True))).sort_values()
+        unit = np.arange(len(places))
+        if place_coord is not None:
+            coord = place_coord.reindex(places).groupby(["_coord_lat", "_coord_lon"]).ngroup().to_numpy()
+            unit = coord if (coord >= 0).all() else unit
+        self.unit = pd.Series(unit, index=places)
+        n_days = max((f["Date"].max() - first_day).days for f in frames if len(f)) + 1
+        table = np.full((len(columns), (unit.max() + 1) * n_days), np.nan)
+        taken_from = np.full(table.shape[1], -1)       # the place each unit's day is from, as a position in `places`
+        for frame in frames:
+            place = places.get_indexer(frame["Location_Id"])
+            cell = unit[place] * n_days + (frame["Date"] - first_day).dt.days.to_numpy()
+            np.maximum.at(taken_from, cell, place)
+            last = taken_from[cell] == place
+            for values, column in zip(table, columns):
+                if column in frame:
+                    values[cell[last]] = frame[column].to_numpy(float)[last]
+        self.table = table.reshape(len(columns), -1, n_days)
 
-    lag_cols = [f"{c}_{d}days_ago" for c in columns for d in range(1, days + 1)]
-    coord_lagged = coord_lagged.rename(columns={"Location_Id": "_coord_key"})[["_coord_key", "Date"] + lag_cols]
-
-    if target is None:
-        dst, dst_key = df, key
-    else:
-        dst = target
-        dst_key = target[coord_lat].astype(str) + "_" + target[coord_lon].astype(str)
-    # The left merge it replaces, by position: a merge then a drop copied the whole wide
-    # frame twice (tests/test_lag_features_equal.py holds it to the merge's result).
-    where = pd.MultiIndex.from_frame(coord_lagged[["_coord_key", "Date"]]).get_indexer(
-        pd.MultiIndex.from_arrays([dst_key.to_numpy(), dst["Date"].to_numpy()]))
-    source = coord_lagged[lag_cols]
-    if all(dtype == np.float64 for dtype in source.dtypes):
-        # Straight into one block (the weather lags are all floats): a dict of columns was
-        # consolidated into one, and concat copied it again.
-        block = source.to_numpy()[where]
-        block[where < 0] = np.nan
-        lagged = pd.DataFrame(block, columns=lag_cols, copy=False)
-    else:
-        lagged = pd.DataFrame({c: pd.api.extensions.take(source[c].to_numpy(), where, allow_fill=True)
-                               for c in lag_cols})
-    out = dst.drop(columns=[coord_lat, coord_lon])
-    out.index = pd.RangeIndex(len(out))
-    return pd.concat([out, lagged], axis=1, copy=False)
+    def attach(self, rows):
+        """`rows` with their lag columns beside them."""
+        day = (rows["Date"] - self.first_day).dt.days.to_numpy()
+        assert day.min() >= self.days, "a row's lags reach past the table's first day"
+        unit = self.unit.reindex(rows["Location_Id"]).to_numpy()
+        lagged = self.table[:, unit, day - np.arange(1, self.days + 1)[:, None]].reshape(-1, len(rows))
+        lagged = pd.DataFrame(lagged.T, index=rows.index, copy=False,
+                              columns=[f"{c}_{d}days_ago" for c in self.columns for d in range(1, self.days + 1)])
+        return pd.concat([rows, lagged], axis=1, copy=False)
 
 
 def altitude_score(x, optimal_alt=1150, alt_sigma=600):
@@ -1108,7 +1147,7 @@ def fruiting_relative(design, grid, lats, lons, dates):
     find's stratum the normal is the same on every day, so it cancels."""
     out = design.copy()
     lats, lons = np.asarray(lats, float), np.asarray(lons, float)
-    dates = pd.DatetimeIndex(pd.to_datetime(dates))
+    dates = pd.DatetimeIndex(pd.to_datetime(dates, cache=False))
     for name, (normal, back) in FRUITING_RELATIVE.items():
         n = era5_normals.on_days(grid, lats, lons, dates - pd.Timedelta(days=back))[f"norm_{normal}"]
         out[name] = design[name].to_numpy(float) - n
@@ -1127,7 +1166,7 @@ def fruiting_relative(design, grid, lats, lons, dates):
 def fruiting_warmth(grid, lats, lons, dates):
     """The place's ERA5 normal mean temperature for the day less WARMTH_BASE_C; NaN off the grid."""
     return era5_normals.on_days(grid, np.asarray(lats, float), np.asarray(lons, float),
-                                pd.DatetimeIndex(pd.to_datetime(dates)))["norm_tmean"] - WARMTH_BASE_C
+                                pd.DatetimeIndex(pd.to_datetime(dates, cache=False)))["norm_tmean"] - WARMTH_BASE_C
 
 
 def fruiting_design(raw, warmth=None, names=FRUITING_FEATURES):
@@ -1147,14 +1186,10 @@ def fruiting_design(raw, warmth=None, names=FRUITING_FEATURES):
     return out[names]
 
 
-def fruiting_weather_part(df, model):
-    """The fitted index, put on the hand-set weather part's own scale. model["map"] holds one
-    map per calendar month, pairing quantiles of the index with the same quantiles of the
-    hand-set part at that time of year; a day blends the two months either side of it. Where
-    the species' season is local, model["scale"] (season_scale) ends every month on one scale,
-    so the season comes from the local season. The fit learned on ERA5, whose humidity
-    reads higher than the stored WeatherAPI values, so model["humidity_from_stored"] = (a, b)
-    puts stored humidity on ERA5's level first. A feature the row lacks counts as average."""
+def fruiting_inputs(df, model):
+    """The fit's columns for each row, the same for every species of a region run. The fit learned
+    on ERA5, whose humidity reads higher than the stored WeatherAPI values, so
+    model["humidity_from_stored"] = (a, b) puts stored humidity on ERA5's level first."""
     warmth = None
     if model.get("normals") is not None:
         warmth = fruiting_warmth(model["normals"], df["Latitude"], df["Longitude"], df["Date"])
@@ -1163,7 +1198,18 @@ def fruiting_weather_part(df, model):
     design[["humidity", "humidity_early"]] = a + b * design[["humidity", "humidity_early"]]
     if model.get("normals") is not None:
         design = fruiting_relative(design, model["normals"], df["Latitude"], df["Longitude"], df["Date"])
-    z = (design.to_numpy(float) - np.asarray(model["means"])) / np.asarray(model["sds"])
+    return design.to_numpy(float)
+
+
+def fruiting_weather_part(df, model, inputs=None):
+    """The fitted index, put on the hand-set weather part's own scale. model["map"] holds one
+    map per calendar month, pairing quantiles of the index with the same quantiles of the
+    hand-set part at that time of year; a day blends the two months either side of it. Where
+    the species' season is local, model["scale"] (season_scale) ends every month on one scale,
+    so the season comes from the local season. A feature the row lacks counts as average.
+    `inputs`: the rows' fruiting_inputs, where they are worked out already."""
+    inputs = fruiting_inputs(df, model) if inputs is None else inputs
+    z = (inputs - np.asarray(model["means"])) / np.asarray(model["sds"])
     eta = np.nan_to_num(z, nan=0.0) @ np.asarray(model["beta"], float)
     return _monthly_map(eta, df["Date"], model["map"], model.get("scale"))
 
@@ -1172,7 +1218,7 @@ def _monthly_map(index, dates, maps, scale=None):
     """The index on the hand-set weather part's scale: one map per calendar month, a day
     blending the two months either side of it. With `scale` every month ends on it, and a
     month only ranks the index against its own quantiles."""
-    months = (pd.to_datetime(dates).dt.dayofyear.to_numpy() - 15.0) / (365.25 / 12)  # 0 = mid-January
+    months = (pd.to_datetime(dates, cache=False).dt.dayofyear.to_numpy() - 15.0) / (365.25 / 12)  # 0 = mid-January
     before = np.floor(months).astype(int)
     weight = months - before
     out = np.empty(len(index))
@@ -1504,7 +1550,7 @@ def calculate_mushroom_score(df, species_params, zone_curves):
     if 'TotalPrecipitation_mm' not in df.columns:
         df['TotalPrecipitation_mm'] = np.nan
     wind_factor = _lagged_wind_factor(df)
-    gbm_features = None
+    gbm_features = fit_inputs = None   # the same for every species of a region run
 
     # What every species reads alike, built once: per species it was ~44 rebuilds of the same
     # 42-day matrices and lag columns, the run's memory churn.
@@ -1558,11 +1604,13 @@ def calculate_mushroom_score(df, species_params, zone_curves):
         # All three weather components take the fitted part, so their weighted
         # geometric mean is that part and the static components weigh as before.
         if params.get("fruiting_gbm"):
-            if gbm_features is None:   # the same for every species of a region run
+            if gbm_features is None:
                 gbm_features = fruiting_gbm_features(df, params["fruiting_gbm"])
             fitted = fruiting_gbm_weather_part(gbm_features, df, params["fruiting_gbm"])
         elif params.get("fruiting"):
-            fitted = fruiting_weather_part(df, params["fruiting"])
+            if fit_inputs is None:
+                fit_inputs = fruiting_inputs(df, params["fruiting"])
+            fitted = fruiting_weather_part(df, params["fruiting"], fit_inputs)
         if params.get("fruiting_gbm") or params.get("fruiting"):
             df[f'{specie}_Weather_Score'] = fitted
             temp_part = humidity_part = weather_part = df[f'{specie}_Weather_Score'].to_numpy(float)
@@ -1666,7 +1714,7 @@ def calculate_mushroom_score(df, species_params, zone_curves):
 SETTINGS_BAND = 5.0                            # US: half-width in degrees of longitude, 105-95 W
 BAND_KM = 75.0                                 # Europe: half-width either side of where the lists meet
 NEIGHBOUR_REGION = {"NE": "SE", "SE": "NE", "USE": "USW", "USW": "USE"}
-BLEND_CHUNK = 100_000                          # rows rescored at a time, to bound the memory
+SCORE_CHUNK = 50_000                           # rows scored at a time: with its lags a row is ~350 columns wide
 
 
 def _nearest_km(points, lat, lon):
@@ -1692,11 +1740,12 @@ def own_settings_weight(region, lat, lon, lists=None):
     return np.clip(0.5 + (_nearest_km(theirs, lat, lon) - _nearest_km(own, lat, lon)) / (2 * BAND_KM), 0, 1)
 
 
-def blend_neighbour_settings(df, species_params, config, neighbour=None):
+def blend_neighbour_settings(df, species_params, config, neighbour=None, lags=None):
     """Rescore the rows leaning to the neighbour region with its model, for every species both
     regions score, and mix the two scores by own_settings_weight. `neighbour` is the neighbour's
-    (species_params, zone_curves); loaded as the region's own are when not given. A region
-    with no neighbour (ANZ) keeps its own scores."""
+    (species_params, zone_curves); loaded as the region's own are when not given. `lags` (LagTable)
+    gives the rows their lag columns where `df` comes without them. A region with no neighbour
+    (ANZ) keeps its own scores."""
     if config.region not in NEIGHBOUR_REGION:
         return df
     other = NEIGHBOUR_REGION[config.region]
@@ -1714,8 +1763,10 @@ def blend_neighbour_settings(df, species_params, config, neighbour=None):
     both = [s for s in species_params if s in theirs]
     inputs = [i for i, c in enumerate(df.columns) if not c.endswith(("_score", "_Score", "_confidence"))]
     cols = [df.columns.get_loc(f"{s}_score") for s in both]
-    for part in np.array_split(rows, -(-len(rows) // BLEND_CHUNK)):
-        scored = calculate_mushroom_score(df.iloc[part, inputs].copy(), {s: theirs[s] for s in both}, their_zone_curves)
+    for part in np.array_split(rows, -(-len(rows) // SCORE_CHUNK)):
+        frame = df.iloc[part, inputs]
+        scored = calculate_mushroom_score(frame.copy() if lags is None else lags.attach(frame),
+                                          {s: theirs[s] for s in both}, their_zone_curves)
         mine = df.iloc[part, cols].to_numpy(float)
         df.iloc[part, cols] = w[part, None] * mine + (1 - w[part, None]) * scored[[f"{s}_score" for s in both]].to_numpy(float)
     print(f"Scores blended with {other}'s on {len(rows)} rows for {len(both)} species")
@@ -1908,6 +1959,7 @@ def run_pipeline(config: RegionConfig):
     faulthandler.enable(log_run_to_file(config.region))   # a hard crash dumps its stack there too
     print(f"Script started at {datetime.now()}")
     process_priority.normal_priority()   # not the scheduled task's low CPU, memory and I/O priority
+    memory_log.log("at the start", programs=True)
     _root = Path(__file__).resolve().parent.parent
     load_dotenv(_root / ".env")
     load_dotenv(_root / ".env.secret")
@@ -1938,17 +1990,23 @@ def run_pipeline(config: RegionConfig):
     rain = rain[[point in fetched for point in zip(rain["Latitude"], rain["Longitude"])]]
     weather_long = pd.concat([weather_long, rain], ignore_index=True)
 
-    df = _join_to_base(config, weather_long, base_file_path)
-    if str(main_data_path).endswith('.parquet'):
-        update_parquet_master(config, df, species_params, zone_curves, main_data_path)
-    else:
-        df = _merge_and_score(config, df, species_params, zone_curves, main_data_path)
-        save_df_to_file(df, main_data_path)
+    memory_log.log("with the weather")
+    try:   # the joined frame is passed straight on, so the merge can let go of it
+        if str(main_data_path).endswith('.parquet'):
+            update_parquet_master(config, _join_to_base(config, weather_long, base_file_path),
+                                  species_params, zone_curves, main_data_path)
+        else:
+            save_df_to_file(_merge_and_score(config, _join_to_base(config, weather_long, base_file_path),
+                                             species_params, zone_curves, main_data_path), main_data_path)
+    except MemoryError:
+        memory_log.log("as it ran out", programs=True)
+        raise
     # Hourly weather from free model files, for the crop forecasts to come. Last, and
     # caught: it must never cost Earth its run. The scores are saved: give their tables'
     # memory back first.
-    del df, weather_long, rain, static_map
+    del weather_long, rain, static_map, species_params, zone_curves
     gc.collect()
+    memory_log.log("with the scores saved")
     try:
         # At every place (the base points, ~6-7 km apart), not just the ~10 km weather points:
         # a garden needs its own town's weather, and the model files cost nothing per point.
@@ -1957,6 +2015,7 @@ def run_pipeline(config: RegionConfig):
     except Exception as e:  # noqa: BLE001
         hourly = None
         print(f"Hourly weather failed: {e!r}")
+    memory_log.log("with the hourly weather")
     if hourly is not None:
         try:
             huerta.publish(config.region, hourly)
@@ -1968,6 +2027,7 @@ def run_pipeline(config: RegionConfig):
                 print(f"Air at the forests: {days} days")
         except Exception as e:  # noqa: BLE001
             print(f"[warn] Air at the forests failed: {e!r}")
+    memory_log.log("at the end")
     print(f"Script ended at {datetime.now()}")
 
 
@@ -2056,8 +2116,8 @@ def _join_to_base(config, weather_long, base_file_path):
     base_df["coord_id"] = base_df["coord_id"].astype(int)
 
     # Emit the ACTUAL assigned coord (not the baked input, which may have been rerouted
-    # for a missing fetch) so downstream lag dedup groups rows by the coord whose weather
-    # they actually received. compute_lag_features_by_coord consumes these.
+    # for a missing fetch) so the lags (LagTable) group places by the coord whose weather
+    # they actually received.
     cid = base_df["coord_id"].to_numpy()
     base_df["_coord_lat"] = coord_keys["Latitude"].to_numpy()[cid]
     base_df["_coord_lon"] = coord_keys["Longitude"].to_numpy()[cid]
@@ -2099,7 +2159,8 @@ def apply_forward_scores(combined_df, forward, score_cols):
     out = combined_df.copy(deep=False)
     for col in score_cols:
         if col not in out.columns:
-            out[col] = pd.NA
+            # Floats, not pd.NA: round(2) skips object columns, so the scores went out unrounded.
+            out[col] = np.nan
         if col in forward.columns:
             values = out[col].to_numpy(copy=True)
             values[where] = forward[col].to_numpy()
@@ -2108,9 +2169,18 @@ def apply_forward_scores(combined_df, forward, score_cols):
     return out
 
 
+# What a master holds of each place and day, before its scores.
+MASTER_COLUMNS = [
+    "Location_Id", "Date", "Latitude", "Longitude", "Elevation (m)",
+    "Pressure (hPa)", "TotalPrecipitation_mm", "Humidity (%)", "Wind Speed (m/s)",
+    "Temperature (C) Max", "Temperature (C) Min", "Temperature (C)",
+    "Wind Speed Mean (kph)", "Rain Hours", "Snowfall (cm)", "Solar Radiation (Wh/m2)",
+    "Rain Measured", "dist_m_water", "dist_m_sea", "climate_zone", "ph_level",
+]
 # What a measured (ERA5) day overwrites: rain only. Stored temperature and humidity
 # already agree with measurements (correlation 0.95-0.99); scores and statics stay.
 MEASURED_COLUMNS = ["TotalPrecipitation_mm", "Rain Hours", "Rain Measured"]
+MEASURED_ROW = ["Location_Id", "Date", "Latitude", "Longitude", *MEASURED_COLUMNS]
 
 
 def _measured_mask(df):
@@ -2138,7 +2208,8 @@ def apply_measured_weather(master, measured):
     key = ["Location_Id", "Date"]
     measured = (measured.assign(Date=pd.to_datetime(measured["Date"]))
                 .drop_duplicates(key, keep="last"))
-    where = pd.MultiIndex.from_frame(master[key]).get_indexer(
+    rows = np.flatnonzero(master["Date"] >= measured["Date"].min())   # the days before it are not looked up
+    where = pd.MultiIndex.from_frame(master[key].iloc[rows]).get_indexer(
         pd.MultiIndex.from_frame(measured[key]))
     known = where >= 0
     for col in MEASURED_COLUMNS:
@@ -2146,19 +2217,29 @@ def apply_measured_weather(master, measured):
             continue
         values = measured[col].to_numpy()
         take = known & pd.notna(values)
-        master.iloc[where[take], master.columns.get_loc(col)] = values[take]
+        # A copy: a column read from Arrow can be read-only, and one of only gaps is floats, not flags.
+        stored = master[col].astype(object) if values.dtype == object else master[col].copy()
+        stored.iloc[rows[where[take]]] = values[take]
+        master[col] = stored
     if known.all():
         return master
     added = measured.loc[~known, [c for c in master.columns if c in measured.columns]]
     return pd.concat([master, added], ignore_index=True)
 
 
+def _placed(rows):
+    """The rows with coordinates and a name (a filter that keeps every row is a full copy)."""
+    keep = np.isfinite(rows["Latitude"]) & np.isfinite(rows["Longitude"]) & (rows["Location_Id"] != "")
+    return rows if keep.all() else rows[keep]
+
+
 def _merge_and_score(config, df, species_params, zone_curves, main_data_path,
                      *, existing_df=None, existing_exists=None, cutoff_date=None, lag_history=None):
     """The master's tail with the forecast merged in and the forward days scored. `lag_history`,
     when given, is the lag window before existing_df's first day with only the columns read from
-    it (update_parquet_master streams those rows through unchanged): it feeds the elevation fill,
-    the row filter, the gap check and the lags as those rows did when they were in existing_df."""
+    it (update_parquet_master streams those rows through): it takes the measured rain, and feeds the
+    elevation fill, the row filter, the gap check and the lags, as those rows did when they were in
+    existing_df."""
     # NOTE: the Date=today override is intentionally GONE — dates are the real forecast dates.
     if "Wind Speed (m/s)" not in df.columns and "Wind Speed (kph)" in df.columns:
         df["Wind Speed (m/s)"] = df["Wind Speed (kph)"] / 3.6
@@ -2166,13 +2247,6 @@ def _merge_and_score(config, df, species_params, zone_curves, main_data_path,
     measured, df = df[is_measured], df[~is_measured].copy()
     today = _first_forecast_day(df)
 
-    for specie in species_params:
-        col = f"{specie}_score"
-        if col not in df.columns:
-            # A float placeholder, not pd.NA: an object column stays object when the tail it
-            # meets has no rows (pandas ignores all-NA columns only for now, and warns), and
-            # round(2) skips object columns, so the scores went out unrounded.
-            df[col] = np.nan
     # Location_Id -> fetched coord, taken now so the new rows' frame can go after the merge.
     loc_to_coord = None
     if {"_coord_lat", "_coord_lon"}.issubset(df.columns):
@@ -2186,12 +2260,6 @@ def _merge_and_score(config, df, species_params, zone_curves, main_data_path,
         if existing_df is None:
             existing_df = load_df_from_file(main_data_path)
         existing_df["Date"] = pd.to_datetime(existing_df["Date"])
-        for col in existing_df.columns:
-            if col not in df.columns:
-                df[col] = pd.NA
-        existing_cols = list(existing_df.columns)
-        new_cols = [c for c in df.columns if c not in existing_cols]
-        df = df[existing_cols + new_cols]
         previous = existing_df if lag_history is None else pd.concat(
             [lag_history[["Location_Id", "Elevation (m)"]], existing_df[["Location_Id", "Elevation (m)"]]],
             ignore_index=True)
@@ -2200,25 +2268,24 @@ def _merge_and_score(config, df, species_params, zone_curves, main_data_path,
         df = replace_missing_elevation_with_closest(df)
         combined_df = pd.concat([existing_df, df], ignore_index=True)   # merge_master, in two halves
     else:
-        df = replace_missing_elevation_with_closest(df)
-        combined_df = df.copy()
+        combined_df = replace_missing_elevation_with_closest(df)
     # Both inputs are in combined_df now: let them go before deduplicating, which copies it.
-    # The master's tail is the run's largest input.
     del existing_df, df
     combined_df = _keep_last(combined_df)
     if len(measured):
         try:
-            combined_df = apply_measured_weather(combined_df, measured)
+            if lag_history is None:
+                combined_df = apply_measured_weather(combined_df, measured)
+            else:   # for the lags; _write_streaming_parquet puts the same rain over the rows it streams
+                lag_history = apply_measured_weather(lag_history, measured)
         except Exception as error:  # the stored rain stays, as it did before ERA5
             print(f"[warn] ERA5 rain not merged, stored rain kept: {error}", flush=True)
+    del measured
 
-    combined_df = combined_df[np.isfinite(combined_df["Latitude"]) & np.isfinite(combined_df["Longitude"])]
-    combined_df = combined_df[combined_df["Location_Id"] != ""]
+    combined_df = _placed(combined_df)
     keys = combined_df[["Location_Id", "Date"]]
     if lag_history is not None:   # the same rows out of the history as out of the tail
-        lag_history = lag_history[np.isfinite(lag_history["Latitude"]) & np.isfinite(lag_history["Longitude"])
-                                  & (lag_history["Location_Id"] != "")]
-        lag_history = lag_history.assign(Date=lag_history["Date"].astype(combined_df["Date"].dtype))
+        lag_history = _placed(lag_history)
         keys = pd.concat([lag_history[["Location_Id", "Date"]], keys], ignore_index=True)
 
     assert_window_contiguous(keys, today, forward_days=FORECAST_DAYS, lookback=config.lag_days)
@@ -2230,46 +2297,22 @@ def _merge_and_score(config, df, species_params, zone_curves, main_data_path,
     # lag reaches back exactly lag_days. So lag only [today - lag_days .. ]: frozen older
     # rows are never rescored and need no lag features. Bit-identical for forward rows
     # (every (loc, date-N) they reference is inside this slice), but far less data to
-    # reindex when the master holds a year of history at base resolution.
+    # look up when the master holds a year of history at base resolution.
     lag_start = today - pd.Timedelta(days=config.lag_days)
-    in_window = pd.to_datetime(combined_df["Date"]).dt.normalize() >= lag_start
-    # The lookups read only the keys and the lagged weather; only the forward rows, which are
-    # scored, need every column. A copy of the whole window at full width was the merge's
-    # largest allocation (~95 columns x 42 days x every place).
-    lag_slice = combined_df.loc[in_window, ["Location_Id", "Date", *lag_columns]].copy()
-    if lag_history is not None:
-        # The window's older days ahead of the tail's, sorted as the tail is, so a coord-day
-        # keeps the same last row when the lags dedupe it (the two never share a day).
-        history = lag_history.sort_values(["Location_Id", "Date"]).reindex(columns=["Location_Id", "Date", *lag_columns])
-        lag_slice = pd.concat([history, lag_slice], ignore_index=True)
-        del history, lag_history
-    target = combined_df.loc[in_window & forward_window_mask(combined_df, today)].copy()
+    window = combined_df.loc[pd.to_datetime(combined_df["Date"]).dt.normalize() >= lag_start,
+                             ["Location_Id", "Date", *lag_columns]]
+    lags = LagTable([window] if lag_history is None else [lag_history, window],
+                    lag_columns, config.lag_days, lag_start, loc_to_coord)
+    del window, lag_history
 
-    # Phase 2: weather (hence its lags) is identical across the base points that share a
-    # fetched coord, so lag ONCE per coord and broadcast instead of once per base point.
-    # The coord key (_coord_lat/_coord_lon) is carried from _join_to_base; history rows
-    # (from the prior master) lack it, so re-derive it per base point via the current run's
-    # Location_Id -> coord map. If any in-window row still has no coord key (un-baked base /
-    # legacy), fall back to the per-base path, which is the original behaviour.
-    if loc_to_coord is not None:
-        for frame in (lag_slice, target):
-            frame["_coord_lat"] = frame["Location_Id"].map(loc_to_coord["_coord_lat"])
-            frame["_coord_lon"] = frame["Location_Id"].map(loc_to_coord["_coord_lon"])
-        can_dedup = lag_slice["_coord_lat"].notna().all() and lag_slice["_coord_lon"].notna().all()
-    else:
-        can_dedup = False
-
-    # Lookups span the slice; the lag columns land only on the rows rescored below.
-    if can_dedup and len(lag_slice):
-        forward = compute_lag_features_by_coord(lag_slice, lag_columns, days=config.lag_days, target=target)
-    else:
-        coords = [c for c in ("_coord_lat", "_coord_lon") if c in lag_slice.columns]
-        forward = compute_lag_features(
-            lag_slice.drop(columns=coords), lag_columns, days=config.lag_days,
-            target=target.drop(columns=[c for c in coords if c in target.columns]))
-    del lag_slice, target
+    # Scored SCORE_CHUNK rows at a time, so a place or a species more costs a run little beyond its
+    # scores: South Europe's 710,000 rows with their lags beside them were ~350 columns wide, held twice.
+    forward = combined_df.loc[forward_window_mask(combined_df, today),
+                              [c for c in combined_df.columns if not c.endswith("_score")]]
+    forward.index = pd.RangeIndex(len(forward))
     print(f"Scoring {len(forward)} forward rows (Date >= {today.date()}) "
           f"across {forward['Location_Id'].nunique()} locations")
+    memory_log.log("before the scores")
     if config.region in forest_air.REGIONS:
         try:
             forward["forest_air_week"] = forest_air.week(config.region, forward)
@@ -2279,13 +2322,21 @@ def _merge_and_score(config, df, species_params, zone_curves, main_data_path,
             print(f"[warn] no air at the forests: {error!r}")
         print(f"{'' if known > 0.9 else '[warn] '}Cold floor: {known:.0%} of rows on the air at their forest, "
               "the rest on the stored temperature")
-    forward = calculate_mushroom_score(forward, species_params, zone_curves)
+    score_cols = [f"{s}_score" for s in species_params]
+    scores = np.empty((len(score_cols), len(forward)))
+    for start in range(0, len(forward), SCORE_CHUNK):
+        rows = slice(start, start + SCORE_CHUNK)
+        scored = calculate_mushroom_score(lags.attach(forward.iloc[rows]), species_params, zone_curves)
+        scores[:, rows] = scored[score_cols].to_numpy(float).T
+    forward = pd.concat([forward, pd.DataFrame(scores.T, columns=score_cols, copy=False)], axis=1, copy=False)
+    del scores, scored
     try:
-        forward = blend_neighbour_settings(forward, species_params, config)
+        forward = blend_neighbour_settings(forward, species_params, config, None, lags)
     except Exception as error:      # the region's own scores stand, as before the blend
         print(f"[warn] scores not blended with the neighbour region's ({error}); the region's own stand")
+    del lags
+    memory_log.log("with the scores")
 
-    score_cols = [f"{s}_score" for s in species_params]
     forward = spatial_smooth_scores(forward, score_cols)
     # A composite (every porcini-type bolete) is the best of its members at each place and day.
     for composite, members in get_composites(config.region).items():
@@ -2298,39 +2349,31 @@ def _merge_and_score(config, df, species_params, zone_curves, main_data_path,
     if cutoff_date is None:
         cutoff_date = datetime.now() - timedelta(days=config.cutoff_days)
     in_range = updated_df["Date"] > cutoff_date
-    if not in_range.all():   # the 42-day tail always is: a filter that keeps every row is a full copy
+    if not in_range.all():   # the tail always is: a filter that keeps every row is a full copy
         updated_df = updated_df[in_range]
 
     valid_score_columns = set(score_cols)
     species_score_columns = [c for c in updated_df.columns if c.endswith("_score") and c in valid_score_columns]
     # No snap to 10 above 9.5: it tied whole species lists at 100% and hid their order.
     updated_df[species_score_columns] = updated_df[species_score_columns].round(2)
-
-    masterfile_columns = [
-        "Location_Id", "Date", "Latitude", "Longitude", "Elevation (m)",
-        "Pressure (hPa)", "TotalPrecipitation_mm", "Humidity (%)", "Wind Speed (m/s)",
-        "Temperature (C) Max", "Temperature (C) Min", "Temperature (C)",
-        "Wind Speed Mean (kph)", "Rain Hours", "Snowfall (cm)", "Solar Radiation (Wh/m2)",
-        "Rain Measured", "dist_m_water", "dist_m_sea", "climate_zone", "ph_level",
-    ]
-    updated_df = updated_df.reindex(
-        columns=masterfile_columns + species_score_columns)
-    return updated_df
+    return updated_df.reindex(columns=MASTER_COLUMNS + species_score_columns)
 
 
 def update_parquet_master(config, df, species_params, zone_curves, main_data_path):
-    """Replace the mutable tail of a parquet master. Only the rows a run can change enter pandas
-    in full: from today, or from the oldest day ERA5 brought measured rain for (up to ~12 days
-    back). The rest of the ``lag_days`` window is only read, for the lags and the checks, so it
-    enters with those columns alone (LAG_HISTORY_COLUMNS) and is streamed through unchanged with
-    the frozen history in Arrow batches. Its rows were filtered when they were the tail, so
-    streaming them unfiltered writes the same rows (no master had one to filter, 17 Oct 2026)."""
+    """Replace the mutable tail of a parquet master: the days from today on, which every run scores
+    again. Only they enter pandas in full, without the scores they are about to lose. The
+    ``lag_days`` before them are read for the lags and the checks, with those columns alone
+    (LAG_HISTORY_COLUMNS), and like the rest of the history streamed through in Arrow batches,
+    ERA5's measured rain put over the days it covers on the way. Their rows were filtered when they
+    were the tail, so streaming them unfiltered writes the same rows (no master had one to filter,
+    17 Oct 2026)."""
+    measured = df.loc[_measured_mask(df), [c for c in MEASURED_ROW if c in df]]
     today = _first_forecast_day(df)
     split_date = today - pd.Timedelta(days=config.lag_days)
-    measured_days = pd.to_datetime(df.loc[_measured_mask(df), "Date"]).dt.normalize()
-    tail_from = max(split_date, min(today, measured_days.min()) if len(measured_days) else today)
     cutoff_date = pd.Timestamp(datetime.now() - timedelta(days=config.cutoff_days))
     exists = remote_file_exists(main_data_path)
+    forecast = [df]
+    del df   # popped below: only _merge_and_score holds the frames it is given, so it can free them
 
     fd, output_name = tempfile.mkstemp(suffix=".parquet")
     os.close(fd)
@@ -2338,20 +2381,19 @@ def update_parquet_master(config, df, species_params, zone_curves, main_data_pat
     try:
         if exists:
             with _local_parquet_source(main_data_path) as source_path:
-                # Passed straight in, so only _merge_and_score holds the tail and can free it.
                 updated_tail = _merge_and_score(
-                    config, df, species_params, zone_curves, main_data_path,
-                    existing_df=_read_recent_parquet(source_path, tail_from),
-                    lag_history=_read_recent_parquet(source_path, split_date, before=tail_from,
+                    config, forecast.pop(), species_params, zone_curves, main_data_path,
+                    existing_df=_read_recent_parquet(source_path, today, columns=MASTER_COLUMNS),
+                    lag_history=_read_recent_parquet(source_path, split_date, before=today,
                                                      columns=LAG_HISTORY_COLUMNS),
                     existing_exists=True, cutoff_date=cutoff_date,
                 )
                 _write_streaming_parquet(
-                    source_path, output_path, updated_tail, tail_from, cutoff_date,
+                    source_path, output_path, updated_tail, today, cutoff_date, measured,
                 )
         else:
             updated_tail = _merge_and_score(
-                config, df, species_params, zone_curves, main_data_path,
+                config, forecast.pop(), species_params, zone_curves, main_data_path,
                 existing_exists=False, cutoff_date=cutoff_date,
             )
             _write_streaming_parquet(

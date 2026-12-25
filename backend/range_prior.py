@@ -30,9 +30,10 @@ def load_range_priors(raw):
     a file built before it."""
     with np.load(BytesIO(raw)) as z:
         lat0, lon0, step = float(z["lat0"]), float(z["lon0"]), float(z["step"])
+        priors = z["priors"]   # once: each z[...] unpacks the whole array again, and every species kept its copy
         local = z["local"] if "local" in z.files else None
         return {
-            str(species): {"lat0": lat0, "lon0": lon0, "step": step, "grid": z["priors"][i],
+            str(species): {"lat0": lat0, "lon0": lon0, "step": step, "grid": priors[i],
                            "local": None if local is None else local[i]}
             for i, species in enumerate(z["species"])
         }
@@ -41,9 +42,10 @@ def load_range_priors(raw):
 def load_host_cover(raw):
     """npz bytes -> {"lat0", "lon0", "step", "mapped", "classes": {host class: uint16 cover grid}}."""
     with np.load(BytesIO(raw)) as z:
+        cover = z["cover"]     # once, as in load_range_priors
         return {
             "lat0": float(z["lat0"]), "lon0": float(z["lon0"]), "step": float(z["step"]), "mapped": z["mapped"],
-            "classes": {str(name): z["cover"][i] for i, name in enumerate(z["classes"])},
+            "classes": {str(name): cover[i] for i, name in enumerate(z["classes"])},
         }
 
 

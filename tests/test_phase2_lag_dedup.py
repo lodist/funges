@@ -42,6 +42,11 @@ def test_per_base_fallback_matches_golden_master():
     pd.testing.assert_frame_equal(got, golden, check_dtype=False)
 
 
+def test_scoring_a_few_rows_at_a_time_matches_golden_master(monkeypatch):
+    monkeypatch.setattr(fp, "SCORE_CHUNK", 5)
+    pd.testing.assert_frame_equal(run_pipeline_scores(), pd.read_parquet(FIXTURE), check_dtype=False)
+
+
 def test_raw_scores_are_identical_within_each_coord(monkeypatch):
     """Coord-dedup must produce identical raw scores before spatial post-processing."""
     monkeypatch.setattr(fp, "spatial_smooth_scores", lambda frame, _cols: frame)
