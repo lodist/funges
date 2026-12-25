@@ -80,7 +80,7 @@ describe('habitat maps', () => {
       'step',
       ['zoom'],
       'linear',
-      7,
+      HABITAT_MAX_ZOOM - 1,
       'nearest',
     ]);
     expect(habitatResampling(1)[3]).toBe(HABITAT_MAX_ZOOM);

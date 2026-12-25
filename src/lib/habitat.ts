@@ -28,10 +28,10 @@ export const HABITAT_ATTRIBUTION =
 
 /** How far the map zooms in on a habitat: past it the model has nothing finer to
  *  show. */
-export const HABITAT_MAX_ZOOM = 8;
+export const HABITAT_MAX_ZOOM = 9;
 
 // The deepest zoom in the tiles, 512 px each.
-const HABITAT_TILE_ZOOM = 8;
+const HABITAT_TILE_ZOOM = 9;
 
 /** Where a tile pixel gets bigger than a screen pixel the columns are enlarged as
  *  they are, with their straight edges; smoothed they would go out of focus. */
