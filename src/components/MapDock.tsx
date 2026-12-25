@@ -25,7 +25,7 @@ interface MapDockProps {
 const VIEWS: readonly MapView[] = ['forecast', 'habitat'];
 
 const CHIP_CLASS =
-  'focus-ring flex min-h-11 min-w-0 items-center justify-center rounded-xl transition-colors';
+  'focus-ring flex min-w-0 items-center justify-center transition-colors';
 const chipState = (active: boolean) =>
   active
     ? 'bg-happy-50 text-happy-900 dark:bg-happy-50 dark:text-happy-900'
@@ -85,7 +85,8 @@ export default function MapDock({
               onClick={() => onViewChange?.(option)}
               className={cn(
                 CHIP_CLASS,
-                'px-3 text-sm font-medium',
+                // 32px to the eye, 44px to the thumb.
+                'relative h-8 rounded-lg px-3 text-sm font-medium before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2',
                 chipState(option === view)
               )}
             >
@@ -113,7 +114,7 @@ export default function MapDock({
                   onClick={() => setActiveDay(day)}
                   className={cn(
                     CHIP_CLASS,
-                    'flex-col leading-tight',
+                    'min-h-11 flex-col rounded-xl leading-tight',
                     chipState(active)
                   )}
                 >

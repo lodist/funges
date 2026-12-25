@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { SPECIES_DATA } from '@/data/species';
+import { DEFAULT_MAP_SPECIES, SPECIES_DATA } from '@/data/species';
 import { SPECTACLES } from '@/lib/bloom';
 import {
   habitatGradientCss,
@@ -50,6 +50,10 @@ describe('habitat maps', () => {
     expect(hasHabitatMap('mushroom', 'USE')).toBe(false);
     expect(hasHabitatMap('walnut', 'NE')).toBe(false);
     expect(hasHabitatMap(null, 'NE')).toBe(false);
+  });
+
+  it('exist for the species the map opens with, or nobody finds the switch', () => {
+    expect(hasHabitatMap(DEFAULT_MAP_SPECIES, 'NE')).toBe(true);
   });
 
   it('have one tileset per theme', () => {

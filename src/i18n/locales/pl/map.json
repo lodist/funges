@@ -125,7 +125,7 @@
   "habitat": {
     "low": "Mniej odpowiednie",
     "high": "Bardziej odpowiednie",
-    "note": "Wysokość pokazuje, jak dobre są warunki, a nie wysokość nad poziomem morza. Gatunek może rosnąć także tam, gdzie mapa jest płaska."
+    "note": "Im wyższe kolce, tym lepsze warunki; nie pokazują wysokości nad poziomem morza. Gatunek może rosnąć także tam, gdzie ich nie ma."
   },
   "offline": {
     "title": "Jesteś offline",

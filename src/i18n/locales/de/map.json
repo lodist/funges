@@ -123,7 +123,7 @@
   "habitat": {
     "low": "Weniger geeignet",
     "high": "Besser geeignet",
-    "note": "Die Höhe zeigt, wie gut sich das Gebiet eignet, nicht die Meereshöhe. Die Art kann auch dort wachsen, wo die Karte flach ist."
+    "note": "Je höher die Spitzen, desto besser eignet sich das Gebiet; die Meereshöhe zeigen sie nicht. Die Art kann auch dort wachsen, wo keine sind."
   },
   "offline": {
     "title": "Keine Verbindung",

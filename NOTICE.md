@@ -113,7 +113,7 @@ The attribution is carried in the `hillshade` source of every MapLibre style.
 
 ## Habitat tiles
 
-The Habitat view is a relief pre-rendered from the Funges model's own place
+The Habitat view's spikes are pre-rendered from the Funges model's own place
 scores (range, host trees, soil, altitude, land cover) and served from the app's
 own tile host. Beyond the sources above it is drawn from:
 

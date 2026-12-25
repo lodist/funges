@@ -123,7 +123,7 @@
   "habitat": {
     "low": "Menos adequado",
     "high": "Mais adequado",
-    "note": "O relevo mostra se o terreno é adequado, não a altitude. A espécie também pode crescer onde o mapa é plano."
+    "note": "Quanto mais altos os picos, mais adequado é o terreno; não indicam a altitude. A espécie também pode crescer onde não há nenhum."
   },
   "offline": {
     "title": "Sem conexão",

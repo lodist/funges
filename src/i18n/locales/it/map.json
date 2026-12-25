@@ -123,7 +123,7 @@
   "habitat": {
     "low": "Meno adatto",
     "high": "Più adatto",
-    "note": "Il rilievo mostra quanto il terreno è adatto, non l'altitudine. La specie può crescere anche dove la mappa è piatta."
+    "note": "Più le punte sono alte, più il terreno è adatto; non indicano l'altitudine. La specie può crescere anche dove non ce ne sono."
   },
   "offline": {
     "title": "Nessuna connessione",

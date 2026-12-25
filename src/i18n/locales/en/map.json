@@ -123,7 +123,7 @@
   "habitat": {
     "low": "Less suitable",
     "high": "More suitable",
-    "note": "Height shows how well the land suits it, not altitude. It can also grow where the map is flat."
+    "note": "The taller the spikes, the better the land suits it; they don't show altitude. It can also grow where there are none."
   },
   "offline": {
     "title": "You're offline",

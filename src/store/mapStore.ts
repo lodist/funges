@@ -545,7 +545,7 @@ export const useMapStore = create<MapState>()(
             mapRef.setLayoutProperty(
               id,
               'visibility',
-              // The habitat view is a relief of its own, painted over this one.
+              // Shaded mountains under the habitat's spikes would read as spikes.
               hillshadeVisible && navigator.onLine && !habitat
                 ? 'visible'
                 : 'none'

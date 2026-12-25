@@ -74,7 +74,7 @@ import {
 } from '@/lib/bloom';
 import {
   HABITAT_ATTRIBUTION,
-  HABITAT_OPACITY,
+  HABITAT_MAX_ZOOM,
   habitatGradientCss,
   habitatLayerId,
   habitatTilesUrl,
@@ -519,13 +519,16 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
 
   // The offline archive has no tiles past its package maxZoom, so MapLibre
   // renders blank instead of overzooming. Cap the camera while it is the
-  // source and hand the full range back once the online tiles return.
+  // source and hand the full range back once the online tiles return. The habitat
+  // view has a limit of its own.
   useEffect(() => {
     const instance = map.current;
     if (!instance || !mapLoaded) return;
-    const limit = offlineMapMaxZoom(isOnline, offlineBasemapMaxZoom);
+    const limit = isHabitat
+      ? HABITAT_MAX_ZOOM
+      : offlineMapMaxZoom(isOnline, offlineBasemapMaxZoom);
     if (instance.getMaxZoom() !== limit) instance.setMaxZoom(limit);
-  }, [isOnline, offlineBasemapMaxZoom, mapLoaded]);
+  }, [isOnline, isHabitat, offlineBasemapMaxZoom, mapLoaded]);
 
   useEffect(() => {
     routeInputsRef.current = {
@@ -1394,8 +1397,8 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
   }, [mapLoaded, spectacle, updateVisibleLayers]);
 
   // The habitat view's tiles, added like the spectacles' the first time they are
-  // asked for. Over the roads, which would run across the peaks as threads, and
-  // under the labels; it thins out up close, where the roads are needed again.
+  // asked for. Over the roads, which would run across the spikes as threads, and
+  // under the labels.
   useEffect(() => {
     const instance = map.current;
     if (!instance || !mapLoaded || !isHabitat || !selectedSpecies) return;
@@ -1430,7 +1433,6 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
           type: 'raster',
           source: id,
           layout: { visibility: 'none' },
-          paint: { 'raster-opacity': HABITAT_OPACITY },
         },
         layers.find(
           (layer, index) => index > lastOverlay && layer.type === 'symbol'

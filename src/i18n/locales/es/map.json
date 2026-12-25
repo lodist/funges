@@ -123,7 +123,7 @@
   "habitat": {
     "low": "Menos apto",
     "high": "Más apto",
-    "note": "El relieve muestra lo apto que es el terreno, no la altitud. También puede crecer donde el mapa es plano."
+    "note": "Cuanto más altos los picos, más apto es el terreno; no indican la altitud. También puede crecer donde no hay ninguno."
   },
   "offline": {
     "title": "Sin conexión",
