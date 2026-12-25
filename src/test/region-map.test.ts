@@ -13,13 +13,8 @@ import {
   readingColour,
   readingStrength,
 } from '@/lib/region-map';
+import { ZONE_SHAPES } from '@/lib/zone-shapes';
 
-const shapes = JSON.parse(
-  readFileSync('scripts/zone_shapes.json', 'utf8')
-) as Record<
-  string,
-  Record<string, { at: Position; geometry: GeoJSON.Geometry }>
->;
 const strings = JSON.parse(
   readFileSync('src/i18n/locales/en/common.json', 'utf8')
 ) as { data: { zones: Record<string, string> } };
@@ -35,16 +30,16 @@ const inside = ([x, y]: Position, rings: Position[][]) =>
     }, false)
   );
 
-describe('the regions the data script sends', () => {
+describe('the regions on the map', () => {
   it('has shapes for every region file, each zone named', () => {
-    expect(Object.keys(shapes).sort()).toEqual(Object.keys(SHEETS).sort());
-    for (const zones of Object.values(shapes))
+    expect(Object.keys(ZONE_SHAPES).sort()).toEqual(Object.keys(SHEETS).sort());
+    for (const zones of Object.values(ZONE_SHAPES))
       for (const zone of Object.keys(zones))
         expect(strings.data.zones, zone).toHaveProperty(zone);
   });
 
   it('puts every name inside its region', () => {
-    for (const zones of Object.values(shapes))
+    for (const zones of Object.values(ZONE_SHAPES))
       for (const [zone, { at, geometry }] of Object.entries(zones))
         expect(inside(at, outerRings(geometry)), zone).toBe(true);
   });

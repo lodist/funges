@@ -54,7 +54,7 @@ REGION_LABELS: dict[str, str] = {
 # (scripts/build_zone_shapes.py): a weather cell counts for the shape that holds
 # it, and the page outlines the same shape. For display and averages only --
 # NOT the ML climate zones used by the scoring model.
-ZONE_SHAPES_PATH = Path(__file__).with_name("zone_shapes.json")
+ZONE_SHAPES_PATH = Path(__file__).resolve().parents[1] / "src" / "data" / "zone-shapes.json"
 # The shapes' coasts are simplified; a point this close (degrees) still counts.
 SHORE_DEG = 0.1
 
@@ -134,7 +134,7 @@ def assign_zones(df: pd.DataFrame, zones: dict[str, dict]) -> pd.Series:
 
 
 def build_zones_geo(zones: dict[str, dict]) -> dict:
-    """GeoJSON FeatureCollection of the zones' shapes, for the page's map."""
+    """GeoJSON FeatureCollection of the zones' shapes, for the app's older versions."""
     return {
         "type": "FeatureCollection",
         "features": [
@@ -582,6 +582,8 @@ def main() -> None:
             regions_payload[region_id] = {
                 "label": REGION_LABELS[region_id],
                 "zones": zones,
+                # The page ships its own copy of the shapes. App versions from before
+                # that, still installed on phones, draw these.
                 "zones_geo": build_zones_geo(shapes[region_id]),
                 "data": data,
                 "spread": spread,

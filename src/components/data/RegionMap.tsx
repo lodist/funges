@@ -27,6 +27,7 @@ import {
   readingStrength,
 } from '@/lib/region-map';
 import { cn } from '@/lib/utils';
+import type { ZoneShape } from '@/lib/zone-shapes';
 import styles from './RegionMap.module.scss';
 
 const GLIDE_MS = 1100;
@@ -66,7 +67,7 @@ export function RegionMap({
   sheet: Sheet;
   /** The continent's outlines, behind the regions. */
   land: Position[][];
-  zones: GeoJSON.FeatureCollection;
+  zones: Record<string, ZoneShape>;
   /** Each zone's row for the day shown. */
   rows: Map<string, ForagingRow>;
   reading: Reading;
@@ -103,20 +104,16 @@ export function RegionMap({
   const landPath = useMemo(() => pathOf(sheet, land), [sheet, land]);
   const shapes = useMemo(
     () =>
-      zones.features.map(feature => {
-        const rings = outerRings(feature.geometry);
-        const box = boxOf(sheet, rings);
-        const at = feature.properties?.at as Position | undefined;
+      Object.entries(zones).map(([id, { at, geometry }]) => {
+        const rings = outerRings(geometry);
         const d = pathOf(sheet, rings);
         return {
-          id: feature.properties?.zone as string,
+          id,
           d,
           // jsdom has no Path2D; the canvas is not drawn there either.
           path: typeof Path2D === 'undefined' ? null : new Path2D(d),
-          box,
-          at: at
-            ? onSheet(sheet, at)
-            : ([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2] as Position),
+          box: boxOf(sheet, rings),
+          at: onSheet(sheet, at),
         };
       }),
     [sheet, zones]

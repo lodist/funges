@@ -42,13 +42,13 @@ export const onSheet = (sheet: Sheet, [lon, lat]: Position): Position => [
 ];
 
 /** The outer rings of a zone's shape. */
-export function outerRings(geometry: GeoJSON.Geometry): Position[][] {
-  if (geometry.type === 'Polygon')
-    return [geometry.coordinates[0] as Position[]];
-  if (geometry.type === 'MultiPolygon')
-    return geometry.coordinates.map(p => p[0] as Position[]);
-  return [];
-}
+export const outerRings = (
+  geometry: GeoJSON.Polygon | GeoJSON.MultiPolygon
+): Position[][] =>
+  (geometry.type === 'Polygon'
+    ? [geometry.coordinates]
+    : geometry.coordinates
+  ).map(polygon => polygon[0] as Position[]);
 
 /** Rings as one SVG path on the sheet. */
 export const pathOf = (sheet: Sheet, rings: Position[][]): string =>

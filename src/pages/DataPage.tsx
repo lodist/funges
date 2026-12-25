@@ -42,6 +42,7 @@ import {
 } from '@/lib/region-map';
 import { speciesPage } from '@/lib/seo-pages';
 import { cn, getSpeciesImage } from '@/lib/utils';
+import { ZONE_SHAPES } from '@/lib/zone-shapes';
 import { Route as DataRoute } from '@/routes/data';
 
 const REGIONS: RegionId[] = ['NE', 'SE', 'USW', 'USE', 'ANZ'];
@@ -262,7 +263,7 @@ function Report({ dataset }: { dataset: ForagingDataset }) {
             className={styles.stage}
             sheet={sheet}
             land={land.data?.land ?? []}
-            zones={data.zones_geo}
+            zones={ZONE_SHAPES[region]}
             rows={byDay.get(row?.date ?? '') ?? new Map()}
             reading={reading}
             selected={zone}

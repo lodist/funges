@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The Data page's regions as real shapes: scripts/zone_shapes.json.
+"""The Data page's regions as real shapes: src/data/zone-shapes.json.
 
 Each region is a list of countries (Europe, New Zealand) or states (US, Australia), merged
 into one outline from Natural Earth. generate_data.py puts every weather cell in the shape
-that holds it and hands the same shapes to the page, so what the map outlines is what the
-figures average.
+that holds it, and the page ships the same file, so what the map outlines is what the figures
+average.
 
 Where the forecast covers only part of a country (Australia's outback has no cells), the shape
 stops with the cells: borders are kept where at least FULL_SHARE of the land has them.
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend" / "tools"))
 from build_season_atlas import natural_earth  # noqa: E402
 
-OUT = ROOT / "scripts" / "zone_shapes.json"
+OUT = ROOT / "src" / "data" / "zone-shapes.json"
 BIN_DEG = 0.25  # generate_data.py's weather cells
 FULL_SHARE = 0.8  # below this much of its land covered, a country is cut to its cells
 SIMPLIFY = 0.02  # degrees; the map draws about 0.05 a pixel

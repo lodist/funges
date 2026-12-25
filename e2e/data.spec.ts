@@ -29,6 +29,29 @@ test.describe('data reports', () => {
     await expect(area).toHaveAttribute('aria-pressed', 'false');
   });
 
+  test('an older data file still gets the real outlines', async ({ page }) => {
+    // Before 25 Dec 2026 the file's zones were ovals, and Central Europe was
+    // in the North's file.
+    await page.route('**/data/data_nerd.json', async route => {
+      const file = await (await route.fetch()).json();
+      for (const region of Object.values<{
+        zones_geo: unknown;
+        data: { zone: string }[];
+      }>(file.regions)) {
+        region.zones_geo = { type: 'FeatureCollection', features: [] };
+        region.data = region.data.filter(r => r.zone !== 'central_europe');
+      }
+      await route.fulfill({ json: file });
+    });
+    await page.goto('/data?region=SE');
+    const map = page.getByRole('group', { name: /^Weather map/ });
+    await expect(map.getByRole('button', { name: /^France/ })).toBeVisible();
+    const missing = map.getByRole('button', { name: /^Central Europe/ });
+    await missing.click();
+    await expect(missing).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByText('No data for this area.')).toBeVisible();
+  });
+
   test('the days can be stepped through with the keyboard', async ({
     page,
   }) => {
