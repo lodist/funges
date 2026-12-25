@@ -10,13 +10,21 @@ import {
 } from '@/lib/habitat';
 import { habitatShown, useMapStore } from '@/store/mapStore';
 
+const GREEN = 'landuse_green';
+
 /** A map that only remembers which of `ids` are visible. */
 function fakeMap(ids: string[]) {
   const shown = new Map<string, string>();
   return {
     shown,
     map: {
-      getStyle: () => ({ layers: ids.map(id => ({ id })) }),
+      getStyle: () => ({
+        layers: ids.map(id =>
+          id === GREEN
+            ? { id, type: 'fill', 'source-layer': 'landuse' }
+            : { id }
+        ),
+      }),
       getBounds: () => ({
         getWest: () => 0,
         getEast: () => 15,
@@ -35,6 +43,7 @@ const LIGHT = habitatLayerId('mushroom', false);
 const DARK = habitatLayerId('mushroom', true);
 const TRUMPET_LIGHT = habitatLayerId('black_chant', false);
 const LAYERS = [
+  GREEN,
   'hillshade',
   'mushroom_ne',
   'mushroom_se',
@@ -97,7 +106,7 @@ describe('the habitat view on the map', () => {
     return LAYERS.filter(id => shown.get(id) === 'visible');
   };
 
-  it('replaces the forecast and the relief shading, in the theme’s colours', () => {
+  it('replaces the forecast, the relief shading and the green patches, in the theme’s colours', () => {
     expect(visible()).toEqual([LIGHT]);
     expect(useMapStore.getState().selectedSpeciesOnMap).toBe(true);
     useMapStore.setState({ darkLayersVisible: true });
@@ -106,7 +115,12 @@ describe('the habitat view on the map', () => {
 
   it('gives the forecast back', () => {
     useMapStore.setState({ mapView: 'forecast' });
-    expect(visible()).toEqual(['hillshade', 'mushroom_ne', 'mushroom_se']);
+    expect(visible()).toEqual([
+      GREEN,
+      'hillshade',
+      'mushroom_ne',
+      'mushroom_se',
+    ]);
   });
 
   it('waits where there is no habitat map, without forgetting the choice', () => {
@@ -119,7 +133,7 @@ describe('the habitat view on the map', () => {
 
   it('is off without a connection: its tiles are not in the offline packages', () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
-    expect(visible()).toEqual(['mushroom_ne', 'mushroom_se']);
+    expect(visible()).toEqual([GREEN, 'mushroom_ne', 'mushroom_se']);
   });
 
   it('is remembered', () => {

@@ -553,6 +553,21 @@ export const useMapStore = create<MapState>()(
             return;
           }
 
+          // The basemap's woods, fields and towns: clutter between the spikes,
+          // and half of what the habitat view costs to draw.
+          if (
+            layer.type === 'fill' &&
+            (layer['source-layer'] === 'landuse' ||
+              layer['source-layer'] === 'landcover')
+          ) {
+            mapRef.setLayoutProperty(
+              id,
+              'visibility',
+              habitat ? 'none' : 'visible'
+            );
+            return;
+          }
+
           if (isHabitatLayer(id)) {
             const shown =
               habitat &&

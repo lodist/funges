@@ -18,6 +18,7 @@ import {
   useMapStore,
   REGION_BBOX,
   resolveDataNerdRegion,
+  habitatShown,
 } from '@/store/mapStore';
 import { useOfflineStore } from '@/store/offlineStore';
 import {
@@ -725,6 +726,15 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
         ]);
       };
 
+      // The style draws a forecast and the relief shading by default. Opened in
+      // the habitat view, the map would load both, wait for them and only then
+      // hide them: hide them before the first tile is asked for.
+      map.current.on('style.load', () => {
+        if (!habitatShown(useMapStore.getState())) return;
+        setMapRef(map.current);
+        updateVisibleLayers();
+      });
+
       // Handle map load
       map.current.on('load', () => {
         // Read the target before resize(). A deep link that landed in the
@@ -1404,15 +1414,16 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     if (!instance || !mapLoaded || !isHabitat || !selectedSpecies) return;
     // A change between light and dark lands here with the new map before its
     // style is in, mapLoaded still true from the old one: the store holds a map
-    // only once it has loaded, and mapLoaded runs this again then.
+    // only once its style is there, and mapLoaded runs this again then.
     if (useMapStore.getState().mapRef !== instance) return;
     const id = habitatLayerId(selectedSpecies, darkLayersVisible);
     if (!instance.getSource(id)) {
       instance.addSource(id, {
         type: 'raster',
         url: habitatTilesUrl(selectedSpecies, darkLayersVisible),
-        // The tiles are 512 px: drawn at 256 they are sharp on a phone.
-        tileSize: 256,
+        // The tiles are 512 px: drawn at 256 they are sharp on a dense screen,
+        // and a plain one needs only a quarter of them.
+        tileSize: window.devicePixelRatio > 1 ? 256 : 512,
         attribution: HABITAT_ATTRIBUTION,
       });
     }
