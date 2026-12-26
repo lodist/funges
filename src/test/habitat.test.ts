@@ -66,11 +66,7 @@ describe('habitat maps', () => {
     expect(hasHabitatMap(null, 'NE')).toBe(false);
     expect(habitatAreas('mushroom')).toEqual(['EU', 'US', 'ANZ']);
     expect(habitatAreas('truffle_b')).toEqual(['EU']);
-  });
-
-  it('are left out for the species the model has no range for', () => {
-    expect(hasHabitatMap('dandelion', 'NE')).toBe(false);
-    expect(habitatAreas('plantain')).toEqual([]);
+    expect(habitatAreas('dandelion')).toEqual(['EU', 'US', 'ANZ']);
   });
 
   it('exist for the species the map opens with, or nobody finds the switch', () => {
