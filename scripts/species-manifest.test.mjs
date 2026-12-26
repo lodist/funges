@@ -806,6 +806,10 @@ test('a climate gate maps known normals to two different values', () => {
     check({ summer_tmean: [20.7, 18.7], autumn_rain: [1.03, 1.71] }),
     /climate_gate/
   );
+  assert.doesNotMatch(
+    check({ winter_tmean: [3, 7], local_summer_tmean: [14, 17] }),
+    /climate_gate/
+  );
   assert.match(check({ summer_tmean: [18.7, 18.7] }), /climate_gate/);
   assert.match(check({ july_rain: [1, 2] }), /climate_gate/);
   assert.match(check({}), /climate_gate/);
