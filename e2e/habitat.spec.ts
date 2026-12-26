@@ -18,10 +18,11 @@ test('the habitat view survives a change to the dark theme', async ({
   // The loader shows until a map is in: only a loaded map can hit the crash.
   const loader = page.locator('img[src*="loading_squirrel"]');
   const mapLoads = async () => {
-    await expect(loader).toBeVisible();
+    await expect(loader).toBeVisible({ timeout: 45_000 });
     await expect(loader).toHaveCount(0, { timeout: 45_000 });
   };
-  await page.goto('/map?species=mushroom');
+  // Not waiting for the page to finish loading: by then the loader can be gone.
+  await page.goto('/map?species=mushroom', { waitUntil: 'commit' });
   await mapLoads();
 
   const habitat = page.getByRole('button', { name: 'Habitat', exact: true });
