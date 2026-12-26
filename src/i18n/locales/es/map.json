@@ -122,8 +122,7 @@
   },
   "habitat": {
     "low": "Menos apto",
-    "high": "Más apto",
-    "note": "Cuanto más altos los picos, más apto es el terreno; no indican la altitud. También puede crecer donde no hay ninguno."
+    "high": "Más apto"
   },
   "offline": {
     "title": "Sin conexión",

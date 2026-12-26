@@ -1332,7 +1332,6 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
         low: t('habitat.low'),
         label: t('view.habitat'),
         high: t('habitat.high'),
-        note: t('habitat.note'),
       }
     : spectacle
       ? {

@@ -25,10 +25,9 @@ describe('MapDock', () => {
     expect(onViewChange).toHaveBeenCalledWith('habitat');
   });
 
-  it('has no days in the habitat view, and says how to read it', () => {
-    render(<MapDock view='habitat' note={'How to read it'} />);
+  it('has no days in the habitat view', () => {
+    render(<MapDock view='habitat' />);
     expect(days()).toBeNull();
     expect(screen.queryByRole('slider')).toBeNull();
-    expect(screen.getByText('How to read it')).toBeInTheDocument();
   });
 });

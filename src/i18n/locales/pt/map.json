@@ -122,8 +122,7 @@
   },
   "habitat": {
     "low": "Menos adequado",
-    "high": "Mais adequado",
-    "note": "Quanto mais altos os picos, mais adequado é o terreno; não indicam a altitude. A espécie também pode crescer onde não há nenhum."
+    "high": "Mais adequado"
   },
   "offline": {
     "title": "Sem conexão",

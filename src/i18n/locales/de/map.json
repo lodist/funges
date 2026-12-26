@@ -122,8 +122,7 @@
   },
   "habitat": {
     "low": "Weniger geeignet",
-    "high": "Besser geeignet",
-    "note": "Je höher die Spitzen, desto besser eignet sich das Gebiet; die Meereshöhe zeigen sie nicht. Die Art kann auch dort wachsen, wo keine sind."
+    "high": "Besser geeignet"
   },
   "offline": {
     "title": "Keine Verbindung",

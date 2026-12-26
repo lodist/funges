@@ -124,8 +124,7 @@
   },
   "habitat": {
     "low": "Mniej odpowiednie",
-    "high": "Bardziej odpowiednie",
-    "note": "Im wyższe kolce, tym lepsze warunki; nie pokazują wysokości nad poziomem morza. Gatunek może rosnąć także tam, gdzie ich nie ma."
+    "high": "Bardziej odpowiednie"
   },
   "offline": {
     "title": "Jesteś offline",

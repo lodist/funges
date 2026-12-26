@@ -122,8 +122,7 @@
   },
   "habitat": {
     "low": "Meno adatto",
-    "high": "Più adatto",
-    "note": "Più le punte sono alte, più il terreno è adatto; non indicano l'altitudine. La specie può crescere anche dove non ce ne sono."
+    "high": "Più adatto"
   },
   "offline": {
     "title": "Nessuna connessione",

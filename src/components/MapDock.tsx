@@ -13,8 +13,6 @@ interface MapDockProps {
   low?: string;
   label?: string;
   high?: string;
-  /** A line under the scale, where the colours need a word more. */
-  note?: string;
   /** The view on the map, where the species has a habitat map to switch to;
    *  left out, there is no switch and the dock is the forecast's. */
   view?: MapView;
@@ -39,7 +37,6 @@ export default function MapDock({
   low,
   label,
   high,
-  note,
   view,
   onViewChange,
   className,
@@ -171,7 +168,6 @@ export default function MapDock({
           className='h-2 rounded-full'
           style={{ background: gradient ?? getScoreGradientCss() }}
         />
-        {note && <p className='mt-2 text-xs text-happy-100'>{note}</p>}
       </div>
     </div>
   );

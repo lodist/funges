@@ -122,8 +122,7 @@
   },
   "habitat": {
     "low": "Moins adapté",
-    "high": "Plus adapté",
-    "note": "Plus les pics sont hauts, mieux le terrain lui convient ; ils n'indiquent pas l'altitude. L'espèce peut aussi pousser là où il n'y en a pas."
+    "high": "Plus adapté"
   },
   "offline": {
     "title": "Hors connexion",
