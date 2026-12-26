@@ -121,10 +121,15 @@ own tile host. Beyond the sources above it is drawn from:
   <https://doi.org/10.5281/zenodo.7254221>. © ESA WorldCover project 2021.
   Contains modified Copernicus Sentinel data (2021) processed by the ESA
   WorldCover consortium.
-- **European Tree Genus Map 2020**, credited on the app's Instructions page.
+- Europe: **European Tree Genus Map 2020**, credited on the app's Instructions page.
+- United States: **U.S. Forest Type Groups** (USDA Forest Service), credited on the
+  app's Instructions page.
+- Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New
+  Zealand Land Cover Database v6.0** (LCDB, Manaaki Whenua – Landcare Research), both
+  CC BY 4.0, to tell native forest from planted trees.
 
 The attribution is carried in the source of every habitat layer
-(`HABITAT_ATTRIBUTION` in `src/lib/habitat.ts`).
+(`HABITAT_AREAS` in `src/lib/habitat.ts`).
 
 ## Beech avenue photographs
 

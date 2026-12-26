@@ -21,6 +21,8 @@ import {
 } from '@/lib/forecast';
 import type { RegionId } from '@/lib/data';
 import {
+  HABITAT_AREAS,
+  habitatAreas,
   habitatLayerId,
   hasHabitatMap,
   isHabitatLayer,
@@ -572,7 +574,14 @@ export const useMapStore = create<MapState>()(
             const shown =
               habitat &&
               selectedSpecies !== null &&
-              id === habitatLayerId(selectedSpecies, darkLayersVisible);
+              habitatAreas(selectedSpecies).some(
+                area =>
+                  id ===
+                    habitatLayerId(selectedSpecies, area, darkLayersVisible) &&
+                  HABITAT_AREAS[area].regions.some(region =>
+                    regionInView(region.toLowerCase(), bounds)
+                  )
+              );
             mapRef.setLayoutProperty(
               id,
               'visibility',

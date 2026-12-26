@@ -74,8 +74,9 @@ import {
   unixDay,
 } from '@/lib/bloom';
 import {
-  HABITAT_ATTRIBUTION,
+  HABITAT_AREAS,
   HABITAT_MAX_ZOOM,
+  habitatAreas,
   habitatGradientCss,
   habitatLayerId,
   habitatResampling,
@@ -1417,18 +1418,19 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     // style is in, mapLoaded still true from the old one: the store holds a map
     // only once its style is there, and mapLoaded runs this again then.
     if (useMapStore.getState().mapRef !== instance) return;
-    const id = habitatLayerId(selectedSpecies, darkLayersVisible);
-    if (!instance.getSource(id)) {
-      instance.addSource(id, {
-        type: 'raster',
-        url: habitatTilesUrl(selectedSpecies, darkLayersVisible),
-        // The tiles are 512 px: drawn at 256 they are sharp on a dense screen,
-        // and a plain one needs only a quarter of them.
-        tileSize: instance.getPixelRatio() > 1 ? 256 : 512,
-        attribution: HABITAT_ATTRIBUTION,
-      });
-    }
-    if (!instance.getLayer(id)) {
+    for (const area of habitatAreas(selectedSpecies)) {
+      const id = habitatLayerId(selectedSpecies, area, darkLayersVisible);
+      if (!instance.getSource(id)) {
+        instance.addSource(id, {
+          type: 'raster',
+          url: habitatTilesUrl(selectedSpecies, area, darkLayersVisible),
+          // The tiles are 512 px: drawn at 256 they are sharp on a dense screen,
+          // and a plain one needs only a quarter of them.
+          tileSize: instance.getPixelRatio() > 1 ? 256 : 512,
+          attribution: HABITAT_AREAS[area].attribution,
+        });
+      }
+      if (instance.getLayer(id)) continue;
       const layers = instance.getStyle()?.layers ?? [];
       const lastOverlay = layers.reduce(
         (last, layer, index) =>

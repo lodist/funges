@@ -7,7 +7,7 @@ test('the habitat view survives a change to the dark theme', async ({
 }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.route('**/habitat-*.pmtiles', route => route.abort());
+  await page.route('**/habitat/v*/**/*.pmtiles', route => route.abort());
   await page.addInitScript(() => {
     localStorage.setItem('onboardingDismissed', 'true');
     localStorage.setItem('mapView', 'habitat');

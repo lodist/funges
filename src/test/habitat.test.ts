@@ -4,6 +4,7 @@ import { DEFAULT_MAP_SPECIES, SPECIES_DATA } from '@/data/species';
 import { SPECTACLES } from '@/lib/bloom';
 import {
   HABITAT_MAX_ZOOM,
+  habitatAreas,
   habitatGradientCss,
   habitatLayerId,
   habitatResampling,
@@ -15,7 +16,7 @@ import { habitatShown, useMapStore } from '@/store/mapStore';
 const GREEN = 'landuse_green';
 
 /** A map that only remembers which of `ids` are visible. */
-function fakeMap(ids: string[]) {
+function fakeMap(ids: string[], [west, south, east, north] = [0, 40, 15, 50]) {
   const shown = new Map<string, string>();
   return {
     shown,
@@ -28,10 +29,10 @@ function fakeMap(ids: string[]) {
         ),
       }),
       getBounds: () => ({
-        getWest: () => 0,
-        getEast: () => 15,
-        getSouth: () => 40,
-        getNorth: () => 50,
+        getWest: () => west,
+        getEast: () => east,
+        getSouth: () => south,
+        getNorth: () => north,
       }),
       setLayoutProperty: (id: string, _name: string, value: string) =>
         shown.set(id, value),
@@ -41,9 +42,10 @@ function fakeMap(ids: string[]) {
   };
 }
 
-const LIGHT = habitatLayerId('mushroom', false);
-const DARK = habitatLayerId('mushroom', true);
-const TRUMPET_LIGHT = habitatLayerId('black_chant', false);
+const LIGHT = habitatLayerId('mushroom', 'EU', false);
+const DARK = habitatLayerId('mushroom', 'EU', true);
+const US_LIGHT = habitatLayerId('mushroom', 'US', false);
+const TRUMPET_LIGHT = habitatLayerId('black_chant', 'EU', false);
 const LAYERS = [
   GREEN,
   'hillshade',
@@ -51,27 +53,38 @@ const LAYERS = [
   'mushroom_se',
   LIGHT,
   DARK,
+  US_LIGHT,
   TRUMPET_LIGHT,
 ];
 
 describe('habitat maps', () => {
-  it('exist for the drawn species, in Europe only', () => {
+  it('exist where the species has a forecast', () => {
     expect(hasHabitatMap('mushroom', 'NE')).toBe(true);
-    expect(hasHabitatMap('liberty_cap', 'SE')).toBe(true);
-    expect(hasHabitatMap('mushroom', 'USE')).toBe(false);
-    expect(hasHabitatMap('walnut', 'NE')).toBe(false);
+    expect(hasHabitatMap('walnut', 'USW')).toBe(true);
+    expect(hasHabitatMap('kawakawa', 'ANZ')).toBe(true);
+    expect(hasHabitatMap('kawakawa', 'SE')).toBe(false);
     expect(hasHabitatMap(null, 'NE')).toBe(false);
+    expect(habitatAreas('mushroom')).toEqual(['EU', 'US', 'ANZ']);
+    expect(habitatAreas('truffle_b')).toEqual(['EU']);
+  });
+
+  it('are left out for the species the model has no range for', () => {
+    expect(hasHabitatMap('dandelion', 'NE')).toBe(false);
+    expect(habitatAreas('plantain')).toEqual([]);
   });
 
   it('exist for the species the map opens with, or nobody finds the switch', () => {
-    expect(hasHabitatMap(DEFAULT_MAP_SPECIES, 'NE')).toBe(true);
+    for (const region of ['NE', 'SE', 'USE', 'USW', 'ANZ'] as const)
+      expect(hasHabitatMap(DEFAULT_MAP_SPECIES, region)).toBe(true);
   });
 
-  it('have one tileset per theme', () => {
-    expect(habitatTilesUrl('mushroom', false)).toMatch(
-      /^pmtiles:\/\/.+\/habitat-mushroom-ember\.pmtiles$/
+  it('have one tileset per area and theme', () => {
+    expect(habitatTilesUrl('mushroom', 'EU', false)).toMatch(
+      /^pmtiles:\/\/.+\/habitat\/v\d+\/EU\/mushroom-light\.pmtiles$/
     );
-    expect(habitatTilesUrl('mushroom', true)).toMatch(/-night\.pmtiles$/);
+    expect(habitatTilesUrl('mushroom', 'US', true)).toMatch(
+      /\/USA\/mushroom-dark\.pmtiles$/
+    );
     expect(habitatGradientCss(false)).not.toBe(habitatGradientCss(true));
   });
 
@@ -92,7 +105,9 @@ describe('habitat maps', () => {
       ...SPECIES_DATA.map(species => species.id),
       ...SPECTACLES.map(spectacle => spectacle.code),
     ];
-    expect(codes.filter(code => LIGHT.startsWith(code))).toEqual([]);
+    expect(
+      codes.filter(code => LIGHT.startsWith(code) || US_LIGHT.startsWith(code))
+    ).toEqual([]);
   });
 });
 
@@ -136,12 +151,24 @@ describe('the habitat view on the map', () => {
     ]);
   });
 
+  it('shows the areas in view', () => {
+    const { map, shown } = fakeMap(LAYERS, [-120, 30, -80, 48]);
+    useMapStore.setState({ mapRef: map, forecastRegion: 'USW' });
+    useMapStore.getState().updateVisibleLayers();
+    expect(shown.get(US_LIGHT)).toBe('visible');
+    expect(shown.get(LIGHT)).toBe('none');
+  });
+
   it('waits where there is no habitat map, without forgetting the choice', () => {
-    useMapStore.setState({ forecastRegion: 'USE' });
+    useMapStore.setState({
+      selectedSpecies: 'black_chant',
+      forecastRegion: 'ANZ',
+    });
     expect(habitatShown(useMapStore.getState())).toBe(false);
-    expect(visible()).toContain('mushroom_ne');
+    expect(visible()).not.toContain(TRUMPET_LIGHT);
     useMapStore.setState({ forecastRegion: 'SE' });
     expect(habitatShown(useMapStore.getState())).toBe(true);
+    expect(visible()).toEqual([TRUMPET_LIGHT]);
   });
 
   it('is off without a connection: its tiles are not in the offline packages', () => {

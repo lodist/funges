@@ -1,30 +1,49 @@
 import type { ExpressionSpecification } from 'maplibre-gl';
-import type { ForecastRegion } from '@/data/species';
+import { getSpeciesById, type ForecastRegion } from '@/data/species';
 
 /**
  * The habitat view: where a species can grow, next to the forecast's when. One
- * static raster tileset per species, spikes drawn offline from the model's place
- * part (range, host trees, soil, altitude, land cover) with no weather in it, so
- * the files change only when the model does. The colours are painted into the
+ * static raster tileset per species and area, spikes drawn offline from the model's
+ * place part (range, host trees, soil, altitude, land cover) with no weather in it,
+ * so the files change only when the model does. The colours are painted into the
  * tiles, which is why each theme has its own.
  */
 export type MapView = 'forecast' | 'habitat';
 
+// The version goes up when the tiles are redrawn: an app still in someone's cache
+// keeps reading the set it was built for, never a mix of old and new.
 // VITE_HABITAT_TILES_URL points a local build at tiles that are not on R2 yet.
 const TILES =
-  import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/EU/habitat';
+  import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/habitat/v1';
 
-// ponytail: the species whose tiles are drawn; a manifest on R2 once there are many.
-const HABITAT_SPECIES: ReadonlySet<string> = new Set([
-  'boletus',
-  'mushroom',
-  'black_chant',
-  'liberty_cap',
-]);
-const HABITAT_REGIONS: ReadonlySet<ForecastRegion> = new Set(['NE', 'SE']);
+export type HabitatArea = 'EU' | 'US' | 'ANZ';
 
-export const HABITAT_ATTRIBUTION =
-  '© ESA WorldCover project 2021, European Tree Genus Map 2020';
+/** Each area's forecast regions, folder on the tile host and data to credit. A
+ *  species' heights are on one scale within an area, not across areas. */
+export const HABITAT_AREAS: Record<
+  HabitatArea,
+  { regions: readonly ForecastRegion[]; folder: string; attribution: string }
+> = {
+  EU: {
+    regions: ['NE', 'SE'],
+    folder: 'EU',
+    attribution: '© ESA WorldCover project 2021, European Tree Genus Map 2020',
+  },
+  US: {
+    regions: ['USE', 'USW'],
+    folder: 'USA',
+    attribution: '© ESA WorldCover project 2021, USDA Forest Service',
+  },
+  ANZ: {
+    regions: ['ANZ'],
+    folder: 'ANZ',
+    attribution: '© ESA WorldCover project 2021, ABARES, Landcare Research',
+  },
+};
+
+// The model has no range for these two, because they grow nearly everywhere: a
+// habitat map of them would only show where the land is not farmed.
+const WITHOUT_RANGE: ReadonlySet<string> = new Set(['dandelion', 'plantain']);
 
 /** How far the map zooms in on a habitat: past it the model has nothing finer to
  *  show. */
@@ -51,18 +70,32 @@ export const hasHabitatMap = (
   region: ForecastRegion
 ): species is string =>
   species !== null &&
-  HABITAT_SPECIES.has(species) &&
-  HABITAT_REGIONS.has(region);
+  !WITHOUT_RANGE.has(species) &&
+  (getSpeciesById(species)?.forecastRegions?.includes(region) ?? false);
+
+/** The areas `species` has a habitat map in. */
+export const habitatAreas = (species: string): HabitatArea[] =>
+  (Object.keys(HABITAT_AREAS) as HabitatArea[]).filter(area =>
+    HABITAT_AREAS[area].regions.some(region => hasHabitatMap(species, region))
+  );
 
 const HABITAT_LAYER_PREFIX = 'habitat-';
+const theme = (dark: boolean) => (dark ? 'dark' : 'light');
 // Not `<species>_...`: the store takes any id starting with a species code for
 // one of its score layers.
-export const habitatLayerId = (species: string, dark: boolean): string =>
-  `${HABITAT_LAYER_PREFIX}${species}-${dark ? 'night' : 'ember'}`;
+export const habitatLayerId = (
+  species: string,
+  area: HabitatArea,
+  dark: boolean
+): string => `${HABITAT_LAYER_PREFIX}${area}-${species}-${theme(dark)}`;
 export const isHabitatLayer = (id: string): boolean =>
   id.startsWith(HABITAT_LAYER_PREFIX);
-export const habitatTilesUrl = (species: string, dark: boolean): string =>
-  `pmtiles://${TILES}/${habitatLayerId(species, dark)}.pmtiles`;
+export const habitatTilesUrl = (
+  species: string,
+  area: HabitatArea,
+  dark: boolean
+): string =>
+  `pmtiles://${TILES}/${HABITAT_AREAS[area].folder}/${species}-${theme(dark)}.pmtiles`;
 
 // The colours the tiles are painted with, low to high: the score ramp down to its
 // burgundy and on to near black on the light themes, ember to gold on the dark
