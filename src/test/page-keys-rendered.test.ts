@@ -35,6 +35,11 @@ const REQUIRED: Array<{
     keys: Object.keys(enPrivacy.photos),
   },
   {
+    page: 'privacy',
+    prefix: 'usage',
+    keys: Object.keys(enPrivacy.usage),
+  },
+  {
     page: 'instructions',
     prefix: 'mission',
     keys: Object.keys(enInstructions.mission),

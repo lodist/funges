@@ -20,6 +20,12 @@
     "model": "Damit die Identifizierung auf dem Gerät möglich ist, wird einmalig ein Erkennungsmodell heruntergeladen und im Browserspeicher behalten. Dieser Download ist eine gewöhnliche Anfrage für eine Datei beim Speicheranbieter, der wie jeder Webserver übliche Serverprotokolle wie die IP-Adresse führt; die Anfrage enthält keine Informationen über dich oder deine Fotos. Du kannst das Modell jederzeit über den Identifizierungsfenster von deinem Gerät löschen.",
     "camera": "Die App hat keinen dauerhaften Zugriff auf deine Kamera. Beim Fotografieren öffnet sich die Kamera deines Geräts, und nur das eine von dir gewählte Foto wird an die App übergeben."
   },
+  "usage": {
+    "title": "Nutzungsstatistik",
+    "count": "Um zu wissen, wie viele Menschen Funges nutzen, sendet die App unserem Server eine anonyme Nachricht pro Tag, nach deinem ersten Tippen, Tastendruck oder Scrollen. Die Nachricht sagt nur, ob es die erste dieses Geräts in der Woche und im Monat ist. Wir zählen sie zu den Summen für Tag, Woche und Monat und behalten sonst nichts: keine Kennung, kein Konto, keinen Standort und keine besuchte Seite. Wie jede Anfrage kommt sie von einer IP-Adresse; diese dient nur dazu, Missbrauch zu verhindern, und wird nicht mit den Summen gespeichert.",
+    "device": "Damit ein Gerät nur einmal zählt, speichert die App das Datum ihrer letzten Nachricht in deinem Browserspeicher. Wenn du die Daten der Website löschst, wird es entfernt.",
+    "cloudflare": "Cloudflare, das unsere Seiten ausliefert, misst sie auch mit seinem Dienst Web Analytics: Seitenaufrufe, die Website, von der ein Besuch kam, den Browser, das Land und die Ladezeit der Seiten. Laut Cloudflare werden dafür weder Cookies noch Browserspeicher verwendet und Besucher nicht an ihrer IP-Adresse oder ihrem Browser wiedererkannt."
+  },
   "rights": {
     "title": "Deine Rechte",
     "intro": "Nach der Datenschutz-Grundverordnung der EU (DSGVO), dem spanischen Datenschutzgesetz (LOPDGDD) und, für Nutzer in der Schweiz, dem Schweizer Bundesgesetz über den Datenschutz (DSG) hast du diese Rechte an den personenbezogenen Daten, die Funges über dich speichert (nur Huerta-Konten), und an Daten, die Drittanbieterdienste haben:",
@@ -49,7 +55,7 @@
     "intro": "Bei Fragen oder Anliegen zu dieser Datenschutzerklärung wende dich bitte an:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Letzte Aktualisierung am: 07.11.2026",
+  "lastUpdated": "Letzte Aktualisierung am: 26.12.2026",
   "accounts": {
     "title": "Huerta-Konten",
     "content": "Du meldest dich bei Huerta mit deinem Google-Konto an. Google teilt uns deine E-Mail-Adresse und eine Nummer mit, die dein Google-Konto kennzeichnet; wir speichern beides zusammen mit deiner Sprache und Zeitzone, damit du dich auf jedem Gerät anmelden kannst und die Hinweise zur richtigen Zeit bekommst. Wir speichern deine Gärten: ihre Namen, ihre Pläne und ihren Ort, auf etwa 1 km gerundet, nie deine Adresse.",

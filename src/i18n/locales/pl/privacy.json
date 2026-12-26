@@ -20,6 +20,12 @@
     "model": "Aby rozpoznawanie na urządzeniu było możliwe, model rozpoznawania jest jednorazowo pobierany i przechowywany w pamięci przeglądarki. To pobranie jest zwykłym żądaniem pliku skierowanym do dostawcy usługi przechowywania plików, który – jak każdy serwer internetowy – prowadzi standardowe logi serwera, obejmujące m.in. adres IP; żądanie nie zawiera żadnych informacji o Użytkowniku ani o jego zdjęciach. Użytkownik może w każdej chwili usunąć model ze swojego urządzenia z poziomu ekranu rozpoznawania.",
     "camera": "Aplikacja nie ma stałego dostępu do aparatu. Zrobienie zdjęcia otwiera aparat urządzenia, a do aplikacji trafia wyłącznie to jedno zdjęcie, które wybierze Użytkownik."
   },
+  "usage": {
+    "title": "Statystyki użytkowania",
+    "count": "Aby wiedzieć, ile osób korzysta z Funges, aplikacja wysyła na nasz serwer jedną anonimową wiadomość dziennie, po pierwszym dotknięciu, naciśnięciu klawisza lub przewinięciu. Wiadomość mówi tylko, czy jest pierwszą z tego urządzenia w danym tygodniu i miesiącu. Dodajemy ją do sum dla dnia, tygodnia i miesiąca i nie zachowujemy niczego więcej: ani identyfikatora, ani konta, ani lokalizacji, ani odwiedzonej strony. Jak każde żądanie, przychodzi ona z adresu IP, który służy wyłącznie do zapobiegania nadużyciom i nie jest przechowywany razem z sumami.",
+    "device": "Aby każde urządzenie było liczone tylko raz, aplikacja zapisuje datę swojej ostatniej wiadomości w pamięci przeglądarki. Usunięcie danych witryny usuwa również tę datę.",
+    "cloudflare": "Cloudflare, który dostarcza nasze strony, mierzy je także za pomocą swojej usługi Web Analytics: odsłony, witrynę, z której pochodzi wizyta, przeglądarkę, kraj i szybkość wczytywania stron. Według Cloudflare usługa ta nie używa plików cookie ani pamięci przeglądarki i nie rozpoznaje odwiedzających po adresie IP ani przeglądarce."
+  },
   "rights": {
     "title": "Prawa Użytkownika",
     "intro": "Na podstawie unijnego ogólnego rozporządzenia o ochronie danych (RODO), hiszpańskiej ustawy o ochronie danych osobowych (LOPDGDD) oraz – w przypadku Użytkowników w Szwajcarii – szwajcarskiej federalnej ustawy o ochronie danych (FADP) Użytkownikowi przysługują następujące prawa w odniesieniu do danych osobowych, które Funges przechowuje na jego temat (wyłącznie konta Huerta), oraz do danych przechowywanych przez usługi podmiotów trzecich:",
@@ -49,7 +55,7 @@
     "intro": "W przypadku pytań lub wątpliwości dotyczących niniejszej Polityki prywatności prosimy o kontakt:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Ostatnia aktualizacja: 07.11.2026",
+  "lastUpdated": "Ostatnia aktualizacja: 26.12.2026",
   "accounts": {
     "title": "Konta Huerta",
     "content": "Użytkownik loguje się do konta Huerta za pomocą swojego konta Google. Google przekazuje nam adres e-mail Użytkownika i numer identyfikujący jego konto Google; przechowujemy jedno i drugie wraz z językiem i strefą czasową Użytkownika, aby umożliwić mu logowanie się na dowolnym urządzeniu i otrzymywanie powiadomień o właściwej porze. Przechowujemy też ogrody Użytkownika: ich nazwy, plany i lokalizację zaokrągloną do ok. 1 km, nigdy natomiast jego adresu.",

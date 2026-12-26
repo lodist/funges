@@ -92,6 +92,19 @@ export default function PrivacyPolicyPage() {
             </div>
           </section>
 
+          {/* Usage statistics: the daily count (lib/active-day) and Cloudflare's
+              own script, which it adds to the pages it delivers. */}
+          <section className='bg-card rounded-lg p-6 shadow-sm'>
+            <h2 className='text-xl font-semibold text-foreground dark:text-white mb-4'>
+              {t('usage.title')}
+            </h2>
+            <div className='space-y-4 text-foreground leading-relaxed'>
+              <p>{t('usage.count')}</p>
+              <p>{t('usage.device')}</p>
+              <p>{t('usage.cloudflare')}</p>
+            </div>
+          </section>
+
           {/* Your Rights */}
           <section className='bg-card rounded-lg p-6 shadow-sm'>
             <h2 className='text-xl font-semibold text-foreground dark:text-white mb-4'>

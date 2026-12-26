@@ -20,6 +20,12 @@
     "model": "Pour que l'identification sur l'appareil soit possible, un modèle de reconnaissance est téléchargé une fois et conservé dans le stockage du navigateur. Ce téléchargement est une requête ordinaire pour un fichier auprès du fournisseur de stockage, qui conserve des journaux de serveur habituels comme l'adresse IP, comme tout serveur web ; la requête ne transporte aucune information sur toi ni sur tes photos. Tu peux supprimer le modèle de ton appareil à tout moment depuis l'écran d'identification.",
     "camera": "L'application n'a aucun accès continu à ton appareil photo. Prendre une photo ouvre l'appareil photo de ton téléphone, et seule la photo que tu choisis est transmise à l'application."
   },
+  "usage": {
+    "title": "Statistiques d’utilisation",
+    "count": "Pour savoir combien de personnes utilisent Funges, l’application envoie à notre serveur un message anonyme par jour, après votre premier appui, votre première frappe ou votre premier défilement. Ce message indique seulement s’il est le premier de cet appareil dans la semaine et dans le mois. Nous l’ajoutons aux totaux du jour, de la semaine et du mois et ne conservons rien d’autre : ni identifiant, ni compte, ni position, ni page visitée. Comme toute requête, il arrive depuis une adresse IP, qui sert uniquement à empêcher les abus et n’est pas conservée avec les totaux.",
+    "device": "Pour ne compter chaque appareil qu’une fois, l’application garde la date de son dernier message dans le stockage de votre navigateur. Effacer les données du site la supprime.",
+    "cloudflare": "Cloudflare, qui distribue nos pages, les mesure aussi avec son service Web Analytics : pages vues, site d’où vient une visite, navigateur, pays et vitesse de chargement. Selon Cloudflare, ce service n’utilise ni cookies ni stockage du navigateur et ne reconnaît pas les visiteurs à leur adresse IP ou à leur navigateur."
+  },
   "rights": {
     "title": "Vos droits",
     "intro": "En vertu du règlement général sur la protection des données de l’UE (RGPD), de la loi espagnole sur la protection des données (LOPDGDD) et, pour les utilisateurs en Suisse, de la loi fédérale suisse sur la protection des données (LPD), vous disposez de ces droits sur les données personnelles que Funges conserve à votre sujet (comptes Huerta uniquement) et sur les données détenues par des services tiers :",
@@ -49,7 +55,7 @@
     "intro": "Pour toute question ou préoccupation concernant cette politique de confidentialité, veuillez contacter :",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Dernière mise à jour : 07.11.2026",
+  "lastUpdated": "Dernière mise à jour : 26.12.2026",
   "accounts": {
     "title": "Comptes Huerta",
     "content": "Vous vous connectez à Huerta avec votre compte Google. Google nous transmet votre adresse e-mail et un numéro qui identifie votre compte Google ; nous les conservons, avec votre langue et votre fuseau horaire, pour que vous puissiez vous connecter sur n’importe quel appareil et recevoir les alertes au bon moment. Nous conservons vos potagers : leurs noms, leurs plans et leur emplacement arrondi à environ 1 km, jamais votre adresse.",

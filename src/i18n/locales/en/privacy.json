@@ -20,6 +20,12 @@
     "model": "To make on-device identification possible, a recognition model is downloaded once and kept in your browser storage. That download is an ordinary request for a file from the storage provider, which keeps standard server logs such as IP address, as any web server does; the request carries no information about you or your photos. You can delete the model from your device at any time from the identification screen.",
     "camera": "The app has no continuous access to your camera. Taking a photo opens your device camera, and only the single photo you choose is passed to the app."
   },
+  "usage": {
+    "title": "Usage Statistics",
+    "count": "To know how many people use Funges, the app sends our server one anonymous message a day, after your first tap, key press or scroll. The message says only whether it is this device’s first that week and that month. We add it to the totals for the day, the week and the month and keep nothing else: no identifier, no account, no location and no page visited. Like any request, it arrives from an IP address, which is used only to stop abuse and is not kept with the totals.",
+    "device": "So that a device is counted once, the app keeps the date of its last message in your browser storage. Deleting the site’s data removes it.",
+    "cloudflare": "Cloudflare, which delivers our pages, also measures them with its Web Analytics: page views, the site a visit came from, the browser, the country and how fast pages load. According to Cloudflare, this uses no cookies or browser storage and does not recognise visitors by their IP address or browser."
+  },
   "rights": {
     "title": "Your Rights",
     "intro": "Under the EU General Data Protection Regulation (GDPR), Spain’s data protection law (LOPDGDD) and, for users in Switzerland, the Swiss Federal Act on Data Protection (FADP), you have these rights over the personal data Funges keeps about you (Huerta accounts only) and over data held by third-party services:",
@@ -49,7 +55,7 @@
     "intro": "For any questions or concerns regarding this Privacy Policy, please contact:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Last updated on: 07.11.2026",
+  "lastUpdated": "Last updated on: 26.12.2026",
   "accounts": {
     "title": "Huerta accounts",
     "content": "You sign in to Huerta with your Google account. Google tells us your email address and a number that identifies your Google account; we keep both, with your language and time zone, so you can sign in on any device and get alerts at the right time. We keep your gardens: their names, their plans and their place rounded to about 1 km, never your address.",

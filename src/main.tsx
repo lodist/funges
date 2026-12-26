@@ -8,6 +8,7 @@ import './index.css';
 import { i18nReady } from './i18n';
 import { initializeHtmlLocalization } from '@/lib/html-localization';
 import '@/lib/pwa';
+import { countActiveDays } from '@/lib/active-day';
 import { hydrateOfflineSources } from '@/lib/offlineCache';
 import { useOfflineStore } from '@/store/offlineStore';
 import { useMapStore } from '@/store/mapStore';
@@ -52,6 +53,7 @@ async function bootstrap(): Promise<void> {
 }
 
 void bootstrap();
+countActiveDays();
 
 const splash = document.getElementById('app-splash');
 requestAnimationFrame(() => window.setTimeout(() => splash?.remove(), 1000));

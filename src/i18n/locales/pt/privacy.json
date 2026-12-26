@@ -20,6 +20,12 @@
     "model": "Para que a identificação no dispositivo seja possível, um modelo de reconhecimento é descarregado uma vez e mantido no armazenamento do navegador. Esse descarregamento é um pedido comum de um ficheiro ao fornecedor de armazenamento, que mantém registos de servidor habituais como o endereço IP, como qualquer servidor web; o pedido não transporta informação sobre ti nem sobre as tuas fotografias. Podes eliminar o modelo do teu dispositivo em qualquer momento a partir do ecrã de identificação.",
     "camera": "A aplicação não tem acesso contínuo à tua câmara. Tirar uma fotografia abre a câmara do teu dispositivo, e apenas a fotografia que escolheres é passada à aplicação."
   },
+  "usage": {
+    "title": "Estatísticas de uso",
+    "count": "Para saber quantas pessoas usam o Funges, o app envia ao nosso servidor uma mensagem anônima por dia, depois do seu primeiro toque, tecla pressionada ou rolagem. A mensagem diz apenas se é a primeira deste dispositivo naquela semana e naquele mês. Nós a somamos aos totais do dia, da semana e do mês e não guardamos mais nada: nem identificador, nem conta, nem localização, nem página visitada. Como qualquer solicitação, ela chega de um endereço IP, que é usado apenas para impedir abusos e não é guardado com os totais.",
+    "device": "Para contar cada dispositivo uma única vez, o app guarda a data da sua última mensagem no armazenamento do navegador. Apagar os dados do site a remove.",
+    "cloudflare": "A Cloudflare, que entrega nossas páginas, também as mede com o seu serviço Web Analytics: visualizações de página, o site de onde veio uma visita, o navegador, o país e a velocidade de carregamento. Segundo a Cloudflare, o serviço não usa cookies nem armazenamento do navegador e não reconhece os visitantes pelo endereço IP ou pelo navegador."
+  },
   "rights": {
     "title": "Seus Direitos",
     "intro": "Pelo Regulamento Geral de Proteção de Dados da UE (RGPD), pela lei espanhola de proteção de dados (LOPDGDD) e, para usuários na Suíça, pela Lei Federal suíça de Proteção de Dados (LPD), você tem estes direitos sobre os dados pessoais que o Funges guarda sobre você (apenas contas Huerta) e sobre os dados mantidos por serviços de terceiros:",
@@ -49,7 +55,7 @@
     "intro": "Para quaisquer dúvidas ou preocupações sobre esta Política de Privacidade, entre em contato:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Última atualização em: 07.11.2026",
+  "lastUpdated": "Última atualização em: 26.12.2026",
   "accounts": {
     "title": "Contas Huerta",
     "content": "Você entra no Huerta com sua conta do Google. O Google nos informa seu endereço de e-mail e um número que identifica sua conta do Google; guardamos os dois, junto com seu idioma e fuso horário, para que você possa entrar em qualquer dispositivo e receber os alertas na hora certa. Guardamos suas hortas: os nomes, os planos e o local arredondado para cerca de 1 km, nunca seu endereço.",
