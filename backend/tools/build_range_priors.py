@@ -48,7 +48,8 @@ KM_PER_DEG = 111.32
 MACROS = {
     "EU": {"lat": (34.0, 71.5), "lon": (-25.0, 42.5), "env": "EU_RANGE_PRIORS", "regions": ("NE", "SE")},
     "US": {"lat": (24.0, 49.5), "lon": (-125.5, -67.0), "env": "US_RANGE_PRIORS", "regions": ("USE", "USW")},
-    "ANZ": {"lat": (-48.0, -10.0), "lon": (114.0, 179.0), "env": "ANZ_RANGE_PRIORS", "regions": ("ANZ",)},
+    "ANZ": {"lat": (-48.0, -10.0), "lon": (114.0, 179.0), "env": "ANZ_RANGE_PRIORS", "regions": ("ANZ",),
+            "split_lon": 160.0},  # the Tasman Sea: Australia west of it, New Zealand east
 }
 
 SIGMA_KM = 50.0  # smoothing radius: wide enough that one empty cell is not evidence
@@ -79,6 +80,12 @@ CASUAL_DATASETS = (
 # score cannot penalise a false rescue (a planted tree photographed in 2026 is a
 # "real sighting"), so of the two the stricter one is used.
 RESCUE_SHARE = 0.1
+# Where a macro region is split (`split_lon`), a side with at least this many records of a
+# species also judges its own find areas by its own typical share: Christchurch logs so much
+# B. edulis that it set the bar for both countries, and the records near Melbourne read as
+# "does not grow here". Only near records: a country's low share says nothing about its cities
+# where nobody has found it.
+OWN_SHARE_RECORDS = 20
 # The local evidence scoring reads (range_prior.local_records_values): a record of the
 # species within this many km (a box; the adhoc tiles place records to ~0.2°, so less
 # would be noise), else whether its kingdom's records there would have held LOOKED_RECORDS
@@ -87,7 +94,7 @@ RESCUE_SHARE = 0.1
 RECORDED_KM = 10.0
 LOOKED_RECORDS = 3.0
 # Stamped into the published files, so a change of method rebuilds them on the next run.
-METHOD = "possibility-2scale+casual-rescue-v1+local-10km+present-only"
+METHOD = "possibility-2scale+casual-rescue-v1+local-10km+own-country-share+present-only"
 
 
 # --- GBIF vector tiles -----------------------------------------------------
@@ -331,18 +338,33 @@ def casual_presence(target, background):
     return np.where(target > 0, gammaincc(np.maximum(target, 1e-12), background * RESCUE_SHARE * typical), 0.0)
 
 
-def range_prior(targets, backgrounds):
+def own_share_possibility(raw, target, background, split_column):
+    """possibility() with each side of `split_column` held to its own typical share; 0 on a
+    side with fewer than OWN_SHARE_RECORDS records, which has no share to speak of."""
+    out = np.zeros_like(target)
+    for side in (np.s_[:, :split_column], np.s_[:, split_column:]):
+        if raw[side].sum() < OWN_SHARE_RECORDS:
+            continue
+        own = possibility(target[side], background[side])
+        if own is not None:
+            out[side] = own
+    return out
+
+
+def range_prior(targets, backgrounds, own_local=None):
     """Prior in [0, 1] from (local, regional) smoothed counts, following SCALES_KM.
 
     The regional test rules out ground with no records anywhere near it. It may not
     overrule records nearby, or it would average a mountain population away with
-    the lowlands around it; the blend keeps that hand-over free of edges.
+    the lowlands around it; the blend keeps that hand-over free of edges. `own_local`
+    (own_share_possibility) can lift the local test, so it too only counts near records.
     """
     local, regional = (possibility(t, b) for t, b in zip(targets, backgrounds))
     if local is None or regional is None:
         return None
+    lifted = local if own_local is None else np.maximum(local, own_local)
     nearby = np.clip(targets[0], 0, 1)
-    return nearby * local + (1 - nearby) * np.minimum(local, regional)
+    return nearby * lifted + (1 - nearby) * np.minimum(local, regional)
 
 
 def kingdom_key(taxon_key):
@@ -368,7 +390,11 @@ def build_macro(macro, taxon_map, years, workers=4):
             print(f"  [warn] {species}: no GBIF records -- check rangePrior.taxonKeys; no prior")
             continue
         targets = [smooth_counts(raw, lats, s) for s in SCALES_KM]
-        prior = range_prior(targets, backgrounds[kingdom])
+        own_local = None
+        if "split_lon" in macro:
+            column = round((macro["split_lon"] - macro["lon"][0]) / STEP)
+            own_local = own_share_possibility(raw, targets[0], backgrounds[kingdom][0], column)
+        prior = range_prior(targets, backgrounds[kingdom], own_local)
         if prior is None:
             print(f"  {species:22s} {int(raw.sum()):7d} records  SKIP (no cell with a record)")
             continue

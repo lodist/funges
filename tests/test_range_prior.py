@@ -62,6 +62,28 @@ def test_regional_absence_does_not_overrule_records_nearby():
     assert brp.range_prior([local[0], regional[0]], [local[1], regional[1]])[0] > 0.9
 
 
+def test_a_country_judges_its_own_find_areas_by_its_own_share():
+    # Left of column 3 the species is logged a hundred times less than on the right, whose
+    # share is the whole area's. Column 0: a real population there. Column 2: nobody found it.
+    target = np.array([[12.0, 30.0, 0.0, 230.0, 230.0]])
+    background = np.array([[75000.0, 12000.0, 25000.0, 15000.0, 15000.0]])
+    raw = target
+    own = brp.own_share_possibility(raw, target, background, 3)
+    before = brp.range_prior([target, target], [background, background])[0]
+    after = brp.range_prior([target, target], [background, background], own)[0]
+    assert before[0] < 0.1 and after[0] > 0.9
+    assert before[2] < 0.01 and after[2] == before[2]  # no records: the whole area's bar stays
+    assert (after >= before).all()
+
+
+def test_a_country_with_a_handful_of_records_has_no_share_of_its_own():
+    target = np.array([[2.0, 0.0, 230.0, 230.0]])
+    background = np.array([[75000.0, 25000.0, 15000.0, 15000.0]])
+    own = brp.own_share_possibility(target, target, background, 2)
+    assert (own[:, :2] == 0).all()
+    assert own[0, 2] > 0.9
+
+
 def test_only_finds_are_counted(monkeypatch):
     # Surveys also publish what they looked for and did not find.
     urls = []
