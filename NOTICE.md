@@ -122,6 +122,11 @@ own tile host. Beyond the sources above it is drawn from:
   Contains modified Copernicus Sentinel data (2021) processed by the ESA
   WorldCover consortium.
 - Europe: **European Tree Genus Map 2020**, credited on the app's Instructions page.
+- Turkey, which that map does not reach: tree genera estimated by Funges from the
+  **Copernicus Global Land Service Land Cover 100 m, collection 3, epoch 2019**
+  (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>, WorldCover
+  and the ERA5 normals below.
+- Europe: how dry summer and autumn are, from the same **ERA5** monthly normals.
 - United States: **U.S. Forest Type Groups** (USDA Forest Service), credited on the
   app's Instructions page.
 - Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New

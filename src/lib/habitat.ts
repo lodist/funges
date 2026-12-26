@@ -27,7 +27,8 @@ export const HABITAT_AREAS: Record<
   EU: {
     regions: ['NE', 'SE'],
     folder: 'EU',
-    attribution: '© ESA WorldCover project 2021, European Tree Genus Map 2020',
+    attribution:
+      '© ESA WorldCover project 2021, European Tree Genus Map 2020, Copernicus Global Land Service 2019',
   },
   US: {
     regions: ['USE', 'USW'],
