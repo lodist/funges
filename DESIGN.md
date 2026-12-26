@@ -235,7 +235,7 @@ The Data page's season atlas paints _when_ a mushroom fruits, not a score, so it
 
 ### Habitat spikes
 
-The map's Habitat view paints _where_ a species can grow, as fine spikes whose height and colour both carry the same value. There is no ground and no shadow on it: a spike fades out at its foot and the basemap shows between them. Up close the spikes become separate columns, each in one even shade with a thin edge to its neighbour, and they are enlarged unsmoothed so they never go out of focus. On the light themes the colours are the score ramp, taken on to near-black at the tips so the spikes have depth. On the dark themes the ramp's burgundy would sink into the map, so they run from ember to gold: the one place gold appears. The colours are baked into the tiles; `HABITAT_RAMP` (`src/lib/habitat.ts`) repeats them for the legend and changes only together with the tiles. They appear nowhere else.
+The map's Habitat view paints _where_ a species can grow, as fine spikes whose height and colour both carry the same value. There is no ground and no shadow on it: a spike fades out at its foot and the basemap shows between them. Up close the spikes become separate columns, each in one even shade with a thin edge to its neighbour, and they are enlarged unsmoothed so they never go out of focus. On the light themes the colours are the score ramp, taken on to near-black at the tips so the spikes have depth. On the dark themes the ramp's burgundy would sink into the map, so they run from ember to gold: the one place gold appears. The app paints the tiles itself, from stored heights: `HABITAT_RAMP` (`src/lib/habitat-painter.ts`) colours both the spikes and the legend. These colours appear nowhere else.
 
 ### Status
 
