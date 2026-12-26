@@ -87,7 +87,7 @@ RESCUE_SHARE = 0.1
 RECORDED_KM = 10.0
 LOOKED_RECORDS = 3.0
 # Stamped into the published files, so a change of method rebuilds them on the next run.
-METHOD = "possibility-2scale+casual-rescue-v1+local-10km"
+METHOD = "possibility-2scale+casual-rescue-v1+local-10km+present-only"
 
 
 # --- GBIF vector tiles -----------------------------------------------------
@@ -246,6 +246,8 @@ def count_grid(macro, taxon_key, years, workers=4, datasets=()):
         # Human observations only, as in the season curves: specimens carry
         # herbarium-campaign bias and are not the population the app serves.
         ("basisOfRecord", "HUMAN_OBSERVATION"), ("year", years), ("mode", "GEO_CENTROID"),
+        # Finds only: some surveys also publish every species they looked for and did not find.
+        ("occurrenceStatus", "PRESENT"),
     ] + [("datasetKey", d) for d in datasets])
     grid = np.zeros(grid_shape(macro))
     tiles = tiles_for(macro)

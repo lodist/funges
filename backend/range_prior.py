@@ -128,7 +128,8 @@ def attach_climate(species_params, region):
 def climate_gate_values(df, params):
     """Per-row 0-1 from the place's ERA5 monthly normals, for a species bound to a climate
     (the Liberty Cap needs cool summers: a gate keeps it off hot lowland ground its range prior
-    cannot exclude). `climate_gate` maps "summer_tmean" (June-August mean, °C) and
+    cannot exclude; too few people log artichokes to rule the frosty north out). `climate_gate`
+    maps "summer_tmean" (June-August mean, °C), "winter_tmean" (December-February mean) and
     "autumn_rain" (September-November mean, mm/day) to [value at 0, value at 1], linear
     between: falling when the first is the higher. 1.0 without a gate, a grid or a cell.
     A southern region's grid comes with its months moved by six (attach_climate)."""
@@ -137,7 +138,9 @@ def climate_gate_values(df, params):
         return 1.0
     from era5_normals import cells
     i, j, inside = cells(grid, df["Latitude"], df["Longitude"])
-    normals = {"summer_tmean": grid["tmean"][5:8].mean(axis=0), "autumn_rain": grid["rain"][8:11].mean(axis=0)}
+    normals = {"summer_tmean": grid["tmean"][5:8].mean(axis=0),
+               "winter_tmean": grid["tmean"][[11, 0, 1]].mean(axis=0),
+               "autumn_rain": grid["rain"][8:11].mean(axis=0)}
     out = np.ones(len(df))
     for name, (zero, one) in gate.items():
         x = normals[name][i, j].astype(float)

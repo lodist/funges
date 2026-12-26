@@ -62,6 +62,14 @@ def test_regional_absence_does_not_overrule_records_nearby():
     assert brp.range_prior([local[0], regional[0]], [local[1], regional[1]])[0] > 0.9
 
 
+def test_only_finds_are_counted(monkeypatch):
+    # Surveys also publish what they looked for and did not find.
+    urls = []
+    monkeypatch.setattr(brp, "_get", lambda url: urls.append(url) or b"")
+    brp.count_grid({"lat": (40.0, 50.0), "lon": (0.0, 10.0)}, 2875979, "1990,2025")
+    assert urls and all("occurrenceStatus=PRESENT" in url for url in urls)
+
+
 def test_smoothing_keeps_record_counts():
     macro = {"lat": (40.0, 50.0), "lon": (0.0, 20.0)}
     grid = np.zeros(brp.grid_shape(macro))
@@ -199,6 +207,16 @@ def test_climate_gate_cuts_hot_dry_ground_and_keeps_no_evidence():
     np.testing.assert_allclose(range_prior_for_species(df, {"climate_gate": {"summer_tmean": [20.7, 18.7]},
                                                             "era5_normals": half})[1], 0.5)
     assert range_prior_for_species(df, {"climate_gate": gate}) == 1.0  # no grid: open
+
+
+def test_climate_gate_cuts_frosty_ground():
+    tmean = np.full((12, 2, 2), 15.0)
+    tmean[[11, 0, 1]] = [[8.0, 1.0], [5.0, 8.0]]   # December-February
+    grid = {"lat": np.array([50.0, 49.75]), "lon": np.array([0.0, 0.25]), "tmean": tmean,
+            "rain": np.full((12, 2, 2), 3.0)}
+    df = pd.DataFrame({"Latitude": [50.0, 50.0, 49.75], "Longitude": [0.0, 0.25, 0.0]})
+    out = range_prior_for_species(df, {"climate_gate": {"winter_tmean": [3.0, 7.0]}, "era5_normals": grid})
+    np.testing.assert_allclose(out, [1.0, 0.0, 0.5])
 
 
 def test_climate_gate_reads_the_southern_summer(monkeypatch):
