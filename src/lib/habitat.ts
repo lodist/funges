@@ -1,43 +1,52 @@
 import type { ExpressionSpecification } from 'maplibre-gl';
 import { getSpeciesById, type ForecastRegion } from '@/data/species';
+import { HABITAT_RAMP, type HabitatPalette } from '@/lib/habitat-painter';
 
 /**
  * The habitat view: where a species can grow, next to the forecast's when. One
- * static raster tileset per species and area, spikes drawn offline from the model's
+ * static file per species and area with the heights of its spikes, from the model's
  * place part (range, host trees, soil, altitude, land cover) with no weather in it,
- * so the files change only when the model does. The colours are painted into the
- * tiles, which is why each theme has its own.
+ * so the files change only when the model does. The app paints the tiles from the
+ * heights as they come into view (habitat-painter.ts), in the colours of the theme.
  */
 export type MapView = 'forecast' | 'habitat';
 
-// The version goes up when the tiles are redrawn: an app still in someone's cache
+// The version goes up when the files are made again: an app still in someone's cache
 // keeps reading the set it was built for, never a mix of old and new.
-// VITE_HABITAT_TILES_URL points a local build at tiles that are not on R2 yet.
-const TILES =
-  import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/habitat/v1';
+// VITE_HABITAT_TILES_URL points a local build at files that are not on R2 yet.
+const FILES =
+  import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/habitat/v2';
 
 export type HabitatArea = 'EU' | 'US' | 'ANZ';
 
-/** Each area's forecast regions, folder on the tile host and data to credit. A
- *  species' heights are on one scale within an area, not across areas. */
+/** Each area's forecast regions, folder on the tile host, bounds and data to credit.
+ *  A species' heights are on one scale within an area, not across areas. */
 export const HABITAT_AREAS: Record<
   HabitatArea,
-  { regions: readonly ForecastRegion[]; folder: string; attribution: string }
+  {
+    regions: readonly ForecastRegion[];
+    folder: string;
+    bounds: [west: number, south: number, east: number, north: number];
+    attribution: string;
+  }
 > = {
   EU: {
     regions: ['NE', 'SE'],
     folder: 'EU',
+    bounds: [-25, 33.6, 45, 71.4],
     attribution:
       '© ESA WorldCover project 2021, European Tree Genus Map 2020, Copernicus Global Land Service 2019',
   },
   US: {
     regions: ['USE', 'USW'],
     folder: 'USA',
+    bounds: [-125.3, 24.3, -66.6, 49.7],
     attribution: '© ESA WorldCover project 2021, USDA Forest Service',
   },
   ANZ: {
     regions: ['ANZ'],
     folder: 'ANZ',
+    bounds: [113.8, -47.9, 179, -11.8],
     attribution: '© ESA WorldCover project 2021, ABARES, Landcare Research',
   },
 };
@@ -50,8 +59,8 @@ const WITHOUT_RANGE: ReadonlySet<string> = new Set(['dandelion', 'plantain']);
  *  show. */
 export const HABITAT_MAX_ZOOM = 9;
 
-// The deepest zoom in the tiles, 512 px each.
-const HABITAT_TILE_ZOOM = 9;
+/** The tiles painted, 512 px each. */
+export const HABITAT_TILE_ZOOMS = { minzoom: 3, maxzoom: 9 };
 
 /** Where a tile pixel gets bigger than a screen pixel the columns are enlarged as
  *  they are, with their straight edges; smoothed they would go out of focus. */
@@ -61,7 +70,7 @@ export const habitatResampling = (
   'step',
   ['zoom'],
   'linear',
-  HABITAT_TILE_ZOOM - Math.log2(pixelRatio),
+  HABITAT_TILE_ZOOMS.maxzoom - Math.log2(pixelRatio),
   'nearest',
 ];
 
@@ -82,6 +91,7 @@ export const habitatAreas = (species: string): HabitatArea[] =>
 
 const HABITAT_LAYER_PREFIX = 'habitat-';
 const theme = (dark: boolean) => (dark ? 'dark' : 'light');
+const palette = (dark: boolean): HabitatPalette => (dark ? 'night' : 'ember');
 // Not `<species>_...`: the store takes any id starting with a species code for
 // one of its score layers.
 export const habitatLayerId = (
@@ -96,35 +106,9 @@ export const habitatTilesUrl = (
   area: HabitatArea,
   dark: boolean
 ): string =>
-  `pmtiles://${TILES}/${HABITAT_AREAS[area].folder}/${species}-${theme(dark)}.pmtiles`;
-
-// The colours the tiles are painted with, low to high: the score ramp down to its
-// burgundy and on to near black on the light themes, ember to gold on the dark
-// ones. Under the lowest nothing is drawn and the basemap shows.
-const HABITAT_RAMP = {
-  ember: [
-    [0, '#f7c99c'],
-    [14, '#f6b988'],
-    [27, '#ef9562'],
-    [42, '#e0603b'],
-    [58, '#c02a35'],
-    [74, '#800020'],
-    [88, '#4a0a26'],
-    [100, '#25091c'],
-  ],
-  night: [
-    [0, '#8a3b2f'],
-    [14, '#a34632'],
-    [27, '#c75a3a'],
-    [42, '#e67a3f'],
-    [58, '#f79a3a'],
-    [74, '#ffc84f'],
-    [88, '#ffe9a0'],
-    [100, '#fffbe8'],
-  ],
-} as const;
+  `habitat://${palette(dark)}/{z}/{x}/{y}/${FILES}/${HABITAT_AREAS[area].folder}/${species}.pmtiles`;
 
 export const habitatGradientCss = (dark: boolean): string =>
-  `linear-gradient(to right, ${HABITAT_RAMP[dark ? 'night' : 'ember']
+  `linear-gradient(to right, ${HABITAT_RAMP[palette(dark)]
     .map(([at, colour]) => `${colour} ${at}%`)
     .join(', ')})`;

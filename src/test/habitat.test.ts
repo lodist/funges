@@ -78,12 +78,12 @@ describe('habitat maps', () => {
       expect(hasHabitatMap(DEFAULT_MAP_SPECIES, region)).toBe(true);
   });
 
-  it('have one tileset per area and theme', () => {
+  it('have one file per area, painted in the colours of the theme', () => {
     expect(habitatTilesUrl('mushroom', 'EU', false)).toMatch(
-      /^pmtiles:\/\/.+\/habitat\/v\d+\/EU\/mushroom-light\.pmtiles$/
+      /^habitat:\/\/ember\/\{z\}\/\{x\}\/\{y\}\/http.+\/habitat\/v\d+\/EU\/mushroom\.pmtiles$/
     );
     expect(habitatTilesUrl('mushroom', 'US', true)).toMatch(
-      /\/USA\/mushroom-dark\.pmtiles$/
+      /^habitat:\/\/night\/.+\/USA\/mushroom\.pmtiles$/
     );
     expect(habitatGradientCss(false)).not.toBe(habitatGradientCss(true));
   });

@@ -76,6 +76,7 @@ import {
 import {
   HABITAT_AREAS,
   HABITAT_MAX_ZOOM,
+  HABITAT_TILE_ZOOMS,
   habitatAreas,
   habitatGradientCss,
   habitatLayerId,
@@ -83,6 +84,7 @@ import {
   habitatTilesUrl,
   hasHabitatMap,
 } from '@/lib/habitat';
+import { habitatProtocol } from '@/lib/habitat-tiles';
 import { DEFAULT_MAP_SPECIES } from '@/data/species';
 import RouteToDishPanel, {
   type RouteSummary,
@@ -107,6 +109,7 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 // R2 (or, for a downloaded region, from the offline-cached instance already
 // added to this same `protocol` singleton — see pmtiles-protocol.ts).
 maplibregl.addProtocol('pmtiles', protocol.tile);
+maplibregl.addProtocol('habitat', habitatProtocol);
 
 const CONTINENT_BBOX = {
   eu: REGION_BBOX.ne,
@@ -1422,7 +1425,9 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
       if (!instance.getSource(id)) {
         instance.addSource(id, {
           type: 'raster',
-          url: habitatTilesUrl(selectedSpecies, area, darkLayersVisible),
+          tiles: [habitatTilesUrl(selectedSpecies, area, darkLayersVisible)],
+          ...HABITAT_TILE_ZOOMS,
+          bounds: HABITAT_AREAS[area].bounds,
           // The tiles are 512 px: drawn at 256 they are sharp on a dense screen,
           // and a plain one needs only a quarter of them.
           tileSize: instance.getPixelRatio() > 1 ? 256 : 512,
