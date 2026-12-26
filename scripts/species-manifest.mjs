@@ -187,7 +187,12 @@ function validateScoring(errors, at, scoring, region) {
       !Object.keys(scoring.climate_gate).length ||
       Object.entries(scoring.climate_gate).some(
         ([name, ends]) =>
-          !['summer_tmean', 'autumn_rain'].includes(name) ||
+          ![
+            'summer_tmean',
+            'local_summer_tmean',
+            'winter_tmean',
+            'autumn_rain',
+          ].includes(name) ||
           !Array.isArray(ends) ||
           ends.length !== 2 ||
           !ends.every(Number.isFinite) ||
@@ -195,7 +200,7 @@ function validateScoring(errors, at, scoring, region) {
       ))
   )
     bad(
-      '.climate_gate must map summer_tmean or autumn_rain to two different values (at 0, at 1)'
+      '.climate_gate must map summer_tmean, local_summer_tmean, winter_tmean or autumn_rain to two different values (at 0, at 1)'
     );
   if (
     scoring.season_tilt !== undefined &&

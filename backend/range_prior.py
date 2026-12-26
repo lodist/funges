@@ -113,6 +113,7 @@ def attach_climate(species_params, region):
     if not wanted:
         return
     import era5_normals
+    import r2
     try:
         grid = era5_normals.load(region)
     except Exception as error:
@@ -123,6 +124,19 @@ def attach_climate(species_params, region):
     for p in wanted:
         p["era5_normals"] = grid
     print(f"Climate gate for {len(wanted)} species")
+    local = [p for p in wanted if "local_summer_tmean" in p["climate_gate"]]
+    if not local:
+        return
+    try:
+        with np.load(r2.generated(era5_normals.GENERATED / f"bloom_normals_{era5_normals.CONTINENT[region]}.npz")) as z:
+            normals = {name: z[name] for name in ("lat", "lon", "elev", "t2m")}
+    except Exception as error:
+        print(f"[warn] normals with their altitude not loaded ({error}); local summer gates are open")
+        return
+    if region in SOUTH:
+        normals["t2m"] = np.roll(normals["t2m"], 6, axis=1)
+    for p in local:
+        p["local_normals"] = normals
 
 
 def climate_gate_values(df, params):
@@ -132,6 +146,8 @@ def climate_gate_values(df, params):
     maps "summer_tmean" (June-August mean, °C), "winter_tmean" (December-February mean) and
     "autumn_rain" (September-November mean, mm/day) to [value at 0, value at 1], linear
     between: falling when the first is the higher. 1.0 without a gate, a grid or a cell.
+    "local_summer_tmean" is the summer mean at the place's own altitude, for a plant that needs
+    warmth and grows in valleys (amaranth): a 28 km cell gives an Alpine valley its mountains' summer.
     A southern region's grid comes with its months moved by six (attach_climate)."""
     gate, grid = params.get("climate_gate"), params.get("era5_normals")
     if gate is None or grid is None:
@@ -143,9 +159,22 @@ def climate_gate_values(df, params):
                "autumn_rain": grid["rain"][8:11].mean(axis=0)}
     out = np.ones(len(df))
     for name, (zero, one) in gate.items():
-        x = normals[name][i, j].astype(float)
-        out *= np.where(inside & np.isfinite(x), np.clip((x - zero) / (one - zero), 0.0, 1.0), 1.0)
+        if name == "local_summer_tmean":
+            if "local_normals" not in params:
+                continue
+            x = local_summer_tmean(df, params["local_normals"])
+        else:
+            x = np.where(inside, normals[name][i, j].astype(float), np.nan)
+        out *= np.where(np.isfinite(x), np.clip((x - zero) / (one - zero), 0.0, 1.0), 1.0)
     return out
+
+
+def local_summer_tmean(df, normals):
+    """June-August mean (°C) at each place's own altitude, where it is known."""
+    from bloom import monthly_normals
+    elevation = df["Elevation (m)"] if "Elevation (m)" in df else np.full(len(df), np.nan)
+    return monthly_normals(normals, df["Latitude"].to_numpy(float), df["Longitude"].to_numpy(float),
+                           elevation)[:, 5:8].mean(axis=1)
 
 
 def ph_gate_values(df, params):

@@ -259,6 +259,20 @@ def test_climate_gate_cuts_frosty_ground():
     np.testing.assert_allclose(out, [1.0, 0.0, 0.5])
 
 
+def test_a_warm_valley_keeps_its_summer_in_a_cold_cell():
+    # One cell around 2,000 m: a valley town at 600 m, a pasture at 2,000 m, and a place whose altitude is unknown.
+    tmean = np.full((12, 1, 1), 9.0)
+    grid = {"lat": np.array([47.0, 46.75]), "lon": np.array([9.5, 9.75]), "tmean": tmean, "rain": np.full((12, 1, 1), 3.0)}
+    grid = {**grid, **{name: np.tile(grid[name], (1, 2, 2)) for name in ("tmean", "rain")}}
+    normals = {"lat": np.array([46.9, 46.9, 47.4, 47.4]), "lon": np.array([9.4, 10.0, 9.4, 10.0]),
+               "elev": np.full(4, 2000.0), "t2m": np.tile(np.where(np.isin(np.arange(12), [5, 6, 7]), 9.0, 0.0), (4, 1))}
+    df = pd.DataFrame({"Latitude": [46.9] * 3, "Longitude": [9.5] * 3, "Elevation (m)": [600.0, 2000.0, np.nan]})
+    params = {"climate_gate": {"local_summer_tmean": [14.0, 17.0]}, "era5_normals": grid, "local_normals": normals}
+    np.testing.assert_allclose(range_prior_for_species(df, params), [1.0, 0.0, 0.0])
+    del params["local_normals"]
+    np.testing.assert_allclose(range_prior_for_species(df, params), [1.0, 1.0, 1.0])  # file not loaded: open
+
+
 def test_climate_gate_reads_the_southern_summer(monkeypatch):
     import era5_normals
     from range_prior import attach_climate
