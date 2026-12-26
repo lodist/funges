@@ -111,6 +111,31 @@ browser.
 
 The attribution is carried in the `hillshade` source of every MapLibre style.
 
+## Habitat maps
+
+The heights of the Habitat view's spikes are worked out from the Funges model's own
+place scores (range, host trees, soil, altitude, land cover) and served from the
+app's own tile host. Beyond the sources above it is drawn from:
+
+- **ESA WorldCover 10 m 2021 v200**, CC BY 4.0:
+  <https://doi.org/10.5281/zenodo.7254221>. © ESA WorldCover project 2021.
+  Contains modified Copernicus Sentinel data (2021) processed by the ESA
+  WorldCover consortium.
+- Europe: **European Tree Genus Map 2020**, credited on the app's Instructions page.
+- Turkey, which that map does not reach: tree genera estimated by Funges from the
+  **Copernicus Global Land Service Land Cover 100 m, collection 3, epoch 2019**
+  (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>, WorldCover
+  and the ERA5 normals below.
+- Europe: how dry summer and autumn are, from the same **ERA5** monthly normals.
+- United States: **U.S. Forest Type Groups** (USDA Forest Service), credited on the
+  app's Instructions page.
+- Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New
+  Zealand Land Cover Database v6.0** (LCDB, Manaaki Whenua – Landcare Research), both
+  CC BY 4.0, to tell native forest from planted trees.
+
+The attribution is carried in the source of every habitat layer
+(`HABITAT_AREAS` in `src/lib/habitat.ts`).
+
 ## Beech avenue photographs
 
 The four seasons on "Since you were born" and on Terra's front page

@@ -18,6 +18,7 @@ import {
   useMapStore,
   REGION_BBOX,
   resolveDataNerdRegion,
+  habitatShown,
 } from '@/store/mapStore';
 import { useOfflineStore } from '@/store/offlineStore';
 import {
@@ -72,6 +73,18 @@ import {
   spectacleByCode,
   unixDay,
 } from '@/lib/bloom';
+import {
+  HABITAT_AREAS,
+  HABITAT_MAX_ZOOM,
+  HABITAT_TILE_ZOOMS,
+  habitatAreas,
+  habitatGradientCss,
+  habitatLayerId,
+  habitatResampling,
+  habitatTilesUrl,
+  hasHabitatMap,
+} from '@/lib/habitat';
+import { habitatProtocol } from '@/lib/habitat-tiles';
 import { DEFAULT_MAP_SPECIES } from '@/data/species';
 import RouteToDishPanel, {
   type RouteSummary,
@@ -96,6 +109,7 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 // R2 (or, for a downloaded region, from the offline-cached instance already
 // added to this same `protocol` singleton — see pmtiles-protocol.ts).
 maplibregl.addProtocol('pmtiles', protocol.tile);
+maplibregl.addProtocol('habitat', habitatProtocol);
 
 const CONTINENT_BBOX = {
   eu: REGION_BBOX.ne,
@@ -308,6 +322,9 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     restoreDarkLayersState,
     selectedSpecies,
     activeDay,
+    forecastRegion,
+    mapView,
+    setMapView,
   } = useMapStore();
   const { isOnline } = usePWA();
   const { cached: cachedPackages, activateForCoordinate } = useOfflineStore();
@@ -364,12 +381,19 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     window.open(getGoogleMapsDirectionsUrl(activeRoute), '_blank');
   }, [activeRoute]);
 
-  // Offline, or under the cherry blossom layer (which hides every species
-  // layer, so no species tiles load), the route planner has nothing to read.
+  // The habitat view, where the species has one here (the store decides the same
+  // way which layers show).
+  const canShowHabitat =
+    isOnline && hasHabitatMap(selectedSpecies, forecastRegion);
+  const isHabitat = canShowHabitat && mapView === 'habitat';
+
+  // Offline, or under the cherry blossom layer or the habitat view (which hide
+  // every species layer, so no species tiles load), the route planner has
+  // nothing to read.
   useEffect(() => {
-    if (isOnline && !spectacleByCode(selectedSpecies)) return;
+    if (isOnline && !isHabitat && !spectacleByCode(selectedSpecies)) return;
     closeRoutePanel(setIsRoutePanelOpen, setActiveRoute);
-  }, [isOnline, selectedSpecies]);
+  }, [isOnline, isHabitat, selectedSpecies]);
 
   // routeStart deliberately read, not depended on: re-centering on every GPS
   // tick would fight the user panning around while the panel is open.
@@ -501,13 +525,16 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
 
   // The offline archive has no tiles past its package maxZoom, so MapLibre
   // renders blank instead of overzooming. Cap the camera while it is the
-  // source and hand the full range back once the online tiles return.
+  // source and hand the full range back once the online tiles return. The habitat
+  // view has a limit of its own.
   useEffect(() => {
     const instance = map.current;
     if (!instance || !mapLoaded) return;
-    const limit = offlineMapMaxZoom(isOnline, offlineBasemapMaxZoom);
+    const limit = isHabitat
+      ? HABITAT_MAX_ZOOM
+      : offlineMapMaxZoom(isOnline, offlineBasemapMaxZoom);
     if (instance.getMaxZoom() !== limit) instance.setMaxZoom(limit);
-  }, [isOnline, offlineBasemapMaxZoom, mapLoaded]);
+  }, [isOnline, isHabitat, offlineBasemapMaxZoom, mapLoaded]);
 
   useEffect(() => {
     routeInputsRef.current = {
@@ -703,6 +730,15 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
           bounds.getNorth(),
         ]);
       };
+
+      // The style draws a forecast and the relief shading by default. Opened in
+      // the habitat view, the map would load both, wait for them and only then
+      // hide them: hide them before the first tile is asked for.
+      map.current.on('style.load', () => {
+        if (!habitatShown(useMapStore.getState())) return;
+        setMapRef(map.current);
+        updateVisibleLayers();
+      });
 
       // Handle map load
       map.current.on('load', () => {
@@ -1293,14 +1329,21 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
   // spectacle's own scale) and the info modal.
   const spectacle = spectacleByCode(selectedSpecies);
   const isBloom = spectacle !== undefined;
-  const bloomLegend = spectacle
+  const dockProps = isHabitat
     ? {
-        gradient: bloomGradientCss(spectacle),
-        low: t('bloom.later'),
-        label: t([`${spectacle.keys}.legend`, 'bloom.legend']),
-        high: t('bloom.past'),
+        gradient: habitatGradientCss(darkLayersVisible),
+        low: t('habitat.low'),
+        label: t('view.habitat'),
+        high: t('habitat.high'),
       }
-    : {};
+    : spectacle
+      ? {
+          gradient: bloomGradientCss(spectacle),
+          low: t('bloom.later'),
+          label: t([`${spectacle.keys}.legend`, 'bloom.legend']),
+          high: t('bloom.past'),
+        }
+      : {};
 
   useEffect(() => {
     const instance = map.current;
@@ -1366,6 +1409,65 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     }
     updateVisibleLayers();
   }, [mapLoaded, spectacle, updateVisibleLayers]);
+
+  // The habitat view's tiles, added like the spectacles' the first time they are
+  // asked for. Over the roads, which would run across the spikes as threads, and
+  // under the labels.
+  useEffect(() => {
+    const instance = map.current;
+    if (!instance || !mapLoaded || !isHabitat || !selectedSpecies) return;
+    // A change between light and dark lands here with the new map before its
+    // style is in, mapLoaded still true from the old one: the store holds a map
+    // only once its style is there, and mapLoaded runs this again then.
+    if (useMapStore.getState().mapRef !== instance) return;
+    for (const area of habitatAreas(selectedSpecies)) {
+      const id = habitatLayerId(selectedSpecies, area, darkLayersVisible);
+      if (!instance.getSource(id)) {
+        instance.addSource(id, {
+          type: 'raster',
+          tiles: [habitatTilesUrl(selectedSpecies, area, darkLayersVisible)],
+          ...HABITAT_TILE_ZOOMS,
+          bounds: HABITAT_AREAS[area].bounds,
+          // The tiles are 512 px: drawn at 256 they are sharp on a dense screen,
+          // and a plain one needs only a quarter of them.
+          tileSize: instance.getPixelRatio() > 1 ? 256 : 512,
+          attribution: HABITAT_AREAS[area].attribution,
+        });
+      }
+      if (instance.getLayer(id)) continue;
+      const layers = instance.getStyle()?.layers ?? [];
+      const lastOverlay = layers.reduce(
+        (last, layer, index) =>
+          'source' in layer &&
+          typeof layer.source === 'string' &&
+          layer.source.startsWith('overlay')
+            ? index
+            : last,
+        -1
+      );
+      instance.addLayer(
+        {
+          id,
+          type: 'raster',
+          source: id,
+          layout: { visibility: 'none' },
+          paint: {
+            'raster-resampling': habitatResampling(instance.getPixelRatio()),
+          },
+        },
+        layers.find(
+          (layer, index) => index > lastOverlay && layer.type === 'symbol'
+        )?.id
+      );
+    }
+    updateVisibleLayers();
+  }, [
+    mapLoaded,
+    isHabitat,
+    selectedSpecies,
+    darkLayersVisible,
+    updateVisibleLayers,
+  ]);
 
   // Show feature info on click
   useEffect(() => {
@@ -1664,7 +1766,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
           {/* Map theme selector (Light/Dark/White/Dark Matter/Topographic) */}
           <MapThemeSelector isOnline={isOnline} onBand />
 
-          {isOnline && !isBloom && (
+          {isOnline && !isBloom && !isHabitat && (
             <Button
               variant='ghost'
               size='icon'
@@ -1710,7 +1812,11 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
                   the wrapper stays: empty, its top is the nav's edge, which is
                   what the fit pads the bottom to. */}
               <div className={activeRoute ? 'hidden' : 'contents'}>
-                <MapDock {...bloomLegend} />
+                <MapDock
+                  {...dockProps}
+                  view={canShowHabitat ? mapView : undefined}
+                  onViewChange={setMapView}
+                />
               </div>
             </div>
             {/* Recedes while the route draws instead of unmounting: the
@@ -1754,7 +1860,11 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
               ref={bottomOverlayRef}
               className='absolute bottom-2 left-2 z-10 flex flex-col gap-2 md:w-96'
             >
-              <MapDock {...bloomLegend} />
+              <MapDock
+                {...dockProps}
+                view={canShowHabitat ? mapView : undefined}
+                onViewChange={setMapView}
+              />
             </div>
             {isRoutePanelOpen ? (
               <div

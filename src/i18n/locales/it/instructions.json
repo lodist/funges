@@ -140,6 +140,12 @@
         "source": "Fonte: Deutscher Wetterdienst (DWD), MeteoSvizzera, USA National Phenology Network, NOAA, Open-Meteo",
         "citation": "Citation: Deutscher Wetterdienst (DWD), Climate Data Center: phenological observations and daily station records, modified. CC BY 4.0. MeteoSwiss: phenological observations and daily station records, modified. Rosemartin, A. H., Denny, E. G., Weltzin, J. F., et al. (2015). Lilac and honeysuckle phenology data 1956–2014. Scientific Data, 2, 150038. https://doi.org/10.1038/sdata.2015.38. CC0. Menne, M. J., Durre, I., Korzeniewski, B., et al. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. NOAA National Climatic Data Center. https://doi.org/10.7289/V5D21VHZ. Daily weather since 1950: ERA5 (dataset 9), through Open-Meteo (https://open-meteo.com), CC BY 4.0."
       },
+      "worldCover": {
+        "title": "12. ESA WorldCover (vista Habitat)",
+        "description": "Una mappa mondiale della copertura del suolo a 10 metri, ricavata da immagini satellitari. La vista Habitat la usa per sapere quanta parte del terreno è bosco, prato, coltivo, città o acqua.",
+        "source": "Fonte: Agenzia Spaziale Europea (ESA)",
+        "citation": "Citation: Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221. © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. CC BY 4.0."
+      },
       "additional": "Il meteo giornaliero proviene dalle previsioni di WeatherAPI.com, e ogni modifica del modello viene verificata su avvistamenti recenti che il modello non ha mai visto."
     }
   },
