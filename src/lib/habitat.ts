@@ -55,10 +55,6 @@ export const HABITAT_AREAS: Record<
 // habitat map of them would only show where the land is not farmed.
 const WITHOUT_RANGE: ReadonlySet<string> = new Set(['dandelion', 'plantain']);
 
-// Staging only: porcini in Europe is the one height file made so far.
-const ON_TRIAL = (species: string, region: ForecastRegion) =>
-  species === 'mushroom' && (region === 'NE' || region === 'SE');
-
 /** How far the map zooms in on a habitat: past it the model has nothing finer to
  *  show. */
 export const HABITAT_MAX_ZOOM = 9;
@@ -85,7 +81,6 @@ export const hasHabitatMap = (
 ): species is string =>
   species !== null &&
   !WITHOUT_RANGE.has(species) &&
-  ON_TRIAL(species, region) &&
   (getSpeciesById(species)?.forecastRegions?.includes(region) ?? false);
 
 /** The areas `species` has a habitat map in. */

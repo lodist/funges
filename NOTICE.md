@@ -111,11 +111,11 @@ browser.
 
 The attribution is carried in the `hillshade` source of every MapLibre style.
 
-## Habitat tiles
+## Habitat maps
 
-The Habitat view's spikes are pre-rendered from the Funges model's own place
-scores (range, host trees, soil, altitude, land cover) and served from the app's
-own tile host. Beyond the sources above it is drawn from:
+The heights of the Habitat view's spikes are worked out from the Funges model's own
+place scores (range, host trees, soil, altitude, land cover) and served from the
+app's own tile host. Beyond the sources above it is drawn from:
 
 - **ESA WorldCover 10 m 2021 v200**, CC BY 4.0:
   <https://doi.org/10.5281/zenodo.7254221>. © ESA WorldCover project 2021.

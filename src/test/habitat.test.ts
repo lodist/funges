@@ -13,9 +13,6 @@ import {
 } from '@/lib/habitat';
 import { habitatShown, useMapStore } from '@/store/mapStore';
 
-// Staging only: these need the other species' files, and only porcini in Europe has one.
-const onceAllHaveOne = it.skip;
-
 const GREEN = 'landuse_green';
 
 /** A map that only remembers which of `ids` are visible. */
@@ -61,7 +58,7 @@ const LAYERS = [
 ];
 
 describe('habitat maps', () => {
-  onceAllHaveOne('exist where the species has a forecast', () => {
+  it('exist where the species has a forecast', () => {
     expect(hasHabitatMap('mushroom', 'NE')).toBe(true);
     expect(hasHabitatMap('walnut', 'USW')).toBe(true);
     expect(hasHabitatMap('kawakawa', 'ANZ')).toBe(true);
@@ -76,13 +73,10 @@ describe('habitat maps', () => {
     expect(habitatAreas('plantain')).toEqual([]);
   });
 
-  onceAllHaveOne(
-    'exist for the species the map opens with, or nobody finds the switch',
-    () => {
-      for (const region of ['NE', 'SE', 'USE', 'USW', 'ANZ'] as const)
-        expect(hasHabitatMap(DEFAULT_MAP_SPECIES, region)).toBe(true);
-    }
-  );
+  it('exist for the species the map opens with, or nobody finds the switch', () => {
+    for (const region of ['NE', 'SE', 'USE', 'USW', 'ANZ'] as const)
+      expect(hasHabitatMap(DEFAULT_MAP_SPECIES, region)).toBe(true);
+  });
 
   it('have one file per area, painted in the colours of the theme', () => {
     expect(habitatTilesUrl('mushroom', 'EU', false)).toMatch(
@@ -157,7 +151,7 @@ describe('the habitat view on the map', () => {
     ]);
   });
 
-  onceAllHaveOne('shows the areas in view', () => {
+  it('shows the areas in view', () => {
     const { map, shown } = fakeMap(LAYERS, [-120, 30, -80, 48]);
     useMapStore.setState({ mapRef: map, forecastRegion: 'USW' });
     useMapStore.getState().updateVisibleLayers();
@@ -165,20 +159,17 @@ describe('the habitat view on the map', () => {
     expect(shown.get(LIGHT)).toBe('none');
   });
 
-  onceAllHaveOne(
-    'waits where there is no habitat map, without forgetting the choice',
-    () => {
-      useMapStore.setState({
-        selectedSpecies: 'black_chant',
-        forecastRegion: 'ANZ',
-      });
-      expect(habitatShown(useMapStore.getState())).toBe(false);
-      expect(visible()).not.toContain(TRUMPET_LIGHT);
-      useMapStore.setState({ forecastRegion: 'SE' });
-      expect(habitatShown(useMapStore.getState())).toBe(true);
-      expect(visible()).toEqual([TRUMPET_LIGHT]);
-    }
-  );
+  it('waits where there is no habitat map, without forgetting the choice', () => {
+    useMapStore.setState({
+      selectedSpecies: 'black_chant',
+      forecastRegion: 'ANZ',
+    });
+    expect(habitatShown(useMapStore.getState())).toBe(false);
+    expect(visible()).not.toContain(TRUMPET_LIGHT);
+    useMapStore.setState({ forecastRegion: 'SE' });
+    expect(habitatShown(useMapStore.getState())).toBe(true);
+    expect(visible()).toEqual([TRUMPET_LIGHT]);
+  });
 
   it('is off without a connection: its tiles are not in the offline packages', () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
