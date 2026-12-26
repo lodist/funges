@@ -115,6 +115,15 @@
     "label": "Prévision",
     "today": "Aujourd'hui"
   },
+  "view": {
+    "label": "Vue de la carte",
+    "forecast": "Prévision",
+    "habitat": "Habitat"
+  },
+  "habitat": {
+    "low": "Moins adapté",
+    "high": "Plus adapté"
+  },
   "offline": {
     "title": "Hors connexion",
     "noPackageMessage": "Aucun forfait téléchargé ne couvre cette zone. Reconnectez-vous ou revenez dans une zone enregistrée.",

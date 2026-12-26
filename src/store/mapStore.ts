@@ -22,6 +22,14 @@ import {
 import type { RegionId } from '@/lib/data';
 import { inRussia } from '@/lib/region-outline';
 import {
+  HABITAT_AREAS,
+  habitatAreas,
+  habitatLayerId,
+  hasHabitatMap,
+  isHabitatLayer,
+  type MapView,
+} from '@/lib/habitat';
+import {
   SPECTACLES,
   bloomFillColor,
   bloomInSeason,
@@ -81,6 +89,9 @@ export interface MapState {
   numbersLayersVisible: boolean;
   hillshadeVisible: boolean; // terrain relief shading under the score fills
   activeDay: number; // 0 = today; 1..6 = forecast
+  // The view the user asked for. What is on the map is habitatShown(): a species
+  // or region without a habitat map shows its forecast, and the choice waits.
+  mapView: MapView;
 
   // UI state
   isLoading: boolean;
@@ -116,6 +127,7 @@ export interface MapState {
   toggleNumbersLayersVisibility: () => void;
   toggleHillshade: () => void;
   setActiveDay: (day: number) => void;
+  setMapView: (view: MapView) => void;
 
   // Map reference management
   setMapRef: (map: MapLibreMap | null) => void;
@@ -139,6 +151,7 @@ const DARK_STYLE_INDEXES = new Set([1, 3]); // drives dark UI chrome
 const MAP_CENTER_KEY = 'mapCenter';
 const MAP_ZOOM_KEY = 'mapZoom';
 const HILLSHADE_KEY = 'hillshadeVisible';
+const MAP_VIEW_KEY = 'mapView';
 export const HILLSHADE_LAYER_ID = 'hillshade';
 const INITIAL_CENTER: [number, number] = [7.3359, 47.7508];
 
@@ -304,6 +317,15 @@ function regionInView(r: string, bounds: LngLatBounds): boolean {
   );
 }
 
+/** Whether the map shows the selected species' habitat instead of its forecast.
+ *  Its tiles are network-only, like the relief shading. */
+export const habitatShown = (
+  state: Pick<MapState, 'mapView' | 'selectedSpecies' | 'forecastRegion'>
+): boolean =>
+  state.mapView === 'habitat' &&
+  navigator.onLine &&
+  hasHabitatMap(state.selectedSpecies, state.forecastRegion);
+
 export const useMapStore = create<MapState>()(
   devtools(
     (set, get) => ({
@@ -332,6 +354,10 @@ export const useMapStore = create<MapState>()(
       numbersLayersVisible: false,
       hillshadeVisible: localStorage.getItem(HILLSHADE_KEY) !== 'false',
       activeDay: 0,
+      mapView:
+        localStorage.getItem(MAP_VIEW_KEY) === 'habitat'
+          ? 'habitat'
+          : 'forecast',
       isLoading: false,
       error: null,
       showUserLocation: true,
@@ -430,6 +456,12 @@ export const useMapStore = create<MapState>()(
         setTimeout(() => get().updateVisibleLayers(), 0);
       },
 
+      setMapView: mapView => {
+        localStorage.setItem(MAP_VIEW_KEY, mapView);
+        set({ mapView });
+        setTimeout(() => get().updateVisibleLayers(), 0);
+      },
+
       getUserLocation: (): Promise<GeolocationPosition> => {
         return new Promise((resolve, reject) => {
           if (!navigator.geolocation) {
@@ -488,7 +520,9 @@ export const useMapStore = create<MapState>()(
           numbersLayersVisible,
           hillshadeVisible,
           activeDay,
+          darkLayersVisible,
         } = get();
+        const habitat = habitatShown(get());
 
         if (!mapRef) {
           console.warn('Map reference not available.');
@@ -516,7 +550,45 @@ export const useMapStore = create<MapState>()(
             mapRef.setLayoutProperty(
               id,
               'visibility',
-              hillshadeVisible && navigator.onLine ? 'visible' : 'none'
+              // Shaded mountains under the habitat's spikes would read as spikes.
+              hillshadeVisible && navigator.onLine && !habitat
+                ? 'visible'
+                : 'none'
+            );
+            return;
+          }
+
+          // The basemap's woods, fields and towns: clutter between the spikes,
+          // and half of what the habitat view costs to draw.
+          if (
+            layer.type === 'fill' &&
+            (layer['source-layer'] === 'landuse' ||
+              layer['source-layer'] === 'landcover')
+          ) {
+            mapRef.setLayoutProperty(
+              id,
+              'visibility',
+              habitat ? 'none' : 'visible'
+            );
+            return;
+          }
+
+          if (isHabitatLayer(id)) {
+            const shown =
+              habitat &&
+              selectedSpecies !== null &&
+              habitatAreas(selectedSpecies).some(
+                area =>
+                  id ===
+                    habitatLayerId(selectedSpecies, area, darkLayersVisible) &&
+                  HABITAT_AREAS[area].regions.some(region =>
+                    regionInView(region.toLowerCase(), bounds)
+                  )
+              );
+            mapRef.setLayoutProperty(
+              id,
+              'visibility',
+              shown ? 'visible' : 'none'
             );
             return;
           }
@@ -540,7 +612,7 @@ export const useMapStore = create<MapState>()(
           // day 0 == today's score exactly), so there's no source swap to glitch. Numbers
           // render on every day too (interpolated), gated only by the numbers toggle.
           if (isSpeciesLayer) {
-            if (selectedSpecies && isRelevantSpecies && inView) {
+            if (selectedSpecies && isRelevantSpecies && inView && !habitat) {
               const frac = activeDay / (FORECAST_DAYS - 1);
               if (isNumbersLayer) {
                 if (numbersLayersVisible) {
@@ -622,8 +694,9 @@ export const useMapStore = create<MapState>()(
           }
         });
 
-        if (get().selectedSpeciesOnMap !== drawn) {
-          set({ selectedSpeciesOnMap: drawn });
+        const onMap = drawn || habitat;
+        if (get().selectedSpeciesOnMap !== onMap) {
+          set({ selectedSpeciesOnMap: onMap });
         }
       },
       // ponytail: dark mode is a full style swap now; the correct style is chosen at

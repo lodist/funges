@@ -115,6 +115,15 @@
     "label": "Previsão",
     "today": "Hoje"
   },
+  "view": {
+    "label": "Vista do mapa",
+    "forecast": "Previsão",
+    "habitat": "Habitat"
+  },
+  "habitat": {
+    "low": "Menos adequado",
+    "high": "Mais adequado"
+  },
   "offline": {
     "title": "Sem conexão",
     "noPackageMessage": "Nenhum pacote transferido cobre esta área. Volte a ligar-se ou regresse a uma área guardada.",

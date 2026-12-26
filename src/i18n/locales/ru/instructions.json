@@ -134,6 +134,12 @@
         "source": "Источник: Немецкая метеорологическая служба (Deutscher Wetterdienst, DWD), Open Data; Европейский центр среднесрочных прогнозов погоды (ECMWF)",
         "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
       },
+      "worldCover": {
+        "title": "12. ESA WorldCover (вид «Места обитания»)",
+        "description": "Карта земного покрова всего мира с разрешением 10 метров, составленная по спутниковым снимкам. Вид «Места обитания» узнаёт из неё, какую часть земли занимают лес, луга, поля, застройка и вода.",
+        "source": "Источник: Европейское космическое агентство (ESA)",
+        "citation": "Цитирование: Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221. © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. CC BY 4.0."
+      },
       "additional": "Ежедневная погода берётся из прогнозов WeatherAPI.com, а каждое изменение модели проверяется на недавних наблюдениях, которых модель ещё не видела."
     }
   },
