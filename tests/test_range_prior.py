@@ -187,6 +187,24 @@ def test_host_pixels_land_in_their_cells():
     assert counts["picea"][1, 0] == 1 and counts["picea"][0, 1] == 1 and counts["picea"].sum() == 2
 
 
+def test_estimated_trees_fill_only_the_ground_the_map_does_not_reach():
+    import io
+
+    import build_host_cover as bhc
+    from range_prior import COVER_SCALE, host_prior, load_host_cover
+
+    macro = {"lat": (40.0, 40.05), "lon": (26.9, 27.1)}   # four cells, the map ends after the second
+    total = np.array([[5.0, 5.0, 0.0, 0.0]])
+    cover = {"fagus": np.array([[0.5, 0.0, 0.0, 0.0]]), "pinus": np.zeros((1, 4))}
+    raw = io.BytesIO()
+    np.savez(raw, classes=np.array(["pinus", "fagus"]), estimated=np.array([[True, True, True, False]]),
+             cover=np.stack([np.full((1, 4), COVER_SCALE // 4), np.zeros((1, 4))]).astype(np.uint16))
+    out = load_host_cover(bhc.to_npz(macro, cover, total, raw.getvalue()))
+    assert out["mapped"].tolist() == [[True, True, True, False]]
+    assert out["classes"]["pinus"][0].tolist() == [0, 0, COVER_SCALE // 4, 0]   # mapped cells keep their own
+    assert host_prior(out, ["fagus"])["grid"][0].tolist() == [255, 0, 0, 255]   # no estimate: still unknown
+
+
 def test_a_new_method_rebuilds_the_published_priors(monkeypatch):
     macro = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
     ones = np.ones(brp.grid_shape(macro))

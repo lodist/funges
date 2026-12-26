@@ -174,6 +174,19 @@ Attribution:
 - Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on
   single levels from 1940 to present. ECMWF. <https://doi.org/10.24381/1cf1ad76>
 
+## Estimated trees in Turkey
+
+The European Tree Genus Map (credited on the app's Instructions page) ends at about 27° E.
+East of it the scoring uses tree shares estimated by Funges
+(`EU_ESTIMATE` in `backend/tools/build_host_cover.py`) from the ERA5 normals above, the AWS
+Terrain Tiles above and:
+
+- **Copernicus Global Land Service: Land Cover 100 m, collection 3, epoch 2019**
+  (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>.
+- **ESA WorldCover 10 m 2021 v200**, CC BY 4.0: <https://doi.org/10.5281/zenodo.7254221>.
+  © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021)
+  processed by the ESA WorldCover consortium.
+
 ## Weather forecasts and forest heights
 
 Two open forecasts, both CC BY 4.0, give Huerta its hourly weather in Europe

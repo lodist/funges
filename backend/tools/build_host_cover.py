@@ -7,6 +7,10 @@ around each 0.05° cell that the class covers. Manifests name each species' host
 (`scoring.hosts`) and the pipeline sums them at scoring time, so a host list can
 change without a rebuild. The sources are static maps: rebuild only when one
 publishes a new version.
+
+The European map stops at about 27° E. Ground it does not reach took part in no host or
+habitat factor, so most of Turkey scored as perfect ground and the map broke along a straight
+line there. EU_ESTIMATE holds tree shares estimated for that ground, on the same grid.
 """
 import argparse
 import io
@@ -21,6 +25,7 @@ from pyproj import Transformer
 from rasterio.windows import Window
 
 import build_range_priors as brp
+import r2
 from range_prior import COVER_SCALE
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -30,10 +35,14 @@ STEP = 0.05  # ~5 km: host stands vary on the scale of a forage walk, not a regi
 SMOOTH_KM = 5.0
 EU_RECORD = "https://zenodo.org/api/records/13341104"
 EU_OVERVIEW = 8  # read the 10 m COGs at their 80 m overview: ~3,000 pixels per cell
+# Tree shares where the EU map has no data, estimated from Copernicus LC100 forest type (2019),
+# ESA WorldCover, altitude and the ERA5 normals: funges-lab qa/turkey-and-melbourne-2026-12-26.
+EU_ESTIMATE = "EU/EU_tree_estimate_2026-12.npz"
 US_ZIP = "https://data.fs.usda.gov/geodata/rastergateway/forest_type/conus_forestgroup.zip"
 US_MEMBER = "conus_forestgroup.img"
 MACROS = {
-    "EU": dict(brp.MACROS["EU"], env="EU_HOST_COVER"),
+    # To 45° E: Turkey's places go on past the range priors' edge at 42.5° E.
+    "EU": dict(brp.MACROS["EU"], lon=(-25.0, 45.0), env="EU_HOST_COVER"),
     "US": dict(brp.MACROS["US"], env="US_HOST_COVER"),
 }
 
@@ -120,15 +129,31 @@ def cover_grids(macro, counts, total):
                 for name, c in counts.items()}
 
 
-def to_npz(macro, cover, total):
+def fill_unmapped(mapped, cover, estimate):
+    """`mapped` and `cover` (uint16, class x lat x lon) with the estimate's shares on the cells the
+    source map does not reach; a cell it does reach keeps its own."""
+    fill = estimate["estimated"] & ~mapped
+    return mapped | fill, np.where(fill, estimate["cover"], cover)
+
+
+def load_estimate(raw, names):
+    """npz bytes -> {"estimated", "cover"}, the classes in `names`' order."""
+    with np.load(io.BytesIO(raw)) as z:
+        order = [list(z["classes"]).index(n) for n in names]
+        return {"estimated": z["estimated"], "cover": z["cover"][order]}
+
+
+def to_npz(macro, cover, total, estimate=None):
     buf = io.BytesIO()
     names = list(cover)
+    # Cells the source map does not reach are unknown, not treeless.
+    mapped = total > 0
+    shares = np.stack([np.rint(np.clip(cover[n], 0, 1) * COVER_SCALE).astype(np.uint16) for n in names])
+    if estimate is not None:
+        mapped, shares = fill_unmapped(mapped, shares, load_estimate(estimate, names))
     np.savez_compressed(
         buf, lat0=macro["lat"][0], lon0=macro["lon"][0], step=STEP, classes=np.array(names),
-        # Cells the source map does not reach (the EU map stops short of Turkey) are
-        # unknown, not treeless.
-        mapped=total > 0,
-        cover=np.stack([np.rint(np.clip(cover[n], 0, 1) * COVER_SCALE).astype(np.uint16) for n in names]),
+        mapped=mapped, cover=shares,
     )
     return buf.getvalue()
 
@@ -147,7 +172,8 @@ def main():
         macro = MACROS[code]
         print(f"[{code}] binning host classes...", flush=True)
         counts, total = (eu_counts if code == "EU" else us_counts)(Path(args.cache_dir))
-        payload = to_npz(macro, cover_grids(macro, counts, total), total)
+        payload = to_npz(macro, cover_grids(macro, counts, total), total,
+                         r2.fetch(EU_ESTIMATE) if code == "EU" else None)
         dest = (str(Path(args.out_dir) / f"{code}_host_cover.npz") if args.local_only
                 else curves.get_required_env(macro["env"]))
         brp.save(payload, dest)
