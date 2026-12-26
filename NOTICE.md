@@ -127,6 +127,9 @@ app's own tile host. Beyond the sources above it is drawn from:
   (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>, WorldCover
   and the ERA5 normals below.
 - Europe: how dry summer and autumn are, from the same **ERA5** monthly normals.
+- Dandelion and plantain, which the model gives no range: where it is too cold, hot or
+  dry for them, from the same **ERA5** normals, and how close towns and fields are, from
+  WorldCover.
 - United States: **U.S. Forest Type Groups** (USDA Forest Service), credited on the
   app's Instructions page.
 - Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New

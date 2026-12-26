@@ -51,10 +51,6 @@ export const HABITAT_AREAS: Record<
   },
 };
 
-// The model has no range for these two, because they grow nearly everywhere: a
-// habitat map of them would only show where the land is not farmed.
-const WITHOUT_RANGE: ReadonlySet<string> = new Set(['dandelion', 'plantain']);
-
 /** How far the map zooms in on a habitat: past it the model has nothing finer to
  *  show. */
 export const HABITAT_MAX_ZOOM = 9;
@@ -80,7 +76,6 @@ export const hasHabitatMap = (
   region: ForecastRegion
 ): species is string =>
   species !== null &&
-  !WITHOUT_RANGE.has(species) &&
   (getSpeciesById(species)?.forecastRegions?.includes(region) ?? false);
 
 /** The areas `species` has a habitat map in. */
