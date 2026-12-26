@@ -62,6 +62,36 @@ def test_regional_absence_does_not_overrule_records_nearby():
     assert brp.range_prior([local[0], regional[0]], [local[1], regional[1]])[0] > 0.9
 
 
+def test_a_country_judges_its_own_find_areas_by_its_own_share():
+    # Left of column 3 the species is logged a hundred times less than on the right, whose
+    # share is the whole area's. Column 0: a real population there. Column 2: nobody found it.
+    target = np.array([[12.0, 30.0, 0.0, 230.0, 230.0]])
+    background = np.array([[75000.0, 12000.0, 25000.0, 15000.0, 15000.0]])
+    raw = target
+    own = brp.own_share_possibility(raw, target, background, 3)
+    before = brp.range_prior([target, target], [background, background])[0]
+    after = brp.range_prior([target, target], [background, background], own)[0]
+    assert before[0] < 0.1 and after[0] > 0.9
+    assert before[2] < 0.01 and after[2] == before[2]  # no records: the whole area's bar stays
+    assert (after >= before).all()
+
+
+def test_a_country_with_a_handful_of_records_has_no_share_of_its_own():
+    target = np.array([[2.0, 0.0, 230.0, 230.0]])
+    background = np.array([[75000.0, 25000.0, 15000.0, 15000.0]])
+    own = brp.own_share_possibility(target, target, background, 2)
+    assert (own[:, :2] == 0).all()
+    assert own[0, 2] > 0.9
+
+
+def test_only_finds_are_counted(monkeypatch):
+    # Surveys also publish what they looked for and did not find.
+    urls = []
+    monkeypatch.setattr(brp, "_get", lambda url: urls.append(url) or b"")
+    brp.count_grid({"lat": (40.0, 50.0), "lon": (0.0, 10.0)}, 2875979, "1990,2025")
+    assert urls and all("occurrenceStatus=PRESENT" in url for url in urls)
+
+
 def test_smoothing_keeps_record_counts():
     macro = {"lat": (40.0, 50.0), "lon": (0.0, 20.0)}
     grid = np.zeros(brp.grid_shape(macro))
@@ -157,6 +187,24 @@ def test_host_pixels_land_in_their_cells():
     assert counts["picea"][1, 0] == 1 and counts["picea"][0, 1] == 1 and counts["picea"].sum() == 2
 
 
+def test_estimated_trees_fill_only_the_ground_the_map_does_not_reach():
+    import io
+
+    import build_host_cover as bhc
+    from range_prior import COVER_SCALE, host_prior, load_host_cover
+
+    macro = {"lat": (40.0, 40.05), "lon": (26.9, 27.1)}   # four cells, the map ends after the second
+    total = np.array([[5.0, 5.0, 0.0, 0.0]])
+    cover = {"fagus": np.array([[0.5, 0.0, 0.0, 0.0]]), "pinus": np.zeros((1, 4))}
+    raw = io.BytesIO()
+    np.savez(raw, classes=np.array(["pinus", "fagus"]), estimated=np.array([[True, True, True, False]]),
+             cover=np.stack([np.full((1, 4), COVER_SCALE // 4), np.zeros((1, 4))]).astype(np.uint16))
+    out = load_host_cover(bhc.to_npz(macro, cover, total, raw.getvalue()))
+    assert out["mapped"].tolist() == [[True, True, True, False]]
+    assert out["classes"]["pinus"][0].tolist() == [0, 0, COVER_SCALE // 4, 0]   # mapped cells keep their own
+    assert host_prior(out, ["fagus"])["grid"][0].tolist() == [255, 0, 0, 255]   # no estimate: still unknown
+
+
 def test_a_new_method_rebuilds_the_published_priors(monkeypatch):
     macro = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
     ones = np.ones(brp.grid_shape(macro))
@@ -199,6 +247,30 @@ def test_climate_gate_cuts_hot_dry_ground_and_keeps_no_evidence():
     np.testing.assert_allclose(range_prior_for_species(df, {"climate_gate": {"summer_tmean": [20.7, 18.7]},
                                                             "era5_normals": half})[1], 0.5)
     assert range_prior_for_species(df, {"climate_gate": gate}) == 1.0  # no grid: open
+
+
+def test_climate_gate_cuts_frosty_ground():
+    tmean = np.full((12, 2, 2), 15.0)
+    tmean[[11, 0, 1]] = [[8.0, 1.0], [5.0, 8.0]]   # December-February
+    grid = {"lat": np.array([50.0, 49.75]), "lon": np.array([0.0, 0.25]), "tmean": tmean,
+            "rain": np.full((12, 2, 2), 3.0)}
+    df = pd.DataFrame({"Latitude": [50.0, 50.0, 49.75], "Longitude": [0.0, 0.25, 0.0]})
+    out = range_prior_for_species(df, {"climate_gate": {"winter_tmean": [3.0, 7.0]}, "era5_normals": grid})
+    np.testing.assert_allclose(out, [1.0, 0.0, 0.5])
+
+
+def test_a_warm_valley_keeps_its_summer_in_a_cold_cell():
+    # One cell around 2,000 m: a valley town at 600 m, a pasture at 2,000 m, and a place whose altitude is unknown.
+    tmean = np.full((12, 1, 1), 9.0)
+    grid = {"lat": np.array([47.0, 46.75]), "lon": np.array([9.5, 9.75]), "tmean": tmean, "rain": np.full((12, 1, 1), 3.0)}
+    grid = {**grid, **{name: np.tile(grid[name], (1, 2, 2)) for name in ("tmean", "rain")}}
+    normals = {"lat": np.array([46.9, 46.9, 47.4, 47.4]), "lon": np.array([9.4, 10.0, 9.4, 10.0]),
+               "elev": np.full(4, 2000.0), "t2m": np.tile(np.where(np.isin(np.arange(12), [5, 6, 7]), 9.0, 0.0), (4, 1))}
+    df = pd.DataFrame({"Latitude": [46.9] * 3, "Longitude": [9.5] * 3, "Elevation (m)": [600.0, 2000.0, np.nan]})
+    params = {"climate_gate": {"local_summer_tmean": [14.0, 17.0]}, "era5_normals": grid, "local_normals": normals}
+    np.testing.assert_allclose(range_prior_for_species(df, params), [1.0, 0.0, 0.0])
+    del params["local_normals"]
+    np.testing.assert_allclose(range_prior_for_species(df, params), [1.0, 1.0, 1.0])  # file not loaded: open
 
 
 def test_climate_gate_reads_the_southern_summer(monkeypatch):
