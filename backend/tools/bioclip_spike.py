@@ -151,6 +151,18 @@ TOXIC = [
     ("Euphorbia peplus", "species"),            # -> chickweed; milky sap
     ("Solanum nigrum", "species"),              # -> amaranth leaves
     ("Chamaeleon gummifer", "species"),         # -> wild artichoke; Atractylis gummifera, deadly
+    # --- look-alikes of the Australia and New Zealand species (2026-12) ---
+    ("Omphalotus nidiformis", "species"),    # -> oyster mushroom; ghost fungus
+    ("Leucojum aestivum", "species"),        # -> three-cornered garlic; snowflake
+    ("Ligustrum lucidum", "species"),        # -> lilly pilly; tree privet
+    ("Solanum pseudocapsicum", "species"),   # -> native raspberry; Jerusalem cherry
+    ("Corynocarpus laevigatus", "species"),  # -> kawakawa; karaka, poisonous raw kernel
+    ("Coriaria arborea", "species"),         # tutu; has killed people
+    ("Urtica ferox", "species"),             # -> nettle; tree nettle, has killed people
+    ("Euphorbia paralias", "species"),       # -> warrigal greens; sea spurge
+    ("Prunus laurocerasus", "species"),      # -> cherry plum; cherry laurel
+    ("Scleroderma bovista", "species"),      # New Zealand's earthballs, flagged like the others
+    ("Scleroderma macrosporum", "species"),
 ]
 
 

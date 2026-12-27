@@ -12,6 +12,7 @@ import {
   type PreparedImage,
 } from '@/lib/bioclip/imagePrep';
 import { preprocessToTensor, TARGET_SIZE } from '@/lib/bioclip/preprocess';
+import { namesAnzSpecies } from '@/lib/bioclip/region';
 import { BioclipSession } from '@/lib/bioclip/session';
 import {
   downloadModel,
@@ -33,6 +34,8 @@ import {
   type Candidate,
   type Prediction,
 } from '@/lib/photo-id';
+
+const loadLabels = () => loadTextMatrix(fetch, namesAnzSpecies());
 
 /**
  * The photo-identification flow: model, photos, and result, without any UI.
@@ -231,7 +234,7 @@ export function useIdentifyFlow(): IdentifyFlow {
   useEffect(() => {
     if (phase.name !== 'capture') return;
     ensureSession().catch(() => {});
-    loadTextMatrix().catch(() => {});
+    loadLabels().catch(() => {});
     // ensureSession is memoised through sessionRef; re-running on its identity
     // would only return the same promise.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -373,7 +376,7 @@ export function useIdentifyFlow(): IdentifyFlow {
       if (!prepared) return null;
       const [session, matrix] = await Promise.all([
         ensureSession(),
-        loadTextMatrix(),
+        loadLabels(),
       ]);
 
       const started = performance.now();
@@ -434,7 +437,7 @@ export function useIdentifyFlow(): IdentifyFlow {
         return;
       }
 
-      const matrix = await loadTextMatrix();
+      const matrix = await loadLabels();
       if (stale()) return;
 
       const candidates =

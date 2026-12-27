@@ -12,7 +12,8 @@
       "species": "especies reconocidas",
       "mushrooms": "de los avistamientos de setas",
       "plants": "de los avistamientos de plantas",
-      "note": "Sobre registros verificados en Europa y EE. UU."
+      "note": "Sobre registros verificados en Europa y EE. UU.",
+      "noteAnz": "Sobre registros verificados en Australia y Nueva Zelanda."
     }
   },
   "plate": {
@@ -132,7 +133,11 @@
       "coprine": "Contiene coprina, que impide al organismo eliminar el alcohol. El alcohol tomado en las horas previas a la comida o hasta tres días después provoca sofocos, taquicardia, náuseas y vómitos.",
       "ptaquiloside": "Contiene ptaquilósido, que causa cáncer (el helecho común está clasificado como posible cancerígeno para las personas), y una enzima que destruye la vitamina B1. La cocción reduce la toxina, pero no la elimina.",
       "phototoxic": "Su savia quema la piel con la luz del sol: ampollas dolorosas y cicatrices que pueden durar años. No la toques con la piel desnuda y mantenla lejos de los ojos.",
-      "atractyloside": "Contiene atractilósido, que paraliza el hígado y los riñones. Ha matado a personas que la confundieron con alcachofa silvestre o masticaron su raíz."
+      "atractyloside": "Contiene atractilósido, que paraliza el hígado y los riñones. Ha matado a personas que la confundieron con alcachofa silvestre o masticaron su raíz.",
+      "karakin": "El hueso crudo contiene karakina, un veneno para los nervios. Provoca vómitos y convulsiones y puede dejar los brazos y las piernas paralizados para siempre. Los síntomas pueden empezar horas después.",
+      "tutin": "Contiene tutina, que provoca vómitos y después convulsiones violentas. Ha matado a personas en Nueva Zelanda y no hay antídoto. La miel de las zonas donde crece el tutu también ha intoxicado a gente.",
+      "cyanogenic": "Las hojas y las semillas sueltan cianuro al machacarlas o masticarlas. Una cantidad pequeña causa dolor de cabeza, mareo y vómitos. Una cantidad grande puede detener la respiración.",
+      "treeNettle": "Sus pelos urticantes inyectan un veneno que actúa sobre los nervios. Unas pocas picaduras duelen durante días. Atravesar una mata densa ha causado calambres, debilidad y dificultad para respirar. Un hombre murió por ello."
     },
     "checks": {
       "volva": "Escarba y saca entera la base del pie, la parte que queda bajo tierra. Si nace dentro de una bolsa como un saco o de una copa hinchada, tómatelo como un aviso muy serio.",
@@ -184,7 +189,19 @@
       "thornApple": "Mira las hojas, las flores y el fruto. El estramonio tiene hojas grandes con dientes gruesos y un olor desagradable. Sus flores son grandes trompetas blancas o violetas y sus frutos son cápsulas con pinchos. Las hojas del amaranto son óvalos de borde liso y sus flores son espigas apretadas sin pétalos.",
       "thistleRosette": "Fíjate en el tallo y la flor. La alcachofa silvestre echa un tallo alto con hojas y grandes cabezuelas moradas. No comas nunca una roseta de cardo sin tallo ni una raíz de cardo. La ajonjera, Chamaeleon gummifer (Atractylis gummifera), es mortal. Florece pegada al suelo en el centro de su roseta y tiene una raíz gruesa con una leche blanca y pegajosa.",
       "arumLeaf": "Mira la hoja y sus nervios. El aro (comida de culebra) tiene hojas grandes, brillantes y en forma de flecha, con los nervios en red y a menudo con manchas oscuras. En primavera saca una espiga de flores envuelta en una especie de capucha. Las hojas de acedera son más pequeñas y mates, con lóbulos puntiagudos que apuntan hacia atrás. Las de violeta tienen forma de corazón y el borde ondulado. Nunca pruebes una hoja para comprobarlo.",
-      "plantainVeins": "Mira los nervios de la hoja. Las hojas de llantén tienen de cinco a nueve nervios paralelos que salen como hilos cuando rompes la hoja. Son lisas o un poco peludas. Las hojas de dedalera son blandas y aterciopeladas, con los nervios en red, el borde dentado y el rabillo con alas."
+      "plantainVeins": "Mira los nervios de la hoja. Las hojas de llantén tienen de cinco a nueve nervios paralelos que salen como hilos cuando rompes la hoja. Son lisas o un poco peludas. Las hojas de dedalera son blandas y aterciopeladas, con los nervios en red, el borde dentado y el rabillo con alas.",
+      "ghostFungus": "Lleva un trozo fresco a una habitación totalmente oscura y espera diez minutos. El hongo fantasma (Omphalotus nidiformis) brilla con un verde tenue y una seta de ostra nunca. Los viejos o secos a veces no brillan, así que si no brilla no prueba nada. El hongo fantasma crece en grandes matas al pie de los árboles y su sombrero crema tiene manchas pardas, moradas o azuladas.",
+      "snowflake": "Mira el tallo y las flores y luego estruja una hoja. El ajo triquetro tiene un tallo con tres aristas vivas, una raya verde en cada pétalo y un fuerte olor a ajo. La campanilla de verano no tiene aristas, lleva una mancha verde en la punta de cada pétalo y no huele a ajo.",
+      "privet": "Estruja una hoja y mira el fruto. Las hojas del lilly pilly huelen fuerte y su fruto es blanco, rosa o malva. Las hojas del aligustre apenas huelen y sus bayas pequeñas son de un negro azulado.",
+      "jerusalemCherry": "Mira la baya y el tallo. La native raspberry es un racimo de cuentas diminutas en un tallo con pinchos y sus hojas se dividen en tres. El cerezo de Jerusalén tiene bolas sueltas, lisas y brillantes, naranjas o rojas, hojas lisas y estrechas y ningún pincho.",
+      "karaka": "Mira las hojas y el fruto. El kawakawa tiene hojas finas en forma de corazón, tallos con nudos y pequeñas espigas de fruto naranja. El karaka es un árbol de hojas gruesas, ovaladas y como de cuero, con frutos naranjas sueltos y ovalados de 3 a 4 cm.",
+      "tutu": "Mira cómo cuelgan las bayas. El tutu tiene tiras largas y colgantes de bayas pequeñas de un negro violáceo y hojas en pares sobre tallos cuadrados. No comas nunca ninguna parte ni chupes las bayas: las semillas son mortales.",
+      "seaSpurge": "Rompe un tallo. La lechetrezna de mar suelta una leche blanca que quema la piel y los ojos y tiene hojas estrechas, verde grisáceo, a lo largo de un tallo recto. La espinaca de Nueva Zelanda no suelta leche. Sus hojas son anchas, carnosas y con forma de punta de flecha.",
+      "cherryLaurel": "Mira las hojas y el fruto. El ciruelo mirobolano tiene hojas pequeñas, finas y con dientes diminutos, y frutos redondos de 2 a 3 cm. El laurel cerezo es de hoja perenne, con hojas grandes, brillantes y como de cuero y frutos de un negro violáceo de 1 cm, en fila a lo largo de una espiga.",
+      "treeNettle": "Mira el tamaño y las púas y no la toques. La ortiga arbórea (Urtica ferox) es un arbusto leñoso de hasta 3 m con púas blancas largas en hojas estrechas. La ortiga común es una planta blanda que llega a la cintura, con pelos cortos y finos.",
+      "hemlockFennel": "Comprueba siempre las flores, el tallo y las hojas. El hinojo tiene flores amarillas, hojas finas como hilos y nada de morado en el tallo. La cicuta tiene flores blancas, hojas con segmentos más anchos y un tallo liso con manchas moradas. No te fíes nunca solo del olor: a menudo crecen juntos.",
+      "hemlockWatercress": "Mira las hojas y las flores. Las hojas del berro tienen unos pocos folíolos redondeados y sus florecillas blancas forman racimos cortos. La cicuta tiene hojas tan recortadas como un helecho, flores en forma de paraguas y manchas moradas en el tallo.",
+      "puhaSpurge": "Mira las hojas y las flores. Las dos sueltan leche blanca, así que eso no te dice nada. La cerraja tiene hojas muy recortadas que abrazan un tallo hueco y flores amarillas como dientes de león pequeños. La lechetrezna tiene hojas pequeñas, lisas y ovaladas y florecillas verdes, y su leche quema la piel y los ojos."
     },
     "critical": {
       "lepiotaMacrolepiota": "Las Lepiota mortales están entre los sósias más peligrosos de la parasol, y en nuestras pruebas fue el error más frecuente de todos. Una parasol auténtica es grande, con un anillo que se puede mover y un pie con dibujo de piel de serpiente. Los ejemplares pequeños con el pie liso hay que dejarlos, aunque parezcan los correctos.",
@@ -195,7 +212,8 @@
       "matsutakeSmithiana": "Entre las coincidencias hay tanto un matsutake como Amanita smithiana. Amanita smithiana destruye los riñones y se ha recogido por matsutake en el noroeste del Pacífico. Huélelo y saca la base entera: el matsutake huele especiado, a canela. Amanita smithiana no, y su base se engrosa y luego se afina en el suelo como una raíz, rodeada de jirones blancos de velo.",
       "puffballPair": "Entre las coincidencias hay tanto un bejín gigante como un parecido venenoso. Antes de nada, córtalo por la mitad de arriba abajo. Un bejín es blanco y uniforme hasta el centro. Un interior negro violáceo indica un Scleroderma; la silueta de un sombrero, láminas y pie indica una amanita joven, que puede ser mortal.",
       "rampsPair": "Entre las coincidencias hay tanto puerro silvestre americano como un parecido venenoso. El lirio de los valles, el vedegambre verde y el cólquico tienen hojas parecidas y los tres son tóxicos. Aplasta una hoja: el puerro silvestre americano huele mucho a cebolla o ajo, sus parecidos no. El lirio de los valles tiene dos hojas envueltas alrededor de un solo tallo; las hojas del vedegambre están muy plegadas y suben por un tallo robusto.",
-      "fiddleheadBracken": "Entre las coincidencias hay tanto brotes de helecho avestruz como helecho común. El helecho común causa cáncer y no se come. Los brotes del helecho avestruz son lisos, con escamas pardas como de papel y un surco profundo en U en el tallo; el helecho común es velloso y se divide en tres en la punta."
+      "fiddleheadBracken": "Entre las coincidencias hay tanto brotes de helecho avestruz como helecho común. El helecho común causa cáncer y no se come. Los brotes del helecho avestruz son lisos, con escamas pardas como de papel y un surco profundo en U en el tallo; el helecho común es velloso y se divide en tres en la punta.",
+      "hemlockPair": "La cicuta (Conium maculatum) mata y a menudo crece al lado mismo del hinojo y del berro. Las flores blancas en forma de paraguas o las manchas moradas en un tallo liso indican cicuta. Si ves una de las dos cosas, deja la planta. Una cicuta joven puede no mostrar ninguna, así que deja cualquier planta de la que no estés seguro."
     }
   }
 }

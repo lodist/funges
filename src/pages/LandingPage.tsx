@@ -11,6 +11,7 @@ import { useSpeciesData } from '@/data/species';
 import { BAND_OUTLINE_CLASS } from '@/lib/band-surface';
 import { seasonalSpectacle } from '@/lib/bloom';
 import { heroPhoto } from '@/lib/hero-photos';
+import { HOME_AMERICAS as AMERICAS, HOME_ANZ as ANZ } from '@/lib/home-region';
 import { AlertTriangle, ArrowRight, ArrowUpRight } from '@/lib/icons';
 import { isPlayApp, offersPlayStore, PLAY_STORE_URL } from '@/lib/platform';
 import { formatDay, timesInTen, useScorecard } from '@/lib/scorecard';
@@ -293,12 +294,6 @@ export default function LandingPage() {
   );
 }
 
-// ponytail: the continent comes from the time zone, not a location prompt;
-// a visitor abroad sees their home continent until they open the map.
-const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const AMERICAS = TIME_ZONE.startsWith('America/');
-/** Australia and New Zealand (the Chatham Islands keep their own clock). */
-const ANZ = /^(Australia\/|Pacific\/(Auckland|Chatham)$)/.test(TIME_ZONE);
 const REGIONS: ScoreRegionId[] = AMERICAS
   ? ['USE', 'USW']
   : ANZ

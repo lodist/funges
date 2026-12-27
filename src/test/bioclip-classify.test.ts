@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { BIOCLIP_EMBEDDING_DIM, BIOCLIP_LABELS } from '@/data/bioclip-labels';
+import { BIOCLIP_LABELS_ANZ } from '@/data/bioclip-labels-anz';
 import {
+  ANZ_TEXT_MATRIX_URL,
   averageEmbeddings,
   decodeFloat16,
   loadTextMatrix,
@@ -149,8 +151,90 @@ describe('loadTextMatrix', () => {
   });
 });
 
+describe('the Australia and New Zealand list', () => {
+  const dim = BIOCLIP_EMBEDDING_DIM;
+  const rows = (n: number) => new ArrayBuffer(n * dim * 2);
+  /** Serves both files, zero-filled, at their real lengths. */
+  const serve = (anzRows = BIOCLIP_LABELS_ANZ.length) =>
+    vi.fn((url: string) =>
+      Promise.resolve(
+        new Response(
+          rows(url === ANZ_TEXT_MATRIX_URL ? anzRows : BIOCLIP_LABELS.length)
+        )
+      )
+    );
+
+  it('is not downloaded for a reader elsewhere', async () => {
+    const fetchImpl = serve();
+    const matrix = await loadTextMatrix(fetchImpl as unknown as typeof fetch);
+
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(matrix.length).toBe(BIOCLIP_LABELS.length * dim);
+  });
+
+  it('follows the main list, and its rows carry its names', async () => {
+    const fetchImpl = serve() as unknown as typeof fetch;
+    const matrix = await loadTextMatrix(fetchImpl, true);
+    expect(matrix.length).toBe(
+      (BIOCLIP_LABELS.length + BIOCLIP_LABELS_ANZ.length) * dim
+    );
+
+    for (const at of [0, BIOCLIP_LABELS_ANZ.length - 1]) {
+      const probe = matrix.slice();
+      probe[(BIOCLIP_LABELS.length + at) * dim + 7] = 1;
+      expect(
+        rankPredictions(unitVector(dim, 7), probe, 1)[0].scientificName
+      ).toBe(BIOCLIP_LABELS_ANZ[at].scientificName);
+    }
+  });
+
+  it('loads when the reader moves there after the main list is in', async () => {
+    const fetchImpl = serve() as unknown as typeof fetch;
+    const before = await loadTextMatrix(fetchImpl);
+    const after = await loadTextMatrix(fetchImpl, true);
+
+    expect(after.length).toBeGreaterThan(before.length);
+    expect(await loadTextMatrix(fetchImpl, true)).toBe(after);
+  });
+
+  it('refuses a file that does not match its labels', async () => {
+    await expect(
+      loadTextMatrix(serve(3) as unknown as typeof fetch, true)
+    ).rejects.toThrow(/expected .*labels x/);
+  });
+
+  it('gives its poisonous relatives a warning', async () => {
+    await loadTextMatrix(serve() as unknown as typeof fetch, true);
+    const { resolvePrediction } = await import('@/lib/photo-id');
+    const kindOf = (scientificName: string) =>
+      resolvePrediction({ scientificName, score: 1 }).kind;
+
+    expect(kindOf('Omphalotus nidiformis')).toBe('toxic');
+    expect(kindOf('Psilocybe subaeruginosa')).toBe('caution');
+  });
+});
+
 describe('rankPredictions', () => {
   const dim = BIOCLIP_EMBEDDING_DIM;
+
+  // Pigface has three rows in the main list. Shown separately, one plant would
+  // fill the whole answer and leave no room for a look-alike.
+  it('merges names that open the same page, adding their shares', () => {
+    const matrix = new Float32Array(BIOCLIP_LABELS.length * dim);
+    const row = (name: string) =>
+      BIOCLIP_LABELS.findIndex(l => l.scientificName === name) * dim;
+    matrix[row('Carpobrotus edulis')] = 1;
+    matrix[row('Carpobrotus chilensis')] = 0.99;
+    matrix[row('Conium maculatum')] = 0.98;
+    const got = rankPredictions(unitVector(dim, 0), matrix, 3);
+
+    expect(got.map(p => p.scientificName).slice(0, 2)).toEqual([
+      'Carpobrotus edulis',
+      'Conium maculatum',
+    ]);
+    const [a, b, c] = [1, Math.exp(-1), Math.exp(-2)];
+    expect(got[0].score).toBeCloseTo((a + b) / (a + b + c), 4);
+  });
 
   it('ranks the label whose row matches the embedding first', () => {
     const matrix = identityishMatrix(BIOCLIP_LABELS.length, dim);

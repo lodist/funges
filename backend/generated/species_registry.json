@@ -2635,7 +2635,7 @@
     "pigface": {
       "name": "Pigface",
       "scientificName": "Carpobrotus",
-      "identificationRank": "species",
+      "identificationRank": "genus",
       "empiricalTaxonKeys": [],
       "rangeTaxonKeys": [3084841],
       "dataColumns": ["pigface_score", "Pigface"],
@@ -2881,7 +2881,7 @@
     },
     "warrigal_greens": {
       "name": "Warrigal Greens",
-      "scientificName": "Tetragonia tetragonioides",
+      "scientificName": "Tetragonia tetragonoides",
       "identificationRank": "species",
       "empiricalTaxonKeys": [],
       "rangeTaxonKeys": [5554574, 5554654],

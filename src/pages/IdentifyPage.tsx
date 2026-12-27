@@ -25,6 +25,7 @@ import {
   type StagedPhoto,
 } from '@/hooks/use-identify-flow';
 import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
+import { namesAnzSpecies } from '@/lib/bioclip/region';
 import { cn } from '@/lib/utils';
 
 /*
@@ -53,9 +54,13 @@ const BASE = import.meta.env.BASE_URL;
 // list into the page chunk. Update them when the vocabulary is rebuilt.
 // Coverage = share of research-grade sightings in the five scoring regions
 // whose species is in the list; not accuracy.
-const LABEL_COUNT = 7151;
-const MUSHROOM_COVERAGE = 0.923;
-const PLANT_COVERAGE = 0.887;
+const COVERAGE = {
+  // Europe and the US.
+  main: { labels: 7151, mushrooms: 0.923, plants: 0.887, note: 'note' },
+  // Both lists, whole countries, the lower of the two (funges-lab,
+  // qa/photo-id/2026-12-27-anz-coverage.md).
+  anz: { labels: 11167, mushrooms: 0.963, plants: 0.903, note: 'noteAnz' },
+} as const;
 const formatMb = (bytes: number) => `${Math.round(bytes / 1e6)} MB`;
 // Square on a phone, so the plate's Identify button clears the bottom bar in
 // the first viewport; the field-guide 4:5 from sm up.
@@ -227,15 +232,16 @@ function Band() {
     { icon: Lock, label: t('page.noUpload') },
     { icon: WifiOff, label: t('page.offline') },
   ];
+  const scope = COVERAGE[namesAnzSpecies() ? 'anz' : 'main'];
   const pct = (share: number) =>
     share.toLocaleString(i18n.language, { style: 'percent' });
   const coverage = [
     {
-      value: LABEL_COUNT.toLocaleString(i18n.language),
+      value: scope.labels.toLocaleString(i18n.language),
       label: t('page.coverage.species'),
     },
-    { value: pct(MUSHROOM_COVERAGE), label: t('page.coverage.mushrooms') },
-    { value: pct(PLANT_COVERAGE), label: t('page.coverage.plants') },
+    { value: pct(scope.mushrooms), label: t('page.coverage.mushrooms') },
+    { value: pct(scope.plants), label: t('page.coverage.plants') },
   ];
 
   return (
@@ -274,7 +280,7 @@ function Band() {
             ))}
           </dl>
           <p className='mt-3 text-xs text-happy-100'>
-            {t('page.coverage.note')}
+            {t(`page.coverage.${scope.note}`)}
           </p>
         </div>
       </div>
