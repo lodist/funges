@@ -555,8 +555,8 @@ export function autoPlan(
     /** Each spot's sun while its crop grows (lib/sun); none: sun everywhere. */
     sun?: SunAt;
     likes?: string[];
-    /** The day a liked crop that can't go in on `sow` goes in, when that is
-     *  soon enough to keep it a place. */
+    /** The day a crop goes in, planned for `sow`, when that is soon enough to
+     *  keep a liked one that can't go in on `sow` a place. */
     later?: (crop: string) => string | undefined;
   } = {}
 ): Section[] {
@@ -568,8 +568,7 @@ export function autoPlan(
     status(id) === 'now'
       ? liked.has(id) || (how.allow(id) && CROP[id]?.kind !== 'cover')
       : liked.has(id) && Boolean(later?.(id));
-  const dayOf = (id: string) =>
-    status(id) === 'now' ? sow : (later?.(id) ?? sow);
+  const dayOf = (id: string) => later?.(id) ?? sow;
   // The families, and the liked crops of none (asparagus, artichoke).
   const families: Record<string, readonly string[]> = {
     ...GROUPS,
@@ -1343,25 +1342,39 @@ export function inMonth(
 /** The day a crop goes in when the plan is for `k` months from `today` (0:
  *  today): that day, when it can go in then or the place's calendar holds the
  *  month (the weekly status says what it waits for); else the 1st of the next
- *  month the calendar holds. Null without the calendar, or where it never
- *  goes in. */
+ *  month the calendar holds. A month's start can be too cold still: a week or
+ *  more later in it, or the next such month, when it only `lives` from then
+ *  (never: the first of them, and its panel says why). Null without the
+ *  calendar, or where it never goes in. */
 export function goesInOn(
   id: string,
   k: number,
   today: string,
   status: CropStatus | undefined,
-  year?: PlaceYear | null
+  year?: PlaceYear | null,
+  lives: (day: string) => boolean = () => true
 ): string | null {
   const at = (n: number) => (n ? monthAhead(today, n) : today);
-  if (status === 'now') return at(k);
+  // What this week's advice says goes in, goes in.
+  if (status === 'now' && !k) return today;
+  let first = status === 'now' ? at(k) : null;
   const sow = year?.crops[id]?.sow;
-  if (!sow) return null;
+  if (!sow) return first;
   const month = Number(today.slice(5, 7)) - 1;
   // Too late this week: this month's round is over, whatever the calendar's
   // whole month says.
-  for (let n = status === 'too_late' ? k + 1 : k; n <= k + 12; n++)
-    if ((sow >> ((month + n) % 12)) & 1) return at(n);
-  return null;
+  for (let n = status === 'too_late' ? k + 1 : k; n <= k + 12; n++) {
+    if (!((sow >> ((month + n) % 12)) & 1)) continue;
+    const start = at(n);
+    first ??= start;
+    let d = Number(start.slice(8));
+    do {
+      const day = start.slice(0, 8) + String(d).padStart(2, '0');
+      if (lives(day)) return day;
+      d += 7;
+    } while (d <= 28);
+  }
+  return first;
 }
 
 /** The first plan, from `from` months ahead on, in which `least` different
@@ -1383,9 +1396,12 @@ export function soonest(
     const free = sections.filter(
       (s, i) => !s.planted && (!among || among.includes(i))
     );
+    // Then: that month, for a crop that waits for its warmer weeks.
     const going = new Set(
       free.flatMap(s =>
-        s.crop && s.sow === day && (!wanted || wanted.includes(s.crop))
+        s.crop &&
+        s.sow?.slice(0, 7) === day.slice(0, 7) &&
+        (!wanted || wanted.includes(s.crop))
           ? [s.crop]
           : []
       )

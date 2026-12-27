@@ -505,6 +505,20 @@ export function fate(
   return kills.sort((a, z) => a.day.localeCompare(z.day))[0] ?? null;
 }
 
+/** What ends a crop put in on `from` before it is ready (a perennial or a
+ *  bulb: whenever), and when; null where it gets there. */
+export function lostOn(
+  id: string,
+  need: CropNeeds | undefined,
+  grow: Grow | number[] | null | undefined,
+  from: string,
+  place: Place
+): Fate | null {
+  const dies = fate(id, need, from, place);
+  if (!dies || !need?.days) return dies;
+  return grow && growth(id, need, grow, from, dies.day) < 1 ? dies : null;
+}
+
 /** Put in late in its cold season, a crop that lives through it needs
  *  covering on cold nights until it ends: that day, and of what; else null. */
 export function coverUntil(
