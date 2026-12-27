@@ -200,7 +200,7 @@
         },
         "auto": {
           "title": "Planifícalo por mí",
-          "text": "Elige para cuándo planificar: ahora o uno de los próximos doce meses. Elige lo que te gusta comer y Huerta da sitio primero a esos cultivos. O elige un tipo de huerto (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos. Si en ese momento no se siembra nada, planifica para el siguiente mes en que sí."
+          "text": "Elige para cuándo planificar: ahora o uno de los próximos doce meses. Elige lo que te gusta comer y Huerta da sitio primero a esos cultivos. Lo que eliges se guarda para el próximo plan hasta que toques «Borrar» al lado. O elige un tipo de huerto (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos. Si en ese momento no se siembra nada, planifica para el siguiente mes en que sí."
         },
         "undo": {
           "title": "Deshacer",

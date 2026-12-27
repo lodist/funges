@@ -2446,6 +2446,7 @@
       "title": "Cosa ti piace mangiare?",
       "text": "«Pianificalo per me» dà posto prima a queste e riempie il resto con ciò che va in terra dalle tue parti.",
       "choose": "Scegli cosa ti piace",
+      "reset": "Azzera",
       "plan": "Pianifica con queste",
       "left": "Ti piacciono, ma non sono in questo piano: {{crops}}"
     }

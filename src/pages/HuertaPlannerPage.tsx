@@ -1713,6 +1713,20 @@ function Planner({ onMoved }: { onMoved: () => void }) {
         onAhead={setAhead}
         style={plan.garden.fromLikes ? 'likes' : (plan.garden.style ?? 'mixed')}
         onLikes={() => setChoosing('likes')}
+        // The beds stay as they are; Undo brings the likes back.
+        onReset={
+          plan.garden.likes?.length
+            ? () =>
+                update({
+                  ...plan,
+                  garden: {
+                    ...plan.garden,
+                    likes: undefined,
+                    fromLikes: false,
+                  },
+                })
+            : undefined
+        }
         onStyle={style => {
           setChoosing(null);
           planIt({ ...plan.garden, style, fromLikes: false });

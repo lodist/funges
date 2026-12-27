@@ -1,5 +1,6 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -27,7 +28,8 @@ const ROW =
   'focus-ring flex min-h-12 w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left font-medium text-foreground hover:bg-muted';
 
 /** "Plan it for me": when for (now, or one of the next twelve months), then
- *  what to grow, which plans it. */
+ *  what to grow, which plans it. What they like is kept for the next plan,
+ *  until reset. */
 export function PlanDialog({
   open,
   onClose,
@@ -36,6 +38,7 @@ export function PlanDialog({
   onAhead,
   style,
   onLikes,
+  onReset,
   onStyle,
 }: {
   open: boolean;
@@ -50,10 +53,13 @@ export function PlanDialog({
   style: PlanStyle | 'likes';
   /** Asks what they like to eat. */
   onLikes: () => void;
+  /** Forgets what they like; none before they have picked any. */
+  onReset?: () => void;
   onStyle: (style: PlanStyle) => void;
 }) {
   const { t } = useTranslation('huerta');
   const id = useId();
+  const likes = useRef<HTMLButtonElement>(null);
   const tick = <Check aria-hidden className='size-4 text-primary-text' />;
   return (
     <Dialog open={open} onOpenChange={next => !next && onClose()}>
@@ -96,17 +102,39 @@ export function PlanDialog({
             {t('planner.styleLabel')}
           </p>
           <ul className='-mx-2'>
-            <li>
+            <li className='flex items-center'>
               <button
+                ref={likes}
                 type='button'
                 aria-current={style === 'likes' || undefined}
                 className={ROW}
                 onClick={onLikes}
               >
-                <Heart aria-hidden className='size-4 text-primary-text' />
-                <span className='flex-1'>{t('planner.likes.choose')}</span>
-                {style === 'likes' ? tick : null}
+                <Heart
+                  aria-hidden
+                  className='size-4 shrink-0 text-primary-text'
+                />
+                <span id={`${id}-likes`} className='flex-1'>
+                  {t('planner.likes.choose')}
+                </span>
               </button>
+              {onReset ? (
+                <Button
+                  id={`${id}-reset`}
+                  variant='link'
+                  aria-labelledby={`${id}-reset ${id}-likes`}
+                  className='px-2 text-xs'
+                  onClick={() => {
+                    onReset();
+                    // It goes with what it cleared.
+                    likes.current?.focus();
+                  }}
+                >
+                  {t('planner.likes.reset')}
+                </Button>
+              ) : null}
+              {/* In line with the other rows' ticks. */}
+              {style === 'likes' ? <span className='pr-2'>{tick}</span> : null}
             </li>
             {STYLES.map(s => (
               <li key={s}>

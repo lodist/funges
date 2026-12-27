@@ -2446,6 +2446,7 @@
       "title": "Qu'aimez-vous manger ?",
       "text": "« Planifiez pour moi » leur donne une place en premier et remplit le reste avec ce qui se met en terre chez vous.",
       "choose": "Choisir ce que vous aimez",
+      "reset": "Effacer",
       "plan": "Planifier avec celles-ci",
       "left": "Vous les aimez, mais elles ne sont pas dans ce plan : {{crops}}"
     }
