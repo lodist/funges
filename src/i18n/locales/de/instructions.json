@@ -176,7 +176,7 @@
     "garden": {
       "title": "Mein Garten",
       "intro": "In „Mein Garten“ zeichnest du deinen Garten, legst fest, was wo wächst, und begleitest alles von der Aussaat bis zur Ernte. Einmal eingerichtet, sagt er dir jede Woche, was zu tun ist.",
-      "phone": "Auf dem Handy stecken die Einstellungen in einer Zeile über der Zeichnung (tippe darauf, um sie zu öffnen), und es gibt drei Reiter: Garten für die Zeichnung, Liste für den Plan nach Kulturen und Zu tun für die Arbeiten dieser Woche.",
+      "phone": "Auf dem Handy gibt es drei Reiter: Garten für die Zeichnung, Liste für den Plan nach Kulturen und Zu tun für die Arbeiten dieser Woche. Das Beet, auf das du tippst, öffnet sich unten, unter der Zeichnung.",
       "place": {
         "title": "Zuerst dein Ort",
         "text": "Tippe oben in „Mein Garten“ auf „Wähle deinen Ort“ und such deinen Ort oder nimm deinen Standort. Oder öffne die Karte, tippe auf deine Stelle und wähle „Als meinen Garten nehmen“. Der Ort bestimmt alles Weitere: wann Frost kommt, wie der Boden ist und wann jede Pflanze in die Erde kann."
@@ -188,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Garten und Beete",
-          "text": "Breite und Länge in Metern, Rechteck oder L-Form, wie du gärtnerst (Hochbeete, Beete im Boden oder Reihen im offenen Feld) und in welche Richtung die Beete laufen. Huerta legt die Beete und die Wege dazwischen an."
+          "text": "Tippe auf „Grösse, Sonne und Boden“, um die Einstellungen zu öffnen. Breite und Länge in Metern, Rechteck oder L-Form, wie du gärtnerst (Hochbeete, Beete im Boden oder Reihen im offenen Feld) und in welche Richtung die Beete laufen. Huerta legt die Beete und die Wege dazwischen an."
         },
         "around": {
           "title": "Rund um den Garten",
@@ -200,11 +200,11 @@
         },
         "when": {
           "title": "Planen für",
-          "text": "Wann alles in die Erde kommt, was noch nicht drin ist: Heute oder einer der nächsten zwölf Monate. Die Zeitleiste (12) beginnt dort."
+          "text": "Wann alles in die Erde kommt, was noch nicht drin ist: Heute oder einer der nächsten zwölf Monate. Die Zeitleiste (12) beginnt dort. Was dann noch nicht geht, kommt im nächsten Monat hinein, in dem es geht."
         },
         "auto": {
           "title": "Für mich planen",
-          "text": "Wähl, was du anbauen willst (einen gemischten Garten, nur Gemüse, Gemüse mit Blumen am Ende jedes Beets, Obst zuerst oder Kräuter und Blumen), und Huerta füllt die Beete mit dem, was dann an deinem Ort in die Erde kann. Jedes Beet bekommt eine Pflanzenfamilie. Zwiebeln und Knoblauch kommen nicht neben Erbsen und Bohnen, hohe Pflanzen kommen ans Nordende und jede Pflanze dorthin, wo sie genug Sonne hat. Keine Familie kommt zurück in ihr Beet vom letzten Jahr. Was schon gepflanzt ist, bleibt. Hast du Beete ausgewählt, plant Huerta nur diese."
+          "text": "Wähl, was du gern isst, und Huerta gibt diesen Pflanzen zuerst einen Platz. Oder wähl eine Art Garten (einen gemischten Garten, nur Gemüse, Gemüse mit Blumen am Ende jedes Beets, Obst zuerst oder Kräuter und Blumen), und Huerta füllt die Beete mit dem, was dann an deinem Ort in die Erde kann. Jedes Beet bekommt eine Pflanzenfamilie. Zwiebeln und Knoblauch kommen nicht neben Erbsen und Bohnen, hohe Pflanzen kommen ans Nordende und jede Pflanze dorthin, wo sie genug Sonne hat. Keine Familie kommt zurück in ihr Beet vom letzten Jahr. Was schon gepflanzt ist, bleibt. Hast du Beete ausgewählt, plant Huerta nur diese. Kommt zu dieser Zeit nichts in die Erde, plant Huerta für den nächsten Monat, in dem etwas geht."
         },
         "undo": {
           "title": "Rückgängig",
@@ -224,7 +224,7 @@
         },
         "bed": {
           "title": "Auf ein Beet tippen",
-          "text": "Tippe auf ein Beet oder einen Teil davon, um es rechts zu öffnen. Das angetippte ist umrandet und sein Schild sagt, was dort wächst. Du kannst auch eine Pflanze aus den Kulturen unter der Zeichnung auf ein Beet ziehen."
+          "text": "Tippe auf ein Beet oder einen Teil davon, um es rechts zu öffnen. Das angetippte ist umrandet und sein Schild sagt, was dort wächst. Um ein Beet zu füllen, tippe unter der Zeichnung auf eine Kultur und dann auf das Beet. Du kannst sie auch dorthin ziehen."
         },
         "select": {
           "title": "Auswählen",
@@ -240,7 +240,7 @@
         },
         "status": {
           "title": "Pflanze und Stand",
-          "text": "Was hier geplant ist und ob es in die Erde kann: jetzt, im geplanten Monat oder gar nicht. Eine rote Markierung heisst, dass es zur geplanten Zeit nicht geht."
+          "text": "Was hier geplant ist und wann es in die Erde kommt: jetzt, im geplanten Monat oder, wenn es dann nicht geht, im nächsten Monat, in dem es geht. Eine rote Markierung sagt, was es aufhält."
         },
         "facts": {
           "title": "So wächst sie hier",
@@ -259,8 +259,8 @@
           "text": "Die Pflanzen daneben, die ihr helfen oder sie bremsen, und wie sicher das ist: eine Gärtnerregel, eine gemeinsame Krankheit oder in Versuchen geprüft."
         },
         "swap": {
-          "title": "Tauschen gegen",
-          "text": "Setzt eine andere Pflanze an diese Stelle. Was jetzt in die Erde kann, steht zuerst."
+          "title": "Andere Kultur",
+          "text": "Öffnet alle Kulturen, um eine andere an diese Stelle zu setzen. Bei jeder steht, wann sie in die Erde kommt. „Beet bearbeiten“ teilt, verbindet, verlängert oder löscht es."
         }
       },
       "list": {

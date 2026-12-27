@@ -176,7 +176,7 @@
     "garden": {
       "title": "My garden",
       "intro": "My garden is where you draw your garden, decide what grows where and follow it from sowing to harvest. Set it up once and it tells you what to do each week.",
-      "phone": "On a phone the settings fold into one line above the drawing (tap it to open them) and there are three tabs: Garden for the drawing, List for the plan crop by crop and To do for this week's jobs.",
+      "phone": "On a phone there are three tabs: Garden for the drawing, List for the plan crop by crop and To do for this week's jobs. A bed you tap opens in a sheet at the bottom, under the drawing.",
       "place": {
         "title": "First, your place",
         "text": "Tap “Choose your place” at the top of My garden and search for your town or use your location. Or open the map, tap your spot and choose “Make this my garden”. The place decides the rest: when frost comes, what the soil is like and when each crop can go in."
@@ -188,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Garden and beds",
-          "text": "Width and length in metres, a rectangle or an L-shape, how you grow (raised beds, beds in the ground or open rows) and which way the beds run. Huerta lays out the beds and the paths between them."
+          "text": "Tap “Size, sun and soil” to open the settings. Width and length in metres, a rectangle or an L-shape, how you grow (raised beds, beds in the ground or open rows) and which way the beds run. Huerta lays out the beds and the paths between them."
         },
         "around": {
           "title": "Around the garden",
@@ -200,11 +200,11 @@
         },
         "when": {
           "title": "Plan for",
-          "text": "When everything not yet in the ground goes in: Today or one of the next twelve months. The timeline (12) starts there."
+          "text": "When everything not yet in the ground goes in: Today or one of the next twelve months. The timeline (12) starts there. What can't go in then goes in the next month it can."
         },
         "auto": {
           "title": "Plan it for me",
-          "text": "Pick what to grow (a mixed garden, vegetables only, vegetables with flowers at each bed's end, fruit first or herbs and flowers) and Huerta fills the beds with crops that can go in then at your place. Each bed gets one family. Onions and garlic stay away from peas and beans, tall crops go to the north end and each crop goes where it gets the sun it needs. No family goes back into last year's bed. What's planted stays. With beds selected, only those are planned."
+          "text": "Pick what you like to eat and Huerta gives those crops a place first. Or pick a kind of garden (a mixed garden, vegetables only, vegetables with flowers at each bed's end, fruit first or herbs and flowers) and Huerta fills the beds with crops that can go in then at your place. Each bed gets one family. Onions and garlic stay away from peas and beans, tall crops go to the north end and each crop goes where it gets the sun it needs. No family goes back into last year's bed. What's planted stays. With beds selected, only those are planned. When nothing goes in at that time, it plans for the next month something does."
         },
         "undo": {
           "title": "Undo",
@@ -224,7 +224,7 @@
         },
         "bed": {
           "title": "Tap a bed",
-          "text": "Tap a bed or part of one to open it on the right. The one you tapped is outlined and its label says what grows there. You can also drag a crop from the crops under the drawing onto a bed."
+          "text": "Tap a bed or part of one to open it on the right. The one you tapped is outlined and its label says what grows there. To fill a bed, tap a crop under the drawing, then the bed. You can also drag it there."
         },
         "select": {
           "title": "Select",
@@ -240,7 +240,7 @@
         },
         "status": {
           "title": "Crop and status",
-          "text": "What's planned here and whether it can go in: now, in the month you planned or not at all. A red label means it can't go in at the time planned."
+          "text": "What's planned here and when it goes in: now, in the month you planned or, if it can't then, in the next month it can. A red label says what holds it back."
         },
         "facts": {
           "title": "How it grows here",
@@ -259,8 +259,8 @@
           "text": "The crops beside it that help it or hold it back and how sure that is: a gardeners' rule, a shared disease or tested in trials."
         },
         "swap": {
-          "title": "Swap for",
-          "text": "Puts another crop in this spot. Those that can go in now are listed first."
+          "title": "Change crop",
+          "text": "Opens all the crops to put another one in this spot. Each says when it goes in. “Edit bed” splits, joins, resizes or deletes it."
         }
       },
       "list": {
