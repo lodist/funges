@@ -6,6 +6,7 @@ import { CROP_DRAG, GardenModel, type Stage } from '@/components/GardenModel';
 import { GardenGuide } from '@/components/GardenGuide';
 import { GardenPicker } from '@/components/GardenPicker';
 import { CropDialog, LikesDialog, type When } from '@/components/CropDialog';
+import { PlanDialog } from '@/components/PlanDialog';
 import { CropList } from '@/components/CropList';
 import { arrange } from '@/lib/crop-plan';
 import { GardenThisWeek } from '@/components/GardenThisWeek';
@@ -13,13 +14,6 @@ import { PlacePicker } from '@/components/PlacePicker';
 import { ScopeHeader } from '@/components/ScopeHeader';
 import SEO from '@/components/SEO';
 import { Badge } from '@/components/ui/badge';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import {
   Collapsible,
@@ -118,7 +112,6 @@ import {
   type Ground,
   type LostTo,
   type Plan,
-  type PlanStyle,
   type Section,
   type Side,
   type SunAt,
@@ -133,6 +126,7 @@ import {
 } from '@/lib/sun';
 import {
   growAt,
+  lostOn,
   growth,
   growIn,
   coverUntil,
@@ -170,13 +164,6 @@ const goesIn = (crops: (string | null | undefined)[]) => {
       ? 'planner.sownToday'
       : 'planner.plantedToday';
 };
-const STYLES: PlanStyle[] = [
-  'mixed',
-  'veg',
-  'vegFlowers',
-  'fruit',
-  'herbsFlowers',
-];
 const GROUNDS: Ground[] = ['raised', 'ground', 'rows'];
 const LOST_TO: LostTo[] = ['cold', 'pests', 'sprout', 'dry', 'other'];
 /** The timeline's reach: a year ahead, a week a step. */
@@ -260,7 +247,11 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   // A crop tapped with no bed selected: the next bed tapped takes it.
   const [carried, setCarried] = useState<string | null>(null);
   // Choosing a crop for the sections selected, or the crops liked.
-  const [choosing, setChoosing] = useState<'crop' | 'likes' | null>(null);
+  const [choosing, setChoosing] = useState<'crop' | 'plan' | 'likes' | null>(
+    null
+  );
+  // The months ahead "Plan it for me" is asked to plan for.
+  const [ahead, setAhead] = useState(0);
   // The drawing's Select tool is on: a phone's sheet waits until it is done.
   const [area, setArea] = useState(false);
   const isMobile = useIsMobile();
@@ -275,7 +266,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const modelRef = useRef<HTMLDivElement>(null);
   // When the crops not yet in go in: today (0), or the 1st of a month ahead
   // (1-12). It opens on the month the plan was left planned for.
-  const [forMonths, setForMonths] = useState(() => plannedFor(plan));
+  const forMonths = plannedFor(plan);
   // The timeline: how many weeks ahead the drawing shows (0: today).
   const [weeks, setWeeks] = useState(0);
   const later = useDeferredValue(weeks);
@@ -297,6 +288,19 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   );
   // Where the simulator reads what kills a crop at the place.
   const site = { year, frost: advice };
+  // Whether a crop put in on a day is ready before the place's cold ends it.
+  // Asked for every crop as the page draws, so each day is worked out once.
+  const lives = useMemo(() => {
+    const known = new Map<string, boolean>();
+    return (id: string, day: string) => {
+      const key = `${id} ${day}`;
+      const was = known.get(key);
+      if (was !== undefined) return was;
+      const is = !lostOn(id, needs[id], grow, day, { year, frost: advice });
+      known.set(key, is);
+      return is;
+    };
+  }, [needs, grow, year, advice]);
   // The visitor's own advice, when they chose a place; else the sample at once.
   const [settled, setSettled] = useState(
     () => !(huertaApiConfigured && savedPlace())
@@ -354,9 +358,9 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const target = dayAt(forMonths);
   const planStatus = statusAt(forMonths);
   // The day a crop goes in, planned for `k` months ahead: then, or the next
-  // time it can.
+  // time it can and lives from.
   const goesOn = (id: string, k = forMonths) =>
-    goesInOn(id, k, today(), statusAt(k)(id), year);
+    goesInOn(id, k, today(), statusAt(k)(id), year, day => lives(id, day));
   const dayOf = (id: string, k = forMonths) => goesOn(id, k) ?? dayAt(k);
   // The sun each spot gets from what stands along the plot's sides
   // (lib/sun): in the month planned for, and over the months a crop grows
@@ -385,29 +389,32 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       month: 'long',
       ...(withYear ? { year: 'numeric' } : {}),
     }).format(new Date(`${day}T12:00:00`));
-  // When a crop goes in, in words: "Sow now", "Plant in May", or why not.
-  const when: When = id => {
-    const st = planStatus(id);
+  // When a crop goes in, planned for `k` months ahead, in words: "Sow now",
+  // "Plant in May", or why not.
+  const whenFor = (k: number) => (id: string) => {
+    const st = statusAt(k)(id);
     const how = CROP[id].how;
     const inMonthOf = (day: string) =>
       t(how === 'sow' ? 'planner.sowIn' : 'planner.plantIn', {
         month: monthName(day),
       });
+    const day = goesOn(id, k);
     if (st === 'now')
-      return {
-        now: true,
-        text: forMonths ? inMonthOf(target) : t(`sheet.${how}Now`),
-      };
-    const day = goesOn(id);
+      return { now: true, text: k ? inMonthOf(day!) : t(`sheet.${how}Now`) };
     return {
       now: false,
       text:
-        day && day > planDay
+        day && day > dayAt(k)
           ? inMonthOf(day)
           : st
             ? t(`status.${st}`)
             : t('planner.later'),
     };
+  };
+  const when: When = whenFor(forMonths);
+  const choose = (what: 'plan' | 'likes') => {
+    setAhead(forMonths);
+    setChoosing(what);
   };
   // Plan it for me, `k` months ahead: what goes in then, by the garden's
   // style or from the crops its gardener likes, which may wait a little.
@@ -448,7 +455,6 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     );
     const fresh = { garden: START, sections, from: dayAt(k) };
     setPlan(fresh);
-    setForMonths(k);
     // The sample's plan is not kept: the visitor's own place may follow.
     if (!sample) savePlan(fresh);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -468,7 +474,6 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     setPast(p => p.slice(0, -1));
     setPlan(last);
     savePlan(last);
-    setForMonths(plannedFor(last));
     setPatch(null);
   };
   // A new size, shape, direction or way of growing keeps what it can.
@@ -497,25 +502,22 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     else sides[edge] = kind;
     update({ ...plan, garden: { ...plan.garden, sides } });
   };
-  // "Plan it for me": everything not planted, or only the sections chosen. A
-  // time when nothing (of what they like) goes in gives way to the next when
-  // something does.
+  // "Plan it for me", for the month asked for: everything not planted, or only
+  // the sections chosen. A time when nothing (of what they like) goes in gives
+  // way to the next when something does.
   const planIt = (g: Garden) => {
     if (!plan) return;
     const some = patch === null && sel.length ? sel : undefined;
     const { k, sections } = soonest(
-      forMonths,
+      ahead,
       today(),
-      ahead => fill(g, plan.sections, ahead, { past: plan.past, only: some }),
+      n => fill(g, plan.sections, n, { past: plan.past, only: some }),
       1,
       some,
       g.fromLikes ? g.likes : undefined
     );
     if (some) return update({ ...plan, garden: g, sections });
-    if (k !== forMonths) {
-      setForMonths(k);
-      setWeeks(0);
-    }
+    if (k !== forMonths) setWeeks(0);
     update(
       {
         ...plan,
@@ -583,24 +585,6 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       setFresh(withCrop);
       setTimeout(() => setFresh([]), 2500);
     }
-  };
-  // The time planned for decides when every crop not yet in goes in (then, or
-  // the next time it can), so the timeline grows them from then; it moves
-  // there too.
-  const planFor = (k: number) => {
-    const day = dayAt(k);
-    setForMonths(k);
-    setWeeks(Math.ceil((Date.parse(day) - Date.parse(today())) / (7 * 864e5)));
-    if (!plan) return;
-    update(
-      {
-        ...plan,
-        sections: plan.sections.map(x =>
-          x.crop && !x.planted ? { ...x, sow: dayOf(x.crop, k) } : x
-        ),
-      },
-      day
-    );
   };
   // A job on This week ticked off.
   const tick = (key: string) =>
@@ -1065,73 +1049,13 @@ function Planner({ onMoved }: { onMoved: () => void }) {
           )}
         />
       </Button>
-      <Select
-        value={String(forMonths)}
-        onValueChange={v => planFor(Number(v))}
-        disabled={!year}
+      <Button
+        aria-haspopup='dialog'
+        className='max-sm:px-4 max-sm:text-sm'
+        onClick={() => choose('plan')}
       >
-        <SelectTrigger
-          aria-label={t('planner.forLabel')}
-          className='h-9 w-auto max-sm:text-sm'
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value='0'>{t('planner.thisWeek')}</SelectItem>
-          {Array.from({ length: 12 }, (_, k) => k + 1).map(k => {
-            const first = monthAhead(today(), k);
-            const label = monthName(
-              first,
-              first.slice(0, 4) !== today().slice(0, 4)
-            );
-            return (
-              <SelectItem key={k} value={String(k)}>
-                {label.charAt(0).toLocaleUpperCase(i18n.language) +
-                  label.slice(1)}
-              </SelectItem>
-            );
-          })}
-        </SelectContent>
-      </Select>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button className='max-sm:px-4 max-sm:text-sm'>
-            {t('planner.auto')}
-            <ChevronDown className='size-4' />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align='start'>
-          <DropdownMenuLabel>{t('planner.styleLabel')}</DropdownMenuLabel>
-          <DropdownMenuItem onSelect={() => setChoosing('likes')}>
-            <Check
-              className={cn(
-                'size-4',
-                plan.garden.fromLikes ? 'text-primary-text' : 'invisible'
-              )}
-            />
-            {t('planner.likes.choose')}
-          </DropdownMenuItem>
-          {STYLES.map(style => (
-            <DropdownMenuItem
-              key={style}
-              onSelect={() =>
-                planIt({ ...plan.garden, style, fromLikes: false })
-              }
-            >
-              <Check
-                className={cn(
-                  'size-4',
-                  !plan.garden.fromLikes &&
-                    (plan.garden.style ?? 'mixed') === style
-                    ? 'text-primary-text'
-                    : 'invisible'
-                )}
-              />
-              {t(`planner.style.${style}`)}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        {t('planner.auto')}
+      </Button>
       <Button
         variant='outline'
         onClick={undo}
@@ -1143,11 +1067,6 @@ function Planner({ onMoved }: { onMoved: () => void }) {
         <Undo2 className='size-4' />
         <span className='max-sm:sr-only'>{t('planner.undo')}</span>
       </Button>
-      {forMonths ? (
-        <p className='basis-full text-xs text-muted-foreground'>
-          {t('planner.forHint')}
-        </p>
-      ) : null}
       {/* Liked, but with no room or season for it in this plan. */}
       {left.length ? (
         <p className='basis-full text-xs text-muted-foreground'>
@@ -1388,7 +1307,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
               done={[Boolean(savedPlace()), Boolean(plan.done?.[KEPT])]}
               empty={!plan.sections.some(x => x.crop)}
               month={forMonths ? monthName(target) : undefined}
-              onLikes={() => setChoosing('likes')}
+              onLikes={() => choose('likes')}
               onKeep={() => tick(KEPT)}
               onPlace={chosen => {
                 savePlace(chosen);
@@ -1772,10 +1691,37 @@ function Planner({ onMoved }: { onMoved: () => void }) {
           setChoosing(null);
         }}
       />
+      <PlanDialog
+        open={choosing === 'plan'}
+        onClose={() => setChoosing(null)}
+        ahead={ahead}
+        months={
+          year
+            ? Array.from({ length: 12 }, (_, i) => {
+                const first = monthAhead(today(), i + 1);
+                const label = monthName(
+                  first,
+                  first.slice(0, 4) !== today().slice(0, 4)
+                );
+                return (
+                  label.charAt(0).toLocaleUpperCase(i18n.language) +
+                  label.slice(1)
+                );
+              })
+            : []
+        }
+        onAhead={setAhead}
+        style={plan.garden.fromLikes ? 'likes' : (plan.garden.style ?? 'mixed')}
+        onLikes={() => setChoosing('likes')}
+        onStyle={style => {
+          setChoosing(null);
+          planIt({ ...plan.garden, style, fromLikes: false });
+        }}
+      />
       <LikesDialog
         open={choosing === 'likes'}
         likes={plan.garden.likes ?? []}
-        when={when}
+        when={whenFor(ahead)}
         onClose={() => setChoosing(null)}
         onPlan={likes => {
           setChoosing(null);
@@ -2241,14 +2187,8 @@ function SectionPanel({
   const site = { year, frost: advice };
   // When the place's climate kills it, going in on `from`, if before it is
   // ready (a perennial or a bulb: whenever).
-  const lostBy = (from: string) => {
-    const dies = crop ? fate(crop.id, need, from, site) : null;
-    if (!dies || !crop) return null;
-    if (!need?.days) return dies;
-    return grow && growth(crop.id, need, growAt(grow, s), from, dies.day) < 1
-      ? dies
-      : null;
-  };
+  const lostBy = (from: string) =>
+    crop ? lostOn(crop.id, need, growAt(grow, s), from, site) : null;
   // As planted, or as planned; and, not in yet and not going in now, what
   // putting it in today would do.
   const lost = crop && !gone ? lostBy(start) : null;

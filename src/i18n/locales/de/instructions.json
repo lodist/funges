@@ -198,13 +198,9 @@
           "title": "Boden",
           "text": "Aus Bodenkarten für deinen Ort eingetragen: Sand, Lehm oder Ton und wie sauer er ist. Ändere es, wenn du weisst, dass deiner anders ist. Sandboden wird im Frühling früher warm und braucht öfter Wasser. Tonboden wird später warm und hält das Wasser länger."
         },
-        "when": {
-          "title": "Planen für",
-          "text": "Wann alles in die Erde kommt, was noch nicht drin ist: Heute oder einer der nächsten zwölf Monate. Die Zeitleiste (12) beginnt dort. Was dann noch nicht geht, kommt im nächsten Monat hinein, in dem es geht."
-        },
         "auto": {
           "title": "Für mich planen",
-          "text": "Wähl, was du gern isst, und Huerta gibt diesen Pflanzen zuerst einen Platz. Oder wähl eine Art Garten (einen gemischten Garten, nur Gemüse, Gemüse mit Blumen am Ende jedes Beets, Obst zuerst oder Kräuter und Blumen), und Huerta füllt die Beete mit dem, was dann an deinem Ort in die Erde kann. Jedes Beet bekommt eine Pflanzenfamilie. Zwiebeln und Knoblauch kommen nicht neben Erbsen und Bohnen, hohe Pflanzen kommen ans Nordende und jede Pflanze dorthin, wo sie genug Sonne hat. Keine Familie kommt zurück in ihr Beet vom letzten Jahr. Was schon gepflanzt ist, bleibt. Hast du Beete ausgewählt, plant Huerta nur diese. Kommt zu dieser Zeit nichts in die Erde, plant Huerta für den nächsten Monat, in dem etwas geht."
+          "text": "Wähl, wofür geplant wird: jetzt oder einen der nächsten zwölf Monate. Wähl, was du gern isst, und Huerta gibt diesen Pflanzen zuerst einen Platz. Oder wähl eine Art Garten (einen gemischten Garten, nur Gemüse, Gemüse mit Blumen am Ende jedes Beets, Obst zuerst oder Kräuter und Blumen), und Huerta füllt die Beete mit dem, was dann an deinem Ort in die Erde kann. Jedes Beet bekommt eine Pflanzenfamilie. Zwiebeln und Knoblauch kommen nicht neben Erbsen und Bohnen, hohe Pflanzen kommen ans Nordende und jede Pflanze dorthin, wo sie genug Sonne hat. Keine Familie kommt zurück in ihr Beet vom letzten Jahr. Was schon gepflanzt ist, bleibt. Hast du Beete ausgewählt, plant Huerta nur diese. Kommt zu dieser Zeit nichts in die Erde, plant Huerta für den nächsten Monat, in dem etwas geht."
         },
         "undo": {
           "title": "Rückgängig",

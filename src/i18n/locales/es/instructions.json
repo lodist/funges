@@ -198,13 +198,9 @@
           "title": "Suelo",
           "text": "Rellenado con mapas de suelos de tu zona: arenoso, franco o arcilloso y lo ácido que es. Cámbialo si sabes que el tuyo es distinto. El suelo arenoso se calienta antes en primavera y pide agua más a menudo. El arcilloso se calienta más tarde y guarda el agua más tiempo."
         },
-        "when": {
-          "title": "Planificar para",
-          "text": "Cuándo va a la tierra todo lo que aún no está: Hoy o uno de los próximos doce meses. La línea de tiempo (12) empieza ahí. Lo que no puede ir entonces va el siguiente mes en que pueda."
-        },
         "auto": {
           "title": "Planifícalo por mí",
-          "text": "Elige lo que te gusta comer y Huerta da sitio primero a esos cultivos. O elige un tipo de huerto (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos. Si en ese momento no se siembra nada, planifica para el siguiente mes en que sí."
+          "text": "Elige para cuándo planificar: ahora o uno de los próximos doce meses. Elige lo que te gusta comer y Huerta da sitio primero a esos cultivos. O elige un tipo de huerto (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos. Si en ese momento no se siembra nada, planifica para el siguiente mes en que sí."
         },
         "undo": {
           "title": "Deshacer",

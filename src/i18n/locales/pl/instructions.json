@@ -198,13 +198,9 @@
           "title": "Gleba",
           "text": "Uzupełniana z map glebowych dla twojej lokalizacji: piaszczysta, średnia czy gliniasta i jak bardzo jest kwaśna. Zmień ją, jeśli wiesz, że twoja jest inna. Gleba piaszczysta wiosną szybciej się nagrzewa i częściej potrzebuje wody. Gleba gliniasta nagrzewa się później i dłużej trzyma wodę."
         },
-        "when": {
-          "title": "Plan na",
-          "text": "Kiedy do gruntu ma trafić wszystko, czego jeszcze w nim nie ma: „Dziś” albo jeden z najbliższych dwunastu miesięcy. Od tego momentu zaczyna się oś czasu (12). To, czego nie da się wtedy posiać ani posadzić, trafi do gruntu w najbliższym możliwym miesiącu."
-        },
         "auto": {
           "title": "Zaplanuj za mnie",
-          "text": "Wybierz, co lubisz jeść, a Huerta najpierw znajdzie miejsce dla tych roślin. Możesz też wybrać rodzaj ogrodu (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je. Jeśli w tym czasie nic nie trafia do gruntu, Huerta zaplanuje najbliższy miesiąc, w którym coś można posiać lub posadzić."
+          "text": "Wybierz, na kiedy planować: teraz albo na jeden z najbliższych dwunastu miesięcy. Wybierz, co lubisz jeść, a Huerta najpierw znajdzie miejsce dla tych roślin. Możesz też wybrać rodzaj ogrodu (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je. Jeśli w tym czasie nic nie trafia do gruntu, Huerta zaplanuje najbliższy miesiąc, w którym coś można posiać lub posadzić."
         },
         "undo": {
           "title": "Cofnij",
