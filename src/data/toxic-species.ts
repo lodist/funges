@@ -330,7 +330,20 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.smellCompare',
       'toxicity.checks.plantHabit',
     ],
-    confusedWithSpeciesIds: ['masterwort', 'elderflower'],
+    confusedWithSpeciesIds: [
+      'masterwort',
+      'elderflower',
+      'wild_fennel',
+      'watercress',
+    ],
+    checksFor: {
+      wild_fennel: ['toxicity.checks.hemlockFennel'],
+      watercress: ['toxicity.checks.hemlockWatercress'],
+    },
+    criticalConfusions: [
+      { catalogId: 'wild_fennel', noteKey: 'toxicity.critical.hemlockPair' },
+      { catalogId: 'watercress', noteKey: 'toxicity.critical.hemlockPair' },
+    ],
   },
   {
     id: 'aethusa-cynapium',
@@ -1377,7 +1390,8 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
     severity: 'toxic',
     reasonKey: 'toxicity.mechanisms.giIrritant',
     checkKeys: ['toxicity.checks.spurgeSap'],
-    confusedWithSpeciesIds: ['chickweed'],
+    confusedWithSpeciesIds: ['chickweed', 'puha'],
+    checksFor: { puha: ['toxicity.checks.puhaSpurge'] },
   },
   {
     id: 'solanum-nigrum',
@@ -1396,6 +1410,131 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
     reasonKey: 'toxicity.mechanisms.atractyloside',
     checkKeys: ['toxicity.checks.thistleRosette'],
     confusedWithSpeciesIds: ['artichoke'],
+  },
+
+  // --- look-alikes of the Australia and New Zealand species (2026-12) ---
+  {
+    id: 'omphalotus-nidiformis',
+    scientificName: 'Omphalotus nidiformis',
+    category: 'mushroom',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.giIrritant',
+    checkKeys: ['toxicity.checks.ghostFungus'],
+    confusedWithSpeciesIds: ['oyster-mushroom', 'australian_chanterelle'],
+    checksFor: { australian_chanterelle: ['toxicity.checks.gillVsRidges'] },
+  },
+  {
+    id: 'leucojum-aestivum',
+    scientificName: 'Leucojum aestivum',
+    category: 'plant',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.giIrritant',
+    checkKeys: ['toxicity.checks.snowflake'],
+    confusedWithSpeciesIds: ['three_cornered_garlic'],
+  },
+  {
+    id: 'ligustrum-lucidum',
+    scientificName: 'Ligustrum lucidum',
+    category: 'plant',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.giIrritant',
+    checkKeys: ['toxicity.checks.privet'],
+    confusedWithSpeciesIds: ['lilly_pilly'],
+  },
+  {
+    id: 'solanum-pseudocapsicum',
+    scientificName: 'Solanum pseudocapsicum',
+    category: 'plant',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.giIrritant',
+    checkKeys: ['toxicity.checks.jerusalemCherry'],
+    confusedWithSpeciesIds: ['native_raspberry'],
+  },
+  {
+    id: 'corynocarpus-laevigatus',
+    scientificName: 'Corynocarpus laevigatus',
+    category: 'plant',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.karakin',
+    checkKeys: ['toxicity.checks.karaka'],
+    confusedWithSpeciesIds: ['kawakawa'],
+  },
+  // Tutu and the tree nettle are the two native plants known to have killed
+  // people in New Zealand (Te Ara).
+  {
+    id: 'coriaria-arborea',
+    scientificName: 'Coriaria arborea',
+    category: 'plant',
+    severity: 'lethal',
+    reasonKey: 'toxicity.mechanisms.tutin',
+    checkKeys: ['toxicity.checks.tutu'],
+    confusedWithSpeciesIds: [],
+  },
+  {
+    id: 'urtica-ferox',
+    scientificName: 'Urtica ferox',
+    category: 'plant',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.treeNettle',
+    checkKeys: ['toxicity.checks.treeNettle'],
+    confusedWithSpeciesIds: ['nettle'],
+  },
+  {
+    id: 'euphorbia-paralias',
+    scientificName: 'Euphorbia paralias',
+    category: 'plant',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.giIrritant',
+    checkKeys: ['toxicity.checks.seaSpurge'],
+    confusedWithSpeciesIds: ['warrigal_greens'],
+  },
+  {
+    id: 'prunus-laurocerasus',
+    scientificName: 'Prunus laurocerasus',
+    category: 'plant',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.cyanogenic',
+    checkKeys: ['toxicity.checks.cherryLaurel'],
+    confusedWithSpeciesIds: ['cherry_plum'],
+  },
+  // New Zealand's two common earthballs.
+  {
+    id: 'scleroderma-bovista',
+    scientificName: 'Scleroderma bovista',
+    category: 'mushroom',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.giIrritant',
+    checkKeys: [
+      'toxicity.checks.interiorPattern',
+      'toxicity.checks.puffballInterior',
+    ],
+    confusedWithSpeciesIds: ['truffle_b', 'giant_puffball'],
+    checksFor: SCLERODERMA_CHECKS,
+    criticalConfusions: [
+      {
+        catalogId: 'giant_puffball',
+        noteKey: 'toxicity.critical.puffballPair',
+      },
+    ],
+  },
+  {
+    id: 'scleroderma-macrosporum',
+    scientificName: 'Scleroderma macrosporum',
+    category: 'mushroom',
+    severity: 'toxic',
+    reasonKey: 'toxicity.mechanisms.giIrritant',
+    checkKeys: [
+      'toxicity.checks.interiorPattern',
+      'toxicity.checks.puffballInterior',
+    ],
+    confusedWithSpeciesIds: ['truffle_b', 'giant_puffball'],
+    checksFor: SCLERODERMA_CHECKS,
+    criticalConfusions: [
+      {
+        catalogId: 'giant_puffball',
+        noteKey: 'toxicity.critical.puffballPair',
+      },
+    ],
   },
 ];
 

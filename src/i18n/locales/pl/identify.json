@@ -12,7 +12,8 @@
       "species": "rozpoznawanych gatunków",
       "mushrooms": "obserwacji grzybów",
       "plants": "obserwacji roślin",
-      "note": "Liczone na podstawie zweryfikowanych obserwacji z Europy i USA."
+      "note": "Liczone na podstawie zweryfikowanych obserwacji z Europy i USA.",
+      "noteAnz": "Liczone na podstawie zweryfikowanych obserwacji z Australii i Nowej Zelandii."
     }
   },
   "plate": {
@@ -132,7 +133,11 @@
       "coprine": "Zawiera koprynę, która blokuje rozkład alkoholu w organizmie. Alkohol wypity w ciągu kilku godzin przed posiłkiem albo do trzech dni po nim wywołuje zaczerwienienie twarzy, kołatanie serca, nudności i wymioty.",
       "ptaquiloside": "Zawiera ptakilozyd, który wywołuje raka (orlica pospolita jest uznawana za możliwie rakotwórczą dla ludzi). Zawiera też enzym niszczący witaminę B1. Gotowanie zmniejsza ilość toksyny, ale jej nie usuwa.",
       "phototoxic": "Sok tej rośliny w słońcu parzy skórę: zostawia bolesne pęcherze i blizny, które mogą utrzymywać się latami. Nie dotykaj jej gołą skórą i trzymaj ją z dala od oczu.",
-      "atractyloside": "Zawiera atraktylozyd, który prowadzi do niewydolności wątroby i nerek. Zabił już ludzi, którzy wzięli tę roślinę za dziki karczoch albo żuli jej korzeń."
+      "atractyloside": "Zawiera atraktylozyd, który prowadzi do niewydolności wątroby i nerek. Zabił już ludzi, którzy wzięli tę roślinę za dziki karczoch albo żuli jej korzeń.",
+      "karakin": "Surowe jądro pestki zawiera karakinę, truciznę działającą na nerwy. Wywołuje wymioty i drgawki i może trwale sparaliżować ręce i nogi. Objawy mogą pojawić się dopiero po kilku godzinach.",
+      "tutin": "Zawiera tutynę, która wywołuje wymioty, a potem gwałtowne drgawki. W Nowej Zelandii ludzie od niej umierali i nie ma odtrutki. Zatruwał też miód z okolic, w których rośnie tutu.",
+      "cyanogenic": "Liście i nasiona po zgnieceniu lub rozgryzieniu wydzielają cyjanek. Mała ilość wywołuje ból głowy, zawroty i wymioty. Duża może zatrzymać oddech.",
+      "treeNettle": "Jej parzące włoski wstrzykują truciznę działającą na nerwy. Już kilka oparzeń boli całymi dniami. Przejście przez gęste zarośla wywoływało skurcze, osłabienie i duszności. Jeden mężczyzna od tego zmarł."
     },
     "checks": {
       "volva": "Wykop całą nasadę trzonu, także tę część pod ziemią. Jeśli tkwi w workowatej pochwie albo w zgrubiałej bulwie, potraktuj to jako poważne ostrzeżenie.",
@@ -184,7 +189,19 @@
       "thornApple": "Zwróć uwagę na liście, kwiaty i owoce. Bieluń dziędzierzawa ma duże, grubo ząbkowane liście o nieprzyjemnym zapachu, duże białe lub fioletowe kwiaty w kształcie trąbki i kolczaste torebki nasienne. Liście szarłatu są owalne i mają gładki brzeg, a jego kwiaty to gęste kłosy bez płatków.",
       "thistleRosette": "Zwróć uwagę na łodygę i kwiat. Dziki karczoch wytwarza wysoką, ulistnioną łodygę z dużymi, fioletowymi koszyczkami kwiatowymi. Nigdy nie jedz rozety ostu bez łodygi. Nigdy nie jedz też korzenia ostu. Śmiertelnie trujący Chamaeleon gummifer (Atractylis gummifera) kwitnie płasko pośrodku swojej rozety i ma gruby korzeń z lepkim, białym sokiem.",
       "arumLeaf": "Przyjrzyj się liściowi i jego żyłkom. Obrazki plamiste mają duże, błyszczące, strzałkowate liście z siateczką żyłek (często z ciemnymi plamami), a wiosną kolbę kwiatową w kapturkowatej pochwie. Liście szczawiu są mniejsze i matowe, z ostrymi łatkami skierowanymi do tyłu. Liście fiołka są sercowate, z falistym brzegiem. Nigdy nie sprawdzaj liścia na smak.",
-      "plantainVeins": "Przyjrzyj się żyłkom liścia. Liście babki mają od pięciu do dziewięciu równoległych żyłek, które przy rozrywaniu liścia wyciągają się jak nitki. Liście są gładkie lub lekko owłosione. Liście naparstnicy są miękkie i omszone, z siateczką żyłek, ząbkowanym brzegiem i oskrzydlonym ogonkiem."
+      "plantainVeins": "Przyjrzyj się żyłkom liścia. Liście babki mają od pięciu do dziewięciu równoległych żyłek, które przy rozrywaniu liścia wyciągają się jak nitki. Liście są gładkie lub lekko owłosione. Liście naparstnicy są miękkie i omszone, z siateczką żyłek, ząbkowanym brzegiem i oskrzydlonym ogonkiem.",
+      "ghostFungus": "Weź świeży kawałek do zupełnie ciemnego pokoju i odczekaj dziesięć minut. Grzyb widmo (Omphalotus nidiformis) świeci słabo na zielono, a boczniak nigdy. Stare lub suche okazy mogą nie świecić, więc brak światła niczego nie dowodzi. Grzyb widmo rośnie w dużych kępach u stóp drzew, a jego kremowy kapelusz ma brązowe, fioletowe lub niebieskawe plamy.",
+      "snowflake": "Obejrzyj łodygę i kwiaty, a potem rozgnieć liść. Czosnek trójkanciasty ma łodygę o trzech ostrych krawędziach, zielony pasek na każdym płatku i mocny zapach czosnku. Śnieżyca nie ma ostrych krawędzi, ma zieloną plamkę na końcu każdego płatka i nie pachnie czosnkiem.",
+      "privet": "Rozgnieć liść i obejrzyj owoce. Liście lilly pilly mocno pachną, a jej owoce są białe, różowe lub jasnofioletowe. Liście ligustru prawie nie pachną, a jego drobne jagody są granatowoczarne.",
+      "jerusalemCherry": "Obejrzyj owoc i łodygę. Malina australijska to skupisko drobnych koralików na kolczastej łodydze, a jej liście dzielą się na trzy. Psianka koralowa ma pojedyncze gładkie, błyszczące kulki, pomarańczowe lub czerwone, gładkie wąskie liście i nie ma kolców.",
+      "karaka": "Obejrzyj liście i owoce. Kawakawa ma cienkie, sercowate liście, łodygi z węzłami i małe pomarańczowe kłosy owoców. Karaka to drzewo o grubych, skórzastych, owalnych liściach i pojedynczych owalnych, pomarańczowych owocach długości 3–4 cm.",
+      "tutu": "Zobacz, jak wiszą jagody. Tutu ma długie, zwisające sznury drobnych, fioletowoczarnych jagód i liście w parach na czterokanciastych łodygach. Nigdy nie jedz żadnej jego części i nie ssij jagód: nasiona są śmiertelnie trujące.",
+      "seaSpurge": "Złam łodygę. Wilczomlecz nadmorski wydziela biały sok, który parzy skórę i oczy, i ma wąskie, szarozielone liście wzdłuż całej prostej łodygi. Szpinak nowozelandzki nie ma mlecznego soku. Jego liście są szerokie, mięsiste i mają kształt grotu strzały.",
+      "cherryLaurel": "Obejrzyj liście i owoce. Ałycza ma małe, cienkie, drobno ząbkowane liście i okrągłe owoce o średnicy 2–3 cm. Laurowiśnia jest zimozielona, ma duże, błyszczące, skórzaste liście i fioletowoczarne owoce wielkości około 1 cm, ułożone rzędem wzdłuż grona.",
+      "treeNettle": "Zwróć uwagę na wielkość i kolce i nie dotykaj. Pokrzywa drzewiasta (Urtica ferox) to zdrewniały krzew do 3 m wysokości, z długimi białymi kolcami na wąskich liściach. Pokrzywa zwyczajna to miękka roślina sięgająca pasa, z krótkimi, cienkimi włoskami.",
+      "hemlockFennel": "Za każdym razem sprawdź kwiaty, łodygę i liście. Koper włoski ma żółte kwiaty, liście cienkie jak nitki i żadnego fioletu na łodydze. Szczwół plamisty ma białe kwiaty, szersze odcinki liści i gładką łodygę w fioletowe plamy. Nigdy nie polegaj tylko na zapachu: obie rośliny często rosną obok siebie.",
+      "hemlockWatercress": "Obejrzyj liście i kwiaty. Liście rukwi składają się z kilku zaokrąglonych listków, a jej drobne białe kwiaty tworzą krótkie grona. Szczwół plamisty ma liście pocięte drobno jak paproć, kwiaty w kształcie parasola i fioletowe plamy na łodydze.",
+      "puhaSpurge": "Obejrzyj liście i kwiaty. Obie rośliny mają biały sok, więc on niczego nie rozstrzyga. Mlecz ma głęboko powcinane liście, które obejmują pustą w środku łodygę, i żółte kwiaty jak małe mniszki. Wilczomlecz ogrodowy ma małe, gładkie, owalne liście i drobne zielone kwiaty, a jego sok parzy skórę i oczy."
     },
     "critical": {
       "lepiotaMacrolepiota": "Śmiertelnie trujące czubajeczki (Lepiota) należą do najgroźniejszych sobowtórów czubajki kani i była to w ogóle najczęstsza pomyłka w naszych testach. Prawdziwa kania jest duża, ma ruchomy pierścień i trzon z wzorem przypominającym wężową skórę. Małe okazy z gładkim trzonem zostaw w spokoju, nawet jeśli wyglądają jak trzeba.",
@@ -195,7 +212,8 @@
       "matsutakeSmithiana": "Wśród dopasowań jest zarówno matsutake, jak i Amanita smithiana. Amanita smithiana niszczy nerki i bywała zbierana zamiast matsutake na pacyficznym północnym zachodzie Ameryki Północnej. Powąchaj grzyb i wykop całą nasadę trzonu: matsutake pachnie korzennie, jak cynamon. Amanita smithiana nie. Jej nasada jest zgrubiała, a potem zwęża się w ziemi jak korzeń i jest otoczona białymi resztkami osłony.",
       "puffballPair": "Wśród dopasowań jest zarówno purchawica olbrzymia, jak i jej trujący sobowtór. Zanim zrobisz cokolwiek innego, przekrój owocnik na pół z góry na dół. Purchawica jest w środku czysto biała i jednolita na całym przekroju. Purpurowoczarne wnętrze oznacza tęgoskóra; zarys kapelusza, blaszek i trzonu oznacza młodego muchomora, który może być śmiertelnie trujący.",
       "rampsPair": "Wśród dopasowań jest zarówno czosnek amerykański (ramps), jak i jego trujący sobowtór. Konwalia majowa, ciemiężyca zielona i zimowit jesienny mają podobne liście. Wszystkie trzy są toksyczne. Rozgnieć liść: czosnek amerykański mocno pachnie cebulą lub czosnkiem, sobowtóry nie. Konwalia ma dwa liście owinięte wokół jednej łodyżki; liście ciemiężycy są głęboko pofałdowane i pną się wzdłuż grubej łodygi.",
-      "fiddleheadBracken": "Wśród dopasowań są zarówno pędy pióropusznika strusiego, jak i orlica pospolita. Orlica wywołuje raka i nie nadaje się do jedzenia. Pędy pióropusznika strusiego są gładkie, z brązowymi, papierowatymi łuskami i głęboką rynienką w kształcie litery U po wewnętrznej stronie łodyżki; orlica jest omszona i na szczycie rozgałęzia się na trzy."
+      "fiddleheadBracken": "Wśród dopasowań są zarówno pędy pióropusznika strusiego, jak i orlica pospolita. Orlica wywołuje raka i nie nadaje się do jedzenia. Pędy pióropusznika strusiego są gładkie, z brązowymi, papierowatymi łuskami i głęboką rynienką w kształcie litery U po wewnętrznej stronie łodyżki; orlica jest omszona i na szczycie rozgałęzia się na trzy.",
+      "hemlockPair": "Szczwół plamisty (Conium maculatum) zabija i często rośnie tuż obok kopru włoskiego i rukwi. Białe kwiaty w kształcie parasola lub fioletowe plamy na gładkiej łodydze oznaczają szczwół. Jeśli widzisz jedno z nich, zostaw roślinę. Młody szczwół może nie mieć żadnej z tych cech, więc zostaw każdą roślinę, której nie jesteś pewien."
     }
   }
 }

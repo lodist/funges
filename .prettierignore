@@ -99,6 +99,7 @@ src/routeTree.gen.ts
 # it back line by line, and a long species name wrapped by Prettier would read
 # as label/matrix drift.
 src/data/bioclip-labels.ts
+src/data/bioclip-labels-anz.ts
 
 # Dynamic data files (regenerated and auto-committed on a schedule by
 # .github/workflows/update-data.yml — not meant to be hand-formatted)
