@@ -2446,6 +2446,7 @@
       "title": "What do you like to eat?",
       "text": "“Plan it for me” gives these a place first and fills the rest with what else goes in around you.",
       "choose": "Pick what you like",
+      "reset": "Reset",
       "plan": "Plan with these",
       "left": "Liked, but not in this plan: {{crops}}"
     }

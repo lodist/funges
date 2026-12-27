@@ -2446,6 +2446,7 @@
       "title": "O que você gosta de comer?",
       "text": "“Planejar por mim” dá lugar primeiro a estas culturas e preenche o resto com o que mais vai para a terra na sua região.",
       "choose": "Escolha o que gosta",
+      "reset": "Limpar",
       "plan": "Planejar com estas",
       "left": "Você gosta, mas não estão neste plano: {{crops}}"
     }

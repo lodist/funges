@@ -2510,6 +2510,7 @@
       "title": "Co lubisz jeść?",
       "text": "„Zaplanuj za mnie” najpierw znajdzie miejsce dla nich, a resztę wypełni tym, co jeszcze sieje się i sadzi w twojej okolicy.",
       "choose": "Wybierz, co lubisz jeść",
+      "reset": "Wyczyść",
       "plan": "Zaplanuj z nimi",
       "left": "Lubisz, ale nie ma ich w tym planie: {{crops}}"
     }

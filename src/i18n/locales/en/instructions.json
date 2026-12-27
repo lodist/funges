@@ -200,7 +200,7 @@
         },
         "auto": {
           "title": "Plan it for me",
-          "text": "Choose when to plan for: now, or one of the next twelve months. Pick what you like to eat and Huerta gives those crops a place first. Or pick a kind of garden (a mixed garden, vegetables only, vegetables with flowers at each bed's end, fruit first or herbs and flowers) and Huerta fills the beds with crops that can go in then at your place. Each bed gets one family. Onions and garlic stay away from peas and beans, tall crops go to the north end and each crop goes where it gets the sun it needs. No family goes back into last year's bed. What's planted stays. With beds selected, only those are planned. When nothing goes in at that time, it plans for the next month something does."
+          "text": "Choose when to plan for: now, or one of the next twelve months. Pick what you like to eat and Huerta gives those crops a place first. Your picks are kept for the next plan until you tap Reset beside them. Or pick a kind of garden (a mixed garden, vegetables only, vegetables with flowers at each bed's end, fruit first or herbs and flowers) and Huerta fills the beds with crops that can go in then at your place. Each bed gets one family. Onions and garlic stay away from peas and beans, tall crops go to the north end and each crop goes where it gets the sun it needs. No family goes back into last year's bed. What's planted stays. With beds selected, only those are planned. When nothing goes in at that time, it plans for the next month something does."
         },
         "undo": {
           "title": "Undo",

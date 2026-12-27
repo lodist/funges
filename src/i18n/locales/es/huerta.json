@@ -2446,6 +2446,7 @@
       "title": "¿Qué te gusta comer?",
       "text": "«Planifícalo por mí» les da sitio primero y llena el resto con lo demás que se siembra en tu zona.",
       "choose": "Elige lo que te gusta",
+      "reset": "Borrar",
       "plan": "Planificar con estos",
       "left": "Te gustan, pero no están en este plan: {{crops}}"
     }

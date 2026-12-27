@@ -2446,6 +2446,7 @@
       "title": "Was isst du gern?",
       "text": "„Für mich planen“ gibt diesen Kulturen zuerst einen Platz und füllt den Rest mit dem, was bei dir sonst in die Erde kommt.",
       "choose": "Wähl, was du gern isst",
+      "reset": "Zurücksetzen",
       "plan": "Damit planen",
       "left": "Magst du, ist aber nicht in diesem Plan: {{crops}}"
     }
