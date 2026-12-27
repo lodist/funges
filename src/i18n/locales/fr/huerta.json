@@ -2247,8 +2247,6 @@
       "system": "Système traditionnel",
       "sun": "Lumière du soleil"
     },
-    "swap": "Remplacer par",
-    "goesInNow": "Se met en terre maintenant autour de {{place}}",
     "later": "Plus tard",
     "split": "Couper cette partie en deux",
     "footnote": "Semis et plantations au {{date}}. Votre plan est enregistré sur votre compte.",
@@ -2304,7 +2302,7 @@
     "noneSelected": "Touchez une planche pour la voir. Pour en modifier plusieurs à la fois, touchez Sélectionner et glissez dessus.",
     "palette": {
       "title": "Cultures",
-      "hint": "Maintenez une culture et glissez-la sur une planche, ou sélectionnez des planches et touchez une culture.",
+      "hint": "Touchez une culture, puis la planche où la mettre. Ou maintenez-la et glissez-la sur une planche.",
       "toSelected_one": "Touchez une culture pour la mettre dans la partie sélectionnée.",
       "toSelected_other": "Touchez une culture pour la mettre dans les {{count}} parties sélectionnées."
     },
@@ -2337,7 +2335,7 @@
     "forLabel": "Planifier pour",
     "thisWeek": "Aujourd'hui",
     "forMonth": "Planifié pour {{month}} autour de {{place}}.",
-    "forHint": "Ce qui n'est pas encore en terre est planté au moment choisi ici, et la chronologie montre sa croissance à partir de là.",
+    "forHint": "Ce qui n'est pas encore en terre est planté au moment choisi ici, ou dès que possible ensuite. La chronologie montre sa croissance à partir de là.",
     "readyOn": "Vers le {{date}}",
     "timeline": {
       "now": "Maintenant",
@@ -2439,6 +2437,19 @@
       "full": "6 heures ou plus",
       "part": "De 3 à 6 heures",
       "little": "Moins de 3 heures"
+    },
+    "setupLabel": "Taille, soleil et sol :",
+    "choose": "Choisir une culture",
+    "change": "Changer de culture",
+    "edit": "Modifier la planche",
+    "editStrip": "Modifier la bande",
+    "carry": "{{crop}} : touchez la planche où la mettre",
+    "likes": {
+      "title": "Qu'aimez-vous manger ?",
+      "text": "« Planifiez pour moi » leur donne une place en premier et remplit le reste avec ce qui se met en terre chez vous.",
+      "choose": "Choisir ce que vous aimez",
+      "plan": "Planifier avec celles-ci",
+      "left": "Vous les aimez, mais elles ne sont pas dans ce plan : {{crops}}"
     }
   },
   "year": {
@@ -2527,9 +2538,10 @@
     },
     "plan": {
       "title": "Planifiez vos planches",
-      "text": "Nous avons rempli vos planches avec ce qui se met en terre maintenant chez vous. Touchez une planche, puis une culture, pour la changer.",
-      "keep": "Garder ce plan",
-      "empty": "Rien ne se met en terre chez vous en ce moment. Touchez une planche, puis une culture : Huerta la date pour quand elle pourra aller en terre."
+      "text": "Nous avons rempli vos planches avec ce qui se met en terre maintenant chez vous. Choisissez ce que vous aimez manger et nous partirons de là, ou touchez une planche pour la changer.",
+      "keep": "Garder ainsi",
+      "empty": "Rien ne se met en terre chez vous en ce moment. Touchez une planche, puis une culture : Huerta la date pour quand elle pourra aller en terre.",
+      "later": "Peu de choses se mettent en terre chez vous en ce moment, nous avons donc planifié vos planches pour {{month}}. Choisissez ce que vous aimez manger et nous partirons de là, ou touchez une planche pour la changer."
     },
     "sow": {
       "title": "Semez et cochez",

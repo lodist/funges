@@ -249,6 +249,8 @@ interface GardenModelProps {
   onDropCrop?: (index: number, crop: string) => void;
   /** Clears the selection: a button on the model while sections are selected. */
   onClear?: () => void;
+  /** Select (an area) went on or off. */
+  onArea?: (on: boolean) => void;
   title: string;
 }
 
@@ -282,6 +284,7 @@ export function GardenModel({
   onTurnNorth,
   onDropCrop,
   onClear,
+  onArea,
   title,
 }: GardenModelProps) {
   const { t, i18n } = useTranslation('huerta');
@@ -311,6 +314,7 @@ export function GardenModel({
   // box, in pixels over the model, while it is drawn.
   const [tool, setTool] = useState<'move' | 'area' | null>(null);
   const area = tool === 'area';
+  useEffect(() => onArea?.(area), [area, onArea]);
   const moving = tool === 'move';
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {

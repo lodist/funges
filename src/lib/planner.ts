@@ -49,6 +49,10 @@ export interface Garden {
   ground?: Ground;
   /** What "Plan it for me" grows; mixed by default. */
   style?: PlanStyle;
+  /** The crops the gardener likes to eat, and whether "Plan it for me"
+   *  starts from them (it does until a style is picked instead). */
+  likes?: string[];
+  fromLikes?: boolean;
   /** The soil as the gardener knows it; unset, the map's (lib/soil). */
   soil?: Texture;
   acidity?: Acidity;
@@ -81,6 +85,9 @@ export interface Section {
 export interface Plan {
   garden: Garden;
   sections: Section[];
+  /** The day the plan is for: today, or the 1st of a month ahead. A crop
+   *  that can't go in then has a later day of its own (Section.sow). */
+  from?: string;
   /** Beds deleted: plain earth, which a bed can be put back on. */
   bare?: Rect[];
   /** Jobs ticked off on My garden: each job's key (lib/garden-week jobKey)
@@ -456,6 +463,19 @@ const STYLES: Record<
   },
 };
 
+/** What "Plan it for me" goes by in a garden: its style, or the crops its
+ *  gardener likes with a mixed garden round them. */
+export const wishes = (g: Garden) =>
+  g.fromLikes && g.likes?.length
+    ? { style: 'mixed' as const, likes: g.likes }
+    : { style: g.style };
+
+/** Two crops to keep apart (RULES). */
+const clash = (p: string, q: string) =>
+  RULES.some(
+    r => r.bad && ((r.a.has(p) && r.b.has(q)) || (r.b.has(p) && r.a.has(q)))
+  );
+
 /** Whether a style of garden grows a crop. */
 export const allows = (style: PlanStyle | undefined, id: string) =>
   STYLES[style ?? 'mixed'].allow(id);
@@ -504,7 +524,11 @@ function arrange(sections: Section[], beds: number[], groups: Group[]) {
  *  with `only`, just those sections (by index) are planned. With `past`, a
  *  bed is not given a family that grew in it in the year before. With
  *  `sun`, a bed takes a family that has the sun it needs there, and no crop
- *  is left where it gets less sun than it needs (fitSun). */
+ *  is left where it gets less sun than it needs (fitSun). With `likes`, the
+ *  crops the gardener likes come first, each once and none beside one to
+ *  keep it apart from, and the families they leave room for fill the rest;
+ *  one that can't go in yet is planned for its own `later` day. A green
+ *  manure is the gardener's to add, never planned. */
 export function autoPlan(
   sections: Section[],
   status: (crop: string) => CropStatus | undefined,
@@ -517,6 +541,8 @@ export function autoPlan(
     sow,
     past,
     sun,
+    likes = [],
+    later,
   }: {
     north?: number;
     keepChosen?: boolean;
@@ -528,21 +554,39 @@ export function autoPlan(
     past?: Grown[];
     /** Each spot's sun while its crop grows (lib/sun); none: sun everywhere. */
     sun?: SunAt;
+    likes?: string[];
+    /** The day a liked crop that can't go in on `sow` goes in, when that is
+     *  soon enough to keep it a place. */
+    later?: (crop: string) => string | undefined;
   } = {}
 ): Section[] {
   // Only what goes in this week: a crop that must wait, or whose time is
   // over, is never planned.
   const how = STYLES[style];
-  const now = (id: string) => how.allow(id) && status(id) === 'now';
+  const liked = new Set(likes);
+  const now = (id: string) =>
+    status(id) === 'now'
+      ? liked.has(id) || (how.allow(id) && CROP[id]?.kind !== 'cover')
+      : liked.has(id) && Boolean(later?.(id));
+  const dayOf = (id: string) =>
+    status(id) === 'now' ? sow : (later?.(id) ?? sow);
+  // The families, and the liked crops of none (asparagus, artichoke).
+  const families: Record<string, readonly string[]> = {
+    ...GROUPS,
+    alone: likes.filter(id => CROP[id] && !GROUP_OF[id]),
+  };
   let out = sections.map(s => ({ ...s }));
   // The sections it fills: the only ones fitSun may change.
   const filled = new Set<Section>();
   const put = (s: Section, crop: string | null) => {
     s.crop = crop;
-    s.sow = crop ? sow : undefined;
+    s.sow = crop ? dayOf(crop) : undefined;
     filled.add(s);
   };
   const open = new Set(only ? only.map(i => out[i]) : out);
+  const toFill = new Set(
+    out.filter(s => open.has(s) && !s.planted && !(keepChosen && s.crop))
+  );
   const beds = [...new Set(out.map(s => s.bed))];
   const groups = arrange(
     out,
@@ -551,6 +595,19 @@ export function autoPlan(
       beds.map((_, i) => how.cycle[i % how.cycle.length])
   );
   const used = new Set<string>();
+  // A liked crop already in the garden has its place.
+  if (likes.length)
+    for (const s of out) if (s.crop && !toFill.has(s)) used.add(s.crop);
+  // The crops beside `spots` that stay, or are planned by now.
+  const beside = (spots: Section[]) =>
+    out.flatMap(s =>
+      s.crop &&
+      !spots.includes(s) &&
+      (filled.has(s) || !toFill.has(s)) &&
+      spots.some(x => adjacent(s, x))
+        ? [s.crop]
+        : []
+    );
   // The families a bed grew in the year before the planned day.
   const yearAgo = monthAhead(sow ?? new Date().toLocaleDateString('sv'), -12);
   const since = (bed: number) =>
@@ -569,10 +626,7 @@ export function autoPlan(
     // ponytail: a bed's last family is skipped, not the whole rotation
     // cycle; the next bed's family may end up beside the one it should not.
     const parts = out
-      .filter(
-        s =>
-          s.bed === bed && open.has(s) && !s.planted && !(keepChosen && s.crop)
-      )
+      .filter(s => s.bed === bed && toFill.has(s))
       .sort((a, z) => northOf(north, z) - northOf(north, a));
     // The sun most of the bed gets while it grows: a family with a crop that
     // has the sun it needs there comes first.
@@ -580,20 +634,44 @@ export function autoPlan(
       ? parts.map(s => sun({ ...s, sow }) ?? Infinity).sort((a, z) => a - z)
       : [];
     const bedSun = lit.length ? lit[Math.floor(lit.length / 2)] : Infinity;
-    const fits = (id: string) => now(id) && sunNeed(id) <= bedSun + 1e-9;
-    const before = since(bed);
-    const choices = [groups[i], ...how.fallback, ...how.cycle];
+    const near = likes.length ? beside(parts) : [];
+    const fits = (id: string) =>
+      now(id) &&
+      sunNeed(id) <= bedSun + 1e-9 &&
+      !near.some(crop => clash(id, crop));
+    const before: Set<string | undefined> = since(bed);
+    // The family with the most liked crops still without a place comes first.
+    const wanted = (k: string) =>
+      families[k].filter(id => liked.has(id) && !used.has(id) && fits(id))
+        .length;
+    const choices: string[] = [
+      ...(likes.length
+        ? Object.keys(families)
+            .filter(k => wanted(k) > 0)
+            .sort((a, z) => wanted(z) - wanted(a))
+        : []),
+      groups[i],
+      ...how.fallback,
+      ...how.cycle,
+    ];
     const group =
-      choices.find(k => !before.has(k) && GROUPS[k].some(fits)) ??
-      choices.find(k => GROUPS[k].some(fits)) ??
-      choices.find(k => !before.has(k) && GROUPS[k].some(now)) ??
-      choices.find(k => GROUPS[k].some(now));
-    const pick = group
-      ? (GROUPS[group].some(fits)
-          ? GROUPS[group].filter(fits)
-          : GROUPS[group].filter(now)
-        ).sort((a, z) => Number(used.has(a)) - Number(used.has(z)))
+      choices.find(k => !before.has(k) && families[k].some(fits)) ??
+      choices.find(k => families[k].some(fits)) ??
+      choices.find(k => !before.has(k) && families[k].some(now)) ??
+      choices.find(k => families[k].some(now));
+    const turn = (id: string) =>
+      (used.has(id) ? 2 : 0) + (liked.has(id) ? 0 : 1);
+    let pick = group
+      ? (families[group].some(fits)
+          ? families[group].filter(fits)
+          : families[group].filter(now)
+        ).sort((a, z) => turn(a) - turn(z))
       : [];
+    if (likes.length)
+      pick = pick.reduce<string[]>(
+        (kept, id) => (kept.some(k => clash(k, id)) ? kept : [...kept, id]),
+        []
+      );
     // Vegetables with flowers: a strip of a low companion flower across the
     // bed's sunny end, cut from its last section (unless that is a strip).
     const flower = COMPANIONS.find(id => status(id) === 'now');
@@ -625,7 +703,40 @@ export function autoPlan(
       used.add(crops[j]);
     });
   });
-  if (sun) out = fitSun(out, sun, now, s => filled.has(s));
+  // Liked crops still without a place take one from a crop nobody asked for
+  // (or that has another), beside their own family first.
+  for (const id of likes) {
+    if (used.has(id) || !CROP[id] || !now(id)) continue;
+    const spot = out
+      .filter(
+        s =>
+          filled.has(s) &&
+          (!s.crop ||
+            !liked.has(s.crop) ||
+            out.some(t => t !== s && t.crop === s.crop)) &&
+          !(GROUP_OF[id] && since(s.bed).has(GROUP_OF[id])) &&
+          sunNeed(id) <= (sun?.({ ...s, sow }) ?? Infinity) + 1e-9 &&
+          !beside([s]).some(crop => clash(id, crop))
+      )
+      .sort((a, z) => {
+        const kin = (s: Section) =>
+          out.some(
+            t => t.bed === s.bed && t.crop && GROUP_OF[t.crop] === GROUP_OF[id]
+          );
+        return Number(kin(z)) - Number(kin(a));
+      })[0];
+    if (!spot) continue;
+    put(spot, id);
+    used.add(id);
+  }
+  const mine = out.map(s => filled.has(s));
+  if (sun) {
+    out = fitSun(out, sun, now, s => filled.has(s));
+    // A crop put in for the sun has its own day.
+    out = out.map((s, i) =>
+      mine[i] && s.crop ? { ...s, sow: dayOf(s.crop) } : s
+    );
+  }
   if (style === 'vegFlowers')
     for (const bed of beds) out = renumber(out, bed, axis);
   return out;
@@ -903,7 +1014,9 @@ export function reshape(
   status: (crop: string) => CropStatus | undefined,
   sow?: string,
   /** Each spot's sun in the new garden (lib/sun). */
-  sun?: SunAt
+  sun?: SunAt,
+  /** As for autoPlan. */
+  later?: (crop: string) => string | undefined
 ): Plan {
   const plot = regions(garden);
   const bare = (plan.bare ?? []).filter(r =>
@@ -929,11 +1042,12 @@ export function reshape(
     sections: autoPlan(numberBeds(kept), status, {
       north: garden.north,
       keepChosen: true,
-      style: garden.style,
+      ...wishes(garden),
       axis: axisOf(garden),
       sow,
       past: plan.past,
       sun,
+      later,
     }),
     bare,
   };
@@ -1224,6 +1338,55 @@ export function inMonth(
   }
   if (BOLTS[id]?.(month)) return 'wait_days';
   return autumn ? 'too_late' : 'wait_frost';
+}
+
+/** The day a crop goes in when the plan is for `k` months from `today` (0:
+ *  today): that day, when it can go in then or the place's calendar holds the
+ *  month (the weekly status says what it waits for); else the 1st of the next
+ *  month the calendar holds. Null without the calendar, or where it never
+ *  goes in. */
+export function goesInOn(
+  id: string,
+  k: number,
+  today: string,
+  status: CropStatus | undefined,
+  year?: PlaceYear | null
+): string | null {
+  const at = (n: number) => (n ? monthAhead(today, n) : today);
+  if (status === 'now') return at(k);
+  const sow = year?.crops[id]?.sow;
+  if (!sow) return null;
+  const month = Number(today.slice(5, 7)) - 1;
+  // Too late this week: this month's round is over, whatever the calendar's
+  // whole month says.
+  for (let n = status === 'too_late' ? k + 1 : k; n <= k + 12; n++)
+    if ((sow >> ((month + n) % 12)) & 1) return at(n);
+  return null;
+}
+
+/** The first plan, from `from` months ahead on, in which `least` different
+ *  crops go in then (or as many as there are sections to fill), so a garden
+ *  planned in winter is planned for spring, not left empty. Where no month
+ *  has one, the plan for `from`. `among`: only these sections count. */
+export function soonest(
+  from: number,
+  today: string,
+  make: (k: number) => Section[],
+  least = 1,
+  among?: number[]
+): { k: number; sections: Section[] } {
+  for (let k = from; k <= from + 11; k++) {
+    const sections = make(k);
+    const day = k ? monthAhead(today, k) : today;
+    const free = sections.filter(
+      (s, i) => !s.planted && (!among || among.includes(i))
+    );
+    const going = new Set(
+      free.flatMap(s => (s.crop && s.sow === day ? [s.crop] : []))
+    );
+    if (going.size >= Math.min(least, free.length)) return { k, sections };
+  }
+  return { k: from, sections: make(from) };
 }
 
 /** What should follow a crop in its bed next year: rotate the families. */

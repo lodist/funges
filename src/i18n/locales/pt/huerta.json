@@ -2247,8 +2247,6 @@
       "system": "Sistema tradicional",
       "sun": "Luz do sol"
     },
-    "swap": "Trocar por",
-    "goesInNow": "Vai agora para a terra em {{place}}",
     "later": "Mais tarde",
     "split": "Dividir esta parte em duas",
     "footnote": "Semeadura e plantio em {{date}}. Seu plano fica salvo na sua conta.",
@@ -2304,7 +2302,7 @@
     "noneSelected": "Toque num canteiro para vê-lo. Para mudar vários juntos, toque em Selecionar e arraste sobre eles.",
     "palette": {
       "title": "Culturas",
-      "hint": "Mantenha uma cultura premida e arraste-a para um canteiro, ou selecione canteiros e toque numa cultura.",
+      "hint": "Toque em uma cultura e depois no canteiro onde ela vai. Ou mantenha-a pressionada e arraste-a para um canteiro.",
       "toSelected_one": "Toque numa cultura para colocá-la na parte selecionada.",
       "toSelected_other": "Toque numa cultura para colocá-la nas {{count}} partes selecionadas."
     },
@@ -2337,7 +2335,7 @@
     "forLabel": "Planejar para",
     "thisWeek": "Hoje",
     "forMonth": "Planejado para {{month}} em {{place}}.",
-    "forHint": "O que ainda não está na terra é plantado no momento escolhido aqui, e a linha do tempo mostra como ele cresce a partir daí.",
+    "forHint": "O que ainda não está na terra é plantado no momento escolhido aqui, ou assim que puder depois. A linha do tempo mostra como ele cresce a partir daí.",
     "readyOn": "Por volta de {{date}}",
     "timeline": {
       "now": "Agora",
@@ -2439,6 +2437,19 @@
       "full": "6 horas ou mais",
       "part": "De 3 a 6 horas",
       "little": "Menos de 3 horas"
+    },
+    "setupLabel": "Tamanho, sol e solo:",
+    "choose": "Escolher uma cultura",
+    "change": "Trocar cultura",
+    "edit": "Editar canteiro",
+    "editStrip": "Editar faixa",
+    "carry": "{{crop}}: toque no canteiro onde vai",
+    "likes": {
+      "title": "O que você gosta de comer?",
+      "text": "“Planejar por mim” dá lugar primeiro a estas culturas e preenche o resto com o que mais vai para a terra na sua região.",
+      "choose": "Escolha o que gosta",
+      "plan": "Planejar com estas",
+      "left": "Você gosta, mas não estão neste plano: {{crops}}"
     }
   },
   "year": {
@@ -2527,9 +2538,10 @@
     },
     "plan": {
       "title": "Planeje seus canteiros",
-      "text": "Enchemos seus canteiros com o que vai para a terra agora no seu lugar. Toque em um canteiro e depois em uma cultura para trocá-la.",
-      "keep": "Manter este plano",
-      "empty": "Nada vai para a terra no seu lugar agora. Toque em um canteiro e depois em uma cultura: o Huerta marca a data em que ela pode ir para a terra."
+      "text": "Enchemos seus canteiros com o que vai para a terra agora no seu lugar. Escolha o que gosta de comer e partimos daí, ou toque em um canteiro para trocá-lo.",
+      "keep": "Deixar assim",
+      "empty": "Nada vai para a terra no seu lugar agora. Toque em um canteiro e depois em uma cultura: o Huerta marca a data em que ela pode ir para a terra.",
+      "later": "Pouca coisa vai para a terra no seu lugar agora, então planejamos seus canteiros para {{month}}. Escolha o que gosta de comer e partimos daí, ou toque em um canteiro para trocá-lo."
     },
     "sow": {
       "title": "Semeie e marque",
