@@ -484,7 +484,9 @@ function Planner({ onMoved }: { onMoved: () => void }) {
         likedDay(forMonths)
       )
     );
-    only(0);
+    // Nothing chosen: "Plan it for me" would plan only that, and a phone's
+    // sheet would cover the settings.
+    clear();
   };
   // What stands along a side: the crops stay where they are; the shade and
   // the crops short of sun show at once.
