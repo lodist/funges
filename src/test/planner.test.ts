@@ -764,6 +764,28 @@ describe('when a crop goes in', () => {
     );
   });
 
+  it('on a day it lives from, where the month starts too cold for it', () => {
+    const from = (first: string) => (day: string) => day >= first;
+    const goes = (
+      k: number,
+      status: CropStatus,
+      first: string,
+      today: string
+    ) => goesInOn('tomato', k, today, status, year, from(first));
+    // Later that month, whether the calendar or the plan names it.
+    expect(goes(0, 'too_late', '2027-05-14', '2026-12-27')).toBe('2027-05-15');
+    expect(goes(5, 'now', '2027-05-14', '2026-12-27')).toBe('2027-05-15');
+    // The next month, when none of that one will do.
+    expect(goes(0, 'too_late', '2027-05-30', '2026-12-27')).toBe('2027-06-01');
+    // From today on, in this month's last days too.
+    expect(goes(0, 'wait_warm', '2027-05-14', '2027-05-05')).toBe('2027-05-19');
+    expect(goes(0, 'wait_warm', '2027-05-14', '2027-05-30')).toBe('2027-05-30');
+    // This week's advice is taken at its word.
+    expect(goes(0, 'now', '2027-05-14', '2027-05-05')).toBe('2027-05-05');
+    // Nowhere in the year: the first, for its panel to say why.
+    expect(goes(0, 'too_late', '2099-01-01', '2026-12-27')).toBe('2027-05-01');
+  });
+
   it('has no day without the calendar, or where it never goes in', () => {
     expect(goesInOn('melon', 0, '2027-05-20', 'not_here', year)).toBeNull();
     expect(goesInOn('tomato', 0, '2027-05-20', 'too_late')).toBeNull();
