@@ -11,6 +11,10 @@
     "us": {
       "name": "Stati Uniti",
       "description": "Mappa di base dettagliata e previsioni di raccolta offline per gli Stati Uniti."
+    },
+    "anz": {
+      "name": "Australia e Nuova Zelanda",
+      "description": "Mappa di base dettagliata e previsioni di raccolta offline per l’Australia e la Nuova Zelanda."
     }
   },
   "storage": {

@@ -114,8 +114,9 @@ maplibregl.addProtocol('habitat', habitatProtocol);
 const CONTINENT_BBOX = {
   eu: REGION_BBOX.ne,
   us: REGION_BBOX.use,
+  anz: REGION_BBOX.anz,
 };
-const CONTINENTS: OfflineContinent[] = ['eu', 'us'];
+const CONTINENTS: OfflineContinent[] = ['eu', 'us', 'anz'];
 
 const ROUTE_SOURCE_ID = 'route-to-dish-line';
 const ROUTE_LAYER_ID = 'route-to-dish-line-layer';

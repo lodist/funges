@@ -11,6 +11,10 @@
     "us": {
       "name": "Stany Zjednoczone",
       "description": "Szczegółowa mapa bazowa do użytku offline i prognozy dla zbieraczy w Stanach Zjednoczonych."
+    },
+    "anz": {
+      "name": "Australia i Nowa Zelandia",
+      "description": "Szczegółowa mapa bazowa do użytku offline i prognozy dla zbieraczy w Australii i Nowej Zelandii."
     }
   },
   "storage": {
