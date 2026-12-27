@@ -2247,8 +2247,6 @@
       "system": "Traditionelles System",
       "sun": "Sonnenlicht"
     },
-    "swap": "Tauschen gegen",
-    "goesInNow": "Kommt jetzt in die Erde rund um {{place}}",
     "later": "Später",
     "split": "Diesen Teil zweiteilen",
     "footnote": "Säen und Pflanzen mit Stand {{date}}. Dein Plan wird in deinem Konto gespeichert.",
@@ -2304,7 +2302,7 @@
     "noneSelected": "Tippe auf ein Beet, um es zu sehen. Um mehrere auf einmal zu ändern, tippe auf Auswählen und zieh über die Beete.",
     "palette": {
       "title": "Kulturen",
-      "hint": "Halte eine Kultur gedrückt und zieh sie auf ein Beet, oder wähle Beete aus und tippe eine Kultur an.",
+      "hint": "Tippe auf eine Kultur und dann auf das Beet dafür. Oder halte sie gedrückt und zieh sie auf ein Beet.",
       "toSelected_one": "Tippe eine Kultur an, um sie in den ausgewählten Teil zu setzen.",
       "toSelected_other": "Tippe eine Kultur an, um sie in die {{count}} ausgewählten Teile zu setzen."
     },
@@ -2337,7 +2335,7 @@
     "forLabel": "Planen für",
     "thisWeek": "Heute",
     "forMonth": "Geplant für {{month}} rund um {{place}}.",
-    "forHint": "Was noch nicht in der Erde ist, kommt zur hier gewählten Zeit hinein, und die Zeitleiste zeigt, wie es ab dann wächst.",
+    "forHint": "Was noch nicht in der Erde ist, kommt zur hier gewählten Zeit hinein, oder sobald es danach geht. Die Zeitleiste zeigt, wie es ab dann wächst.",
     "readyOn": "Um den {{date}}",
     "timeline": {
       "now": "Jetzt",
@@ -2439,6 +2437,19 @@
       "full": "6 Stunden oder mehr",
       "part": "3 bis 6 Stunden",
       "little": "Unter 3 Stunden"
+    },
+    "setupLabel": "Grösse, Sonne und Boden:",
+    "choose": "Kultur wählen",
+    "change": "Andere Kultur",
+    "edit": "Beet bearbeiten",
+    "editStrip": "Streifen bearbeiten",
+    "carry": "{{crop}}: Tippe auf das Beet dafür",
+    "likes": {
+      "title": "Was isst du gern?",
+      "text": "„Für mich planen“ gibt diesen Kulturen zuerst einen Platz und füllt den Rest mit dem, was bei dir sonst in die Erde kommt.",
+      "choose": "Wähl, was du gern isst",
+      "plan": "Damit planen",
+      "left": "Magst du, ist aber nicht in diesem Plan: {{crops}}"
     }
   },
   "year": {
@@ -2543,9 +2554,10 @@
     },
     "plan": {
       "title": "Plane deine Beete",
-      "text": "Wir haben deine Beete mit dem gefüllt, was bei dir jetzt in die Erde kommt. Tippe auf ein Beet und dann auf eine Kultur, um sie zu ändern.",
-      "keep": "Plan behalten",
-      "empty": "Bei dir kommt gerade nichts in die Erde. Tippe auf ein Beet und dann auf eine Kultur: Huerta setzt das Datum, ab dem sie in die Erde kann."
+      "text": "Wir haben deine Beete mit dem gefüllt, was bei dir jetzt in die Erde kommt. Wähl, was du gern isst, und wir gehen davon aus, oder tippe auf ein Beet, um es zu ändern.",
+      "keep": "So lassen",
+      "empty": "Bei dir kommt gerade nichts in die Erde. Tippe auf ein Beet und dann auf eine Kultur: Huerta setzt das Datum, ab dem sie in die Erde kann.",
+      "later": "Bei dir kommt gerade wenig in die Erde, darum haben wir deine Beete für {{month}} geplant. Wähl, was du gern isst, und wir gehen davon aus, oder tippe auf ein Beet, um es zu ändern."
     },
     "sow": {
       "title": "Säen und abhaken",

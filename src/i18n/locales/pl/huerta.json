@@ -2297,8 +2297,6 @@
       "system": "Tradycyjny system",
       "sun": "Nasłonecznienie"
     },
-    "swap": "Zamień na",
-    "goesInNow": "Teraz do gruntu: {{place}} i okolice",
     "later": "Później",
     "split": "Podziel tę część na dwie",
     "footnote": "Siew i sadzenie według stanu na {{date}}. Twój plan jest zapisany na twoim koncie.",
@@ -2360,7 +2358,7 @@
     "noneSelected": "Dotknij grządki, żeby ją zobaczyć. Aby zmienić kilka naraz, dotknij „Zaznacz” i przeciągnij po nich.",
     "palette": {
       "title": "Uprawy",
-      "hint": "Przytrzymaj uprawę i przeciągnij ją na grządkę albo zaznacz grządki i dotknij uprawy.",
+      "hint": "Dotknij uprawy, a potem grządki, na którą ma trafić. Możesz ją też przytrzymać i przeciągnąć na grządkę.",
       "toSelected_one": "Dotknij uprawy, aby umieścić ją w zaznaczonej części.",
       "toSelected_few": "Dotknij uprawy, aby umieścić ją w {{count}} zaznaczonych częściach.",
       "toSelected_many": "Dotknij uprawy, aby umieścić ją w {{count}} zaznaczonych częściach.",
@@ -2397,7 +2395,7 @@
     "forLabel": "Plan na",
     "thisWeek": "Dziś",
     "forMonth": "Plan na {{month}}: {{place}} i okolice.",
-    "forHint": "To, czego jeszcze nie ma w gruncie, trafi do niego w wybranym tu terminie, a oś czasu pokaże, jak rośnie od tej chwili.",
+    "forHint": "To, czego jeszcze nie ma w gruncie, trafi do niego w wybranym tu terminie albo gdy tylko będzie to potem możliwe. Oś czasu pokaże, jak rośnie od tej chwili.",
     "readyOn": "Około {{date}}",
     "timeline": {
       "now": "Teraz",
@@ -2503,6 +2501,19 @@
       "full": "6 godzin lub więcej",
       "part": "3–6 godzin",
       "little": "Poniżej 3 godzin"
+    },
+    "setupLabel": "Wymiary, słońce i gleba:",
+    "choose": "Wybierz uprawę",
+    "change": "Zmień uprawę",
+    "edit": "Edytuj grządkę",
+    "editStrip": "Edytuj pas",
+    "carry": "{{crop}}: dotknij grządki, na którą ma trafić",
+    "likes": {
+      "title": "Co lubisz jeść?",
+      "text": "„Zaplanuj za mnie” najpierw znajdzie miejsce dla nich, a resztę wypełni tym, co jeszcze sieje się i sadzi w twojej okolicy.",
+      "choose": "Wybierz, co lubisz jeść",
+      "plan": "Zaplanuj z nimi",
+      "left": "Lubisz, ale nie ma ich w tym planie: {{crops}}"
     }
   },
   "year": {
@@ -2609,9 +2620,10 @@
     },
     "plan": {
       "title": "Zaplanuj grządki",
-      "text": "Wypełniliśmy twoje grządki tym, co teraz można siać i sadzić w twojej okolicy. Żeby to zmienić, dotknij grządki, a potem uprawy.",
-      "keep": "Zostaw ten plan",
-      "empty": "W twojej okolicy nic teraz nie trafia do gruntu. Dotknij grządki, a potem uprawy: Huerta ustawi datę, od której będzie można ją siać lub sadzić."
+      "text": "Wypełniliśmy twoje grządki tym, co teraz można siać i sadzić w twojej okolicy. Wybierz, co lubisz jeść, a zaczniemy od tego, albo dotknij grządki, żeby ją zmienić.",
+      "keep": "Zostaw tak",
+      "empty": "W twojej okolicy nic teraz nie trafia do gruntu. Dotknij grządki, a potem uprawy: Huerta ustawi datę, od której będzie można ją siać lub sadzić.",
+      "later": "W twojej okolicy niewiele teraz trafia do gruntu, dlatego zaplanowaliśmy grządki na {{month}}. Wybierz, co lubisz jeść, a zaczniemy od tego, albo dotknij grządki, żeby ją zmienić."
     },
     "sow": {
       "title": "Siej i odhaczaj",

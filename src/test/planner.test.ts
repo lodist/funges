@@ -11,6 +11,7 @@ import {
   finish,
   fit,
   fitSun,
+  goesInOn,
   inMonth,
   joinSections,
   splitSections,
@@ -31,6 +32,7 @@ import {
   reshape,
   restoreBed,
   shortOfSun,
+  soonest,
   split,
   summary,
   tap,
@@ -641,5 +643,173 @@ describe('a tap on a section', () => {
   it('adds it to the others or takes it out with the Select tool', () => {
     expect(tap([2], 3, true)).toEqual([2, 3]);
     expect(tap([2, 3], 3, true)).toEqual([2]);
+  });
+});
+
+describe('what the gardener likes to eat', () => {
+  const garden: Garden = { width: 6, length: 4.5, shape: 'rect' }; // 3 beds of 2
+  const all = (_: string): CropStatus => 'now';
+  const crops = (sections: Section[]) => sections.map(s => s.crop);
+
+  it('gives every liked crop a place, whatever its family', () => {
+    const likes = [
+      'tomato',
+      'courgette',
+      'lettuce',
+      'carrot',
+      'basil',
+      'strawberry',
+    ];
+    const out = autoPlan(layout(garden), all, { likes });
+    expect([...crops(out)].sort()).toEqual([...likes].sort());
+  });
+
+  it('fills the rest with a mixed garden, never with a green manure', () => {
+    const KIND = Object.fromEntries(CROPS.map(c => [c.id, c.kind]));
+    const big = layout({ width: 12, length: 10, shape: 'rect' });
+    for (const likes of [undefined, ['tomato']]) {
+      const out = autoPlan(big, all, { likes });
+      expect(out.every(s => s.crop)).toBe(true);
+      expect(out.some(s => KIND[s.crop!] === 'cover')).toBe(false);
+    }
+    expect(crops(autoPlan(big, all, { likes: ['tomato'] }))).toContain(
+      'tomato'
+    );
+  });
+
+  it('puts no liked crop beside one to keep it apart from', () => {
+    const likes = ['tomato', 'potato', 'onion_sets', 'peas', 'green_beans'];
+    for (const g of [
+      garden,
+      { ...garden, width: 10 },
+      { ...garden, shape: 'L', width: 8, length: 8 } as Garden,
+    ]) {
+      const out = autoPlan(layout(g), all, { likes });
+      const bad = out.flatMap((s, i) =>
+        notes(out, i).filter(
+          n => n.bad && likes.includes(s.crop!) && n.key !== 'shade'
+        )
+      );
+      expect(bad).toEqual([]);
+    }
+  });
+
+  it('keeps a place for one that goes in soon, on its own day', () => {
+    const status = (id: string): CropStatus =>
+      id === 'tomato' || id === 'melon' ? 'wait_frost' : 'now';
+    const out = autoPlan(layout(garden), status, {
+      likes: ['tomato', 'melon', 'lettuce'],
+      later: id => (id === 'tomato' ? '2027-05-01' : undefined),
+      sow: '2027-04-10',
+    });
+    expect(out.find(s => s.crop === 'tomato')?.sow).toBe('2027-05-01');
+    expect(out.find(s => s.crop === 'lettuce')?.sow).toBe('2027-04-10');
+    expect(crops(out)).not.toContain('melon');
+  });
+
+  it('leaves what is planted, and gives it no second place', () => {
+    const beds = layout(garden).map((s, i) =>
+      i === 0 ? { ...s, crop: 'tomato', planted: '2027-05-01' } : s
+    );
+    const out = autoPlan(beds, all, { likes: ['tomato', 'lettuce'] });
+    expect(out[0]).toMatchObject({ crop: 'tomato', planted: '2027-05-01' });
+    expect(crops(out).filter(c => c === 'tomato')).toHaveLength(1);
+    expect(crops(out)).toContain('lettuce');
+  });
+
+  it('puts one where it gets the sun it needs, or not at all', () => {
+    // The first bed in shade, the others in full sun.
+    const sun = (s: Section) => (s.bed === 0 ? 3 : 8);
+    const out = autoPlan(layout(garden), all, { likes: ['tomato'], sun });
+    expect(out.filter(s => s.crop === 'tomato').every(s => s.bed > 0)).toBe(
+      true
+    );
+    expect(crops(out)).toContain('tomato');
+    expect(
+      crops(autoPlan(layout(garden), all, { likes: ['tomato'], sun: () => 3 }))
+    ).not.toContain('tomato');
+  });
+});
+
+describe('when a crop goes in', () => {
+  const MAY_JUNE = (1 << 4) | (1 << 5);
+  const year: PlaceYear = {
+    place: '',
+    crops: {
+      tomato: { sow: MAY_JUNE, harvest: 0 },
+      melon: { sow: 0, harvest: 0 },
+    },
+  };
+
+  it('on the day planned for, when it can go in then', () => {
+    expect(goesInOn('tomato', 0, '2026-12-27', 'now', year)).toBe('2026-12-27');
+    expect(goesInOn('tomato', 5, '2026-12-27', 'now', year)).toBe('2027-05-01');
+  });
+
+  it('else in the next month the calendar holds', () => {
+    expect(goesInOn('tomato', 0, '2026-12-27', 'too_late', year)).toBe(
+      '2027-05-01'
+    );
+    expect(goesInOn('tomato', 3, '2026-12-27', 'wait_frost', year)).toBe(
+      '2027-05-01'
+    );
+  });
+
+  it('this month, when only the weather holds it back; next year once over', () => {
+    expect(goesInOn('tomato', 0, '2027-05-20', 'wait_warm', year)).toBe(
+      '2027-05-20'
+    );
+    expect(goesInOn('tomato', 0, '2027-06-28', 'too_late', year)).toBe(
+      '2028-05-01'
+    );
+  });
+
+  it('has no day without the calendar, or where it never goes in', () => {
+    expect(goesInOn('melon', 0, '2027-05-20', 'not_here', year)).toBeNull();
+    expect(goesInOn('tomato', 0, '2027-05-20', 'too_late')).toBeNull();
+  });
+});
+
+describe('a garden planned in winter', () => {
+  const garden: Garden = { width: 6, length: 4.5, shape: 'rect' };
+  const today = '2026-12-27';
+  // Garlic from February, the rest from March.
+  const at = (k: number) =>
+    autoPlan(
+      layout(garden),
+      id =>
+        (k >= 3 && NOW.has(id)) || (k === 2 && id === 'garlic')
+          ? 'now'
+          : 'wait_soil',
+      { sow: k ? monthAhead(today, k) : today }
+    );
+
+  it('is for the first month enough goes in, not left empty', () => {
+    const { k, sections } = soonest(0, today, at, 3);
+    expect(k).toBe(3);
+    expect(sections.every(s => s.crop && s.sow === '2027-03-01')).toBe(true);
+    // Asked for by hand, one crop is enough.
+    expect(soonest(0, today, at).k).toBe(2);
+  });
+
+  it('stays on its month when that will do, or when none will', () => {
+    expect(soonest(4, today, at, 3).k).toBe(4);
+    const none = soonest(0, today, () =>
+      autoPlan(layout(garden), () => 'too_late')
+    );
+    expect(none.k).toBe(0);
+    expect(none.sections.every(s => s.crop === null)).toBe(true);
+  });
+
+  it('counts only the sections asked about', () => {
+    const today = '2027-05-01';
+    const make = (k: number) =>
+      layout(garden).map((s, i) =>
+        i === 0 && k < 2
+          ? s
+          : { ...s, crop: 'kale', sow: k ? monthAhead(today, k) : today }
+      );
+    expect(soonest(0, today, make).k).toBe(0);
+    expect(soonest(0, today, make, 1, [0]).k).toBe(2);
   });
 });

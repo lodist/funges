@@ -2247,8 +2247,6 @@
       "system": "Sistema tradizionale",
       "sun": "Luce del sole"
     },
-    "swap": "Sostituisci con",
-    "goesInNow": "Va ora a {{place}}",
     "later": "Più avanti",
     "split": "Dividi questa parte in due",
     "footnote": "Semina e trapianto al {{date}}. Il tuo piano è salvato nel tuo account.",
@@ -2304,7 +2302,7 @@
     "noneSelected": "Tocca un'aiuola per vederla. Per cambiarne diverse insieme, tocca Seleziona e trascina sulle aiuole.",
     "palette": {
       "title": "Colture",
-      "hint": "Tieni premuta una coltura e trascinala su un'aiuola, oppure seleziona le aiuole e tocca una coltura.",
+      "hint": "Tocca una coltura, poi l'aiuola in cui va. Oppure tienila premuta e trascinala su un'aiuola.",
       "toSelected_one": "Tocca una coltura per metterla nella parte selezionata.",
       "toSelected_other": "Tocca una coltura per metterla nelle {{count}} parti selezionate."
     },
@@ -2337,7 +2335,7 @@
     "forLabel": "Pianifica per",
     "thisWeek": "Oggi",
     "forMonth": "Pianificato per {{month}} a {{place}}.",
-    "forHint": "Ciò che non è ancora in terra viene piantato nel periodo scelto qui, e la linea del tempo mostra come cresce da lì in poi.",
+    "forHint": "Ciò che non è ancora in terra viene piantato nel periodo scelto qui, o appena può dopo. La linea del tempo mostra come cresce da lì in poi.",
     "readyOn": "Verso il {{date}}",
     "timeline": {
       "now": "Ora",
@@ -2439,6 +2437,19 @@
       "full": "6 ore o più",
       "part": "Da 3 a 6 ore",
       "little": "Meno di 3 ore"
+    },
+    "setupLabel": "Misure, sole e terreno:",
+    "choose": "Scegli una coltura",
+    "change": "Cambia coltura",
+    "edit": "Modifica l'aiuola",
+    "editStrip": "Modifica la striscia",
+    "carry": "{{crop}}: tocca l'aiuola in cui va",
+    "likes": {
+      "title": "Cosa ti piace mangiare?",
+      "text": "«Pianificalo per me» dà posto prima a queste e riempie il resto con ciò che va in terra dalle tue parti.",
+      "choose": "Scegli cosa ti piace",
+      "plan": "Pianifica con queste",
+      "left": "Ti piacciono, ma non sono in questo piano: {{crops}}"
     }
   },
   "year": {
@@ -2543,9 +2554,10 @@
     },
     "plan": {
       "title": "Pianifica le aiuole",
-      "text": "Abbiamo riempito le tue aiuole con ciò che va messo a dimora ora nel tuo luogo. Tocca un'aiuola, poi una coltura, per cambiarla.",
-      "keep": "Tengo questo piano",
-      "empty": "In questo momento nel tuo luogo non si mette a dimora nulla. Tocca un'aiuola, poi una coltura: Huerta le dà la data in cui potrà andare in terra."
+      "text": "Abbiamo riempito le tue aiuole con ciò che va messo a dimora ora nel tuo luogo. Scegli cosa ti piace mangiare e partiamo da lì, oppure tocca un'aiuola per cambiarla.",
+      "keep": "Va bene così",
+      "empty": "In questo momento nel tuo luogo non si mette a dimora nulla. Tocca un'aiuola, poi una coltura: Huerta le dà la data in cui potrà andare in terra.",
+      "later": "In questo momento nel tuo luogo va in terra poco, così abbiamo pianificato le tue aiuole per {{month}}. Scegli cosa ti piace mangiare e partiamo da lì, oppure tocca un'aiuola per cambiarla."
     },
     "sow": {
       "title": "Semina e spunta",

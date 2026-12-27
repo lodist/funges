@@ -2247,8 +2247,6 @@
       "system": "Traditional system",
       "sun": "Sunlight"
     },
-    "swap": "Swap for",
-    "goesInNow": "Goes in now around {{place}}",
     "later": "Later",
     "split": "Split this section in two",
     "footnote": "Sowing and planting as of {{date}}. Your plan is kept on your account.",
@@ -2304,7 +2302,7 @@
     "noneSelected": "Tap a bed to see it. To change several together, tap Select and drag over them.",
     "palette": {
       "title": "Crops",
-      "hint": "Hold a crop and drag it onto a bed, or select beds and tap a crop.",
+      "hint": "Tap a crop, then the bed it goes in. Or hold it and drag it onto a bed.",
       "toSelected_one": "Tap a crop to put it in the selected section.",
       "toSelected_other": "Tap a crop to put it in the {{count}} selected sections."
     },
@@ -2337,7 +2335,7 @@
     "forLabel": "Plan for",
     "thisWeek": "Today",
     "forMonth": "Planned for {{month}} around {{place}}.",
-    "forHint": "What isn't in the ground yet goes in at the time picked here and the timeline shows it growing from then.",
+    "forHint": "What isn't in the ground yet goes in at the time picked here, or as soon after it as it can. The timeline shows it growing from then.",
     "readyOn": "Around {{date}}",
     "timeline": {
       "now": "Now",
@@ -2439,6 +2437,19 @@
       "full": "6 hours or more",
       "part": "3 to 6 hours",
       "little": "Under 3 hours"
+    },
+    "setupLabel": "Size, sun and soil:",
+    "choose": "Choose a crop",
+    "change": "Change crop",
+    "edit": "Edit bed",
+    "editStrip": "Edit strip",
+    "carry": "{{crop}}: tap the bed it goes in",
+    "likes": {
+      "title": "What do you like to eat?",
+      "text": "“Plan it for me” gives these a place first and fills the rest with what else goes in around you.",
+      "choose": "Pick what you like",
+      "plan": "Plan with these",
+      "left": "Liked, but not in this plan: {{crops}}"
     }
   },
   "year": {
@@ -2543,9 +2554,10 @@
     },
     "plan": {
       "title": "Plan your beds",
-      "text": "We filled your beds with what goes in now at your place. Tap a bed, then a crop, to change it.",
-      "keep": "Keep this plan",
-      "empty": "Nothing goes in at your place right now. Tap a bed, then a crop: Huerta dates it for when it can go in."
+      "text": "We filled your beds with what goes in now at your place. Pick what you like to eat and we start from that, or tap a bed to change it.",
+      "keep": "Keep it",
+      "empty": "Nothing goes in at your place right now. Tap a bed, then a crop: Huerta dates it for when it can go in.",
+      "later": "Little goes in at your place right now, so we planned your beds for {{month}}. Pick what you like to eat and we start from that, or tap a bed to change it."
     },
     "sow": {
       "title": "Sow and tick off",
