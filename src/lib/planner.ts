@@ -1367,13 +1367,15 @@ export function goesInOn(
 /** The first plan, from `from` months ahead on, in which `least` different
  *  crops go in then (or as many as there are sections to fill), so a garden
  *  planned in winter is planned for spring, not left empty. Where no month
- *  has one, the plan for `from`. `among`: only these sections count. */
+ *  has one, the plan for `from`. `among`: only these sections count;
+ *  `wanted`: only these crops do (those the gardener likes). */
 export function soonest(
   from: number,
   today: string,
   make: (k: number) => Section[],
   least = 1,
-  among?: number[]
+  among?: number[],
+  wanted?: string[]
 ): { k: number; sections: Section[] } {
   for (let k = from; k <= from + 11; k++) {
     const sections = make(k);
@@ -1382,7 +1384,11 @@ export function soonest(
       (s, i) => !s.planted && (!among || among.includes(i))
     );
     const going = new Set(
-      free.flatMap(s => (s.crop && s.sow === day ? [s.crop] : []))
+      free.flatMap(s =>
+        s.crop && s.sow === day && (!wanted || wanted.includes(s.crop))
+          ? [s.crop]
+          : []
+      )
     );
     if (going.size >= Math.min(least, free.length)) return { k, sections };
   }

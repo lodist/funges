@@ -812,4 +812,11 @@ describe('a garden planned in winter', () => {
     expect(soonest(0, today, make).k).toBe(0);
     expect(soonest(0, today, make, 1, [0]).k).toBe(2);
   });
+
+  it('waits for a crop the gardener likes, not for just any', () => {
+    // Garlic goes in in February; what they asked for from March.
+    const likes = [at(3).find(s => s.crop && s.crop !== 'garlic')!.crop!];
+    expect(soonest(0, today, at, 1, undefined, likes).k).toBe(3);
+    expect(soonest(0, today, at, 1, undefined, ['garlic']).k).toBe(2);
+  });
 });

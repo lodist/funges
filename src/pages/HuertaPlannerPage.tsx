@@ -496,7 +496,8 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     update({ ...plan, garden: { ...plan.garden, sides } });
   };
   // "Plan it for me": everything not planted, or only the sections chosen. A
-  // time when nothing goes in gives way to the next when something does.
+  // time when nothing (of what they like) goes in gives way to the next when
+  // something does.
   const planIt = (g: Garden) => {
     if (!plan) return;
     const some = patch === null && sel.length ? sel : undefined;
@@ -505,7 +506,8 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       today(),
       ahead => fill(g, plan.sections, ahead, { past: plan.past, only: some }),
       1,
-      some
+      some,
+      g.fromLikes ? g.likes : undefined
     );
     if (some) return update({ ...plan, garden: g, sections });
     if (k !== forMonths) {
