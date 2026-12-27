@@ -89,6 +89,42 @@
           "etag": "1f3ca9a2f63472148111221772b0d0ef"
         }
       ]
+    },
+    {
+      "id": "anz",
+      "continent": "anz",
+      "name": "Australia and New Zealand",
+      "description": "Detailed offline basemap and foraging forecasts for Australia and New Zealand.",
+      "bounds": [
+        112,
+        -48,
+        179,
+        -10
+      ],
+      "minZoom": 3,
+      "maxZoom": 8,
+      "version": "8d468fbae927",
+      "updatedAt": "2026-12-27T10:01:38.338612Z",
+      "published": true,
+      "resources": [
+        {
+          "id": "basemap",
+          "kind": "basemap",
+          "version": "773e65f61d35f05b4f06e36fbde78009f55a94fe9755c8bdd917a99c1bd2ace1",
+          "sourceUrl": "https://data.fung.es/basemap/world_z11_20260619.pmtiles",
+          "downloadUrl": "https://data.fung.es/basemap/australia_new_zealand_z8_20261227.pmtiles",
+          "sizeBytes": 13705398,
+          "sha256": "773e65f61d35f05b4f06e36fbde78009f55a94fe9755c8bdd917a99c1bd2ace1"
+        },
+        {
+          "id": "anz-forecast",
+          "kind": "forecast",
+          "version": "37ad6c7e5ecdc794984a04846f184875",
+          "sourceUrl": "https://data.fung.es/ANZ/anz_forecast.pmtiles",
+          "sizeBytes": 6489293,
+          "etag": "37ad6c7e5ecdc794984a04846f184875"
+        }
+      ]
     }
   ]
 }

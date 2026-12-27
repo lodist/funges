@@ -11,6 +11,10 @@
     "us": {
       "name": "Estados Unidos",
       "description": "Mapa base detallado y previsiones de recolección para usar sin conexión en Estados Unidos."
+    },
+    "anz": {
+      "name": "Australia y Nueva Zelanda",
+      "description": "Mapa base detallado y previsiones de recolección para usar sin conexión en Australia y Nueva Zelanda."
     }
   },
   "storage": {

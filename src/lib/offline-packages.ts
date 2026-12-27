@@ -1,7 +1,7 @@
 export const OFFLINE_MANIFEST_VERSION = 1;
 
 export type OfflinePackageId = string;
-export type OfflineContinent = 'eu' | 'us';
+export type OfflineContinent = 'eu' | 'us' | 'anz';
 export type OfflineResourceKind = 'basemap' | 'forecast';
 
 export interface OfflinePackageResource {

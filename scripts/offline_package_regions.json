@@ -7,7 +7,11 @@
     "description": "Detailed offline basemap and foraging forecasts for Europe.",
     "bounds": [-25, 34, 45, 72],
     "minZoom": 3,
-    "maxZoom": 8
+    "maxZoom": 8,
+    "forecasts": {
+      "ne-forecast": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
+      "se-forecast": "https://data.fung.es/EU/SE/se_forecast.pmtiles"
+    }
   },
   {
     "id": "us",
@@ -17,6 +21,23 @@
     "description": "Detailed offline basemap and foraging forecasts for the United States.",
     "bounds": [-125, 24, -66, 50],
     "minZoom": 3,
-    "maxZoom": 8
+    "maxZoom": 8,
+    "forecasts": {
+      "use-forecast": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
+      "usw-forecast": "https://data.fung.es/USA/USW/usw_forecast.pmtiles"
+    }
+  },
+  {
+    "id": "anz",
+    "artifactName": "australia_new_zealand",
+    "continent": "anz",
+    "name": "Australia and New Zealand",
+    "description": "Detailed offline basemap and foraging forecasts for Australia and New Zealand.",
+    "bounds": [112, -48, 179, -10],
+    "minZoom": 3,
+    "maxZoom": 8,
+    "forecasts": {
+      "anz-forecast": "https://data.fung.es/ANZ/anz_forecast.pmtiles"
+    }
   }
 ]

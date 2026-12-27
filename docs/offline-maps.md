@@ -7,7 +7,7 @@ must reference only complete, publicly accessible packages.
 
 1. Point at the canonical world PMTiles archive, by URL or a local copy.
 2. Install the official `pmtiles` CLI.
-3. Build and verify the pilot extracts:
+3. Build and verify the extracts:
 
    ```powershell
    python scripts/build_offline_packages.py `
@@ -19,6 +19,13 @@ must reference only complete, publicly accessible packages.
    `--world` also takes a local path. The CLI reads the remote archive over
    range requests and transfers only the tiles each extract needs, so the
    7.9 GB world archive does not have to be downloaded first.
+
+   To add or rebuild one region, name it with `--only anz`. The other packages
+   stay as they are in the catalog; a full build gives every basemap a new
+   version, and everyone downloads theirs again. Regions are listed in
+   `scripts/offline_package_regions.json`. A new one also needs its name and
+   description in `offline.json` for every locale, and an
+   `offline-snapshots/<continent>.png`.
 
 4. Upload every generated archive beside the world archive under `basemap/`.
    Regional filenames follow `<region>_z<zoom>_<YYYYMMDD>.pmtiles`, matching
@@ -84,8 +91,8 @@ npm run test:e2e:offline
 
 That automated test covers cold app-shell reloads, style switching,
 connectivity-dependent controls, instructions, and geolocation on desktop and
-mobile Chromium. It deliberately does not download the published 63 MB or
-190 MB packages, so final basemap and forecast verification remains a manual
+mobile Chromium. It deliberately does not download the published packages
+(20 MB to 200 MB), so final basemap and forecast verification remains a manual
 release check on a real package.
 
 For a manual desktop test, build and serve the production app, download a

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import '@/i18n';
 import i18n from '@/i18n';
 import type {
+  OfflineContinent,
   OfflinePackageDefinition,
   OfflinePackageId,
 } from '@/lib/offline-packages';
@@ -24,7 +25,7 @@ const navigate = vi.fn();
 
 function definition(
   id: OfflinePackageId,
-  continent: 'eu' | 'us'
+  continent: OfflineContinent
 ): OfflinePackageDefinition {
   return {
     id,
