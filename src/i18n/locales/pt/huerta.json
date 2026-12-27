@@ -2333,9 +2333,7 @@
     "sownOnInput": "Data da semeadura",
     "plantedOnInput": "Data do plantio",
     "forLabel": "Planejar para",
-    "thisWeek": "Hoje",
     "forMonth": "Planejado para {{month}} em {{place}}.",
-    "forHint": "O que ainda não está na terra é plantado no momento escolhido aqui, ou assim que puder depois. A linha do tempo mostra como ele cresce a partir daí.",
     "readyOn": "Por volta de {{date}}",
     "timeline": {
       "now": "Agora",

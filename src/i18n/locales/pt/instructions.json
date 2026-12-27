@@ -198,13 +198,9 @@
           "title": "Solo",
           "text": "Preenchido com mapas de solos da sua região: arenoso, franco ou argiloso e o quanto é ácido. Mude se você sabe que o seu é diferente. Solo arenoso esquenta mais cedo na primavera e pede água com mais frequência. Solo argiloso esquenta mais tarde e segura a água por mais tempo."
         },
-        "when": {
-          "title": "Planejar para",
-          "text": "Quando vai para a terra tudo o que ainda não está nela: Hoje ou um dos próximos doze meses. A linha do tempo (12) começa ali. O que não pode ir nessa época vai no próximo mês em que puder."
-        },
         "auto": {
           "title": "Planejar por mim",
-          "text": "Escolha o que gosta de comer e o Huerta dá lugar primeiro a essas culturas. Ou escolha um tipo de horta (uma horta mista, só hortaliças, hortaliças com flores no fim de cada canteiro, fruta primeiro ou ervas e flores) e o Huerta preenche os canteiros com culturas que podem ir para a terra nessa época na sua região. Cada canteiro recebe uma família. Cebola e alho ficam longe de ervilha e feijão, as culturas altas vão para o lado norte e cada cultura vai para onde tem o sol de que precisa. Nenhuma família volta ao canteiro do ano passado. O que está plantado fica. Com canteiros selecionados, só esses são planejados. Se nada vai para a terra nessa época, ele planeja para o próximo mês em que algo vai."
+          "text": "Escolha para quando planejar: agora ou um dos próximos doze meses. Escolha o que gosta de comer e o Huerta dá lugar primeiro a essas culturas. Ou escolha um tipo de horta (uma horta mista, só hortaliças, hortaliças com flores no fim de cada canteiro, fruta primeiro ou ervas e flores) e o Huerta preenche os canteiros com culturas que podem ir para a terra nessa época na sua região. Cada canteiro recebe uma família. Cebola e alho ficam longe de ervilha e feijão, as culturas altas vão para o lado norte e cada cultura vai para onde tem o sol de que precisa. Nenhuma família volta ao canteiro do ano passado. O que está plantado fica. Com canteiros selecionados, só esses são planejados. Se nada vai para a terra nessa época, ele planeja para o próximo mês em que algo vai."
         },
         "undo": {
           "title": "Desfazer",

@@ -2333,9 +2333,7 @@
     "sownOnInput": "Sown on",
     "plantedOnInput": "Planted on",
     "forLabel": "Plan for",
-    "thisWeek": "Today",
     "forMonth": "Planned for {{month}} around {{place}}.",
-    "forHint": "What isn't in the ground yet goes in at the time picked here, or as soon after it as it can. The timeline shows it growing from then.",
     "readyOn": "Around {{date}}",
     "timeline": {
       "now": "Now",

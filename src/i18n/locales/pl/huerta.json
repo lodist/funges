@@ -2393,9 +2393,7 @@
     "sownOnInput": "Data siewu",
     "plantedOnInput": "Data posadzenia",
     "forLabel": "Plan na",
-    "thisWeek": "Dziś",
     "forMonth": "Plan na {{month}}: {{place}} i okolice.",
-    "forHint": "To, czego jeszcze nie ma w gruncie, trafi do niego w wybranym tu terminie albo gdy tylko będzie to potem możliwe. Oś czasu pokaże, jak rośnie od tej chwili.",
     "readyOn": "Około {{date}}",
     "timeline": {
       "now": "Teraz",
