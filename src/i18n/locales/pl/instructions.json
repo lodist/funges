@@ -176,7 +176,7 @@
     "garden": {
       "title": "Mój ogród",
       "intro": "„Mój ogród” to miejsce, w którym rysujesz swój ogród, decydujesz, co gdzie rośnie, i śledzisz wszystko od siewu do zbioru. Ustaw go raz, a co tydzień podpowie ci, co robić.",
-      "phone": "Na telefonie ustawienia zwijają się do jednego wiersza nad rysunkiem (stuknij go, aby je otworzyć), a do dyspozycji masz trzy karty: Ogród (rysunek), Lista (plan roślina po roślinie) i Zadania (prace na ten tydzień).",
+      "phone": "Na telefonie do dyspozycji masz trzy karty: Ogród (rysunek), Lista (plan roślina po roślinie) i Zadania (prace na ten tydzień). Stuknięta grządka otwiera się w panelu na dole, pod rysunkiem.",
       "place": {
         "title": "Najpierw lokalizacja",
         "text": "Stuknij „Wybierz swoją miejscowość” u góry ekranu „Mój ogród” i wyszukaj ją albo użyj swojej lokalizacji. Możesz też otworzyć mapę, stuknąć swoje miejsce i wybrać „Ustaw jako mój ogród”. Od lokalizacji zależy cała reszta: kiedy przychodzą przymrozki, jaka jest gleba i kiedy każda roślina może trafić do gruntu."
@@ -188,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Ogród i grządki",
-          "text": "Szerokość i długość w metrach, prostokąt albo kształt litery L, sposób uprawy (podwyższone grządki, grządki w gruncie albo uprawa w rzędach) i kierunek, w którym biegną grządki. Huerta rozmieszcza grządki i ścieżki między nimi."
+          "text": "Stuknij „Wymiary, słońce i gleba”, aby otworzyć ustawienia. Szerokość i długość w metrach, prostokąt albo kształt litery L, sposób uprawy (podwyższone grządki, grządki w gruncie albo uprawa w rzędach) i kierunek, w którym biegną grządki. Huerta rozmieszcza grządki i ścieżki między nimi."
         },
         "around": {
           "title": "Wokół ogrodu",
@@ -200,11 +200,11 @@
         },
         "when": {
           "title": "Plan na",
-          "text": "Kiedy do gruntu ma trafić wszystko, czego jeszcze w nim nie ma: „Dziś” albo jeden z najbliższych dwunastu miesięcy. Od tego momentu zaczyna się oś czasu (12)."
+          "text": "Kiedy do gruntu ma trafić wszystko, czego jeszcze w nim nie ma: „Dziś” albo jeden z najbliższych dwunastu miesięcy. Od tego momentu zaczyna się oś czasu (12). To, czego nie da się wtedy posiać ani posadzić, trafi do gruntu w najbliższym możliwym miesiącu."
         },
         "auto": {
           "title": "Zaplanuj za mnie",
-          "text": "Wybierz, co chcesz uprawiać (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je."
+          "text": "Wybierz, co lubisz jeść, a Huerta najpierw znajdzie miejsce dla tych roślin. Możesz też wybrać rodzaj ogrodu (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je. Jeśli w tym czasie nic nie trafia do gruntu, Huerta zaplanuje najbliższy miesiąc, w którym coś można posiać lub posadzić."
         },
         "undo": {
           "title": "Cofnij",
@@ -224,7 +224,7 @@
         },
         "bed": {
           "title": "Stuknij grządkę",
-          "text": "Stuknij grządkę albo jej część, aby otworzyć ją po prawej. Wybrana grządka jest obrysowana, a jej etykieta mówi, co na niej rośnie. Możesz też przeciągnąć roślinę z listy pod rysunkiem na grządkę."
+          "text": "Stuknij grządkę albo jej część, aby otworzyć ją po prawej. Wybrana grządka jest obrysowana, a jej etykieta mówi, co na niej rośnie. Aby zapełnić grządkę, stuknij roślinę pod rysunkiem, a potem grządkę. Możesz ją też tam przeciągnąć."
         },
         "select": {
           "title": "Zaznacz",
@@ -240,7 +240,7 @@
         },
         "status": {
           "title": "Roślina i stan",
-          "text": "Co jest tu zaplanowane i czy może trafić do gruntu: teraz, w zaplanowanym miesiącu czy wcale. Czerwona etykieta oznacza, że w zaplanowanym terminie nie może trafić do gruntu."
+          "text": "Co jest tu zaplanowane i kiedy trafi do gruntu: teraz, w zaplanowanym miesiącu albo, jeśli wtedy się nie da, w najbliższym możliwym. Czerwona etykieta mówi, co ją wstrzymuje."
         },
         "facts": {
           "title": "Jak tu rośnie",
@@ -259,8 +259,8 @@
           "text": "Rośliny obok, które jej pomagają albo ją hamują, i na ile to pewne: reguła ogrodników, wspólna choroba czy wynik badań."
         },
         "swap": {
-          "title": "Zamień na",
-          "text": "Wstawia w to miejsce inną roślinę. Na początku listy są te, które mogą trafić do gruntu już teraz."
+          "title": "Zmień uprawę",
+          "text": "Otwiera listę wszystkich roślin, aby wstawić w to miejsce inną. Przy każdej widać, kiedy trafia do gruntu. „Edytuj grządkę” pozwala ją podzielić, połączyć, zmienić jej długość albo usunąć."
         }
       },
       "list": {

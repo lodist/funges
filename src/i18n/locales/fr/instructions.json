@@ -176,7 +176,7 @@
     "garden": {
       "title": "Mon potager",
       "intro": "Dans « Mon potager », vous dessinez votre potager, décidez de ce qui pousse où et suivez tout du semis à la récolte. Une fois installé, il vous dit chaque semaine quoi faire.",
-      "phone": "Sur un téléphone, les réglages tiennent sur une ligne au-dessus du dessin (touchez-la pour les ouvrir) et il y a trois onglets : Potager pour le dessin, Liste pour le plan culture par culture et À faire pour les travaux de la semaine.",
+      "phone": "Sur un téléphone, il y a trois onglets : Potager pour le dessin, Liste pour le plan culture par culture et À faire pour les travaux de la semaine. La planche que vous touchez s'ouvre dans un volet en bas, sous le dessin.",
       "place": {
         "title": "D'abord, votre lieu",
         "text": "Touchez « Choisissez votre lieu » en haut de « Mon potager » et cherchez votre commune ou utilisez votre position. Ou ouvrez la carte, touchez votre emplacement et choisissez « En faire mon potager ». Le lieu décide du reste : quand vient le gel, comment est le sol et quand chaque culture peut aller en terre."
@@ -188,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Potager et planches",
-          "text": "Largeur et longueur en mètres, rectangle ou en L, votre façon de cultiver (carrés surélevés, planches en pleine terre ou rangs en plein champ) et le sens des planches. Huerta dispose les planches et les allées entre elles."
+          "text": "Touchez « Taille, soleil et sol » pour ouvrir les réglages. Largeur et longueur en mètres, rectangle ou en L, votre façon de cultiver (carrés surélevés, planches en pleine terre ou rangs en plein champ) et le sens des planches. Huerta dispose les planches et les allées entre elles."
         },
         "around": {
           "title": "Autour du jardin",
@@ -200,11 +200,11 @@
         },
         "when": {
           "title": "Planifier pour",
-          "text": "Quand va en terre tout ce qui n'y est pas encore : Aujourd'hui ou l'un des douze prochains mois. La chronologie (12) commence là."
+          "text": "Quand va en terre tout ce qui n'y est pas encore : Aujourd'hui ou l'un des douze prochains mois. La chronologie (12) commence là. Ce qui ne peut pas y aller à ce moment y va le premier mois possible."
         },
         "auto": {
           "title": "Planifiez pour moi",
-          "text": "Choisissez quoi cultiver (un potager mixte, des légumes seulement, des légumes avec des fleurs au bout de chaque planche, les fruits d'abord ou des aromatiques et des fleurs) et Huerta remplit les planches avec les cultures qui peuvent aller en terre à ce moment chez vous. Chaque planche reçoit une famille. Oignons et ail restent loin des pois et des haricots, les cultures hautes vont au bout nord et chaque culture va là où elle a le soleil qu'il lui faut. Aucune famille ne retourne dans sa planche de l'an dernier. Ce qui est planté reste. Si des planches sont sélectionnées, seules celles-ci sont planifiées."
+          "text": "Choisissez ce que vous aimez manger et Huerta donne une place à ces cultures en premier. Ou choisissez un type de potager (un potager mixte, des légumes seulement, des légumes avec des fleurs au bout de chaque planche, les fruits d'abord ou des aromatiques et des fleurs) et Huerta remplit les planches avec les cultures qui peuvent aller en terre à ce moment chez vous. Chaque planche reçoit une famille. Oignons et ail restent loin des pois et des haricots, les cultures hautes vont au bout nord et chaque culture va là où elle a le soleil qu'il lui faut. Aucune famille ne retourne dans sa planche de l'an dernier. Ce qui est planté reste. Si des planches sont sélectionnées, seules celles-ci sont planifiées. Si rien ne se met en terre à ce moment, il planifie pour le premier mois où quelque chose le peut."
         },
         "undo": {
           "title": "Annuler",
@@ -224,7 +224,7 @@
         },
         "bed": {
           "title": "Touchez une planche",
-          "text": "Touchez une planche ou une partie pour l'ouvrir à droite. Celle que vous avez touchée est entourée et son étiquette dit ce qui y pousse. Vous pouvez aussi faire glisser une culture depuis les cultures sous le dessin jusqu'à une planche."
+          "text": "Touchez une planche ou une partie pour l'ouvrir à droite. Celle que vous avez touchée est entourée et son étiquette dit ce qui y pousse. Pour remplir une planche, touchez une culture sous le dessin, puis la planche. Vous pouvez aussi la faire glisser."
         },
         "select": {
           "title": "Sélectionner",
@@ -240,7 +240,7 @@
         },
         "status": {
           "title": "Culture et état",
-          "text": "Ce qui est prévu ici et s'il peut aller en terre : maintenant, au mois prévu ou pas du tout. Une étiquette rouge veut dire qu'il ne peut pas aller en terre au moment prévu."
+          "text": "Ce qui est prévu ici et quand il va en terre : maintenant, au mois prévu ou, si ce n'est pas possible alors, le premier mois où il le peut. Une étiquette rouge dit ce qui le retient."
         },
         "facts": {
           "title": "Comment elle pousse ici",
@@ -259,8 +259,8 @@
           "text": "Les cultures d'à côté qui l'aident ou la freinent et à quel point c'est sûr : une règle de jardinier, une maladie commune ou un résultat d'essais."
         },
         "swap": {
-          "title": "Remplacer par",
-          "text": "Met une autre culture à cet endroit. Celles qui peuvent aller en terre maintenant viennent en premier."
+          "title": "Changer de culture",
+          "text": "Ouvre toutes les cultures pour en mettre une autre à cet endroit. Chacune dit quand elle va en terre. « Modifier la planche » la coupe, la joint, change sa longueur ou la supprime."
         }
       },
       "list": {

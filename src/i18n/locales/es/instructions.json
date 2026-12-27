@@ -176,7 +176,7 @@
     "garden": {
       "title": "Mi huerto",
       "intro": "En «Mi huerto» dibujas tu huerto, decides qué va en cada sitio y lo sigues de la siembra a la cosecha. Lo preparas una vez y cada semana te dice qué hacer.",
-      "phone": "En el móvil los ajustes se recogen en una línea encima del dibujo (tócala para abrirlos) y hay tres pestañas: Huerto para el dibujo, Lista para el plan por cultivos y Tareas para los trabajos de la semana.",
+      "phone": "En el móvil hay tres pestañas: Huerto para el dibujo, Lista para el plan por cultivos y Tareas para los trabajos de la semana. El bancal que tocas se abre en un panel abajo, bajo el dibujo.",
       "place": {
         "title": "Primero, tu lugar",
         "text": "Toca «Elige tu lugar» arriba en «Mi huerto» y busca tu pueblo o usa tu ubicación. También puedes abrir el mapa, tocar tu sitio y elegir «Usar como mi huerto». El lugar decide el resto: cuándo hiela, cómo es el suelo y cuándo puede ir cada cultivo."
@@ -188,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Huerto y bancales",
-          "text": "Ancho y largo en metros, rectángulo o en L, cómo cultivas (bancales elevados, bancales en el suelo o surcos en campo abierto) y hacia dónde van los bancales. Huerta reparte los bancales y los pasillos entre ellos."
+          "text": "Toca «Tamaño, sol y suelo» para abrir los ajustes. Ancho y largo en metros, rectángulo o en L, cómo cultivas (bancales elevados, bancales en el suelo o surcos en campo abierto) y hacia dónde van los bancales. Huerta reparte los bancales y los pasillos entre ellos."
         },
         "around": {
           "title": "Alrededor del huerto",
@@ -200,11 +200,11 @@
         },
         "when": {
           "title": "Planificar para",
-          "text": "Cuándo va a la tierra todo lo que aún no está: Hoy o uno de los próximos doce meses. La línea de tiempo (12) empieza ahí."
+          "text": "Cuándo va a la tierra todo lo que aún no está: Hoy o uno de los próximos doce meses. La línea de tiempo (12) empieza ahí. Lo que no puede ir entonces va el siguiente mes en que pueda."
         },
         "auto": {
           "title": "Planifícalo por mí",
-          "text": "Elige qué cultivar (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos."
+          "text": "Elige lo que te gusta comer y Huerta da sitio primero a esos cultivos. O elige un tipo de huerto (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos. Si en ese momento no se siembra nada, planifica para el siguiente mes en que sí."
         },
         "undo": {
           "title": "Deshacer",
@@ -224,7 +224,7 @@
         },
         "bed": {
           "title": "Toca un bancal",
-          "text": "Toca un bancal o una parte para abrirlo a la derecha. El que has tocado queda marcado y su etiqueta dice qué crece ahí. También puedes arrastrar un cultivo desde los cultivos bajo el dibujo hasta un bancal."
+          "text": "Toca un bancal o una parte para abrirlo a la derecha. El que has tocado queda marcado y su etiqueta dice qué crece ahí. Para llenar un bancal, toca un cultivo bajo el dibujo y luego el bancal. También puedes arrastrarlo hasta él."
         },
         "select": {
           "title": "Seleccionar",
@@ -240,7 +240,7 @@
         },
         "status": {
           "title": "Cultivo y estado",
-          "text": "Lo planificado aquí y si puede ir a la tierra: ahora, en el mes que planificaste o no. Una etiqueta roja significa que no puede ir en la fecha planificada."
+          "text": "Lo planificado aquí y cuándo va a la tierra: ahora, en el mes que planificaste o, si entonces no puede, el siguiente mes en que pueda. Una etiqueta roja dice qué lo frena."
         },
         "facts": {
           "title": "Cómo crece aquí",
@@ -259,8 +259,8 @@
           "text": "Los cultivos de al lado que lo ayudan o lo frenan y lo seguro que es: una regla de hortelanos, una enfermedad compartida o probado en ensayos."
         },
         "swap": {
-          "title": "Cambiar por",
-          "text": "Pone otro cultivo en este sitio. Los que pueden ir ahora salen primero."
+          "title": "Cambiar cultivo",
+          "text": "Abre todos los cultivos para poner otro en este sitio. Cada uno dice cuándo va a la tierra. «Editar bancal» lo divide, lo une, cambia su largo o lo elimina."
         }
       },
       "list": {
