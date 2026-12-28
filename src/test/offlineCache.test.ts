@@ -100,6 +100,18 @@ describe('offline package definitions', () => {
     expect(containsCoordinate(definition, 11, 46.8)).toBe(false);
   });
 
+  it("offers Russia's map inside its border, not across its whole box", () => {
+    const russia: OfflinePackageDefinition = {
+      ...definition,
+      continent: 'ru',
+      bounds: [19, 41, 180, 82],
+    };
+    expect(containsCoordinate(russia, 37.6, 55.75)).toBe(true); // Moscow
+    expect(containsCoordinate(russia, 20.5, 54.7)).toBe(true); // Kaliningrad
+    expect(containsCoordinate(russia, 24.9, 60.2)).toBe(false); // Helsinki
+    expect(containsCoordinate(russia, 71.4, 51.1)).toBe(false); // Astana
+  });
+
   it('keeps a package in view while any part of it is on screen', () => {
     // The centre sits north of Switzerland but the package still covers the
     // bottom of the viewport - this is the case that used to show the notice.

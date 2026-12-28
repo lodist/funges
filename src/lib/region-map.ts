@@ -86,6 +86,33 @@ export const joinBoxes = (boxes: Box[]): Box => [
   Math.max(...boxes.map(b => b[3])),
 ];
 
+/** A name on the map: its middle and size in pixels, the higher `rank` first. */
+export interface MapLabel {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rank: number;
+}
+
+/** The names that would stand on a higher ranked one: Russia has nine regions west of
+ *  the Urals and as many across Siberia, so not all have room until the map is closer. */
+export function crowdedLabels(labels: MapLabel[]): Set<string> {
+  const shown: MapLabel[] = [];
+  const crowded = new Set<string>();
+  for (const label of [...labels].sort((a, b) => b.rank - a.rank)) {
+    const clash = shown.some(
+      other =>
+        Math.abs(other.x - label.x) < (other.width + label.width) / 2 &&
+        Math.abs(other.y - label.y) < (other.height + label.height) / 2
+    );
+    if (clash) crowded.add(label.id);
+    else shown.push(label);
+  }
+  return crowded;
+}
+
 /** What the map shows: the sheet point in the middle and pixels per unit. */
 export interface View {
   x: number;

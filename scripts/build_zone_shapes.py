@@ -114,9 +114,6 @@ CUTS = {
     # Cook Strait runs diagonally: Wellington is east of 174.5, the Sounds west of it.
     "north_island": [(174.5, -42, 179.5, -33), (172, -40.4, 179.5, -33)],
     "south_island": [(165, -48, 174.5, -40.4), (173, -48, 175, -41.7)],
-    # South of the tundra: Taymyr and Yakutia's Arctic coast would outweigh where people live.
-    "east_siberia": (80, 49, 125, 66),
-    "yakutia": (100, 50, 165, 66),
 }
 # Names set by hand, where a zone's middle is too near its neighbour's name: (lon, lat).
 LABELS_AT = {"british_isles": (-3.3, 55.3), "north_sea_coast": (5.4, 51.3), "italy": (12.7, 42.6)}

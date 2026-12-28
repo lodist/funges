@@ -113,7 +113,8 @@ export function seasonSentences(
         last: span(windows[windows.length - 1]),
       })
     );
-  return lines;
+  // A short month brings its own full stop ("июль–сент."): not a second one.
+  return lines.map(line => line.replace(/\.\.$/, '.'));
 }
 
 /** How many local finds a curve rests on, in words. */

@@ -14,6 +14,7 @@ on_r2.json). The deploy renders the site's maps from it (scripts/build_season_at
 
     python backend/tools/build_season_atlas.py                 # grids from R2
     python backend/tools/build_season_atlas.py --grids DIR     # local copies of the npz files
+    python backend/tools/build_season_atlas.py --only RU       # this grid's places; the others as shipped
 """
 import argparse
 import hashlib
@@ -172,15 +173,28 @@ def load_counts(cache, grids):
                    for sp in g["species"]} for code, g in grids.items()}
 
 
+def with_only(shipped, part):
+    """The shipped atlas with the grids of `part` put in place of its own, the others as they are."""
+    codes = set(part["grids"])
+    return {**shipped, "grids": {**shipped["grids"], **part["grids"]},
+            "regions": [r for r in shipped["regions"] if r["continent"] not in codes] + part["regions"],
+            "continents": {**shipped["continents"], **part["continents"]}}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--grids", type=Path, help="local copies of the local_season_*.npz files")
     ap.add_argument("--cache", type=Path, default=APP / "season_local_cache", help="build_local_season's cache")
     ap.add_argument("--ne-cache", type=Path, default=APP / "data_tools" / "natural_earth")
+    ap.add_argument("--only", nargs="+", metavar="CODE", help="build these grids' places, keep the others as shipped")
     args = ap.parse_args()
     grids = load_grids(args.grids)
-    atlas = build(grids, load_counts(args.cache, grids), load_regions(args.ne_cache))
     path = GENERATED / "season_atlas.json"
+    if args.only:
+        grids = {code: grids[code] for code in args.only}
+    atlas = build(grids, load_counts(args.cache, grids), load_regions(args.ne_cache))
+    if args.only:
+        atlas = with_only(json.loads(r2.generated(path).read_text(encoding="utf-8")), atlas)
     path.write_text(json.dumps(atlas, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     for code in grids:
         places = [r for r in atlas["regions"] if r["continent"] == code and r["place"]]

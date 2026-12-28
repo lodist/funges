@@ -11,12 +11,14 @@ import {
 import type { ForagingRow } from '@/lib/data';
 import { prefersReducedMotion } from '@/lib/motion';
 import {
+  type MapLabel,
   type Position,
   type Reading,
   type Sheet,
   type View,
   blendViews,
   boxOf,
+  crowdedLabels,
   fitBox,
   joinBoxes,
   onSheet,
@@ -36,6 +38,9 @@ const STREAKS_PER_MM = 0.9;
 const MAX_STREAKS = 260;
 /** At or below this mean temperature the day's precipitation falls as snow. */
 const SNOW_C = 0.5;
+
+/** The empty pixels round a name (.label's padding), which may overlap. */
+const LABEL_PADDING = [16, 8];
 
 /** A fixed spread of numbers 0-1: the drops keep their places between frames. */
 const scatter = (i: number, salt: number) => {
@@ -85,6 +90,7 @@ export function RegionMap({
   const group = useRef<SVGGElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef(new Map<string, HTMLButtonElement>());
+  const labelSizes = useRef(new Map<string, [number, number]>());
   const view = useRef<View | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
 
@@ -132,6 +138,7 @@ export function RegionMap({
         'transform',
         `translate(${x} ${y}) scale(${next.scale})`
       );
+      const placed: MapLabel[] = [];
       for (const shape of shapes) {
         const el = labels.current.get(shape.id);
         if (!el) continue;
@@ -141,10 +148,36 @@ export function RegionMap({
         // A name off the map can't be tabbed to.
         const off = left < 0 || left > width || top < 0 || top > height;
         el.style.visibility = off ? 'hidden' : '';
+        const [w, h] = labelSizes.current.get(shape.id) ?? [0, 0];
+        const [x0, y0, x1, y1] = shape.box;
+        // The region pressed keeps its name, then the largest do.
+        const rank = shape.id === selected ? Infinity : (x1 - x0) * (y1 - y0);
+        if (!off)
+          placed.push({
+            id: shape.id,
+            x: left,
+            y: top,
+            width: w,
+            height: h,
+            rank,
+          });
       }
+      const crowded = crowdedLabels(placed);
+      for (const [id, el] of labels.current)
+        el.toggleAttribute('data-crowded', crowded.has(id));
     },
-    [originX, originY, width, height, shapes]
+    [originX, originY, width, height, shapes, selected]
   );
+
+  // The names' sizes, read once per change and not on every frame of a glide.
+  useLayoutEffect(() => {
+    for (const [id, el] of labels.current)
+      labelSizes.current.set(id, [
+        el.offsetWidth - LABEL_PADDING[0],
+        el.offsetHeight - LABEL_PADDING[1],
+      ]);
+    if (view.current) apply(view.current);
+  }, [apply, rows, reading, valueLabel, zoneLabel]);
 
   // Glide to the region chosen, or back out to them all.
   const target = useMemo(() => {

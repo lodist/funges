@@ -5,6 +5,7 @@ import {
   SHEETS,
   blendViews,
   boxOf,
+  crowdedLabels,
   fitBox,
   joinBoxes,
   onSheet,
@@ -95,5 +96,25 @@ describe('the outline of a reading', () => {
     expect(readingColour('temperature', -5)).toMatch(/ 245\)$/);
     expect(readingColour('temperature', 25)).toMatch(/ 55\)$/);
     expect(readingStrength('temperature', 10)).toBe(0);
+  });
+});
+
+describe('names on the map', () => {
+  const label = (id: string, x: number, rank: number) => ({
+    id,
+    x,
+    y: 0,
+    width: 40,
+    height: 20,
+    rank,
+  });
+
+  it('give way to a larger region where they would cover each other', () => {
+    const names = [label('small', 10, 1), label('large', 0, 5)];
+    expect([...crowdedLabels(names)]).toEqual(['small']);
+  });
+
+  it('all stand where there is room', () => {
+    expect(crowdedLabels([label('a', 0, 1), label('b', 40, 2)]).size).toBe(0);
   });
 });

@@ -41,6 +41,7 @@ import {
   readingColour,
 } from '@/lib/region-map';
 import { speciesPage } from '@/lib/seo-pages';
+import { unitIn } from '@/lib/units';
 import { cn, getSpeciesImage } from '@/lib/utils';
 import { ZONE_SHAPES } from '@/lib/zone-shapes';
 import { Route as DataRoute } from '@/routes/data';
@@ -203,8 +204,9 @@ function Report({ dataset }: { dataset: ForagingDataset }) {
   }, [language, days]);
   const figure = (value: number, digits = 0) =>
     value.toLocaleString(language, { maximumFractionDigits: digits });
+  const unit = unitIn(UNITS[reading], language);
   const readingWords = (value: number) =>
-    `${figure(value, reading === 'rain' && value < 10 ? 1 : 0)}${UNITS[reading]}`;
+    `${figure(value, reading === 'rain' && value < 10 ? 1 : 0)}${unit}`;
 
   const pickRegion = (id: RegionId) => {
     setRegion(id);
@@ -297,7 +299,7 @@ function Report({ dataset }: { dataset: ForagingDataset }) {
             ))}
           </div>
           <p className={own.key}>
-            <span>{`${figure(stops[0])}${UNITS[reading]}`}</span>
+            <span>{`${figure(stops[0])}${unit}`}</span>
             <span
               aria-hidden='true'
               style={{
@@ -311,7 +313,7 @@ function Report({ dataset }: { dataset: ForagingDataset }) {
                 ).join(', ')})`,
               }}
             />
-            <span>{`${figure(stops[stops.length - 1])}${UNITS[reading]}`}</span>
+            <span>{`${figure(stops[stops.length - 1])}${unit}`}</span>
           </p>
         </div>
 
@@ -335,7 +337,7 @@ function Report({ dataset }: { dataset: ForagingDataset }) {
                 {day > today
                   ? t('now.forecast')
                   : row?.precip_mm != null && row.temp_avg != null
-                    ? `${figure(row.precip_mm, 1)} mm, ${figure(row.temp_avg)}°`
+                    ? `${figure(row.precip_mm, 1)}${unitIn(' mm', language)}, ${figure(row.temp_avg)}°`
                     : ''}
               </span>
             </p>

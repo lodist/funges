@@ -1,6 +1,7 @@
 import { memo, useMemo, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ForagingRow } from '@/lib/data';
+import { unitIn } from '@/lib/units';
 import { cn } from '@/lib/utils';
 import styles from './WeatherLanes.module.scss';
 
@@ -181,7 +182,7 @@ export function WeatherLanes({
               <span>{t(`now.lanes.${lane.name}`)}</span>
               <strong>
                 {number(value, lane.digits)}
-                {value == null ? '' : lane.unit}
+                {value == null ? '' : unitIn(lane.unit, i18n.language)}
               </strong>
             </p>
             <div
@@ -304,7 +305,9 @@ const DayTable = memo(function DayTable({
                 {LANES.map(lane => (
                   <td key={lane.key}>
                     {number(r[lane.key], lane.digits)}
-                    {r[lane.key] == null ? '' : lane.unit}
+                    {r[lane.key] == null
+                      ? ''
+                      : unitIn(lane.unit, i18n.language)}
                   </td>
                 ))}
               </tr>

@@ -82,6 +82,11 @@
   &.away {
     opacity: 0.55;
   }
+  // No room beside a larger region's name; the tab key still brings it up.
+  &[data-crowded]:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 // A phone's map has room for the figures: a region's name shows once it is
 // pressed, and stays for screen readers.

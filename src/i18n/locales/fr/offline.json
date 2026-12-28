@@ -15,6 +15,10 @@
     "anz": {
       "name": "Australie et Nouvelle-Zélande",
       "description": "Fond de carte détaillé et prévisions de cueillette disponibles hors ligne pour l’Australie et la Nouvelle-Zélande."
+    },
+    "ru": {
+      "name": "Russie",
+      "description": "Fond de carte détaillé et prévisions de cueillette disponibles hors ligne pour la Russie."
     }
   },
   "storage": {

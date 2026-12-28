@@ -109,7 +109,7 @@ FULL_DAY = 20     # hours a day's mean needs (the forecast's last day is cut sho
 # %: an hour this humid counts toward blight weather (Hutton criteria, AHDB 2017: 90). NBM runs humid against
 # US airports (1.7 times their humid hours, 17 Oct - 1 Nov 2026); at 92 % it keeps every blight day they had
 # and drops 40 % of the false ones. ICON-EU + ECMWF match European airports at 90 %.
-RH_WET = {"SE": 90, "NE": 90, "USE": 92, "USW": 92, "ANZ": 90}    # ANZ: ECMWF, as Europe's beyond ICON-EU
+RH_WET = {"SE": 90, "NE": 90, "USE": 92, "USW": 92, "ANZ": 90, "RU": 90}    # ANZ and RU: as Europe's
 WET_HOURS = 6     # such hours a blight day needs
 BLIGHT_MIN = 10   # C: the day's minimum a blight day needs
 BLIGHT_DAYS = 8   # the advice's blight bits: the day before its day through the sixth after

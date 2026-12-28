@@ -15,6 +15,10 @@
     "anz": {
       "name": "Australia and New Zealand",
       "description": "Detailed offline basemap and foraging forecasts for Australia and New Zealand."
+    },
+    "ru": {
+      "name": "Russia",
+      "description": "Detailed offline basemap and foraging forecasts for Russia."
     }
   },
   "storage": {
