@@ -176,7 +176,7 @@
     "garden": {
       "title": "Minha horta",
       "intro": "Em \"Minha horta\" você desenha sua horta, decide o que vai onde e acompanha tudo da semeadura à colheita. Você monta uma vez e toda semana ela diz o que fazer.",
-      "phone": "No celular os ajustes ficam numa linha acima do desenho (toque nela para abri-los) e há três abas: Horta para o desenho, Lista para o plano cultura por cultura e Tarefas para os trabalhos da semana.",
+      "phone": "No celular há três abas: Horta para o desenho, Lista para o plano cultura por cultura e Tarefas para os trabalhos da semana. O canteiro em que você toca abre em um painel embaixo, sob o desenho.",
       "place": {
         "title": "Primeiro, seu lugar",
         "text": "Toque em \"Escolha seu lugar\" no alto de \"Minha horta\" e busque sua cidade ou use sua localização. Ou abra o mapa, toque no seu ponto e escolha \"Usar como minha horta\". O lugar decide o resto: quando vem a geada, como é o solo e quando cada cultura pode ir para a terra."
@@ -188,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Horta e canteiros",
-          "text": "Largura e comprimento em metros, retângulo ou em L, como você cultiva (canteiros elevados, canteiros no chão ou fileiras em campo aberto) e em que sentido correm os canteiros. O Huerta distribui os canteiros e os caminhos entre eles."
+          "text": "Toque em “Tamanho, sol e solo” para abrir os ajustes. Largura e comprimento em metros, retângulo ou em L, como você cultiva (canteiros elevados, canteiros no chão ou fileiras em campo aberto) e em que sentido correm os canteiros. O Huerta distribui os canteiros e os caminhos entre eles."
         },
         "around": {
           "title": "Em volta da horta",
@@ -198,13 +198,9 @@
           "title": "Solo",
           "text": "Preenchido com mapas de solos da sua região: arenoso, franco ou argiloso e o quanto é ácido. Mude se você sabe que o seu é diferente. Solo arenoso esquenta mais cedo na primavera e pede água com mais frequência. Solo argiloso esquenta mais tarde e segura a água por mais tempo."
         },
-        "when": {
-          "title": "Planejar para",
-          "text": "Quando vai para a terra tudo o que ainda não está nela: Hoje ou um dos próximos doze meses. A linha do tempo (12) começa ali."
-        },
         "auto": {
           "title": "Planejar por mim",
-          "text": "Escolha o que cultivar (uma horta mista, só hortaliças, hortaliças com flores no fim de cada canteiro, fruta primeiro ou ervas e flores) e o Huerta preenche os canteiros com culturas que podem ir para a terra nessa época na sua região. Cada canteiro recebe uma família. Cebola e alho ficam longe de ervilha e feijão, as culturas altas vão para o lado norte e cada cultura vai para onde tem o sol de que precisa. Nenhuma família volta ao canteiro do ano passado. O que está plantado fica. Com canteiros selecionados, só esses são planejados."
+          "text": "Escolha para quando planejar: agora ou um dos próximos doze meses. Escolha o que gosta de comer e o Huerta dá lugar primeiro a essas culturas. Suas escolhas ficam guardadas para o próximo plano até você tocar em “Limpar” ao lado. Ou escolha um tipo de horta (uma horta mista, só hortaliças, hortaliças com flores no fim de cada canteiro, fruta primeiro ou ervas e flores) e o Huerta preenche os canteiros com culturas que podem ir para a terra nessa época na sua região. Cada canteiro recebe uma família. Cebola e alho ficam longe de ervilha e feijão, as culturas altas vão para o lado norte e cada cultura vai para onde tem o sol de que precisa. Nenhuma família volta ao canteiro do ano passado. O que está plantado fica. Com canteiros selecionados, só esses são planejados. Se nada vai para a terra nessa época, ele planeja para o próximo mês em que algo vai. Ele também planeja o que vem depois de cada colheita, cerca de um ano à frente."
         },
         "undo": {
           "title": "Desfazer",
@@ -224,7 +220,7 @@
         },
         "bed": {
           "title": "Toque em um canteiro",
-          "text": "Toque em um canteiro ou parte dele para abri-lo à direita. O que você tocou fica contornado e a etiqueta diz o que cresce ali. Você também pode arrastar uma cultura das culturas embaixo do desenho para um canteiro."
+          "text": "Toque em um canteiro ou parte dele para abri-lo à direita. O que você tocou fica contornado e a etiqueta diz o que cresce ali. Para encher um canteiro, toque em uma cultura embaixo do desenho e depois no canteiro. Você também pode arrastá-la até ele."
         },
         "select": {
           "title": "Selecionar",
@@ -232,7 +228,7 @@
         },
         "timeline": {
           "title": "Linha do tempo",
-          "text": "Deslize para ver sua horta nas próximas semanas: o que cresce, o que está pronto e o que o frio vai matar. Plantas claras estão planejadas, mas ainda não estão na terra."
+          "text": "Deslize para ver sua horta nas próximas semanas: o que cresce, o que está pronto, o que vem depois de cada colheita e o que o frio vai matar. Plantas claras estão planejadas, mas ainda não estão na terra."
         },
         "sun": {
           "title": "Este ponto",
@@ -240,11 +236,15 @@
         },
         "status": {
           "title": "Cultura e situação",
-          "text": "O que está planejado aqui e se pode ir para a terra: agora, no mês planejado ou não. Uma etiqueta vermelha quer dizer que não pode ir na data planejada."
+          "text": "O que está planejado aqui e quando vai para a terra: agora, no mês planejado ou, se então não puder, no próximo mês em que puder. Uma etiqueta vermelha diz o que o impede."
         },
         "facts": {
           "title": "Como cresce aqui",
-          "text": "Quantas plantas cabem, a que distância, quando ficam prontas e que família deve vir no ano seguinte."
+          "text": "Quantas plantas cabem, a que distância e quando ficam prontas."
+        },
+        "then": {
+          "title": "Depois",
+          "text": "O que vai para este lugar quando a cultura termina, e por volta de quando. O Huerta planeja cerca de um ano à frente, cada cultura de uma família diferente das anteriores, e as datas mudam junto quando uma cultura vai para a terra mais tarde ou cresce mais rápido. Toque em uma para escolher outra ou deixar o lugar vazio. O Huerta continua a partir da sua escolha. Onde nada vem depois, os dados da cultura dizem que família deve vir no ano que vem."
         },
         "ifNow": {
           "title": "Se for plantado hoje",
@@ -259,8 +259,8 @@
           "text": "As culturas ao lado que ajudam ou atrapalham e o quanto isso é certo: uma regra de horticultor, uma doença em comum ou testado em ensaios."
         },
         "swap": {
-          "title": "Trocar por",
-          "text": "Põe outra cultura neste lugar. As que podem ir para a terra agora vêm primeiro."
+          "title": "Trocar cultura",
+          "text": "Abre todas as culturas para pôr outra neste lugar. Cada uma diz quando vai para a terra. “Editar canteiro” divide, junta, muda o comprimento ou apaga."
         }
       },
       "list": {
@@ -275,7 +275,7 @@
         },
         "finish": {
           "title": "Quando uma cultura acaba",
-          "text": "Quando você colher o último ou a cultura se perder, diga isso no canteiro dela: colhida, ou perdida e por quê. Ela vai para \"Esta temporada\". No ano seguinte o Huerta mantém cada família fora dos canteiros onde acabou de estar."
+          "text": "Quando você colher o último ou a cultura se perder, diga isso no canteiro dela: colhida, ou perdida e por quê. Ela vai para \"Esta temporada\". A cultura prevista para depois ocupa o lugar. No ano seguinte o Huerta mantém cada família fora dos canteiros onde acabou de estar."
         }
       }
     },

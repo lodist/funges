@@ -5,29 +5,45 @@ import { CategoryChips } from '@/components/CategoryChips';
 import { CROP_DRAG, GardenModel, type Stage } from '@/components/GardenModel';
 import { GardenGuide } from '@/components/GardenGuide';
 import { GardenPicker } from '@/components/GardenPicker';
+import { CropDialog, LikesDialog, type When } from '@/components/CropDialog';
+import { PlanDialog } from '@/components/PlanDialog';
 import { CropList } from '@/components/CropList';
+import { FollowOn } from '@/components/FollowOn';
 import { arrange } from '@/lib/crop-plan';
+import {
+  follow,
+  followed,
+  goesIn as goesInAfter,
+  nextOf,
+  rounds,
+  takeOver,
+  type Course,
+  type Round,
+} from '@/lib/follow-on';
 import { GardenThisWeek } from '@/components/GardenThisWeek';
 import { PlacePicker } from '@/components/PlacePicker';
 import { ScopeHeader } from '@/components/ScopeHeader';
 import SEO from '@/components/SEO';
 import { Badge } from '@/components/ui/badge';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet';
 import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
@@ -75,6 +91,7 @@ import {
   finish,
   fit,
   fitSun,
+  goesInOn,
   inMonth,
   joinSections,
   splitSections,
@@ -94,10 +111,12 @@ import {
   restoreBed,
   savePlan,
   shortOfSun,
+  soonest,
   split,
   summary,
   tap,
   UNIT,
+  wishes,
   WONT_GROW,
   type Axis,
   type Garden,
@@ -105,7 +124,6 @@ import {
   type Ground,
   type LostTo,
   type Plan,
-  type PlanStyle,
   type Section,
   type Side,
   type SunAt,
@@ -120,6 +138,7 @@ import {
 } from '@/lib/sun';
 import {
   growAt,
+  lostOn,
   growth,
   growIn,
   coverUntil,
@@ -140,7 +159,7 @@ import { localizedPath, pathLanguage } from '@/lib/seo-pages';
 import { shownPlace } from '@/lib/place-names';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { nextMonth, useHuertaYear } from '@/hooks/use-huerta-year';
+import { nextMonth, useHuertaYearLoad } from '@/hooks/use-huerta-year';
 
 const START: Garden = { width: 6, length: 4.5, shape: 'rect' };
 const CROP = Object.fromEntries(CROPS.map(crop => [crop.id, crop]));
@@ -157,13 +176,6 @@ const goesIn = (crops: (string | null | undefined)[]) => {
       ? 'planner.sownToday'
       : 'planner.plantedToday';
 };
-const STYLES: PlanStyle[] = [
-  'mixed',
-  'veg',
-  'vegFlowers',
-  'fruit',
-  'herbsFlowers',
-];
 const GROUNDS: Ground[] = ['raised', 'ground', 'rows'];
 const LOST_TO: LostTo[] = ['cold', 'pests', 'sprout', 'dry', 'other'];
 /** The timeline's reach: a year ahead, a week a step. */
@@ -173,17 +185,28 @@ const addDays = (day: string, n: number) => {
   d.setDate(d.getDate() + n);
   return d.toLocaleDateString('sv');
 };
-/** How many months ahead the plan's crops not yet in go in: the month of
- *  its latest planned day, or 0 (today). */
+/** How many months ahead the plan is for, 0 today. One kept from before it
+ *  said so: the month of its latest planned day. */
 function plannedFor(plan: Plan | null) {
-  const last = (plan?.sections ?? []).reduce(
-    (d, x) => (x.crop && !x.planted && x.sow && x.sow > d ? x.sow : d),
-    today()
-  );
-  const [y, m] = last.split('-').map(Number);
+  const day =
+    plan?.from ??
+    (plan?.sections ?? []).reduce(
+      (d, x) => (x.crop && !x.planted && x.sow && x.sow > d ? x.sow : d),
+      today()
+    );
+  const [y, m] = day.split('-').map(Number);
   const [y0, m0] = today().split('-').map(Number);
-  return Math.min(12, (y - y0) * 12 + m - m0);
+  return Math.max(0, Math.min(12, (y - y0) * 12 + m - m0));
 }
+/** The day `k` months ahead: today, or that month's 1st. */
+const dayAt = (k: number) => (k ? monthAhead(today(), k) : today());
+/** A first plan holds this many different crops, else it is for the next
+ *  month that has them. */
+const FIRST_CROPS = 3;
+/** The crops that follow named in a line of the list, at most. */
+const THEN_NAMED = 4;
+/** A liked crop that goes in within this many months keeps a place. */
+const LIKED_AHEAD = 3;
 /** A stage on the timeline as the drawing's plants show it. */
 const drawnAs = (g: GrowthStage): Stage =>
   g === 'seedling' || g === 'young' || g === 'fading' ? g : 'grown';
@@ -227,7 +250,10 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const [placeAdvice, setAdvice] = useState<PlaceAdvice>(SAMPLE_ADVICE);
   const [sample, setSample] = useState(true);
   const [needs, setNeeds] = useState<Record<string, CropNeeds>>({});
-  const [plan, setPlan] = useState<Plan | null>(() => loadPlan());
+  // They are here, or won't come: a first plan's dates need them.
+  const [needed, setNeeded] = useState(!huertaApiConfigured);
+  // The plan as it is kept; `plan`, below, has what follows each crop too.
+  const [kept, setPlan] = useState<Plan | null>(() => loadPlan());
   // The sections just planted, while their plants come up.
   const [fresh, setFresh] = useState<number[]>([]);
   // The sections selected: a tap picks one alone (again: none), the Select
@@ -235,10 +261,23 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const [sel, setSel] = useState<number[]>([]);
   // A deleted bed's patch of earth, when one is picked instead of a section.
   const [patch, setPatch] = useState<number | null>(null);
+  // A crop tapped with no bed selected: the next bed tapped takes it.
+  const [carried, setCarried] = useState<string | null>(null);
+  // Choosing a crop for the sections selected, or the crops liked.
+  const [choosing, setChoosing] = useState<'crop' | 'plan' | 'likes' | null>(
+    null
+  );
+  // Choosing what follows in the section selected: the which-th after it.
+  const [following, setFollowing] = useState<number | null>(null);
+  // The months ahead "Plan it for me" is asked to plan for.
+  const [ahead, setAhead] = useState(0);
+  // The drawing's Select tool is on: a phone's sheet waits until it is done.
+  const [area, setArea] = useState(false);
   const isMobile = useIsMobile();
   // Choosing the garden's place, open under the header.
   const [picking, setPicking] = useState(false);
-  // The garden's setup on a phone: folded until opened.
+  // The garden's size, sun and soil: folded until opened, so the garden
+  // comes first.
   const [setupOpen, setSetupOpen] = useState(false);
   // Earlier plans, for Undo; kept while the page is open.
   const [past, setPast] = useState<Plan[]>([]);
@@ -246,7 +285,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const modelRef = useRef<HTMLDivElement>(null);
   // When the crops not yet in go in: today (0), or the 1st of a month ahead
   // (1-12). It opens on the month the plan was left planned for.
-  const [forMonths, setForMonths] = useState(() => plannedFor(plan));
+  const forMonths = plannedFor(kept);
   // The timeline: how many weeks ahead the drawing shows (0: today).
   const [weeks, setWeeks] = useState(0);
   const later = useDeferredValue(weeks);
@@ -254,20 +293,54 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   // this week's jobs, not one long scroll; the garden first, a field (an
   // open plot in rows, planned by crop) its list.
   const [tab, setTab] = useState<'garden' | 'list' | 'week'>(() =>
-    plan?.garden.ground === 'rows' ? 'list' : 'garden'
+    kept?.garden.ground === 'rows' ? 'list' : 'garden'
   );
-  const year = useHuertaYear();
+  const { year, state: yearState } = useHuertaYearLoad();
   // This week's statuses for the garden's own soil (lib/soil).
-  const soil = gardenSoil(plan?.garden, year?.soil);
+  const soil = gardenSoil(kept?.garden, year?.soil);
   const advice = forSoil(placeAdvice, needs, soil.texture, today());
   // How crops grow here: the calendar's model, fed by the warmth they have
   // had, with the garden's soil (lib/garden-week growIn).
   const grow = useMemo(
-    () => growIn(year, soil.texture, placeAdvice.warm, plan?.garden),
-    [year, soil.texture, placeAdvice.warm, plan?.garden]
+    () => growIn(year, soil.texture, placeAdvice.warm, kept?.garden),
+    [year, soil.texture, placeAdvice.warm, kept?.garden]
   );
   // Where the simulator reads what kills a crop at the place.
-  const site = { year, frost: advice };
+  const site = useMemo(
+    () => ({ year, frost: placeAdvice }),
+    [year, placeAdvice]
+  );
+  // Whether a crop put in on a day is ready before the place's cold ends it.
+  // Asked for every crop as the page draws, so each day is worked out once.
+  const lives = useMemo(() => {
+    const known = new Map<string, boolean>();
+    return (id: string, day: string) => {
+      const key = `${id} ${day}`;
+      const was = known.get(key);
+      if (was !== undefined) return was;
+      const is = !lostOn(id, needs[id], grow, day, site);
+      known.set(key, is);
+      return is;
+    };
+  }, [needs, grow, site]);
+  // What follows each crop, and when: worked out from the crops' growth, so
+  // none before the place's year is known.
+  const now = today();
+  const course = useMemo<Course | null>(
+    () =>
+      grow && year?.crops && Object.keys(needs).length
+        ? { today: now, needs, grow, place: site, lives }
+        : null,
+    [now, needs, grow, year, site, lives]
+  );
+  const plan = useMemo(
+    () => (kept && course ? followed(kept, course) : kept),
+    [kept, course]
+  );
+  const spots = useMemo(
+    () => (plan && course ? plan.sections.map(x => rounds(x, course)) : null),
+    [plan, course]
+  );
   // The visitor's own advice, when they chose a place; else the sample at once.
   const [settled, setSettled] = useState(
     () => !(huertaApiConfigured && savedPlace())
@@ -289,20 +362,47 @@ function Planner({ onMoved }: { onMoved: () => void }) {
         .finally(() => live && setSettled(true));
     fetchNeeds()
       .then(n => live && setNeeds(n))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => live && setNeeded(true));
     return () => {
       live = false;
     };
   }, []);
 
+  // The drawing brought to the top of the screen, once it is drawn.
+  const toDrawing = () =>
+    requestAnimationFrame(() =>
+      modelRef.current?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      })
+    );
+  // On a phone what is selected opens in a sheet over the screen's lower
+  // half; the drawing moves up clear of it.
+  const sheetOpen =
+    isMobile &&
+    !area &&
+    (sample || tab === 'garden') &&
+    (sel.length > 0 || patch !== null);
+  useEffect(() => {
+    const box = modelRef.current?.getBoundingClientRect();
+    if (sheetOpen && box && (box.top < 0 || box.top > 80)) toDrawing();
+  }, [sheetOpen]);
+
   const status = (id: string) => advice.crops[id];
-  // The month planned for, and a crop's status then: this week's, or the
-  // place's calendar for a later month.
-  const target = monthAhead(today(), forMonths);
-  const planStatus = (id: string) =>
-    forMonths
-      ? inMonth(id, Number(target.slice(5, 7)) - 1, year, needs[id])
+  // A crop's status `k` months ahead: this week's, or the place's calendar
+  // for a later month; and the month planned for.
+  const statusAt = (k: number) => (id: string) =>
+    k
+      ? inMonth(id, Number(dayAt(k).slice(5, 7)) - 1, year, needs[id])
       : status(id);
+  const target = dayAt(forMonths);
+  const planStatus = statusAt(forMonths);
+  // The day a crop goes in, planned for `k` months ahead: then, or the next
+  // time it can and lives from.
+  const goesOn = (id: string, k = forMonths) =>
+    goesInOn(id, k, today(), statusAt(k)(id), year, day => lives(id, day));
+  const dayOf = (id: string, k = forMonths) => goesOn(id, k) ?? dayAt(k);
   // The sun each spot gets from what stands along the plot's sides
   // (lib/sun): in the month planned for, and over the months a crop grows
   // from the day it goes in.
@@ -314,7 +414,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     () => (garden ? sunlight(garden, lat, leaf) : null),
     [garden, lat, leaf]
   );
-  const planDay = forMonths ? target : today();
+  const planDay = target;
   // The day the drawing shows: the timeline's when it is moved, else the
   // one planned for. The shade, the tones and each spot's sun are that day's.
   const shownDay = later ? addDays(today(), 7 * later) : planDay;
@@ -330,26 +430,84 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       month: 'long',
       ...(withYear ? { year: 'numeric' } : {}),
     }).format(new Date(`${day}T12:00:00`));
-  // A first plan, once this week's statuses are known.
-  useEffect(() => {
-    if (plan || !settled) return;
-    const fresh = {
-      garden: START,
-      sections: autoPlan(layout(START), status, { sow: today() }),
+  // When a crop goes in, planned for `k` months ahead, in words: "Sow now",
+  // "Plant in May", or why not.
+  const whenFor = (k: number) => (id: string) => {
+    const st = statusAt(k)(id);
+    const how = CROP[id].how;
+    const inMonthOf = (day: string) =>
+      t(how === 'sow' ? 'planner.sowIn' : 'planner.plantIn', {
+        month: monthName(day),
+      });
+    const day = goesOn(id, k);
+    if (st === 'now')
+      return { now: true, text: k ? inMonthOf(day!) : t(`sheet.${how}Now`) };
+    return {
+      now: false,
+      text:
+        day && day > dayAt(k)
+          ? inMonthOf(day)
+          : st
+            ? t(`status.${st}`)
+            : t('planner.later'),
     };
+  };
+  const when: When = whenFor(forMonths);
+  const choose = (what: 'plan' | 'likes') => {
+    setAhead(forMonths);
+    setChoosing(what);
+  };
+  // Plan it for me, `k` months ahead: what goes in then, by the garden's
+  // style or from the crops its gardener likes, which may wait a little.
+  const fill = (
+    g: Garden,
+    sections: Section[],
+    k: number,
+    { past: grown, only: some }: { past?: Grown[]; only?: number[] } = {}
+  ) =>
+    autoPlan(sections, statusAt(k), {
+      ...wishes(g),
+      north: g.north,
+      axis: axisOf(g),
+      only: some,
+      sow: dayAt(k),
+      past: grown,
+      sun: sunOf(sunlight(g, lat, leaf), dayAt(k)),
+      later: likedDay(k),
+    });
+  const likedDay = (k: number) => (id: string) => {
+    const day = goesOn(id, k);
+    return day && day <= monthAhead(today(), k + LIKED_AHEAD) ? day : undefined;
+  };
+  // A first plan, once this week's statuses and the place's calendar are
+  // known. In winter it is for the month the garden starts again.
+  const waiting =
+    huertaApiConfigured &&
+    Boolean(savedPlace()) &&
+    ((!year && yearState === 'loading') || !needed);
+  useEffect(() => {
+    if (plan || !settled || waiting) return;
+    const { k, sections } = soonest(
+      0,
+      today(),
+      ahead => fill(START, layout(START), ahead),
+      FIRST_CROPS
+    );
+    const first = { garden: START, sections, from: dayAt(k) };
+    const fresh = course ? followed(first, course) : first;
     setPlan(fresh);
     // The sample's plan is not kept: the visitor's own place may follow.
     if (!sample) savePlan(fresh);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settled]);
+  }, [settled, waiting]);
 
-  const update = (next: Plan) => {
+  // `again`: sections whose crops to come are planned on for the year.
+  const update = (next: Plan, from = planDay, again?: number[]) => {
     if (plan) setPast(p => [...p.slice(1 - UNDO_STEPS), plan]);
     // A change of the gardener's own: the plan has been looked at (the
     // guide's second step).
-    const seen = next.done?.[KEPT]
-      ? next
-      : { ...next, done: { ...next.done, [KEPT]: today() } };
+    const own = { ...next, from, done: { [KEPT]: today(), ...next.done } };
+    const seen = course ? followed(own, course, again) : own;
     setPlan(seen);
     savePlan(seen);
   };
@@ -368,12 +526,15 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       reshape(
         plan,
         garden,
-        status,
-        today(),
-        sunOf(sunlight(garden, lat, leaf), today())
+        planStatus,
+        planDay,
+        sunOf(sunlight(garden, lat, leaf), planDay),
+        likedDay(forMonths)
       )
     );
-    only(0);
+    // Nothing chosen: "Plan it for me" would plan only that, and a phone's
+    // sheet would cover the settings.
+    clear();
   };
   // What stands along a side: the crops stay where they are; the shade and
   // the crops short of sun show at once.
@@ -384,19 +545,61 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     else sides[edge] = kind;
     update({ ...plan, garden: { ...plan.garden, sides } });
   };
-  // A field arranged crop by crop, each moved out of a spot too shady for it.
-  const shaded = (sections: Section[], style: PlanStyle) =>
-    sun
+  // "Plan it for me", for the month asked for: everything not planted, or only
+  // the sections chosen. A time when nothing (of what they like) goes in gives
+  // way to the next when something does.
+  const planIt = (g: Garden) => {
+    if (!plan) return;
+    const some = patch === null && sel.length ? sel : undefined;
+    // What follows is planned anew with them.
+    const bare = plan.sections.map((x, i) =>
+      !some || some.includes(i) ? { ...x, next: undefined } : x
+    );
+    const { k, sections } = soonest(
+      ahead,
+      today(),
+      n => fill(g, bare, n, { past: plan.past, only: some }),
+      1,
+      some,
+      g.fromLikes ? g.likes : undefined
+    );
+    if (some) return update({ ...plan, garden: g, sections });
+    if (k !== forMonths) setWeeks(0);
+    update(
+      {
+        ...plan,
+        garden: g,
+        // A field (open rows) comes out arranged: each crop in one piece, not
+        // a patchwork of blocks.
+        sections: g.ground === 'rows' ? inPieces(g, sections, k) : sections,
+      },
+      dayAt(k)
+    );
+  };
+  // Crop by crop, each moved out of a spot too shady for it.
+  const inPieces = (g: Garden, sections: Section[], k: number) => {
+    const out = arrange(sections, {
+      north: g.north,
+      past: plan?.past,
+      today: today(),
+    });
+    const shade = sunOf(sunlight(g, lat, leaf), dayAt(k));
+    return shade
       ? fitSun(
-          sections,
-          sun,
-          id => allows(style, id) && planStatus(id) === 'now',
+          out,
+          shade,
+          id => allows(wishes(g).style, id) && statusAt(k)(id) === 'now',
           x => !x.planted
         )
-      : sections;
+      : out;
+  };
   const pick = (i: number, add = false) => {
-    setSel(cur => tap(cur, i, add));
     setPatch(null);
+    if (carried) {
+      place([i], carried);
+      setCarried(null);
+      setSel([i]);
+    } else setSel(cur => tap(cur, i, add));
   };
   const only = (i: number) => {
     setSel(i >= 0 ? [i] : []);
@@ -411,13 +614,13 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     });
   };
   // A crop put into sections: chosen, not yet planted, going in at the time
-  // planned for.
+  // planned for, or the next time it can.
   const place = (ids: number[], crop: string) =>
     edit(ids, x => ({
       ...x,
       crop,
       planted: undefined,
-      sow: forMonths ? target : today(),
+      sow: dayOf(crop),
     }));
   // Marked planted today, or not.
   const plantOn = (ids: number[], planted: string | undefined) => {
@@ -429,20 +632,6 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       setFresh(withCrop);
       setTimeout(() => setFresh([]), 2500);
     }
-  };
-  // The time planned for decides when every crop not yet in goes in, so the
-  // timeline grows them from then; it moves there too.
-  const planFor = (k: number) => {
-    const day = k ? monthAhead(today(), k) : today();
-    setForMonths(k);
-    setWeeks(Math.ceil((Date.parse(day) - Date.parse(today())) / (7 * 864e5)));
-    if (!plan) return;
-    edit(
-      plan.sections.flatMap((x, i) =>
-        x.crop && !x.planted && x.sow !== day ? [i] : []
-      ),
-      x => ({ ...x, sow: day })
-    );
   };
   // A job on This week ticked off.
   const tick = (key: string) =>
@@ -460,9 +649,29 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     const dies = fate(x.crop, need, x.planted, site);
     return readyDay(x.crop, need, growAt(grow, x), x.planted, dies?.day);
   };
-  // Planted sections taken out today, and what goes in now planned in their
-  // place (not a family that grew there in the last year). A harvest takes
-  // out only the sowings that are ready, or over.
+  // Sections taken out today, and what was planned to follow in their place,
+  // else what goes in now (not a family that grew there in the last year).
+  const takeOut = (ids: number[], how: Grown['end'], why?: LostTo) => {
+    if (!plan) return;
+    const next = finish(plan, ids, today(), how, said, why);
+    update(
+      {
+        ...next,
+        sections: takeOver(
+          plan,
+          next,
+          ids,
+          id => goesOn(id, 0),
+          (sections, only) =>
+            fill(plan.garden, sections, 0, { past: next.past, only }),
+          today()
+        ),
+      },
+      planDay,
+      ids
+    );
+  };
+  // A harvest takes out only the sowings that are ready, or over.
   const end = (ids: number[], how: Grown['end'], why?: LostTo) => {
     if (!plan) return;
     const ripe =
@@ -485,35 +694,36 @@ function Planner({ onMoved }: { onMoved: () => void }) {
             );
           })
         : [];
-    const out = ripe.length ? ripe : ids;
-    const next = finish(plan, out, today(), how, said, why);
-    update({
-      ...next,
-      sections: autoPlan(next.sections, status, {
-        north: plan.garden.north,
-        style: plan.garden.style,
-        axis: axisOf(plan.garden),
-        only: out,
-        sow: today(),
-        past: next.past,
-        sun,
-      }),
-    });
+    takeOut(ripe.length ? ripe : ids, how, why);
+  };
+  const clear = () => {
+    setSel([]);
+    setPatch(null);
   };
   // The sections a job is about, selected and brought into view.
   const show = (ids: number[]) => {
     setSel(ids);
     setPatch(null);
     setTab('garden');
-    // After the garden view is drawn, on a phone.
-    requestAnimationFrame(() =>
-      modelRef.current?.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'start',
-      })
-    );
+    toDrawing();
   };
   const name = (id: string) => t(`crops.${id}`);
+  // What follows in these sections, by name, in turn: "Then: Kale, Garlic".
+  // Over many sections, the ones that follow most.
+  const thenOf = (ids: number[]) => {
+    const times = new Map<string, number>();
+    for (const i of ids)
+      for (const r of spots?.[i]?.slice(1) ?? [])
+        times.set(r.crop, (times.get(r.crop) ?? 0) + 1);
+    const most = [...times].sort((a, z) => z[1] - a[1]).slice(0, THEN_NAMED);
+    return most.length
+      ? t('planner.then.list', {
+          crops:
+            most.map(([id]) => name(id)).join(', ') +
+            (times.size > THEN_NAMED ? ' …' : ''),
+        })
+      : null;
+  };
   // The day a section's crop is ready, as its panel says it (none where it
   // goes in when it comes to nothing).
   const readyOf = (i: number) => {
@@ -604,10 +814,22 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const allPlanted = chosen.every(i => plan.sections[i].planted);
   const tabs = isMobile && !sample;
   const view = tabs ? tab : null;
-  // The timeline's day: each section's stage then, and the drawing that day.
+  // The timeline's day: what grows in each section then (its crop, or by then
+  // one that follows it), its stage, and the drawing that day.
+  const then = plan.sections.map((x, i): Section => {
+    const round =
+      later &&
+      spots?.[i]
+        .slice(1)
+        .filter(r => r.from <= shownDay)
+        .pop();
+    return round
+      ? { ...x, crop: round.crop, planted: undefined, sow: round.from }
+      : x;
+  });
   const stages =
     later && grow
-      ? plan.sections.map(x =>
+      ? then.map(x =>
           // Planned, but going in when it comes to nothing (soil too warm
           // for its seed, days long enough to bolt it, none outdoors here):
           // it won't go in. (One put in too late grows until the place's
@@ -656,13 +878,11 @@ function Planner({ onMoved }: { onMoved: () => void }) {
             )
           )
         );
-  const drawn = plan.sections.map((x, i) =>
-    gone(x, i) ? { ...x, crop: null } : x
-  );
+  const drawn = then.map((x, i) => (gone(x, i) ? { ...x, crop: null } : x));
   const cropsAt = (want: GrowthStage[]) =>
     [
       ...new Set(
-        plan.sections
+        then
           .filter((x, i) => x.crop && stages && want.includes(stages[i]))
           .map(x => name(x.crop!))
       ),
@@ -672,7 +892,494 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const lostThen = cropsAt(['lost']);
   const restingThen = cropsAt(['fading', 'resting']);
   const beds = new Set(plan.sections.map(x => x.bed)).size;
-
+  // Liked crops that "Plan it for me" found no place for.
+  const left = plan.garden.fromLikes
+    ? (plan.garden.likes ?? []).filter(
+        id =>
+          !plan.sections.some(
+            x => x.crop === id || nextOf(x)?.crops.includes(id)
+          ) && !plan.past?.some(g => g.crop === id)
+      )
+    : [];
+  // What is selected: beside the drawing on a computer, in a sheet over the
+  // page's foot on a phone, where it would open out of sight.
+  const heading =
+    patch !== null
+      ? t('planner.bare')
+      : s
+        ? placeName(t, s, plan.garden)
+        : chosen.length
+          ? t('planner.selected', { count: chosen.length })
+          : null;
+  const details = heading && (
+    <>
+      {patch === null && chosen.length > 1 ? (
+        <div className='flex flex-col gap-3'>
+          {chosen.length > SHORT_LIST ? (
+            <ul className='flex flex-col text-sm'>
+              {byCrop(chosen, plan.sections).map(([crop, ids]) => (
+                <li key={crop}>
+                  <button
+                    type='button'
+                    onClick={() => setSel(ids)}
+                    className='focus-ring flex min-h-11 w-full items-center justify-between gap-3 rounded-md text-left hover:text-primary-text'
+                  >
+                    <span className='text-foreground'>
+                      {crop ? name(crop) : t('planner.mix.empty')}
+                    </span>
+                    <span className='text-muted-foreground tabular-nums'>
+                      {ids.length}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <ul
+            className={cn(
+              'flex flex-col gap-1 text-sm',
+              chosen.length > SHORT_LIST && 'hidden'
+            )}
+          >
+            {chosen.map(i => (
+              <li
+                key={`${plan.sections[i].x0}-${plan.sections[i].y0}`}
+                className='flex justify-between gap-3'
+              >
+                <span className='text-foreground'>
+                  {plan.sections[i].crop ? name(plan.sections[i].crop!) : '–'}
+                </span>
+                <span className='text-right text-muted-foreground'>
+                  {placeName(t, plan.sections[i], plan.garden)}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className='flex flex-wrap gap-2'>
+            <Button variant='outline' onClick={() => setChoosing('crop')}>
+              {t('planner.choose')}
+            </Button>
+            {/* All in the ground already: the way back instead. */}
+            {allPlanted ? (
+              <Button
+                variant='outline'
+                onClick={() => plantOn(chosen, undefined)}
+              >
+                {t('planner.notPlanted')}
+              </Button>
+            ) : (
+              <Button onClick={() => plantOn(chosen, today())}>
+                {t(goesIn(chosen.map(i => plan.sections[i].crop)))}
+              </Button>
+            )}
+            {/* Many sections reshaped at once: those that follow
+                              one another in a bed joined, or each cut in two. */}
+            <Button
+              variant='outline'
+              disabled={
+                !chosen.some(i =>
+                  chosen.some(
+                    j =>
+                      plan.sections[j].bed === plan.sections[i].bed &&
+                      plan.sections[j].part === plan.sections[i].part + 1
+                  )
+                )
+              }
+              onClick={() => {
+                const next = joinSections(plan.sections, chosen, axis);
+                update({ ...plan, sections: next.sections });
+                setSel(next.ids);
+              }}
+            >
+              {t('planner.many.join')}
+            </Button>
+            <Button
+              variant='outline'
+              onClick={() => {
+                const next = splitSections(plan.sections, chosen, axis);
+                update({ ...plan, sections: next.sections });
+                setSel(next.ids);
+              }}
+            >
+              {t('planner.many.split')}
+            </Button>
+            <Button variant='ghost' onClick={clear}>
+              {t('planner.clearSelection')}
+            </Button>
+          </div>
+        </div>
+      ) : null}
+      {patch !== null ? (
+        <div className='flex flex-col gap-3'>
+          <p className='text-sm text-muted-foreground'>
+            {t('planner.bareText')}
+          </p>
+          <Button
+            className='self-start'
+            onClick={() => {
+              const first = plan.sections.length;
+              const back = restoreBed(plan, patch);
+              update({
+                ...back,
+                sections: fill(plan.garden, back.sections, forMonths, {
+                  past: plan.past,
+                  only: back.sections.flatMap((x, k) => (x.crop ? [] : [k])),
+                }),
+              });
+              only(first);
+            }}
+          >
+            {t('planner.putBed')}
+          </Button>
+        </div>
+      ) : null}
+      {s ? (
+        <SectionPanel
+          // Another section starts with its own panel.
+          key={plan.sections.indexOf(s)}
+          section={s}
+          index={plan.sections.indexOf(s)}
+          sections={plan.sections}
+          garden={plan.garden}
+          advice={advice}
+          harvest={s.crop ? year?.crops[s.crop]?.harvest : undefined}
+          grow={grow}
+          year={year}
+          need={s.crop ? needs[s.crop] : undefined}
+          count={count}
+          sunHere={sunHere(s)}
+          short={shortOfSun(s, sun)}
+          onChoose={() => setChoosing('crop')}
+          rounds={spots?.[plan.sections.indexOf(s)]}
+          onFollow={setFollowing}
+          onPlanted={planted => plantOn(chosen, planted)}
+          past={plan.past}
+          onEnd={(how, why) => end(chosen, how, why)}
+          onPick={ids => {
+            setSel(ids);
+            setPatch(null);
+          }}
+          onDay={day =>
+            edit(
+              chosen.filter(i => plan.sections[i]?.crop),
+              x => ({ ...x, planted: day })
+            )
+          }
+          onSplit={() =>
+            update({
+              ...plan,
+              sections: split(plan.sections, plan.sections.indexOf(s), axis),
+            })
+          }
+          onMerge={dir => {
+            const i = plan.sections.indexOf(s);
+            const next = merge(plan.sections, i, dir, axis);
+            update({ ...plan, sections: next });
+            only(
+              next.findIndex(
+                x =>
+                  x.bed === s.bed &&
+                  x.part === Math.max(0, s.part + Math.min(0, dir))
+              )
+            );
+          }}
+          onLength={delta =>
+            update({
+              ...plan,
+              sections: lengthen(
+                plan.sections,
+                plan.sections.indexOf(s),
+                delta,
+                axis
+              ),
+            })
+          }
+          onDeleteBed={() => {
+            update(removeBed(plan, s.bed));
+            // What was chosen is gone: nothing is chosen now.
+            only(-1);
+          }}
+        />
+      ) : null}
+    </>
+  );
+  // Choosing what follows: the crop before it, when each goes in once that is
+  // out, and the choice kept, with what comes after it planned on.
+  const before =
+    following !== null && s
+      ? (spots?.[plan.sections.indexOf(s)][following] ?? null)
+      : null;
+  const longDay = (day: string) =>
+    new Intl.DateTimeFormat(i18n.language, {
+      day: 'numeric',
+      month: 'long',
+    }).format(new Date(`${day}T12:00:00`));
+  const freeAfter = before?.free && before.free > now ? before.free : now;
+  const dayAfter = (id: string) => course && goesInAfter(id, freeAfter, course);
+  const whenAfter: When = id => {
+    const day = dayAfter(id);
+    return day
+      ? {
+          now: day <= addDays(freeAfter, 14),
+          text: t(
+            CROP[id].how === 'sow' ? 'planner.sowIn' : 'planner.plantIn',
+            { month: monthName(day) }
+          ),
+        }
+      : { now: false, text: t('status.not_here') };
+  };
+  const goOn = (crop: string | null) => {
+    if (!s || following === null) return;
+    const i = plan.sections.indexOf(s);
+    update(
+      {
+        ...plan,
+        sections: plan.sections.map(x =>
+          x === s ? follow(x, following, crop) : x
+        ),
+      },
+      planDay,
+      [i]
+    );
+    setFollowing(null);
+  };
+  const tools = (
+    <div
+      className={cn(
+        'flex flex-wrap items-center gap-x-3 gap-y-2 border-border p-3 max-sm:text-sm sm:gap-x-4 sm:gap-y-3 sm:p-4',
+        isMobile ? 'border-t' : 'border-b'
+      )}
+    >
+      {/* The setup folds into one line that says what it is, so the
+                garden comes first. */}
+      <Button
+        variant='ghost'
+        aria-expanded={setupOpen}
+        onClick={() => setSetupOpen(open => !open)}
+        className={cn(
+          chip(setupOpen),
+          'max-w-full max-sm:-order-2 max-sm:max-w-[calc(100%-4rem)]'
+        )}
+      >
+        <SlidersHorizontal className='size-4' />
+        <span className='truncate'>
+          <span className='max-sm:sr-only'>{t('planner.setupLabel')} </span>
+          {t('planner.setup', {
+            width: plan.garden.width,
+            length: plan.garden.length,
+            ground: t(`planner.ground.${plan.garden.ground ?? 'raised'}`),
+          })}
+        </span>
+        <ChevronDown
+          className={cn(
+            'size-4 transition-transform duration-base',
+            setupOpen && 'rotate-180'
+          )}
+        />
+      </Button>
+      <Button
+        aria-haspopup='dialog'
+        className='max-sm:px-4 max-sm:text-sm'
+        onClick={() => choose('plan')}
+      >
+        {t('planner.auto')}
+      </Button>
+      <Button
+        variant='outline'
+        onClick={undo}
+        disabled={!past.length}
+        // Beside the setup on a phone, where it would take a row.
+        className='max-sm:-order-1 max-sm:ml-auto max-sm:px-4 max-sm:text-sm'
+        aria-label={t('planner.undo')}
+      >
+        <Undo2 className='size-4' />
+        <span className='max-sm:sr-only'>{t('planner.undo')}</span>
+      </Button>
+      {/* Liked, but with no room or season for it in this plan. */}
+      {left.length ? (
+        <p className='basis-full text-xs text-muted-foreground'>
+          {t('planner.likes.left', {
+            crops: left.map(name).join(', '),
+          })}
+        </p>
+      ) : null}
+      {setupOpen ? (
+        <div className='flex basis-full flex-wrap items-center gap-x-3 gap-y-2 border-t border-border pt-3 sm:gap-x-4 sm:gap-y-3'>
+          {(['width', 'length'] as const).map(key => (
+            <label
+              key={key}
+              className='flex items-center gap-2 text-sm text-muted-foreground'
+            >
+              {t(`planner.${key}`)}
+              <Input
+                id={`planner-${key}`}
+                type='number'
+                min={MIN_SIDE}
+                max={MAX_SIDE[key]}
+                step={0.5}
+                defaultValue={plan.garden[key]}
+                key={`${key}-${plan.garden[key]}`}
+                className='h-9 w-18 max-sm:text-sm sm:w-20'
+                // Past the limit, back to it as it is typed.
+                onChange={e => {
+                  if (Number(e.target.value) > MAX_SIDE[key])
+                    e.target.value = String(MAX_SIDE[key]);
+                }}
+                onKeyDown={e => {
+                  if (e.key === 'Enter') e.currentTarget.blur();
+                }}
+                onBlur={e => {
+                  const v = Math.min(
+                    MAX_SIDE[key],
+                    Math.max(
+                      MIN_SIDE,
+                      Number(e.target.value) || plan.garden[key]
+                    )
+                  );
+                  // What is in use, even where it did not change.
+                  e.target.value = String(v);
+                  if (v !== plan.garden[key])
+                    resize({ ...plan.garden, [key]: v });
+                }}
+              />
+              {t('planner.metres')}
+            </label>
+          ))}
+          <div
+            className='flex gap-2'
+            role='group'
+            aria-label={t('planner.shapeLabel')}
+          >
+            {(['rect', 'L'] as const).map(shape => (
+              <Button
+                key={shape}
+                variant='ghost'
+                aria-pressed={plan.garden.shape === shape}
+                className={chip(plan.garden.shape === shape)}
+                onClick={() => resize({ ...plan.garden, shape })}
+              >
+                {t(`planner.shape.${shape}`)}
+              </Button>
+            ))}
+          </div>
+          <Select
+            value={plan.garden.ground ?? 'raised'}
+            onValueChange={v => resize({ ...plan.garden, ground: v as Ground })}
+          >
+            <SelectTrigger
+              aria-label={t('planner.groundLabel')}
+              className='h-9 w-auto max-sm:text-sm'
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {GROUNDS.map(g => (
+                <SelectItem key={g} value={g}>
+                  {t(`planner.ground.${g}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <div
+            className='flex items-center gap-2'
+            role='group'
+            aria-label={t('planner.runLabel')}
+          >
+            <span className='text-sm text-muted-foreground'>
+              {t('planner.runLabel')}
+            </span>
+            {([false, true] as const).map(across => (
+              <Button
+                key={String(across)}
+                variant='ghost'
+                aria-pressed={Boolean(plan.garden.across) === across}
+                className={chip(Boolean(plan.garden.across) === across)}
+                onClick={() => resize({ ...plan.garden, across })}
+              >
+                {t(`planner.run.${across ? 'across' : 'along'}`)}
+              </Button>
+            ))}
+          </div>
+          <div
+            className='flex flex-wrap items-center gap-2'
+            role='group'
+            aria-label={t('planner.aroundLabel')}
+          >
+            <span className='text-sm text-muted-foreground'>
+              {t('planner.aroundLabel')}
+            </span>
+            {EDGES.map(edge => (
+              <Select
+                key={edge}
+                value={plan.garden.sides?.[edge] ?? 'open'}
+                onValueChange={v => setSide(edge, v as Side | 'open')}
+              >
+                <SelectTrigger
+                  aria-label={t(`planner.side.${facing(plan.garden, edge)}`)}
+                  className='h-9 w-auto max-sm:text-sm'
+                >
+                  <span className='text-muted-foreground'>
+                    {t(`planner.side.${facing(plan.garden, edge)}`)}
+                  </span>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {SIDE_KINDS.map(kind => (
+                    <SelectItem key={kind} value={kind}>
+                      {t(`planner.sideKind.${kind}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            ))}
+            <p className='basis-full text-xs text-muted-foreground'>
+              {t('planner.aroundHint')}
+            </p>
+          </div>
+          {(
+            [
+              ['soil', TEXTURES, soil.texture],
+              ['acidity', ACIDITIES, soil.acidity],
+            ] as const
+          ).map(([key, values, value]) => (
+            <Select
+              key={key}
+              value={value}
+              onValueChange={v =>
+                update({
+                  ...plan,
+                  garden: { ...plan.garden, [key]: v },
+                })
+              }
+            >
+              <SelectTrigger
+                aria-label={t(`planner.${key}Label`)}
+                className='h-9 w-auto max-sm:text-sm'
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {values.map(v => (
+                  <SelectItem key={v} value={v}>
+                    {t(`planner.${key}.${v}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          ))}
+          {year?.soil ? (
+            <p className='basis-full text-xs text-muted-foreground'>
+              {t('planner.soilHint', {
+                place: shownPlace(year),
+                texture: t(`planner.soilWord.${textureOf(year.soil)}`),
+                ph: year.soil.ph.toLocaleString(i18n.language),
+              })}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
   return (
     <>
       <SEO
@@ -684,7 +1391,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
         )}
       />
       <div className='container mx-auto max-w-7xl px-4 py-8'>
-        <header className='mb-8 flex flex-col gap-6'>
+        <header className='mb-4 flex flex-col gap-4 sm:mb-8 sm:gap-6'>
           <ScopeHeader
             title={t('planner.title')}
             scopeLabel={
@@ -722,11 +1429,13 @@ function Planner({ onMoved }: { onMoved: () => void }) {
           ) : null}
         </header>
 
-        <div className='mb-8 flex flex-col gap-6 empty:hidden'>
+        <div className='mb-4 flex flex-col gap-4 empty:hidden sm:mb-8 sm:gap-6'>
           {plan.sections.some(x => x.planted) ? null : (
             <GardenGuide
               done={[Boolean(savedPlace()), Boolean(plan.done?.[KEPT])]}
               empty={!plan.sections.some(x => x.crop)}
+              month={forMonths ? monthName(target) : undefined}
+              onLikes={() => choose('likes')}
               onKeep={() => tick(KEPT)}
               onPlace={chosen => {
                 savePlace(chosen);
@@ -763,23 +1472,10 @@ function Planner({ onMoved }: { onMoved: () => void }) {
               }}
               onShow={show}
               folded={!isMobile}
-              onReplan={ids => {
-                // A crop the climate ends before it is ready is kept as lost
-                // to the cold; its beds count as empty again.
-                const next = finish(plan, ids, today(), 'lost', said, 'cold');
-                update({
-                  ...next,
-                  sections: autoPlan(next.sections, status, {
-                    north,
-                    style: plan.garden.style,
-                    axis,
-                    only: ids,
-                    sow: today(),
-                    past: next.past,
-                    sun,
-                  }),
-                });
-              }}
+              follows={i => spots?.[i][1]}
+              // A crop the climate ends before it is ready is kept as lost to
+              // the cold.
+              onReplan={ids => takeOut(ids, 'lost', 'cold')}
               onEnd={ids => end(ids, 'harvested')}
               onRate={(at, rating) =>
                 update({
@@ -803,10 +1499,11 @@ function Planner({ onMoved }: { onMoved: () => void }) {
           <section className='rounded-card bg-card p-4 elevation-raised'>
             <CropList
               plan={plan}
-              status={planStatus}
-              sow={forMonths ? target : today()}
+              when={when}
+              dayOf={dayOf}
               today={today()}
               readyOf={readyOf}
+              thenOf={thenOf}
               onSections={sections => update({ ...plan, sections })}
               onShow={show}
             />
@@ -814,319 +1511,24 @@ function Planner({ onMoved }: { onMoved: () => void }) {
         ) : null}
         {view === 'week' || view === 'list' ? null : (
           <section className='overflow-hidden rounded-card bg-card elevation-raised'>
-            <div className='flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border p-3 max-sm:text-sm sm:gap-x-4 sm:gap-y-3 sm:p-4'>
-              {/* On a phone the setup folds into one line that says what it is,
-                so the garden comes first. */}
-              {isMobile ? (
-                <Button
-                  variant='ghost'
-                  aria-expanded={setupOpen}
-                  onClick={() => setSetupOpen(open => !open)}
-                  className={cn(chip(setupOpen), 'max-w-full')}
-                >
-                  <SlidersHorizontal className='size-4' />
-                  <span className='truncate'>
-                    {t('planner.setup', {
-                      width: plan.garden.width,
-                      length: plan.garden.length,
-                      ground: t(
-                        `planner.ground.${plan.garden.ground ?? 'raised'}`
-                      ),
-                    })}
-                  </span>
-                  <ChevronDown
-                    className={cn(
-                      'size-4 transition-transform duration-base',
-                      setupOpen && 'rotate-180'
-                    )}
-                  />
-                </Button>
-              ) : null}
-              {!isMobile || setupOpen ? (
-                <>
-                  {(['width', 'length'] as const).map(key => (
-                    <label
-                      key={key}
-                      className='flex items-center gap-2 text-sm text-muted-foreground'
-                    >
-                      {t(`planner.${key}`)}
-                      <Input
-                        id={`planner-${key}`}
-                        type='number'
-                        min={MIN_SIDE}
-                        max={MAX_SIDE[key]}
-                        step={0.5}
-                        defaultValue={plan.garden[key]}
-                        key={`${key}-${plan.garden[key]}`}
-                        className='h-9 w-18 max-sm:text-sm sm:w-20'
-                        // Past the limit, back to it as it is typed.
-                        onChange={e => {
-                          if (Number(e.target.value) > MAX_SIDE[key])
-                            e.target.value = String(MAX_SIDE[key]);
-                        }}
-                        onKeyDown={e => {
-                          if (e.key === 'Enter') e.currentTarget.blur();
-                        }}
-                        onBlur={e => {
-                          const v = Math.min(
-                            MAX_SIDE[key],
-                            Math.max(
-                              MIN_SIDE,
-                              Number(e.target.value) || plan.garden[key]
-                            )
-                          );
-                          // What is in use, even where it did not change.
-                          e.target.value = String(v);
-                          if (v !== plan.garden[key])
-                            resize({ ...plan.garden, [key]: v });
-                        }}
-                      />
-                      {t('planner.metres')}
-                    </label>
-                  ))}
-                  <div
-                    className='flex gap-2'
-                    role='group'
-                    aria-label={t('planner.shapeLabel')}
-                  >
-                    {(['rect', 'L'] as const).map(shape => (
-                      <Button
-                        key={shape}
-                        variant='ghost'
-                        aria-pressed={plan.garden.shape === shape}
-                        className={chip(plan.garden.shape === shape)}
-                        onClick={() => resize({ ...plan.garden, shape })}
-                      >
-                        {t(`planner.shape.${shape}`)}
-                      </Button>
-                    ))}
-                  </div>
-                  <Select
-                    value={plan.garden.ground ?? 'raised'}
-                    onValueChange={v =>
-                      resize({ ...plan.garden, ground: v as Ground })
-                    }
-                  >
-                    <SelectTrigger
-                      aria-label={t('planner.groundLabel')}
-                      className='h-9 w-auto max-sm:text-sm'
-                    >
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {GROUNDS.map(g => (
-                        <SelectItem key={g} value={g}>
-                          {t(`planner.ground.${g}`)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <div
-                    className='flex items-center gap-2'
-                    role='group'
-                    aria-label={t('planner.runLabel')}
-                  >
-                    <span className='text-sm text-muted-foreground'>
-                      {t('planner.runLabel')}
-                    </span>
-                    {([false, true] as const).map(across => (
-                      <Button
-                        key={String(across)}
-                        variant='ghost'
-                        aria-pressed={Boolean(plan.garden.across) === across}
-                        className={chip(Boolean(plan.garden.across) === across)}
-                        onClick={() => resize({ ...plan.garden, across })}
-                      >
-                        {t(`planner.run.${across ? 'across' : 'along'}`)}
-                      </Button>
-                    ))}
-                  </div>
-                  <div
-                    className='flex flex-wrap items-center gap-2'
-                    role='group'
-                    aria-label={t('planner.aroundLabel')}
-                  >
-                    <span className='text-sm text-muted-foreground'>
-                      {t('planner.aroundLabel')}
-                    </span>
-                    {EDGES.map(edge => (
-                      <Select
-                        key={edge}
-                        value={plan.garden.sides?.[edge] ?? 'open'}
-                        onValueChange={v => setSide(edge, v as Side | 'open')}
-                      >
-                        <SelectTrigger
-                          aria-label={t(
-                            `planner.side.${facing(plan.garden, edge)}`
-                          )}
-                          className='h-9 w-auto max-sm:text-sm'
-                        >
-                          <span className='text-muted-foreground'>
-                            {t(`planner.side.${facing(plan.garden, edge)}`)}
-                          </span>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {SIDE_KINDS.map(kind => (
-                            <SelectItem key={kind} value={kind}>
-                              {t(`planner.sideKind.${kind}`)}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    ))}
-                    <p className='basis-full text-xs text-muted-foreground'>
-                      {t('planner.aroundHint')}
-                    </p>
-                  </div>
-                  {(
-                    [
-                      ['soil', TEXTURES, soil.texture],
-                      ['acidity', ACIDITIES, soil.acidity],
-                    ] as const
-                  ).map(([key, values, value]) => (
-                    <Select
-                      key={key}
-                      value={value}
-                      onValueChange={v =>
-                        update({
-                          ...plan,
-                          garden: { ...plan.garden, [key]: v },
-                        })
-                      }
-                    >
-                      <SelectTrigger
-                        aria-label={t(`planner.${key}Label`)}
-                        className='h-9 w-auto max-sm:text-sm'
-                      >
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {values.map(v => (
-                          <SelectItem key={v} value={v}>
-                            {t(`planner.${key}.${v}`)}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  ))}
-                  {year?.soil ? (
-                    <p className='basis-full text-xs text-muted-foreground'>
-                      {t('planner.soilHint', {
-                        place: shownPlace(year),
-                        texture: t(`planner.soilWord.${textureOf(year.soil)}`),
-                        ph: year.soil.ph.toLocaleString(i18n.language),
-                      })}
-                    </p>
-                  ) : null}
-                </>
-              ) : null}
-              <Select
-                value={String(forMonths)}
-                onValueChange={v => planFor(Number(v))}
-                disabled={!year}
-              >
-                <SelectTrigger
-                  aria-label={t('planner.forLabel')}
-                  className='h-9 w-auto max-sm:text-sm'
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value='0'>{t('planner.thisWeek')}</SelectItem>
-                  {Array.from({ length: 12 }, (_, k) => k + 1).map(k => {
-                    const first = monthAhead(today(), k);
-                    const label = monthName(
-                      first,
-                      first.slice(0, 4) !== today().slice(0, 4)
-                    );
-                    return (
-                      <SelectItem key={k} value={String(k)}>
-                        {label.charAt(0).toLocaleUpperCase(i18n.language) +
-                          label.slice(1)}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button className='max-sm:px-4 max-sm:text-sm'>
-                    {t('planner.auto')}
-                    <ChevronDown className='size-4' />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align='start'>
-                  <DropdownMenuLabel>
-                    {t('planner.styleLabel')}
-                  </DropdownMenuLabel>
-                  {STYLES.map(style => (
-                    <DropdownMenuItem
-                      key={style}
-                      onSelect={() =>
-                        update({
-                          ...plan,
-                          garden: { ...plan.garden, style },
-                          // Everything not planted, or only the sections chosen.
-                          sections: (sections =>
-                            // A field (open rows) comes out arranged: each
-                            // crop in one piece, not a patchwork of blocks.
-                            open && !(patch === null && chosen.length)
-                              ? shaded(
-                                  arrange(sections, {
-                                    north: plan.garden.north,
-                                    past: plan.past,
-                                    today: today(),
-                                  }),
-                                  style
-                                )
-                              : sections)(
-                            autoPlan(plan.sections, planStatus, {
-                              north: plan.garden.north,
-                              style,
-                              axis: axisOf(plan.garden),
-                              only:
-                                patch === null && chosen.length
-                                  ? chosen
-                                  : undefined,
-                              sow: forMonths ? target : today(),
-                              past: plan.past,
-                              sun,
-                            })
-                          ),
-                        })
-                      }
-                    >
-                      <Check
-                        className={cn(
-                          'size-4',
-                          (plan.garden.style ?? 'mixed') === style
-                            ? 'text-primary-text'
-                            : 'invisible'
-                        )}
-                      />
-                      {t(`planner.style.${style}`)}
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <Button
-                variant='outline'
-                onClick={undo}
-                disabled={!past.length}
-                className='max-sm:px-4 max-sm:text-sm'
-                aria-label={t('planner.undo')}
-              >
-                <Undo2 className='size-4' />
-                <span className='max-sm:sr-only'>{t('planner.undo')}</span>
-              </Button>
-              <p className='basis-full text-xs text-muted-foreground'>
-                {t('planner.forHint')}
-              </p>
-            </div>
-
+            {isMobile ? null : tools}
             <div className='grid lg:grid-cols-[minmax(0,1fr)_22rem]'>
               <div ref={modelRef} className='min-w-0 bg-background/40'>
+                {carried ? (
+                  <div
+                    role='status'
+                    className='flex items-center justify-between gap-3 bg-band px-4 py-1 text-sm font-medium text-band-foreground'
+                  >
+                    {t('planner.carry', { crop: name(carried) })}
+                    <Button
+                      variant='ghost'
+                      className='text-band-foreground hover:bg-transparent hover:text-band-foreground hover:underline dark:hover:bg-transparent dark:hover:text-band-foreground'
+                      onClick={() => setCarried(null)}
+                    >
+                      {t('gardens.cancel')}
+                    </Button>
+                  </div>
+                ) : null}
                 {/* Every bed deleted: still the ground, to put one back. */}
                 {plan.sections.length > 0 || plan.bare?.length ? (
                   <GardenModel
@@ -1160,10 +1562,8 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                     onDropCrop={(i, crop) =>
                       place(chosen.includes(i) ? chosen : [i], crop)
                     }
-                    onClear={() => {
-                      setSel([]);
-                      setPatch(null);
-                    }}
+                    onClear={clear}
+                    onArea={setArea}
                     stage={
                       stages ? x => drawnAs(stages[drawn.indexOf(x)]) : stageOf
                     }
@@ -1183,7 +1583,10 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                     }
                     label={
                       s?.crop
-                        ? { name: name(s.crop), count: count(s) }
+                        ? {
+                            name: name(then[chosen[0]].crop!),
+                            count: count(then[chosen[0]]),
+                          }
                         : undefined
                     }
                     title={t('planner.model')}
@@ -1193,6 +1596,9 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                     {t('planner.noRoom')}
                   </p>
                 )}
+                {/* Under the drawing on a phone, so the garden is on the first
+                    screen. */}
+                {isMobile ? tools : null}
                 {grow ? (
                   <Timeline
                     weeks={weeks}
@@ -1216,16 +1622,17 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                   />
                 ) : null}
                 <Palette
-                  goes={id => planStatus(id) === 'now'}
-                  label={how =>
-                    forMonths
-                      ? t(how === 'sow' ? 'planner.sowIn' : 'planner.plantIn', {
-                          month: monthName(target),
-                        })
-                      : t(`sheet.${how}Now`)
-                  }
+                  when={when}
                   count={patch === null ? chosen.length : 0}
-                  onPick={crop => place(chosen, crop)}
+                  carried={carried}
+                  onPick={crop => {
+                    if (patch === null && chosen.length)
+                      return place(chosen, crop);
+                    // No bed yet: the drawing asks for one.
+                    setPatch(null);
+                    setCarried(crop === carried ? null : crop);
+                    if (crop !== carried) toDrawing();
+                  }}
                   onDrop={(i, crop) =>
                     place(chosen.includes(i) ? chosen : [i], crop)
                   }
@@ -1282,246 +1689,31 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                       drawing's column: a field's long list no longer stretches
                       the card far below its drawing. */}
                   <div className='flex flex-col gap-5 p-4 lg:absolute lg:inset-0 lg:overflow-y-auto'>
-                    {patch === null && chosen.length === 0 ? (
-                      tabs ? (
+                    {isMobile || !heading ? (
+                      isMobile ? (
                         <p className='text-sm text-muted-foreground'>
                           {t('planner.noneSelected')}
                         </p>
                       ) : (
                         <CropList
                           plan={plan}
-                          status={planStatus}
-                          sow={forMonths ? target : today()}
+                          when={when}
+                          dayOf={dayOf}
                           today={today()}
                           readyOf={readyOf}
+                          thenOf={thenOf}
                           onSections={sections => update({ ...plan, sections })}
                           onShow={show}
                         />
                       )
                     ) : null}
-                    {patch === null && chosen.length > 1 ? (
+                    {details && !isMobile ? (
                       <div className='flex flex-col gap-3'>
                         <h2 className='type-micro text-muted-foreground'>
-                          {t('planner.selected', { count: chosen.length })}
+                          {heading}
                         </h2>
-                        {chosen.length > SHORT_LIST ? (
-                          <ul className='flex flex-col text-sm'>
-                            {byCrop(chosen, plan.sections).map(
-                              ([crop, ids]) => (
-                                <li key={crop}>
-                                  <button
-                                    type='button'
-                                    onClick={() => setSel(ids)}
-                                    className='focus-ring flex min-h-11 w-full items-center justify-between gap-3 rounded-md text-left hover:text-primary-text'
-                                  >
-                                    <span className='text-foreground'>
-                                      {crop
-                                        ? name(crop)
-                                        : t('planner.mix.empty')}
-                                    </span>
-                                    <span className='text-muted-foreground tabular-nums'>
-                                      {ids.length}
-                                    </span>
-                                  </button>
-                                </li>
-                              )
-                            )}
-                          </ul>
-                        ) : null}
-                        <ul
-                          className={cn(
-                            'flex flex-col gap-1 text-sm',
-                            chosen.length > SHORT_LIST && 'hidden'
-                          )}
-                        >
-                          {chosen.map(i => (
-                            <li
-                              key={`${plan.sections[i].x0}-${plan.sections[i].y0}`}
-                              className='flex justify-between gap-3'
-                            >
-                              <span className='text-foreground'>
-                                {plan.sections[i].crop
-                                  ? name(plan.sections[i].crop!)
-                                  : '–'}
-                              </span>
-                              <span className='text-right text-muted-foreground'>
-                                {placeName(t, plan.sections[i], plan.garden)}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                        <p className='text-sm text-muted-foreground'>
-                          {t('planner.palette.toSelected', {
-                            count: chosen.length,
-                          })}
-                        </p>
-                        <div className='flex flex-wrap gap-2'>
-                          {/* All in the ground already: the way back instead. */}
-                          {allPlanted ? (
-                            <Button
-                              variant='outline'
-                              onClick={() => plantOn(chosen, undefined)}
-                            >
-                              {t('planner.notPlanted')}
-                            </Button>
-                          ) : (
-                            <Button onClick={() => plantOn(chosen, today())}>
-                              {t(
-                                goesIn(chosen.map(i => plan.sections[i].crop))
-                              )}
-                            </Button>
-                          )}
-                          {/* Many sections reshaped at once: those that follow
-                              one another in a bed joined, or each cut in two. */}
-                          <Button
-                            variant='outline'
-                            disabled={
-                              !chosen.some(i =>
-                                chosen.some(
-                                  j =>
-                                    plan.sections[j].bed ===
-                                      plan.sections[i].bed &&
-                                    plan.sections[j].part ===
-                                      plan.sections[i].part + 1
-                                )
-                              )
-                            }
-                            onClick={() => {
-                              const next = joinSections(
-                                plan.sections,
-                                chosen,
-                                axis
-                              );
-                              update({ ...plan, sections: next.sections });
-                              setSel(next.ids);
-                            }}
-                          >
-                            {t('planner.many.join')}
-                          </Button>
-                          <Button
-                            variant='outline'
-                            onClick={() => {
-                              const next = splitSections(
-                                plan.sections,
-                                chosen,
-                                axis
-                              );
-                              update({ ...plan, sections: next.sections });
-                              setSel(next.ids);
-                            }}
-                          >
-                            {t('planner.many.split')}
-                          </Button>
-                          <Button variant='ghost' onClick={() => setSel([])}>
-                            {t('planner.clearSelection')}
-                          </Button>
-                        </div>
+                        {details}
                       </div>
-                    ) : null}
-                    {patch !== null ? (
-                      <div className='flex flex-col gap-3'>
-                        <h2 className='type-micro text-muted-foreground'>
-                          {t('planner.bare')}
-                        </h2>
-                        <p className='text-sm text-muted-foreground'>
-                          {t('planner.bareText')}
-                        </p>
-                        <Button
-                          className='self-start'
-                          onClick={() => {
-                            const first = plan.sections.length;
-                            const back = restoreBed(plan, patch);
-                            update({
-                              ...back,
-                              sections: autoPlan(back.sections, status, {
-                                north,
-                                keepChosen: true,
-                                style: plan.garden.style,
-                                axis,
-                                sow: today(),
-                                past: plan.past,
-                                sun,
-                              }),
-                            });
-                            only(first);
-                          }}
-                        >
-                          {t('planner.putBed')}
-                        </Button>
-                      </div>
-                    ) : null}
-                    {s ? (
-                      <SectionPanel
-                        // Another section starts with its own panel.
-                        key={plan.sections.indexOf(s)}
-                        section={s}
-                        index={plan.sections.indexOf(s)}
-                        sections={plan.sections}
-                        garden={plan.garden}
-                        advice={advice}
-                        harvest={
-                          s.crop ? year?.crops[s.crop]?.harvest : undefined
-                        }
-                        grow={grow}
-                        year={year}
-                        need={s.crop ? needs[s.crop] : undefined}
-                        count={count}
-                        sunHere={sunHere(s)}
-                        short={shortOfSun(s, sun)}
-                        onSwap={crop => place(chosen, crop)}
-                        onPlanted={planted => plantOn(chosen, planted)}
-                        past={plan.past}
-                        onEnd={(how, why) => end(chosen, how, why)}
-                        onPick={ids => {
-                          setSel(ids);
-                          setPatch(null);
-                        }}
-                        onDay={day =>
-                          edit(
-                            chosen.filter(i => plan.sections[i]?.crop),
-                            x => ({ ...x, planted: day })
-                          )
-                        }
-                        onSplit={() =>
-                          update({
-                            ...plan,
-                            sections: split(
-                              plan.sections,
-                              plan.sections.indexOf(s),
-                              axis
-                            ),
-                          })
-                        }
-                        onMerge={dir => {
-                          const i = plan.sections.indexOf(s);
-                          const next = merge(plan.sections, i, dir, axis);
-                          update({ ...plan, sections: next });
-                          only(
-                            next.findIndex(
-                              x =>
-                                x.bed === s.bed &&
-                                x.part ===
-                                  Math.max(0, s.part + Math.min(0, dir))
-                            )
-                          );
-                        }}
-                        onLength={delta =>
-                          update({
-                            ...plan,
-                            sections: lengthen(
-                              plan.sections,
-                              plan.sections.indexOf(s),
-                              delta,
-                              axis
-                            ),
-                          })
-                        }
-                        onDeleteBed={() => {
-                          update(removeBed(plan, s.bed));
-                          // What was chosen is gone: nothing is chosen now.
-                          only(-1);
-                        }}
-                      />
                     ) : null}
                     <div>
                       <h2 className='type-micro mb-2 text-muted-foreground'>
@@ -1558,6 +1750,11 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                                   <span className='block text-xs text-muted-foreground'>
                                     {placeName(t, x, plan.garden)}
                                   </span>
+                                  {thenOf([i]) ? (
+                                    <span className='block text-xs text-muted-foreground'>
+                                      {thenOf([i])}
+                                    </span>
+                                  ) : null}
                                 </span>
                                 <span className='flex items-center gap-1 text-xs text-muted-foreground tabular-nums'>
                                   {x.planted ? (
@@ -1586,27 +1783,137 @@ function Planner({ onMoved }: { onMoved: () => void }) {
           })}
         </p>
       </div>
+      {/* Not modal: the drawing above it stays in use, another bed a tap
+          away. While Select is on it waits, so it is not in a drag's way. */}
+      <Sheet
+        modal={false}
+        open={sheetOpen}
+        onOpenChange={next => {
+          if (!next) clear();
+        }}
+      >
+        <SheetContent
+          side='bottom'
+          aria-describedby={undefined}
+          className='max-h-[55dvh] outline-none'
+          onInteractOutside={e => e.preventDefault()}
+          // Focus goes to the sheet, not to its first link, which showed a ring.
+          onOpenAutoFocus={e => {
+            e.preventDefault();
+            (e.currentTarget as HTMLElement).focus();
+          }}
+        >
+          <SheetHeader>
+            <SheetTitle className='type-micro text-muted-foreground'>
+              {heading}
+            </SheetTitle>
+          </SheetHeader>
+          {details}
+        </SheetContent>
+      </Sheet>
+      <CropDialog
+        open={choosing === 'crop'}
+        onClose={() => setChoosing(null)}
+        title={t('planner.choose')}
+        when={when}
+        onPick={crop => {
+          place(chosen, crop);
+          setChoosing(null);
+        }}
+      />
+      <CropDialog
+        open={before !== null}
+        onClose={() => setFollowing(null)}
+        title={before ? t('planner.then.ask', { crop: name(before.crop) }) : ''}
+        text={
+          before?.free
+            ? t('planner.then.free', { date: longDay(before.free) })
+            : undefined
+        }
+        // Not those that go in nowhere here.
+        crops={before ? CROPS.filter(c => dayAfter(c.id)) : []}
+        when={whenAfter}
+        onPick={goOn}
+      >
+        <DialogFooter>
+          <Button variant='outline' onClick={() => goOn(null)}>
+            {t('planner.then.leave')}
+          </Button>
+        </DialogFooter>
+      </CropDialog>
+      <PlanDialog
+        open={choosing === 'plan'}
+        onClose={() => setChoosing(null)}
+        ahead={ahead}
+        months={
+          year
+            ? Array.from({ length: 12 }, (_, i) => {
+                const first = monthAhead(today(), i + 1);
+                const label = monthName(
+                  first,
+                  first.slice(0, 4) !== today().slice(0, 4)
+                );
+                return (
+                  label.charAt(0).toLocaleUpperCase(i18n.language) +
+                  label.slice(1)
+                );
+              })
+            : []
+        }
+        onAhead={setAhead}
+        style={plan.garden.fromLikes ? 'likes' : (plan.garden.style ?? 'mixed')}
+        onLikes={() => setChoosing('likes')}
+        // The beds stay as they are; Undo brings the likes back.
+        onReset={
+          plan.garden.likes?.length
+            ? () =>
+                update({
+                  ...plan,
+                  garden: {
+                    ...plan.garden,
+                    likes: undefined,
+                    fromLikes: false,
+                  },
+                })
+            : undefined
+        }
+        onStyle={style => {
+          setChoosing(null);
+          planIt({ ...plan.garden, style, fromLikes: false });
+        }}
+      />
+      <LikesDialog
+        open={choosing === 'likes'}
+        likes={plan.garden.likes ?? []}
+        when={whenFor(ahead)}
+        onClose={() => setChoosing(null)}
+        onPlan={likes => {
+          setChoosing(null);
+          planIt({ ...plan.garden, likes, fromLikes: true });
+        }}
+      />
     </>
   );
 }
 
 type T = ReturnType<typeof useTranslation>['t'];
 
-/** The crops, to drag onto a bed or tap into the selected sections; those
- *  that go in now come first. */
+/** The crops, to drag onto a bed or tap into the selected sections (with none
+ *  selected, a tapped one asks for its bed); those that go in now come
+ *  first. */
 function Palette({
-  goes,
-  label,
+  when,
   count,
+  carried,
   onPick,
   onDrop,
 }: {
-  /** It goes in in the month planned for. */
-  goes: (crop: string) => boolean;
-  /** What a crop that goes in then says: "Sow now", "Plant in March". */
-  label: (how: 'sow' | 'plant') => string;
+  /** When a crop goes in: "Sow now", "Plant in March". */
+  when: When;
   /** Sections selected: a tapped crop goes into them. */
   count: number;
+  /** The crop tapped with none selected, waiting for its bed. */
+  carried: string | null;
   onPick: (crop: string) => void;
   /** A crop dropped on section `index` by touch (a mouse drops on the model). */
   onDrop: (index: number, crop: string) => void;
@@ -1622,12 +1929,14 @@ function Palette({
         (kind === 'all' || c.kind === kind) &&
         (t(`crops.${c.id}`).toLowerCase().includes(text) ||
           c.scientific.toLowerCase().includes(text))
-    ).sort(
-      (a, z) =>
-        Number(goes(z.id)) - Number(goes(a.id)) ||
-        t(`crops.${a.id}`).localeCompare(t(`crops.${z.id}`))
-    );
-  }, [kind, term, goes, t]);
+    )
+      .map(c => ({ ...c, when: when(c.id) }))
+      .sort(
+        (a, z) =>
+          Number(z.when.now) - Number(a.when.now) ||
+          t(`crops.${a.id}`).localeCompare(t(`crops.${z.id}`))
+      );
+  }, [kind, term, when, t]);
   return (
     <div className='border-t border-border p-4'>
       {/* The hint drops under the title and search on a phone. */}
@@ -1679,8 +1988,9 @@ function Palette({
                 e.dataTransfer.setData(CROP_DRAG, c.id);
                 e.dataTransfer.effectAllowed = 'copy';
               }}
-              onClick={() => count && onPick(c.id)}
-              className='focus-ring flex w-full cursor-grab touch-manipulation items-center gap-2 rounded-lg bg-card p-1.5 text-left text-sm elevation-raised select-none hover:bg-muted active:cursor-grabbing [-webkit-touch-callout:none]'
+              aria-pressed={c.id === carried}
+              onClick={() => onPick(c.id)}
+              className='focus-ring flex w-full cursor-grab touch-manipulation items-center gap-2 rounded-lg bg-card p-1.5 text-left text-sm elevation-raised select-none hover:bg-muted active:cursor-grabbing aria-pressed:ring-2 aria-pressed:ring-primary [-webkit-touch-callout:none]'
             >
               <img
                 src={photo(c.id)}
@@ -1697,12 +2007,12 @@ function Palette({
                 <span
                   className={cn(
                     'block truncate text-xs',
-                    goes(c.id)
+                    c.when.now
                       ? 'font-medium text-primary-text'
                       : 'text-muted-foreground'
                   )}
                 >
-                  {goes(c.id) ? label(c.how) : t('planner.later')}
+                  {c.when.text}
                 </span>
               </span>
             </button>
@@ -1971,7 +2281,9 @@ function SectionPanel({
   count,
   sunHere,
   short,
-  onSwap,
+  onChoose,
+  rounds: turns,
+  onFollow,
   onPlanted,
   onDay,
   onSplit,
@@ -1999,7 +2311,12 @@ function SectionPanel({
   sunHere?: string;
   /** Its crop gets less sun than it needs. */
   short?: boolean;
-  onSwap: (crop: string) => void;
+  /** Choose a crop for it. */
+  onChoose: () => void;
+  /** Its crops in turn, and choosing the `k`th after the first; none before
+   *  the place's year is known. */
+  rounds?: Round[];
+  onFollow: (k: number) => void;
   onPlanted: (day: string | undefined) => void;
   /** The day it went in, put right. */
   onDay: (day: string) => void;
@@ -2040,14 +2357,8 @@ function SectionPanel({
   const site = { year, frost: advice };
   // When the place's climate kills it, going in on `from`, if before it is
   // ready (a perennial or a bulb: whenever).
-  const lostBy = (from: string) => {
-    const dies = crop ? fate(crop.id, need, from, site) : null;
-    if (!dies || !crop) return null;
-    if (!need?.days) return dies;
-    return grow && growth(crop.id, need, growAt(grow, s), from, dies.day) < 1
-      ? dies
-      : null;
-  };
+  const lostBy = (from: string) =>
+    crop ? lostOn(crop.id, need, growAt(grow, s), from, site) : null;
   // As planted, or as planned; and, not in yet and not going in now, what
   // putting it in today would do.
   const lost = crop && !gone ? lostBy(start) : null;
@@ -2113,18 +2424,9 @@ function SectionPanel({
       crop &&
       t('planner.sun.short', {
         crop: t(`crops.${crop.id}`),
-        count: crop.sun,
+        hours: crop.sun,
       }),
   ].filter((w): w is string => Boolean(w));
-  const options = useMemo(() => {
-    const sorted = [...CROPS].sort((a, z) =>
-      t(`crops.${a.id}`).localeCompare(t(`crops.${z.id}`))
-    );
-    return {
-      now: sorted.filter(c => advice.crops[c.id] === 'now'),
-      later: sorted.filter(c => advice.crops[c.id] !== 'now'),
-    };
-  }, [advice, t]);
   const near = notes(sections, index, garden.north ?? 0);
   // What grew here last, and the reasons asked for once it is marked lost.
   const before = pastAt(past, s)[0];
@@ -2139,9 +2441,6 @@ function SectionPanel({
 
   return (
     <div className='flex flex-col gap-4'>
-      <h2 className='type-micro text-muted-foreground'>
-        {placeName(t, s, garden)}
-      </h2>
       {sunHere ? (
         <p className='-mt-2 flex items-start gap-2 text-sm text-muted-foreground'>
           <Sun className='mt-0.5 size-4 shrink-0' />
@@ -2267,10 +2566,17 @@ function SectionPanel({
                               })
                             : '–'}
             </dd>
-            <dt className='text-muted-foreground'>{t('planner.nextYear')}</dt>
-            <dd className='text-foreground'>
-              {t(`planner.next.${nextYear(crop.id)}`)}
-            </dd>
+            {/* The family to follow it, where no crop is planned to. */}
+            {turns && turns.length > 1 ? null : (
+              <>
+                <dt className='text-muted-foreground'>
+                  {t('planner.nextYear')}
+                </dt>
+                <dd className='text-foreground'>
+                  {t(`planner.next.${nextYear(crop.id)}`)}
+                </dd>
+              </>
+            )}
             {before ? (
               <>
                 <dt className='text-muted-foreground'>{t('planner.before')}</dt>
@@ -2362,10 +2668,27 @@ function SectionPanel({
               ) : null}
             </div>
           ) : (
-            <Button onClick={() => onPlanted(today())} className='self-start'>
-              {t(goesIn([crop.id]))}
-            </Button>
+            <div className='flex flex-wrap gap-2'>
+              {/* Not the first thing to do while it can't go in yet. */}
+              <Button
+                variant={then === 'now' && !later ? 'default' : 'outline'}
+                onClick={() => onPlanted(today())}
+              >
+                {t(goesIn([crop.id]))}
+              </Button>
+              <Button variant='outline' onClick={onChoose}>
+                {t('planner.change')}
+              </Button>
+            </div>
           )}
+          {/* Nothing follows a crop that stays. */}
+          {turns?.[0]?.free ? (
+            <FollowOn
+              rounds={turns}
+              stop={nextOf(s)?.stop}
+              onChoose={onFollow}
+            />
+          ) : null}
           <div>
             <h3 className='type-micro mb-2 text-muted-foreground'>
               {t('planner.neighbours')}
@@ -2410,99 +2733,77 @@ function SectionPanel({
             )}
           </div>
         </>
-      ) : null}
-      <div className='flex flex-col gap-2'>
-        <label
-          htmlFor='planner-swap'
-          className='type-micro text-muted-foreground'
-        >
-          {t('planner.swap')}
-        </label>
-        <Select value={s.crop ?? undefined} onValueChange={onSwap}>
-          <SelectTrigger
-            id='planner-swap'
-            aria-label={t('planner.swap')}
-            className='w-full'
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectLabel>
-                {t('planner.goesInNow', { place: shownPlace(advice) })}
-              </SelectLabel>
-              {options.now.map(c => (
-                <SelectItem key={c.id} value={c.id}>
-                  {t(`crops.${c.id}`)}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-            <SelectGroup>
-              <SelectLabel>{t('planner.later')}</SelectLabel>
-              {options.later.map(c => (
-                <SelectItem key={c.id} value={c.id}>
-                  {t(`crops.${c.id}`)}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-        <div className='flex flex-wrap gap-2'>
-          <Button variant='outline' disabled={length < 0.6} onClick={onSplit}>
-            {t('planner.split')}
-          </Button>
-          <Button
-            variant='outline'
-            disabled={s.part === 0}
-            onClick={() => onMerge(-1)}
-          >
-            {t('planner.mergePrev')}
-          </Button>
-          <Button
-            variant='outline'
-            disabled={s.part === s.parts - 1}
-            onClick={() => onMerge(1)}
-          >
-            {t('planner.mergeNext')}
-          </Button>
-        </div>
-        <div className='flex items-center gap-2 text-sm'>
-          <span className='text-muted-foreground'>{t('planner.length')}</span>
-          <Button
-            variant='outline'
-            size='icon'
-            aria-label={t('planner.shorter')}
-            disabled={s.parts < 2 || length <= 0.31}
-            onClick={() => onLength(-0.1)}
-          >
-            <Minus className='size-4' />
-          </Button>
-          <span className='min-w-14 text-center text-foreground tabular-nums'>
-            {t('planner.lengthValue', { value: length.toFixed(1) })}
-          </span>
-          <Button
-            variant='outline'
-            size='icon'
-            aria-label={t('planner.longer')}
-            disabled={s.parts < 2}
-            onClick={() => onLength(0.1)}
-          >
-            <Plus className='size-4' />
-          </Button>
-        </div>
-        <Button
-          variant='ghost'
-          className='self-start text-destructive-text'
-          onClick={onDeleteBed}
-        >
-          <Trash2 className='size-4' />
-          {t(
-            garden.ground === 'rows'
-              ? 'planner.deleteStrip'
-              : 'planner.deleteBed'
-          )}
+      ) : (
+        <Button className='self-start' onClick={onChoose}>
+          {t('planner.choose')}
         </Button>
-      </div>
+      )}
+      {/* The bed's own shape, changed far less often than its crop. */}
+      <Collapsible>
+        <CollapsibleTrigger asChild>
+          <Button variant='ghost' className='group -ml-4 px-4'>
+            {t(garden.ground === 'rows' ? 'planner.editStrip' : 'planner.edit')}
+            <ChevronDown className='size-4 transition-transform duration-base group-data-[state=open]:rotate-180' />
+          </Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent className='flex flex-col gap-2 pt-2'>
+          <div className='flex flex-wrap gap-2'>
+            <Button variant='outline' disabled={length < 0.6} onClick={onSplit}>
+              {t('planner.split')}
+            </Button>
+            <Button
+              variant='outline'
+              disabled={s.part === 0}
+              onClick={() => onMerge(-1)}
+            >
+              {t('planner.mergePrev')}
+            </Button>
+            <Button
+              variant='outline'
+              disabled={s.part === s.parts - 1}
+              onClick={() => onMerge(1)}
+            >
+              {t('planner.mergeNext')}
+            </Button>
+          </div>
+          <div className='flex items-center gap-2 text-sm'>
+            <span className='text-muted-foreground'>{t('planner.length')}</span>
+            <Button
+              variant='outline'
+              size='icon'
+              aria-label={t('planner.shorter')}
+              disabled={s.parts < 2 || length <= 0.31}
+              onClick={() => onLength(-0.1)}
+            >
+              <Minus className='size-4' />
+            </Button>
+            <span className='min-w-14 text-center text-foreground tabular-nums'>
+              {t('planner.lengthValue', { value: length.toFixed(1) })}
+            </span>
+            <Button
+              variant='outline'
+              size='icon'
+              aria-label={t('planner.longer')}
+              disabled={s.parts < 2}
+              onClick={() => onLength(0.1)}
+            >
+              <Plus className='size-4' />
+            </Button>
+          </div>
+          <Button
+            variant='ghost'
+            className='self-start text-destructive-text'
+            onClick={onDeleteBed}
+          >
+            <Trash2 className='size-4' />
+            {t(
+              garden.ground === 'rows'
+                ? 'planner.deleteStrip'
+                : 'planner.deleteBed'
+            )}
+          </Button>
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   );
 }

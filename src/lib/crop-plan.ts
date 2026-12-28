@@ -257,7 +257,7 @@ export function arrange(
   const crops = order
     .map(i => sections[i])
     .filter(s => s.crop)
-    .map(s => ({ crop: s.crop!, sow: s.sow }));
+    .map(s => ({ crop: s.crop!, sow: s.sow, next: s.next }));
   const family = (crop: string) => familyOf(crop) ?? crop;
   const height = (crop: string) => PLANT_LOOK[crop]?.height ?? 0;
   const families = [...new Set(crops.map(c => family(c.crop)))];
@@ -318,7 +318,12 @@ export function arrange(
   const out = sections.map(s => ({ ...s }));
   order.forEach((i, p) => {
     const c = laid[p];
-    out[i] = { ...out[i], crop: c?.crop ?? null, sow: c ? c.sow : undefined };
+    out[i] = {
+      ...out[i],
+      crop: c?.crop ?? null,
+      sow: c?.sow,
+      next: c?.next,
+    };
   });
   return out;
 }
