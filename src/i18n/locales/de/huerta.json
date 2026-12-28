@@ -261,6 +261,7 @@
     "coming": {
       "title": "Demnächst",
       "ready": "{{crop}}: Erntezeit",
+      "after": "nach: {{crop}}",
       "sow": "{{crop}}: säen",
       "plant": "{{crop}}: pflanzen",
       "wait": "{{crop}}: {{reason}}",
@@ -2442,6 +2443,18 @@
     "edit": "Beet bearbeiten",
     "editStrip": "Streifen bearbeiten",
     "carry": "{{crop}}: Tippe auf das Beet dafür",
+    "then": {
+      "title": "Danach",
+      "sow": "Säen um den {{date}}",
+      "plant": "Pflanzen um den {{date}}",
+      "choose": "Wähl, was folgt",
+      "ask": "{{crop}}: Was kommt danach?",
+      "free": "Der Platz wird um den {{date}} frei. Was auf deine Wahl folgt, plant Huerta.",
+      "leave": "Leer lassen",
+      "empty": "Der Platz bleibt leer.",
+      "none": "Noch nichts geplant.",
+      "list": "Danach: {{crops}}"
+    },
     "likes": {
       "title": "Was isst du gern?",
       "text": "„Für mich planen“ gibt diesen Kulturen zuerst einen Platz und füllt den Rest mit dem, was bei dir sonst in die Erde kommt.",

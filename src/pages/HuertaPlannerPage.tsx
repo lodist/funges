@@ -8,7 +8,18 @@ import { GardenPicker } from '@/components/GardenPicker';
 import { CropDialog, LikesDialog, type When } from '@/components/CropDialog';
 import { PlanDialog } from '@/components/PlanDialog';
 import { CropList } from '@/components/CropList';
+import { FollowOn } from '@/components/FollowOn';
 import { arrange } from '@/lib/crop-plan';
+import {
+  follow,
+  followed,
+  goesIn as goesInAfter,
+  nextOf,
+  rounds,
+  takeOver,
+  type Course,
+  type Round,
+} from '@/lib/follow-on';
 import { GardenThisWeek } from '@/components/GardenThisWeek';
 import { PlacePicker } from '@/components/PlacePicker';
 import { ScopeHeader } from '@/components/ScopeHeader';
@@ -20,6 +31,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
+import { DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
   Sheet,
@@ -191,6 +203,8 @@ const dayAt = (k: number) => (k ? monthAhead(today(), k) : today());
 /** A first plan holds this many different crops, else it is for the next
  *  month that has them. */
 const FIRST_CROPS = 3;
+/** The crops that follow named in a line of the list, at most. */
+const THEN_NAMED = 4;
 /** A liked crop that goes in within this many months keeps a place. */
 const LIKED_AHEAD = 3;
 /** A stage on the timeline as the drawing's plants show it. */
@@ -236,7 +250,10 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const [placeAdvice, setAdvice] = useState<PlaceAdvice>(SAMPLE_ADVICE);
   const [sample, setSample] = useState(true);
   const [needs, setNeeds] = useState<Record<string, CropNeeds>>({});
-  const [plan, setPlan] = useState<Plan | null>(() => loadPlan());
+  // They are here, or won't come: a first plan's dates need them.
+  const [needed, setNeeded] = useState(!huertaApiConfigured);
+  // The plan as it is kept; `plan`, below, has what follows each crop too.
+  const [kept, setPlan] = useState<Plan | null>(() => loadPlan());
   // The sections just planted, while their plants come up.
   const [fresh, setFresh] = useState<number[]>([]);
   // The sections selected: a tap picks one alone (again: none), the Select
@@ -250,6 +267,8 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const [choosing, setChoosing] = useState<'crop' | 'plan' | 'likes' | null>(
     null
   );
+  // Choosing what follows in the section selected: the which-th after it.
+  const [following, setFollowing] = useState<number | null>(null);
   // The months ahead "Plan it for me" is asked to plan for.
   const [ahead, setAhead] = useState(0);
   // The drawing's Select tool is on: a phone's sheet waits until it is done.
@@ -266,7 +285,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const modelRef = useRef<HTMLDivElement>(null);
   // When the crops not yet in go in: today (0), or the 1st of a month ahead
   // (1-12). It opens on the month the plan was left planned for.
-  const forMonths = plannedFor(plan);
+  const forMonths = plannedFor(kept);
   // The timeline: how many weeks ahead the drawing shows (0: today).
   const [weeks, setWeeks] = useState(0);
   const later = useDeferredValue(weeks);
@@ -274,20 +293,23 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   // this week's jobs, not one long scroll; the garden first, a field (an
   // open plot in rows, planned by crop) its list.
   const [tab, setTab] = useState<'garden' | 'list' | 'week'>(() =>
-    plan?.garden.ground === 'rows' ? 'list' : 'garden'
+    kept?.garden.ground === 'rows' ? 'list' : 'garden'
   );
   const { year, state: yearState } = useHuertaYearLoad();
   // This week's statuses for the garden's own soil (lib/soil).
-  const soil = gardenSoil(plan?.garden, year?.soil);
+  const soil = gardenSoil(kept?.garden, year?.soil);
   const advice = forSoil(placeAdvice, needs, soil.texture, today());
   // How crops grow here: the calendar's model, fed by the warmth they have
   // had, with the garden's soil (lib/garden-week growIn).
   const grow = useMemo(
-    () => growIn(year, soil.texture, placeAdvice.warm, plan?.garden),
-    [year, soil.texture, placeAdvice.warm, plan?.garden]
+    () => growIn(year, soil.texture, placeAdvice.warm, kept?.garden),
+    [year, soil.texture, placeAdvice.warm, kept?.garden]
   );
   // Where the simulator reads what kills a crop at the place.
-  const site = { year, frost: advice };
+  const site = useMemo(
+    () => ({ year, frost: placeAdvice }),
+    [year, placeAdvice]
+  );
   // Whether a crop put in on a day is ready before the place's cold ends it.
   // Asked for every crop as the page draws, so each day is worked out once.
   const lives = useMemo(() => {
@@ -296,11 +318,29 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       const key = `${id} ${day}`;
       const was = known.get(key);
       if (was !== undefined) return was;
-      const is = !lostOn(id, needs[id], grow, day, { year, frost: advice });
+      const is = !lostOn(id, needs[id], grow, day, site);
       known.set(key, is);
       return is;
     };
-  }, [needs, grow, year, advice]);
+  }, [needs, grow, site]);
+  // What follows each crop, and when: worked out from the crops' growth, so
+  // none before the place's year is known.
+  const now = today();
+  const course = useMemo<Course | null>(
+    () =>
+      grow && year?.crops && Object.keys(needs).length
+        ? { today: now, needs, grow, place: site, lives }
+        : null,
+    [now, needs, grow, year, site, lives]
+  );
+  const plan = useMemo(
+    () => (kept && course ? followed(kept, course) : kept),
+    [kept, course]
+  );
+  const spots = useMemo(
+    () => (plan && course ? plan.sections.map(x => rounds(x, course)) : null),
+    [plan, course]
+  );
   // The visitor's own advice, when they chose a place; else the sample at once.
   const [settled, setSettled] = useState(
     () => !(huertaApiConfigured && savedPlace())
@@ -322,7 +362,8 @@ function Planner({ onMoved }: { onMoved: () => void }) {
         .finally(() => live && setSettled(true));
     fetchNeeds()
       .then(n => live && setNeeds(n))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => live && setNeeded(true));
     return () => {
       live = false;
     };
@@ -443,8 +484,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const waiting =
     huertaApiConfigured &&
     Boolean(savedPlace()) &&
-    !year &&
-    yearState === 'loading';
+    ((!year && yearState === 'loading') || !needed);
   useEffect(() => {
     if (plan || !settled || waiting) return;
     const { k, sections } = soonest(
@@ -453,18 +493,21 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       ahead => fill(START, layout(START), ahead),
       FIRST_CROPS
     );
-    const fresh = { garden: START, sections, from: dayAt(k) };
+    const first = { garden: START, sections, from: dayAt(k) };
+    const fresh = course ? followed(first, course) : first;
     setPlan(fresh);
     // The sample's plan is not kept: the visitor's own place may follow.
     if (!sample) savePlan(fresh);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settled, waiting]);
 
-  const update = (next: Plan, from = planDay) => {
+  // `again`: sections whose crops to come are planned on for the year.
+  const update = (next: Plan, from = planDay, again?: number[]) => {
     if (plan) setPast(p => [...p.slice(1 - UNDO_STEPS), plan]);
     // A change of the gardener's own: the plan has been looked at (the
     // guide's second step).
-    const seen = { ...next, from, done: { [KEPT]: today(), ...next.done } };
+    const own = { ...next, from, done: { [KEPT]: today(), ...next.done } };
+    const seen = course ? followed(own, course, again) : own;
     setPlan(seen);
     savePlan(seen);
   };
@@ -508,10 +551,14 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const planIt = (g: Garden) => {
     if (!plan) return;
     const some = patch === null && sel.length ? sel : undefined;
+    // What follows is planned anew with them.
+    const bare = plan.sections.map((x, i) =>
+      !some || some.includes(i) ? { ...x, next: undefined } : x
+    );
     const { k, sections } = soonest(
       ahead,
       today(),
-      n => fill(g, plan.sections, n, { past: plan.past, only: some }),
+      n => fill(g, bare, n, { past: plan.past, only: some }),
       1,
       some,
       g.fromLikes ? g.likes : undefined
@@ -602,9 +649,29 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     const dies = fate(x.crop, need, x.planted, site);
     return readyDay(x.crop, need, growAt(grow, x), x.planted, dies?.day);
   };
-  // Planted sections taken out today, and what goes in now planned in their
-  // place (not a family that grew there in the last year). A harvest takes
-  // out only the sowings that are ready, or over.
+  // Sections taken out today, and what was planned to follow in their place,
+  // else what goes in now (not a family that grew there in the last year).
+  const takeOut = (ids: number[], how: Grown['end'], why?: LostTo) => {
+    if (!plan) return;
+    const next = finish(plan, ids, today(), how, said, why);
+    update(
+      {
+        ...next,
+        sections: takeOver(
+          plan,
+          next,
+          ids,
+          id => goesOn(id, 0),
+          (sections, only) =>
+            fill(plan.garden, sections, 0, { past: next.past, only }),
+          today()
+        ),
+      },
+      planDay,
+      ids
+    );
+  };
+  // A harvest takes out only the sowings that are ready, or over.
   const end = (ids: number[], how: Grown['end'], why?: LostTo) => {
     if (!plan) return;
     const ripe =
@@ -627,15 +694,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
             );
           })
         : [];
-    const out = ripe.length ? ripe : ids;
-    const next = finish(plan, out, today(), how, said, why);
-    update({
-      ...next,
-      sections: fill(plan.garden, next.sections, 0, {
-        past: next.past,
-        only: out,
-      }),
-    });
+    takeOut(ripe.length ? ripe : ids, how, why);
   };
   const clear = () => {
     setSel([]);
@@ -649,6 +708,22 @@ function Planner({ onMoved }: { onMoved: () => void }) {
     toDrawing();
   };
   const name = (id: string) => t(`crops.${id}`);
+  // What follows in these sections, by name, in turn: "Then: Kale, Garlic".
+  // Over many sections, the ones that follow most.
+  const thenOf = (ids: number[]) => {
+    const times = new Map<string, number>();
+    for (const i of ids)
+      for (const r of spots?.[i]?.slice(1) ?? [])
+        times.set(r.crop, (times.get(r.crop) ?? 0) + 1);
+    const most = [...times].sort((a, z) => z[1] - a[1]).slice(0, THEN_NAMED);
+    return most.length
+      ? t('planner.then.list', {
+          crops:
+            most.map(([id]) => name(id)).join(', ') +
+            (times.size > THEN_NAMED ? ' …' : ''),
+        })
+      : null;
+  };
   // The day a section's crop is ready, as its panel says it (none where it
   // goes in when it comes to nothing).
   const readyOf = (i: number) => {
@@ -739,10 +814,22 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const allPlanted = chosen.every(i => plan.sections[i].planted);
   const tabs = isMobile && !sample;
   const view = tabs ? tab : null;
-  // The timeline's day: each section's stage then, and the drawing that day.
+  // The timeline's day: what grows in each section then (its crop, or by then
+  // one that follows it), its stage, and the drawing that day.
+  const then = plan.sections.map((x, i): Section => {
+    const round =
+      later &&
+      spots?.[i]
+        .slice(1)
+        .filter(r => r.from <= shownDay)
+        .pop();
+    return round
+      ? { ...x, crop: round.crop, planted: undefined, sow: round.from }
+      : x;
+  });
   const stages =
     later && grow
-      ? plan.sections.map(x =>
+      ? then.map(x =>
           // Planned, but going in when it comes to nothing (soil too warm
           // for its seed, days long enough to bolt it, none outdoors here):
           // it won't go in. (One put in too late grows until the place's
@@ -791,13 +878,11 @@ function Planner({ onMoved }: { onMoved: () => void }) {
             )
           )
         );
-  const drawn = plan.sections.map((x, i) =>
-    gone(x, i) ? { ...x, crop: null } : x
-  );
+  const drawn = then.map((x, i) => (gone(x, i) ? { ...x, crop: null } : x));
   const cropsAt = (want: GrowthStage[]) =>
     [
       ...new Set(
-        plan.sections
+        then
           .filter((x, i) => x.crop && stages && want.includes(stages[i]))
           .map(x => name(x.crop!))
       ),
@@ -811,8 +896,9 @@ function Planner({ onMoved }: { onMoved: () => void }) {
   const left = plan.garden.fromLikes
     ? (plan.garden.likes ?? []).filter(
         id =>
-          !plan.sections.some(x => x.crop === id) &&
-          !plan.past?.some(g => g.crop === id)
+          !plan.sections.some(
+            x => x.crop === id || nextOf(x)?.crops.includes(id)
+          ) && !plan.past?.some(g => g.crop === id)
       )
     : [];
   // What is selected: beside the drawing on a computer, in a sheet over the
@@ -964,6 +1050,8 @@ function Planner({ onMoved }: { onMoved: () => void }) {
           sunHere={sunHere(s)}
           short={shortOfSun(s, sun)}
           onChoose={() => setChoosing('crop')}
+          rounds={spots?.[plan.sections.indexOf(s)]}
+          onFollow={setFollowing}
           onPlanted={planted => plantOn(chosen, planted)}
           past={plan.past}
           onEnd={(how, why) => end(chosen, how, why)}
@@ -1015,6 +1103,46 @@ function Planner({ onMoved }: { onMoved: () => void }) {
       ) : null}
     </>
   );
+  // Choosing what follows: the crop before it, when each goes in once that is
+  // out, and the choice kept, with what comes after it planned on.
+  const before =
+    following !== null && s
+      ? (spots?.[plan.sections.indexOf(s)][following] ?? null)
+      : null;
+  const longDay = (day: string) =>
+    new Intl.DateTimeFormat(i18n.language, {
+      day: 'numeric',
+      month: 'long',
+    }).format(new Date(`${day}T12:00:00`));
+  const freeAfter = before?.free && before.free > now ? before.free : now;
+  const dayAfter = (id: string) => course && goesInAfter(id, freeAfter, course);
+  const whenAfter: When = id => {
+    const day = dayAfter(id);
+    return day
+      ? {
+          now: day <= addDays(freeAfter, 14),
+          text: t(
+            CROP[id].how === 'sow' ? 'planner.sowIn' : 'planner.plantIn',
+            { month: monthName(day) }
+          ),
+        }
+      : { now: false, text: t('status.not_here') };
+  };
+  const goOn = (crop: string | null) => {
+    if (!s || following === null) return;
+    const i = plan.sections.indexOf(s);
+    update(
+      {
+        ...plan,
+        sections: plan.sections.map(x =>
+          x === s ? follow(x, following, crop) : x
+        ),
+      },
+      planDay,
+      [i]
+    );
+    setFollowing(null);
+  };
   const tools = (
     <div
       className={cn(
@@ -1344,18 +1472,10 @@ function Planner({ onMoved }: { onMoved: () => void }) {
               }}
               onShow={show}
               folded={!isMobile}
-              onReplan={ids => {
-                // A crop the climate ends before it is ready is kept as lost
-                // to the cold; its beds count as empty again.
-                const next = finish(plan, ids, today(), 'lost', said, 'cold');
-                update({
-                  ...next,
-                  sections: fill(plan.garden, next.sections, 0, {
-                    past: next.past,
-                    only: ids,
-                  }),
-                });
-              }}
+              follows={i => spots?.[i][1]}
+              // A crop the climate ends before it is ready is kept as lost to
+              // the cold.
+              onReplan={ids => takeOut(ids, 'lost', 'cold')}
               onEnd={ids => end(ids, 'harvested')}
               onRate={(at, rating) =>
                 update({
@@ -1383,6 +1503,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
               dayOf={dayOf}
               today={today()}
               readyOf={readyOf}
+              thenOf={thenOf}
               onSections={sections => update({ ...plan, sections })}
               onShow={show}
             />
@@ -1462,7 +1583,10 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                     }
                     label={
                       s?.crop
-                        ? { name: name(s.crop), count: count(s) }
+                        ? {
+                            name: name(then[chosen[0]].crop!),
+                            count: count(then[chosen[0]]),
+                          }
                         : undefined
                     }
                     title={t('planner.model')}
@@ -1577,6 +1701,7 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                           dayOf={dayOf}
                           today={today()}
                           readyOf={readyOf}
+                          thenOf={thenOf}
                           onSections={sections => update({ ...plan, sections })}
                           onShow={show}
                         />
@@ -1625,6 +1750,11 @@ function Planner({ onMoved }: { onMoved: () => void }) {
                                   <span className='block text-xs text-muted-foreground'>
                                     {placeName(t, x, plan.garden)}
                                   </span>
+                                  {thenOf([i]) ? (
+                                    <span className='block text-xs text-muted-foreground'>
+                                      {thenOf([i])}
+                                    </span>
+                                  ) : null}
                                 </span>
                                 <span className='flex items-center gap-1 text-xs text-muted-foreground tabular-nums'>
                                   {x.planted ? (
@@ -1691,6 +1821,26 @@ function Planner({ onMoved }: { onMoved: () => void }) {
           setChoosing(null);
         }}
       />
+      <CropDialog
+        open={before !== null}
+        onClose={() => setFollowing(null)}
+        title={before ? t('planner.then.ask', { crop: name(before.crop) }) : ''}
+        text={
+          before?.free
+            ? t('planner.then.free', { date: longDay(before.free) })
+            : undefined
+        }
+        // Not those that go in nowhere here.
+        crops={before ? CROPS.filter(c => dayAfter(c.id)) : []}
+        when={whenAfter}
+        onPick={goOn}
+      >
+        <DialogFooter>
+          <Button variant='outline' onClick={() => goOn(null)}>
+            {t('planner.then.leave')}
+          </Button>
+        </DialogFooter>
+      </CropDialog>
       <PlanDialog
         open={choosing === 'plan'}
         onClose={() => setChoosing(null)}
@@ -2132,6 +2282,8 @@ function SectionPanel({
   sunHere,
   short,
   onChoose,
+  rounds: turns,
+  onFollow,
   onPlanted,
   onDay,
   onSplit,
@@ -2161,6 +2313,10 @@ function SectionPanel({
   short?: boolean;
   /** Choose a crop for it. */
   onChoose: () => void;
+  /** Its crops in turn, and choosing the `k`th after the first; none before
+   *  the place's year is known. */
+  rounds?: Round[];
+  onFollow: (k: number) => void;
   onPlanted: (day: string | undefined) => void;
   /** The day it went in, put right. */
   onDay: (day: string) => void;
@@ -2410,10 +2566,17 @@ function SectionPanel({
                               })
                             : '–'}
             </dd>
-            <dt className='text-muted-foreground'>{t('planner.nextYear')}</dt>
-            <dd className='text-foreground'>
-              {t(`planner.next.${nextYear(crop.id)}`)}
-            </dd>
+            {/* The family to follow it, where no crop is planned to. */}
+            {turns && turns.length > 1 ? null : (
+              <>
+                <dt className='text-muted-foreground'>
+                  {t('planner.nextYear')}
+                </dt>
+                <dd className='text-foreground'>
+                  {t(`planner.next.${nextYear(crop.id)}`)}
+                </dd>
+              </>
+            )}
             {before ? (
               <>
                 <dt className='text-muted-foreground'>{t('planner.before')}</dt>
@@ -2518,6 +2681,14 @@ function SectionPanel({
               </Button>
             </div>
           )}
+          {/* Nothing follows a crop that stays. */}
+          {turns?.[0]?.free ? (
+            <FollowOn
+              rounds={turns}
+              stop={nextOf(s)?.stop}
+              onChoose={onFollow}
+            />
+          ) : null}
           <div>
             <h3 className='type-micro mb-2 text-muted-foreground'>
               {t('planner.neighbours')}

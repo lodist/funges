@@ -261,6 +261,7 @@
     "coming": {
       "title": "À venir",
       "ready": "{{crop}} : à récolter",
+      "after": "après : {{crop}}",
       "sow": "{{crop}} : semer",
       "plant": "{{crop}} : planter",
       "wait": "{{crop}} : {{reason}}",
@@ -2442,6 +2443,18 @@
     "edit": "Modifier la planche",
     "editStrip": "Modifier la bande",
     "carry": "{{crop}} : touchez la planche où la mettre",
+    "then": {
+      "title": "Ensuite",
+      "sow": "Semer vers le {{date}}",
+      "plant": "Planter vers le {{date}}",
+      "choose": "Choisir la suite",
+      "ask": "{{crop}} : et ensuite ?",
+      "free": "La place se libère vers le {{date}}. Huerta planifie ce qui suit votre choix.",
+      "leave": "Laisser vide",
+      "empty": "La place reste vide.",
+      "none": "Rien de prévu pour l'instant.",
+      "list": "Ensuite : {{crops}}"
+    },
     "likes": {
       "title": "Qu'aimez-vous manger ?",
       "text": "« Planifiez pour moi » leur donne une place en premier et remplit le reste avec ce qui se met en terre chez vous.",

@@ -81,6 +81,7 @@ export function GardenThisWeek({
   year,
   today,
   where,
+  follows,
   onSow,
   onUnsow,
   onDone,
@@ -99,6 +100,8 @@ export function GardenThisWeek({
   today: string;
   /** A section's name: "Bed 2, north half". */
   where: (index: number) => string;
+  /** What goes into a section after its crop, and when. */
+  follows?: (index: number) => { crop: string; from: string } | undefined;
   /** Mark sections sown or planted today. */
   onSow: (at: number[]) => void;
   /** Put sections back to planned: a sowing ticked by mistake. */
@@ -280,7 +283,7 @@ export function GardenThisWeek({
         },
       ];
     });
-  const coming = comingUp(plan, advice, needs, today, year);
+  const coming = comingUp(plan, advice, needs, today, year, follows);
   // Ticked in the last week, to take back if it was a slip: jobs (as the
   // week would list them without their ticks) and sowings.
   const lately = (day: string | undefined) =>
@@ -557,7 +560,9 @@ export function GardenThisWeek({
           </h3>
           <ul className='flex flex-col gap-1'>
             {coming.map(c => (
-              <li key={`${c.kind}:${c.crop}:${'day' in c ? c.day : ''}`}>
+              <li
+                key={`${c.kind}:${c.crop}:${'day' in c ? c.day : ''}:${'after' in c ? c.after : ''}`}
+              >
                 <button
                   type='button'
                   onClick={() => onShow(c.at)}
@@ -582,7 +587,9 @@ export function GardenThisWeek({
                             })}
                     </span>
                     <span className='block text-xs text-muted-foreground'>
-                      {beds(c.at)}
+                      {c.kind === 'sow' && c.after
+                        ? `${beds(c.at)} · ${t('week.coming.after', { crop: name(c.after) })}`
+                        : beds(c.at)}
                     </span>
                   </span>
                 </button>

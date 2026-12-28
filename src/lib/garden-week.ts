@@ -973,7 +973,8 @@ export function toSow(plan: Plan, crop: string, today: string) {
 
 export type Coming =
   | { kind: 'ready'; crop: string; day: string; at: number[] }
-  | { kind: 'sow'; crop: string; day: string; at: number[] }
+  /** `after`: once this crop, still in the bed, is out. */
+  | { kind: 'sow'; crop: string; day: string; at: number[]; after?: string }
   | { kind: 'wait'; crop: string; status: CropStatus; at: number[] };
 const AHEAD_DAYS = 28;
 /** Crops whose first harvest is not a matter of weeks (perennials, flowers
@@ -1051,7 +1052,8 @@ export const stageHarvest = (
   NOTED.has(crop) || COVER.has(crop) ? 0 : (year?.crops[crop]?.harvest ?? 0);
 
 /** The next four weeks in the garden: planted crops coming ready (unless
- *  they die first: To do warns of that), planned sowings coming up, and
+ *  they die first: To do warns of that), planned sowings coming up, those that
+ *  follow a crop in the ground among them (`follows`: each section's), and
  *  crops whose day has come but which wait for the weather (with the
  *  reason). Soonest first, waits last; one entry per crop and day, with its
  *  sections. */
@@ -1060,7 +1062,8 @@ export function comingUp(
   advice: PlaceAdvice,
   needs: Record<string, CropNeeds>,
   today: string,
-  year?: PlaceYear | null
+  year?: PlaceYear | null,
+  follows?: (i: number) => { crop: string; from: string } | undefined
 ): Coming[] {
   const soil = gardenSoil(plan.garden, year?.soil);
   const week = forSoil(advice, needs, soil.texture, today);
@@ -1074,6 +1077,19 @@ export function comingUp(
   plan.sections.forEach((s, i) => {
     const crop = s.crop;
     if (!crop) return;
+    const next = s.planted ? follows?.(i) : undefined;
+    if (next && next.from > today && days(today, next.from) <= AHEAD_DAYS)
+      add(
+        `sow:${next.crop}:${next.from}:${crop}`,
+        () => ({
+          kind: 'sow',
+          crop: next.crop,
+          day: next.from,
+          at: [],
+          after: crop,
+        }),
+        i
+      );
     if (s.planted) {
       const need = needs[crop];
       if (!grow || !need?.days || NOTED.has(crop)) return;

@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { CROPS, huertaImage, type Crop } from '@/lib/huerta';
 import { plain } from '@/lib/huerta-api';
 import { Check, Search } from '@/lib/icons';
+import { COMMON } from '@/lib/planner';
 import { cn } from '@/lib/utils';
 
 /** When a crop goes in, in words ("Sow now", "Plant in May"), and whether
@@ -160,11 +161,6 @@ export function CropDialog({
 
 /** What is eaten, not grown for its flowers or dug in. */
 const EDIBLE = CROPS.filter(c => c.kind !== 'flower' && c.kind !== 'cover');
-/** What most kitchen gardens grow, at the top of the list. */
-const FAVOURITES =
-  'tomato lettuce courgette carrot potato strawberry green_beans cucumber pepper onion_sets peas garlic radish spinach basil parsley'.split(
-    ' '
-  );
 
 /** "What do you like to eat?": the crops "Plan it for me" starts from. */
 export function LikesDialog({
@@ -196,7 +192,7 @@ export function LikesDialog({
       title={t('planner.likes.title')}
       text={t('planner.likes.text')}
       crops={EDIBLE}
-      first={FAVOURITES}
+      first={COMMON}
       when={when}
       picked={picked}
       onPick={crop =>

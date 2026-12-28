@@ -339,18 +339,23 @@ export function plantedGrowth(
   }
 
   // harvest_span, for this one sowing.
+  // Put in while nothing grows yet (kale in March where spring comes late), a
+  // crop's winter is the next one: the end of this one is no regrowth, which
+  // called it ready a week after it went in.
+  const up = dormant[s] ? grow(s) : s;
   let H = h;
   let season = s;
   let slept = false;
   if (bio.end === 'growth' || bio.end === 'hold' || bio.end === 'winter') {
-    for (let i = s; i < Math.min(H, RUN); i++) if (dormant[i]) slept = true;
+    for (let i = bio.end === 'winter' ? up : s; i < Math.min(H, RUN); i++)
+      if (dormant[i]) slept = true;
   }
   if (bio.end === 'growth' || bio.end === 'hold') {
     const clip = Math.min(Math.max(H, 0), RUN - 1);
     if (slept && dormant[clip]) H = grow(clip);
     season = slept ? H : s;
   } else if (bio.end === 'winter') {
-    const regrow = grow(rest(s));
+    const regrow = grow(rest(up));
     if (slept && H > regrow) H = regrow;
   }
   let E = H + round(7 * bio.pick);
@@ -389,7 +394,7 @@ export function plantedGrowth(
       const target = grown[Math.min(Math.max(H, 0), RUN)] + 7 * bio.pick;
       const at = grown.findIndex(g => g >= target);
       E = at < 0 ? RUN + 1 : at;
-      const sleep = rest(s);
+      const sleep = rest(up);
       let spring = sleep < NEVER ? grow(sleep) + BOLT : NEVER;
       const coldest = after(coldestMid(normal) + 1, s);
       const warmAgain = nextWhere(usual.map(a => a >= bio.tlo))(coldest);

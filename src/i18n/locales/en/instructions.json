@@ -200,7 +200,7 @@
         },
         "auto": {
           "title": "Plan it for me",
-          "text": "Choose when to plan for: now, or one of the next twelve months. Pick what you like to eat and Huerta gives those crops a place first. Your picks are kept for the next plan until you tap Reset beside them. Or pick a kind of garden (a mixed garden, vegetables only, vegetables with flowers at each bed's end, fruit first or herbs and flowers) and Huerta fills the beds with crops that can go in then at your place. Each bed gets one family. Onions and garlic stay away from peas and beans, tall crops go to the north end and each crop goes where it gets the sun it needs. No family goes back into last year's bed. What's planted stays. With beds selected, only those are planned. When nothing goes in at that time, it plans for the next month something does."
+          "text": "Choose when to plan for: now, or one of the next twelve months. Pick what you like to eat and Huerta gives those crops a place first. Your picks are kept for the next plan until you tap Reset beside them. Or pick a kind of garden (a mixed garden, vegetables only, vegetables with flowers at each bed's end, fruit first or herbs and flowers) and Huerta fills the beds with crops that can go in then at your place. Each bed gets one family. Onions and garlic stay away from peas and beans, tall crops go to the north end and each crop goes where it gets the sun it needs. No family goes back into last year's bed. What's planted stays. With beds selected, only those are planned. When nothing goes in at that time, it plans for the next month something does. It also plans what follows each harvest, about a year ahead."
         },
         "undo": {
           "title": "Undo",
@@ -228,7 +228,7 @@
         },
         "timeline": {
           "title": "Timeline",
-          "text": "Slide it to see your garden in the weeks ahead: what's growing, what's ready and what the cold will kill. Faded plants are planned but not in the ground yet."
+          "text": "Slide it to see your garden in the weeks ahead: what's growing, what's ready, what follows each harvest and what the cold will kill. Faded plants are planned but not in the ground yet."
         },
         "sun": {
           "title": "This spot",
@@ -240,7 +240,11 @@
         },
         "facts": {
           "title": "How it grows here",
-          "text": "How many plants fit, how far apart they go, when they'll be ready and which family should follow next year."
+          "text": "How many plants fit, how far apart they go and when they'll be ready."
+        },
+        "then": {
+          "title": "After this",
+          "text": "What goes into this spot once its crop is out, and around when. Huerta plans about a year ahead, each crop from another family than the ones before it, and the dates move along when a crop goes in later or grows faster. Tap one to choose another crop or to leave the place empty. Huerta plans on from your choice. Where nothing follows, “How it grows here” says which family should come next year."
         },
         "ifNow": {
           "title": "If it goes in today",
@@ -271,7 +275,7 @@
         },
         "finish": {
           "title": "When a crop is done",
-          "text": "When you've picked the last of it or it has failed, say so in its bed: harvested, or lost and why. It goes into “This season”. Next year Huerta keeps each family out of the beds it just grew in."
+          "text": "When you've picked the last of it or it has failed, say so in its bed: harvested, or lost and why. It goes into “This season”. The crop planned to follow takes its place. Next year Huerta keeps each family out of the beds it just grew in."
         }
       }
     },

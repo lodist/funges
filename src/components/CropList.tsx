@@ -56,6 +56,7 @@ export function CropList({
   dayOf,
   today,
   readyOf,
+  thenOf,
   onSections,
   onShow,
 }: {
@@ -67,6 +68,8 @@ export function CropList({
   today: string;
   /** The day a section's crop is ready, YYYY-MM-DD; null when not known. */
   readyOf: (index: number) => string | null;
+  /** What follows a line's crop in its sections, in words; null: nothing. */
+  thenOf: (ids: number[]) => string | null;
   /** The plan's sections changed (one Undo step). */
   onSections: (sections: Section[]) => void;
   /** A line's sections, selected on the drawing. */
@@ -231,6 +234,9 @@ export function CropList({
                       {ready
                         ? `${goes} · ${t('planner.list.ready', { date: date(ready) })}`
                         : goes}
+                      {thenOf(line.ids) ? (
+                        <span className='block'>{thenOf(line.ids)}</span>
+                      ) : null}
                     </p>
                     {line.planted ? null : (
                       <div className='flex shrink-0 items-center'>

@@ -261,6 +261,7 @@
     "coming": {
       "title": "Próximamente",
       "ready": "{{crop}}: hora de cosechar",
+      "after": "después de: {{crop}}",
       "sow": "{{crop}}: sembrar",
       "plant": "{{crop}}: plantar",
       "wait": "{{crop}}: {{reason}}",
@@ -2442,6 +2443,18 @@
     "edit": "Editar bancal",
     "editStrip": "Editar franja",
     "carry": "{{crop}}: toca el bancal donde va",
+    "then": {
+      "title": "Después",
+      "sow": "Sembrar hacia el {{date}}",
+      "plant": "Plantar hacia el {{date}}",
+      "choose": "Elige qué viene después",
+      "ask": "{{crop}}: ¿qué viene después?",
+      "free": "El sitio queda libre hacia el {{date}}. Huerta planifica lo que sigue a tu elección.",
+      "leave": "Dejarlo vacío",
+      "empty": "El sitio se queda vacío.",
+      "none": "Aún no hay nada planificado.",
+      "list": "Después: {{crops}}"
+    },
     "likes": {
       "title": "¿Qué te gusta comer?",
       "text": "«Planifícalo por mí» les da sitio primero y llena el resto con lo demás que se siembra en tu zona.",
