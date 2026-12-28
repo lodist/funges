@@ -1,4 +1,5 @@
 import {
+  BarChart2,
   CalendarRange,
   ChefHat,
   Database,
@@ -26,7 +27,7 @@ export interface NavItem {
  *  menu, which stands in for the nav while it fills the screen). Six items
  *  is the ceiling: at the 320px minimum width a seventh falls under the 44px
  *  touch floor. Identify holds the thumb's slot because it is the field
- *  action; Data, a planning page, lives in the Settings hub on phones.
+ *  action; Species, a reference, lives in the Settings hub on phones.
  *  Huerta's pages are in the app language's words (German pages under /de),
  *  its own Settings last. */
 export const navItems = (space: Space, language: string): NavItem[] =>
@@ -73,6 +74,6 @@ export const navItems = (space: Space, language: string): NavItem[] =>
           reloadDocument: true,
         },
         { url: `${basePath}recipes`, icon: ChefHat, label: 'recipes' },
-        { url: `${basePath}species`, icon: Database, label: 'species' },
+        { url: `${basePath}data`, icon: BarChart2, label: 'data' },
         { url: `${basePath}settings`, icon: Settings, label: 'settings' },
       ];

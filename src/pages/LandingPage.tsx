@@ -4,12 +4,18 @@ import { Trans, useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
 import { alternates, localizedPath, pathLanguage } from '@/lib/seo-pages';
 import { Logo } from '@/components/Logo';
+import { SeasonCredit } from '@/components/SeasonLoop';
 import { SpaceTab } from '@/components/SpaceTab';
 import { Button } from '@/components/ui/button';
 import { useSpeciesData } from '@/data/species';
 import { BAND_OUTLINE_CLASS } from '@/lib/band-surface';
 import { seasonalSpectacle } from '@/lib/bloom';
 import { heroPhoto } from '@/lib/hero-photos';
+import {
+  HOME_AMERICAS as AMERICAS,
+  HOME_ANZ as ANZ,
+  HOME_RUSSIA as RUSSIA,
+} from '@/lib/home-region';
 import { AlertTriangle, ArrowRight, ArrowUpRight } from '@/lib/icons';
 import { isPlayApp, offersPlayStore, PLAY_STORE_URL } from '@/lib/platform';
 import { formatDay, timesInTen, useScorecard } from '@/lib/scorecard';
@@ -57,12 +63,14 @@ const STEPS = [
 /* Colour blocks, one message each, hard edges and no fades: the forest-green
  * hero with tonight's live line and three choices, the forecast on sand under
  * the photograph that hangs into it, the walk from forest to table on bright
- * green, and a green close. Imagery lives in public/landing.
+ * green, the year on one road above "Since you were born" on sand, and a green
+ * close. Imagery lives in public/landing, the road's in public/lifetime.
  */
 export default function LandingPage() {
   const { t } = useTranslation('common');
   const { t: tNav } = useTranslation('sidebar');
   const { t: tMap } = useTranslation('map');
+  const { t: tBorn } = useTranslation('lifetime');
 
   // The spectacle on now on the visitor's continent, else the next to start,
   // with its own photograph (foliage shares Support's beech road).
@@ -220,6 +228,31 @@ export default function LandingPage() {
           </ol>
         </section>
 
+        {/* "Since you were born" covers Europe and the US only, not Russia. */}
+        {ANZ || RUSSIA ? null : (
+          <section className={styles.born} aria-labelledby='born-title'>
+            <img
+              src={`${base}lifetime/beech-year.webp`}
+              alt=''
+              loading='lazy'
+              width='1920'
+              height='816'
+            />
+            <div className={styles.bornCopy}>
+              <h2 id='born-title'>{tBorn('title')}</h2>
+              <div>
+                <p>{tBorn('seoDescription')}</p>
+                <Button asChild size='lg'>
+                  <Link to='/data/since-you-were-born'>
+                    {tBorn('form.submit')}
+                    <ArrowRight className='size-5' />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
+
         <footer className={styles.closing}>
           <div className={styles.invite}>
             <h2>{t('home.closing.heading')}</h2>
@@ -256,23 +289,22 @@ export default function LandingPage() {
               </Link>
             ))}
           </nav>
+          {ANZ || RUSSIA ? null : (
+            <SeasonCredit className='mt-4 text-(color:--happy-100)' />
+          )}
         </footer>
       </div>
     </>
   );
 }
 
-// ponytail: the continent comes from the time zone, not a location prompt;
-// a visitor abroad sees their home continent until they open the map.
-const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
-const AMERICAS = TIME_ZONE.startsWith('America/');
-/** Australia and New Zealand (the Chatham Islands keep their own clock). */
-const ANZ = /^(Australia\/|Pacific\/(Auckland|Chatham)$)/.test(TIME_ZONE);
 const REGIONS: ScoreRegionId[] = AMERICAS
   ? ['USE', 'USW']
   : ANZ
     ? ['ANZ']
-    : ['NE', 'SE', 'RU'];
+    : RUSSIA
+      ? ['RU']
+      : ['NE', 'SE'];
 
 /** What is up tonight, from the nightly forecast: the mushroom strong in the
  *  most areas, or, when no mushroom is (mid-winter), whatever is. Until the
@@ -324,7 +356,9 @@ export function LiveLine() {
               ? 'home.live.northAmerica'
               : ANZ
                 ? 'home.live.australiaNewZealand'
-                : 'home.live.europe'
+                : RUSSIA
+                  ? 'home.live.russia'
+                  : 'home.live.europe'
           ),
         })}
       </span>
@@ -333,13 +367,14 @@ export function LiveLine() {
 }
 
 /** Why to believe the forecast: how today's model did on the continent's
- *  mushroom finds this season, the Data page holding the rest. Australia and
- *  New Zealand have no test yet, so their visitors get no line. */
+ *  mushroom finds this season, the Data page holding the rest. Australia, New
+ *  Zealand and Russia have no test yet, so their visitors get no line. */
 function ProofLine() {
   const { t, i18n } = useTranslation('common');
   const card = useScorecard();
   const place = card?.place;
-  const tally = ANZ ? undefined : place?.continents[AMERICAS ? 'US' : 'EU'];
+  const tally =
+    ANZ || RUSSIA ? undefined : place?.continents[AMERICAS ? 'US' : 'EU'];
   if (!place || !tally) return null;
 
   return (
@@ -368,8 +403,7 @@ function ProofLine() {
         ) : null}
       </p>
       <Link
-        to='/data'
-        hash='scorecard'
+        to='/data/forecast-test'
         className={`${styles.textLink} focus-ring`}
       >
         {t('home.proof.link')}

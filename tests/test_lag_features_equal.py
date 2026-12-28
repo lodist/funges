@@ -1,7 +1,8 @@
-"""The lag builders after the rewrite must equal the originals exactly: values, dtypes, column
-order and index, with duplicate days, gaps, missing values and an integer column."""
+"""The lag columns, from compute_lag_features and from LagTable, must equal those of the original
+builders exactly: with duplicate days, gaps, missing values and an integer column."""
 import numpy as np
 import pandas as pd
+import pytest
 
 import forecast_pipeline as fp
 
@@ -23,7 +24,7 @@ def _original_lags(df, columns, days, target=None):
 
 
 def _original_by_coord(df, columns, days, coord_lat="_coord_lat", coord_lon="_coord_lon", target=None):
-    """compute_lag_features_by_coord before the rewrite (verbatim, on the original lags)."""
+    """Lags once per fetched coord, before LagTable (verbatim, on the original lags)."""
     key = df[coord_lat].astype(str) + "_" + df[coord_lon].astype(str)
     coord_series = df.assign(_coord_key=key)[["_coord_key", "Date"] + columns]
     coord_series = (coord_series.drop_duplicates(["_coord_key", "Date"], keep="last")
@@ -60,29 +61,31 @@ def _frame(seed=0, places=40, base_per_coord=3):
 
 
 COLUMNS = ["Temperature (C)", "TotalPrecipitation_mm", "Rain Hours"]
+LAGS = [f"{c}_{d}days_ago" for c in COLUMNS for d in range(1, 43)]
+TODAY = pd.Timestamp("2026-10-17")
 
 
 def test_compute_lag_features_equals_the_original():
     df = _frame().drop(columns=["_coord_lat", "_coord_lon"])
-    target = df[df["Date"] >= "2026-10-17"]
+    target = df[df["Date"] >= TODAY]
     for t in (None, target):
         pd.testing.assert_frame_equal(fp.compute_lag_features(df, COLUMNS, 42, target=t),
                                       _original_lags(df, COLUMNS, 42, target=t), check_exact=True)
 
 
-def test_compute_lag_features_by_coord_equals_the_original():
-    df = _frame(seed=1).drop_duplicates(["Location_Id", "Date"], keep="last")
-    target = df[df["Date"] >= "2026-10-17"]
-    for t in (None, target):
-        pd.testing.assert_frame_equal(fp.compute_lag_features_by_coord(df, COLUMNS, 42, target=t),
-                                      _original_by_coord(df, COLUMNS, 42, target=t), check_exact=True)
-
-
-def test_compute_lag_features_by_coord_equals_the_original_on_float_weather():
-    # Weather lags are all floats in the pipeline: the one-block path.
-    df = _frame(seed=2).drop_duplicates(["Location_Id", "Date"], keep="last")
-    df["Rain Hours"] = df["Rain Hours"].astype(float)
-    target = df[df["Date"] >= "2026-10-17"]
-    for t in (None, target):
-        pd.testing.assert_frame_equal(fp.compute_lag_features_by_coord(df, COLUMNS, 42, target=t),
-                                      _original_by_coord(df, COLUMNS, 42, target=t), check_exact=True)
+@pytest.mark.parametrize("per_coord", (True, False))
+def test_a_lag_table_equals_the_original_a_chunk_of_rows_at_a_time(per_coord):
+    # As the merge calls it: the history and the days from today on in two frames, each sorted.
+    df = (_frame(seed=1).drop_duplicates(["Location_Id", "Date"], keep="last")
+          .sort_values(["Location_Id", "Date"], ignore_index=True))
+    target = df[df["Date"] >= TODAY]
+    first_day = TODAY - pd.Timedelta(days=42)
+    window = df[df["Date"] >= first_day].drop(columns=["_coord_lat", "_coord_lon"])
+    coords = df.drop_duplicates("Location_Id").set_index("Location_Id")[["_coord_lat", "_coord_lon"]]
+    lags = fp.LagTable([window[window["Date"] < TODAY], window[window["Date"] >= TODAY]], COLUMNS, 42, first_day,
+                       coords if per_coord else coords.iloc[1:])        # one place unknown: each place on its own
+    original = (_original_by_coord if per_coord else _original_lags)(df, COLUMNS, 42, target=target)
+    chunks = [lags.attach(target.iloc[i:i + 100]) for i in range(0, len(target), 100)]
+    assert len(chunks) > 1
+    pd.testing.assert_frame_equal(pd.concat(chunks)[LAGS].reset_index(drop=True),
+                                  original[LAGS].astype(float).reset_index(drop=True), check_exact=True)

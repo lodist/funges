@@ -81,7 +81,51 @@ const GENUS_LEVEL_CATALOG: Record<
       'Mentha suaveolens',
     ],
   },
+  // Every pigface is eaten the same way, so the page covers the genus.
+  Carpobrotus: {
+    catalogName: 'Carpobrotus spp.',
+    accepted: [
+      'Carpobrotus',
+      'Carpobrotus acinaciformis',
+      'Carpobrotus chilensis',
+      'Carpobrotus edulis',
+    ],
+  },
+  // New Zealand's coral tooth is the same page under its own name.
+  Hericium: {
+    catalogName: 'Hericium coralloides',
+    accepted: ['Hericium novae-zealandiae'],
+  },
+  // The native hedgehog page covers the group, which only a microscope splits.
+  Hydnum: {
+    catalogName: 'Hydnum crocidens',
+    accepted: ['Hydnum mcnabbianum', 'Hydnum wellingtonii'],
+  },
+  // The old name of the wood ear, still a row of its own in the main list.
+  Auricularia: {
+    catalogName: 'Auricularia cornea',
+    accepted: ['Auricularia polytricha'],
+  },
+  // iNaturalist's spelling.
+  Tetragonia: {
+    catalogName: 'Tetragonia tetragonioides',
+    accepted: ['Tetragonia tetragonoides'],
+  },
 };
+
+const CATALOG_NAME_OF: ReadonlyMap<string, string> = new Map(
+  Object.values(GENUS_LEVEL_CATALOG).flatMap(({ catalogName, accepted }) =>
+    accepted.map(name => [name, catalogName] as const)
+  )
+);
+
+/**
+ * The name two labels share when they are one catalog entry (*Carpobrotus
+ * edulis* and *Carpobrotus chilensis* are both pigface), else the label itself.
+ * Ranking merges them, so one plant never takes two of the three slots.
+ */
+export const catalogNameOf = (scientificName: string): string =>
+  CATALOG_NAME_OF.get(scientificName) ?? scientificName;
 
 /** scientificName -> catalog entries. A name can map to several (see below). */
 const CATALOG_BY_SCIENTIFIC_NAME: ReadonlyMap<string, Species[]> = (() => {

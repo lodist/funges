@@ -296,7 +296,44 @@
   }
 }
 
-// 4 — Forest green again: the close.
+// 4 — Sand again, under one road through the year from edge to edge: "Since
+// you were born". Every crop keeps all four seasons and the road.
+.born {
+  background: var(--sand);
+  color: var(--happy-900);
+  > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 48rem;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+}
+.bornCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(1.5rem, 5vw, 6rem);
+  padding: clamp(3rem, 6vw, 5rem) var(--page-gutter);
+  h2 {
+    @extend .shout;
+    max-width: 14ch;
+    color: var(--happy-900);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    // Clears the dots of a German capital Ü.
+    line-height: 1;
+  }
+  p {
+    max-width: 46ch;
+    margin-bottom: 2rem;
+    color: var(--happy-900);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+}
+
+// 5 — Forest green again: the close.
 .closing {
   --ring: var(--happy-100);
   // 4rem below the help links clears the desktop language switcher, which
@@ -537,6 +574,12 @@
   .node {
     top: 1.25rem;
     left: 0.75rem;
+  }
+  .born > img {
+    aspect-ratio: 2;
+  }
+  .bornCopy {
+    grid-template-columns: minmax(0, 1fr);
   }
   .invite {
     flex-direction: column;

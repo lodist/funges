@@ -279,22 +279,37 @@ export const APP_PAGES: AppPage[] = [
     description: 'huerta:description',
     noindex: true,
   },
+  // Behind sign-in too, but their sign-in screen says what they do under
+  // this title (HuertaSignIn), for searches like "garden planner".
   {
     path: '/huerta/map/',
     title: 'huerta:map.title',
     description: 'huerta:map.description',
-    noindex: true,
   },
   {
     path: '/huerta/garden-planner/',
     title: 'huerta:planner.seoTitle',
     description: 'huerta:planner.description',
-    noindex: true,
   },
   {
     path: '/huerta/instructions/',
     title: 'instructions:huerta.seoTitle',
     description: 'instructions:huerta.subtitle',
+  },
+  {
+    path: '/data/since-you-were-born/',
+    title: 'lifetime:seoTitle',
+    description: 'lifetime:seoDescription',
+  },
+  {
+    path: '/data/mushroom-year/',
+    title: 'reports:year.seoTitleAll',
+    description: 'reports:year.seoDescription',
+  },
+  {
+    path: '/data/forecast-test/',
+    title: 'reports:test.seoTitle',
+    description: 'reports:test.seoDescription',
   },
   // Opens the atlas's first place and species, whose page is the one to find.
   {

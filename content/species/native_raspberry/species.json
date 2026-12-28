@@ -130,12 +130,16 @@
     }
   },
   "identification": {
-    "enabled": false,
+    "enabled": true,
     "label": "Rubus parvifolius",
     "rank": "species",
     "safetyReview": {
-      "status": "pending",
-      "references": []
+      "status": "approved",
+      "reviewedBy": "BioCLIP shipped-vocabulary safety suite",
+      "references": [
+        "https://github.com/lodist/funges-lab/blob/main/superpowers/specs/2026-07-25-bioclip2-spike-results.md",
+        "https://github.com/lodist/funges-lab/blob/master/qa/photo-id/2026-12-27-anz-coverage.md"
+      ]
     }
   },
   "forecast": {

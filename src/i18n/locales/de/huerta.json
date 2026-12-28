@@ -261,6 +261,7 @@
     "coming": {
       "title": "Demnächst",
       "ready": "{{crop}}: Erntezeit",
+      "after": "nach: {{crop}}",
       "sow": "{{crop}}: säen",
       "plant": "{{crop}}: pflanzen",
       "wait": "{{crop}}: {{reason}}",
@@ -449,9 +450,9 @@
     "apart": "{{value}} cm Abstand",
     "apartRows": "{{value}} cm Abstand, Reihen {{rows}} cm",
     "sun": {
-      "6": "Volle Sonne: 6 Stunden am Tag oder mehr",
+      "3": "Lichter Schatten geht: 3 Stunden Sonne oder mehr",
       "4": "Halbschatten geht: 4 Stunden Sonne oder mehr",
-      "3": "Lichter Schatten geht: 3 Stunden Sonne oder mehr"
+      "6": "Volle Sonne: 6 Stunden am Tag oder mehr"
     },
     "ready": {
       "weeks_one": "In etwa {{count}} Woche",
@@ -2006,7 +2007,7 @@
     }
   },
   "map": {
-    "title": "Pflanzkarte: was diese Woche in deiner Nähe in die Erde kommt",
+    "title": "Gartenkarte: was diese Woche in deiner Nähe in die Erde kommt",
     "description": "Wo jede Kultur diese Woche in die Erde kommt, Frost in den nächsten drei Tagen, Bodentemperatur und Giessen, Ort für Ort.",
     "crop": "Kultur",
     "layer": "Kartenebene",
@@ -2247,8 +2248,6 @@
       "system": "Traditionelles System",
       "sun": "Sonnenlicht"
     },
-    "swap": "Tauschen gegen",
-    "goesInNow": "Kommt jetzt in die Erde rund um {{place}}",
     "later": "Später",
     "split": "Diesen Teil zweiteilen",
     "footnote": "Säen und Pflanzen mit Stand {{date}}. Dein Plan wird in deinem Konto gespeichert.",
@@ -2304,7 +2303,7 @@
     "noneSelected": "Tippe auf ein Beet, um es zu sehen. Um mehrere auf einmal zu ändern, tippe auf Auswählen und zieh über die Beete.",
     "palette": {
       "title": "Kulturen",
-      "hint": "Halte eine Kultur gedrückt und zieh sie auf ein Beet, oder wähle Beete aus und tippe eine Kultur an.",
+      "hint": "Tippe auf eine Kultur und dann auf das Beet dafür. Oder halte sie gedrückt und zieh sie auf ein Beet.",
       "toSelected_one": "Tippe eine Kultur an, um sie in den ausgewählten Teil zu setzen.",
       "toSelected_other": "Tippe eine Kultur an, um sie in die {{count}} ausgewählten Teile zu setzen."
     },
@@ -2335,9 +2334,7 @@
     "sownOnInput": "Gesät am",
     "plantedOnInput": "Gepflanzt am",
     "forLabel": "Planen für",
-    "thisWeek": "Heute",
     "forMonth": "Geplant für {{month}} rund um {{place}}.",
-    "forHint": "Was noch nicht in der Erde ist, kommt zur hier gewählten Zeit hinein, und die Zeitleiste zeigt, wie es ab dann wächst.",
     "readyOn": "Um den {{date}}",
     "timeline": {
       "now": "Jetzt",
@@ -2439,6 +2436,32 @@
       "full": "6 Stunden oder mehr",
       "part": "3 bis 6 Stunden",
       "little": "Unter 3 Stunden"
+    },
+    "setupLabel": "Grösse, Sonne und Boden:",
+    "choose": "Kultur wählen",
+    "change": "Andere Kultur",
+    "edit": "Beet bearbeiten",
+    "editStrip": "Streifen bearbeiten",
+    "carry": "{{crop}}: Tippe auf das Beet dafür",
+    "then": {
+      "title": "Danach",
+      "sow": "Säen um den {{date}}",
+      "plant": "Pflanzen um den {{date}}",
+      "choose": "Wähl, was folgt",
+      "ask": "{{crop}}: Was kommt danach?",
+      "free": "Der Platz wird um den {{date}} frei. Was auf deine Wahl folgt, plant Huerta.",
+      "leave": "Leer lassen",
+      "empty": "Der Platz bleibt leer.",
+      "none": "Noch nichts geplant.",
+      "list": "Danach: {{crops}}"
+    },
+    "likes": {
+      "title": "Was isst du gern?",
+      "text": "„Für mich planen“ gibt diesen Kulturen zuerst einen Platz und füllt den Rest mit dem, was bei dir sonst in die Erde kommt.",
+      "choose": "Wähl, was du gern isst",
+      "reset": "Zurücksetzen",
+      "plan": "Damit planen",
+      "left": "Magst du, ist aber nicht in diesem Plan: {{crops}}"
     }
   },
   "year": {
@@ -2490,7 +2513,23 @@
     "working": "Du wirst angemeldet…",
     "doneElsewhere": "Du bist angemeldet. Kehre zur Funges-App zurück.",
     "failed": "Die Anmeldung hat nicht geklappt.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "planner": {
+      "intro": "Du zeichnest deine Beete, und Huerta sagt dir, was in jedes Beet passt, wann du es säst und was es jede Woche braucht. Es richtet sich nach dem Wetter bei deinem Garten, nicht nach dem Datum auf der Samentüte.",
+      "points": [
+        "Zeichne deine Beete und trag ein, was darin wächst. Oder lass dir von Huerta einen Plan vorschlagen.",
+        "Jede Arbeit bekommt ein Datum für deinen Garten: säen, pflanzen, giessen, vor Frost schützen und ernten.",
+        "Deine Gemüse wandern jedes Jahr in ein anderes Beet. So bleibt der Boden gesund."
+      ]
+    },
+    "map": {
+      "intro": "Die Karte zeigt, was im Garten diese Woche geht, Ort für Ort. Wähl ein Gemüse und sieh, wo es jetzt in die Erde kann, wo Frost kommt und wo der Boden trocken ist.",
+      "points": [
+        "Wo du welches Gemüse diese Woche säen oder pflanzen kannst.",
+        "Wo in den nächsten drei Tagen Frost droht.",
+        "Wie warm der Boden ist und wie viel du giessen solltest."
+      ]
+    }
   },
   "account": {
     "title": "Huerta-Konto",
@@ -2527,9 +2566,10 @@
     },
     "plan": {
       "title": "Plane deine Beete",
-      "text": "Wir haben deine Beete mit dem gefüllt, was bei dir jetzt in die Erde kommt. Tippe auf ein Beet und dann auf eine Kultur, um sie zu ändern.",
-      "keep": "Plan behalten",
-      "empty": "Bei dir kommt gerade nichts in die Erde. Tippe auf ein Beet und dann auf eine Kultur: Huerta setzt das Datum, ab dem sie in die Erde kann."
+      "text": "Wir haben deine Beete mit dem gefüllt, was bei dir jetzt in die Erde kommt. Wähl, was du gern isst, und wir gehen davon aus, oder tippe auf ein Beet, um es zu ändern.",
+      "keep": "So lassen",
+      "empty": "Bei dir kommt gerade nichts in die Erde. Tippe auf ein Beet und dann auf eine Kultur: Huerta setzt das Datum, ab dem sie in die Erde kann.",
+      "later": "Bei dir kommt gerade wenig in die Erde, darum haben wir deine Beete für {{month}} geplant. Wähl, was du gern isst, und wir gehen davon aus, oder tippe auf ein Beet, um es zu ändern."
     },
     "sow": {
       "title": "Säen und abhaken",

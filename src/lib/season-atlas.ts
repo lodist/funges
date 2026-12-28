@@ -20,7 +20,7 @@ export interface AtlasPlaceSummary {
   kind: 'continent' | 'country' | 'state';
   name: string;
   iso: string | null;
-  continent: 'EU' | 'US' | 'ANZ';
+  continent: 'EU' | 'US' | 'ANZ' | 'RU';
   species: string[];
 }
 
@@ -29,6 +29,7 @@ const CONTINENT_KEYS = {
   EU: 'europe',
   US: 'unitedStates',
   ANZ: 'regions.ANZ',
+  RU: 'regions.RU',
 } as const;
 
 export interface AtlasIndex {
@@ -43,6 +44,8 @@ export interface AtlasPlace extends Omit<AtlasPlaceSummary, 'species'> {
   frame: [number, number];
   /** outline rings, [lon, lat] points */
   land: [number, number][][];
+  /** A continent's `land` by place, in its order: [place id, ring count]. */
+  parts?: [string | null, number][];
   species: Record<string, AtlasCurve>;
 }
 

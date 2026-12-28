@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
 import { FORECAST_DAYS } from '@/lib/forecast';
+import type { MapView } from '@/lib/habitat';
 import { getScoreGradientCss } from '@/lib/scoreColor';
 import { cn } from '@/lib/utils';
 import { Slider } from '@/components/ui/slider';
@@ -12,8 +13,21 @@ interface MapDockProps {
   low?: string;
   label?: string;
   high?: string;
+  /** The view on the map, where the species has a habitat map to switch to;
+   *  left out, there is no switch and the dock is the forecast's. */
+  view?: MapView;
+  onViewChange?: (view: MapView) => void;
   className?: string;
 }
+
+const VIEWS: readonly MapView[] = ['forecast', 'habitat'];
+
+const CHIP_CLASS =
+  'focus-ring flex min-w-0 items-center justify-center transition-colors';
+const chipState = (active: boolean) =>
+  active
+    ? 'bg-happy-50 text-happy-900 dark:bg-happy-50 dark:text-happy-900'
+    : 'text-happy-100 hover:bg-happy-50/10 dark:hover:bg-happy-50/10';
 
 /** The forecast day and the colour scale in one dock, on the green band the
  *  other pages lead with. The days are named chips, not a slider with blank
@@ -23,6 +37,8 @@ export default function MapDock({
   low,
   label,
   high,
+  view,
+  onViewChange,
   className,
 }: MapDockProps) {
   const { activeDay, setActiveDay } = useMapStore();
@@ -52,61 +68,92 @@ export default function MapDock({
         className
       )}
     >
-      <div
-        role='group'
-        aria-label={t('forecast.label', { defaultValue: 'Forecast' })}
-        // A day widens to fit a long "today" (Russian, French) instead of cutting it.
-        className='grid grid-cols-[repeat(7,minmax(min-content,1fr))] gap-1'
-      >
-        {days.map(({ day, name, date }) => {
-          const active = day === activeDay;
-          return (
+      {view && (
+        <div
+          role='group'
+          aria-label={t('view.label')}
+          className='grid grid-cols-2 gap-1'
+        >
+          {VIEWS.map(option => (
             <button
-              key={day}
+              key={option}
               type='button'
-              aria-pressed={active}
-              onClick={() => setActiveDay(day)}
+              aria-pressed={option === view}
+              onClick={() => onViewChange?.(option)}
               className={cn(
-                'focus-ring flex min-h-11 min-w-0 flex-col items-center justify-center rounded-xl leading-tight transition-colors',
-                active
-                  ? 'bg-happy-50 text-happy-900 dark:bg-happy-50 dark:text-happy-900'
-                  : 'text-happy-100 hover:bg-happy-50/10 dark:hover:bg-happy-50/10'
+                CHIP_CLASS,
+                // 28px to the eye, 44px to the thumb.
+                'relative h-7 rounded-lg px-3 text-xs font-medium before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2',
+                chipState(option === view)
               )}
             >
-              <span className='max-w-full truncate text-xs font-medium'>
-                {name}
-              </span>
-              <span
-                className={cn(
-                  'text-xs tabular-nums',
-                  !active && 'text-happy-300'
-                )}
-              >
-                {date}
-              </span>
+              <span className='truncate'>{t(`view.${option}`)}</span>
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
 
-      {/* Drag across the week to watch the map change; the chips above follow.
+      {/* The habitat has no days: it is the same all year. */}
+      {view !== 'habitat' && (
+        <>
+          <div
+            role='group'
+            aria-label={t('forecast.label', { defaultValue: 'Forecast' })}
+            // A day widens to fit a long "today" (Russian, French) instead of cutting it.
+            className='grid grid-cols-[repeat(7,minmax(min-content,1fr))] gap-1'
+          >
+            {days.map(({ day, name, date }) => {
+              const active = day === activeDay;
+              return (
+                <button
+                  key={day}
+                  type='button'
+                  aria-pressed={active}
+                  onClick={() => setActiveDay(day)}
+                  className={cn(
+                    CHIP_CLASS,
+                    'min-h-11 flex-col rounded-xl leading-tight',
+                    chipState(active)
+                  )}
+                >
+                  <span className='max-w-full truncate text-xs font-medium'>
+                    {name}
+                  </span>
+                  <span
+                    className={cn(
+                      'text-xs tabular-nums',
+                      !active && 'text-happy-300'
+                    )}
+                  >
+                    {date}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Drag across the week to watch the map change; the chips above follow.
           Inset half a column each side so the thumb stops under each chip.
           The slider draws in --foreground on --background, so the band
           re-points both: a fine light-green line instead of ink. */}
-      <div
-        className='-mt-1 [--background:var(--happy-900)] [--foreground:var(--happy-300)]'
-        style={{ marginInline: `calc(100% / ${FORECAST_DAYS * 2} - 0.5rem)` }}
-      >
-        <Slider
-          min={0}
-          max={FORECAST_DAYS - 1}
-          step={1}
-          value={[activeDay]}
-          onValueChange={([next]) => setActiveDay(next)}
-          formatValue={day => `${days[day].name} ${days[day].date}`}
-          aria-label={t('forecast.label', { defaultValue: 'Forecast' })}
-        />
-      </div>
+          <div
+            className='-mt-1 [--background:var(--happy-900)] [--foreground:var(--happy-300)]'
+            style={{
+              marginInline: `calc(100% / ${FORECAST_DAYS * 2} - 0.5rem)`,
+            }}
+          >
+            <Slider
+              min={0}
+              max={FORECAST_DAYS - 1}
+              step={1}
+              value={[activeDay]}
+              onValueChange={([next]) => setActiveDay(next)}
+              formatValue={day => `${days[day].name} ${days[day].date}`}
+              aria-label={t('forecast.label', { defaultValue: 'Forecast' })}
+            />
+          </div>
+        </>
+      )}
 
       <div>
         <div className='mb-1.5 flex items-center justify-between text-xs leading-none text-happy-100'>

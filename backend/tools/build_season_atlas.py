@@ -37,7 +37,7 @@ APP = _TOOLS.parents[2]
 GENERATED = _TOOLS.parent / "generated"
 PERIODS = ("2010-2019", "2020-2026")  # build_local_season's cache files, summed
 SOLID_RECORDS = 150  # the season grid's own shipping bar: a local curve, not a borrowed one
-INSIDE_SHARE = 0.5  # a region at least this much inside the grid is a place (drops Russia)
+INSIDE_SHARE = 0.5  # a region at least this much inside the grid is a place (Russia has its own grid)
 SIMPLIFY = 0.01  # degrees
 NATURAL_EARTH = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/{}.geojson"
 LOWER_48_OUT = {"US-AK", "US-HI"}
@@ -60,8 +60,9 @@ def load_regions(cache):
     """Every country (EU grid), lower-48 state (US grid) and, on the ANZ grid, New Zealand and
     Australia's states and territories, with a URL id and its ISO code. The ANZ grid's box also
     holds Pacific islands the forecast does not cover; Australia itself is its states, as the
-    United States is (a grid's places may not overlap), and both are a continent."""
-    regions = []
+    United States is (a grid's places may not overlap), and both are a continent. Russia is its own
+    grid's one place, without Crimea, which the forecast leaves out."""
+    regions, russia = [], []
     for f in natural_earth("ne_50m_admin_0_countries", cache):
         p = f["properties"]
         regions.append({"name": p["NAME_EN"], "kind": "country", "iso": p["ISO_A2_EH"],
@@ -74,6 +75,10 @@ def load_regions(cache):
         elif p["adm0_a3"] == "AUS":
             regions.append({"name": p["name"], "kind": "state", "iso": p["iso_3166_2"], "continent": "ANZ",
                             "geom": shape(f["geometry"])})
+        elif p["adm0_a3"] == "RUS" and p["iso_3166_2"].startswith("RU-"):
+            russia.append(shape(f["geometry"]).buffer(0.01))  # closes the seams between its regions
+    regions.append({"name": "Russia", "kind": "country", "iso": "RU", "continent": "RU",
+                    "geom": shapely.unary_union(russia).buffer(-0.01)})
     taken = set()
     for r in regions:
         clash = r["kind"] == "state" and slug(r["name"]) in taken

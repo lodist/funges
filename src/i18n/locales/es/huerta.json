@@ -261,6 +261,7 @@
     "coming": {
       "title": "Próximamente",
       "ready": "{{crop}}: hora de cosechar",
+      "after": "después de: {{crop}}",
       "sow": "{{crop}}: sembrar",
       "plant": "{{crop}}: plantar",
       "wait": "{{crop}}: {{reason}}",
@@ -449,9 +450,9 @@
     "apart": "A {{value}} cm",
     "apartRows": "A {{value}} cm, filas a {{rows}} cm",
     "sun": {
-      "6": "Pleno sol: 6 horas al día o más",
+      "3": "Admite sombra ligera: 3 horas de sol o más",
       "4": "Admite media sombra: 4 horas de sol o más",
-      "3": "Admite sombra ligera: 3 horas de sol o más"
+      "6": "Pleno sol: 6 horas al día o más"
     },
     "ready": {
       "weeks_one": "En {{count}} semana aprox.",
@@ -2006,7 +2007,7 @@
     }
   },
   "map": {
-    "title": "Mapa de siembra: qué sembrar y plantar cerca de ti esta semana",
+    "title": "Mapa del huerto: qué sembrar y plantar cerca de ti esta semana",
     "description": "Dónde va cada cultivo esta semana, heladas en los próximos tres días, temperatura del suelo y riego, lugar a lugar.",
     "crop": "Cultivo",
     "layer": "Capa del mapa",
@@ -2247,8 +2248,6 @@
       "system": "Sistema tradicional",
       "sun": "Luz del sol"
     },
-    "swap": "Cambiar por",
-    "goesInNow": "Va ahora en {{place}}",
     "later": "Más adelante",
     "split": "Dividir esta parte en dos",
     "footnote": "Siembra y plantación a {{date}}. Tu plan se guarda en tu cuenta.",
@@ -2304,7 +2303,7 @@
     "noneSelected": "Toca un bancal para verlo. Para cambiar varios a la vez, toca Seleccionar y arrastra sobre ellos.",
     "palette": {
       "title": "Cultivos",
-      "hint": "Mantén pulsado un cultivo y arrástralo a un bancal, o selecciona bancales y toca un cultivo.",
+      "hint": "Toca un cultivo y luego el bancal donde va. O mantenlo pulsado y arrástralo a un bancal.",
       "toSelected_one": "Toca un cultivo para ponerlo en la parte seleccionada.",
       "toSelected_other": "Toca un cultivo para ponerlo en las {{count}} partes seleccionadas."
     },
@@ -2335,9 +2334,7 @@
     "sownOnInput": "Fecha de siembra",
     "plantedOnInput": "Fecha de plantación",
     "forLabel": "Planificar para",
-    "thisWeek": "Hoy",
     "forMonth": "Planificado para {{month}} en {{place}}.",
-    "forHint": "Lo que aún no está en la tierra se planta en el momento elegido aquí, y la línea de tiempo lo muestra creciendo desde entonces.",
     "readyOn": "Hacia el {{date}}",
     "timeline": {
       "now": "Ahora",
@@ -2439,6 +2436,32 @@
       "full": "6 horas o más",
       "part": "De 3 a 6 horas",
       "little": "Menos de 3 horas"
+    },
+    "setupLabel": "Tamaño, sol y suelo:",
+    "choose": "Elegir un cultivo",
+    "change": "Cambiar cultivo",
+    "edit": "Editar bancal",
+    "editStrip": "Editar franja",
+    "carry": "{{crop}}: toca el bancal donde va",
+    "then": {
+      "title": "Después",
+      "sow": "Sembrar hacia el {{date}}",
+      "plant": "Plantar hacia el {{date}}",
+      "choose": "Elige qué viene después",
+      "ask": "{{crop}}: ¿qué viene después?",
+      "free": "El sitio queda libre hacia el {{date}}. Huerta planifica lo que sigue a tu elección.",
+      "leave": "Dejarlo vacío",
+      "empty": "El sitio se queda vacío.",
+      "none": "Aún no hay nada planificado.",
+      "list": "Después: {{crops}}"
+    },
+    "likes": {
+      "title": "¿Qué te gusta comer?",
+      "text": "«Planifícalo por mí» les da sitio primero y llena el resto con lo demás que se siembra en tu zona.",
+      "choose": "Elige lo que te gusta",
+      "reset": "Borrar",
+      "plan": "Planificar con estos",
+      "left": "Te gustan, pero no están en este plan: {{crops}}"
     }
   },
   "year": {
@@ -2490,7 +2513,23 @@
     "working": "Iniciando sesión…",
     "doneElsewhere": "Ya has iniciado sesión. Vuelve a la app de Funges.",
     "failed": "No se ha podido iniciar sesión.",
-    "retry": "Intentar de nuevo"
+    "retry": "Intentar de nuevo",
+    "planner": {
+      "intro": "Dibujas tus bancales y Huerta te dice qué cultivar en cada uno, cuándo sembrarlo y qué necesita cada semana. Se guía por el tiempo que hace donde está tu huerto, no por la fecha del sobre de semillas.",
+      "points": [
+        "Dibuja tus bancales y apunta qué crece en ellos, o deja que Huerta te proponga un plan.",
+        "Cada tarea lleva su fecha para tu huerto: sembrar, plantar, regar, proteger de la helada y cosechar.",
+        "Tus cultivos cambian de bancal cada año, así la tierra se mantiene sana."
+      ]
+    },
+    "map": {
+      "intro": "El mapa muestra qué se puede hacer en el huerto esta semana, lugar a lugar. Elige un cultivo y mira dónde se puede sembrar ya, dónde viene helada y dónde la tierra está seca.",
+      "points": [
+        "Dónde sembrar o plantar cada cultivo esta semana.",
+        "Dónde puede helar en los próximos tres días.",
+        "Qué temperatura tiene la tierra y cuánto regar."
+      ]
+    }
   },
   "account": {
     "title": "Cuenta de Huerta",
@@ -2527,9 +2566,10 @@
     },
     "plan": {
       "title": "Planifica tus bancales",
-      "text": "Hemos llenado tus bancales con lo que se siembra ahora en tu lugar. Toca un bancal y luego un cultivo para cambiarlo.",
-      "keep": "Quedarme con este plan",
-      "empty": "Ahora mismo no se siembra nada en tu lugar. Toca un bancal y luego un cultivo: Huerta le pone fecha para cuando pueda ir a la tierra."
+      "text": "Hemos llenado tus bancales con lo que se siembra ahora en tu lugar. Elige lo que te gusta comer y partimos de ahí, o toca un bancal para cambiarlo.",
+      "keep": "Dejarlo así",
+      "empty": "Ahora mismo no se siembra nada en tu lugar. Toca un bancal y luego un cultivo: Huerta le pone fecha para cuando pueda ir a la tierra.",
+      "later": "Ahora mismo se siembra poco en tu lugar, así que hemos planificado tus bancales para {{month}}. Elige lo que te gusta comer y partimos de ahí, o toca un bancal para cambiarlo."
     },
     "sow": {
       "title": "Siembra y márcalo",

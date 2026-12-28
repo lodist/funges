@@ -35,7 +35,7 @@ describe('palette hues', () => {
   // convention. It is a single angle, used only by the --destructive tokens
   // and --logo, the logo's own red.
   //
-  // Hues 55 and 245 are the second (#246): the DataPage measurement charts.
+  // Hues 55 and 245 are the second (#246): the Data reports' measurements.
   // Species categories are identity and stay on the brand ramp, but a chart
   // plotting temperature, rainfall and pressure encodes physical quantity, and
   // warm-versus-cool IS that reading. Five steps of one hue put max/avg/min
@@ -137,7 +137,7 @@ describe('measurement chart family', () => {
   // and green merge for red-green deficiency, green and blue for blue-yellow.
   // Lightness is what still separates the series there, so the stagger is load
   // bearing rather than cosmetic — flatten it and the charts fail the readers
-  // who need them most. (DataPage's dash patterns are the third channel.)
+  // who need them most. (A lane for each measurement is the third channel.)
   it.each(['light', 'dark'] as const)(
     'staggers chart lightness in the %s theme',
     theme => {

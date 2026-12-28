@@ -134,6 +134,18 @@
         "source": "Źródło: Deutscher Wetterdienst (DWD), Open Data; Europejskie Centrum Prognoz Średnioterminowych (ECMWF)",
         "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
       },
+      "lifetime": {
+        "title": "11. Obserwacje roślin i przymrozków („Od twoich narodzin”)",
+        "description": "Od dziesięcioleci ludzie zapisują, kiedy rośliny kwitną i wypuszczają liście: w Niemczech i Szwajcarii od lat 50., w Stanach Zjednoczonych od 1956 roku. Stacje meteorologiczne notowały noce z przymrozkiem. Z tych zapisów Funges nauczył się, jak rośliny podążają za pogodą, dzięki czemu może odtworzyć wiosnę każdego roku od 1951 na podstawie ówczesnej pogody. Tam, gdzie w pobliżu miejscowości jest dość obserwatorów, „Od twoich narodzin” pokazuje ich własne daty.",
+        "source": "Źródło: Deutscher Wetterdienst (DWD), MeteoSwiss, USA National Phenology Network, NOAA, Open-Meteo",
+        "citation": "Cytowanie: Deutscher Wetterdienst (DWD), Climate Data Center: phenological observations and daily station records, modified. CC BY 4.0. MeteoSwiss: phenological observations and daily station records, modified. Rosemartin, A. H., Denny, E. G., Weltzin, J. F., et al. (2015). Lilac and honeysuckle phenology data 1956–2014. Scientific Data, 2, 150038. https://doi.org/10.1038/sdata.2015.38. CC0. Menne, M. J., Durre, I., Korzeniewski, B., et al. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. NOAA National Climatic Data Center. https://doi.org/10.7289/V5D21VHZ. Daily weather since 1950: ERA5 (dataset 9), through Open-Meteo (https://open-meteo.com), CC BY 4.0."
+      },
+      "worldCover": {
+        "title": "12. ESA WorldCover (widok Siedlisko)",
+        "description": "Światowa mapa pokrycia terenu w rozdzielczości 10 metrów, opracowana na podstawie zdjęć satelitarnych. Widok Siedlisko odczytuje z niej, jaką część terenu zajmują las, łąki, pola uprawne, zabudowa i woda.",
+        "source": "Źródło: Europejska Agencja Kosmiczna (ESA)",
+        "citation": "Cytowanie: Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221. © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. CC BY 4.0."
+      },
       "additional": "Codzienna pogoda pochodzi z prognoz WeatherAPI.com, a każdą zmianę modelu sprawdzamy na niedawnych obserwacjach, których model wcześniej nie widział."
     }
   },
@@ -164,7 +176,7 @@
     "garden": {
       "title": "Mój ogród",
       "intro": "„Mój ogród” to miejsce, w którym rysujesz swój ogród, decydujesz, co gdzie rośnie, i śledzisz wszystko od siewu do zbioru. Ustaw go raz, a co tydzień podpowie ci, co robić.",
-      "phone": "Na telefonie ustawienia zwijają się do jednego wiersza nad rysunkiem (stuknij go, aby je otworzyć), a do dyspozycji masz trzy karty: Ogród (rysunek), Lista (plan roślina po roślinie) i Zadania (prace na ten tydzień).",
+      "phone": "Na telefonie do dyspozycji masz trzy karty: Ogród (rysunek), Lista (plan roślina po roślinie) i Zadania (prace na ten tydzień). Stuknięta grządka otwiera się w panelu na dole, pod rysunkiem.",
       "place": {
         "title": "Najpierw lokalizacja",
         "text": "Stuknij „Wybierz swoją miejscowość” u góry ekranu „Mój ogród” i wyszukaj ją albo użyj swojej lokalizacji. Możesz też otworzyć mapę, stuknąć swoje miejsce i wybrać „Ustaw jako mój ogród”. Od lokalizacji zależy cała reszta: kiedy przychodzą przymrozki, jaka jest gleba i kiedy każda roślina może trafić do gruntu."
@@ -176,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Ogród i grządki",
-          "text": "Szerokość i długość w metrach, prostokąt albo kształt litery L, sposób uprawy (podwyższone grządki, grządki w gruncie albo uprawa w rzędach) i kierunek, w którym biegną grządki. Huerta rozmieszcza grządki i ścieżki między nimi."
+          "text": "Stuknij „Wymiary, słońce i gleba”, aby otworzyć ustawienia. Szerokość i długość w metrach, prostokąt albo kształt litery L, sposób uprawy (podwyższone grządki, grządki w gruncie albo uprawa w rzędach) i kierunek, w którym biegną grządki. Huerta rozmieszcza grządki i ścieżki między nimi."
         },
         "around": {
           "title": "Wokół ogrodu",
@@ -186,13 +198,9 @@
           "title": "Gleba",
           "text": "Uzupełniana z map glebowych dla twojej lokalizacji: piaszczysta, średnia czy gliniasta i jak bardzo jest kwaśna. Zmień ją, jeśli wiesz, że twoja jest inna. Gleba piaszczysta wiosną szybciej się nagrzewa i częściej potrzebuje wody. Gleba gliniasta nagrzewa się później i dłużej trzyma wodę."
         },
-        "when": {
-          "title": "Plan na",
-          "text": "Kiedy do gruntu ma trafić wszystko, czego jeszcze w nim nie ma: „Dziś” albo jeden z najbliższych dwunastu miesięcy. Od tego momentu zaczyna się oś czasu (12)."
-        },
         "auto": {
           "title": "Zaplanuj za mnie",
-          "text": "Wybierz, co chcesz uprawiać (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je."
+          "text": "Wybierz, na kiedy planować: teraz albo na jeden z najbliższych dwunastu miesięcy. Wybierz, co lubisz jeść, a Huerta najpierw znajdzie miejsce dla tych roślin. Twój wybór zostaje na następny plan, dopóki nie dotkniesz obok „Wyczyść”. Możesz też wybrać rodzaj ogrodu (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je. Jeśli w tym czasie nic nie trafia do gruntu, Huerta zaplanuje najbliższy miesiąc, w którym coś można posiać lub posadzić. Huerta planuje też, co przyjdzie po każdym zbiorze, mniej więcej na rok naprzód."
         },
         "undo": {
           "title": "Cofnij",
@@ -212,7 +220,7 @@
         },
         "bed": {
           "title": "Stuknij grządkę",
-          "text": "Stuknij grządkę albo jej część, aby otworzyć ją po prawej. Wybrana grządka jest obrysowana, a jej etykieta mówi, co na niej rośnie. Możesz też przeciągnąć roślinę z listy pod rysunkiem na grządkę."
+          "text": "Stuknij grządkę albo jej część, aby otworzyć ją po prawej. Wybrana grządka jest obrysowana, a jej etykieta mówi, co na niej rośnie. Aby zapełnić grządkę, stuknij roślinę pod rysunkiem, a potem grządkę. Możesz ją też tam przeciągnąć."
         },
         "select": {
           "title": "Zaznacz",
@@ -220,7 +228,7 @@
         },
         "timeline": {
           "title": "Oś czasu",
-          "text": "Przesuwaj ją, aby zobaczyć swój ogród w najbliższych tygodniach: co rośnie, co jest gotowe i co zmarznie. Blade rośliny są zaplanowane, ale jeszcze nie ma ich w gruncie."
+          "text": "Przesuwaj ją, aby zobaczyć swój ogród w najbliższych tygodniach: co rośnie, co jest gotowe, co przyjdzie po każdym zbiorze i co zmarznie. Blade rośliny są zaplanowane, ale jeszcze nie ma ich w gruncie."
         },
         "sun": {
           "title": "To miejsce",
@@ -228,11 +236,15 @@
         },
         "status": {
           "title": "Roślina i stan",
-          "text": "Co jest tu zaplanowane i czy może trafić do gruntu: teraz, w zaplanowanym miesiącu czy wcale. Czerwona etykieta oznacza, że w zaplanowanym terminie nie może trafić do gruntu."
+          "text": "Co jest tu zaplanowane i kiedy trafi do gruntu: teraz, w zaplanowanym miesiącu albo, jeśli wtedy się nie da, w najbliższym możliwym. Czerwona etykieta mówi, co ją wstrzymuje."
         },
         "facts": {
           "title": "Jak tu rośnie",
-          "text": "Ile roślin się zmieści, w jakich odstępach rosną, kiedy będą gotowe i która rodzina powinna je zastąpić w przyszłym roku."
+          "text": "Ile roślin się zmieści, w jakich odstępach rosną i kiedy będą gotowe."
+        },
+        "then": {
+          "title": "Potem",
+          "text": "Co trafi na to miejsce, gdy uprawa się skończy, i mniej więcej kiedy. Huerta planuje mniej więcej na rok naprzód, każdą roślinę z innej rodziny niż poprzednie, a daty przesuwają się, gdy uprawa trafi do ziemi później albo rośnie szybciej. Dotknij jednej z nich, aby wybrać inną albo zostawić miejsce puste. Huerta planuje dalej od twojego wyboru. Gdy nic nie jest zaplanowane, dane uprawy mówią, jaka rodzina powinna przyjść w przyszłym roku."
         },
         "ifNow": {
           "title": "Jeśli trafi do gruntu dziś",
@@ -247,8 +259,8 @@
           "text": "Rośliny obok, które jej pomagają albo ją hamują, i na ile to pewne: reguła ogrodników, wspólna choroba czy wynik badań."
         },
         "swap": {
-          "title": "Zamień na",
-          "text": "Wstawia w to miejsce inną roślinę. Na początku listy są te, które mogą trafić do gruntu już teraz."
+          "title": "Zmień uprawę",
+          "text": "Otwiera listę wszystkich roślin, aby wstawić w to miejsce inną. Przy każdej widać, kiedy trafia do gruntu. „Edytuj grządkę” pozwala ją podzielić, połączyć, zmienić jej długość albo usunąć."
         }
       },
       "list": {
@@ -263,7 +275,7 @@
         },
         "finish": {
           "title": "Gdy uprawa się kończy",
-          "text": "Gdy zbierzesz ostatnie plony albo roślina się nie uda, zaznacz to na jej grządce: zebrane albo stracone i dlaczego. Trafi to do sekcji „W tym sezonie”. W przyszłym roku Huerta będzie trzymać każdą rodzinę z dala od grządek, na których właśnie rosła."
+          "text": "Gdy zbierzesz ostatnie plony albo roślina się nie uda, zaznacz to na jej grządce: zebrane albo stracone i dlaczego. Trafi to do sekcji „W tym sezonie”. Jej miejsce zajmuje uprawa zaplanowana na potem. W przyszłym roku Huerta będzie trzymać każdą rodzinę z dala od grządek, na których właśnie rosła."
         }
       }
     },

@@ -13,6 +13,9 @@ small matrix (`--stage text-matrix`), so the text tower never reaches a device.
     python backend/tools/bioclip_export.py --stage verify        # re-run the gate on int8
     python backend/tools/bioclip_export.py --stage sweep         # gate metrics at several list sizes
     python backend/tools/bioclip_export.py --stage text-matrix   # fp16 label matrix + labels file
+    python backend/tools/bioclip_export.py --stage kinds         # labels files only, no model
+
+Australia and New Zealand's own species are a second list: bioclip_anz.py.
 
 Prompt construction is imported from bioclip_spike, never reimplemented: a
 divergence there would ship a text matrix that is not the one that was measured.
@@ -61,6 +64,27 @@ PUBLIC_MODELS = Path(__file__).resolve().parents[2] / "public" / "models"
 TEXT_MATRIX = Path(__file__).resolve().parents[2] / "src" / "assets" / "bioclip_text_embeddings.f16.bin"
 LABELS_TS = Path(__file__).resolve().parents[2] / "src" / "data" / "bioclip-labels.ts"
 LABELS_PER_LITERAL = 1000
+ANZ_TEXT_MATRIX = TEXT_MATRIX.with_name("bioclip_text_embeddings_anz.f16.bin")
+ANZ_LABELS_TS = LABELS_TS.with_name("bioclip-labels-anz.ts")
+
+# Catalog and toxic names whose row is in the Australia and New Zealand list, not
+# the main one: nobody meets them in Europe or the US (see bioclip_anz.py).
+ANZ_ONLY = {
+    "Araucaria bidwillii", "Auricularia cornea", "Cantharellus concinnus",
+    "Carpobrotus", "Hericium novae-zealandiae", "Hydnum crocidens",
+    "Piper excelsum", "Rubus parvifolius", "Syzygium smithii",
+    "Coriaria arborea", "Corynocarpus laevigatus", "Omphalotus nidiformis",
+    "Scleroderma bovista", "Scleroderma macrosporum", "Solanum pseudocapsicum",
+    "Urtica ferox",
+}
+
+# Names that open a catalog page under another label. Must match
+# GENUS_LEVEL_CATALOG in src/lib/photo-id.ts, which photo-id.test.ts checks.
+ALSO_CATALOG = {
+    "Auricularia polytricha", "Carpobrotus acinaciformis", "Carpobrotus chilensis",
+    "Carpobrotus edulis", "Hericium novae-zealandiae", "Hydnum mcnabbianum",
+    "Hydnum wellingtonii",
+}
 
 OPSET = 17
 
@@ -81,6 +105,10 @@ TIER2_LIMITS = {"Fungi": 2000, "Plantae": 5000}
 # Four Apiaceae on DANGER_TAXA are left out: they are there only as hemlock
 # look-alikes, none is poisonous, and hemlock's own entry carries that warning.
 LOOKALIKE_ONLY = {"Anthriscus", "Torilis", "Scandix", "Myrrhis"}
+# Genera with one species on the toxic list (cherry laurel, New Zealand's tree
+# nettle) that are otherwise cherries, plums, almonds and nettles. That one carries
+# its own warning.
+ONE_TOXIC_MEMBER = {"Prunus", "Urtica"}
 PARITY_IMAGES = 8
 
 
@@ -660,6 +688,16 @@ DANGER_TAXA = [
     "Phytolacca", "Mercurialis", "Actaea", "Paris quadrifolia", "Aristolochia",
     "Dieffenbachia", "Ranunculus", "Caltha", "Anemone", "Symphytum",
     "Chaerophyllum", "Anthriscus", "Torilis", "Scandix", "Myrrhis",
+    # Added with the Australia and New Zealand list (2026-12): genera whose members
+    # there are known for poisoning people or for burning skin and mouth.
+    "Coriaria", "Corynocarpus", "Brugmansia", "Cestrum", "Gloriosa", "Cascabela",
+    "Cerbera", "Asclepias", "Gomphocarpus", "Melia", "Lantana", "Macrozamia",
+    "Cycas", "Duboisia", "Excoecaria", "Gastrolobium", "Senecio", "Jacobaea",
+    "Ageratina", "Zantedeschia", "Alocasia", "Colocasia", "Leucojum", "Robinia",
+    "Dendrocnide", "Austropaxillus", "Ammi",
+    # Hallucinogenic, and what deadly Galerina photos come back as in Australia and
+    # New Zealand. The liberty cap and golden cap keep their own catalog pages.
+    "Psilocybe",
 ]
 
 
@@ -1038,7 +1076,7 @@ def caution_genera():
 
     toxic = {name.split(" ")[0] for name in TOXIC_NAMES}
     danger = {taxon for taxon in DANGER_TAXA if " " not in taxon}
-    return (toxic | danger) - LOOKALIKE_ONLY
+    return (toxic | danger) - LOOKALIKE_ONLY - ONE_TOXIC_MEMBER
 
 
 def label_kind(name, caution):
@@ -1047,7 +1085,7 @@ def label_kind(name, caution):
 
     if name in TOXIC_NAMES:
         return "toxic"
-    if name in CATALOG_NAMES:
+    if name in CATALOG_NAMES | ALSO_CATALOG:
         return "catalog"
     # Cultivated labels exist so that a supermarket champignon is NOT shown a
     # warning. A genus caution on Agaricus bisporus would undo exactly that.
@@ -1080,7 +1118,7 @@ def build_vocabulary():
     # promoting a species from tier 2 into TOXIC left the label file unchanged
     # and surfaced only as a confusing "tier-2 overlaps tier-1" error. What ships
     # is defined by CATALOG and TOXIC, here.
-    tier1 = sorted(CATALOG_NAMES | TOXIC_NAMES)
+    tier1 = sorted((CATALOG_NAMES | TOXIC_NAMES) - ANZ_ONLY)
 
     lineages = json.loads((CACHE / "lineages.json").read_text())
     wide_path = CACHE / "wide_vocab.json"
@@ -1178,7 +1216,7 @@ def build_vocabulary():
     # app's (caught by src/test/photo-id.test.ts). Same-genus names that are NOT
     # the catalog species render identically whether they are 'other' or
     # 'unknown', so dropping them costs nothing visible.
-    genus_level = {name for name, rank in CATALOG if rank == "genus"}
+    genus_level = {name for name, rank in CATALOG if rank == "genus"} - ANZ_ONLY
     ambiguous = [n for n in tier2 if n.split(" ")[0] in genus_level]
     if ambiguous:
         tier2 = [n for n in tier2 if n not in set(ambiguous)]
@@ -1244,10 +1282,13 @@ def cap_vocabulary(vocab, limits):
 
 def _embed_text(names, lineages):
     """L2-normalised BioCLIP text embeddings, one fp32 row per name, in order."""
+    return _embed_prompts([taxonomic_prompt(lineages[n]) for n in names])
+
+
+def _embed_prompts(prompts):
     import numpy as np
 
     model, _preprocess, tokenizer, torch = load_model()
-    prompts = [taxonomic_prompt(lineages[n]) for n in names]
     print(f"embedding {len(prompts)} prompts…")
     chunks = []
     for start in range(0, len(prompts), 256):
@@ -1256,6 +1297,65 @@ def _embed_text(names, lineages):
             feats /= feats.norm(dim=-1, keepdim=True)
         chunks.append(feats.cpu().numpy())
     return np.concatenate(chunks).astype(np.float32)
+
+
+def narrow_to_fp16(matrix):
+    """fp16 halves the download, and the browser widens it at load time. Verify
+    the narrowing does not move the classifier's decisions."""
+    import numpy as np
+
+    matrix16 = matrix.astype(np.float16)
+    widened = matrix16.astype(np.float32)
+    cos = (matrix * widened).sum(axis=1) / (
+        np.linalg.norm(matrix, axis=1) * np.linalg.norm(widened, axis=1)
+    )
+    print(f"fp16 narrowing: min cosine vs fp32 {cos.min():.6f}")
+    if cos.min() < 0.9999:
+        raise SystemExit(f"fp16 narrowing lost too much precision ({cos.min():.6f})")
+    return matrix16
+
+
+def label_literals(labels, kinds):
+    """The rows of a labels file, and the expression joining them in order."""
+    rows = [
+        f"  {{ scientificName: {name!r}, kind: {kind!r} }},"
+        for name, kind in zip(labels, kinds)
+    ]
+    # One array literal per LABELS_PER_LITERAL rows, spread back into one list in order. tsc
+    # reduces a literal's element types pairwise and gives up past ~1M checks (TS2590): one
+    # literal of 7,143 rows crossed it when a single label moved into the catalog.
+    parts = [rows[i : i + LABELS_PER_LITERAL] for i in range(0, len(rows), LABELS_PER_LITERAL)]
+    literals = "".join(
+        f"const LABELS_{n}: BioclipLabel[] = [\n" + "\n".join(part) + "\n];\n\n"
+        for n, part in enumerate(parts)
+    )
+    return literals, ", ".join(f"...LABELS_{n}" for n in range(len(parts)))
+
+
+def stage_kinds():
+    """Re-decide every shipped label's kind, leaving names, order and matrices alone.
+
+    For a change to the catalog, the toxic list or the danger genera that adds no
+    name: readers keep the matrix they already downloaded.
+    """
+    import re
+
+    caution = caution_genera()
+    for path in (LABELS_TS, ANZ_LABELS_TS):
+        changed = {}
+
+        def row(match):
+            name, old = match[1][1:-1], match[2]
+            kind = label_kind(name, caution)
+            if kind != old:
+                changed.setdefault(f"{old} -> {kind}", []).append(name)
+            return f"{{ scientificName: {match[1]}, kind: '{kind}' }}"
+
+        text = path.read_text(encoding="utf-8")
+        pattern = r"\{ scientificName: ('[^']*'|\"[^\"]*\"), kind: '([^']*)' \}"
+        path.write_text(re.sub(pattern, row, text), encoding="utf-8")
+        for change, names in sorted(changed.items()):
+            print(f"{path.name}: {change}: {len(names)} {names[:12]}")
 
 
 def stage_text_matrix():
@@ -1279,16 +1379,7 @@ def stage_text_matrix():
     print(f"{len(vocab['curated'])} curated labels, exempt from the cap")
     matrix = _embed_text(labels, vocab["lineages"])
 
-    # fp16 halves the download, and the browser widens it at load time. Verify
-    # the narrowing does not move the classifier's decisions.
-    matrix16 = matrix.astype(np.float16)
-    widened = matrix16.astype(np.float32)
-    cos = (matrix * widened).sum(axis=1) / (
-        np.linalg.norm(matrix, axis=1) * np.linalg.norm(widened, axis=1)
-    )
-    print(f"fp16 narrowing: min cosine vs fp32 {cos.min():.6f}")
-    if cos.min() < 0.9999:
-        raise SystemExit(f"fp16 narrowing lost too much precision ({cos.min():.6f})")
+    matrix16 = narrow_to_fp16(matrix)
 
     PUBLIC_MODELS.mkdir(parents=True, exist_ok=True)
     TEXT_MATRIX.write_bytes(matrix16.tobytes())
@@ -1307,19 +1398,7 @@ def stage_text_matrix():
 
     caution = caution_genera()
     kinds = [label_kind(name, caution) for name in labels]
-    rows = [
-        f"  {{ scientificName: {name!r}, kind: {kind!r} }},"
-        for name, kind in zip(labels, kinds)
-    ]
-    # One array literal per LABELS_PER_LITERAL rows, spread back into one list in order. tsc
-    # reduces a literal's element types pairwise and gives up past ~1M checks (TS2590): one
-    # literal of 7,143 rows crossed it when a single label moved into the catalog.
-    parts = [rows[i : i + LABELS_PER_LITERAL] for i in range(0, len(rows), LABELS_PER_LITERAL)]
-    literals = "".join(
-        f"const LABELS_{n}: BioclipLabel[] = [\n" + "\n".join(part) + "\n];\n\n"
-        for n, part in enumerate(parts)
-    )
-    spread = ", ".join(f"...LABELS_{n}" for n in range(len(parts)))
+    literals, spread = label_literals(labels, kinds)
     LABELS_TS.write_text(
         "// GENERATED by backend/tools/bioclip_export.py --stage text-matrix\n"
         "// DO NOT EDIT. Row order is index-aligned with\n"
@@ -1658,6 +1737,7 @@ def main():
             "sweep",
             "audit-danger",
             "text-matrix",
+            "kinds",
             "parity-fixtures",
             "parity-synthetic",
             "upload",
@@ -1679,6 +1759,7 @@ def main():
         "sweep": stage_sweep,
         "audit-danger": stage_audit_danger,
         "text-matrix": stage_text_matrix,
+        "kinds": stage_kinds,
         "parity-fixtures": stage_parity_fixtures,
         "parity-synthetic": stage_parity_synthetic,
         "upload": stage_upload,

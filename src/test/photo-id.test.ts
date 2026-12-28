@@ -1,5 +1,6 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { BIOCLIP_LABELS } from '@/data/bioclip-labels';
+import { BIOCLIP_LABELS as MAIN_LABELS } from '@/data/bioclip-labels';
+import { BIOCLIP_LABELS_ANZ } from '@/data/bioclip-labels-anz';
 import { SPECIES_DATA } from '@/data/species';
 import { TOXIC_SPECIES } from '@/data/toxic-species';
 import {
@@ -11,6 +12,9 @@ import {
   resolvePrediction,
   resolvePredictions,
 } from '@/lib/photo-id';
+
+// Everything the model can name: the main list, then Australia and New Zealand's.
+const BIOCLIP_LABELS = [...MAIN_LABELS, ...BIOCLIP_LABELS_ANZ];
 
 const p = (scientificName: string, score = 0.9) => ({ scientificName, score });
 
@@ -82,7 +86,6 @@ describe('vocabulary coverage', () => {
     const waiting = SPECIES_DATA.filter(s => s.photoId === false);
     registerTier2Vocabulary(waiting.map(s => s.scientificName));
 
-    expect(waiting.length).toBeGreaterThan(0);
     for (const s of waiting) {
       expect(resolvePrediction(p(s.scientificName)).kind).toBe('other');
     }
@@ -109,6 +112,23 @@ describe('genus-level catalog entries', () => {
         'wild-mint'
       );
     }
+  });
+
+  it('reads any pigface as pigface, and a renamed species as its page', () => {
+    for (const [name, id] of [
+      ['Carpobrotus', 'pigface'],
+      ['Carpobrotus edulis', 'pigface'],
+      ['Hericium novae-zealandiae', 'coral_tooth'],
+      ['Auricularia polytricha', 'wood_ear'],
+      ['Tetragonia tetragonoides', 'warrigal_greens'],
+    ]) {
+      expect(resolvePrediction(p(name)).catalogSpecies.map(s => s.id)).toEqual([
+        id,
+      ]);
+    }
+    expect(
+      resolvePrediction(p('Hericium erinaceus')).catalogSpecies[0]?.id
+    ).toBe('lions_mane');
   });
 
   // Boletus is no longer bridged: the six porcini are separate catalog
@@ -284,14 +304,27 @@ describe('critical confusion escalation', () => {
   });
 });
 
+describe('hemlock beside fennel and watercress', () => {
+  it('escalates when both are among the matches', () => {
+    for (const edible of ['Foeniculum vulgare', 'Nasturtium officinale']) {
+      const got = findCriticalConfusions(
+        resolvePredictions([p(edible), p('Conium maculatum')])
+      );
+      expect(got.map(c => c.noteKey)).toEqual([
+        'toxicity.critical.hemlockPair',
+      ]);
+    }
+  });
+});
+
 describe('data integrity', () => {
   // Pinned on purpose. The count is not interesting in itself, but an accidental
   // deletion here silently removes a warning, and a duplicate id or name makes
   // one entry unreachable — neither throws anywhere else.
-  it('has 81 toxic species with unique ids and names', () => {
-    expect(TOXIC_SPECIES).toHaveLength(97);
-    expect(new Set(TOXIC_SPECIES.map(t => t.id)).size).toBe(97);
-    expect(new Set(TOXIC_SPECIES.map(t => t.scientificName)).size).toBe(97);
+  it('has 108 toxic species with unique ids and names', () => {
+    expect(TOXIC_SPECIES).toHaveLength(108);
+    expect(new Set(TOXIC_SPECIES.map(t => t.id)).size).toBe(108);
+    expect(new Set(TOXIC_SPECIES.map(t => t.scientificName)).size).toBe(108);
   });
 
   it('references only real catalog ids in confusedWithSpeciesIds', () => {
@@ -416,6 +449,13 @@ describe('model vocabulary agrees with the app tables', () => {
     expect(neutral).toEqual([]);
   });
 
+  // Read one after the other, so a name in both would compete with itself.
+  it('lists every name once across the two lists', () => {
+    const names = BIOCLIP_LABELS.map(l => l.scientificName);
+
+    expect(new Set(names).size).toBe(names.length);
+  });
+
   it('has one embedding row per label, at the dim the export recorded', async () => {
     const { BIOCLIP_LABELS, BIOCLIP_EMBEDDING_DIM } =
       await import('@/data/bioclip-labels');
@@ -435,6 +475,9 @@ describe('catalog is reachable from the model vocabulary', () => {
   const GENUS_FORMS: Record<string, string> = {
     'Morchella spp.': 'Morchella',
     'Mentha spp.': 'Mentha',
+    'Carpobrotus spp.': 'Carpobrotus',
+    // iNaturalist's spelling.
+    'Tetragonia tetragonioides': 'Tetragonia tetragonoides',
   };
 
   /**

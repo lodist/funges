@@ -187,6 +187,14 @@ function fixtureRoot() {
     path.join(root, 'src/assets/bioclip_text_embeddings.f16.bin'),
     Buffer.alloc(2)
   );
+  fs.writeFileSync(
+    path.join(root, 'src/data/bioclip-labels-anz.ts'),
+    "export const BIOCLIP_LABELS_ANZ = [{ scientificName: 'Example australis', kind: 'other' }];\n"
+  );
+  fs.writeFileSync(
+    path.join(root, 'src/assets/bioclip_text_embeddings_anz.f16.bin'),
+    Buffer.alloc(2)
+  );
   return root;
 }
 
@@ -728,6 +736,25 @@ test('repository check detects BioCLIP label and embedding drift', async () => {
   );
 });
 
+test('repository check covers the Australia and New Zealand label list', async () => {
+  const root = fixtureRoot();
+  await generate(root);
+  const labels = path.join(root, 'src/data/bioclip-labels-anz.ts');
+  fs.writeFileSync(
+    labels,
+    "export const BIOCLIP_LABELS_ANZ = [{ scientificName: 'Cantharellus cibarius', kind: 'other' }];\n"
+  );
+  assert.match(
+    (await checkRepository(root)).join('\n'),
+    /Cantharellus cibarius is listed twice \(bioclip-labels-anz\.ts\)/
+  );
+  fs.rmSync(labels);
+  assert.match(
+    (await checkRepository(root)).join('\n'),
+    /missing or unreadable \(bioclip-labels-anz\.ts\)/
+  );
+});
+
 test('a psychoactive species is flagged in the catalog and never routed to dishes', async () => {
   const flagged = manifest({
     catalog: { ...manifest().catalog, psychoactive: true },
@@ -806,6 +833,10 @@ test('a climate gate maps known normals to two different values', () => {
     ).join(' ');
   assert.doesNotMatch(
     check({ summer_tmean: [20.7, 18.7], autumn_rain: [1.03, 1.71] }),
+    /climate_gate/
+  );
+  assert.doesNotMatch(
+    check({ winter_tmean: [3, 7], local_summer_tmean: [14, 17] }),
     /climate_gate/
   );
   assert.match(check({ summer_tmean: [18.7, 18.7] }), /climate_gate/);

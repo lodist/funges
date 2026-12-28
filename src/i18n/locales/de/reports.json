@@ -1,0 +1,181 @@
+{
+  "tabs": {
+    "conditions": "Gerade jetzt",
+    "seasons": "Saisonatlas",
+    "year": "Pilzjahr",
+    "test": "Vorhersage-Test",
+    "lifetime": "Seit deiner Geburt"
+  },
+  "more": {
+    "label": "Weitere Datenberichte",
+    "conditions": {
+      "title": "Gerade jetzt",
+      "text": "Regen und Wärme der letzten Wochen, Region für Region, und was danach wächst."
+    },
+    "seasons": {
+      "title": "Saisonatlas",
+      "text": "Sieh zu, wie die Saison eines Pilzes von Januar bis Dezember über die Karte zieht."
+    },
+    "year": {
+      "title": "Pilzjahr",
+      "text": "Alle Pilze eines Landes in einem Bild: was wann kommt und was als Nächstes dran ist."
+    },
+    "test": {
+      "title": "Vorhersage-Test",
+      "text": "Wie die Vorhersage bei wirklich gefundenen Pilzen abschnitt."
+    },
+    "lifetime": {
+      "title": "Seit deiner Geburt",
+      "text": "Wie sich der Frühling dort verschoben hat, wo du aufgewachsen bist."
+    }
+  },
+  "now": {
+    "region": "Region",
+    "reading": "Was die Umrisse zeigen",
+    "map": "Wetterkarte: {{place}}",
+    "pickZone": "Tippe ein Gebiet auf der Karte an, um es näher zu sehen.",
+    "clearZone": "{{place}}: zurück zur ganzen Region",
+    "noData": "Keine Daten für dieses Gebiet.",
+    "today": "Heute",
+    "forecast": "Vorhersage",
+    "day": "Gezeigter Tag",
+    "verdict": {
+      "freezing": "Den meisten zu kalt",
+      "tooWarm": "Zu heiß für Pilze",
+      "flush": "Der Regen war da. Los geht's",
+      "aligned": "Gutes Wetter zum Sammeln",
+      "rainScarce": "Warten auf Regen",
+      "tooCool": "Nass, aber zu kühl",
+      "tooHot": "Nass, aber zu warm",
+      "dryAir": "Regen, aber trockene Luft",
+      "good": "Gute Tage zum Sammeln",
+      "slow": "Eine ruhige Zeit"
+    },
+    "soaked": {
+      "label": "Seit dem letzten kräftigen Regen",
+      "days_one": "Tag her",
+      "days_other": "Tage her",
+      "today": "Heute",
+      "none": "Kein kräftiger Regen verzeichnet",
+      "window": "Pilze folgen",
+      "rain": "Regen",
+      "weeks_one": "{{count}} Woche",
+      "weeks_other": "{{count}} Wochen",
+      "early": "Pilze folgen einem kräftigen Regen meist nach {{from}} bis {{to}} Tagen, also gib ihnen noch etwas Zeit.",
+      "flush": "Pilze folgen einem kräftigen Regen meist nach {{from}} bis {{to}} Tagen: das ist ungefähr jetzt.",
+      "late": "Pilze folgen einem kräftigen Regen meist nach {{from}} bis {{to}} Tagen, die nächsten warten also auf neuen Regen.",
+      "cold": "Pilze folgen einem kräftigen Regen meist nach {{from}} bis {{to}} Tagen, aber gerade ist es den meisten zu kalt.",
+      "hot": "Pilze folgen einem kräftigen Regen meist nach {{from}} bis {{to}} Tagen, aber gerade ist es den meisten zu heiß.",
+      "measure": "Kräftig heißt: mindestens {{mm}} mm an einem Tag, auf mindestens einem Zehntel des Gebiets ({{place}})."
+    },
+    "top": {
+      "title": "Wonach du suchen kannst",
+      "text": "{{place}}: die höchsten Werte heute, von 10, und wohin sie in den nächsten Tagen gehen.",
+      "map": "{{species}} auf der Karte",
+      "rising": "steigend",
+      "falling": "fallend",
+      "steady": "stabil"
+    },
+    "windows": {
+      "7": "7 T",
+      "14": "14 T",
+      "30": "30 T",
+      "90": "90 T",
+      "365": "1 J"
+    },
+    "lanes": {
+      "title_one": "Der letzte Tag",
+      "title_other": "Die letzten {{count}} Tage",
+      "titleYear": "Das letzte Jahr",
+      "rain": "Regen",
+      "temperature": "Temperatur",
+      "humidity": "Luftfeuchte",
+      "wind": "Wind",
+      "pressure": "Luftdruck",
+      "date": "Datum",
+      "table": "Als Tabelle zeigen"
+    }
+  },
+  "season": {
+    "whole": "Zurück: {{place}}",
+    "front": "Innerhalb der Linie: Saison",
+    "countdown": {
+      "nowLabel": "{{species}}: gerade Saison",
+      "nextLabel": "{{species}}: gerade keine Saison",
+      "left_one": "Tag übrig",
+      "left_other": "Tage übrig",
+      "toGo_one": "Tag noch",
+      "toGo_other": "Tage noch",
+      "allYear": "Das ganze Jahr",
+      "season": "Saison",
+      "ends": "{{place}}: In einem üblichen Jahr endet die Hauptsaison um den {{date}}. Das Wetter kann sie um Wochen verschieben.",
+      "starts": "{{place}}: In einem üblichen Jahr beginnt die Hauptsaison um den {{date}}. Das Wetter kann sie um Wochen verschieben.",
+      "allYearText": "{{place}}: Kein Monat ist viel ruhiger als die anderen."
+    },
+    "places": {
+      "title": "Wie sie wandert",
+      "text": "Die Hauptsaison Ort für Ort, die früheste zuerst. Nur Orte mit genug eigenen Funden stehen hier.",
+      "all_one": "Alle {{count}} Orte zeigen",
+      "all_other": "Alle {{count}} Orte zeigen",
+      "fewer": "Weniger zeigen"
+    },
+    "behind": "Hinter der Karte"
+  },
+  "year": {
+    "title": "Das Pilzjahr: {{place}}",
+    "seoTitle": "Das Pilzjahr: {{place}}, was wann Saison hat",
+    "seoDescription": "Die Saison jedes Pilzes in einem Bild, von Januar bis Dezember: was jetzt Saison hat, was als Nächstes kommt und welcher Monat der vollste ist.",
+    "chart": "Die Saisons des Jahres, Pilz für Pilz",
+    "strip": "Pilze in der Saison, Tag für Tag",
+    "nextUp": "Als Nächstes: {{species}}",
+    "now": {
+      "title": "Jetzt Saison",
+      "text": "{{place}}: was heute in seiner Hauptsaison ist. Was am ehesten endet, steht oben.",
+      "none": "{{place}}: Heute ist nichts in seiner Hauptsaison.",
+      "left_one": "noch etwa {{count}} Tag",
+      "left_other": "noch etwa {{count}} Tage",
+      "allYear": "das ganze Jahr"
+    },
+    "note": "Jeder Hügel ist das Jahr eines Pilzes: seine Höhe zeigt, wann er am häufigsten gefunden wird, nicht wie viele es gibt.",
+    "inSeason": "haben Saison am {{date}}",
+    "lead": "Der vollste Monat ist der {{month}}: {{most}} von {{total}} Pilzen sind dann in ihrer Hauptsaison.",
+    "next": {
+      "title": "Bald dran",
+      "text": "{{place}}: die nächsten Pilze, deren Hauptsaison beginnt.",
+      "in_one": "in etwa {{count}} Tag",
+      "in_other": "in etwa {{count}} Tagen"
+    },
+    "seoTitleAll": "Das Pilzjahr: was wann Saison hat"
+  },
+  "test": {
+    "title": "{{share}} von 100 Mal richtig",
+    "seoTitle": "Vorhersage-Test: wie oft fung.es die richtige Stelle wählt",
+    "seoDescription": "Die Pilzvorhersage, getestet an gemeldeten Funden: wie oft sie die richtige Stelle und die richtigen Tage wählte, Pilz für Pilz und Ort für Ort.",
+    "choose": "Was getestet wird",
+    "pick": "Ort oder Pilz",
+    "everything": "Alle Funde",
+    "mushrooms": "Pilze",
+    "place": "Wohin",
+    "season": "Wann",
+    "placeLead": "Wir haben die Stelle jedes Fundes mit einer anderen verglichen, an der am selben Tag Leute unterwegs waren, aber niemand diese Art fand. Die Vorhersage bewertete die richtige Stelle {{share}} von 100 Mal höher.",
+    "seasonLead": "Wir haben zwei Tage an derselben Stelle verglichen: einen in der Saison eines Pilzes und einen außerhalb. Die Vorhersage bewertete den Tag in der Saison {{share}} von 100 Mal höher.",
+    "dots": "{{share}} von 100 Punkten leuchten; ein Münzwurf käme auf 50",
+    "coin": "so weit kommt ein Münzwurf",
+    "finds": "Getestet an",
+    "findsUnit": "Pilzfunden",
+    "findsText": "Gemeldet an GBIF, die weltweite Datenbank der Artenvielfalt, vom {{since}} bis {{until}}.",
+    "species": {
+      "title": "Pilz für Pilz",
+      "text": "Der Strich in der Mitte ist ein Münzwurf. Jeder Pilz mit genug Funden steht hier, ob er gut abschnitt oder nicht. Tippe einen Eintrag an, um ihn oben in den Punkten zu sehen.",
+      "all_one": "Alle {{count}} Pilze zeigen",
+      "all_other": "Alle {{count}} Pilze zeigen"
+    },
+    "places": {
+      "title": "Ort für Ort",
+      "text": "Wie oft sie in jedem Land oder US-Bundesstaat mit mindestens 100 Funden die richtige Stelle wählte. Tippe einen Eintrag an, um ihn oben in den Punkten zu sehen.",
+      "all_one": "Alle {{count}} Orte zeigen",
+      "all_other": "Alle {{count}} Orte zeigen"
+    },
+    "fewer": "Weniger zeigen"
+  }
+}

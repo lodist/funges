@@ -30,6 +30,9 @@ import { Route as TerraRouteImport } from './routes/terra'
 import { Route as WorthForagingNowRouteImport } from './routes/worth-foraging-now'
 import { Route as LangHuertaRouteImport } from './routes/$lang_.huerta'
 import { Route as LangTerraRouteImport } from './routes/$lang_.terra'
+import { Route as DataForecastTestRouteImport } from './routes/data_.forecast-test'
+import { Route as DataMushroomYearRouteImport } from './routes/data_.mushroom-year'
+import { Route as DataSinceYouWereBornRouteImport } from './routes/data_.since-you-were-born'
 import { Route as HuertaAccountRouteImport } from './routes/huerta_.account'
 import { Route as HuertaCropsRouteImport } from './routes/huerta_.crops'
 import { Route as HuertaGardenPlannerRouteImport } from './routes/huerta_.garden-planner'
@@ -151,6 +154,21 @@ const LangTerraRoute = LangTerraRouteImport.update({
   path: '/$lang/terra',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DataForecastTestRoute = DataForecastTestRouteImport.update({
+  id: '/data_/forecast-test',
+  path: '/data/forecast-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataMushroomYearRoute = DataMushroomYearRouteImport.update({
+  id: '/data_/mushroom-year',
+  path: '/data/mushroom-year',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataSinceYouWereBornRoute = DataSinceYouWereBornRouteImport.update({
+  id: '/data_/since-you-were-born',
+  path: '/data/since-you-were-born',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HuertaAccountRoute = HuertaAccountRouteImport.update({
   id: '/huerta_/account',
   path: '/huerta/account',
@@ -249,6 +267,9 @@ export interface FileRoutesByFullPath {
   '/worth-foraging-now': typeof WorthForagingNowRoute
   '/$lang/huerta': typeof LangHuertaRoute
   '/$lang/terra': typeof LangTerraRoute
+  '/data/forecast-test': typeof DataForecastTestRoute
+  '/data/mushroom-year': typeof DataMushroomYearRoute
+  '/data/since-you-were-born': typeof DataSinceYouWereBornRoute
   '/huerta/account': typeof HuertaAccountRoute
   '/huerta/crops': typeof HuertaCropsRoute
   '/huerta/garden-planner': typeof HuertaGardenPlannerRoute
@@ -287,6 +308,9 @@ export interface FileRoutesByTo {
   '/worth-foraging-now': typeof WorthForagingNowRoute
   '/$lang/huerta': typeof LangHuertaRoute
   '/$lang/terra': typeof LangTerraRoute
+  '/data/forecast-test': typeof DataForecastTestRoute
+  '/data/mushroom-year': typeof DataMushroomYearRoute
+  '/data/since-you-were-born': typeof DataSinceYouWereBornRoute
   '/huerta/account': typeof HuertaAccountRoute
   '/huerta/crops': typeof HuertaCropsRoute
   '/huerta/garden-planner': typeof HuertaGardenPlannerRoute
@@ -326,6 +350,9 @@ export interface FileRoutesById {
   '/worth-foraging-now': typeof WorthForagingNowRoute
   '/$lang_/huerta': typeof LangHuertaRoute
   '/$lang_/terra': typeof LangTerraRoute
+  '/data_/forecast-test': typeof DataForecastTestRoute
+  '/data_/mushroom-year': typeof DataMushroomYearRoute
+  '/data_/since-you-were-born': typeof DataSinceYouWereBornRoute
   '/huerta_/account': typeof HuertaAccountRoute
   '/huerta_/crops': typeof HuertaCropsRoute
   '/huerta_/garden-planner': typeof HuertaGardenPlannerRoute
@@ -366,6 +393,9 @@ export interface FileRouteTypes {
     | '/worth-foraging-now'
     | '/$lang/huerta'
     | '/$lang/terra'
+    | '/data/forecast-test'
+    | '/data/mushroom-year'
+    | '/data/since-you-were-born'
     | '/huerta/account'
     | '/huerta/crops'
     | '/huerta/garden-planner'
@@ -404,6 +434,9 @@ export interface FileRouteTypes {
     | '/worth-foraging-now'
     | '/$lang/huerta'
     | '/$lang/terra'
+    | '/data/forecast-test'
+    | '/data/mushroom-year'
+    | '/data/since-you-were-born'
     | '/huerta/account'
     | '/huerta/crops'
     | '/huerta/garden-planner'
@@ -442,6 +475,9 @@ export interface FileRouteTypes {
     | '/worth-foraging-now'
     | '/$lang_/huerta'
     | '/$lang_/terra'
+    | '/data_/forecast-test'
+    | '/data_/mushroom-year'
+    | '/data_/since-you-were-born'
     | '/huerta_/account'
     | '/huerta_/crops'
     | '/huerta_/garden-planner'
@@ -481,6 +517,9 @@ export interface RootRouteChildren {
   WorthForagingNowRoute: typeof WorthForagingNowRoute
   LangHuertaRoute: typeof LangHuertaRoute
   LangTerraRoute: typeof LangTerraRoute
+  DataForecastTestRoute: typeof DataForecastTestRoute
+  DataMushroomYearRoute: typeof DataMushroomYearRoute
+  DataSinceYouWereBornRoute: typeof DataSinceYouWereBornRoute
   HuertaAccountRoute: typeof HuertaAccountRoute
   HuertaCropsRoute: typeof HuertaCropsRoute
   HuertaGardenPlannerRoute: typeof HuertaGardenPlannerRoute
@@ -647,6 +686,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangTerraRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/data_/forecast-test': {
+      id: '/data_/forecast-test'
+      path: '/data/forecast-test'
+      fullPath: '/data/forecast-test'
+      preLoaderRoute: typeof DataForecastTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data_/mushroom-year': {
+      id: '/data_/mushroom-year'
+      path: '/data/mushroom-year'
+      fullPath: '/data/mushroom-year'
+      preLoaderRoute: typeof DataMushroomYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data_/since-you-were-born': {
+      id: '/data_/since-you-were-born'
+      path: '/data/since-you-were-born'
+      fullPath: '/data/since-you-were-born'
+      preLoaderRoute: typeof DataSinceYouWereBornRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/huerta_/account': {
       id: '/huerta_/account'
       path: '/huerta/account'
@@ -777,6 +837,9 @@ const rootRouteChildren: RootRouteChildren = {
   WorthForagingNowRoute: WorthForagingNowRoute,
   LangHuertaRoute: LangHuertaRoute,
   LangTerraRoute: LangTerraRoute,
+  DataForecastTestRoute: DataForecastTestRoute,
+  DataMushroomYearRoute: DataMushroomYearRoute,
+  DataSinceYouWereBornRoute: DataSinceYouWereBornRoute,
   HuertaAccountRoute: HuertaAccountRoute,
   HuertaCropsRoute: HuertaCropsRoute,
   HuertaGardenPlannerRoute: HuertaGardenPlannerRoute,

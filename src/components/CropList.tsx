@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/components/ui/badge';
+import { CropDialog, type When } from '@/components/CropDialog';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -33,16 +33,8 @@ import {
   shrinkLine,
   type CropLine,
 } from '@/lib/crop-plan';
-import { CROPS, huertaImage, type CropStatus } from '@/lib/huerta';
-import { plain } from '@/lib/huerta-api';
-import {
-  LayoutGrid,
-  Minus,
-  MoreHorizontal,
-  Plus,
-  Repeat,
-  Search,
-} from '@/lib/icons';
+import { huertaImage } from '@/lib/huerta';
+import { LayoutGrid, Minus, MoreHorizontal, Plus, Repeat } from '@/lib/icons';
 import { fit, type Plan, type Section } from '@/lib/planner';
 
 // The usual gaps between sowings; more would not fit a phone's dialog.
@@ -60,21 +52,24 @@ const MAX_ROUNDS = 8;
  */
 export function CropList({
   plan,
-  status,
-  sow,
+  when,
+  dayOf,
   today,
   readyOf,
+  thenOf,
   onSections,
   onShow,
 }: {
   plan: Plan;
-  /** A crop's status when it goes in: this week's, or the planned month's. */
-  status: (crop: string) => CropStatus | undefined;
-  /** The day crops added now go in (today, or the 1st of a month ahead). */
-  sow: string;
+  /** When a crop goes in, in words. */
+  when: When;
+  /** The day a crop added now goes in: the one planned for, or its next. */
+  dayOf: (crop: string) => string;
   today: string;
   /** The day a section's crop is ready, YYYY-MM-DD; null when not known. */
   readyOf: (index: number) => string | null;
+  /** What follows a line's crop in its sections, in words; null: nothing. */
+  thenOf: (ids: number[]) => string | null;
   /** The plan's sections changed (one Undo step). */
   onSections: (sections: Section[]) => void;
   /** A line's sections, selected on the drawing. */
@@ -155,7 +150,7 @@ export function CropList({
               ? Math.floor(plants / ((fresh[0] + fresh[1]) / 2))
               : 0;
             const ready = readyOf(line.ids[0]);
-            const when = line.planted
+            const goes = line.planted
               ? t('planner.list.inSince', { date: date(line.day!) })
               : line.day
                 ? t('planner.list.goesIn', { date: date(line.day) })
@@ -237,8 +232,11 @@ export function CropList({
                   <div className='flex flex-wrap items-center justify-between gap-x-2'>
                     <p className='min-w-0 flex-1 basis-36 text-xs text-muted-foreground'>
                       {ready
-                        ? `${when} · ${t('planner.list.ready', { date: date(ready) })}`
-                        : when}
+                        ? `${goes} · ${t('planner.list.ready', { date: date(ready) })}`
+                        : goes}
+                      {thenOf(line.ids) ? (
+                        <span className='block'>{thenOf(line.ids)}</span>
+                      ) : null}
                     </p>
                     {line.planted ? null : (
                       <div className='flex shrink-0 items-center'>
@@ -303,19 +301,21 @@ export function CropList({
         </ul>
       )}
 
-      <AddCrop
+      <CropDialog
         open={adding}
         onClose={() => setAdding(false)}
-        status={status}
+        title={t('planner.list.addTitle')}
+        text={t('planner.list.addText')}
+        when={when}
         onPick={crop => {
-          const added = addLine(sections, crop, sow, garden.north);
+          const added = addLine(sections, crop, dayOf(crop), garden.north);
           if (added) onSections(added.sections);
           setAdding(false);
         }}
       />
       <Rounds
         line={rounds}
-        sow={sow}
+        dayOf={dayOf}
         onClose={() => setRounds(null)}
         onAdd={(every, times) => {
           if (!rounds) return 1;
@@ -375,108 +375,15 @@ function CountInput({
   );
 }
 
-/** Every crop to add, those that go in now first; searched by name. */
-function AddCrop({
-  open,
-  onClose,
-  status,
-  onPick,
-}: {
-  open: boolean;
-  onClose: () => void;
-  status: (crop: string) => CropStatus | undefined;
-  onPick: (crop: string) => void;
-}) {
-  const { t, i18n } = useTranslation('huerta');
-  const [query, setQuery] = useState('');
-  const q = plain(query);
-  const shown = CROPS.filter(
-    c =>
-      !q ||
-      plain(t(`crops.${c.id}`)).includes(q) ||
-      plain(c.scientific).includes(q)
-  ).sort(
-    (a, z) =>
-      Number(status(z.id) === 'now') - Number(status(a.id) === 'now') ||
-      t(`crops.${a.id}`).localeCompare(t(`crops.${z.id}`), i18n.language)
-  );
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={next => {
-        if (!next) {
-          onClose();
-          setQuery('');
-        }
-      }}
-    >
-      <DialogContent className='flex max-h-[85dvh] flex-col'>
-        <DialogHeader>
-          <DialogTitle className='pr-8'>
-            {t('planner.list.addTitle')}
-          </DialogTitle>
-          <DialogDescription>{t('planner.list.addText')}</DialogDescription>
-        </DialogHeader>
-        <div className='relative'>
-          <Search className='pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground' />
-          <Input
-            type='search'
-            value={query}
-            onChange={event => setQuery(event.target.value)}
-            placeholder={t('find.placeholder')}
-            aria-label={t('find.placeholder')}
-            className='pl-11'
-          />
-        </div>
-        <ul className='-mx-2 min-h-0 flex-1 overflow-y-auto'>
-          {shown.map(c => {
-            const st = status(c.id);
-            return (
-              <li key={c.id}>
-                <button
-                  type='button'
-                  onClick={() => {
-                    onPick(c.id);
-                    setQuery('');
-                  }}
-                  className='focus-ring flex min-h-12 w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-muted'
-                >
-                  <img
-                    src={huertaImage(`crops/${c.id}`)}
-                    alt=''
-                    loading='lazy'
-                    className='size-10 shrink-0 rounded-lg object-cover'
-                  />
-                  <span className='min-w-0 flex-1 font-medium text-foreground'>
-                    {t(`crops.${c.id}`)}
-                  </span>
-                  {st && st !== 'now' ? (
-                    <Badge
-                      variant='outline'
-                      className='shrink-0 border-destructive-text text-destructive-text'
-                    >
-                      {t(`status.${st}`)}
-                    </Badge>
-                  ) : null}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 /** A line sown again in rounds: every so many weeks, so many times. */
 function Rounds({
   line,
-  sow,
+  dayOf,
   onClose,
   onAdd,
 }: {
   line: CropLine | null;
-  sow: string;
+  dayOf: (crop: string) => string;
   onClose: () => void;
   /** Adds the rounds; how many there was room for (the line counted). */
   onAdd: (every: number, times: number) => number;
@@ -485,7 +392,7 @@ function Rounds({
   const [every, setEvery] = useState<number>(3);
   const [times, setTimes] = useState(4);
   const [fitted, setFitted] = useState<number | null>(null);
-  const first = line?.day ?? sow;
+  const first = line ? (line.day ?? dayOf(line.crop)) : '2000-01-01';
   const dates = Array.from({ length: times }, (_, r) =>
     new Intl.DateTimeFormat(i18n.language, {
       day: 'numeric',

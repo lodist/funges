@@ -134,6 +134,18 @@
         "source": "Source: Deutscher Wetterdienst (DWD), Open Data; European Centre for Medium-Range Weather Forecasts (ECMWF)",
         "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
       },
+      "lifetime": {
+        "title": "11. Plant and Frost Records (\"Since You Were Born\")",
+        "description": "For decades people have written down when plants flower and leaf out: in Germany and Switzerland since the 1950s, in the United States since 1956. Weather stations recorded the nights with frost. From these records Funges learned how plants follow the weather, so it can work out the spring of any year since 1951 from that year's weather. Where enough observers live near a town, \"Since you were born\" shows their own dates.",
+        "source": "Source: Deutscher Wetterdienst (DWD), MeteoSwiss, USA National Phenology Network, NOAA, Open-Meteo",
+        "citation": "Citation: Deutscher Wetterdienst (DWD), Climate Data Center: phenological observations and daily station records, modified. CC BY 4.0. MeteoSwiss: phenological observations and daily station records, modified. Rosemartin, A. H., Denny, E. G., Weltzin, J. F., et al. (2015). Lilac and honeysuckle phenology data 1956–2014. Scientific Data, 2, 150038. https://doi.org/10.1038/sdata.2015.38. CC0. Menne, M. J., Durre, I., Korzeniewski, B., et al. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. NOAA National Climatic Data Center. https://doi.org/10.7289/V5D21VHZ. Daily weather since 1950: ERA5 (dataset 9), through Open-Meteo (https://open-meteo.com), CC BY 4.0."
+      },
+      "worldCover": {
+        "title": "12. ESA WorldCover (Habitat View)",
+        "description": "A map of land cover for the whole world at 10-meter resolution, made from satellite images. The Habitat view uses it to see how much of the ground is forest, grassland, farmland, town or water.",
+        "source": "Source: European Space Agency (ESA)",
+        "citation": "Citation: Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221. © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. CC BY 4.0."
+      },
       "additional": "Daily weather comes from WeatherAPI.com forecasts and every model change is checked against recent sightings the model has not seen."
     }
   },
@@ -164,7 +176,7 @@
     "garden": {
       "title": "My garden",
       "intro": "My garden is where you draw your garden, decide what grows where and follow it from sowing to harvest. Set it up once and it tells you what to do each week.",
-      "phone": "On a phone the settings fold into one line above the drawing (tap it to open them) and there are three tabs: Garden for the drawing, List for the plan crop by crop and To do for this week's jobs.",
+      "phone": "On a phone there are three tabs: Garden for the drawing, List for the plan crop by crop and To do for this week's jobs. A bed you tap opens in a sheet at the bottom, under the drawing.",
       "place": {
         "title": "First, your place",
         "text": "Tap “Choose your place” at the top of My garden and search for your town or use your location. Or open the map, tap your spot and choose “Make this my garden”. The place decides the rest: when frost comes, what the soil is like and when each crop can go in."
@@ -176,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Garden and beds",
-          "text": "Width and length in metres, a rectangle or an L-shape, how you grow (raised beds, beds in the ground or open rows) and which way the beds run. Huerta lays out the beds and the paths between them."
+          "text": "Tap “Size, sun and soil” to open the settings. Width and length in metres, a rectangle or an L-shape, how you grow (raised beds, beds in the ground or open rows) and which way the beds run. Huerta lays out the beds and the paths between them."
         },
         "around": {
           "title": "Around the garden",
@@ -186,13 +198,9 @@
           "title": "Soil",
           "text": "Filled in from soil maps for your place: sandy, loam or clay and how acid it is. Change it if you know yours is different. Sandy soil warms up sooner in spring and needs water more often. Clay warms up later and holds water longer."
         },
-        "when": {
-          "title": "Plan for",
-          "text": "When everything not yet in the ground goes in: Today or one of the next twelve months. The timeline (12) starts there."
-        },
         "auto": {
           "title": "Plan it for me",
-          "text": "Pick what to grow (a mixed garden, vegetables only, vegetables with flowers at each bed's end, fruit first or herbs and flowers) and Huerta fills the beds with crops that can go in then at your place. Each bed gets one family. Onions and garlic stay away from peas and beans, tall crops go to the north end and each crop goes where it gets the sun it needs. No family goes back into last year's bed. What's planted stays. With beds selected, only those are planned."
+          "text": "Choose when to plan for: now, or one of the next twelve months. Pick what you like to eat and Huerta gives those crops a place first. Your picks are kept for the next plan until you tap Reset beside them. Or pick a kind of garden (a mixed garden, vegetables only, vegetables with flowers at each bed's end, fruit first or herbs and flowers) and Huerta fills the beds with crops that can go in then at your place. Each bed gets one family. Onions and garlic stay away from peas and beans, tall crops go to the north end and each crop goes where it gets the sun it needs. No family goes back into last year's bed. What's planted stays. With beds selected, only those are planned. When nothing goes in at that time, it plans for the next month something does. It also plans what follows each harvest, about a year ahead."
         },
         "undo": {
           "title": "Undo",
@@ -212,7 +220,7 @@
         },
         "bed": {
           "title": "Tap a bed",
-          "text": "Tap a bed or part of one to open it on the right. The one you tapped is outlined and its label says what grows there. You can also drag a crop from the crops under the drawing onto a bed."
+          "text": "Tap a bed or part of one to open it on the right. The one you tapped is outlined and its label says what grows there. To fill a bed, tap a crop under the drawing, then the bed. You can also drag it there."
         },
         "select": {
           "title": "Select",
@@ -220,7 +228,7 @@
         },
         "timeline": {
           "title": "Timeline",
-          "text": "Slide it to see your garden in the weeks ahead: what's growing, what's ready and what the cold will kill. Faded plants are planned but not in the ground yet."
+          "text": "Slide it to see your garden in the weeks ahead: what's growing, what's ready, what follows each harvest and what the cold will kill. Faded plants are planned but not in the ground yet."
         },
         "sun": {
           "title": "This spot",
@@ -228,11 +236,15 @@
         },
         "status": {
           "title": "Crop and status",
-          "text": "What's planned here and whether it can go in: now, in the month you planned or not at all. A red label means it can't go in at the time planned."
+          "text": "What's planned here and when it goes in: now, in the month you planned or, if it can't then, in the next month it can. A red label says what holds it back."
         },
         "facts": {
           "title": "How it grows here",
-          "text": "How many plants fit, how far apart they go, when they'll be ready and which family should follow next year."
+          "text": "How many plants fit, how far apart they go and when they'll be ready."
+        },
+        "then": {
+          "title": "After this",
+          "text": "What goes into this spot once its crop is out, and around when. Huerta plans about a year ahead, each crop from another family than the ones before it, and the dates move along when a crop goes in later or grows faster. Tap one to choose another crop or to leave the place empty. Huerta plans on from your choice. Where nothing follows, “How it grows here” says which family should come next year."
         },
         "ifNow": {
           "title": "If it goes in today",
@@ -247,8 +259,8 @@
           "text": "The crops beside it that help it or hold it back and how sure that is: a gardeners' rule, a shared disease or tested in trials."
         },
         "swap": {
-          "title": "Swap for",
-          "text": "Puts another crop in this spot. Those that can go in now are listed first."
+          "title": "Change crop",
+          "text": "Opens all the crops to put another one in this spot. Each says when it goes in. “Edit bed” splits, joins, resizes or deletes it."
         }
       },
       "list": {
@@ -263,7 +275,7 @@
         },
         "finish": {
           "title": "When a crop is done",
-          "text": "When you've picked the last of it or it has failed, say so in its bed: harvested, or lost and why. It goes into “This season”. Next year Huerta keeps each family out of the beds it just grew in."
+          "text": "When you've picked the last of it or it has failed, say so in its bed: harvested, or lost and why. It goes into “This season”. The crop planned to follow takes its place. Next year Huerta keeps each family out of the beds it just grew in."
         }
       }
     },

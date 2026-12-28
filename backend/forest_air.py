@@ -77,9 +77,8 @@ def nightly(region, forecast):
     columns = ("time", "lat", "lon", "t2m_c", "ground_m")
     # The run's first day began before the run: its earlier hours are in the past.
     began = huerta._past_hours(region, f"{forecast['time'].min() - hourly_weather.HOUR:%Y-%m-%d}", columns=columns)
-    hours = forecast[list(columns)] if began is None else pd.concat([began, forecast[list(columns)]], ignore_index=True)
+    hours = [forecast] if began is None else [began, forecast]
     air, ground = (huerta.day_means(hours, "mean", column) for column in ("t2m_c", "ground_m"))
-    del hours, began
     days = [day for day in air if air[day].notna().any()]
     air, ground = air[days], ground[days].reindex(air.index)
     lat, lon = (air.index.get_level_values(k).to_numpy(float) for k in (0, 1))

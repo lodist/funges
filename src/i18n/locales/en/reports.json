@@ -1,0 +1,181 @@
+{
+  "tabs": {
+    "conditions": "Right now",
+    "seasons": "Season atlas",
+    "year": "Mushroom year",
+    "test": "Forecast test",
+    "lifetime": "Since you were born"
+  },
+  "more": {
+    "label": "More data reports",
+    "conditions": {
+      "title": "Right now",
+      "text": "The rain and warmth of the last weeks, region by region, and what grows after it."
+    },
+    "seasons": {
+      "title": "Season atlas",
+      "text": "Watch a mushroom's season cross the map, from January to December."
+    },
+    "year": {
+      "title": "Mushroom year",
+      "text": "Every mushroom of a country in one picture: what comes when, and what is next."
+    },
+    "test": {
+      "title": "Forecast test",
+      "text": "How the forecast did on mushrooms people really found."
+    },
+    "lifetime": {
+      "title": "Since you were born",
+      "text": "How spring has moved where you grew up."
+    }
+  },
+  "now": {
+    "region": "Region",
+    "reading": "What the outlines show",
+    "map": "Weather map: {{place}}",
+    "pickZone": "Press an area on the map to look closer.",
+    "clearZone": "{{place}}: back to the whole region",
+    "noData": "No data for this area.",
+    "today": "Today",
+    "forecast": "Forecast",
+    "day": "Day shown",
+    "verdict": {
+      "freezing": "Too cold for most",
+      "tooWarm": "Too hot for mushrooms",
+      "flush": "The rain came. Go look",
+      "aligned": "Good foraging weather",
+      "rainScarce": "Waiting for rain",
+      "tooCool": "Wet, but too cool",
+      "tooHot": "Wet, but too warm",
+      "dryAir": "Rain, but dry air",
+      "good": "Good days to go out",
+      "slow": "A slow spell"
+    },
+    "soaked": {
+      "label": "Since the last soaking rain",
+      "days_one": "day ago",
+      "days_other": "days ago",
+      "today": "Today",
+      "none": "No soaking rain on record",
+      "window": "mushrooms follow",
+      "rain": "rain",
+      "weeks_one": "{{count}} week",
+      "weeks_other": "{{count}} weeks",
+      "early": "Mushrooms tend to follow a soaking rain by {{from}} to {{to}} days, so give it a little longer.",
+      "flush": "Mushrooms tend to follow a soaking rain by {{from}} to {{to}} days: that is about now.",
+      "late": "Mushrooms tend to follow a soaking rain by {{from}} to {{to}} days, so the next ones wait for new rain.",
+      "cold": "Mushrooms tend to follow a soaking rain by {{from}} to {{to}} days, but it is too cold for most of them now.",
+      "hot": "Mushrooms tend to follow a soaking rain by {{from}} to {{to}} days, but it is too hot for most of them now.",
+      "measure": "Soaking means {{mm}} mm or more in a day, over at least a tenth of the area ({{place}})."
+    },
+    "top": {
+      "title": "What to look for",
+      "text": "The highest scores today in {{place}}, out of 10, and where they are heading over the next days.",
+      "map": "{{species}} on the map",
+      "rising": "rising",
+      "falling": "falling",
+      "steady": "steady"
+    },
+    "windows": {
+      "7": "7 d",
+      "14": "14 d",
+      "30": "30 d",
+      "90": "90 d",
+      "365": "1 y"
+    },
+    "lanes": {
+      "title_one": "The last {{count}} day",
+      "title_other": "The last {{count}} days",
+      "titleYear": "The last year",
+      "rain": "Rain",
+      "temperature": "Temperature",
+      "humidity": "Humidity",
+      "wind": "Wind",
+      "pressure": "Air pressure",
+      "date": "Date",
+      "table": "Show as a table"
+    }
+  },
+  "season": {
+    "whole": "Back to {{place}}",
+    "front": "Inside the line: in season",
+    "countdown": {
+      "nowLabel": "{{species}} is in season",
+      "nextLabel": "{{species}} is out of season",
+      "left_one": "day left",
+      "left_other": "days left",
+      "toGo_one": "day to go",
+      "toGo_other": "days to go",
+      "allYear": "All year round",
+      "season": "season",
+      "ends": "In a usual year, the main season in {{place}} ends around {{date}}. The weather can move it by weeks.",
+      "starts": "In a usual year, the main season in {{place}} starts around {{date}}. The weather can move it by weeks.",
+      "allYearText": "In {{place}} no month is much quieter than the others."
+    },
+    "places": {
+      "title": "How it moves",
+      "text": "The main season place by place, the earliest first. Only places with enough finds of their own are listed.",
+      "all_one": "Show all {{count}} places",
+      "all_other": "Show all {{count}} places",
+      "fewer": "Show fewer"
+    },
+    "behind": "Behind the map"
+  },
+  "year": {
+    "title": "The mushroom year in {{place}}",
+    "seoTitle": "The mushroom year in {{place}}: what is in season when",
+    "seoDescription": "Every mushroom's season in one picture, from January to December: what is in season now, what comes next and which month is the fullest.",
+    "chart": "The year's seasons, mushroom by mushroom",
+    "strip": "Mushrooms in season, day by day",
+    "nextUp": "Next up: {{species}}",
+    "now": {
+      "title": "In season now",
+      "text": "What is in its main season in {{place}} today, the next to end first.",
+      "none": "Nothing is in its main season in {{place}} today.",
+      "left_one": "about {{count}} day left",
+      "left_other": "about {{count}} days left",
+      "allYear": "all year round"
+    },
+    "note": "Each hill is one mushroom's own year: its height shows when it is most often found, not how many there are.",
+    "inSeason": "in season on {{date}}",
+    "lead": "{{month}} is the fullest month: {{most}} of {{total}} mushrooms are in their main season.",
+    "next": {
+      "title": "Coming up",
+      "text": "The next mushrooms to start their main season in {{place}}.",
+      "in_one": "in about {{count}} day",
+      "in_other": "in about {{count}} days"
+    },
+    "seoTitleAll": "The mushroom year: what is in season when"
+  },
+  "test": {
+    "title": "Right {{share}} times in 100",
+    "seoTitle": "Forecast test: how often fung.es picks the right spot",
+    "seoDescription": "The mushroom forecast tested on finds people reported: how often it picked the right spot and the right days, mushroom by mushroom and place by place.",
+    "choose": "What is tested",
+    "pick": "Place or mushroom",
+    "everything": "All finds",
+    "mushrooms": "Mushrooms",
+    "place": "Where to go",
+    "season": "When to go",
+    "placeLead": "We compared the spot of every find with another where people were out that day but nobody found that kind. The forecast rated the right spot higher {{share}} times in 100.",
+    "seasonLead": "We compared two days at the same spot, one in a mushroom's season and one out of it. The forecast rated the day in season higher {{share}} times in 100.",
+    "dots": "{{share}} of 100 dots lit; a coin toss would light 50",
+    "coin": "a coin toss gets this far",
+    "finds": "Tested on",
+    "findsUnit": "mushroom finds",
+    "findsText": "Reported by people to GBIF, the global biodiversity database, from {{since}} to {{until}}.",
+    "species": {
+      "title": "Mushroom by mushroom",
+      "text": "The line in the middle is a coin toss. Every mushroom with enough finds is listed, whether it did well or not. Press one to see it in the dots above.",
+      "all_one": "Show all {{count}} mushrooms",
+      "all_other": "Show all {{count}} mushrooms"
+    },
+    "places": {
+      "title": "Place by place",
+      "text": "How often it picked the right spot in each country or US state with at least 100 finds. Press one to see it in the dots above.",
+      "all_one": "Show all {{count}} places",
+      "all_other": "Show all {{count}} places"
+    },
+    "fewer": "Show fewer"
+  }
+}

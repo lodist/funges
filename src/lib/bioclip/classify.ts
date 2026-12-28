@@ -1,6 +1,15 @@
-import { BIOCLIP_EMBEDDING_DIM, BIOCLIP_LABELS } from '@/data/bioclip-labels';
+import {
+  BIOCLIP_EMBEDDING_DIM,
+  BIOCLIP_LABELS,
+  type BioclipLabel,
+} from '@/data/bioclip-labels';
 import textMatrixUrl from '@/assets/bioclip_text_embeddings.f16.bin?url';
-import { registerTier2Vocabulary, type Prediction } from '@/lib/photo-id';
+import anzMatrixUrl from '@/assets/bioclip_text_embeddings_anz.f16.bin?url';
+import {
+  catalogNameOf,
+  registerTier2Vocabulary,
+  type Prediction,
+} from '@/lib/photo-id';
 
 /**
  * Turns an image embedding into ranked species predictions.
@@ -27,6 +36,14 @@ import { registerTier2Vocabulary, type Prediction } from '@/lib/photo-id';
  */
 
 export const TEXT_MATRIX_URL = textMatrixUrl;
+
+/**
+ * Australia and New Zealand's own species, as a second pair of files that only
+ * readers there load. A label only ever competes for a photo's top 3, so
+ * southern names would cost Europe and the US accuracy and a second download of
+ * the whole list, and gain them nothing.
+ */
+export const ANZ_TEXT_MATRIX_URL = anzMatrixUrl;
 
 /** CLIP's logit scale. Same constant as the Python side. */
 const LOGIT_SCALE = 100;
@@ -65,9 +82,13 @@ function decodeHalf(h: number): number {
 }
 
 let textMatrix: Promise<Float32Array> | null = null;
+let textMatrixAnz = false;
+/** Rows after `BIOCLIP_LABELS`; empty until a reader in ANZ loads them. */
+let anzLabels: readonly BioclipLabel[] = [];
 
 /**
- * Fetch and cache the label matrix. Idempotent; safe to call before every
+ * Fetch and cache the label matrix: the main list, followed by the Australia
+ * and New Zealand list when `anz` is set. Idempotent; safe to call before every
  * identification.
  *
  * The promise is what is cached, not the result, so the page's early start on
@@ -75,17 +96,62 @@ let textMatrix: Promise<Float32Array> | null = null;
  * list changes). A failure clears it, so the next call tries again.
  */
 export function loadTextMatrix(
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  anz = false
 ): Promise<Float32Array> {
-  textMatrix ??= fetchTextMatrix(fetchImpl).catch(err => {
-    textMatrix = null;
+  if (textMatrix && textMatrixAnz === anz) return textMatrix;
+  textMatrixAnz = anz;
+  const loading = fetchTextMatrix(fetchImpl, anz).catch(err => {
+    if (textMatrix === loading) textMatrix = null;
     throw err;
   });
-  return textMatrix;
+  textMatrix = loading;
+  return loading;
 }
 
-async function fetchTextMatrix(fetchImpl: typeof fetch): Promise<Float32Array> {
-  const response = await fetchImpl(TEXT_MATRIX_URL);
+async function fetchTextMatrix(
+  fetchImpl: typeof fetch,
+  anz: boolean
+): Promise<Float32Array> {
+  // A failed ANZ list fails the load, as the main one does: without it the
+  // region's plants would come back named as their nearest European neighbour.
+  const [main, extra] = await Promise.all([
+    fetchRows(fetchImpl, TEXT_MATRIX_URL, BIOCLIP_LABELS),
+    anz
+      ? import('@/data/bioclip-labels-anz').then(
+          async ({ BIOCLIP_LABELS_ANZ: labels }) => ({
+            labels,
+            rows: await fetchRows(fetchImpl, ANZ_TEXT_MATRIX_URL, labels),
+          })
+        )
+      : null,
+  ]);
+
+  let matrix = main;
+  if (extra) {
+    anzLabels = extra.labels;
+    matrix = new Float32Array(main.length + extra.rows.length);
+    matrix.set(main);
+    matrix.set(extra.rows, main.length);
+  }
+
+  // Tier-2 names are only known from the generated labels files, so registering
+  // here keeps the matcher's vocabulary in step with what the model can emit.
+  const labels = [...BIOCLIP_LABELS, ...anzLabels];
+  registerTier2Vocabulary(
+    labels.filter(l => l.kind === 'other').map(l => l.scientificName),
+    labels.filter(l => l.kind === 'caution').map(l => l.scientificName)
+  );
+
+  return matrix;
+}
+
+async function fetchRows(
+  fetchImpl: typeof fetch,
+  url: string,
+  labels: readonly BioclipLabel[]
+): Promise<Float32Array> {
+  const response = await fetchImpl(url);
   if (!response.ok) {
     throw new Error(`label matrix fetch failed: ${response.status}`);
   }
@@ -94,28 +160,22 @@ async function fetchTextMatrix(fetchImpl: typeof fetch): Promise<Float32Array> {
   // The matrix and the labels file are joined by ROW INDEX. If they ever drift,
   // every photo is paired with the wrong species name and nothing throws — so
   // refuse rather than serve confident nonsense.
-  const expected = BIOCLIP_LABELS.length * BIOCLIP_EMBEDDING_DIM;
+  const expected = labels.length * BIOCLIP_EMBEDDING_DIM;
   if (decoded.length !== expected) {
     throw new Error(
       `label matrix is ${decoded.length} floats, expected ${expected} ` +
-        `(${BIOCLIP_LABELS.length} labels x ${BIOCLIP_EMBEDDING_DIM}). ` +
-        'Regenerate both with bioclip_export.py --stage text-matrix.'
+        `(${labels.length} labels x ${BIOCLIP_EMBEDDING_DIM}). ` +
+        'Regenerate both with bioclip_export.py --stage text-matrix ' +
+        '(bioclip_anz.py --stage text-matrix for the ANZ list).'
     );
   }
-
-  // Tier-2 names are only known from the generated labels file, so registering
-  // here keeps the matcher's vocabulary in step with what the model can emit.
-  registerTier2Vocabulary(
-    BIOCLIP_LABELS.filter(l => l.kind === 'other').map(l => l.scientificName),
-    BIOCLIP_LABELS.filter(l => l.kind === 'caution').map(l => l.scientificName)
-  );
-
   return decoded;
 }
 
 /** Test seam. */
 export function resetTextMatrix(): void {
   textMatrix = null;
+  anzLabels = [];
 }
 
 /**
@@ -179,7 +239,9 @@ export function rankPredictions(
     throw new Error(`embedding is ${embedding.length} floats, expected ${dim}`);
   }
 
-  const labelCount = BIOCLIP_LABELS.length;
+  // The rows say which lists were loaded, so a matrix is always read with the
+  // names it was built from.
+  const labelCount = matrix.length / dim;
   const scores = new Float32Array(labelCount);
   for (let row = 0; row < labelCount; row++) {
     let dot = 0;
@@ -204,8 +266,22 @@ export function rankPredictions(
     (a, b) => scores[b] - scores[a]
   );
 
-  return order.slice(0, topK).map(index => ({
-    scientificName: BIOCLIP_LABELS[index].scientificName,
-    score: exp[index] / sum,
-  }));
+  const top = new Map<string, Prediction>();
+  for (const index of order) {
+    const { scientificName } = labelAt(index);
+    const key = catalogNameOf(scientificName);
+    const share = exp[index] / sum;
+    const same = top.get(key);
+    // Two names for one catalog entry are one answer, holding both shares.
+    if (same) same.score += share;
+    else if (top.size < topK) top.set(key, { scientificName, score: share });
+    // Past here every share is too small to move a number on screen.
+    else if (share < 1e-4) break;
+  }
+  return [...top.values()].sort((a, b) => b.score - a.score);
 }
+
+const labelAt = (index: number): BioclipLabel =>
+  index < BIOCLIP_LABELS.length
+    ? BIOCLIP_LABELS[index]
+    : anzLabels[index - BIOCLIP_LABELS.length];

@@ -111,6 +111,56 @@ browser.
 
 The attribution is carried in the `hillshade` source of every MapLibre style.
 
+## Habitat maps
+
+The heights of the Habitat view's spikes are worked out from the Funges model's own
+place scores (range, host trees, soil, altitude, land cover) and served from the
+app's own tile host. Beyond the sources above it is drawn from:
+
+- **ESA WorldCover 10 m 2021 v200**, CC BY 4.0:
+  <https://doi.org/10.5281/zenodo.7254221>. © ESA WorldCover project 2021.
+  Contains modified Copernicus Sentinel data (2021) processed by the ESA
+  WorldCover consortium.
+- Europe: **European Tree Genus Map 2020**, credited on the app's Instructions page.
+- Turkey, which that map does not reach: tree genera estimated by Funges from the
+  **Copernicus Global Land Service Land Cover 100 m, collection 3, epoch 2019**
+  (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>, WorldCover
+  and the ERA5 normals below.
+- Europe: how dry summer and autumn are, from the same **ERA5** monthly normals.
+- Dandelion and plantain, which the model gives no range: where it is too cold, hot or
+  dry for them, from the same **ERA5** normals, and how close towns and fields are, from
+  WorldCover.
+- United States: **U.S. Forest Type Groups** (USDA Forest Service), credited on the
+  app's Instructions page.
+- Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New
+  Zealand Land Cover Database v6.0** (LCDB, Manaaki Whenua – Landcare Research), both
+  CC BY 4.0, to tell native forest from planted trees.
+
+The attribution is carried in the source of every habitat layer
+(`HABITAT_AREAS` in `src/lib/habitat.ts`).
+
+## Beech avenue photographs
+
+The four seasons on "Since you were born" and on Terra's front page
+(`public/lifetime/beech-*.webp`) are photographs of one road near Dülmen, Germany, by
+**Dietmar Rabich**, licensed CC BY-SA 4.0
+(<https://creativecommons.org/licenses/by-sa/4.0/>). Funges cropped them to the same
+view and made them smaller. `beech-year.webp` joins all four into one picture, side by
+side. The changed versions carry the same licence.
+
+- April: Dietmar Rabich / Wikimedia Commons /
+  ["Dülmen, Kirchspiel, Waldweg -- 2016 -- 2000"](https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_Waldweg_--_2016_--_2000.jpg) /
+  CC BY-SA 4.0
+- May: Dietmar Rabich / Wikimedia Commons /
+  ["Dülmen, Börnste, Waldgebiet -- 2018 -- 2348"](https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Waldgebiet_--_2018_--_2348.jpg) /
+  CC BY-SA 4.0
+- November: Dietmar Rabich / Wikimedia Commons /
+  ["Dülmen, Börnste, Waldweg -- 2015 -- 9911"](https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Waldweg_--_2015_--_9911.jpg) /
+  CC BY-SA 4.0
+- January: Dietmar Rabich / Wikimedia Commons /
+  ["Dülmen, Kirchspiel, Börnste, Neusträßer Bruch -- 2025 -- 7028"](https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_B%C3%B6rnste,_Neustr%C3%A4%C3%9Fer_Bruch_--_2025_--_7028.jpg) /
+  CC BY-SA 4.0
+
 ## Species occurrence data
 
 The regional species list used as the identification vocabulary was derived from
@@ -151,6 +201,19 @@ Attribution:
   <https://doi.org/10.24381/cds.f17050d7>
 - Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on
   single levels from 1940 to present. ECMWF. <https://doi.org/10.24381/1cf1ad76>
+
+## Estimated trees in Turkey
+
+The European Tree Genus Map (credited on the app's Instructions page) ends at about 27° E.
+East of it the scoring uses tree shares estimated by Funges
+(`EU_ESTIMATE` in `backend/tools/build_host_cover.py`) from the ERA5 normals above, the AWS
+Terrain Tiles above and:
+
+- **Copernicus Global Land Service: Land Cover 100 m, collection 3, epoch 2019**
+  (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>.
+- **ESA WorldCover 10 m 2021 v200**, CC BY 4.0: <https://doi.org/10.5281/zenodo.7254221>.
+  © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021)
+  processed by the ESA WorldCover consortium.
 
 ## Weather forecasts and forest heights
 

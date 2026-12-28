@@ -134,6 +134,18 @@
         "source": "Fuente: Deutscher Wetterdienst (DWD), Open Data; Centro Europeo de Previsiones Meteorológicas a Plazo Medio (ECMWF)",
         "citation": "Data basis: Deutscher Wetterdienst (DWD), ICON-EU model forecasts. ECMWF open data, IFS forecasts. CC BY 4.0. Forest heights: Buchhorn, M., Smets, B., Bertels, L., et al. (2020). Copernicus Global Land Service: Land Cover 100m: collection 3: epoch 2019: Globe. https://doi.org/10.5281/zenodo.3939050. CC BY 4.0. AWS Terrain Tiles (Mapzen)."
       },
+      "lifetime": {
+        "title": "11. Registros de plantas y heladas («Desde que naciste»)",
+        "description": "Desde hace décadas hay quien anota cuándo florecen y echan hojas las plantas: en Alemania y Suiza desde los años cincuenta, en Estados Unidos desde 1956. Las estaciones meteorológicas registraron las noches de helada. Con esos datos Funges aprendió cómo siguen las plantas al tiempo y así puede reconstruir la primavera de cualquier año desde 1951 a partir del tiempo que hizo. Donde hay suficientes observadores cerca de una ciudad, «Desde que naciste» muestra sus propias fechas.",
+        "source": "Fuente: Deutscher Wetterdienst (DWD), MeteoSwiss, USA National Phenology Network, NOAA, Open-Meteo",
+        "citation": "Citation: Deutscher Wetterdienst (DWD), Climate Data Center: phenological observations and daily station records, modified. CC BY 4.0. MeteoSwiss: phenological observations and daily station records, modified. Rosemartin, A. H., Denny, E. G., Weltzin, J. F., et al. (2015). Lilac and honeysuckle phenology data 1956–2014. Scientific Data, 2, 150038. https://doi.org/10.1038/sdata.2015.38. CC0. Menne, M. J., Durre, I., Korzeniewski, B., et al. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. NOAA National Climatic Data Center. https://doi.org/10.7289/V5D21VHZ. Daily weather since 1950: ERA5 (dataset 9), through Open-Meteo (https://open-meteo.com), CC BY 4.0."
+      },
+      "worldCover": {
+        "title": "12. ESA WorldCover (vista Hábitat)",
+        "description": "Un mapa mundial de la cobertura del suelo a 10 metros, elaborado a partir de imágenes de satélite. La vista Hábitat lo usa para saber qué parte del terreno es bosque, pradera, cultivo, ciudad o agua.",
+        "source": "Fuente: Agencia Espacial Europea (ESA)",
+        "citation": "Citation: Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221. © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. CC BY 4.0."
+      },
       "additional": "El tiempo diario procede de las previsiones de WeatherAPI.com, y cada cambio del modelo se comprueba con avistamientos recientes que el modelo no ha visto."
     }
   },
@@ -164,7 +176,7 @@
     "garden": {
       "title": "Mi huerto",
       "intro": "En «Mi huerto» dibujas tu huerto, decides qué va en cada sitio y lo sigues de la siembra a la cosecha. Lo preparas una vez y cada semana te dice qué hacer.",
-      "phone": "En el móvil los ajustes se recogen en una línea encima del dibujo (tócala para abrirlos) y hay tres pestañas: Huerto para el dibujo, Lista para el plan por cultivos y Tareas para los trabajos de la semana.",
+      "phone": "En el móvil hay tres pestañas: Huerto para el dibujo, Lista para el plan por cultivos y Tareas para los trabajos de la semana. El bancal que tocas se abre en un panel abajo, bajo el dibujo.",
       "place": {
         "title": "Primero, tu lugar",
         "text": "Toca «Elige tu lugar» arriba en «Mi huerto» y busca tu pueblo o usa tu ubicación. También puedes abrir el mapa, tocar tu sitio y elegir «Usar como mi huerto». El lugar decide el resto: cuándo hiela, cómo es el suelo y cuándo puede ir cada cultivo."
@@ -176,7 +188,7 @@
       "steps": {
         "size": {
           "title": "Huerto y bancales",
-          "text": "Ancho y largo en metros, rectángulo o en L, cómo cultivas (bancales elevados, bancales en el suelo o surcos en campo abierto) y hacia dónde van los bancales. Huerta reparte los bancales y los pasillos entre ellos."
+          "text": "Toca «Tamaño, sol y suelo» para abrir los ajustes. Ancho y largo en metros, rectángulo o en L, cómo cultivas (bancales elevados, bancales en el suelo o surcos en campo abierto) y hacia dónde van los bancales. Huerta reparte los bancales y los pasillos entre ellos."
         },
         "around": {
           "title": "Alrededor del huerto",
@@ -186,13 +198,9 @@
           "title": "Suelo",
           "text": "Rellenado con mapas de suelos de tu zona: arenoso, franco o arcilloso y lo ácido que es. Cámbialo si sabes que el tuyo es distinto. El suelo arenoso se calienta antes en primavera y pide agua más a menudo. El arcilloso se calienta más tarde y guarda el agua más tiempo."
         },
-        "when": {
-          "title": "Planificar para",
-          "text": "Cuándo va a la tierra todo lo que aún no está: Hoy o uno de los próximos doce meses. La línea de tiempo (12) empieza ahí."
-        },
         "auto": {
           "title": "Planifícalo por mí",
-          "text": "Elige qué cultivar (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos."
+          "text": "Elige para cuándo planificar: ahora o uno de los próximos doce meses. Elige lo que te gusta comer y Huerta da sitio primero a esos cultivos. Lo que eliges se guarda para el próximo plan hasta que toques «Borrar» al lado. O elige un tipo de huerto (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos. Si en ese momento no se siembra nada, planifica para el siguiente mes en que sí. También planifica qué viene después de cada cosecha, más o menos un año por delante."
         },
         "undo": {
           "title": "Deshacer",
@@ -212,7 +220,7 @@
         },
         "bed": {
           "title": "Toca un bancal",
-          "text": "Toca un bancal o una parte para abrirlo a la derecha. El que has tocado queda marcado y su etiqueta dice qué crece ahí. También puedes arrastrar un cultivo desde los cultivos bajo el dibujo hasta un bancal."
+          "text": "Toca un bancal o una parte para abrirlo a la derecha. El que has tocado queda marcado y su etiqueta dice qué crece ahí. Para llenar un bancal, toca un cultivo bajo el dibujo y luego el bancal. También puedes arrastrarlo hasta él."
         },
         "select": {
           "title": "Seleccionar",
@@ -220,7 +228,7 @@
         },
         "timeline": {
           "title": "Línea de tiempo",
-          "text": "Deslízala para ver tu huerto en las próximas semanas: qué crece, qué está listo y qué matará el frío. Las plantas claras están planificadas pero aún no en la tierra."
+          "text": "Deslízala para ver tu huerto en las próximas semanas: qué crece, qué está listo, qué sigue a cada cosecha y qué matará el frío. Las plantas claras están planificadas pero aún no en la tierra."
         },
         "sun": {
           "title": "Este sitio",
@@ -228,11 +236,15 @@
         },
         "status": {
           "title": "Cultivo y estado",
-          "text": "Lo planificado aquí y si puede ir a la tierra: ahora, en el mes que planificaste o no. Una etiqueta roja significa que no puede ir en la fecha planificada."
+          "text": "Lo planificado aquí y cuándo va a la tierra: ahora, en el mes que planificaste o, si entonces no puede, el siguiente mes en que pueda. Una etiqueta roja dice qué lo frena."
         },
         "facts": {
           "title": "Cómo crece aquí",
-          "text": "Cuántas plantas caben, a qué distancia van, cuándo estarán listas y qué familia debería venir el año que viene."
+          "text": "Cuántas plantas caben, a qué distancia van y cuándo estarán listas."
+        },
+        "then": {
+          "title": "Después",
+          "text": "Qué va en este sitio cuando su cultivo termina, y hacia cuándo. Huerta planifica más o menos un año por delante, cada cultivo de una familia distinta a las anteriores, y las fechas se mueven si un cultivo entra más tarde o crece más rápido. Toca uno para elegir otro o dejar el sitio vacío. Huerta sigue planificando desde tu elección. Donde no sigue nada, los datos del cultivo dicen qué familia toca el año que viene."
         },
         "ifNow": {
           "title": "Si lo pones hoy",
@@ -247,8 +259,8 @@
           "text": "Los cultivos de al lado que lo ayudan o lo frenan y lo seguro que es: una regla de hortelanos, una enfermedad compartida o probado en ensayos."
         },
         "swap": {
-          "title": "Cambiar por",
-          "text": "Pone otro cultivo en este sitio. Los que pueden ir ahora salen primero."
+          "title": "Cambiar cultivo",
+          "text": "Abre todos los cultivos para poner otro en este sitio. Cada uno dice cuándo va a la tierra. «Editar bancal» lo divide, lo une, cambia su largo o lo elimina."
         }
       },
       "list": {
@@ -263,7 +275,7 @@
         },
         "finish": {
           "title": "Cuando un cultivo termina",
-          "text": "Cuando hayas cogido lo último o se haya perdido, dilo en su bancal: cosechado, o perdido y por qué. Pasa a «Esta temporada». El año que viene Huerta mantiene cada familia fuera de los bancales donde acaba de estar."
+          "text": "Cuando hayas cogido lo último o se haya perdido, dilo en su bancal: cosechado, o perdido y por qué. Pasa a «Esta temporada». El cultivo previsto después ocupa su sitio. El año que viene Huerta mantiene cada familia fuera de los bancales donde acaba de estar."
         }
       }
     },

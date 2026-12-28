@@ -205,7 +205,12 @@ function validateScoring(errors, at, scoring, region) {
       !Object.keys(scoring.climate_gate).length ||
       Object.entries(scoring.climate_gate).some(
         ([name, ends]) =>
-          !['summer_tmean', 'autumn_rain'].includes(name) ||
+          ![
+            'summer_tmean',
+            'local_summer_tmean',
+            'winter_tmean',
+            'autumn_rain',
+          ].includes(name) ||
           !Array.isArray(ends) ||
           ends.length !== 2 ||
           !ends.every(Number.isFinite) ||
@@ -213,7 +218,7 @@ function validateScoring(errors, at, scoring, region) {
       ))
   )
     bad(
-      '.climate_gate must map summer_tmean or autumn_rain to two different values (at 0, at 1)'
+      '.climate_gate must map summer_tmean, local_summer_tmean, winter_tmean or autumn_rain to two different values (at 0, at 1)'
     );
   if (
     scoring.season_tilt !== undefined &&
@@ -1175,16 +1180,48 @@ function checkStyleLayers(entries, root) {
   return errors;
 }
 
-function parseBioclipLabels(root) {
-  const text = fs.readFileSync(
-    rel(root, 'src', 'data', 'bioclip-labels.ts'),
-    'utf8'
-  );
-  const labels = [
-    ...text.matchAll(/\{ scientificName: (['"])(.*?)\1, kind: '([^']+)' \}/g),
-  ].map(match => ({ name: match[2], kind: match[3] }));
-  const dim = Number(text.match(/BIOCLIP_EMBEDDING_DIM = (\d+)/)?.[1]);
-  return { labels, dim };
+// The label list the app ships, and the Australia and New Zealand one that only
+// readers there load. Each is row-aligned with its own matrix.
+const BIOCLIP_LISTS = [
+  ['bioclip-labels.ts', 'bioclip_text_embeddings.f16.bin'],
+  ['bioclip-labels-anz.ts', 'bioclip_text_embeddings_anz.f16.bin'],
+];
+
+function checkBioclipLists(entries, root) {
+  const errors = [];
+  const kinds = new Map();
+  let dim;
+  for (const [labelsFile, matrixFile] of BIOCLIP_LISTS) {
+    const source = rel(root, 'src', 'data', labelsFile);
+    const matrix = rel(root, 'src', 'assets', matrixFile);
+    const text = fs.existsSync(source) ? fs.readFileSync(source, 'utf8') : '';
+    const labels = [
+      ...text.matchAll(/\{ scientificName: (['"])(.*?)\1, kind: '([^']+)' \}/g),
+    ].map(match => ({ name: match[2], kind: match[3] }));
+    dim ??= Number(text.match(/BIOCLIP_EMBEDDING_DIM = (\d+)/)?.[1]);
+    for (const { name, kind } of labels) {
+      if (kinds.has(name))
+        errors.push(`BioCLIP label ${name} is listed twice (${labelsFile})`);
+      kinds.set(name, kind);
+    }
+    if (!Number.isInteger(dim) || !labels.length || !fs.existsSync(matrix))
+      errors.push(
+        `BioCLIP label/matrix artifacts are missing or unreadable (${labelsFile})`
+      );
+    else if (fs.statSync(matrix).size !== labels.length * dim * 2)
+      errors.push(
+        `BioCLIP label/embedding drift: ${matrixFile} should be ${labels.length * dim * 2} bytes, found ${fs.statSync(matrix).size}`
+      );
+  }
+  for (const { data: m } of entries.filter(
+    x => x.data.identification.enabled
+  )) {
+    if (kinds.get(m.identification.label) !== 'catalog')
+      errors.push(
+        `${m.id}: BioCLIP label ${m.identification.label} is not a shipped catalog row; regenerate the text matrix and run --stage verify-shipped`
+      );
+  }
+  return errors;
 }
 
 export async function checkRepository(root = process.cwd()) {
@@ -1212,23 +1249,7 @@ export async function checkRepository(root = process.cwd()) {
   }
   errors.push(...checkStyleLayers(entries, root));
 
-  const { labels, dim } = parseBioclipLabels(root);
-  const kinds = new Map(labels.map(x => [x.name, x.kind]));
-  for (const { data: m } of entries.filter(
-    x => x.data.identification.enabled
-  )) {
-    if (kinds.get(m.identification.label) !== 'catalog')
-      errors.push(
-        `${m.id}: BioCLIP label ${m.identification.label} is not a shipped catalog row; regenerate the text matrix and run --stage verify-shipped`
-      );
-  }
-  const matrix = rel(root, 'src', 'assets', 'bioclip_text_embeddings.f16.bin');
-  if (!Number.isInteger(dim) || !labels.length || !fs.existsSync(matrix))
-    errors.push('BioCLIP label/matrix artifacts are missing or unreadable');
-  else if (fs.statSync(matrix).size !== labels.length * dim * 2)
-    errors.push(
-      `BioCLIP label/embedding drift: expected ${labels.length * dim * 2} bytes, found ${fs.statSync(matrix).size}`
-    );
+  errors.push(...checkBioclipLists(entries, root));
   return errors;
 }
 

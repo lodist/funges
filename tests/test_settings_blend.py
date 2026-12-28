@@ -45,6 +45,25 @@ def test_kentucky_scores_with_us_east_and_the_west_keeps_its_own():
     assert got.iloc[2] == pytest.approx((scored["wild-mint_score"].iloc[2] + as_east.iloc[2]) / 2)  # on the split
 
 
+def test_the_neighbours_model_reads_the_lags_from_the_table():
+    """The merge scores rows without their lag columns; the blend looks them up as it goes."""
+    west, east = get_species_params("USW"), get_species_params("USE")
+    days = pd.date_range("2026-07-09", "2026-08-20")
+    rng = np.random.default_rng(0)
+    history = pd.concat([_rows().assign(Location_Id=["ky", "or", "split"], Date=day,
+                                        TotalPrecipitation_mm=rng.uniform(0, 30, 3)) for day in days], ignore_index=True)
+    rows = history[history["Date"] == days[-1]].reset_index(drop=True)
+    lags = fp.LagTable([history.assign(**{"Pressure (hPa)": 1015.0})], fp.LAG_COLUMNS, 42, days[0])
+    mine, theirs = {"wild-mint": west["wild-mint"]}, ({"wild-mint": east["wild-mint"]}, {})
+    wide = fp.calculate_mushroom_score(lags.attach(rows), mine, {})
+    bare = rows.assign(**{"wild-mint_score": wide["wild-mint_score"]})
+    usw = SimpleNamespace(region="USW")
+    got = fp.blend_neighbour_settings(bare, mine, usw, neighbour=theirs, lags=lags)["wild-mint_score"]
+    assert got.tolist() == fp.blend_neighbour_settings(wide.copy(), mine, usw, neighbour=theirs)["wild-mint_score"].tolist()
+    without = fp.blend_neighbour_settings(bare.copy(), mine, usw, neighbour=theirs)["wild-mint_score"]
+    assert got.iloc[0] != without.iloc[0]                         # the 42 days' rain counts
+
+
 def test_species_only_one_region_scores_keep_their_own():
     west = get_species_params("USW")
     mine = {"wild-mint": west["wild-mint"]}

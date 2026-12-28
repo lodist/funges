@@ -60,10 +60,15 @@ export default defineConfig({
         // precaching the others would download them for nothing.
         globIgnores: [
           '**/heic-decoder-*.js',
+          // Only readers in Australia and New Zealand load these names; kept
+          // with their matrix on first use (runtimeCaching below).
+          '**/bioclip-labels-anz-*.js',
           '**/landing/hero-*.webp',
           '**/landing/spectacle-*.webp',
           // Hundreds of season maps; a visitor opens a few of them.
           '**/season-atlas/**',
+          // "Since you were born": a visitor sees two or three of its photos.
+          '**/lifetime/**',
           // Translations: a visitor needs one language, not six. Each file is
           // kept once loaded (runtimeCaching below, and src/lib/pwa.ts).
           '**/assets/locales/**',
@@ -174,12 +179,12 @@ export default defineConfig({
           // content is a new URL, so this cache cannot serve a matrix that
           // disagrees with the labels file it is index-aligned to.
           {
-            urlPattern: /\/assets\/.*\.bin$/i,
+            urlPattern: /\/assets\/(?:.*\.bin|bioclip-labels-anz-.*\.js)$/i,
             handler: 'CacheFirst',
             options: {
               cacheName: 'bioclip-labels-cache',
               expiration: {
-                maxEntries: 4,
+                maxEntries: 6,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
               },
               cacheableResponse: { statuses: [0, 200] },

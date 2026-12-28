@@ -1,0 +1,137 @@
+// The season atlas: what stands on its scene beside the shared parts.
+.stage {
+  overflow: hidden;
+}
+.map {
+  position: absolute;
+  inset: 0;
+}
+// The month the map shows, beside the button that moves it; on a phone above.
+.strip {
+  flex-wrap: wrap;
+  @container (min-width: 46rem) {
+    flex-wrap: nowrap;
+  }
+}
+.month {
+  flex: 0 0 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--happy-50);
+  @container (min-width: 46rem) {
+    // Room for the longest month, so the strip never shifts.
+    flex: 0 0 14.5rem;
+    order: 1;
+    line-height: 3rem;
+    ~ * {
+      order: 2;
+    }
+    ~ button {
+      order: 0;
+    }
+  }
+}
+.key {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--happy-100);
+  > span {
+    flex: none;
+    width: 1.75rem;
+    height: 0.875rem;
+    border: 2px solid var(--happy-50);
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--happy-600) 30%, var(--band));
+  }
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+// The places' seasons under one another, the months below them.
+.calendar {
+  --name: 8.5rem;
+  position: relative;
+  overflow: hidden;
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @container (min-width: 46rem) {
+    --name: 10rem;
+  }
+}
+.placeRow {
+  display: grid;
+  grid-template-columns: var(--name) minmax(0, 1fr);
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-decoration: none;
+  > :first-child {
+    padding-right: 0.75rem;
+    line-height: 1.2;
+  }
+  &:hover > :first-child {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  &[aria-current] > :first-child {
+    font-weight: 700;
+    color: var(--foreground);
+  }
+}
+.track {
+  position: relative;
+  height: 0.875rem;
+  border-radius: 9999px;
+  background: var(--muted);
+  > span {
+    position: absolute;
+    inset-block: 0;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--primary-text) 40%, var(--muted));
+    transition: background-color var(--transition-duration-slow)
+      var(--ease-standard);
+  }
+}
+// In season on the day the map shows.
+.on {
+  color: var(--foreground);
+  .track > span {
+    background: var(--primary-text);
+  }
+}
+.months {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin-left: var(--name);
+  padding-top: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+.cursor {
+  position: absolute;
+  bottom: 100%;
+  // As tall as the list, whatever its length: the calendar clips it.
+  height: 100rem;
+  border-left: 2px solid var(--foreground);
+  pointer-events: none;
+}

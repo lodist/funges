@@ -97,13 +97,11 @@ def _unit(lat, lon):
     return np.column_stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)])
 
 
-def daily_normals(normals, lat, lon, elev, first, n_days, key="t2m"):
-    """Normal daily mean temperature (or `key`: "prectotcorr", rain in mm/day),
-    points x n_days from `first`.
+def monthly_normals(normals, lat, lon, elev, key="t2m"):
+    """Normal monthly mean temperature (or `key`: "prectotcorr", rain in mm/day), points x 12.
 
     Inverse-distance mean of the four nearest POWER cells, temperature moved to the
-    point's elevation (unmoved where it is unknown), with the monthly means
-    interpolated linearly between mid-months.
+    point's elevation (unmoved where it is unknown).
     """
     from scipy.spatial import cKDTree
 
@@ -112,7 +110,13 @@ def daily_normals(normals, lat, lon, elev, first, n_days, key="t2m"):
     w /= w.sum(axis=1, keepdims=True)
     dz = normals["elev"][near] - np.asarray(elev, float)[:, None]
     monthly = normals[key][near] + (LAPSE * np.nan_to_num(dz)[..., None] if key == "t2m" else 0.0)
-    monthly = (w[..., None] * monthly).sum(axis=1)  # points x 12
+    return (w[..., None] * monthly).sum(axis=1)
+
+
+def daily_normals(normals, lat, lon, elev, first, n_days, key="t2m"):
+    """monthly_normals per day, points x n_days from `first`: interpolated linearly
+    between mid-months."""
+    monthly = monthly_normals(normals, lat, lon, elev, key)
     doy = np.array([(first + timedelta(days=d)).timetuple().tm_yday for d in range(n_days)], float)
     ext = np.concatenate([[_MID[-1] - 365], _MID, [_MID[0] + 365]])
     month = np.concatenate([[11], np.arange(12), [0]])

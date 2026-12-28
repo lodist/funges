@@ -1,0 +1,181 @@
+{
+  "tabs": {
+    "conditions": "Agora",
+    "seasons": "Atlas de temporadas",
+    "year": "Ano dos cogumelos",
+    "test": "Teste da previsão",
+    "lifetime": "Desde que você nasceu"
+  },
+  "more": {
+    "label": "Mais relatórios de dados",
+    "conditions": {
+      "title": "Agora",
+      "text": "A chuva e o calor das últimas semanas, região por região, e o que cresce depois."
+    },
+    "seasons": {
+      "title": "Atlas de temporadas",
+      "text": "Veja a temporada de um cogumelo atravessar o mapa, de janeiro a dezembro."
+    },
+    "year": {
+      "title": "Ano dos cogumelos",
+      "text": "Todos os cogumelos de um país numa imagem: o que vem quando e o que vem a seguir."
+    },
+    "test": {
+      "title": "Teste da previsão",
+      "text": "Como a previsão se saiu com cogumelos que as pessoas encontraram de verdade."
+    },
+    "lifetime": {
+      "title": "Desde que você nasceu",
+      "text": "Como a primavera mudou de data onde você cresceu."
+    }
+  },
+  "now": {
+    "region": "Região",
+    "reading": "O que os contornos mostram",
+    "map": "Mapa do tempo: {{place}}",
+    "pickZone": "Toque numa área do mapa para ver de perto.",
+    "clearZone": "{{place}}: voltar à região inteira",
+    "noData": "Não há dados para esta área.",
+    "today": "Hoje",
+    "forecast": "Previsão",
+    "day": "Dia mostrado",
+    "verdict": {
+      "freezing": "Frio demais para a maioria",
+      "tooWarm": "Calor demais para cogumelos",
+      "flush": "Já choveu. Vá procurar",
+      "aligned": "Bom tempo para a coleta",
+      "rainScarce": "À espera de chuva",
+      "tooCool": "Molhado, mas fresco demais",
+      "tooHot": "Molhado, mas quente demais",
+      "dryAir": "Chuva, mas ar seco",
+      "good": "Bons dias para sair",
+      "slow": "Uma fase fraca"
+    },
+    "soaked": {
+      "label": "Desde a última chuva forte",
+      "days_one": "dia atrás",
+      "days_other": "dias atrás",
+      "today": "Hoje",
+      "none": "Sem chuva forte registrada",
+      "window": "vêm cogumelos",
+      "rain": "chuva",
+      "weeks_one": "{{count}} semana",
+      "weeks_other": "{{count}} semanas",
+      "early": "Os cogumelos costumam aparecer {{from}} a {{to}} dias depois de uma chuva forte, então dê mais um tempinho.",
+      "flush": "Os cogumelos costumam aparecer {{from}} a {{to}} dias depois de uma chuva forte: é mais ou menos agora.",
+      "late": "Os cogumelos costumam aparecer {{from}} a {{to}} dias depois de uma chuva forte, então os próximos esperam nova chuva.",
+      "cold": "Os cogumelos costumam aparecer {{from}} a {{to}} dias depois de uma chuva forte, mas agora está frio demais para a maioria.",
+      "hot": "Os cogumelos costumam aparecer {{from}} a {{to}} dias depois de uma chuva forte, mas agora está quente demais para a maioria.",
+      "measure": "Forte quer dizer {{mm}} mm ou mais num dia, em pelo menos um décimo da área ({{place}})."
+    },
+    "top": {
+      "title": "O que procurar",
+      "text": "{{place}}: as notas mais altas de hoje, até 10, e para onde vão nos próximos dias.",
+      "map": "{{species}} no mapa",
+      "rising": "subindo",
+      "falling": "caindo",
+      "steady": "estável"
+    },
+    "windows": {
+      "7": "7 d",
+      "14": "14 d",
+      "30": "30 d",
+      "90": "90 d",
+      "365": "1 ano"
+    },
+    "lanes": {
+      "title_one": "O último dia",
+      "title_other": "Os últimos {{count}} dias",
+      "titleYear": "O último ano",
+      "rain": "Chuva",
+      "temperature": "Temperatura",
+      "humidity": "Umidade",
+      "wind": "Vento",
+      "pressure": "Pressão do ar",
+      "date": "Data",
+      "table": "Mostrar como tabela"
+    }
+  },
+  "season": {
+    "whole": "Voltar: {{place}}",
+    "front": "Dentro da linha: em temporada",
+    "countdown": {
+      "nowLabel": "{{species}}: em temporada",
+      "nextLabel": "{{species}}: fora de temporada",
+      "left_one": "dia restante",
+      "left_other": "dias restantes",
+      "toGo_one": "dia para começar",
+      "toGo_other": "dias para começar",
+      "allYear": "O ano todo",
+      "season": "temporada",
+      "ends": "{{place}}: num ano normal, a temporada principal termina por volta de {{date}}. O tempo pode mudá-la em semanas.",
+      "starts": "{{place}}: num ano normal, a temporada principal começa por volta de {{date}}. O tempo pode mudá-la em semanas.",
+      "allYearText": "{{place}}: nenhum mês é muito mais calmo do que os outros."
+    },
+    "places": {
+      "title": "Como ela se move",
+      "text": "A temporada principal lugar por lugar, a mais cedo primeiro. Só aparecem lugares com achados próprios suficientes.",
+      "all_one": "Mostrar os {{count}} lugares",
+      "all_other": "Mostrar os {{count}} lugares",
+      "fewer": "Mostrar menos"
+    },
+    "behind": "Por trás do mapa"
+  },
+  "year": {
+    "title": "O ano dos cogumelos: {{place}}",
+    "seoTitle": "O ano dos cogumelos: {{place}}, o que está em temporada e quando",
+    "seoDescription": "A temporada de cada cogumelo numa imagem, de janeiro a dezembro: o que está em temporada agora, o que vem a seguir e qual é o mês mais cheio.",
+    "chart": "As temporadas do ano, cogumelo por cogumelo",
+    "strip": "Cogumelos em temporada, dia a dia",
+    "nextUp": "O próximo: {{species}}",
+    "now": {
+      "title": "Em temporada agora",
+      "text": "{{place}}: o que está hoje na temporada principal, primeiro o que termina antes.",
+      "none": "{{place}}: hoje nada está na temporada principal.",
+      "left_one": "mais {{count}} dia, mais ou menos",
+      "left_other": "mais uns {{count}} dias",
+      "allYear": "o ano todo"
+    },
+    "note": "Cada colina é o ano de um cogumelo: a altura mostra quando ele é mais encontrado, não quantos existem.",
+    "inSeason": "em temporada em {{date}}",
+    "lead": "O mês mais cheio é {{month}}: {{most}} de {{total}} cogumelos estão na temporada principal.",
+    "next": {
+      "title": "A seguir",
+      "text": "{{place}}: os próximos cogumelos a começar a temporada principal.",
+      "in_one": "em {{count}} dia, mais ou menos",
+      "in_other": "em uns {{count}} dias"
+    },
+    "seoTitleAll": "O ano dos cogumelos: o que está em temporada e quando"
+  },
+  "test": {
+    "title": "Certa {{share}} vezes em 100",
+    "seoTitle": "Teste da previsão: quantas vezes o fung.es acerta o lugar",
+    "seoDescription": "A previsão de cogumelos, testada com achados relatados: quantas vezes acertou o lugar e os dias, cogumelo por cogumelo e lugar por lugar.",
+    "choose": "O que é testado",
+    "pick": "Lugar ou cogumelo",
+    "everything": "Todos os achados",
+    "mushrooms": "Cogumelos",
+    "place": "Aonde ir",
+    "season": "Quando ir",
+    "placeLead": "Comparamos o lugar de cada achado com outro onde havia gente nesse dia, mas ninguém encontrou essa espécie. A previsão deu nota mais alta ao lugar certo {{share}} vezes em 100.",
+    "seasonLead": "Comparamos dois dias no mesmo lugar: um na temporada de um cogumelo e outro fora dela. A previsão deu nota mais alta ao dia da temporada {{share}} vezes em 100.",
+    "dots": "{{share}} de 100 pontos acesos; uma moeda ao ar acenderia 50",
+    "coin": "uma moeda ao ar chega até aqui",
+    "finds": "Testada com",
+    "findsUnit": "achados de cogumelos",
+    "findsText": "Relatados ao GBIF, a base de dados mundial da biodiversidade, de {{since}} a {{until}}.",
+    "species": {
+      "title": "Cogumelo por cogumelo",
+      "text": "O traço no meio é uma moeda ao ar. Aparecem todos os cogumelos com achados suficientes, com bom resultado ou não. Toque em um item para vê-lo nos pontos acima.",
+      "all_one": "Mostrar os {{count}} cogumelos",
+      "all_other": "Mostrar os {{count}} cogumelos"
+    },
+    "places": {
+      "title": "Lugar por lugar",
+      "text": "Quantas vezes acertou o lugar em cada país ou estado dos EUA com pelo menos 100 achados. Toque em um item para vê-lo nos pontos acima.",
+      "all_one": "Mostrar os {{count}} lugares",
+      "all_other": "Mostrar os {{count}} lugares"
+    },
+    "fewer": "Mostrar menos"
+  }
+}

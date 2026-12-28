@@ -1,0 +1,181 @@
+{
+  "tabs": {
+    "conditions": "Ahora mismo",
+    "seasons": "Atlas de temporadas",
+    "year": "Año de setas",
+    "test": "Prueba de la previsión",
+    "lifetime": "Desde que naciste"
+  },
+  "more": {
+    "label": "Más informes de datos",
+    "conditions": {
+      "title": "Ahora mismo",
+      "text": "La lluvia y el calor de las últimas semanas, región por región, y lo que crece después."
+    },
+    "seasons": {
+      "title": "Atlas de temporadas",
+      "text": "Mira cómo la temporada de una seta cruza el mapa, de enero a diciembre."
+    },
+    "year": {
+      "title": "Año de setas",
+      "text": "Todas las setas de un país en una imagen: qué sale cuándo y qué viene ahora."
+    },
+    "test": {
+      "title": "Prueba de la previsión",
+      "text": "Cómo le fue a la previsión con setas que la gente encontró de verdad."
+    },
+    "lifetime": {
+      "title": "Desde que naciste",
+      "text": "Cómo se ha movido la primavera donde creciste."
+    }
+  },
+  "now": {
+    "region": "Región",
+    "reading": "Qué muestran los contornos",
+    "map": "Mapa del tiempo: {{place}}",
+    "pickZone": "Toca una zona del mapa para verla de cerca.",
+    "clearZone": "{{place}}: volver a toda la región",
+    "noData": "No hay datos de esta zona.",
+    "today": "Hoy",
+    "forecast": "Previsión",
+    "day": "Día mostrado",
+    "verdict": {
+      "freezing": "Demasiado frío para casi todas",
+      "tooWarm": "Demasiado calor para setas",
+      "flush": "Ya llovió. Sal a buscar",
+      "aligned": "Buen tiempo para recolectar",
+      "rainScarce": "A la espera de lluvia",
+      "tooCool": "Mojado, pero demasiado frío",
+      "tooHot": "Mojado, pero demasiado cálido",
+      "dryAir": "Lluvia, pero aire seco",
+      "good": "Buenos días para salir",
+      "slow": "Una racha floja"
+    },
+    "soaked": {
+      "label": "Desde la última lluvia abundante",
+      "days_one": "día",
+      "days_other": "días",
+      "today": "Hoy",
+      "none": "Sin lluvia abundante registrada",
+      "window": "salen setas",
+      "rain": "lluvia",
+      "weeks_one": "{{count}} semana",
+      "weeks_other": "{{count}} semanas",
+      "early": "Las setas suelen seguir a una lluvia abundante a los {{from}}-{{to}} días, así que dales un poco más de tiempo.",
+      "flush": "Las setas suelen seguir a una lluvia abundante a los {{from}}-{{to}} días: es más o menos ahora.",
+      "late": "Las setas suelen seguir a una lluvia abundante a los {{from}}-{{to}} días, así que las próximas esperan nueva lluvia.",
+      "cold": "Las setas suelen seguir a una lluvia abundante a los {{from}}-{{to}} días, pero ahora hace demasiado frío para la mayoría.",
+      "hot": "Las setas suelen seguir a una lluvia abundante a los {{from}}-{{to}} días, pero ahora hace demasiado calor para la mayoría.",
+      "measure": "Abundante significa {{mm}} mm o más en un día, en al menos una décima parte de la zona ({{place}})."
+    },
+    "top": {
+      "title": "Qué buscar",
+      "text": "{{place}}: las puntuaciones más altas de hoy, sobre 10, y hacia dónde van en los próximos días.",
+      "map": "{{species}} en el mapa",
+      "rising": "sube",
+      "falling": "baja",
+      "steady": "estable"
+    },
+    "windows": {
+      "7": "7 d",
+      "14": "14 d",
+      "30": "30 d",
+      "90": "90 d",
+      "365": "1 año"
+    },
+    "lanes": {
+      "title_one": "El último día",
+      "title_other": "Los últimos {{count}} días",
+      "titleYear": "El último año",
+      "rain": "Lluvia",
+      "temperature": "Temperatura",
+      "humidity": "Humedad",
+      "wind": "Viento",
+      "pressure": "Presión del aire",
+      "date": "Fecha",
+      "table": "Ver como tabla"
+    }
+  },
+  "season": {
+    "whole": "Volver: {{place}}",
+    "front": "Dentro de la línea: en temporada",
+    "countdown": {
+      "nowLabel": "{{species}}: en temporada",
+      "nextLabel": "{{species}}: fuera de temporada",
+      "left_one": "día por delante",
+      "left_other": "días por delante",
+      "toGo_one": "día para empezar",
+      "toGo_other": "días para empezar",
+      "allYear": "Todo el año",
+      "season": "temporada",
+      "ends": "{{place}}: en un año normal, la temporada principal acaba hacia el {{date}}. El tiempo puede moverla semanas.",
+      "starts": "{{place}}: en un año normal, la temporada principal empieza hacia el {{date}}. El tiempo puede moverla semanas.",
+      "allYearText": "{{place}}: ningún mes es mucho más tranquilo que los demás."
+    },
+    "places": {
+      "title": "Cómo se mueve",
+      "text": "La temporada principal lugar por lugar, la más temprana primero. Solo aparecen lugares con suficientes hallazgos propios.",
+      "all_one": "Ver los {{count}} lugares",
+      "all_other": "Ver los {{count}} lugares",
+      "fewer": "Ver menos"
+    },
+    "behind": "Detrás del mapa"
+  },
+  "year": {
+    "title": "El año de setas: {{place}}",
+    "seoTitle": "El año de setas: {{place}}, qué está en temporada y cuándo",
+    "seoDescription": "La temporada de cada seta en una imagen, de enero a diciembre: qué está en temporada ahora, qué viene después y cuál es el mes más lleno.",
+    "chart": "Las temporadas del año, seta por seta",
+    "strip": "Setas en temporada, día a día",
+    "nextUp": "Lo próximo: {{species}}",
+    "now": {
+      "title": "En temporada ahora",
+      "text": "{{place}}: lo que hoy está en su temporada principal, primero lo que antes acaba.",
+      "none": "{{place}}: hoy nada está en su temporada principal.",
+      "left_one": "queda alrededor de {{count}} día",
+      "left_other": "quedan unos {{count}} días",
+      "allYear": "todo el año"
+    },
+    "note": "Cada colina es el año de una seta: su altura muestra cuándo se encuentra más, no cuántas hay.",
+    "inSeason": "en temporada el {{date}}",
+    "lead": "El mes más lleno es {{month}}: {{most}} de {{total}} setas están en su temporada principal.",
+    "next": {
+      "title": "Lo que viene",
+      "text": "{{place}}: las próximas setas que empiezan su temporada principal.",
+      "in_one": "en alrededor de {{count}} día",
+      "in_other": "en unos {{count}} días"
+    },
+    "seoTitleAll": "El año de setas: qué está en temporada y cuándo"
+  },
+  "test": {
+    "title": "Acierta {{share}} de cada 100 veces",
+    "seoTitle": "Prueba de la previsión: con qué frecuencia fung.es acierta el lugar",
+    "seoDescription": "La previsión de setas, probada con hallazgos comunicados: con qué frecuencia acertó el lugar y los días, seta por seta y lugar por lugar.",
+    "choose": "Qué se prueba",
+    "pick": "Lugar o seta",
+    "everything": "Todos los hallazgos",
+    "mushrooms": "Setas",
+    "place": "Adónde ir",
+    "season": "Cuándo ir",
+    "placeLead": "Comparamos el lugar de cada hallazgo con otro donde ese día había gente, pero nadie encontró esa especie. La previsión valoró más alto el lugar correcto {{share}} de cada 100 veces.",
+    "seasonLead": "Comparamos dos días en el mismo lugar: uno en la temporada de una seta y otro fuera de ella. La previsión valoró más alto el día de temporada {{share}} de cada 100 veces.",
+    "dots": "{{share}} de 100 puntos encendidos; una moneda al aire encendería 50",
+    "coin": "hasta aquí llega una moneda al aire",
+    "finds": "Probada con",
+    "findsUnit": "hallazgos de setas",
+    "findsText": "Comunicados a GBIF, la base de datos mundial de biodiversidad, del {{since}} al {{until}}.",
+    "species": {
+      "title": "Seta por seta",
+      "text": "La raya del centro es una moneda al aire. Aparecen todas las setas con suficientes hallazgos, les fuera bien o no. Pulsa uno para verlo arriba en los puntos.",
+      "all_one": "Ver las {{count}} setas",
+      "all_other": "Ver las {{count}} setas"
+    },
+    "places": {
+      "title": "Lugar por lugar",
+      "text": "Con qué frecuencia acertó el lugar en cada país o estado de EE. UU. con al menos 100 hallazgos. Pulsa uno para verlo arriba en los puntos.",
+      "all_one": "Ver los {{count}} lugares",
+      "all_other": "Ver los {{count}} lugares"
+    },
+    "fewer": "Ver menos"
+  }
+}

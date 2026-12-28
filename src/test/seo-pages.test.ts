@@ -273,7 +273,10 @@ describe('every page the site serves', () => {
     const paths = new Set(pages.map(p => p.path));
     for (const route of [
       'data',
+      'data/forecast-test',
+      'data/mushroom-year',
       'data/seasons',
+      'data/since-you-were-born',
       'delete-account',
       'huerta',
       'huerta/account',
@@ -329,6 +332,10 @@ describe('every page the site serves', () => {
       expect(xml, p).not.toContain(`<loc>${ORIGIN}${p}</loc>`);
     expect(xml).toContain(`<loc>${ORIGIN}/map/</loc>`);
     expect(xml).toContain(`<loc>${ORIGIN}/huerta/instructions/</loc>`);
+    // Behind sign-in, but found for "garden planner": the sign-in screen
+    // says what they do.
+    expect(xml).toContain(`<loc>${ORIGIN}/huerta/garden-planner/</loc>`);
+    expect(xml).toContain(`<loc>${ORIGIN}/de/huerta/karte/</loc>`);
     expect(xml).toContain(
       `<loc>${ORIGIN}/huerta/planting-calendar/</loc>\n    <xhtml:link rel="alternate" hreflang="en"`
     );

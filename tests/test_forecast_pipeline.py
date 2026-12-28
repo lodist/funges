@@ -259,18 +259,32 @@ def test_merge_writes_the_new_weather_columns(tmp_path):
         assert col in out.columns
 
 
-def test_bounded_parquet_update_applies_the_measured_rain(tmp_path):
+@pytest.mark.parametrize("master", ("as usual", "no measured day yet", "that day missing"))
+def test_bounded_parquet_update_applies_the_measured_rain(tmp_path, master):
+    history = fx.history_df()
+    if master == "no measured day yet":
+        history["Rain Measured"] = np.nan            # stored as numbers, all of them gaps
+    if master == "that day missing":
+        history = history[history["Date"] != MEASURED_DAY]
     path = tmp_path / "history.parquet"
-    fx.history_df().to_parquet(path, index=False)
+    history.to_parquet(path, index=False)
     fp.update_parquet_master(fx.config(), _fetched_with_measured_day(), fx.species_params(),
                              fx.zone_curves(), str(path))
 
     out = pd.read_parquet(path)
     out["Date"] = pd.to_datetime(out["Date"])
-    day = out[out["Date"] == MEASURED_DAY]
-    assert (day["TotalPrecipitation_mm"] == 42.0).all()
-    assert (day[fx.score_columns()] == 1.23).all().all()
+    measured = out["Date"] == MEASURED_DAY
+    day = out[measured]
+    assert len(day) == 6 and (day["TotalPrecipitation_mm"] == 42.0).all() and (day["Rain Hours"] == 5).all()
+    assert day["Rain Measured"].eq(True).all() and out.loc[~measured, "Rain Measured"].isna().all()
+    if master == "that day missing":
+        assert day[fx.score_columns()].isna().all().all()
+    else:
+        assert (day[fx.score_columns()] == 1.23).all().all()
     assert out.loc[out["Date"] >= fx.TODAY, fx.score_columns()].notna().all().all()
+    key = ["Location_Id", "Date"]                    # every other day keeps its own rain
+    before = history[history["Date"] != MEASURED_DAY].set_index(key)["TotalPrecipitation_mm"]
+    assert out.set_index(key)["TotalPrecipitation_mm"].reindex(before.index).equals(before)
 
 
 def test_prev_elevation_fill_uses_location_max():

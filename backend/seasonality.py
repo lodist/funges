@@ -65,7 +65,9 @@ def local_season_ratio(df, model):
     j = np.rint((df["Longitude"].to_numpy(float) - lon[0]) / (lon[1] - lon[0])).astype(int)
     inside = (i >= 0) & (i < len(lat)) & (j >= 0) & (j < len(lon))
     i, j = np.clip(i, 0, len(lat) - 1), np.clip(j, 0, len(lon) - 1)
-    doy = pd.to_datetime(df["Date"]).dt.dayofyear.to_numpy(float)
+    # cache=False, here and wherever else a species reads the dates: on a column that holds dates already,
+    # pandas' cache still looks up every row.
+    doy = pd.to_datetime(df["Date"], cache=False).dt.dayofyear.to_numpy(float)
     ext = np.concatenate([[_MONTH_MID_DOY[-1] - 365], _MONTH_MID_DOY, [_MONTH_MID_DOY[0] + 365]])
     month = np.concatenate([[11], np.arange(12), [0]])
     hi = np.searchsorted(ext, doy, side="right").clip(1, len(ext) - 1)
@@ -110,7 +112,7 @@ def phenology_ratio(df, model):
         v = model["ratio"][week, i, j].astype(float)
         return np.where(v == 255, np.nan, v / 254.0)
 
-    r = blend_weeks(values_at, pd.to_datetime(df["Date"]).dt.dayofyear.to_numpy())
+    r = blend_weeks(values_at, pd.to_datetime(df["Date"], cache=False).dt.dayofyear.to_numpy())
     return np.where(inside, r, np.nan)
 
 
@@ -181,14 +183,14 @@ def season_tilt(dates, params):
         return 1.0
     tilt = {int(m): float(v) for m, v in tilt.items()}
     curve = {m: tilt.get(m, min(tilt.values())) for m in range(1, 13)}
-    return _interpolate_months(pd.Series(pd.to_datetime(dates)), curve)
+    return _interpolate_months(pd.Series(pd.to_datetime(dates, cache=False)), curve)
 
 
 def _months_ramp(dates, allowed_months, factor, ramp_days=31, window=None):
     """The ramp depends only on the date, and a nightly run scores a handful of dates on up to
     ~10^6 rows: worked out once per distinct date. Per row it built a rows x in-season-days
     matrix, ~1 GB per call on US West, twice per species."""
-    unique, rows = np.unique(pd.to_datetime(dates).to_numpy(), return_inverse=True)
+    unique, rows = np.unique(pd.to_datetime(dates, cache=False).to_numpy(), return_inverse=True)
     return _months_ramp_rows(pd.Series(unique), allowed_months, factor, ramp_days, window)[rows.reshape(-1)]
 
 

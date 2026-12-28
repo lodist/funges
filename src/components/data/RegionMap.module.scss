@@ -1,0 +1,96 @@
+// The region map: outlines on the deep green, no shades.
+.map {
+  position: relative;
+  // Not `hidden`: that still scrolls to a name focused at the edge.
+  overflow: clip;
+}
+.sheet,
+.weather {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.weather {
+  pointer-events: none;
+}
+.land {
+  fill: color-mix(in oklch, var(--happy-700) 34%, var(--band));
+  stroke: color-mix(in oklch, var(--happy-700) 80%, var(--band));
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+}
+.zone {
+  cursor: pointer;
+  transition:
+    color var(--transition-duration-slow) var(--ease-standard),
+    opacity var(--transition-duration-slow) var(--ease-standard);
+  path {
+    stroke: currentColor;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+}
+// A light around the line, so the outline reads as lit rather than drawn.
+.halo {
+  fill: transparent;
+  // It swells with the reading: a wet day lights the whole line up.
+  stroke-width: calc(6px + 10px * var(--glow));
+  stroke-opacity: calc(0.12 + 0.3 * var(--glow));
+  transition:
+    stroke-width var(--transition-duration-slow) var(--ease-standard),
+    stroke-opacity var(--transition-duration-slow) var(--ease-standard);
+}
+.outline {
+  fill: none;
+  stroke-width: 2.25;
+}
+.zone:hover .outline,
+.chosen .outline {
+  stroke-width: 3.5;
+}
+.zone.away {
+  opacity: 0.4;
+}
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--happy-50);
+  font-size: 0.75rem;
+  line-height: 1.15;
+  text-align: center;
+  // The rain falls behind the words.
+  text-shadow:
+    0 0 0.25rem var(--band),
+    0 0 0.5rem var(--band);
+  span {
+    max-width: 7rem;
+  }
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  &.away {
+    opacity: 0.55;
+  }
+}
+// A phone's map has room for the figures: a region's name shows once it is
+// pressed, and stays for screen readers.
+@container (max-width: 34rem) {
+  .label:not([aria-pressed='true']) span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}

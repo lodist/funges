@@ -261,6 +261,7 @@
     "coming": {
       "title": "Coming up",
       "ready": "{{crop}}: harvest time",
+      "after": "after: {{crop}}",
       "sow": "{{crop}}: sow",
       "plant": "{{crop}}: plant",
       "wait": "{{crop}}: {{reason}}",
@@ -449,9 +450,9 @@
     "apart": "{{value}} cm apart",
     "apartRows": "{{value}} cm apart, rows {{rows}} cm apart",
     "sun": {
-      "6": "Full sun: 6 hours a day or more",
+      "3": "Light shade is fine: 3 hours of sun or more",
       "4": "Half a day of sun: 4 hours or more",
-      "3": "Light shade is fine: 3 hours of sun or more"
+      "6": "Full sun: 6 hours a day or more"
     },
     "ready": {
       "weeks_one": "In about {{count}} week",
@@ -2006,7 +2007,7 @@
     }
   },
   "map": {
-    "title": "Planting map: what to sow and plant near you this week",
+    "title": "Gardening map: what to sow and plant near you this week",
     "description": "Where each crop goes in this week, frost in the next three days, soil temperature and watering, place by place.",
     "crop": "Crop",
     "layer": "Map layer",
@@ -2247,8 +2248,6 @@
       "system": "Traditional system",
       "sun": "Sunlight"
     },
-    "swap": "Swap for",
-    "goesInNow": "Goes in now around {{place}}",
     "later": "Later",
     "split": "Split this section in two",
     "footnote": "Sowing and planting as of {{date}}. Your plan is kept on your account.",
@@ -2304,7 +2303,7 @@
     "noneSelected": "Tap a bed to see it. To change several together, tap Select and drag over them.",
     "palette": {
       "title": "Crops",
-      "hint": "Hold a crop and drag it onto a bed, or select beds and tap a crop.",
+      "hint": "Tap a crop, then the bed it goes in. Or hold it and drag it onto a bed.",
       "toSelected_one": "Tap a crop to put it in the selected section.",
       "toSelected_other": "Tap a crop to put it in the {{count}} selected sections."
     },
@@ -2335,9 +2334,7 @@
     "sownOnInput": "Sown on",
     "plantedOnInput": "Planted on",
     "forLabel": "Plan for",
-    "thisWeek": "Today",
     "forMonth": "Planned for {{month}} around {{place}}.",
-    "forHint": "What isn't in the ground yet goes in at the time picked here and the timeline shows it growing from then.",
     "readyOn": "Around {{date}}",
     "timeline": {
       "now": "Now",
@@ -2439,6 +2436,32 @@
       "full": "6 hours or more",
       "part": "3 to 6 hours",
       "little": "Under 3 hours"
+    },
+    "setupLabel": "Size, sun and soil:",
+    "choose": "Choose a crop",
+    "change": "Change crop",
+    "edit": "Edit bed",
+    "editStrip": "Edit strip",
+    "carry": "{{crop}}: tap the bed it goes in",
+    "then": {
+      "title": "After this",
+      "sow": "Sow around {{date}}",
+      "plant": "Plant around {{date}}",
+      "choose": "Choose what follows",
+      "ask": "{{crop}}: what comes next?",
+      "free": "Its place is free around {{date}}. Huerta plans the crops after your choice.",
+      "leave": "Leave it empty",
+      "empty": "Its place stays empty.",
+      "none": "Nothing planned yet.",
+      "list": "Then: {{crops}}"
+    },
+    "likes": {
+      "title": "What do you like to eat?",
+      "text": "“Plan it for me” gives these a place first and fills the rest with what else goes in around you.",
+      "choose": "Pick what you like",
+      "reset": "Reset",
+      "plan": "Plan with these",
+      "left": "Liked, but not in this plan: {{crops}}"
     }
   },
   "year": {
@@ -2490,7 +2513,23 @@
     "working": "Signing you in…",
     "doneElsewhere": "You're signed in. Go back to the Funges app.",
     "failed": "Signing in didn't work.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "planner": {
+      "intro": "Draw your beds and Huerta tells you what to grow in each one, when to sow it and what it needs every week. It goes by the weather where your garden is, not by the date on the seed packet.",
+      "points": [
+        "Draw your beds and say what grows in them, or let Huerta suggest a plan.",
+        "Every job is dated for your garden: sowing, planting, watering, frost cover and harvest.",
+        "Your crops move to a new bed each year, so the soil stays healthy."
+      ]
+    },
+    "map": {
+      "intro": "The map shows what gardens can do this week, place by place. Pick a crop and see where it can go in now, where frost is coming and where the soil is dry.",
+      "points": [
+        "Where each crop can be sown or planted this week.",
+        "Where frost is likely in the next three days.",
+        "How warm the soil is and how much to water."
+      ]
+    }
   },
   "account": {
     "title": "Huerta account",
@@ -2527,9 +2566,10 @@
     },
     "plan": {
       "title": "Plan your beds",
-      "text": "We filled your beds with what goes in now at your place. Tap a bed, then a crop, to change it.",
-      "keep": "Keep this plan",
-      "empty": "Nothing goes in at your place right now. Tap a bed, then a crop: Huerta dates it for when it can go in."
+      "text": "We filled your beds with what goes in now at your place. Pick what you like to eat and we start from that, or tap a bed to change it.",
+      "keep": "Keep it",
+      "empty": "Nothing goes in at your place right now. Tap a bed, then a crop: Huerta dates it for when it can go in.",
+      "later": "Little goes in at your place right now, so we planned your beds for {{month}}. Pick what you like to eat and we start from that, or tap a bed to change it."
     },
     "sow": {
       "title": "Sow and tick off",

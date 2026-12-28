@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T09:35:50.369603Z",
+  "generatedAt": "2026-12-27T10:30:41.075759Z",
   "packages": [
     {
       "id": "eu",
@@ -15,8 +15,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "51f9f638b305",
-      "updatedAt": "2026-12-19T03:26:33Z",
+      "version": "5729e10b9642",
+      "updatedAt": "2026-12-27T04:36:08Z",
       "published": true,
       "resources": [
         {
@@ -31,18 +31,18 @@
         {
           "id": "ne-forecast",
           "kind": "forecast",
-          "version": "0e2e048c5a4ee9bd08b6fcc120c23dda",
+          "version": "7d71426c69f26f6ee7951c737401120f",
           "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
-          "sizeBytes": 6475884,
-          "etag": "0e2e048c5a4ee9bd08b6fcc120c23dda"
+          "sizeBytes": 6433226,
+          "etag": "7d71426c69f26f6ee7951c737401120f"
         },
         {
           "id": "se-forecast",
           "kind": "forecast",
-          "version": "1e62ea55a2d7efe8ca6a3c44ad0b0954",
+          "version": "4efbd07ce0eadb2ca71bb3dd71f7369b",
           "sourceUrl": "https://data.fung.es/EU/SE/se_forecast.pmtiles",
-          "sizeBytes": 10931879,
-          "etag": "1e62ea55a2d7efe8ca6a3c44ad0b0954"
+          "sizeBytes": 10225774,
+          "etag": "4efbd07ce0eadb2ca71bb3dd71f7369b"
         }
       ]
     },
@@ -59,8 +59,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "caba5af38799",
-      "updatedAt": "2026-12-19T04:44:31Z",
+      "version": "192a16e7c0f8",
+      "updatedAt": "2026-12-27T06:23:02Z",
       "published": true,
       "resources": [
         {
@@ -75,18 +75,54 @@
         {
           "id": "use-forecast",
           "kind": "forecast",
-          "version": "4ef8aa9a76d3f004bf4415c18b37740b",
+          "version": "2451faa39d9d1c3578e35f6b4037274a",
           "sourceUrl": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
-          "sizeBytes": 5457499,
-          "etag": "4ef8aa9a76d3f004bf4415c18b37740b"
+          "sizeBytes": 5360185,
+          "etag": "2451faa39d9d1c3578e35f6b4037274a"
         },
         {
           "id": "usw-forecast",
           "kind": "forecast",
-          "version": "7c7bfaed82827f0cff8630f00b09a340",
+          "version": "86734dadebabf3c1b90ba22f080a106b",
           "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
-          "sizeBytes": 5981620,
-          "etag": "7c7bfaed82827f0cff8630f00b09a340"
+          "sizeBytes": 4968696,
+          "etag": "86734dadebabf3c1b90ba22f080a106b"
+        }
+      ]
+    },
+    {
+      "id": "anz",
+      "continent": "anz",
+      "name": "Australia and New Zealand",
+      "description": "Detailed offline basemap and foraging forecasts for Australia and New Zealand.",
+      "bounds": [
+        112,
+        -48,
+        179,
+        -10
+      ],
+      "minZoom": 3,
+      "maxZoom": 8,
+      "version": "8d468fbae927",
+      "updatedAt": "2026-12-27T10:01:38.338612Z",
+      "published": true,
+      "resources": [
+        {
+          "id": "basemap",
+          "kind": "basemap",
+          "version": "773e65f61d35f05b4f06e36fbde78009f55a94fe9755c8bdd917a99c1bd2ace1",
+          "sourceUrl": "https://data.fung.es/basemap/world_z11_20260619.pmtiles",
+          "downloadUrl": "https://data.fung.es/basemap/australia_new_zealand_z8_20261227.pmtiles",
+          "sizeBytes": 13705398,
+          "sha256": "773e65f61d35f05b4f06e36fbde78009f55a94fe9755c8bdd917a99c1bd2ace1"
+        },
+        {
+          "id": "anz-forecast",
+          "kind": "forecast",
+          "version": "37ad6c7e5ecdc794984a04846f184875",
+          "sourceUrl": "https://data.fung.es/ANZ/anz_forecast.pmtiles",
+          "sizeBytes": 6489293,
+          "etag": "37ad6c7e5ecdc794984a04846f184875"
         }
       ]
     }

@@ -1,0 +1,687 @@
+// "Since you were born": the landing's voice (the deep green, sand, shouted
+// headings) in colour blocks with hard edges. On a phone one column; from
+// 46rem of page the blocks go side by side, a photograph against a colour
+// block, and the sections set their heading beside their chart. Late reads
+// cool and early warm: the Data page's measurement hues.
+@property --n {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.story {
+  --sand: oklch(0.89 0.05 90);
+  --late: var(--chart-cool);
+  --early: oklch(0.53 0.14 55);
+  --late-bar: color-mix(in oklch, var(--chart-cool) 28%, var(--background));
+  --early-bar: color-mix(in oklch, var(--chart-warm) 34%, var(--background));
+  --good: var(--primary-text);
+  --track: var(--muted);
+  --tick: color-mix(in oklch, var(--muted-foreground) 45%, var(--background));
+  // The page's animations, on the motion scale's slowest step.
+  --slow: var(--transition-duration-slow);
+  // Room for the blocks' words beside a photograph: about 2 × 23rem.
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+:global(.dark) .story {
+  --early: var(--chart-warm);
+}
+
+.shout {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word; // a word too long for a phone's line breaks rather than spill out
+}
+
+// 1 — The deep green: the question (then the answer) and the form, with the
+// year on one road beside it. Its photographs come first on a phone.
+.head {
+  display: grid;
+  @container (min-width: 46rem) {
+    // Halves, as the pairs below: the blocks' edges line up.
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(30rem, 64vh, 38rem);
+  }
+}
+.panel {
+  // The focus ring and every word in the panel's own light greens.
+  --ring: var(--happy-300);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.375rem;
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--band);
+  color: var(--band-foreground);
+  @container (min-width: 46rem) {
+    padding: 2.75rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
+  h1 {
+    @extend .shout;
+    font-size: clamp(2.25rem, 9vw, 2.75rem);
+    @container (min-width: 46rem) {
+      font-size: clamp(2.5rem, 4.6cqw, 3.75rem);
+    }
+  }
+}
+.seasons {
+  order: -1;
+  aspect-ratio: 4 / 3;
+  @container (min-width: 46rem) {
+    order: 0;
+    aspect-ratio: auto;
+  }
+}
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--happy-300);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  > :first-child {
+    flex: 2 1 12rem;
+  }
+  > :last-child {
+    flex: 1 1 6rem;
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--happy-100);
+  }
+  // The green is dark in both themes; its fields are light in both.
+  input {
+    border-color: transparent;
+    background: var(--happy-50);
+    color: var(--happy-900);
+    &::placeholder {
+      color: color-mix(in oklch, var(--happy-900) 55%, transparent);
+    }
+  }
+}
+.hint {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--happy-100);
+}
+.problem {
+  @extend .hint;
+  font-weight: 600;
+  color: var(--band-foreground);
+}
+.towns {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border-radius: var(--radius-card);
+  background: var(--happy-50);
+  color: var(--happy-900);
+  button {
+    --ring: var(--happy-700);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    &:hover {
+      background: var(--happy-100);
+    }
+  }
+  small {
+    flex: none;
+    font-size: 0.75rem;
+    color: color-mix(in oklch, var(--happy-900) 65%, transparent);
+  }
+}
+
+// 2 — A photograph beside a colour block, the edge between them hard. The
+// frost's pair turns the other way round, so the page zigzags.
+.pair {
+  display: grid;
+  @container (min-width: 46rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    // The colour block sets the row's height; a tall photograph only fills it.
+    .photo {
+      position: relative;
+      height: auto;
+      min-height: 20rem;
+      img {
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+}
+.flip .photo {
+  @container (min-width: 46rem) {
+    order: 1;
+  }
+}
+.photo {
+  height: clamp(13rem, 55vw, 20rem);
+  margin: 0;
+  overflow: hidden;
+  background: var(--muted);
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoom calc(var(--slow) * 46) var(--ease-standard) infinite
+      alternate;
+  }
+}
+// The one number, on sand: the green above has turned the colours round.
+.band {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.875rem;
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--sand);
+  color: var(--happy-900);
+  @container (min-width: 46rem) {
+    padding: 2.75rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
+}
+.label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.number {
+  @extend .shout;
+  display: flex;
+  flex-wrap: wrap; // a long word (wcześniej, anticipo) goes under the number
+  align-items: flex-end;
+  gap: 0.875rem;
+}
+.count {
+  display: inline-block;
+  font-size: clamp(6rem, 30vw, 8.25rem);
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+  counter-reset: n var(--n);
+  animation: count calc(var(--slow) * 6) var(--ease-standard) both;
+  animation-delay: 0.5s;
+  &::after {
+    content: counter(n);
+  }
+}
+// A word a line ("Days / late"), and under the number when it doesn't fit.
+.unit {
+  width: min-content;
+  padding-bottom: 0.25rem;
+  font-size: clamp(1.75rem, 8vw, 2.125rem);
+}
+.unitWide {
+  width: auto;
+}
+.scale {
+  --rail: color-mix(in oklch, var(--happy-900) 22%, var(--sand));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.375rem;
+}
+.ticks {
+  position: relative;
+  height: 1.125rem;
+  font-size: 0.75rem;
+  color: color-mix(in oklch, var(--happy-900) 82%, var(--sand));
+  span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  span:first-child {
+    transform: none;
+  }
+  span:last-child {
+    transform: translateX(-100%);
+  }
+}
+.rail {
+  position: relative;
+  height: 1.125rem;
+  > * {
+    position: absolute;
+  }
+}
+.railLine {
+  inset: 0.5rem 0 auto;
+  height: 2px;
+  background: var(--rail);
+}
+.railTick {
+  top: 0.25rem;
+  width: 2px;
+  height: 0.625rem;
+  background: var(--rail);
+}
+.railFill {
+  top: 0.4375rem;
+  left: 0;
+  height: 4px;
+  background: var(--happy-700);
+  animation: grow calc(var(--slow) * 6) var(--ease-standard) both;
+  animation-delay: 0.5s;
+}
+.railStart {
+  top: 1px;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-left: -2px;
+  border: 2px solid var(--happy-900);
+  border-radius: 9999px;
+  background: var(--sand);
+}
+.railDot {
+  top: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-left: -0.5625rem;
+  border-radius: 9999px;
+  background: var(--happy-700);
+  animation: start calc(var(--slow) * 6) var(--ease-standard) both;
+  animation-delay: 0.5s;
+}
+.caption {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+// 3 — The sections on the page's own ground: the heading and its few lines,
+// then the chart; side by side when there is room.
+.section {
+  display: grid;
+  gap: 1.25rem 3rem;
+  padding: 2.25rem 1.5rem 2rem;
+  & + & {
+    border-top: 1px solid var(--border);
+  }
+  @container (min-width: 46rem) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding: 3rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
+  h2 {
+    @extend .shout;
+    font-size: clamp(1.75rem, 7.5vw, 1.875rem);
+    color: var(--primary-text);
+    @container (min-width: 46rem) {
+      font-size: clamp(1.875rem, 3cqw, 2.5rem);
+    }
+  }
+  p {
+    margin: 0;
+  }
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  align-self: start;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 4.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  > img {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+}
+.rowBody {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.rowHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+  > :first-child {
+    min-width: 0;
+    font-weight: 600;
+  }
+  > :last-child {
+    font-weight: 600;
+  }
+}
+.late {
+  color: var(--late);
+}
+.early {
+  color: var(--early);
+}
+.usual {
+  color: var(--muted-foreground);
+}
+.good {
+  color: var(--good);
+}
+.track {
+  position: relative;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: var(--track);
+  > * {
+    position: absolute;
+  }
+}
+.centre {
+  top: -3px;
+  left: 50%;
+  width: 2px;
+  height: 1.125rem;
+  background: var(--tick);
+}
+.barLate,
+.barEarly {
+  top: 0;
+  bottom: 0;
+  animation: grow calc(var(--slow) * 3) var(--ease-standard) both;
+}
+.barLate {
+  left: 50%;
+  background: var(--late-bar);
+}
+.barEarly {
+  right: 50%;
+  background: var(--early-bar);
+}
+.dot {
+  top: -1px;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: -0.4375rem;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: centre calc(var(--slow) * 3) var(--ease-standard) both;
+}
+
+// Mushroom years: a bar a year, above or below the usual.
+.years {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 2.5rem;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 1.25rem 0 auto;
+    height: 1px;
+    background: var(--tick);
+  }
+}
+.year {
+  position: relative;
+  flex: 1 1 0;
+  > span {
+    position: absolute;
+    right: 0;
+    left: 0;
+    background: color-mix(in oklch, var(--muted-foreground) 30%, var(--card));
+    animation: rise calc(var(--slow) * 2) var(--ease-standard) both;
+  }
+}
+.yearUp {
+  bottom: 1.25rem;
+  transform-origin: bottom;
+}
+.yearDown {
+  top: 1.25rem;
+  transform-origin: top;
+}
+.birth {
+  border-radius: 2px;
+  background: color-mix(in oklch, currentColor 14%, var(--card));
+  > span {
+    background: currentColor;
+  }
+}
+.axis {
+  position: relative;
+  height: 1.125rem;
+  margin-left: 4.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  span {
+    position: absolute;
+  }
+}
+.axisBirth {
+  transform: translateX(-50%);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+// Since then: the birth decade's day and the last ten years', months behind.
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.125rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+}
+.hollow,
+.filled {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+}
+.hollow {
+  border: 2px solid var(--muted-foreground);
+  background: var(--card);
+}
+.filled {
+  background: currentColor;
+}
+.months {
+  position: relative;
+  height: 1.125rem;
+  margin-left: 4.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  span {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+}
+.calendar {
+  position: relative;
+  height: 1rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--track);
+}
+.month {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in oklch, var(--muted-foreground) 9%, var(--track));
+}
+.move {
+  position: absolute;
+  top: 0;
+  height: 1rem;
+}
+.moveLine {
+  position: absolute;
+  inset: 0.4375rem 0 auto;
+  height: 2px;
+  background: currentColor;
+  animation: draw calc(var(--slow) * 3) var(--ease-standard) both;
+}
+.moveThen,
+.moveNow {
+  position: absolute;
+  top: 0.125rem;
+  margin-left: -0.375rem;
+}
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 0.5rem;
+  font-size: 0.875rem;
+  > :first-child {
+    color: var(--muted-foreground);
+  }
+  > :last-child {
+    font-weight: 600;
+  }
+}
+
+// 4 — The frost, on the deep green again.
+.frost {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.875rem;
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--band);
+  color: var(--happy-100);
+  @container (min-width: 46rem) {
+    padding: 2.75rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
+  p {
+    margin: 0;
+  }
+  p:first-child {
+    @extend .shout;
+    font-size: clamp(2rem, 9vw, 2.375rem);
+    color: var(--happy-50);
+    @container (min-width: 46rem) {
+      font-size: clamp(2.125rem, 3.4cqw, 2.75rem);
+    }
+  }
+}
+
+.sources {
+  padding: 1.5rem;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+@keyframes count {
+  from {
+    --n: 0;
+  }
+}
+@keyframes grow {
+  from {
+    width: 0;
+  }
+}
+@keyframes centre {
+  from {
+    left: 50%;
+  }
+}
+@keyframes start {
+  from {
+    left: 0%;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes zoom {
+  to {
+    transform: scale(1.07);
+  }
+}
+
+// The global rule shortens every animation; the delays go too, so nothing
+// waits at zero before jumping to its value.
+@media (prefers-reduced-motion: reduce) {
+  .story,
+  .story * {
+    animation-delay: 0s !important;
+  }
+}

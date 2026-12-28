@@ -62,8 +62,9 @@ export function loadScorecard(): Promise<Scorecard | null> {
   return request;
 }
 
-export function useScorecard(): Scorecard | null {
-  const [card, setCard] = useState<Scorecard | null>(null);
+/** undefined while it loads, null when it could not be read. */
+export function useScorecard(): Scorecard | null | undefined {
+  const [card, setCard] = useState<Scorecard | null>();
   useEffect(() => {
     let live = true;
     loadScorecard().then(loaded => {

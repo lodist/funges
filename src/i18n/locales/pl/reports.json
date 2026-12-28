@@ -1,0 +1,201 @@
+{
+  "tabs": {
+    "conditions": "Teraz",
+    "seasons": "Atlas sezonów",
+    "year": "Rok grzybów",
+    "test": "Test prognozy",
+    "lifetime": "Od twoich narodzin"
+  },
+  "more": {
+    "label": "Więcej raportów danych",
+    "conditions": {
+      "title": "Teraz",
+      "text": "Deszcz i ciepło ostatnich tygodni, region po regionie, i to, co po nich rośnie."
+    },
+    "seasons": {
+      "title": "Atlas sezonów",
+      "text": "Zobacz, jak sezon grzyba wędruje po mapie od stycznia do grudnia."
+    },
+    "year": {
+      "title": "Rok grzybów",
+      "text": "Wszystkie grzyby kraju na jednym obrazie: co kiedy się pojawia i co będzie następne."
+    },
+    "test": {
+      "title": "Test prognozy",
+      "text": "Jak prognoza poradziła sobie z grzybami, które ludzie naprawdę znaleźli."
+    },
+    "lifetime": {
+      "title": "Od twoich narodzin",
+      "text": "Jak przesunęła się wiosna tam, gdzie dorastałeś lub dorastałaś."
+    }
+  },
+  "now": {
+    "region": "Region",
+    "reading": "Co pokazują kontury",
+    "map": "Mapa pogody: {{place}}",
+    "pickZone": "Dotknij obszaru na mapie, aby zobaczyć go z bliska.",
+    "clearZone": "{{place}}: wróć do całego regionu",
+    "noData": "Brak danych dla tego obszaru.",
+    "today": "Dziś",
+    "forecast": "Prognoza",
+    "day": "Pokazany dzień",
+    "verdict": {
+      "freezing": "Dla większości za zimno",
+      "tooWarm": "Za gorąco na grzyby",
+      "flush": "Spadł deszcz. Czas w las",
+      "aligned": "Dobra pogoda na zbiory",
+      "rainScarce": "Czekamy na deszcz",
+      "tooCool": "Mokro, ale za chłodno",
+      "tooHot": "Mokro, ale za ciepło",
+      "dryAir": "Deszcz, ale suche powietrze",
+      "good": "Dobre dni na wyjście",
+      "slow": "Spokojniejszy czas"
+    },
+    "soaked": {
+      "label": "Od ostatniego obfitego deszczu",
+      "days_one": "dzień temu",
+      "days_other": "dnia temu",
+      "today": "Dziś",
+      "none": "Brak obfitego deszczu w danych",
+      "window": "potem grzyby",
+      "rain": "deszcz",
+      "weeks_one": "{{count}} tydzień",
+      "weeks_other": "{{count}} tygodnia",
+      "early": "Grzyby zwykle pojawiają się {{from}}–{{to}} dni po obfitym deszczu, więc daj im jeszcze trochę czasu.",
+      "flush": "Grzyby zwykle pojawiają się {{from}}–{{to}} dni po obfitym deszczu, czyli mniej więcej teraz.",
+      "late": "Grzyby zwykle pojawiają się {{from}}–{{to}} dni po obfitym deszczu, więc następne czekają na nowy deszcz.",
+      "cold": "Grzyby zwykle pojawiają się {{from}}–{{to}} dni po obfitym deszczu, ale teraz dla większości jest za zimno.",
+      "hot": "Grzyby zwykle pojawiają się {{from}}–{{to}} dni po obfitym deszczu, ale teraz dla większości jest za gorąco.",
+      "measure": "Obfity to co najmniej {{mm}} mm w ciągu dnia, na co najmniej jednej dziesiątej obszaru ({{place}}).",
+      "days_few": "dni temu",
+      "days_many": "dni temu",
+      "weeks_few": "{{count}} tygodnie",
+      "weeks_many": "{{count}} tygodni"
+    },
+    "top": {
+      "title": "Czego szukać",
+      "text": "{{place}}: najwyższe dzisiejsze oceny, w skali do 10, i ich kierunek w najbliższych dniach.",
+      "map": "{{species}} na mapie",
+      "rising": "rośnie",
+      "falling": "spada",
+      "steady": "bez zmian"
+    },
+    "windows": {
+      "7": "7 d",
+      "14": "14 d",
+      "30": "30 d",
+      "90": "90 d",
+      "365": "1 rok"
+    },
+    "lanes": {
+      "title_one": "Ostatni dzień",
+      "title_other": "Ostatnie {{count}} dnia",
+      "titleYear": "Ostatni rok",
+      "rain": "Deszcz",
+      "temperature": "Temperatura",
+      "humidity": "Wilgotność",
+      "wind": "Wiatr",
+      "pressure": "Ciśnienie",
+      "date": "Data",
+      "table": "Pokaż jako tabelę",
+      "title_few": "Ostatnie {{count}} dni",
+      "title_many": "Ostatnie {{count}} dni"
+    }
+  },
+  "season": {
+    "whole": "Wróć: {{place}}",
+    "front": "Wewnątrz linii: sezon",
+    "countdown": {
+      "nowLabel": "{{species}}: trwa sezon",
+      "nextLabel": "{{species}}: poza sezonem",
+      "left_one": "dzień do końca",
+      "left_other": "dnia do końca",
+      "toGo_one": "dzień do startu",
+      "toGo_other": "dnia do startu",
+      "allYear": "Przez cały rok",
+      "season": "sezon",
+      "ends": "{{place}}: w zwykłym roku główny sezon kończy się około {{date}}. Pogoda może go przesunąć o tygodnie.",
+      "starts": "{{place}}: w zwykłym roku główny sezon zaczyna się około {{date}}. Pogoda może go przesunąć o tygodnie.",
+      "allYearText": "{{place}}: żaden miesiąc nie jest dużo spokojniejszy od innych.",
+      "left_few": "dni do końca",
+      "left_many": "dni do końca",
+      "toGo_few": "dni do startu",
+      "toGo_many": "dni do startu"
+    },
+    "places": {
+      "title": "Jak wędruje",
+      "text": "Główny sezon miejsce po miejscu, od najwcześniejszego. Tylko miejsca z wystarczającą liczbą własnych znalezisk.",
+      "fewer": "Pokaż mniej",
+      "all_one": "Pokaż {{count}} miejsce",
+      "all_few": "Pokaż wszystkie {{count}} miejsca",
+      "all_many": "Pokaż wszystkie {{count}} miejsc",
+      "all_other": "Pokaż wszystkie {{count}} miejsca"
+    },
+    "behind": "Za mapą"
+  },
+  "year": {
+    "title": "Rok grzybów: {{place}}",
+    "seoTitle": "Rok grzybów: {{place}}, co i kiedy ma sezon",
+    "seoDescription": "Sezon każdego grzyba na jednym obrazie, od stycznia do grudnia: co ma sezon teraz, co będzie następne i który miesiąc jest najpełniejszy.",
+    "chart": "Sezony roku, grzyb po grzybie",
+    "strip": "Grzyby w sezonie, dzień po dniu",
+    "nextUp": "Następny: {{species}}",
+    "now": {
+      "title": "Teraz w sezonie",
+      "text": "{{place}}: co jest dziś w głównym sezonie, od kończącego się najwcześniej.",
+      "none": "{{place}}: dziś nic nie jest w głównym sezonie.",
+      "left_one": "jeszcze około {{count}} dnia",
+      "left_other": "jeszcze około {{count}} dnia",
+      "allYear": "przez cały rok",
+      "left_few": "jeszcze około {{count}} dni",
+      "left_many": "jeszcze około {{count}} dni"
+    },
+    "note": "Każde wzgórze to rok jednego grzyba: wysokość pokazuje, kiedy znajduje się go najczęściej, a nie ile go jest.",
+    "inSeason": "w sezonie, {{date}}",
+    "lead": "Najpełniejszy miesiąc to {{month}}: w głównym sezonie jest wtedy {{most}} z {{total}} grzybów.",
+    "next": {
+      "title": "Wkrótce",
+      "text": "{{place}}: następne grzyby, które zaczną główny sezon.",
+      "in_one": "za około {{count}} dzień",
+      "in_other": "za około {{count}} dnia",
+      "in_few": "za około {{count}} dni",
+      "in_many": "za około {{count}} dni"
+    },
+    "seoTitleAll": "Rok grzybów: co i kiedy ma sezon"
+  },
+  "test": {
+    "title": "Trafnie {{share}} razy na 100",
+    "seoTitle": "Test prognozy: jak często fung.es wskazuje właściwe miejsce",
+    "seoDescription": "Prognoza grzybów sprawdzona na zgłoszonych znaleziskach: jak często wskazała właściwe miejsce i właściwe dni, grzyb po grzybie i miejsce po miejscu.",
+    "choose": "Co jest sprawdzane",
+    "pick": "Miejsce lub grzyb",
+    "everything": "Wszystkie znaleziska",
+    "mushrooms": "Grzyby",
+    "place": "Dokąd iść",
+    "season": "Kiedy iść",
+    "placeLead": "Miejsce każdego znaleziska porównaliśmy z innym, w którym tego dnia byli ludzie, ale nikt nie znalazł tego gatunku. Prognoza oceniła właściwe miejsce wyżej {{share}} razy na 100.",
+    "seasonLead": "Porównaliśmy dwa dni w tym samym miejscu: jeden w sezonie grzyba, drugi poza nim. Prognoza oceniła dzień w sezonie wyżej {{share}} razy na 100.",
+    "dots": "Świeci {{share}} ze 100 punktów; rzut monetą zapaliłby 50",
+    "coin": "tu kończy rzut monetą",
+    "finds": "Znaleziska użyte w teście",
+    "findsUnit": "znalezisk grzybów",
+    "findsText": "Zgłoszone do GBIF, światowej bazy danych o bioróżnorodności, w dniach {{since}} – {{until}}.",
+    "species": {
+      "title": "Grzyb po grzybie",
+      "text": "Kreska pośrodku to rzut monetą. Jest tu każdy grzyb z wystarczającą liczbą znalezisk, bez względu na wynik. Naciśnij pozycję, aby zobaczyć ją w kropkach u góry.",
+      "all_one": "Pokaż {{count}} grzyb",
+      "all_few": "Pokaż wszystkie {{count}} grzyby",
+      "all_many": "Pokaż wszystkie {{count}} grzybów",
+      "all_other": "Pokaż wszystkie {{count}} grzyba"
+    },
+    "places": {
+      "title": "Miejsce po miejscu",
+      "text": "Jak często wskazała właściwe miejsce w każdym kraju lub stanie USA z co najmniej 100 znaleziskami. Naciśnij pozycję, aby zobaczyć ją w kropkach u góry.",
+      "all_one": "Pokaż {{count}} miejsce",
+      "all_few": "Pokaż wszystkie {{count}} miejsca",
+      "all_many": "Pokaż wszystkie {{count}} miejsc",
+      "all_other": "Pokaż wszystkie {{count}} miejsca"
+    },
+    "fewer": "Pokaż mniej"
+  }
+}
