@@ -200,7 +200,7 @@
         },
         "auto": {
           "title": "Für mich planen",
-          "text": "Wähl, wofür geplant wird: jetzt oder einen der nächsten zwölf Monate. Wähl, was du gern isst, und Huerta gibt diesen Pflanzen zuerst einen Platz. Deine Auswahl bleibt für den nächsten Plan gespeichert, bis du daneben auf „Zurücksetzen“ tippst. Oder wähl eine Art Garten (einen gemischten Garten, nur Gemüse, Gemüse mit Blumen am Ende jedes Beets, Obst zuerst oder Kräuter und Blumen), und Huerta füllt die Beete mit dem, was dann an deinem Ort in die Erde kann. Jedes Beet bekommt eine Pflanzenfamilie. Zwiebeln und Knoblauch kommen nicht neben Erbsen und Bohnen, hohe Pflanzen kommen ans Nordende und jede Pflanze dorthin, wo sie genug Sonne hat. Keine Familie kommt zurück in ihr Beet vom letzten Jahr. Was schon gepflanzt ist, bleibt. Hast du Beete ausgewählt, plant Huerta nur diese. Kommt zu dieser Zeit nichts in die Erde, plant Huerta für den nächsten Monat, in dem etwas geht."
+          "text": "Wähl, wofür geplant wird: jetzt oder einen der nächsten zwölf Monate. Wähl, was du gern isst, und Huerta gibt diesen Pflanzen zuerst einen Platz. Deine Auswahl bleibt für den nächsten Plan gespeichert, bis du daneben auf „Zurücksetzen“ tippst. Oder wähl eine Art Garten (einen gemischten Garten, nur Gemüse, Gemüse mit Blumen am Ende jedes Beets, Obst zuerst oder Kräuter und Blumen), und Huerta füllt die Beete mit dem, was dann an deinem Ort in die Erde kann. Jedes Beet bekommt eine Pflanzenfamilie. Zwiebeln und Knoblauch kommen nicht neben Erbsen und Bohnen, hohe Pflanzen kommen ans Nordende und jede Pflanze dorthin, wo sie genug Sonne hat. Keine Familie kommt zurück in ihr Beet vom letzten Jahr. Was schon gepflanzt ist, bleibt. Hast du Beete ausgewählt, plant Huerta nur diese. Kommt zu dieser Zeit nichts in die Erde, plant Huerta für den nächsten Monat, in dem etwas geht. Huerta plant auch, was nach jeder Ernte folgt, etwa ein Jahr voraus."
         },
         "undo": {
           "title": "Rückgängig",
@@ -228,7 +228,7 @@
         },
         "timeline": {
           "title": "Zeitleiste",
-          "text": "Schieb sie, um deinen Garten in den kommenden Wochen zu sehen: was wächst, was reif ist und was die Kälte umbringen wird. Blasse Pflanzen sind geplant, aber noch nicht in der Erde."
+          "text": "Schieb sie, um deinen Garten in den kommenden Wochen zu sehen: was wächst, was reif ist, was nach jeder Ernte folgt und was die Kälte umbringen wird. Blasse Pflanzen sind geplant, aber noch nicht in der Erde."
         },
         "sun": {
           "title": "Diese Stelle",
@@ -240,7 +240,11 @@
         },
         "facts": {
           "title": "So wächst sie hier",
-          "text": "Wie viele Pflanzen Platz haben, in welchem Abstand, wann sie reif sind und welche Familie nächstes Jahr folgen sollte."
+          "text": "Wie viele Pflanzen Platz haben, in welchem Abstand und wann sie reif sind."
+        },
+        "then": {
+          "title": "Danach",
+          "text": "Was an diesen Platz kommt, wenn die Ernte vorbei ist, und ungefähr wann. Huerta plant etwa ein Jahr voraus, jede Kultur aus einer anderen Familie als die vor ihr. Die Daten verschieben sich mit, wenn eine Kultur später in die Erde kommt oder schneller wächst. Tippe auf eine, um eine andere zu wählen oder den Platz leer zu lassen. Huerta plant ab deiner Wahl weiter. Wo nichts folgt, steht bei den Angaben zur Kultur, welche Familie nächstes Jahr dran ist."
         },
         "ifNow": {
           "title": "Wenn es heute in die Erde kommt",
@@ -271,7 +275,7 @@
         },
         "finish": {
           "title": "Wenn eine Kultur fertig ist",
-          "text": "Hast du das Letzte geerntet oder ist etwas eingegangen, sag es in seinem Beet: geerntet oder verloren und warum. Es kommt in „Diese Saison“. Nächstes Jahr hält Huerta jede Familie aus den Beeten fern, in denen sie gerade stand."
+          "text": "Hast du das Letzte geerntet oder ist etwas eingegangen, sag es in seinem Beet: geerntet oder verloren und warum. Es kommt in „Diese Saison“. Die Kultur, die danach geplant ist, übernimmt den Platz. Nächstes Jahr hält Huerta jede Familie aus den Beeten fern, in denen sie gerade stand."
         }
       }
     },

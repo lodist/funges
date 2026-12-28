@@ -76,9 +76,9 @@ const KEY_DATASETS = [
 
 // My garden as a picture of the planner on a computer, numbered part by part,
 // in the order the explanations are listed. One screenshot per language
-// (public/huerta/guide/planner-<lang>.webp), all cut to the same 1001 × 976
+// (public/huerta/guide/planner-<lang>.webp), all cut to the same 1001 × 1120
 // frame; the words differ in length, so each has its own spots.
-const SHOT = { width: 1001, height: 976 };
+const SHOT = { width: 1001, height: 1120 };
 const GARDEN_PARTS = [
   'size',
   'auto',
@@ -97,6 +97,7 @@ const GARDEN_PARTS = [
   'ifNow',
   'sown',
   'swap',
+  'then',
   'neighbours',
 ] as const;
 type Spots = [number, number][];
@@ -115,11 +116,12 @@ const SPOTS: Record<string, Spots> = {
     [64, 847],
     [806, 345],
     [848, 521],
-    [983, 600],
-    [982, 671],
-    [670, 795],
-    [952, 795],
-    [764, 859],
+    [983, 586],
+    [982, 643],
+    [670, 767],
+    [952, 767],
+    [755, 831],
+    [764, 975],
   ],
   de: [
     [30, 26],
@@ -135,11 +137,12 @@ const SPOTS: Record<string, Spots> = {
     [67, 847],
     [817, 345],
     [868, 521],
-    [983, 610],
-    [982, 691],
-    [670, 815],
-    [976, 815],
-    [754, 879],
+    [983, 596],
+    [982, 663],
+    [670, 787],
+    [976, 787],
+    [736, 851],
+    [754, 995],
   ],
   es: [
     [30, 26],
@@ -155,11 +158,12 @@ const SPOTS: Record<string, Spots> = {
     [74, 847],
     [838, 345],
     [871, 521],
-    [983, 610],
-    [982, 691],
-    [670, 815],
-    [965, 815],
-    [737, 879],
+    [983, 586],
+    [982, 643],
+    [670, 767],
+    [965, 767],
+    [740, 831],
+    [737, 975],
   ],
   fr: [
     [30, 26],
@@ -175,11 +179,12 @@ const SPOTS: Record<string, Spots> = {
     [111, 847],
     [842, 345],
     [860, 521],
-    [983, 610],
-    [982, 691],
-    [670, 815],
-    [842, 867],
-    [732, 931],
+    [983, 596],
+    [982, 663],
+    [670, 787],
+    [842, 839],
+    [736, 903],
+    [732, 1047],
   ],
   it: [
     [30, 26],
@@ -195,11 +200,12 @@ const SPOTS: Record<string, Spots> = {
     [58, 847],
     [822, 345],
     [882, 521],
-    [983, 610],
-    [982, 691],
-    [670, 815],
-    [966, 815],
-    [720, 879],
+    [983, 586],
+    [982, 643],
+    [670, 767],
+    [966, 767],
+    [718, 831],
+    [720, 975],
   ],
   pt: [
     [30, 26],
@@ -215,11 +221,12 @@ const SPOTS: Record<string, Spots> = {
     [75, 895],
     [861, 393],
     [871, 569],
-    [983, 658],
-    [982, 739],
-    [670, 863],
-    [960, 863],
-    [741, 927],
+    [983, 634],
+    [982, 691],
+    [670, 815],
+    [960, 815],
+    [728, 879],
+    [741, 1023],
   ],
 };
 const NUMBER =
