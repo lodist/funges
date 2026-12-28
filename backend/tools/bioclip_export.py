@@ -83,7 +83,7 @@ ANZ_ONLY = {
 ALSO_CATALOG = {
     "Auricularia polytricha", "Carpobrotus acinaciformis", "Carpobrotus chilensis",
     "Carpobrotus edulis", "Hericium novae-zealandiae", "Hydnum mcnabbianum",
-    "Hydnum wellingtonii",
+    "Hydnum wellingtonii", "Pleurotus populinus", "Pleurotus pulmonarius",
 }
 
 OPSET = 17

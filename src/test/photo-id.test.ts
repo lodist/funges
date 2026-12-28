@@ -121,6 +121,8 @@ describe('genus-level catalog entries', () => {
       ['Hericium novae-zealandiae', 'coral_tooth'],
       ['Auricularia polytricha', 'wood_ear'],
       ['Tetragonia tetragonoides', 'warrigal_greens'],
+      ['Pleurotus populinus', 'oyster-mushroom'],
+      ['Pleurotus pulmonarius', 'oyster-mushroom'],
     ]) {
       expect(resolvePrediction(p(name)).catalogSpecies.map(s => s.id)).toEqual([
         id,
@@ -312,6 +314,25 @@ describe('hemlock beside fennel and watercress', () => {
       );
       expect(got.map(c => c.noteKey)).toEqual([
         'toxicity.critical.hemlockPair',
+      ]);
+    }
+  });
+});
+
+describe('angel wings beside an oyster mushroom', () => {
+  // Every name that opens the oyster page needs it, not only the page's own:
+  // angel wings are most often taken for the pale Pleurotus pulmonarius.
+  it('escalates under each oyster name', () => {
+    for (const oyster of [
+      'Pleurotus ostreatus',
+      'Pleurotus populinus',
+      'Pleurotus pulmonarius',
+    ]) {
+      const got = findCriticalConfusions(
+        resolvePredictions([p(oyster), p('Pleurocybella porrigens')])
+      );
+      expect(got.map(c => c.noteKey)).toEqual([
+        'toxicity.critical.angelWingPair',
       ]);
     }
   });
