@@ -20,7 +20,7 @@ export interface AtlasPlaceSummary {
   kind: 'continent' | 'country' | 'state';
   name: string;
   iso: string | null;
-  continent: 'EU' | 'US' | 'ANZ';
+  continent: 'EU' | 'US' | 'ANZ' | 'RU';
   species: string[];
 }
 
@@ -29,6 +29,7 @@ const CONTINENT_KEYS = {
   EU: 'europe',
   US: 'unitedStates',
   ANZ: 'regions.ANZ',
+  RU: 'regions.RU',
 } as const;
 
 export interface AtlasIndex {
@@ -112,7 +113,8 @@ export function seasonSentences(
         last: span(windows[windows.length - 1]),
       })
     );
-  return lines;
+  // A short month brings its own full stop ("июль–сент."): not a second one.
+  return lines.map(line => line.replace(/\.\.$/, '.'));
 }
 
 /** How many local finds a curve rests on, in words. */

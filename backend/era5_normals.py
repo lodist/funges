@@ -11,7 +11,8 @@ import pandas as pd
 import r2
 
 GENERATED = Path(__file__).resolve().parent / "generated"
-CONTINENT = {"NE": "EU", "SE": "EU", "USE": "US", "USW": "US", "ANZ": "ANZ"}
+# Russia, Kaliningrad to the antimeridian, has normals and grids of its own, as ANZ has.
+CONTINENT = {"NE": "EU", "SE": "EU", "USE": "US", "USW": "US", "ANZ": "ANZ", "RU": "RU"}
 STEP = 0.25
 
 

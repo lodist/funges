@@ -34,6 +34,9 @@ def test_sampling_boxes_are_the_bounds_of_each_regions_coordinates(monkeypatch):
         "EU_STATIC_INFO": ([44.4, 37.4, 38.0, 59.9], [8.9, -6.0, 23.7, 10.8]),
         "US_STATIC_INFO": ([39.7, 42.4, 25.8], [-105.0, -71.1, -80.2]),
         "ANZ_STATIC_INFO": ([-33.9, -43.5], [151.2, 172.6]),  # Sydney, Christchurch
+        # Moscow and Murmansk; a Karelian place on the Finnish border, which the ~3 km
+        # outline gives North Europe
+        "RU_STATIC_INFO": ([55.75, 68.97, 62.18], [37.6, 33.07, 30.64]),
     }
     monkeypatch.setattr(bsc, "load_static_coords", lambda env: (
         np.array(coords[env][0]), np.array(coords[env][1]), np.array(["z"] * len(coords[env][0]))))
@@ -45,6 +48,8 @@ def test_sampling_boxes_are_the_bounds_of_each_regions_coordinates(monkeypatch):
     assert boxes["EU"] == {"lat": (37.4, 59.9), "lon": (-6.0, 23.7)}
     assert boxes["US"] == {"lat": (25.8, 42.4), "lon": (-105.0, -71.1)}
     assert boxes["ANZ"] == {"lat": (-43.5, -33.9), "lon": (151.2, 172.6)}
+    assert boxes["RU"] == {"lat": (55.75, 68.97), "lon": (33.07, 37.6)}
+    assert boxes["NE"] == {"lat": (59.9, 59.9), "lon": (10.8, 10.8)}  # not the border place's
 
 
 def test_build_zone_curves_sums_cells_and_gates_on_min_total():

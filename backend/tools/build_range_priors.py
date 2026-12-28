@@ -50,6 +50,13 @@ MACROS = {
     "US": {"lat": (24.0, 49.5), "lon": (-125.5, -67.0), "env": "US_RANGE_PRIORS", "regions": ("USE", "USW")},
     "ANZ": {"lat": (-48.0, -10.0), "lon": (114.0, 179.0), "env": "ANZ_RANGE_PRIORS", "regions": ("ANZ",),
             "split_lon": 160.0},  # the Tasman Sea: Australia west of it, New Zealand east
+    # Russia, Kaliningrad to the antimeridian; the box takes in the neighbours' finds along its borders too.
+    # Its east is recorded so thinly that 150 km rarely holds enough looking to rule anything out
+    # (hazel, elder and sloes read as possible at Khabarovsk and Yakutsk), so a third test over
+    # 700 km says no where a species is missing from all of that ground. On 2026's held-out
+    # sightings in Russia it excludes none that the two scales kept.
+    "RU": {"lat": (41.0, 82.0), "lon": (19.0, 180.0), "env": "RU_RANGE_PRIORS", "regions": ("RU",),
+           "scales_km": (50.0, 150.0, 700.0)},
 }
 
 SIGMA_KM = 50.0  # smoothing radius: wide enough that one empty cell is not evidence
@@ -352,19 +359,19 @@ def own_share_possibility(raw, target, background, split_column):
 
 
 def range_prior(targets, backgrounds, own_local=None):
-    """Prior in [0, 1] from (local, regional) smoothed counts, following SCALES_KM.
+    """Prior in [0, 1] from smoothed counts at each scale, local first (SCALES_KM or a macro's own).
 
-    The regional test rules out ground with no records anywhere near it. It may not
-    overrule records nearby, or it would average a mountain population away with
+    The wider tests rule out ground with no records anywhere near it. They may not
+    overrule records nearby, or they would average a mountain population away with
     the lowlands around it; the blend keeps that hand-over free of edges. `own_local`
     (own_share_possibility) can lift the local test, so it too only counts near records.
     """
-    local, regional = (possibility(t, b) for t, b in zip(targets, backgrounds))
-    if local is None or regional is None:
+    local, *wider = (possibility(t, b) for t, b in zip(targets, backgrounds))
+    if local is None or any(w is None for w in wider):
         return None
     lifted = local if own_local is None else np.maximum(local, own_local)
     nearby = np.clip(targets[0], 0, 1)
-    return nearby * lifted + (1 - nearby) * np.minimum(local, regional)
+    return nearby * lifted + (1 - nearby) * np.minimum(local, np.minimum.reduce(wider))
 
 
 def kingdom_key(taxon_key):
@@ -375,12 +382,13 @@ def build_macro(macro, taxon_map, years, workers=4):
     """({species: prior grid}, {species: local_evidence grid}) for one macro region; species
     without evidence are left out."""
     lats = lat_centers(macro)
+    scales = macro.get("scales_km", SCALES_KM)
     raw_backgrounds, backgrounds, casual_backgrounds, priors, local = {}, {}, {}, {}, {}
     for species, keys in taxon_map.items():
         kingdom = kingdom_key(keys[0])
         if kingdom not in backgrounds:
             raw_bg = raw_backgrounds[kingdom] = count_grid(macro, kingdom, years, workers)
-            backgrounds[kingdom] = [smooth_counts(raw_bg, lats, s) for s in SCALES_KM]
+            backgrounds[kingdom] = [smooth_counts(raw_bg, lats, s) for s in scales]
             casual_backgrounds[kingdom] = smooth_counts(
                 count_grid(macro, kingdom, years, workers, CASUAL_DATASETS), lats)
         raw = sum(count_grid(macro, k, years, workers) for k in keys)
@@ -389,7 +397,7 @@ def build_macro(macro, taxon_map, years, workers=4):
         if not raw.sum():
             print(f"  [warn] {species}: no GBIF records -- check rangePrior.taxonKeys; no prior")
             continue
-        targets = [smooth_counts(raw, lats, s) for s in SCALES_KM]
+        targets = [smooth_counts(raw, lats, s) for s in scales]
         own_local = None
         if "split_lon" in macro:
             column = round((macro["split_lon"] - macro["lon"][0]) / STEP)
@@ -409,12 +417,17 @@ def build_macro(macro, taxon_map, years, workers=4):
     return priors, local
 
 
+def method_of(macro):
+    """METHOD, plus any wider scale the macro adds: changing that scale rebuilds its file."""
+    return METHOD + "".join(f"+{km:g}km" for km in macro.get("scales_km", SCALES_KM)[len(SCALES_KM):])
+
+
 def to_npz(macro, priors, taxa, local):
     buf = io.BytesIO()
     species = sorted(priors)
     np.savez_compressed(
         buf, lat0=macro["lat"][0], lon0=macro["lon"][0], step=STEP,
-        species=np.array(species), taxa=json.dumps(taxa, sort_keys=True), method=METHOD,
+        species=np.array(species), taxa=json.dumps(taxa, sort_keys=True), method=method_of(macro),
         priors=np.stack([np.rint(priors[s] * 255).astype(np.uint8) for s in species]),
         local=np.stack([local[s] for s in species]),
     )
@@ -454,10 +467,10 @@ def macro_taxa(macro):
     return {sp: keys for sp, keys in get_range_taxon_map().items() if sp in available}
 
 
-def built_from_other_inputs(raw, taxa):
-    """True when a published file was built by another METHOD or from other species or keys."""
+def built_from_other_inputs(raw, taxa, macro=None):
+    """True when a published file was built by another method or from other species or keys."""
     with np.load(io.BytesIO(raw)) as z:
-        if "taxa" not in z or "method" not in z or str(z["method"]) != METHOD:
+        if "taxa" not in z or "method" not in z or str(z["method"]) != method_of(macro or {}):
             return True
         return json.loads(str(z["taxa"])) != json.loads(json.dumps(taxa))
 
@@ -475,7 +488,7 @@ def needs_rebuild():
         lm = curves.r2_last_modified(url)
         if lm is None or curves._quarter_index(lm.date()) < today_q:
             return True
-        if built_from_other_inputs(curves.r2_fetch(url), macro_taxa(macro)):
+        if built_from_other_inputs(curves.r2_fetch(url), macro_taxa(macro), macro):
             print(f"[gate] {url} was built by another method or from other taxon keys -> building")
             return True
     print("[gate] range priors present, current and built this quarter -> skipping (use --force to rebuild)")

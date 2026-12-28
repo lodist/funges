@@ -146,7 +146,7 @@ export default function SupportPage() {
                 )}
               >
                 <ReasonPicture picture={REASON_PICTURES[index]} />
-                <p className='p-4 leading-snug font-medium text-foreground'>
+                <p className='p-4 leading-snug font-medium break-words hyphens-auto text-foreground'>
                   {reason}
                 </p>
               </li>

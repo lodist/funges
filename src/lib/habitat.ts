@@ -17,7 +17,7 @@ export type MapView = 'forecast' | 'habitat';
 const FILES =
   import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/habitat/v4';
 
-export type HabitatArea = 'EU' | 'US' | 'ANZ';
+export type HabitatArea = 'EU' | 'US' | 'ANZ' | 'RU';
 
 /** Each area's forecast regions, folder on the tile host, bounds and data to credit.
  *  A species' heights are on one scale within an area, not across areas. */
@@ -48,6 +48,13 @@ export const HABITAT_AREAS: Record<
     folder: 'ANZ',
     bounds: [113.8, -47.9, 179, -11.8],
     attribution: '© ESA WorldCover project 2021, ABARES, Landcare Research',
+  },
+  RU: {
+    regions: ['RU'],
+    folder: 'RU',
+    bounds: [19, 41, 180, 82],
+    attribution:
+      '© ESA WorldCover project 2021, IIASA Russian Forest 2009, Copernicus Global Land Service 2019',
   },
 };
 

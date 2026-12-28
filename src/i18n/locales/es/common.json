@@ -68,7 +68,7 @@
       "heading": "¿Listo para explorar?",
       "cta": "Abrir el mapa"
     },
-    "coverage": "Las previsiones cubren actualmente el norte y el sur de Europa y el este y el oeste de Estados Unidos",
+    "coverage": "Las previsiones cubren actualmente el norte y el sur de Europa, Rusia, el este y el oeste de Estados Unidos, la Australia templada y Nueva Zelanda",
     "spectacles": {
       "heading": "Espectáculos naturales",
       "body": "De los cerezos en flor y los bosques de jacintos a las hojas de otoño: sigue las estaciones y explora las previsiones para estos momentos fugaces de la naturaleza",
@@ -80,7 +80,8 @@
       "line_other": "Hoy merece la pena salir: {{species}}, en {{areas}} zonas de {{area}}",
       "europe": "Europa",
       "northAmerica": "Norteamérica",
-      "australiaNewZealand": "Australia y Nueva Zelanda"
+      "australiaNewZealand": "Australia y Nueva Zelanda",
+      "russia": "Rusia"
     },
     "journey": {
       "heading": "Encuéntralo, conócelo, cocínalo"
@@ -116,7 +117,8 @@
       "SE": "Europa del Sur",
       "USE": "Este de EE. UU.",
       "USW": "Oeste de EE. UU.",
-      "ANZ": "Australia y Nueva Zelanda"
+      "ANZ": "Australia y Nueva Zelanda",
+      "RU": "Rusia"
     },
     "bestWindowByCategory": {
       "mushroom": "Mejor cuando la humedad todavía sigue en el suelo.",
@@ -189,7 +191,8 @@
       "SE": "Centro y sur de Europa",
       "USW": "EE.UU. Oeste",
       "USE": "EE.UU. Este",
-      "ANZ": "Australia y Nueva Zelanda"
+      "ANZ": "Australia y Nueva Zelanda",
+      "RU": "Rusia"
     },
     "species": "Especie",
     "zones": {
@@ -224,6 +227,23 @@
       "north_queensland": "Norte de Queensland",
       "south_island": "Isla Sur",
       "north_island": "Isla Norte",
+      "kaliningrad": "Kaliningrado",
+      "north_caucasus": "Cáucaso Norte",
+      "south_russia": "Sur de Rusia",
+      "lower_volga": "Bajo Volga",
+      "black_earth": "Tierras Negras",
+      "central_russia": "Rusia central",
+      "northwest_russia": "Noroeste de Rusia",
+      "russian_north": "Norte de Rusia",
+      "middle_volga": "Volga Medio",
+      "urals": "Urales",
+      "altai": "Altái",
+      "west_siberia": "Siberia occidental",
+      "east_siberia": "Siberia oriental",
+      "yakutia": "Yakutia",
+      "far_east": "Lejano Oriente",
+      "sakhalin": "Sajalín",
+      "kamchatka": "Kamchatka",
       "mid_south": "Sur central"
     },
     "narrative": {

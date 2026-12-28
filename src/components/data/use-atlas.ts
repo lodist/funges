@@ -8,11 +8,12 @@ import {
   fetchAtlasPlace,
 } from '@/lib/season-atlas-files';
 
-/** The atlas place that is each continent's whole map. */
+/** The atlas place that is each continent's (and Russia's) whole map. */
 export const CONTINENT_PLACE = {
   EU: 'europe',
   US: 'united-states',
   ANZ: 'australia-and-new-zealand',
+  RU: 'russia',
 } as const satisfies Record<AtlasPlaceSummary['continent'], string>;
 
 export const useAtlasIndex = () =>

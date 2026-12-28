@@ -125,6 +125,42 @@
           "etag": "a047be42e7a24b032aaba87b5832bca6"
         }
       ]
+    },
+    {
+      "id": "ru",
+      "continent": "ru",
+      "name": "Russia",
+      "description": "Detailed offline basemap and foraging forecasts for Russia.",
+      "bounds": [
+        19,
+        41,
+        180,
+        82
+      ],
+      "minZoom": 3,
+      "maxZoom": 8,
+      "version": "2026-12-28",
+      "updatedAt": "2026-12-28T11:28:08.882652Z",
+      "published": true,
+      "resources": [
+        {
+          "id": "basemap",
+          "kind": "basemap",
+          "version": "33c4b6e5c16abf68dd7e9446ef266d068c702645fb3eb0f4af8ab4cc4884d85b",
+          "sourceUrl": "https://data.fung.es/basemap/world_z11_20260619.pmtiles",
+          "downloadUrl": "https://data.fung.es/basemap/russia_z8_20261228.pmtiles",
+          "sizeBytes": 104428456,
+          "sha256": "33c4b6e5c16abf68dd7e9446ef266d068c702645fb3eb0f4af8ab4cc4884d85b"
+        },
+        {
+          "id": "ru-forecast",
+          "kind": "forecast",
+          "version": "b08dd8fceded2da52824c170844699ce",
+          "sourceUrl": "https://data.fung.es/RU/all/ru_forecast.pmtiles",
+          "sizeBytes": 5351440,
+          "etag": "b08dd8fceded2da52824c170844699ce"
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Data page's regions as real shapes: src/data/zone-shapes.json.
 
-Each region is a list of countries (Europe, New Zealand) or states (US, Australia), merged
+Each region is a list of countries (Europe, New Zealand) or states (US, Australia, Russia), merged
 into one outline from Natural Earth. generate_data.py puts every weather cell in the shape
 that holds it, and the page ships the same file, so what the map outlines is what the figures
 average.
@@ -32,10 +32,11 @@ OUT = ROOT / "src" / "data" / "zone-shapes.json"
 BIN_DEG = 0.25  # generate_data.py's weather cells
 FULL_SHARE = 0.8  # below this much of its land covered, a country is cut to its cells
 SIMPLIFY = 0.02  # degrees; the map draws about 0.05 a pixel
+SIMPLIFY_BY_REGION = {"RU": 0.06}  # drawn three times as small: 160 degrees across
 MIN_COVERED = 3  # square degrees of cells together that make a part of a cut region
 MIN_ISLAND = 0.02  # square degrees; a smaller islet is a speck on the map, not an outline
 
-# Europe and New Zealand by ISO country code, the US and Australia by ISO state code. Each country
+# Europe and New Zealand by ISO country code, the US, Australia and Russia by ISO state code. Each country
 # and state goes with the weather file that covers it: Germany and Poland are in the southern
 # European file, Tennessee in the western US one. Listed under the other, a region would average
 # the few cells that spill over the border.
@@ -83,6 +84,28 @@ ZONES: dict[str, dict[str, tuple[str, list[str]]]] = {
         "north_island": ("North Island", ["NZ"]),
         "south_island": ("South Island", ["NZ"]),
     },
+    # Where hardly anyone lives has no region: the Nenets and Yamal tundra, Taymyr, Magadan, Chukotka.
+    "RU": {
+        "kaliningrad": ("Kaliningrad", ["RU-KGD"]),
+        "northwest_russia": ("Northwest Russia", ["RU-SPE", "RU-LEN", "RU-NGR", "RU-PSK", "RU-VLG"]),
+        "russian_north": ("Russian North", ["RU-MUR", "RU-KR", "RU-ARK", "RU-KO"]),
+        "central_russia": ("Central Russia", ["RU-MOW", "RU-MOS", "RU-BRY", "RU-VLA", "RU-IVA", "RU-KLU", "RU-KOS",
+                                              "RU-ORL", "RU-RYA", "RU-SMO", "RU-TVE", "RU-TUL", "RU-YAR"]),
+        "black_earth": ("Black Earth", ["RU-BEL", "RU-KRS", "RU-LIP", "RU-TAM", "RU-VOR"]),
+        "south_russia": ("South Russia", ["RU-KDA", "RU-AD", "RU-ROS"]),
+        "north_caucasus": ("North Caucasus", ["RU-STA", "RU-KC", "RU-KB", "RU-SE", "RU-IN", "RU-CE", "RU-DA"]),
+        "lower_volga": ("Lower Volga", ["RU-SAR", "RU-VGG", "RU-AST", "RU-KL"]),
+        "middle_volga": ("Middle Volga", ["RU-NIZ", "RU-KIR", "RU-ME", "RU-CU", "RU-MO", "RU-TA", "RU-ULY", "RU-PNZ",
+                                          "RU-SAM"]),
+        "urals": ("Urals", ["RU-PER", "RU-UD", "RU-SVE", "RU-CHE", "RU-KGN", "RU-BA", "RU-ORE"]),
+        "west_siberia": ("West Siberia", ["RU-TYU", "RU-KHM", "RU-OMS", "RU-TOM", "RU-NVS", "RU-KEM"]),
+        "altai": ("Altai", ["RU-ALT", "RU-AL"]),
+        "east_siberia": ("East Siberia", ["RU-KYA", "RU-KK", "RU-TY", "RU-IRK", "RU-BU", "RU-ZAB"]),
+        "yakutia": ("Yakutia", ["RU-SA"]),
+        "far_east": ("Far East", ["RU-AMU", "RU-YEV", "RU-KHA", "RU-PRI"]),
+        "sakhalin": ("Sakhalin", ["RU-SAK"]),
+        "kamchatka": ("Kamchatka", ["RU-KAM"]),
+    },
 }
 # The halves of a state or country two regions share: (lon min, lat min, lon max, lat max).
 CUTS = {
@@ -96,15 +119,15 @@ CUTS = {
 LABELS_AT = {"british_isles": (-3.3, 55.3), "north_sea_coast": (5.4, 51.3), "italy": (12.7, 42.6)}
 # What the shapes leave out although the file has cells: the far-off islands.
 FRAMES = {"NE": (-25, 45, 33, 72), "SE": (-10, 33.5, 46, 55.5), "USE": (-107, 24, -66, 50),
-          "USW": (-125, 24, -81, 50), "ANZ": (112, -48, 179, -10)}
+          "USW": (-125, 24, -81, 50), "ANZ": (112, -48, 179, -10), "RU": (19, 41, 180, 82)}
 
 
 def load_members(cache):
-    """{ISO code: outline} for every country, US state and Australian state."""
+    """{ISO code: outline} for every country, US and Australian state and Russian region."""
     members = {f["properties"]["ISO_A2_EH"]: shape(f["geometry"])
                for f in natural_earth("ne_50m_admin_0_countries", cache)}
     for f in natural_earth("ne_50m_admin_1_states_provinces", cache):
-        if f["properties"]["adm0_a3"] in ("USA", "AUS"):
+        if f["properties"]["adm0_a3"] in ("USA", "AUS", "RUS"):
             members[f["properties"]["iso_3166_2"]] = shape(f["geometry"])
     # Kosovo has no ISO code of its own there.
     for f in natural_earth("ne_50m_admin_0_countries", cache):
@@ -122,7 +145,7 @@ def coverage(parquet):
     return cells
 
 
-def zone_shape(geoms, cut, frame, cells):
+def zone_shape(geoms, cut, frame, cells, simplify=SIMPLIFY):
     """The members merged, cut to the zone's part and to the land the cells cover."""
     land = unary_union([g.buffer(0.01) for g in geoms]).buffer(-0.01).intersection(box(*frame))
     if cut:
@@ -143,7 +166,7 @@ def zone_shape(geoms, cut, frame, cells):
     parts = [p for p in getattr(land, "geoms", [land]) if p.geom_type == "Polygon"]
     largest = max(p.area for p in parts)
     parts = [shapely.Polygon(p.exterior) for p in parts if p.area >= min(MIN_ISLAND, largest)]
-    return unary_union(parts).simplify(SIMPLIFY, preserve_topology=True), share
+    return unary_union(parts).simplify(simplify, preserve_topology=True), share
 
 
 def label_point(geom):
@@ -169,7 +192,8 @@ def main():
         cells = coverage(args.parquets / f"{region}.parquet")
         out[region] = {}
         for zone, (label, codes) in ZONES[region].items():
-            geom, share = zone_shape([members[c] for c in codes], CUTS.get(zone), FRAMES[region], cells)
+            geom, share = zone_shape([members[c] for c in codes], CUTS.get(zone), FRAMES[region], cells,
+                                     SIMPLIFY_BY_REGION.get(region, SIMPLIFY))
             geometry = mapping(geom)
             out[region][zone] = {"label": label, "at": LABELS_AT.get(zone) or label_point(geom), "geometry": {
                 "type": geometry["type"], "coordinates": rounded(geometry["coordinates"])}}

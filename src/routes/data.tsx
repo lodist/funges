@@ -6,7 +6,7 @@ import * as z from 'zod/mini';
 export const Route = createFileRoute('/data')({
   component: DataPage,
   validateSearch: z.object({
-    region: z.optional(z.enum(['NE', 'SE', 'USE', 'USW', 'ANZ'])),
+    region: z.optional(z.enum(['NE', 'SE', 'USE', 'USW', 'ANZ', 'RU'])),
   }),
   beforeLoad: ({ location }) => {
     // The test stood here before it had a page: old links still find it.

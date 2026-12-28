@@ -15,6 +15,10 @@
     "anz": {
       "name": "Australia i Nowa Zelandia",
       "description": "Szczegółowa mapa bazowa do użytku offline i prognozy dla zbieraczy w Australii i Nowej Zelandii."
+    },
+    "ru": {
+      "name": "Rosja",
+      "description": "Szczegółowa mapa bazowa do użytku offline i prognozy dla zbieraczy w Rosji."
     }
   },
   "storage": {

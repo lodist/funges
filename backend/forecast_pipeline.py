@@ -60,7 +60,7 @@ import process_priority
 import r2
 from range_prior import attach_climate, host_prior, load_host_cover, load_range_priors, range_prior_for_species
 from seasonality import normalize_curve, season_gate_for_species, season_multiplier_for_species, split_curve
-from species_registry import get_composites, get_region_boundaries, get_species_params
+from species_registry import get_composites, get_region_boundaries, get_species_params, settings_region
 
 BASE_URL = "https://api.weatherapi.com/v1/forecast.json"
 FORECAST_DAYS = 7
@@ -1534,6 +1534,16 @@ def cold_floor(temp_week, line):
     return np.nan_to_num(np.clip((temp_week - zero) / (full - zero), 0.0, 1.0), nan=1.0)
 
 
+def week_temperature(df):
+    """The last 7 days' mean temperature, the cold floor's week (the finds' temp_1_7), from the days
+    it has, else the day itself. A NaN week lifts the floor (cold_floor), and a new region has no
+    history on its first nights: Siberia's first December run scored as if mild."""
+    week = _lag_matrix(df, 'Temperature (C)', 7)
+    days = np.isfinite(week).sum(axis=1)
+    today = pd.to_numeric(df['Temperature (C)'], errors='coerce').to_numpy(float)
+    return np.where(days > 0, np.nansum(week, axis=1) / np.maximum(days, 1), today)
+
+
 def cold_factor(df, temp_week, params):
     """The cold floor of each row: the week's air at the place's forest (forest_air_week: forest_air.py) on the
     species' line in true air temperatures, cold_floor_air. Where either is missing, the stored temperature's week
@@ -1563,7 +1573,7 @@ def calculate_mushroom_score(df, species_params, zone_curves):
             delay=int(params.get('rain_delay_days', 0)), inputs=moisture)
     del moisture
 
-    temp_week = _lag_matrix(df, 'Temperature (C)', 7).mean(axis=1)   # cold_floor's, as the finds' temp_1_7
+    temp_week = week_temperature(df)
     temp_days = min(12, len([c for c in df.columns if c.startswith('Temperature (C)_') and c.endswith('days_ago')]))
     hum_days = min(21, len([c for c in df.columns if c.startswith('Humidity (%)_') and c.endswith('days_ago')]))
     temp_lags = _filled_lags(df, 'Temperature (C)', temp_days) if temp_days > 0 else None
@@ -1837,8 +1847,9 @@ def _load_species_and_curves(config):
             print(f"[warn] could not load host cover from {_cover_path}: {_e}; scoring without it")
 
     attach_local_season(species_params, config.region)   # first: the fits' scale follows it
-    attach_fruiting_models(species_params, config.region)
-    attach_fruiting_gbm(species_params, config.region, datetime.now())
+    # Fitted on a region's finds: Russia's species take North Europe's (settings_region).
+    attach_fruiting_models(species_params, settings_region(config.region))
+    attach_fruiting_gbm(species_params, settings_region(config.region), datetime.now())
     attach_habitat(species_params, config.region)
     attach_phenology(species_params, config.region)
     summer_rain.attach(species_params, config.region)

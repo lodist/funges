@@ -112,10 +112,39 @@ def test_a_region_with_no_available_species_is_rejected(monkeypatch):
         (7.3, 47.8, "NE"),
         (151.2, -33.9, "ANZ"),  # Sydney; the map store has no ANZ yet
         (174.8, -41.3, "ANZ"),  # Wellington
+        (37.6, 55.75, "RU"),  # Moscow
+        (30.3, 59.94, "RU"),  # St Petersburg
+        (20.5, 54.71, "RU"),  # Kaliningrad
+        (49.12, 55.79, "RU"),  # Kazan
+        (82.92, 55.03, "RU"),  # Novosibirsk
+        (129.73, 62.03, "RU"),  # Yakutsk
+        (131.89, 43.12, "RU"),  # Vladivostok
+        (177.5, 64.73, "RU"),  # Anadyr
+        (24.94, 60.17, "NE"),  # Helsinki, over the border
+        (36.23, 49.99, "NE"),  # Kharkiv, Ukraine
+        (33.52, 44.6, "SE"),  # Sevastopol: Crimea stays out
     ],
 )
 def test_infer_region_follows_the_generated_boundaries(longitude, latitude, expected):
     assert species_registry.infer_region(longitude, latitude) == expected
+
+
+def test_russia_scores_on_north_europes_settings_with_its_own_species():
+    russia, north = species_registry.get_species_params("RU"), species_registry.get_species_params("NE")
+    assert russia["pine_bolete"] == north["pine_bolete"]
+    assert "liberty_cap" in north and "liberty_cap" not in russia
+    assert species_registry.get_composites("RU")["boletus"] == [
+        "mushroom", "pine_bolete", "summer_bolete", "bay_bolete"]  # no bronze bolete
+
+
+def test_russia_adds_its_own_settings_to_north_europes(monkeypatch):
+    scoring = {s: {r: {"optimal_pH": 5} for r in ("NE", "SE", "USE", "USW", "ANZ")}
+               for s in species_registry._registry()["species"]}
+    scoring["chestnut"]["RU"] = {"climate_gate": {"winter_tmean": [-9, -5]}}
+    monkeypatch.setattr(species_registry, "_scoring", lambda: scoring)
+    assert species_registry.get_species_params("RU")["chestnut"] == {
+        "optimal_pH": 5, "climate_gate": {"winter_tmean": [-9, -5]}}
+    assert species_registry.get_species_params("NE")["chestnut"] == {"optimal_pH": 5}
 
 
 def test_a_composite_is_drawn_over_its_members_habitat_but_not_scored_itself():

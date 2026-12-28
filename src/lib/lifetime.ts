@@ -372,7 +372,7 @@ export function decadeLabel([from, to]: readonly [number, number]) {
   return `${from}–${short ? String(to).slice(2) : to}`;
 }
 
-/** An ordinal number as each language writes it: 4th, 4., 4e, 4.º, 4°. */
+/** An ordinal number as each language writes it: 4th, 4., 4e, 4.º, 4°, 4-й. */
 export function ordinal(n: number, language: string) {
   switch (language.split('-')[0]) {
     case 'en': {
@@ -392,6 +392,8 @@ export function ordinal(n: number, language: string) {
       return `${n}.º`;
     case 'it':
       return `${n}°`;
+    case 'ru':
+      return `${n}-й`;
     default:
       return `${n}.`;
   }

@@ -222,4 +222,4 @@ NBM = Source(
     },
 )
 
-SOURCES = {"EU": (ICON_EU, ECMWF), "US": (NBM,), "ANZ": (ECMWF,)}
+SOURCES = {"EU": (ICON_EU, ECMWF), "US": (NBM,), "ANZ": (ECMWF,), "RU": (ICON_EU, ECMWF)}   # ICON-EU ends at 62.5° E

@@ -99,6 +99,10 @@ def test_each_continent_orders_one_box():
     # Australia/New Zealand orders its own: Europe's box stretched to Dunedin would be most of the world.
     anz = [(-16.2, 145.0), (-47.2, 168.0), (-31.9, 114.7), (-37.6, 178.5)]
     assert er.box(anz) == er.ANZ_BOX
+    # So does Russia, Kaliningrad to Chukotka; its west alone would still fit Europe's.
+    russia = [(54.7, 20.5), (55.75, 37.6), (43.1, 131.9), (64.7, 177.5), (77.7, 104.3)]
+    assert er.box(russia) == er.RU_BOX
+    assert er.continent([(55.75, 37.6), (59.9, 30.3)]) == "EU"
 
 
 class _Reply:
@@ -154,18 +158,18 @@ def test_the_box_is_ordered_once_a_night(monkeypatch):
     assert len(again) == 1
 
 
-def test_three_boxes_take_turns():
-    # Copernicus queues two orders per dataset and three boxes order: each night one sits out.
+def test_four_boxes_take_turns():
+    # Copernicus queues two orders per dataset and four boxes order: each night two sit out.
     nights = [date(2026, 11, 1) + timedelta(days=n) for n in range(30)]
     for night in nights:
-        assert sum(er.sits_out(name, night) for name in er.BOXES) == 1
-    # A night asks for days 6-10 back, so each day is still asked for at least three times.
+        assert sum(er.sits_out(name, night) for name in er.BOXES) == 2
+    # A night asks for days 6-10 back, so each day is still asked for at least twice.
     for name in er.BOXES:
         on = {night for night in nights if not er.sits_out(name, night)}
         day = nights[0] - timedelta(days=er.NEWEST_DAY)
         while day + timedelta(days=er.OLDEST_DAY) <= nights[-1]:
             asks = sum(day + timedelta(days=back) in on for back in range(er.NEWEST_DAY, er.OLDEST_DAY + 1))
-            assert asks >= 3, (name, day)
+            assert asks >= 2, (name, day)
             day += timedelta(days=1)
 
 

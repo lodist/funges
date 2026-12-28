@@ -132,6 +132,8 @@ app's own tile host. Beyond the sources above it is drawn from:
   WorldCover.
 - United States: **U.S. Forest Type Groups** (USDA Forest Service), credited on the
   app's Instructions page.
+- Russia: the **Map of Russian Forest 2009** (IIASA) and the **Copernicus Global Land
+  Service Land Cover 100 m**, credited under "Russia" below, and the **ERA5** normals.
 - Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New
   Zealand Land Cover Database v6.0** (LCDB, Manaaki Whenua – Landcare Research), both
   CC BY 4.0, to tell native forest from planted trees.
@@ -201,6 +203,20 @@ Attribution:
   <https://doi.org/10.24381/cds.f17050d7>
 - Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on
   single levels from 1940 to present. ECMWF. <https://doi.org/10.24381/1cf1ad76>
+
+## Russia
+
+The forecast in Russia reads the ERA5 normals above and:
+
+- **Map of Russian Forest 2009** (Schepaschenko et al., International Institute for Applied
+  Systems Analysis), CC BY 4.0: <https://doi.org/10.5281/zenodo.6056054>. Funges groups its
+  leading trees and reads its oak as stone birch where no oak grows
+  (`ru_counts` in `backend/tools/build_host_cover.py`).
+- **ESA WorldCover 10 m 2021 v200**, CC BY 4.0: <https://doi.org/10.5281/zenodo.7254221>.
+  © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021)
+  processed by the ESA WorldCover consortium.
+- **Copernicus Global Land Service: Land Cover 100 m, collection 3, epoch 2019**
+  (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>.
 
 ## Estimated trees in Turkey
 

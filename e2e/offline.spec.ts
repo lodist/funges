@@ -13,9 +13,10 @@ test('offline package catalog keeps package cards concise', async ({
   await expect(
     page.getByText('Australia and New Zealand', { exact: true })
   ).toBeVisible();
+  await expect(page.getByText('Russia', { exact: true })).toBeVisible();
   // Sizes follow whatever the published packages weigh, so assert all cards
   // render a formatted size instead of pinning today's numbers.
-  await expect(page.getByText(/^\d+(\.\d)? (MB|GB)$/)).toHaveCount(3);
+  await expect(page.getByText(/^\d+(\.\d)? (MB|GB)$/)).toHaveCount(4);
   await expect(
     page.getByText(/each package includes the basemap/i)
   ).toBeVisible();

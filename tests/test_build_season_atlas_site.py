@@ -91,3 +91,16 @@ def test_curves_hold_every_place_and_species_in_percent(tmp_path):
     curves = json.loads((tmp_path / "curves.json").read_text())
     assert curves == {"europe": {"mushroom": [900, 0, 0, 0, 0, 0, 0, 0, 0, 100, 50, 0, 0]},
                       "westland": {"mushroom": [400, 0, 0, 0, 0, 0, 0, 0, 0, 100, 50, 0, 0]}}
+
+
+def test_russias_whole_map_is_a_country_page_not_a_continent(tmp_path):
+    atlas, grids = _atlas(), _grid()
+    grids["RU"] = grids["EU"]
+    atlas["continents"]["RU"] = atlas["continents"]["EU"]
+    atlas["regions"].append({**atlas["regions"][0], "id": "russia", "name": "Russia", "iso": "RU", "continent": "RU"})
+    site.write_site(atlas, grids, tmp_path, {"mushroom": "porcini"})
+    places = json.loads((tmp_path / "index.json").read_text())["places"]
+    assert [p["id"] for p in places] == ["europe", "russia", "westland"]      # once, not also as a part of itself
+    russia = places[1]
+    assert (russia["kind"], russia["iso"], russia["continent"]) == ("country", "RU", "RU")
+    assert json.loads((tmp_path / "russia.json").read_text())["parts"] == [["russia", 1]]

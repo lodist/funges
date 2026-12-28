@@ -326,3 +326,15 @@ def test_decode_puts_rows_that_alternate_direction_back_west_to_east():
     assert (np.diff(lons.reshape(2, 4), axis=1) > 0).all()  # ecCodes lists every row west to east
     assert valid == pd.Timestamp("2026-10-14 20:00", tz="UTC")
 
+
+
+def test_russia_gets_hourly_weather_once_its_frost_table_ships(monkeypatch):
+    def asked():
+        raise ConnectionError("a model is asked")
+
+    monkeypatch.setattr(hw, "_session", asked)
+    monkeypatch.setattr(hw.r2, "is_shipped", lambda name: False)
+    assert hw.run("RU", [(55.75, 37.6)]) is None
+    monkeypatch.setattr(hw.r2, "is_shipped", lambda name: name == "frost_odds_RU.parquet")
+    with pytest.raises(ConnectionError):
+        hw.run("RU", [(55.75, 37.6)])

@@ -7,3 +7,8 @@ export const HOME_AMERICAS = TIME_ZONE.startsWith('America/');
 export const HOME_ANZ = /^(Australia\/|Pacific\/(Auckland|Chatham)$)/.test(
   TIME_ZONE
 );
+/** Russia's own time zones, Kaliningrad to Chukotka. */
+export const HOME_RUSSIA =
+  /^(Europe\/(Kaliningrad|Moscow|Kirov|Volgograd|Astrakhan|Saratov|Ulyanovsk|Samara)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(
+    TIME_ZONE
+  );

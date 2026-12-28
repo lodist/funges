@@ -28,6 +28,7 @@ from requests.adapters import HTTPAdapter
 from scipy.spatial import cKDTree
 from urllib3.util.retry import Retry
 
+import r2
 from era5_normals import CONTINENT
 from hourly_sources import SOURCES, WORKERS
 
@@ -335,6 +336,10 @@ def summary(frame, seconds):
     print(f"  from: {frame['source'].value_counts(normalize=True).round(3).to_dict()}")
 
 
+# Regions whose hours nothing reads yet: they start the night Huerta's frost table for them ships.
+WAITING = {"RU": "frost_odds_RU.parquet"}
+
+
 def _session():
     session = requests.Session()
     retry = Retry(total=3, backoff_factor=2, status_forcelist=(429, 500, 502, 503, 504),
@@ -346,7 +351,10 @@ def _session():
 def run(region, points, now=None):
     """Tonight's hourly forecast at the region's points, the hours since last night added to
     the past, both copied to R2. Each model is found and read on its own: one model's
-    outage costs that model, not the night."""
+    outage costs that model, not the night. None for a region that is WAITING."""
+    if region in WAITING and not r2.is_shipped(WAITING[region]):
+        print(f"Hourly weather: none for {region} until {WAITING[region]} ships")
+        return None
     started = time.time()
     deadline = started + DEADLINE_MINUTES * 60
     now = pd.Timestamp.now(tz="UTC") if now is None else now

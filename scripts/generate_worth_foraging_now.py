@@ -34,7 +34,7 @@ def resolve_species_columns(available_columns: set[str]) -> dict[str, str]:
 
 
 # Every region infer_region can return: a row from a missing one stops the script.
-REGIONS = ("NE", "SE", "USE", "USW", "ANZ")
+REGIONS = ("NE", "SE", "USE", "USW", "ANZ", "RU")
 
 
 def resolve_region_species() -> dict[str, set[str]]:

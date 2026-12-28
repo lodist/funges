@@ -36,7 +36,10 @@ OUT = ROOT / "public" / "season-atlas"
 # ramp, and no hue of its own.
 RAMP = ["#00280b", "#005e25", "#00ac4e", "#47c86e", "#93e4a4", "#ccf4d3", "#e8fbeb"]
 CONTINENTS = {"EU": ("europe", "Europe"), "US": ("united-states", "United States"),
-              "ANZ": ("australia-and-new-zealand", "Australia and New Zealand")}
+              "ANZ": ("australia-and-new-zealand", "Australia and New Zealand"),
+              "RU": ("russia", "Russia")}
+# A grid that is one country: its whole map is that country's page, not a continent's.
+COUNTRY_ISO = {"RU": "RU"}
 # URL slugs where the display name is not what people search ("Black Trumpet (Horn of Plenty)") or
 # once was ("Morchella"); a slug is a URL, so changing one later breaks links.
 SLUG_OVERRIDES = {"morel": "morel", "black_chant": "black-trumpet"}
@@ -133,11 +136,14 @@ def write_site(atlas, grids, out, slugs):
         land = [ring for r in mine for ring in r["rings"]]
         # Whose rings `land` holds, in order: [place id or null, how many], to open a place by its shape.
         parts = [[r["id"] if r["place"] else None, len(r["rings"])] for r in mine]
-        place = {"id": cid, "kind": "continent", "name": name, "iso": None, "continent": code}
+        iso = COUNTRY_ISO.get(code)
+        place = {"id": cid, "kind": "country" if iso else "continent", "name": name, "iso": iso, "continent": code}
         write_place(out, place, g, rows, cols, extent, land, species, parts=parts)
         curves[cid] = compact(species)
         index.append({**place, "species": list(species)})
-    regions = sorted((r for r in atlas["regions"] if r["place"] and r["continent"] in grids), key=lambda r: r["name"])
+    regions = sorted((r for r in atlas["regions"]
+                      if r["place"] and r["continent"] in grids and r["continent"] not in COUNTRY_ISO),
+                     key=lambda r: r["name"])
     for r in regions:
         g = grids[r["continent"]]
         rows, cols, extent = crop(g["lat"], g["lon"], r["bbox"])

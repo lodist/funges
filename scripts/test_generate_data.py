@@ -94,12 +94,33 @@ for region, lon, lat, zone in [
     ("ANZ", 153.60, -28.65, "new_south_wales"),  # Byron Bay
     ("ANZ", 145.77, -16.92, "north_queensland"),  # Cairns
     ("ANZ", 143.87, -39.93, "tasmania"),  # King Island
+    ("RU", 37.62, 55.75, "central_russia"),  # Moscow
+    ("RU", 30.31, 59.94, "northwest_russia"),  # St Petersburg
+    ("RU", 20.51, 54.71, "kaliningrad"),
+    ("RU", 39.20, 51.67, "black_earth"),  # Voronezh
+    ("RU", 44.51, 48.71, "lower_volga"),  # Volgograd
+    ("RU", 39.72, 47.23, "south_russia"),  # Rostov-on-Don
+    ("RU", 43.61, 43.49, "north_caucasus"),  # Nalchik
+    ("RU", 33.08, 68.97, "russian_north"),  # Murmansk
+    ("RU", 46.03, 51.53, "lower_volga"),  # Saratov
+    ("RU", 49.12, 55.79, "middle_volga"),  # Kazan
+    ("RU", 60.60, 56.84, "urals"),  # Yekaterinburg
+    ("RU", 82.93, 55.03, "west_siberia"),  # Novosibirsk
+    ("RU", 83.78, 53.35, "altai"),  # Barnaul
+    ("RU", 104.28, 52.29, "east_siberia"),  # Irkutsk
+    ("RU", 129.73, 62.03, "yakutia"),  # Yakutsk
+    ("RU", 131.89, 43.12, "far_east"),  # Vladivostok
+    ("RU", 142.73, 46.96, "sakhalin"),  # Yuzhno-Sakhalinsk
+    ("RU", 158.65, 53.02, "kamchatka"),  # Petropavlovsk-Kamchatsky
+    ("RU", 88.20, 69.35, "east_siberia"),  # Norilsk
 ]:
     assert _zone_of(region, lon, lat) == zone, (lon, lat, zone)
 
 # A harbour cell just off the coast counts to it; the open sea is no zone's.
 assert _zone_of("SE", 7.27, 43.66) == "france"  # Nice's bay
 assert pd.isna(_zone_of("SE", 5.0, 40.5))
+# Where hardly anyone lives in Russia has no zone.
+assert pd.isna(_zone_of("RU", 150.8, 59.57))  # Magadan
 
 # The page's shapes: each with its name and where the name goes.
 for zones in ZONES.values():

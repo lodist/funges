@@ -2,9 +2,10 @@ import { getRecipesBySpecies, type Recipe } from '@/data/recipes';
 import type { SpeciesWithTranslations } from '@/data/species';
 import { TOXIC_SPECIES, type ToxicSeverity } from '@/data/toxic-species';
 import i18n from '@/i18n';
+import { inRussia } from '@/lib/region-outline';
 
 export type ForagingFocus = 'mixed' | 'mushrooms' | 'plants' | 'berries';
-export type ScoreRegionId = 'NE' | 'SE' | 'USE' | 'USW' | 'ANZ';
+export type ScoreRegionId = 'NE' | 'SE' | 'USE' | 'USW' | 'ANZ' | 'RU';
 
 export interface WorthForagingNowRecommendation {
   speciesId: string;
@@ -91,6 +92,7 @@ const REGION_MATCHERS: Record<
   USE: ([lng]) => lng < -25 && lng >= -100,
   USW: ([lng]) => lng < -100,
   ANZ: ([lng, lat]) => lat < 0 && lng > 100,
+  RU: inRussia,
 };
 
 const FOCUS_CATEGORY_MAP: Record<
@@ -211,6 +213,7 @@ function getTranslatedHabitatLabel(habitat: string | null | undefined) {
 
 export function inferScoreRegion(center: [number, number]): ScoreRegionId {
   if (REGION_MATCHERS.ANZ(center)) return 'ANZ';
+  if (REGION_MATCHERS.RU(center)) return 'RU';
   if (REGION_MATCHERS.USW(center)) return 'USW';
   if (REGION_MATCHERS.USE(center)) return 'USE';
   if (REGION_MATCHERS.SE(center)) return 'SE';

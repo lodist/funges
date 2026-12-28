@@ -279,7 +279,7 @@ function Calendar({ onMoved }: { onMoved: () => void }) {
                               <span className='flex min-w-0 flex-col'>
                                 <span
                                   className={cn(
-                                    'line-clamp-2 text-xs leading-tight font-medium break-words hyphens-auto text-foreground sm:text-sm',
+                                    'line-clamp-3 text-xs leading-tight font-medium break-words hyphens-auto text-foreground sm:text-sm',
                                     k > 0 && 'sr-only'
                                   )}
                                 >

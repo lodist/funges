@@ -14,6 +14,7 @@ on_r2.json). The deploy renders the site's maps from it (scripts/build_season_at
 
     python backend/tools/build_season_atlas.py                 # grids from R2
     python backend/tools/build_season_atlas.py --grids DIR     # local copies of the npz files
+    python backend/tools/build_season_atlas.py --only RU       # this grid's places; the others as shipped
 """
 import argparse
 import hashlib
@@ -37,7 +38,7 @@ APP = _TOOLS.parents[2]
 GENERATED = _TOOLS.parent / "generated"
 PERIODS = ("2010-2019", "2020-2026")  # build_local_season's cache files, summed
 SOLID_RECORDS = 150  # the season grid's own shipping bar: a local curve, not a borrowed one
-INSIDE_SHARE = 0.5  # a region at least this much inside the grid is a place (drops Russia)
+INSIDE_SHARE = 0.5  # a region at least this much inside the grid is a place (Russia has its own grid)
 SIMPLIFY = 0.01  # degrees
 NATURAL_EARTH = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/{}.geojson"
 LOWER_48_OUT = {"US-AK", "US-HI"}
@@ -60,8 +61,9 @@ def load_regions(cache):
     """Every country (EU grid), lower-48 state (US grid) and, on the ANZ grid, New Zealand and
     Australia's states and territories, with a URL id and its ISO code. The ANZ grid's box also
     holds Pacific islands the forecast does not cover; Australia itself is its states, as the
-    United States is (a grid's places may not overlap), and both are a continent."""
-    regions = []
+    United States is (a grid's places may not overlap), and both are a continent. Russia is its own
+    grid's one place, without Crimea, which the forecast leaves out."""
+    regions, russia = [], []
     for f in natural_earth("ne_50m_admin_0_countries", cache):
         p = f["properties"]
         regions.append({"name": p["NAME_EN"], "kind": "country", "iso": p["ISO_A2_EH"],
@@ -74,6 +76,10 @@ def load_regions(cache):
         elif p["adm0_a3"] == "AUS":
             regions.append({"name": p["name"], "kind": "state", "iso": p["iso_3166_2"], "continent": "ANZ",
                             "geom": shape(f["geometry"])})
+        elif p["adm0_a3"] == "RUS" and p["iso_3166_2"].startswith("RU-"):
+            russia.append(shape(f["geometry"]).buffer(0.01))  # closes the seams between its regions
+    regions.append({"name": "Russia", "kind": "country", "iso": "RU", "continent": "RU",
+                    "geom": shapely.unary_union(russia).buffer(-0.01)})
     taken = set()
     for r in regions:
         clash = r["kind"] == "state" and slug(r["name"]) in taken
@@ -167,15 +173,28 @@ def load_counts(cache, grids):
                    for sp in g["species"]} for code, g in grids.items()}
 
 
+def with_only(shipped, part):
+    """The shipped atlas with the grids of `part` put in place of its own, the others as they are."""
+    codes = set(part["grids"])
+    return {**shipped, "grids": {**shipped["grids"], **part["grids"]},
+            "regions": [r for r in shipped["regions"] if r["continent"] not in codes] + part["regions"],
+            "continents": {**shipped["continents"], **part["continents"]}}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--grids", type=Path, help="local copies of the local_season_*.npz files")
     ap.add_argument("--cache", type=Path, default=APP / "season_local_cache", help="build_local_season's cache")
     ap.add_argument("--ne-cache", type=Path, default=APP / "data_tools" / "natural_earth")
+    ap.add_argument("--only", nargs="+", metavar="CODE", help="build these grids' places, keep the others as shipped")
     args = ap.parse_args()
     grids = load_grids(args.grids)
-    atlas = build(grids, load_counts(args.cache, grids), load_regions(args.ne_cache))
     path = GENERATED / "season_atlas.json"
+    if args.only:
+        grids = {code: grids[code] for code in args.only}
+    atlas = build(grids, load_counts(args.cache, grids), load_regions(args.ne_cache))
+    if args.only:
+        atlas = with_only(json.loads(r2.generated(path).read_text(encoding="utf-8")), atlas)
     path.write_text(json.dumps(atlas, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     for code in grids:
         places = [r for r in atlas["regions"] if r["continent"] == code and r["place"]]

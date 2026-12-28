@@ -40,6 +40,7 @@ REGION_URLS: dict[str, str] = {
     "USE": "https://data.fung.es/USA/USE/USE_weather_data.parquet",
     "USW": "https://data.fung.es/USA/USW/USW_weather_data.parquet",
     "ANZ": "https://data.fung.es/ANZ/ANZ_weather_data.parquet",
+    "RU": "https://data.fung.es/RU/all/RU_weather_data.parquet",
 }
 
 REGION_LABELS: dict[str, str] = {
@@ -48,6 +49,7 @@ REGION_LABELS: dict[str, str] = {
     "USE": "US East",
     "USW": "US West",
     "ANZ": "Australia and New Zealand",
+    "RU": "Russia",
 }
 
 # The page's regions, real shapes merged from countries and states
@@ -85,7 +87,7 @@ RAIN_MAX_MM_DAY = 300.0
 BASEMAP_URL = "https://data.fung.es/basemap/world_z11_20260619.pmtiles"
 PLACE_ZOOM = 7  # regional cities; bigger hotspots step down to fewer, larger places
 MAX_PLACE_TILES = 4
-PLACE_LANGS = ("en", "de", "es", "fr", "it", "pt", "pl")  # src/i18n/locales
+PLACE_LANGS = ("en", "de", "es", "fr", "it", "pt", "pl", "ru")  # src/i18n/locales
 BATCH_SIZE = 100_000
 OUTPUT_PATH = Path("public/data/data_nerd.json")
 

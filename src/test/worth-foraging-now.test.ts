@@ -88,6 +88,7 @@ describe('worth foraging now recommendations', () => {
     expect(inferScoreRegion([7.3, 41.9])).toBe('SE');
     expect(inferScoreRegion([-73.9, 40.7])).toBe('USE');
     expect(inferScoreRegion([-122.4, 37.7])).toBe('USW');
+    expect(inferScoreRegion([37.6, 55.75])).toBe('RU');
   });
 
   it('uses nearby scores when a location is available', () => {

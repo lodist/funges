@@ -68,7 +68,7 @@
       "heading": "Prêt à explorer ?",
       "cta": "Ouvrir la carte"
     },
-    "coverage": "Les prévisions couvrent actuellement le nord et le sud de l'Europe ainsi que l'est et l'ouest des États-Unis",
+    "coverage": "Les prévisions couvrent actuellement le nord et le sud de l'Europe, la Russie, l'est et l'ouest des États-Unis, l'Australie tempérée et la Nouvelle-Zélande",
     "spectacles": {
       "heading": "Spectacles naturels",
       "body": "Des cerisiers en fleurs aux sous-bois de jacinthes et aux feuilles d'automne : suivez les saisons et explorez les prévisions de ces spectacles éphémères",
@@ -80,7 +80,8 @@
       "line_other": "Aujourd'hui, la sortie vaut le coup : {{species}}, dans {{areas}} zones en {{area}}",
       "europe": "Europe",
       "northAmerica": "Amérique du Nord",
-      "australiaNewZealand": "Australie et Nouvelle-Zélande"
+      "australiaNewZealand": "Australie et Nouvelle-Zélande",
+      "russia": "Russie"
     },
     "journey": {
       "heading": "Trouvez, identifiez, cuisinez"
@@ -116,7 +117,8 @@
       "SE": "Europe du Sud",
       "USE": "Est des États-Unis",
       "USW": "Ouest des États-Unis",
-      "ANZ": "Australie et Nouvelle-Zélande"
+      "ANZ": "Australie et Nouvelle-Zélande",
+      "RU": "Russie"
     },
     "bestWindowByCategory": {
       "mushroom": "Meilleur quand l'humidité est encore présente dans le sol.",
@@ -189,7 +191,8 @@
       "SE": "Europe centrale et du Sud",
       "USW": "USA Ouest",
       "USE": "USA Est",
-      "ANZ": "Australie et Nouvelle-Zélande"
+      "ANZ": "Australie et Nouvelle-Zélande",
+      "RU": "Russie"
     },
     "species": "Espèce",
     "zones": {
@@ -224,6 +227,23 @@
       "north_queensland": "Nord du Queensland",
       "south_island": "Île du Sud",
       "north_island": "Île du Nord",
+      "kaliningrad": "Kaliningrad",
+      "north_caucasus": "Caucase du Nord",
+      "south_russia": "Russie du Sud",
+      "lower_volga": "Basse-Volga",
+      "black_earth": "Terres noires",
+      "central_russia": "Russie centrale",
+      "northwest_russia": "Nord-Ouest de la Russie",
+      "russian_north": "Nord russe",
+      "middle_volga": "Moyenne Volga",
+      "urals": "Oural",
+      "altai": "Altaï",
+      "west_siberia": "Sibérie occidentale",
+      "east_siberia": "Sibérie orientale",
+      "yakutia": "Iakoutie",
+      "far_east": "Extrême-Orient",
+      "sakhalin": "Sakhaline",
+      "kamchatka": "Kamtchatka",
       "mid_south": "Centre-Sud"
     },
     "narrative": {

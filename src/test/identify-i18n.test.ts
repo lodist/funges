@@ -9,6 +9,7 @@ import fr from '@/i18n/locales/fr/identify.json';
 import itIT from '@/i18n/locales/it/identify.json';
 import pt from '@/i18n/locales/pt/identify.json';
 import pl from '@/i18n/locales/pl/identify.json';
+import ru from '@/i18n/locales/ru/identify.json';
 
 /**
  * Guards the identify namespace across every language.
@@ -21,8 +22,17 @@ import pl from '@/i18n/locales/pl/identify.json';
 
 type Json = Record<string, unknown>;
 
-const BUNDLES: Record<string, Json> = { en, de, es, fr, it: itIT, pt, pl };
-const OTHERS = ['de', 'es', 'fr', 'it', 'pt', 'pl'] as const;
+const BUNDLES: Record<string, Json> = {
+  en,
+  de,
+  es,
+  fr,
+  it: itIT,
+  pt,
+  pl,
+  ru,
+};
+const OTHERS = ['de', 'es', 'fr', 'it', 'pt', 'pl', 'ru'] as const;
 
 function flatten(value: Json, prefix = ''): Record<string, string> {
   const out: Record<string, string> = {};

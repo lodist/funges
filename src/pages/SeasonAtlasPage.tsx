@@ -69,7 +69,12 @@ const SHOULDER = 0.2;
 const PLAY_SECONDS = 26;
 /** Places the calendar lists before "Show all". */
 const PLACES = 14;
-const SHEET = { EU: SHEETS.NE, US: SHEETS.USE, ANZ: SHEETS.ANZ } as const;
+const SHEET = {
+  EU: SHEETS.NE,
+  US: SHEETS.USE,
+  ANZ: SHEETS.ANZ,
+  RU: SHEETS.RU,
+} as const;
 
 export default function SeasonAtlasPage() {
   const { t } = useTranslation(['common', 'reports']);

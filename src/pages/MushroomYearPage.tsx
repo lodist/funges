@@ -46,6 +46,7 @@ const OPENS = {
   USE: 'united-states',
   USW: 'united-states',
   ANZ: 'australia-and-new-zealand',
+  RU: 'russia',
 } as const;
 const PLAY_SECONDS = 30;
 /** Mushrooms listed after the next one. */

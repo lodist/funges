@@ -111,13 +111,18 @@ def main() -> None:
             f"{artifact_name}_z{definition['maxZoom']}_{release_tag}.pmtiles"
         )
         output = args.output_dir / filename
-        bbox = ",".join(str(value) for value in definition["bounds"])
+        # A region with neighbours its box takes in (Russia) is cut to its own outline.
+        area = (
+            f"--region={args.definitions.with_name(definition['outline'])}"
+            if "outline" in definition
+            else "--bbox=" + ",".join(str(value) for value in definition["bounds"])
+        )
         run(
             "pmtiles",
             "extract",
             str(args.world),
             str(output),
-            f"--bbox={bbox}",
+            area,
             f"--maxzoom={definition['maxZoom']}",
             "--overfetch=0",
         )
@@ -145,7 +150,7 @@ def main() -> None:
         package_definition = {
             key: value
             for key, value in definition.items()
-            if key not in ("artifactName", "forecasts")
+            if key not in ("artifactName", "outline", "forecasts")
         }
         packages.append(
             {

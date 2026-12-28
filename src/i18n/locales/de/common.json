@@ -68,7 +68,7 @@
       "heading": "Bereit zum Erkunden?",
       "cta": "Karte öffnen"
     },
-    "coverage": "Prognosen decken derzeit Nord- und Südeuropa sowie den Osten und Westen der USA ab",
+    "coverage": "Prognosen decken derzeit Nord- und Südeuropa, Russland, den Osten und Westen der USA, das gemässigte Australien und Neuseeland ab",
     "spectacles": {
       "heading": "Schauspiele der Natur",
       "body": "Von Kirschblüten und Hasenglöckchenwäldern bis zum bunten Herbstlaub: Folge den Jahreszeiten und entdecke Prognosen für die vergängliche Pracht der Natur",
@@ -80,7 +80,8 @@
       "line_other": "Heute lohnt sich der Weg: {{species}}, in {{areas}} Gebieten in {{area}}",
       "europe": "Europa",
       "northAmerica": "Nordamerika",
-      "australiaNewZealand": "Australien und Neuseeland"
+      "australiaNewZealand": "Australien und Neuseeland",
+      "russia": "Russland"
     },
     "journey": {
       "heading": "Finden, erkennen, kochen"
@@ -116,7 +117,8 @@
       "SE": "Südeuropa",
       "USE": "US-Ostküste",
       "USW": "US-Westküste",
-      "ANZ": "Australien und Neuseeland"
+      "ANZ": "Australien und Neuseeland",
+      "RU": "Russland"
     },
     "bestWindowByCategory": {
       "mushroom": "Am besten, wenn noch Feuchtigkeit im Boden steckt.",
@@ -189,7 +191,8 @@
       "SE": "Mittel- und Südeuropa",
       "USW": "USA West",
       "USE": "USA Ost",
-      "ANZ": "Australien und Neuseeland"
+      "ANZ": "Australien und Neuseeland",
+      "RU": "Russland"
     },
     "species": "Art",
     "zones": {
@@ -224,6 +227,23 @@
       "north_queensland": "Nord-Queensland",
       "south_island": "Südinsel",
       "north_island": "Nordinsel",
+      "kaliningrad": "Kaliningrad",
+      "north_caucasus": "Nordkaukasus",
+      "south_russia": "Südrussland",
+      "lower_volga": "Untere Wolga",
+      "black_earth": "Schwarzerdegebiet",
+      "central_russia": "Zentralrussland",
+      "northwest_russia": "Nordwestrussland",
+      "russian_north": "Russischer Norden",
+      "middle_volga": "Mittlere Wolga",
+      "urals": "Ural",
+      "altai": "Altai",
+      "west_siberia": "Westsibirien",
+      "east_siberia": "Ostsibirien",
+      "yakutia": "Jakutien",
+      "far_east": "Ferner Osten",
+      "sakhalin": "Sachalin",
+      "kamchatka": "Kamtschatka",
       "mid_south": "Mittlerer Süden"
     },
     "narrative": {

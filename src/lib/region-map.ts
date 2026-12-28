@@ -11,7 +11,7 @@ export type Box = [number, number, number, number]; // x min, y min, x max, y ma
 
 export interface Sheet {
   /** The season atlas place whose land this sheet draws. */
-  land: 'europe' | 'united-states' | 'australia-and-new-zealand';
+  land: 'europe' | 'united-states' | 'australia-and-new-zealand' | 'russia';
   /** The latitude drawn true. */
   latitude: number;
   /** The part a view of the whole sheet fits, [west, south, east, north]. */
@@ -33,6 +33,7 @@ export const SHEETS: Record<RegionId, Sheet> = {
   USE: UNITED_STATES,
   USW: UNITED_STATES,
   ANZ: { land: 'australia-and-new-zealand', latitude: -34 },
+  RU: { land: 'russia', latitude: 60 },
 };
 
 /** A longitude and latitude on a sheet, y growing southwards. */
@@ -84,6 +85,33 @@ export const joinBoxes = (boxes: Box[]): Box => [
   Math.max(...boxes.map(b => b[2])),
   Math.max(...boxes.map(b => b[3])),
 ];
+
+/** A name on the map: its middle and size in pixels, the higher `rank` first. */
+export interface MapLabel {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rank: number;
+}
+
+/** The names that would stand on a higher ranked one: Russia has nine regions west of
+ *  the Urals and as many across Siberia, so not all have room until the map is closer. */
+export function crowdedLabels(labels: MapLabel[]): Set<string> {
+  const shown: MapLabel[] = [];
+  const crowded = new Set<string>();
+  for (const label of [...labels].sort((a, b) => b.rank - a.rank)) {
+    const clash = shown.some(
+      other =>
+        Math.abs(other.x - label.x) < (other.width + label.width) / 2 &&
+        Math.abs(other.y - label.y) < (other.height + label.height) / 2
+    );
+    if (clash) crowded.add(label.id);
+    else shown.push(label);
+  }
+  return crowded;
+}
 
 /** What the map shows: the sheet point in the middle and pixels per unit. */
 export interface View {

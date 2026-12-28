@@ -76,6 +76,11 @@ def _shipped():
     return json.loads(SHIPPED.read_text(encoding="utf-8")) if SHIPPED.exists() else {}
 
 
+def is_shipped(name):
+    """Whether backend/generated/<name> is on R2 for this version of the code."""
+    return name in _shipped()
+
+
 def generated(path):
     """`path`, first downloaded from R2 when it is a shipped backend/generated file that is
     missing or older than the shipped copy. Any other path comes back as it is."""

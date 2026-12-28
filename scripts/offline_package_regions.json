@@ -39,5 +39,19 @@
     "forecasts": {
       "anz-forecast": "https://data.fung.es/ANZ/anz_forecast.pmtiles"
     }
+  },
+  {
+    "id": "ru",
+    "artifactName": "russia",
+    "outline": "offline_outline_ru.geojson",
+    "continent": "ru",
+    "name": "Russia",
+    "description": "Detailed offline basemap and foraging forecasts for Russia.",
+    "bounds": [19, 41, 180, 82],
+    "minZoom": 3,
+    "maxZoom": 8,
+    "forecasts": {
+      "ru-forecast": "https://data.fung.es/RU/all/ru_forecast.pmtiles"
+    }
   }
 ]

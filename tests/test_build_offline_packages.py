@@ -20,7 +20,10 @@ def catalog(tmp_path, monkeypatch):
 
     def run(*args):
         if args[:2] == ("pmtiles", "extract"):
+            areas.append(args[4])
             Path(args[3]).write_bytes(b"tiles")
+
+    areas = []
 
     monkeypatch.setattr(build, "run", run)
     monkeypatch.setattr(build, "head", lambda url: (42, "tag", "Sun, 27 Dec 2026 06:47:36 GMT"))
@@ -32,6 +35,7 @@ def catalog(tmp_path, monkeypatch):
         build.main()
         return published["packages"], json.loads(manifest.read_text(encoding="utf-8"))["packages"]
 
+    go.areas = areas
     return go
 
 
@@ -43,6 +47,13 @@ def test_only_adds_a_region_and_keeps_the_others(catalog):
     basemap, forecast = anz["resources"]
     assert basemap["downloadUrl"].endswith("/basemap/australia_new_zealand_z8_20261227.pmtiles")
     assert (forecast["id"], forecast["sizeBytes"], forecast["etag"]) == ("anz-forecast", 42, "tag")
+
+
+def test_russia_is_cut_to_its_outline_not_its_box(catalog):
+    _, after = catalog("ru")
+    assert "outline" not in after[2] and after[2]["bounds"] == [19, 41, 180, 82]
+    assert catalog.areas == [f"--region={SCRIPTS / 'offline_outline_ru.geojson'}"]
+    assert (SCRIPTS / "offline_outline_ru.geojson").exists()
 
 
 def test_only_refuses_a_region_that_is_not_defined(catalog):
