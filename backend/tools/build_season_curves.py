@@ -50,6 +50,11 @@ MACROS = {
     "ANZ": {"static_env": "ANZ_STATIC_INFO", "out_env": "ANZ_ZONE_SEASON_CURVES", "regions": ("ANZ",)},
     "RU": {"static_env": "RU_STATIC_INFO", "out_env": "RU_ZONE_SEASON_CURVES", "regions": ("RU",)},
 }
+# Whose zone curves a new quarter rebuilds. Not Russia's: its 899 land cells would make 50,304 GBIF
+# queries of the crawl's 21,536, and every region's scoring waits for it (on 1 Oct 2026 GBIF answered
+# 7,840 in two hours). They are rebuilt by hand: --force --zones RU, or summed from the local
+# season's grids as on 19 Dec 2026 (funges-lab species/2026-12-13-ru-all.md, "Zone curves").
+QUARTERLY = ("EU", "US", "ANZ")
 
 _ROOT = Path(__file__).resolve().parents[2]
 
@@ -116,7 +121,7 @@ def needs_rebuild():
     """Rebuild only when a zone-curve file is missing from R2 or was last built in an earlier
     quarter than today -> refreshes once per quarter, on the first run after the boundary."""
     today_q = _quarter_index(date.today())
-    for macro in MACROS.values():
+    for macro in (MACROS[code] for code in QUARTERLY):
         lm = r2_last_modified(get_required_env(macro["out_env"]))
         if lm is None:
             print(f"[gate] {macro['out_env']} missing in R2 -> building")
@@ -359,6 +364,8 @@ def main():
                     help="skip R2 upload and write curves to --out-dir instead")
     ap.add_argument("--out-dir", default=".", help="local output dir (for --local-only)")
     ap.add_argument("--force", action="store_true", help="rebuild even if curves are current this quarter")
+    ap.add_argument("--zones", nargs="+", choices=list(MACROS), default=list(QUARTERLY),
+                    help="macro-regions whose zone curves are crawled (default: the quarterly ones)")
     ap.add_argument("--regions-only", action="store_true",
                     help="skip the zone-curve crawl (hundreds of GBIF cell fetches); useful "
                          "for checking a region curve change without a full rebuild")
@@ -400,7 +407,8 @@ def main():
     if args.regions_only:
         print("[skip] --regions-only: zone curves not rebuilt")
         return
-    for macro_code, macro in MACROS.items():
+    for macro_code in args.zones:
+        macro = MACROS[macro_code]
         print(f"[{macro_code}] building zone curves...")
         curves = build_zone_curves_for_macro(
             macro, boxes[macro_code], args.years, args.low, args.high, args.min_total,
