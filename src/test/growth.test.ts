@@ -63,6 +63,39 @@ describe("a planted crop's growth (the calendar's model)", () => {
     expect(g.end! < '2027-07-09').toBe(true);
   });
 
+  it('has a crop put in as winter ends grow first, not ready within days', () => {
+    // Kale on 1 March in Munich, where nothing grows until mid-March: the end
+    // of that winter is no regrowth. It is picked from summer into next spring.
+    const munich = place({
+      lat: 48.12,
+      temps: [
+        0.35, 2.66, 5.16, 8.97, 12.87, 18.08, 19.06, 18.97, 14.76, 10.48, 4.46,
+        1.57,
+      ],
+      sun: [
+        3.83, 6.82, 11.73, 16.64, 17.82, 20.09, 18.97, 16.45, 11.67, 7.27, 4.39,
+        3.07,
+      ],
+      light: 295,
+      first0: 311,
+      firstm3: 330,
+      warmEnd: 261,
+      low: -13.6,
+    });
+    const kale: Bio = {
+      ...lettuce,
+      days: 55,
+      kill: 'h',
+      end: 'winter',
+      pick: 30,
+      strict: false,
+      hardy: -15,
+    };
+    const g = plantedGrowth('kale', kale, munich, '2027-03-01');
+    expect(g.ready! > '2027-05-15' && g.ready! < '2027-07-01').toBe(true);
+    expect(g.end! > '2028-02-01' && g.end! < '2028-05-01').toBe(true);
+  });
+
   it('picks a crop the winter catches before it is ready once it grows again', () => {
     const zug = place({
       temps: [0, 1, 5, 9, 13, 17, 19, 19, 15, 10, 5, 1],
