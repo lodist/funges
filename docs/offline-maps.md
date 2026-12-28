@@ -25,7 +25,8 @@ must reference only complete, publicly accessible packages.
    version, and everyone downloads theirs again. Regions are listed in
    `scripts/offline_package_regions.json`. A new one also needs its name and
    description in `offline.json` for every locale, and an
-   `offline-snapshots/<continent>.png`.
+   `offline-snapshots/<continent>.png`. With an `outline` (a GeoJSON file beside
+   the list) the map is cut to it instead of to the bounds, as Russia's is.
 
 4. Upload every generated archive beside the world archive under `basemap/`.
    Regional filenames follow `<region>_z<zoom>_<YYYYMMDD>.pmtiles`, matching
