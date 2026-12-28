@@ -15,7 +15,7 @@ export type MapView = 'forecast' | 'habitat';
 // keeps reading the set it was built for, never a mix of old and new.
 // VITE_HABITAT_TILES_URL points a local build at files that are not on R2 yet.
 const FILES =
-  import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/habitat/v3';
+  import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/habitat/v4';
 
 export type HabitatArea = 'EU' | 'US' | 'ANZ';
 
