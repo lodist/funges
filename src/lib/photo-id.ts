@@ -101,6 +101,12 @@ const GENUS_LEVEL_CATALOG: Record<
     catalogName: 'Hydnum crocidens',
     accepted: ['Hydnum mcnabbianum', 'Hydnum wellingtonii'],
   },
+  // Oysters a photo cannot tell apart, picked and cooked the same way. Split,
+  // they shared out one find's score and pushed the oyster out of the top 3.
+  Pleurotus: {
+    catalogName: 'Pleurotus ostreatus',
+    accepted: ['Pleurotus populinus', 'Pleurotus pulmonarius'],
+  },
   // The old name of the wood ear, still a row of its own in the main list.
   Auricularia: {
     catalogName: 'Auricularia cornea',
