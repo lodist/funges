@@ -131,7 +131,11 @@ def test_infer_region_follows_the_generated_boundaries(longitude, latitude, expe
 
 def test_russia_scores_on_north_europes_settings_with_its_own_species():
     russia, north = species_registry.get_species_params("RU"), species_registry.get_species_params("NE")
-    assert russia["pine_bolete"] == north["pine_bolete"]
+    # But for the records factor: hardly anyone records in most of Russia, which says nothing
+    # about what grows there. Where people looked and never found it, North Europe's stands.
+    assert russia["pine_bolete"] == north["pine_bolete"] | {
+        "local_records": [1.0, north["pine_bolete"]["local_records"][1]]}
+    assert all(p["local_records"][0] == 1.0 for p in russia.values() if "local_records" in p)
     assert "liberty_cap" in north and "liberty_cap" not in russia
     assert species_registry.get_composites("RU")["boletus"] == [
         "mushroom", "pine_bolete", "summer_bolete", "bay_bolete"]  # no bronze bolete

@@ -1,4 +1,8 @@
+from datetime import datetime
+from types import SimpleNamespace
+
 import numpy as np
+import pytest
 
 import build_season_curves as bsc
 
@@ -77,3 +81,31 @@ def test_build_zone_curves_sums_cells_and_gates_on_min_total():
     ratio = out["continental"]["mushroom"]["ratio"]
     assert abs(ratio[8] - 1.0) < 1e-9
     assert ratio[1] == 0.0
+
+
+@pytest.mark.parametrize("built, rebuild", [
+    ({}, False),                                                                   # all this quarter's
+    ({"RU_ZONE_SEASON_CURVES": datetime(2026, 12, 19)}, False),                    # Russia's: by hand
+    ({"RU_ZONE_SEASON_CURVES": None}, False),
+    ({"US_ZONE_SEASON_CURVES": datetime(2026, 12, 31)}, True),
+    ({"ANZ_ZONE_SEASON_CURVES": None}, True)])
+def test_a_new_quarter_rebuilds_every_continent_but_russia(monkeypatch, built, rebuild):
+    monkeypatch.setattr(bsc, "date", SimpleNamespace(today=lambda: datetime(2027, 1, 1).date()))
+    monkeypatch.setattr(bsc, "get_required_env", lambda env: env)
+    monkeypatch.setattr(bsc, "r2_last_modified", lambda env: built.get(env, datetime(2027, 1, 1)))
+    assert bsc.needs_rebuild() is rebuild
+
+
+def test_the_quarterly_crawl_leaves_russia_out_and_a_named_one_takes_it(monkeypatch, tmp_path):
+    crawled = []
+    monkeypatch.setattr(bsc, "sampling_boxes", lambda: {k: {"lat": (0, 1), "lon": (0, 1)}
+                                                        for k in (*bsc.REGIONS, *bsc.MACROS)})
+    monkeypatch.setattr(bsc, "_facet_month", lambda *a: ({m: 0 for m in range(1, 13)}, 0))
+    monkeypatch.setattr(bsc.time, "sleep", lambda s: None)
+    monkeypatch.setattr(bsc, "build_zone_curves_for_macro",
+                        lambda macro, *a: crawled.append(macro["regions"][-1]) or {})
+    monkeypatch.setattr(bsc, "load_dotenv", lambda path: None)
+    for argv in ([], ["--zones", "RU"]):
+        monkeypatch.setattr("sys.argv", ["x", "--local-only", "--out-dir", str(tmp_path), *argv])
+        bsc.main()
+    assert crawled == ["SE", "USW", "ANZ", "RU"]
