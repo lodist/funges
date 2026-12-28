@@ -1,17 +1,17 @@
 # Fung.es
 
-Foraging forecasts for Europe and the US. Fung.es shows where and when wild
-mushrooms, plants, berries, nuts and flowers are worth looking for, and what to
-cook with them.
+Foraging forecasts for Europe, Russia, the US, Australia and New Zealand.
+Fung.es shows where and when wild mushrooms, plants, berries, nuts and flowers
+are worth looking for, and what to cook with them.
 
 Live at [www.fung.es](https://www.fung.es) and on
 [Google Play](https://play.google.com/store/apps/details?id=es.fung.app).
 
 ## What's in the app
 
-- **Map**: a daily forecast score for each species across northern and
-  southern Europe and the eastern and western US. Tap a place to see what is
-  worth looking for there.
+- **Map**: a daily forecast score for each species across Europe, Russia, the
+  US, Australia and New Zealand. Tap a place to see what is worth looking for
+  there.
 - **Worth Foraging Now**: the species in season near you today.
 - **Species**: 59 species (28 mushrooms, 12 plants, 12 berries, 4 flowers,
   3 nuts) with season, habitat, identification and safety notes.
