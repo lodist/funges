@@ -267,6 +267,7 @@
     "coming": {
       "title": "Wkrótce",
       "ready": "{{crop}}: czas zbioru",
+      "after": "po: {{crop}}",
       "sow": "{{crop}}: siew",
       "plant": "{{crop}}: sadzenie",
       "wait": "{{crop}}: {{reason}}",
@@ -2506,6 +2507,18 @@
     "edit": "Edytuj grządkę",
     "editStrip": "Edytuj pas",
     "carry": "{{crop}}: dotknij grządki, na którą ma trafić",
+    "then": {
+      "title": "Potem",
+      "sow": "Siew około {{date}}",
+      "plant": "Sadzenie około {{date}}",
+      "choose": "Wybierz, co będzie potem",
+      "ask": "{{crop}}: co potem?",
+      "free": "Miejsce zwolni się około {{date}}. To, co nastąpi po twoim wyborze, zaplanuje Huerta.",
+      "leave": "Zostaw puste",
+      "empty": "Miejsce zostaje puste.",
+      "none": "Jeszcze nic nie zaplanowano.",
+      "list": "Potem: {{crops}}"
+    },
     "likes": {
       "title": "Co lubisz jeść?",
       "text": "„Zaplanuj za mnie” najpierw znajdzie miejsce dla nich, a resztę wypełni tym, co jeszcze sieje się i sadzi w twojej okolicy.",

@@ -80,6 +80,11 @@ export interface Section {
   planted?: string;
   /** The day it is planned to go in, YYYY-MM-DD; absent: as soon as it can. */
   sow?: string;
+  /** What follows it in this spot, one after the other (lib/follow-on, which
+   *  works out their days). It belongs to the crop it was planned `after`:
+   *  another crop here, and it no longer counts. `stop`: nothing more after
+   *  these, as the gardener wants it. */
+  next?: { after: string; crops: string[]; stop?: true };
 }
 
 export interface Plan {
@@ -140,7 +145,13 @@ export function finish(
     ...plan,
     sections: plan.sections.map((s, i) =>
       out.includes(i)
-        ? { ...s, crop: null, planted: undefined, sow: undefined }
+        ? {
+            ...s,
+            crop: null,
+            planted: undefined,
+            sow: undefined,
+            next: undefined,
+          }
         : s
     ),
     past: [
@@ -164,7 +175,7 @@ export function finish(
   };
 }
 
-type Box = Pick<Section, 'x0' | 'x1' | 'y0' | 'y1'>;
+export type Box = Pick<Section, 'x0' | 'x1' | 'y0' | 'y1'>;
 const overlaps = (a: Box, b: Box) =>
   Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.01 &&
   Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.01;
@@ -176,7 +187,7 @@ export const pastAt = (past: Grown[] | undefined, at: Box) =>
     .sort((a, z) => z.ended.localeCompare(a.ended));
 
 /** Crops picked a little at a time over weeks, not lifted or cut at once. */
-const PICKED = new Set(
+export const PICKED = new Set(
   'tomato pepper chilli aubergine cucumber courgette melon watermelon green_beans peas broad_beans chard kale spinach lettuce rocket lambs_lettuce brussels_sprouts basil parsley coriander dill chervil'.split(
     ' '
   )
@@ -463,6 +474,12 @@ const STYLES: Record<
   },
 };
 
+/** What most kitchen gardens grow. */
+export const COMMON =
+  'tomato lettuce courgette carrot potato strawberry green_beans cucumber pepper onion_sets peas garlic radish spinach basil parsley'.split(
+    ' '
+  );
+
 /** What "Plan it for me" goes by in a garden: its style, or the crops its
  *  gardener likes with a mixed garden round them. */
 export const wishes = (g: Garden) =>
@@ -471,7 +488,7 @@ export const wishes = (g: Garden) =>
     : { style: g.style };
 
 /** Two crops to keep apart (RULES). */
-const clash = (p: string, q: string) =>
+export const clash = (p: string, q: string) =>
   RULES.some(
     r => r.bad && ((r.a.has(p) && r.b.has(q)) || (r.b.has(p) && r.a.has(q)))
   );
@@ -479,6 +496,14 @@ const clash = (p: string, q: string) =>
 /** Whether a style of garden grows a crop. */
 export const allows = (style: PlanStyle | undefined, id: string) =>
   STYLES[style ?? 'mixed'].allow(id);
+
+/** The crops a style's beds take turns with. */
+export const cropsOf = (style: PlanStyle | undefined): string[] => {
+  const { cycle, fallback, allow } = STYLES[style ?? 'mixed'];
+  return [
+    ...new Set([...cycle, ...fallback].flatMap(group => [...GROUPS[group]])),
+  ].filter(allow);
+};
 
 /** The order of bed groups in which onions and garlic never sit beside peas
  *  and beans: Heap's permutations, up to 7 beds. */
@@ -1032,7 +1057,13 @@ export function reshape(
       if (v > most) [best, most] = [o, v];
     }
     return best && most >= area(rectOf(s)) / 2
-      ? { ...s, crop: best.crop, planted: best.planted, sow: best.sow }
+      ? {
+          ...s,
+          crop: best.crop,
+          planted: best.planted,
+          sow: best.sow,
+          next: best.next,
+        }
       : s;
   });
   return {
@@ -1147,6 +1178,15 @@ export interface Note {
   short?: string;
 }
 
+/** Of two crops in one bed, a tall one south of a low one (by true north). */
+export function shades(a: Section, b: Section, north = 0) {
+  if (a.bed !== b.bed || !a.crop || !b.crop || a.crop === b.crop) return null;
+  const [n, s] = northOf(north, a) > northOf(north, b) ? [a, b] : [b, a];
+  return PLANT_LOOK[s.crop!].height >= 1 && PLANT_LOOK[n.crop!].height < 0.6
+    ? { tall: s.crop!, short: n.crop! }
+    : null;
+}
+
 /** What to watch next to one section: good pairs, pairs to keep apart, and a
  *  tall crop south of a low one in the same bed (by true north). */
 export function notes(sections: Section[], index: number, north = 0): Note[] {
@@ -1169,18 +1209,9 @@ export function notes(sections: Section[], index: number, north = 0): Note[] {
         (r.b.has(s.crop) && r.a.has(t.crop))
       )
         add({ bad: r.bad, with: t.crop, key: r.key, basis: r.basis });
-    if (s.bed === t.bed && s.crop !== t.crop) {
-      const [n, so] = northOf(north, s) > northOf(north, t) ? [s, t] : [t, s];
-      if (PLANT_LOOK[so.crop!].height >= 1 && PLANT_LOOK[n.crop!].height < 0.6)
-        add({
-          bad: true,
-          with: t.crop,
-          key: 'shade',
-          basis: 'sun',
-          tall: so.crop!,
-          short: n.crop!,
-        });
-    }
+    const shade = shades(s, t, north);
+    if (shade)
+      add({ bad: true, with: t.crop, key: 'shade', basis: 'sun', ...shade });
   }
   return out;
 }

@@ -261,6 +261,7 @@
     "coming": {
       "title": "Em breve",
       "ready": "{{crop}}: hora de colher",
+      "after": "depois de: {{crop}}",
       "sow": "{{crop}}: semear",
       "plant": "{{crop}}: plantar",
       "wait": "{{crop}}: {{reason}}",
@@ -2442,6 +2443,18 @@
     "edit": "Editar canteiro",
     "editStrip": "Editar faixa",
     "carry": "{{crop}}: toque no canteiro onde vai",
+    "then": {
+      "title": "Depois",
+      "sow": "Semear por volta de {{date}}",
+      "plant": "Plantar por volta de {{date}}",
+      "choose": "Escolha o que vem depois",
+      "ask": "{{crop}}: o que vem depois?",
+      "free": "O lugar fica livre por volta de {{date}}. O Huerta planeja o que segue a sua escolha.",
+      "leave": "Deixar vazio",
+      "empty": "O lugar fica vazio.",
+      "none": "Nada planejado ainda.",
+      "list": "Depois: {{crops}}"
+    },
     "likes": {
       "title": "O que você gosta de comer?",
       "text": "“Planejar por mim” dá lugar primeiro a estas culturas e preenche o resto com o que mais vai para a terra na sua região.",
