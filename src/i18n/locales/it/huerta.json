@@ -261,6 +261,7 @@
     "coming": {
       "title": "In arrivo",
       "ready": "{{crop}}: tempo di raccolta",
+      "after": "dopo: {{crop}}",
       "sow": "{{crop}}: seminare",
       "plant": "{{crop}}: piantare",
       "wait": "{{crop}}: {{reason}}",
@@ -2442,6 +2443,18 @@
     "edit": "Modifica l'aiuola",
     "editStrip": "Modifica la striscia",
     "carry": "{{crop}}: tocca l'aiuola in cui va",
+    "then": {
+      "title": "Dopo",
+      "sow": "Seminare verso il {{date}}",
+      "plant": "Piantare verso il {{date}}",
+      "choose": "Scegli cosa viene dopo",
+      "ask": "{{crop}}: cosa viene dopo?",
+      "free": "Il posto si libera verso il {{date}}. Huerta pianifica ciò che segue la tua scelta.",
+      "leave": "Lascialo vuoto",
+      "empty": "Il posto resta vuoto.",
+      "none": "Ancora niente in programma.",
+      "list": "Dopo: {{crops}}"
+    },
     "likes": {
       "title": "Cosa ti piace mangiare?",
       "text": "«Pianificalo per me» dà posto prima a queste e riempie il resto con ciò che va in terra dalle tue parti.",

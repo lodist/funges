@@ -261,6 +261,7 @@
     "coming": {
       "title": "Coming up",
       "ready": "{{crop}}: harvest time",
+      "after": "after: {{crop}}",
       "sow": "{{crop}}: sow",
       "plant": "{{crop}}: plant",
       "wait": "{{crop}}: {{reason}}",
@@ -2442,6 +2443,18 @@
     "edit": "Edit bed",
     "editStrip": "Edit strip",
     "carry": "{{crop}}: tap the bed it goes in",
+    "then": {
+      "title": "After this",
+      "sow": "Sow around {{date}}",
+      "plant": "Plant around {{date}}",
+      "choose": "Choose what follows",
+      "ask": "{{crop}}: what comes next?",
+      "free": "Its place is free around {{date}}. Huerta plans the crops after your choice.",
+      "leave": "Leave it empty",
+      "empty": "Its place stays empty.",
+      "none": "Nothing planned yet.",
+      "list": "Then: {{crops}}"
+    },
     "likes": {
       "title": "What do you like to eat?",
       "text": "“Plan it for me” gives these a place first and fills the rest with what else goes in around you.",
