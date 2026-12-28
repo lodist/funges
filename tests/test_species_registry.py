@@ -137,6 +137,16 @@ def test_russia_scores_on_north_europes_settings_with_its_own_species():
         "mushroom", "pine_bolete", "summer_bolete", "bay_bolete"]  # no bronze bolete
 
 
+def test_russia_adds_its_own_settings_to_north_europes(monkeypatch):
+    scoring = {s: {r: {"optimal_pH": 5} for r in ("NE", "SE", "USE", "USW", "ANZ")}
+               for s in species_registry._registry()["species"]}
+    scoring["chestnut"]["RU"] = {"climate_gate": {"winter_tmean": [-9, -5]}}
+    monkeypatch.setattr(species_registry, "_scoring", lambda: scoring)
+    assert species_registry.get_species_params("RU")["chestnut"] == {
+        "optimal_pH": 5, "climate_gate": {"winter_tmean": [-9, -5]}}
+    assert species_registry.get_species_params("NE")["chestnut"] == {"optimal_pH": 5}
+
+
 def test_a_composite_is_drawn_over_its_members_habitat_but_not_scored_itself():
     # Boletus (porcini & bay bolete) is the best of those boletes at each place and day.
     assert "boletus" not in species_registry.get_species_params("SE")

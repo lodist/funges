@@ -27,7 +27,8 @@ const LAND_COVER_SCHEME = {
 const HOST_MAP = { NE: 'EU', SE: 'EU', USE: 'US', USW: 'US', RU: 'EU' };
 // A region scored on another's parameters in backend/generated/species_scoring.json:
 // Russia on North Europe's (its finds rank with North Europe's models, funges-lab
-// species/2026-12-13-ru-region.md). Read by backend/species_registry.py too.
+// species/2026-12-13-ru-region.md), plus what the file gives it of its own: winter
+// limits Europe has no need of. Read by backend/species_registry.py too.
 export const SETTINGS_FROM = { RU: 'NE' };
 // Single source of truth for which region a coordinate belongs to. Generated into
 // src/generated/species-catalog.ts (frontend) and backend/generated/species_registry.json
@@ -640,7 +641,12 @@ export function validateManifests(
           validateScoring(
             errors,
             `${m.id}.${SETTINGS_FROM[region] ?? region}`,
-            scoring[m.id]?.[SETTINGS_FROM[region] ?? region],
+            region in SETTINGS_FROM && scoring[m.id]?.[SETTINGS_FROM[region]]
+              ? {
+                  ...scoring[m.id][SETTINGS_FROM[region]],
+                  ...scoring[m.id][region],
+                }
+              : scoring[m.id]?.[region],
             region
           );
         if (

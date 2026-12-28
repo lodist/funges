@@ -68,7 +68,8 @@ def _outline_box(key, rings):
 
 
 def settings_region(region):
-    """The region whose scoring parameters `region` uses: Russia scores on North Europe's."""
+    """The region whose scoring parameters `region` uses: Russia scores on North Europe's,
+    plus any of its own (get_species_params)."""
     return _registry().get("settingsFrom", {}).get(region, region)
 
 
@@ -120,7 +121,8 @@ def get_species_params(region):
             continue
         if settings_region(region) not in scoring.get(species_id, {}):
             raise KeyError(f"{_SCORING_PATH.name} has no {settings_region(region)} parameters for {species_id}")
-        params[species_id] = copy.deepcopy(scoring[species_id][settings_region(region)])
+        params[species_id] = copy.deepcopy(
+            scoring[species_id][settings_region(region)] | scoring[species_id].get(region, {}))
     return params
 
 
