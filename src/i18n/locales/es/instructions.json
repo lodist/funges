@@ -200,7 +200,7 @@
         },
         "auto": {
           "title": "Planifícalo por mí",
-          "text": "Elige para cuándo planificar: ahora o uno de los próximos doce meses. Elige lo que te gusta comer y Huerta da sitio primero a esos cultivos. Lo que eliges se guarda para el próximo plan hasta que toques «Borrar» al lado. O elige un tipo de huerto (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos. Si en ese momento no se siembra nada, planifica para el siguiente mes en que sí."
+          "text": "Elige para cuándo planificar: ahora o uno de los próximos doce meses. Elige lo que te gusta comer y Huerta da sitio primero a esos cultivos. Lo que eliges se guarda para el próximo plan hasta que toques «Borrar» al lado. O elige un tipo de huerto (un huerto mixto, solo hortalizas, hortalizas con flores al final de cada bancal, primero fruta o aromáticas y flores) y Huerta llena los bancales con cultivos que pueden ir en ese momento en tu zona. Cada bancal lleva una familia. Cebollas y ajos van lejos de guisantes y judías, los cultivos altos van al lado norte y cada cultivo va donde tiene el sol que necesita. Ninguna familia vuelve a su bancal del año pasado. Lo plantado se queda. Con bancales seleccionados, solo planifica esos. Si en ese momento no se siembra nada, planifica para el siguiente mes en que sí. También planifica qué viene después de cada cosecha, más o menos un año por delante."
         },
         "undo": {
           "title": "Deshacer",
@@ -228,7 +228,7 @@
         },
         "timeline": {
           "title": "Línea de tiempo",
-          "text": "Deslízala para ver tu huerto en las próximas semanas: qué crece, qué está listo y qué matará el frío. Las plantas claras están planificadas pero aún no en la tierra."
+          "text": "Deslízala para ver tu huerto en las próximas semanas: qué crece, qué está listo, qué sigue a cada cosecha y qué matará el frío. Las plantas claras están planificadas pero aún no en la tierra."
         },
         "sun": {
           "title": "Este sitio",
@@ -240,7 +240,11 @@
         },
         "facts": {
           "title": "Cómo crece aquí",
-          "text": "Cuántas plantas caben, a qué distancia van, cuándo estarán listas y qué familia debería venir el año que viene."
+          "text": "Cuántas plantas caben, a qué distancia van y cuándo estarán listas."
+        },
+        "then": {
+          "title": "Después",
+          "text": "Qué va en este sitio cuando su cultivo termina, y hacia cuándo. Huerta planifica más o menos un año por delante, cada cultivo de una familia distinta a las anteriores, y las fechas se mueven si un cultivo entra más tarde o crece más rápido. Toca uno para elegir otro o dejar el sitio vacío. Huerta sigue planificando desde tu elección. Donde no sigue nada, los datos del cultivo dicen qué familia toca el año que viene."
         },
         "ifNow": {
           "title": "Si lo pones hoy",
@@ -271,7 +275,7 @@
         },
         "finish": {
           "title": "Cuando un cultivo termina",
-          "text": "Cuando hayas cogido lo último o se haya perdido, dilo en su bancal: cosechado, o perdido y por qué. Pasa a «Esta temporada». El año que viene Huerta mantiene cada familia fuera de los bancales donde acaba de estar."
+          "text": "Cuando hayas cogido lo último o se haya perdido, dilo en su bancal: cosechado, o perdido y por qué. Pasa a «Esta temporada». El cultivo previsto después ocupa su sitio. El año que viene Huerta mantiene cada familia fuera de los bancales donde acaba de estar."
         }
       }
     },

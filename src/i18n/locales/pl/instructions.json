@@ -200,7 +200,7 @@
         },
         "auto": {
           "title": "Zaplanuj za mnie",
-          "text": "Wybierz, na kiedy planować: teraz albo na jeden z najbliższych dwunastu miesięcy. Wybierz, co lubisz jeść, a Huerta najpierw znajdzie miejsce dla tych roślin. Twój wybór zostaje na następny plan, dopóki nie dotkniesz obok „Wyczyść”. Możesz też wybrać rodzaj ogrodu (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je. Jeśli w tym czasie nic nie trafia do gruntu, Huerta zaplanuje najbliższy miesiąc, w którym coś można posiać lub posadzić."
+          "text": "Wybierz, na kiedy planować: teraz albo na jeden z najbliższych dwunastu miesięcy. Wybierz, co lubisz jeść, a Huerta najpierw znajdzie miejsce dla tych roślin. Twój wybór zostaje na następny plan, dopóki nie dotkniesz obok „Wyczyść”. Możesz też wybrać rodzaj ogrodu (ogród mieszany, tylko warzywa, warzywa z kwiatami na końcu każdej grządki, najpierw owoce albo zioła i kwiaty), a Huerta wypełni grządki roślinami, które można wtedy u ciebie posiać lub posadzić. Każda grządka dostaje jedną rodzinę. Cebula i czosnek trzymają się z dala od grochu i fasoli, wysokie rośliny idą na północny koniec, a każda roślina trafia tam, gdzie ma tyle słońca, ile potrzebuje. Żadna rodzina nie wraca na grządkę, na której rosła w zeszłym roku. To, co już posadzone, zostaje. Gdy zaznaczysz grządki, Huerta zaplanuje tylko je. Jeśli w tym czasie nic nie trafia do gruntu, Huerta zaplanuje najbliższy miesiąc, w którym coś można posiać lub posadzić. Huerta planuje też, co przyjdzie po każdym zbiorze, mniej więcej na rok naprzód."
         },
         "undo": {
           "title": "Cofnij",
@@ -228,7 +228,7 @@
         },
         "timeline": {
           "title": "Oś czasu",
-          "text": "Przesuwaj ją, aby zobaczyć swój ogród w najbliższych tygodniach: co rośnie, co jest gotowe i co zmarznie. Blade rośliny są zaplanowane, ale jeszcze nie ma ich w gruncie."
+          "text": "Przesuwaj ją, aby zobaczyć swój ogród w najbliższych tygodniach: co rośnie, co jest gotowe, co przyjdzie po każdym zbiorze i co zmarznie. Blade rośliny są zaplanowane, ale jeszcze nie ma ich w gruncie."
         },
         "sun": {
           "title": "To miejsce",
@@ -240,7 +240,11 @@
         },
         "facts": {
           "title": "Jak tu rośnie",
-          "text": "Ile roślin się zmieści, w jakich odstępach rosną, kiedy będą gotowe i która rodzina powinna je zastąpić w przyszłym roku."
+          "text": "Ile roślin się zmieści, w jakich odstępach rosną i kiedy będą gotowe."
+        },
+        "then": {
+          "title": "Potem",
+          "text": "Co trafi na to miejsce, gdy uprawa się skończy, i mniej więcej kiedy. Huerta planuje mniej więcej na rok naprzód, każdą roślinę z innej rodziny niż poprzednie, a daty przesuwają się, gdy uprawa trafi do ziemi później albo rośnie szybciej. Dotknij jednej z nich, aby wybrać inną albo zostawić miejsce puste. Huerta planuje dalej od twojego wyboru. Gdy nic nie jest zaplanowane, dane uprawy mówią, jaka rodzina powinna przyjść w przyszłym roku."
         },
         "ifNow": {
           "title": "Jeśli trafi do gruntu dziś",
@@ -271,7 +275,7 @@
         },
         "finish": {
           "title": "Gdy uprawa się kończy",
-          "text": "Gdy zbierzesz ostatnie plony albo roślina się nie uda, zaznacz to na jej grządce: zebrane albo stracone i dlaczego. Trafi to do sekcji „W tym sezonie”. W przyszłym roku Huerta będzie trzymać każdą rodzinę z dala od grządek, na których właśnie rosła."
+          "text": "Gdy zbierzesz ostatnie plony albo roślina się nie uda, zaznacz to na jej grządce: zebrane albo stracone i dlaczego. Trafi to do sekcji „W tym sezonie”. Jej miejsce zajmuje uprawa zaplanowana na potem. W przyszłym roku Huerta będzie trzymać każdą rodzinę z dala od grządek, na których właśnie rosła."
         }
       }
     },

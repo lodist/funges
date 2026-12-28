@@ -200,7 +200,7 @@
         },
         "auto": {
           "title": "Planejar por mim",
-          "text": "Escolha para quando planejar: agora ou um dos próximos doze meses. Escolha o que gosta de comer e o Huerta dá lugar primeiro a essas culturas. Suas escolhas ficam guardadas para o próximo plano até você tocar em “Limpar” ao lado. Ou escolha um tipo de horta (uma horta mista, só hortaliças, hortaliças com flores no fim de cada canteiro, fruta primeiro ou ervas e flores) e o Huerta preenche os canteiros com culturas que podem ir para a terra nessa época na sua região. Cada canteiro recebe uma família. Cebola e alho ficam longe de ervilha e feijão, as culturas altas vão para o lado norte e cada cultura vai para onde tem o sol de que precisa. Nenhuma família volta ao canteiro do ano passado. O que está plantado fica. Com canteiros selecionados, só esses são planejados. Se nada vai para a terra nessa época, ele planeja para o próximo mês em que algo vai."
+          "text": "Escolha para quando planejar: agora ou um dos próximos doze meses. Escolha o que gosta de comer e o Huerta dá lugar primeiro a essas culturas. Suas escolhas ficam guardadas para o próximo plano até você tocar em “Limpar” ao lado. Ou escolha um tipo de horta (uma horta mista, só hortaliças, hortaliças com flores no fim de cada canteiro, fruta primeiro ou ervas e flores) e o Huerta preenche os canteiros com culturas que podem ir para a terra nessa época na sua região. Cada canteiro recebe uma família. Cebola e alho ficam longe de ervilha e feijão, as culturas altas vão para o lado norte e cada cultura vai para onde tem o sol de que precisa. Nenhuma família volta ao canteiro do ano passado. O que está plantado fica. Com canteiros selecionados, só esses são planejados. Se nada vai para a terra nessa época, ele planeja para o próximo mês em que algo vai. Ele também planeja o que vem depois de cada colheita, cerca de um ano à frente."
         },
         "undo": {
           "title": "Desfazer",
@@ -228,7 +228,7 @@
         },
         "timeline": {
           "title": "Linha do tempo",
-          "text": "Deslize para ver sua horta nas próximas semanas: o que cresce, o que está pronto e o que o frio vai matar. Plantas claras estão planejadas, mas ainda não estão na terra."
+          "text": "Deslize para ver sua horta nas próximas semanas: o que cresce, o que está pronto, o que vem depois de cada colheita e o que o frio vai matar. Plantas claras estão planejadas, mas ainda não estão na terra."
         },
         "sun": {
           "title": "Este ponto",
@@ -240,7 +240,11 @@
         },
         "facts": {
           "title": "Como cresce aqui",
-          "text": "Quantas plantas cabem, a que distância, quando ficam prontas e que família deve vir no ano seguinte."
+          "text": "Quantas plantas cabem, a que distância e quando ficam prontas."
+        },
+        "then": {
+          "title": "Depois",
+          "text": "O que vai para este lugar quando a cultura termina, e por volta de quando. O Huerta planeja cerca de um ano à frente, cada cultura de uma família diferente das anteriores, e as datas mudam junto quando uma cultura vai para a terra mais tarde ou cresce mais rápido. Toque em uma para escolher outra ou deixar o lugar vazio. O Huerta continua a partir da sua escolha. Onde nada vem depois, os dados da cultura dizem que família deve vir no ano que vem."
         },
         "ifNow": {
           "title": "Se for plantado hoje",
@@ -271,7 +275,7 @@
         },
         "finish": {
           "title": "Quando uma cultura acaba",
-          "text": "Quando você colher o último ou a cultura se perder, diga isso no canteiro dela: colhida, ou perdida e por quê. Ela vai para \"Esta temporada\". No ano seguinte o Huerta mantém cada família fora dos canteiros onde acabou de estar."
+          "text": "Quando você colher o último ou a cultura se perder, diga isso no canteiro dela: colhida, ou perdida e por quê. Ela vai para \"Esta temporada\". A cultura prevista para depois ocupa o lugar. No ano seguinte o Huerta mantém cada família fora dos canteiros onde acabou de estar."
         }
       }
     },
