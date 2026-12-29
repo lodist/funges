@@ -89,6 +89,68 @@
     "location": "Emplacement",
     "dataNerd": "Voir les données de la zone"
   },
+  "pickingRules": {
+    "title": "Règles de cueillette des champignons",
+    "permit": {
+      "none": "Pas d'autorisation nécessaire",
+      "stateLand": "Pas d'autorisation nécessaire sur les terres de l'État",
+      "some_areas": "Autorisation nécessaire dans certaines zones",
+      "required": "Autorisation nécessaire",
+      "visitors": "Les visiteurs ont besoin d'une autorisation",
+      "varies": "Les règles varient selon le lieu",
+      "banned": "Interdit sur les terrains publics",
+      "unclear": "Demandez d'abord au parc",
+      "unknown": "Demandez d'abord aux autorités"
+    },
+    "upTo": "{{amount}} par jour au maximum",
+    "ask": {
+      "unclear": "Les règles des terrains publics interdisent d'emporter des plantes et ne parlent pas des champignons. Demandez au parc ou au service forestier avant de cueillir.",
+      "unknown": "Nous n'avons pas pu confirmer les règles ici. Demandez au service forestier ou aux autorités locales avant de cueillir."
+    },
+    "ownUse": "Ces règles valent pour votre consommation personnelle. La vente en a d'autres.",
+    "limit": {
+      "none": "Aucune limite par jour n'est fixée.",
+      "varies": "La limite par jour varie selon le lieu.",
+      "unknown": "Nous n'avons pas trouvé de limite par jour. Renseignez-vous si vous comptez en cueillir beaucoup."
+    },
+    "notes": {
+      "martialLaw": "Beaucoup de forêts sont fermées à cause de la loi martiale. Demandez à l'administration régionale avant de partir.",
+      "publicForests": "La limite vaut pour les forêts publiques.",
+      "smallAmounts": "Seules de petites quantités sont autorisées.",
+      "lowerForSome": "Certaines espèces ont une limite plus basse.",
+      "locals": "Des règles différentes s'appliquent aux habitants.",
+      "owner": "Sur un terrain privé, il faut l'accord du propriétaire.",
+      "signs": "Des panneaux signalent les zones fermées ou soumises à autorisation.",
+      "local": "Certaines zones peuvent avoir leurs propres règles.",
+      "land": "Les forêts d'État, les parcs et les autres terrains publics ont chacun leurs règles.",
+      "listed": "Seules les espèces de la liste officielle peuvent être cueillies.",
+      "noHobbyPermit": "Nous n'avons trouvé aucune autorisation pour les cueilleurs amateurs.",
+      "pathsOnly": "Dans les forêts privées, il faut rester sur les chemins et les routes.",
+      "closedUntil": "Cueillette interdite du 1er au {{day}} de chaque mois.",
+      "evenDays": "Seulement les jours pairs du mois.",
+      "closedWeekdays": "Jours interdits : {{days}}.",
+      "openWeekdays": "Jours de cueillette : {{days}}.",
+      "daylight": "Seulement de jour.",
+      "hours": "Seulement de {{from}} à {{to}}.",
+      "fromToNightfall": "Seulement de {{from}} à la tombée de la nuit.",
+      "untilFromOctober": "À partir d'octobre, seulement jusqu'à {{to}}.",
+      "season": "{{species}} : seulement du {{from}} au {{to}}.",
+      "seasonFrom": "{{species}} : seulement à partir du {{from}}.",
+      "bannedIn": "Interdit à : {{places}}.",
+      "groups": "3 personnes par groupe au maximum, sauf les familles.",
+      "noEvents": "La cueillette organisée en groupe est interdite.",
+      "minSize": "Des tailles minimales s'appliquent.",
+      "protected": "Les espèces protégées ne peuvent pas être cueillies.",
+      "noRakes": "Les râteaux et les crochets sont interdits.",
+      "basket": "Utilisez un panier, pas un sac en plastique.",
+      "closedCaesar": "L'amanite des Césars ne peut pas être cueillie tant qu'elle est encore fermée, en forme d'œuf."
+    },
+    "truffles": "Ces règles ne concernent pas les truffes, qui ont souvent les leurs.",
+    "reserves": "Les réserves naturelles et les parcs nationaux interdisent souvent la cueillette.",
+    "official": "Source officielle",
+    "source": "Source",
+    "checked": "Vérifié le {{date}}. Les règles changent : seul le texte officiel fait foi."
+  },
   "onboarding": {
     "title": "Explorer les espèces sauvages",
     "description": "Utilisez la carte pour découvrir des lieux de cueillette et des espèces.",

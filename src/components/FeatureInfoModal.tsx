@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { getRepresentativeLngLat } from '@/lib/geo';
-import { getSpeciesImage } from '@/lib/utils';
+import { cn, getSpeciesImage } from '@/lib/utils';
 import { getScoreColor } from '@/lib/scoreColor';
 import { CATEGORY_FILTERS, SPECIES_DATA, speciesNameKey } from '@/data/species';
 import { CATEGORY_ICONS } from '@/lib/categoryIcons';
@@ -26,6 +26,7 @@ import {
   formatBloomDate,
 } from '@/lib/bloom';
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
+import { PickingRules } from '@/components/PickingRules';
 import { ZoomableImage } from '@/components/ZoomableImage';
 
 interface FeatureInfoModalProps {
@@ -141,6 +142,7 @@ export default function FeatureInfoModal({
         name: getSpeciesDisplayName(key),
         scientificName: speciesData?.scientificName || cleanKey,
         category: speciesData?.category,
+        psychoactive: speciesData?.psychoactive,
         image: getSpeciesImage(cleanKey),
       };
     })
@@ -159,6 +161,14 @@ export default function FeatureInfoModal({
     activeCategory === 'all'
       ? speciesEntries
       : speciesEntries.filter(entry => entry.category === activeCategory);
+  // The picking rules are for mushrooms to eat: nothing beside a list of
+  // berries, nor beside liberty caps or truffles, which have other laws.
+  const isTruffle = (entry: { key: string }) => entry.key.startsWith('truffle');
+  const hasTruffles = shownEntries.some(isTruffle);
+  const hasMushrooms = shownEntries.some(
+    entry =>
+      entry.category === 'mushroom' && !entry.psychoactive && !isTruffle(entry)
+  );
   const chips = [
     { value: 'all', label: tSpecies('allTypes'), icon: CATEGORY_ICONS.all },
     ...categoryFilters.map(({ value, labelKey }) => ({
@@ -210,7 +220,14 @@ export default function FeatureInfoModal({
             />
           )}
         </DialogHeader>
-        <div className='max-h-[70vh] overflow-y-auto pr-2'>
+        {/* Opened picking rules take room from this list, but leave it a row or
+            two; past that the whole panel scrolls. */}
+        <div
+          className={cn(
+            'max-h-[70vh] overflow-y-auto pr-2',
+            shownEntries.length > 1 ? 'min-h-36' : 'min-h-fit'
+          )}
+        >
           <div className='space-y-3'>
             {bloomPeak !== null && bloomDay !== undefined && (
               <div className='flex items-center space-x-3 p-2 sm:p-3 bg-muted rounded-lg'>
@@ -320,6 +337,9 @@ export default function FeatureInfoModal({
             ))}
           </div>
         </div>
+        {hasMushrooms && (
+          <PickingRules feature={feature} truffles={hasTruffles} />
+        )}
         <DialogFooter className='pt-2 sm:pt-4 flex flex-row flex-wrap justify-end gap-2'>
           {!hideDirections && (
             <Button onClick={handleDirections} className='flex-1 sm:flex-none'>

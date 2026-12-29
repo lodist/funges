@@ -89,6 +89,68 @@
     "location": "Location",
     "dataNerd": "View Area Data"
   },
+  "pickingRules": {
+    "title": "Mushroom picking rules",
+    "permit": {
+      "none": "No permit needed",
+      "stateLand": "No permit needed on state land",
+      "some_areas": "Permit needed in some areas",
+      "required": "Permit needed",
+      "visitors": "Visitors need a permit",
+      "varies": "Rules differ from place to place",
+      "banned": "Banned on public land",
+      "unclear": "Ask the park first",
+      "unknown": "Ask the authority first"
+    },
+    "upTo": "up to {{amount}} a day",
+    "ask": {
+      "unclear": "The rules for public land forbid taking plants and don't mention mushrooms. Ask the park or the forest office before you pick.",
+      "unknown": "We couldn't confirm the rules here. Ask the forest office or the local authority before you pick."
+    },
+    "ownUse": "These rules are for your own use. Other rules apply if you sell them.",
+    "limit": {
+      "none": "No daily limit is set.",
+      "varies": "The daily limit differs from place to place.",
+      "unknown": "We found no daily limit. Ask if you plan to take a lot."
+    },
+    "notes": {
+      "martialLaw": "Many forests are closed under martial law. Ask the regional administration before you go.",
+      "publicForests": "The limit is for public forests.",
+      "smallAmounts": "Only small amounts are allowed.",
+      "lowerForSome": "Some species have a lower limit.",
+      "locals": "Different rules apply to locals.",
+      "owner": "On private land you need the owner's permission.",
+      "signs": "Signs mark areas that are closed or need a permit.",
+      "local": "Local areas can have their own rules.",
+      "land": "State forests, parks and other public land each have their own rules.",
+      "listed": "Only the species on the official list may be picked.",
+      "noHobbyPermit": "We found no permit for hobby pickers.",
+      "pathsOnly": "In private forests you must stay on paths and roads.",
+      "closedUntil": "No picking from day 1 to day {{day}} of each month.",
+      "evenDays": "Only on even dates.",
+      "closedWeekdays": "Closed days: {{days}}.",
+      "openWeekdays": "Picking days: {{days}}.",
+      "daylight": "Only in daylight.",
+      "hours": "Only from {{from}} to {{to}}.",
+      "fromToNightfall": "Only from {{from}} to nightfall.",
+      "untilFromOctober": "From October only until {{to}}.",
+      "season": "{{species}}: only from {{from}} to {{to}}.",
+      "seasonFrom": "{{species}}: only from {{from}}.",
+      "bannedIn": "Banned in: {{places}}.",
+      "groups": "At most 3 people in a group, families excepted.",
+      "noEvents": "Organised group picking is banned.",
+      "minSize": "Minimum sizes apply.",
+      "protected": "Protected species may not be picked.",
+      "noRakes": "Rakes and hooks are banned.",
+      "basket": "Carry them in a basket, not in a plastic bag.",
+      "closedCaesar": "Caesar's mushrooms may not be picked while still closed like an egg."
+    },
+    "truffles": "These rules don't cover truffles, which often have their own.",
+    "reserves": "Nature reserves and national parks often ban picking.",
+    "official": "Official source",
+    "source": "Source",
+    "checked": "Checked on {{date}}. Rules change: the official text counts."
+  },
   "onboarding": {
     "title": "Explore wild species",
     "description": "Use the map to discover foraging spots and species.",

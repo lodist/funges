@@ -89,6 +89,68 @@
     "location": "Località",
     "dataNerd": "Vedi dati area"
   },
+  "pickingRules": {
+    "title": "Regole per la raccolta dei funghi",
+    "permit": {
+      "none": "Non serve un permesso",
+      "stateLand": "Sui terreni dello Stato non serve un permesso",
+      "some_areas": "Serve un permesso in alcune zone",
+      "required": "Serve un permesso",
+      "visitors": "Chi viene da fuori ha bisogno di un permesso",
+      "varies": "Le regole cambiano da luogo a luogo",
+      "banned": "Vietato sui terreni pubblici",
+      "unclear": "Chiedi prima al parco",
+      "unknown": "Chiedi prima alle autorità"
+    },
+    "upTo": "al massimo {{amount}} al giorno",
+    "ask": {
+      "unclear": "Le regole dei terreni pubblici vietano di portare via piante e non parlano di funghi. Chiedi al parco o all'ufficio forestale prima di raccogliere.",
+      "unknown": "Non abbiamo potuto confermare le regole qui. Chiedi all'ufficio forestale o alle autorità locali prima di raccogliere."
+    },
+    "ownUse": "Queste regole valgono per il consumo personale. Per la vendita ce ne sono altre.",
+    "limit": {
+      "none": "Non è fissato un limite giornaliero.",
+      "varies": "Il limite giornaliero cambia da luogo a luogo.",
+      "unknown": "Non abbiamo trovato un limite giornaliero. Informati se pensi di raccoglierne molti."
+    },
+    "notes": {
+      "martialLaw": "Molti boschi sono chiusi per la legge marziale. Chiedi all'amministrazione regionale prima di andare.",
+      "publicForests": "Il limite vale per i boschi pubblici.",
+      "smallAmounts": "Sono permesse solo piccole quantità.",
+      "lowerForSome": "Per alcune specie il limite è più basso.",
+      "locals": "Per i residenti valgono regole diverse.",
+      "owner": "Sui terreni privati serve il permesso del proprietario.",
+      "signs": "I cartelli segnalano le zone chiuse o dove serve un permesso.",
+      "local": "Alcune zone possono avere regole proprie.",
+      "land": "Foreste statali, parchi e altri terreni pubblici hanno ciascuno le proprie regole.",
+      "listed": "Si possono raccogliere solo le specie dell'elenco ufficiale.",
+      "noHobbyPermit": "Non abbiamo trovato alcun permesso per raccoglitori amatoriali.",
+      "pathsOnly": "Nei boschi privati devi restare su sentieri e strade.",
+      "closedUntil": "Raccolta vietata dal giorno 1 al giorno {{day}} di ogni mese.",
+      "evenDays": "Solo nei giorni pari del mese.",
+      "closedWeekdays": "Giorni di divieto: {{days}}.",
+      "openWeekdays": "Giorni di raccolta: {{days}}.",
+      "daylight": "Solo con la luce del giorno.",
+      "hours": "Solo dalle {{from}} alle {{to}}.",
+      "fromToNightfall": "Solo dalle {{from}} al calar della notte.",
+      "untilFromOctober": "Da ottobre solo fino alle {{to}}.",
+      "season": "{{species}}: solo dal {{from}} al {{to}}.",
+      "seasonFrom": "{{species}}: solo a partire dal {{from}}.",
+      "bannedIn": "Vietato a: {{places}}.",
+      "groups": "Al massimo 3 persone per gruppo, famiglie escluse.",
+      "noEvents": "La raccolta organizzata in gruppo è vietata.",
+      "minSize": "Valgono dimensioni minime.",
+      "protected": "Le specie protette non si possono raccogliere.",
+      "noRakes": "Rastrelli e uncini sono vietati.",
+      "basket": "Usa un cestino, non un sacchetto di plastica.",
+      "closedCaesar": "L'ovolo buono non si può raccogliere finché è ancora chiuso."
+    },
+    "truffles": "Queste regole non riguardano i tartufi, che spesso ne hanno di proprie.",
+    "reserves": "Riserve naturali e parchi nazionali spesso vietano la raccolta.",
+    "official": "Fonte ufficiale",
+    "source": "Fonte",
+    "checked": "Verificato il {{date}}. Le regole cambiano: vale il testo ufficiale."
+  },
   "onboarding": {
     "title": "Esplora le specie selvatiche",
     "description": "Usa la mappa per scoprire luoghi di raccolta e specie.",
