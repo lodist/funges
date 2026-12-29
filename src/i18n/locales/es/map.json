@@ -107,7 +107,7 @@
       "unclear": "Las normas del terreno público prohíben llevarse plantas y no mencionan las setas. Pregunta en el parque o en la oficina forestal antes de coger.",
       "unknown": "No hemos podido confirmar las normas aquí. Pregunta en la oficina forestal o a la autoridad local antes de coger."
     },
-    "ownUse": "Estas normas son para consumo propio. Para vender hay otras.",
+    "ownUse": "Estas normas son para consumo propio. Para vender puede haber otras.",
     "limit": {
       "none": "No hay un límite diario fijado.",
       "varies": "El límite diario cambia según el lugar.",

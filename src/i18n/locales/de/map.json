@@ -107,7 +107,7 @@
       "unclear": "Auf öffentlichem Land ist es verboten, Pflanzen mitzunehmen. Pilze werden in den Regeln nicht erwähnt. Frag vor dem Sammeln beim Park oder Forstamt nach.",
       "unknown": "Wir konnten die Regeln hier nicht bestätigen. Frag vor dem Sammeln beim Forstamt oder bei der örtlichen Behörde nach."
     },
-    "ownUse": "Diese Regeln gelten für den eigenen Bedarf. Für den Verkauf gelten andere.",
+    "ownUse": "Diese Regeln gelten für den eigenen Bedarf. Für den Verkauf können andere gelten.",
     "limit": {
       "none": "Es gibt keine feste Tagesmenge.",
       "varies": "Die erlaubte Tagesmenge ist je nach Ort verschieden.",

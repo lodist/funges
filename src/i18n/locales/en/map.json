@@ -107,7 +107,7 @@
       "unclear": "The rules for public land forbid taking plants and don't mention mushrooms. Ask the park or the forest office before you pick.",
       "unknown": "We couldn't confirm the rules here. Ask the forest office or the local authority before you pick."
     },
-    "ownUse": "These rules are for your own use. Other rules apply if you sell them.",
+    "ownUse": "These rules are for your own use. Selling can have other rules.",
     "limit": {
       "none": "No daily limit is set.",
       "varies": "The daily limit differs from place to place.",
