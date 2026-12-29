@@ -1,9 +1,7 @@
-"""Forecast-day tile scoring + two-point interpolation props for the regional MapLayer scripts.
+"""Scores of the map's land pieces from the places around them, and what the map stores of them.
 
-The today tileset is unchanged (built by the existing script path). This module adds
-the forward days: it reuses the same Delaunay-neighbour Gaussian combine the script
-uses for today, evaluating every forecast day from ONE neighbour search per triangle,
-and stores only the two endpoints (d0 today, d6 last day) so the client can interpolate.
+A piece holds two scores per species, today's (d0) and the last forecast day's (d6); the app interpolates between
+them. Used by maplayer.py.
 """
 from __future__ import annotations
 import numpy as np
@@ -44,7 +42,8 @@ def interp_props(today_scores, d6_scores, threshold: float = INTERP_THRESHOLD) -
 
 
 def _combine_topk(values: np.ndarray, weights: np.ndarray) -> float:
-    """Gaussian top-30%-median combine — same rule as the today loop in *_MapLayer.py."""
+    """One piece's score from the places near it: the median of the nearest 30% where at least 20 have a score,
+    otherwise their mean, weighted by nearness."""
     m = np.isfinite(values)
     if not np.any(m):
         return np.nan
@@ -57,45 +56,67 @@ def _combine_topk(values: np.ndarray, weights: np.ndarray) -> float:
     return float(np.dot(v, w) / s) if s > 0 else np.nan
 
 
-def score_days(tree, xy_m, tri_centroids_m, valid_tris, tri_id_to_raster,
-               species_validsets, species_arrays_by_day, *,
-               base_radius_km: float = 4, max_radius_km: float = 30,
-               min_neighbors: int = 2, sigma_m: float = 10000.0):
-    """Per-triangle scores for every day in ``species_arrays_by_day``.
+def last_day(today, first, last):
+    """The last forecast day's scores: today's as the scoring published them, moved by the forecast's change from its
+    first to its last day, within 0 and 10. Without a forecast a piece holds today's, never 0."""
+    moved = np.clip(today + (last - first), 0.0, 10.0)
+    return np.where(np.isfinite(moved), moved, today)
 
-    species_arrays_by_day: list (len = n_days) of {species: np.ndarray aligned to xy_m}.
-    Returns {tri_id: [ {species: score} per day ]}; index 0 == today (d0). One
-    neighbour search per triangle is reused across all days.
-    """
-    n_days = len(species_arrays_by_day)
-    out: dict = {}
-    for tri_id, centroid_m in tri_centroids_m.items():
-        if tri_id not in valid_tris:
+
+def nearest_places(tree, centres, *, base_radius_km=4, max_radius_km=30, min_neighbors=2):
+    """Each centre's places within base_radius_km, or within a wider circle, up to about max_radius_km, until it has
+    min_neighbors."""
+    r_m, r_max = base_radius_km * 1000.0, max_radius_km * 1000.0
+    near = tree.query_ball_point(centres, r_m, return_sorted=False)
+    while r_m < r_max:
+        few = np.flatnonzero(np.fromiter(map(len, near), int, len(near)) < min_neighbors)
+        if not len(few):
+            break
+        r_m *= 1.6
+        near[few] = tree.query_ball_point(centres[few], r_m, return_sorted=False)
+    return near
+
+
+def score_pieces(tree, xy_m, centres, cover, habitats, values, *, sigma_m=10000.0, chunk=500):
+    """Every piece's scores on every day: (days x pieces x species), NaN where the piece's land cover is not the
+    species' or no place near it has a score.
+
+    centres: the pieces' middles, in the metres of xy_m, the places' (`tree`). habitats: each species' land-cover
+    codes. values: the places' own scores (places x days x species). Pieces with as many places near them and the same
+    land cover are scored together."""
+    out = np.full((values.shape[1], len(centres), len(habitats)), np.nan)
+    if not len(centres):
+        return out
+    near = nearest_places(tree, centres)
+    count = np.fromiter(map(len, near), int, len(near))
+    for code in np.unique(cover):
+        species = np.flatnonzero([code in codes for codes in habitats])
+        if not len(species):
             continue
-        r_m, r_max = base_radius_km * 1000.0, max_radius_km * 1000.0
-        idxs = tree.query_ball_point(centroid_m, r_m)
-        while len(idxs) < min_neighbors and r_m < r_max:
-            r_m *= 1.6
-            idxs = tree.query_ball_point(centroid_m, r_m)
-        if not idxs:
-            continue
-        idxs = np.asarray(idxs, dtype=int)
-        dists_m = np.linalg.norm(xy_m[idxs] - centroid_m, axis=1)
-        neigh_w = np.exp(-(dists_m ** 2) / (2.0 * sigma_m ** 2))
-        tri_rv = tri_id_to_raster.get(tri_id)
-        if tri_rv is None:
-            continue
-        per_day = []
-        for di in range(n_days):
-            arrays = species_arrays_by_day[di]
-            day_scores = {}
-            for species, vset in species_validsets.items():
-                if tri_rv not in vset:
-                    continue
-                # Keep NaN (don't coerce to 0): the caller must tell "no forward data for
-                # this day/neighbourhood" apart from a real 0 score, and hold today flat
-                # instead of fading the polygon to zero (whole-region collapse otherwise).
-                day_scores[species] = _combine_topk(arrays[species][idxs], neigh_w)
-            per_day.append(day_scores)
-        out[tri_id] = per_day
+        for n in np.unique(count[(cover == code) & (count > 0)]):
+            same = np.flatnonzero((cover == code) & (count == n))
+            for part in np.split(same, range(chunk, len(same), chunk)):
+                idx = np.array(near[part].tolist())
+                dist = np.linalg.norm(xy_m[idx] - centres[part][:, None], axis=2)
+                weights = np.exp(-(dist ** 2) / (2.0 * sigma_m ** 2))
+                scores = _combine(values[idx][..., species], weights)
+                out[np.ix_(range(len(out)), part, species)] = scores.swapaxes(0, 1)
+    return out
+
+
+def _combine(values, weights):
+    """_combine_topk of many pieces at once: values (pieces x places x days x species), weights (pieces x places)."""
+    finite = np.isfinite(values)
+    n = finite.sum(axis=1)
+    w = weights[:, :, None, None] * finite
+    total = w.sum(axis=1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        out = np.where(total > 0, (np.where(finite, values, 0.0) * w).sum(axis=1) / total, np.nan)
+    places = weights.shape[1]
+    if places >= 20:
+        k = max(5, int(0.3 * places))
+        top = np.argpartition(-weights, k - 1, axis=1)[:, :k]
+        out = np.where(n == places, np.median(np.take_along_axis(values, top[:, :, None, None], axis=1), axis=1), out)
+        for i, d, s in zip(*np.nonzero((n >= 20) & (n < places))):
+            out[i, d, s] = _combine_topk(values[i, :, d, s], weights[i])
     return out

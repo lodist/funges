@@ -442,9 +442,9 @@ def build_spectacles(master_path, region_code, r2_prefix, to_pmtiles, upload, *,
 
     Each MapLayer script calls this once at its end. The master is downloaded once
     for all of them, and a spectacle that fails is printed while the others still
-    run. `land` (the land-cover pieces the region's species layers are drawn on,
-    `raster_val` and geometry) goes to the builders that take it. Returns {name: that
-    builder's summary, or None if it failed}.
+    run. `land` loads the land-cover pieces the region's species layers are drawn on
+    (`raster_val` and geometry) for the builders that take them, once and only if one is
+    in season. Returns {name: that builder's summary, or None if it failed}.
     """
     import traceback
 
@@ -455,11 +455,14 @@ def build_spectacles(master_path, region_code, r2_prefix, to_pmtiles, upload, *,
         print(f"Spectacles: none in season on {today}, skipped.")
         return {}
     local, downloaded = _local_master(master_path)
-    out = {}
+    out, pieces = {}, None
     try:
         for name, build in due:
             try:
-                extra = {"land": land} if "land" in inspect.signature(build).parameters else {}
+                extra = {}
+                if land is not None and "land" in inspect.signature(build).parameters:
+                    pieces = land() if pieces is None else pieces
+                    extra = {"land": pieces}
                 out[name] = build(local, region_code, r2_prefix, to_pmtiles, upload, today=today, **extra)
             except Exception:
                 traceback.print_exc()

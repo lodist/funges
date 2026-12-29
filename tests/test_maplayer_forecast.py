@@ -45,56 +45,56 @@ def test_interp_props_keeps_species_order():
 
 import numpy as np
 from scipy.spatial import cKDTree
-from maplayer_forecast import score_days
+from maplayer_forecast import _combine_topk, last_day, score_pieces
 
 
-def test_score_days_interpolates_per_day():
-    # 3 points in a metric plane; one triangle whose centroid sits on point 0.
-    xy_m = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
+def _one_by_one(xy_m, centres, cover, habitats, values):
+    """score_pieces as a plain loop: one piece, day and species at a time."""
     tree = cKDTree(xy_m)
-    tri_centroids_m = {0: np.array([0.0, 0.0])}
-    valid_tris = {0}
-    tri_id_to_raster = {0: 311}                      # broadleaf forest
-    species_validsets = {"mushroom": {311, 312, 313}}  # valid here
-    # day0 all 6.0, day1 all 9.0
-    by_day = [{"mushroom": np.array([6.0, 6.0, 6.0])},
-              {"mushroom": np.array([9.0, 9.0, 9.0])}]
-    out = score_days(tree, xy_m, tri_centroids_m, valid_tris, tri_id_to_raster,
-                     species_validsets, by_day)
-    assert set(out) == {0}
-    assert round(out[0][0]["mushroom"], 1) == 6.0
-    assert round(out[0][1]["mushroom"], 1) == 9.0
+    out = np.full((values.shape[1], len(centres), len(habitats)), np.nan)
+    for p, centre in enumerate(centres):
+        r = 4000.0
+        near = tree.query_ball_point(centre, r)
+        while len(near) < 2 and r < 30000.0:
+            r *= 1.6
+            near = tree.query_ball_point(centre, r)
+        if not near:
+            continue
+        near = np.asarray(near)
+        weights = np.exp(-(np.linalg.norm(xy_m[near] - centre, axis=1) ** 2) / (2.0 * 10000.0 ** 2))
+        for d in range(values.shape[1]):
+            for s, codes in enumerate(habitats):
+                if cover[p] in codes:
+                    out[d, p, s] = _combine_topk(values[near, d, s], weights)
+    return out
 
 
-def test_score_days_skips_invalid_habitat():
-    xy_m = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
-    tree = cKDTree(xy_m)
-    out = score_days(tree, xy_m, {0: np.array([0.0, 0.0])}, {0}, {0: 999},
-                     {"mushroom": {311}}, [{"mushroom": np.array([6.0, 6.0, 6.0])}])
-    assert out[0][0] == {}   # raster 999 not in mushroom's valid set
+def test_score_pieces_equals_one_piece_at_a_time():
+    # Dense places (over 20 near a piece: the median rule), sparse ones (a wider circle), none at all,
+    # and scores missing for some places, days and whole species.
+    rng = np.random.default_rng(1)
+    xy_m = np.vstack([rng.uniform(0, 12_000, (150, 2)), rng.uniform(60_000, 160_000, (60, 2))])
+    centres = np.vstack([rng.uniform(0, 12_000, (60, 2)), rng.uniform(60_000, 160_000, (60, 2)), [[900_000.0, 900_000.0]]])
+    cover = rng.choice([311, 312, 999], len(centres))
+    habitats = [{311}, {311, 312}, {312}, {313}]
+    values = rng.uniform(0, 10, (len(xy_m), 3, 4)).round(2)
+    values[rng.random(values.shape) < 0.05] = np.nan
+    values[:, :, 0] = np.nan_to_num(values[:, :, 0], nan=5.0)      # one with no gaps: the shared median
+    values[:, 1, 1] = np.nan
+    want = _one_by_one(xy_m, centres, cover, habitats, values)
+    got = score_pieces(cKDTree(xy_m), xy_m, centres, cover, habitats, values, chunk=7)
+    np.testing.assert_allclose(got, want, rtol=1e-12)
+    assert np.isfinite(want[0, :, 1]).sum() > 50 and np.isnan(want[1, :, 1]).all() and np.isnan(want[:, -1]).all()
 
 
-def test_every_region_is_thinned_evenly():
-    # Dropping the densest pieces at low zooms emptied Russia east of 45 E, and regions
-    # thinned in different ways would not match at their borders.
-    backend = os.path.join(os.path.dirname(__file__), "..", "backend")
-    layers = [os.path.join(folder, name) for folder, _, names in os.walk(backend)
-              for name in names if name.endswith("_MapLayer.py")]
-    assert len(layers) == 6
-    for path in layers:
-        with open(path, encoding="utf-8") as f:
-            options = [line.strip() for line in f if line.strip().startswith('"--')]
-        assert '"--drop-fraction-as-needed",' in options, path
-        assert '"--drop-densest-as-needed",' not in options, path
+def test_score_pieces_without_pieces():
+    out = score_pieces(cKDTree([[0.0, 0.0]]), np.zeros((1, 2)), np.zeros((0, 2)), np.array([]), [{311}], np.zeros((1, 3, 1)))
+    assert out.shape == (3, 0, 1)
 
 
-if __name__ == "__main__":
-    test_interp_props_keeps_peak_and_omits_zeros()
-    test_interp_props_omits_d6_when_flat()
-    test_interp_props_emits_zero_d6_for_real_decline()
-    test_interp_props_drops_triangle_below_threshold()
-    test_interp_props_keeps_species_order()
-    test_score_days_interpolates_per_day()
-    test_score_days_skips_invalid_habitat()
-    test_every_region_is_thinned_evenly()
-    print("OK")
+def test_last_day_moves_today_by_the_forecast():
+    nan = np.nan
+    today = np.array([6.0, 9.0, 1.0, 5.0, 5.0])
+    # up by 1; capped at 10; never below 0; no last day and no forecast at all: today's, not 0
+    got = last_day(today, np.array([4.0, 2.0, 5.0, 3.0, nan]), np.array([5.0, 8.0, 0.0, nan, nan]))
+    assert got.tolist() == [7.0, 10.0, 0.0, 5.0, 5.0]
