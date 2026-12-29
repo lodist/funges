@@ -1426,7 +1426,9 @@ PHENOLOGY_PATH = Path(__file__).resolve().parent / "generated" / "phenology.json
 def attach_phenology(species_params, region, path=None, fetch=None):
     """The learned plant seasons (tools/fit_phenology.py) for the region's species that ship
     one: a weekly grid per continent, on R2 and checked against the sha256 recorded here. A
-    file that cannot be fetched or fails its checksum leaves those species on their months."""
+    file that cannot be fetched or fails its checksum leaves those species on their months.
+    Russia reads Europe's, as it does North Europe's settings: that grid was learned on the
+    sightings up to 46° E, Russia's too, and the places beyond it keep their months."""
     try:
         path = r2.generated(path or PHENOLOGY_PATH)
     except Exception as error:
@@ -1434,7 +1436,8 @@ def attach_phenology(species_params, region, path=None, fetch=None):
         return
     if not path.exists():
         return
-    entry = json.loads(path.read_text(encoding="utf-8"))["continents"].get(era5_normals.CONTINENT[region])
+    entry = json.loads(path.read_text(encoding="utf-8"))["continents"].get(
+        era5_normals.CONTINENT[settings_region(region)])
     if not entry or not set(entry["species"]) & set(species_params):
         return
     try:
