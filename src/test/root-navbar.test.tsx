@@ -2,6 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/react';
 import type { ComponentType, ReactNode } from 'react';
 import '@/i18n';
+import {
+  HUERTA_PAGES,
+  INDEXED_LANGUAGES,
+  localizedPath,
+} from '@/lib/seo-pages';
 
 /**
  * The phone bar steps aside while a page scrolls down. The map never scrolls,
@@ -57,5 +62,46 @@ describe('the phone nav bar', () => {
     pathname.current = `${base}map`;
     rerender(<Root />);
     expect(nav.className).not.toContain(HIDDEN);
+  });
+});
+
+/**
+ * A map fills the page's height, so on a phone its page has to have one. With
+ * the map's address unknown to the root (it knew only the English and German
+ * ones), the garden map loaded into a box 0 px tall: a blank screen.
+ */
+describe('the page frame, in every language', () => {
+  const frame = (path: string) => {
+    pathname.current = base + path.slice(1);
+    const { container, unmount } = render(<Root />);
+    const main = container.querySelector('main main')!;
+    const classes = [main.className, main.firstElementChild!.className];
+    unmount();
+    return classes.map(c => c.split(' '));
+  };
+
+  it.each(INDEXED_LANGUAGES)('gives the maps the whole screen: %s', lang => {
+    const map = HUERTA_PAGES.map[lang];
+    for (const path of ['/map', '/map/', map, `${map}/`]) {
+      const [main, page] = frame(path);
+      expect(main, path).toContain('overflow-hidden');
+      expect(page, path).toContain('h-full');
+    }
+  });
+
+  it.each(INDEXED_LANGUAGES)('puts no padding on front pages: %s', lang => {
+    for (const front of ['/', '/terra/', '/huerta/']) {
+      const path = localizedPath(front, lang);
+      expect(frame(path)[1], path).not.toContain('p-4');
+      expect(frame(path.replace(/(.)\/$/, '$1'))[1], path).not.toContain('p-4');
+    }
+  });
+
+  it.each(INDEXED_LANGUAGES)('leaves the other pages scrolling: %s', lang => {
+    for (const path of [HUERTA_PAGES.crops[lang], '/species/']) {
+      const [main, page] = frame(path);
+      expect(main, path).toContain('overflow-y-auto');
+      expect(page, path).toContain('p-4');
+    }
   });
 });
