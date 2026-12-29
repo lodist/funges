@@ -52,7 +52,7 @@
     "search": "Rechercher une espèce...",
     "clear": "Effacer la sélection",
     "noResults": "Aucune espèce trouvée",
-    "notAvailableOffline": "Not available offline. Download on the Offline Maps page.",
+    "notAvailableOffline": "Non disponible hors ligne. Téléchargez une carte sur la page « Cartes hors ligne ».",
     "notForecastHere": "Pas de prévision pour {{species}} ici."
   },
   "themes": {
