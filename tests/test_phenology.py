@@ -70,6 +70,21 @@ def test_attach_gives_each_shipped_species_its_season_grid(tmp_path):
     assert "phenology" not in params["nettle"]
 
 
+def test_russia_reads_europes_season_as_far_as_its_grid_goes(tmp_path):
+    """Sweet violet was 1 in Russia and 0 across the Estonian border on 29 December 2026."""
+    path, fetch = _write(tmp_path)
+    months = {"season_months": [2, 3, 4]}
+    params = {"elderflower": dict(months)}
+    fp.attach_phenology(params, "RU", path, fetch)
+    on_grid, beyond = (_rows(["2026-12-20"], lon=lon) for lon in (10.0, 60.0))
+    gate = lambda rows, p: sn.season_gate_for_species(rows, "elderflower", p, {})[0]
+    assert gate(on_grid, months) > 0 and gate(on_grid, params["elderflower"]) == 0
+    assert gate(beyond, params["elderflower"]) == gate(beyond, months)
+    australia = {"elderflower": {}}
+    fp.attach_phenology(australia, "ANZ", path, fetch)
+    assert "phenology" not in australia["elderflower"]
+
+
 def test_a_file_that_fails_its_checksum_leaves_the_months(tmp_path, capsys):
     path, fetch = _write(tmp_path, corrupt=True)
     params = {"elderflower": {}}
