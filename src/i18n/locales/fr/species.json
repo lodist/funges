@@ -1197,8 +1197,11 @@
   },
   "page": {
     "title": "{{name}} ({{latin}}) : saison, habitat et sosies",
+    "titleToxic": "{{name}} ({{latin}}) : sosies toxiques, saison et habitat",
     "description": "Reconnaître {{name}} ({{latin}}) : habitat, saison, sosies toxiques et conseils en cuisine.",
+    "descriptionToxic": "Reconnaître {{name}} ({{latin}}) : sosies toxiques comme {{toxic}}, habitat, saison et conseils en cuisine.",
     "descriptionPsychoactive": "Reconnaître {{name}} ({{latin}}), un champignon magique : habitat, saison, sosies mortels et ce que la recherche dit de la psilocybine.",
-    "allSpecies": "Toutes les espèces"
+    "allSpecies": "Toutes les espèces",
+    "seasons": "La saison, lieu par lieu"
   }
 }

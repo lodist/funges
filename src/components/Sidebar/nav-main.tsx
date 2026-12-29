@@ -10,6 +10,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { menuPath } from '@/lib/seo-pages';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -153,7 +154,7 @@ export function NavMain({
 }: {
   items: NavItem[];
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
-  const location = useLocation();
+  const pathname = menuPath(useLocation().pathname);
 
   return (
     <SidebarGroup {...props}>
@@ -164,9 +165,9 @@ export function NavMain({
           // active state comes from them.
           // A page below an entry's own (a data report, a species) keeps it lit.
           const isActive =
-            location.pathname === item.url ||
-            location.pathname.startsWith(`${item.url}/`) ||
-            children.some(sub => location.pathname === sub.url);
+            pathname === item.url ||
+            pathname.startsWith(`${item.url}/`) ||
+            children.some(sub => pathname === sub.url);
 
           if (children.length === 0) {
             return (
@@ -195,7 +196,7 @@ export function NavMain({
               item={item}
               subItems={children}
               isActive={isActive}
-              pathname={location.pathname}
+              pathname={pathname}
             />
           );
         })}

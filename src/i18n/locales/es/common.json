@@ -348,11 +348,12 @@
         "states": "Estados de EE. UU.",
         "auStates": "Estados y territorios de Australia"
       },
-      "title": "Temporada de {{species}}: {{place}}",
+      "seoTitle": "{{title}} ({{months}}, máximo en {{month}})",
       "peak": "Alcanza su máximo en {{month}}.",
       "window": "La temporada principal es {{months}}.",
       "windows": "Tiene más de una temporada: {{first}} y {{last}}.",
       "allYear": "Se encuentra todo el año.",
+      "allYearShort": "todo el año",
       "now": "Ahora está en temporada.",
       "starting": "La temporada está empezando.",
       "ending": "La temporada está terminando.",

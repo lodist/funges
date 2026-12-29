@@ -14,7 +14,8 @@ import { ScorecardLine } from '@/components/ForecastScorecard';
 import { ConditionsMeter } from '@/components/SpeciesSignals';
 import { getRecipesBySpecies, type Recipe } from '@/data/recipes';
 import type { SpeciesWithTranslations } from '@/data/species';
-import { TOXIC_SPECIES, type ToxicSeverity } from '@/data/toxic-species';
+import type { ToxicSeverity } from '@/data/toxic-species';
+import { lookalikesOf } from '@/lib/lookalikes';
 import { AlertTriangle, ChefHat, MapPin } from '@/lib/icons';
 import { cn, getSpeciesImage } from '@/lib/utils';
 import {
@@ -25,7 +26,6 @@ import {
 } from '@/lib/seasons';
 import { useMapStore } from '@/store/mapStore';
 
-const SEVERITY_ORDER: ToxicSeverity[] = ['lethal', 'toxic', 'inedible'];
 const SEVERITY_LABEL: Record<ToxicSeverity, string> = {
   lethal: 'identify:results.lethalLabel',
   toxic: 'identify:results.toxicLabel',
@@ -103,17 +103,7 @@ export function SpeciesBody({
     () => [species.id, ...(species.compositeOf ?? [])],
     [species.id, species.compositeOf]
   );
-  const lookalikes = useMemo(
-    () =>
-      TOXIC_SPECIES.filter(toxic =>
-        toxic.confusedWithSpeciesIds.some(id => ids.includes(id))
-      ).sort(
-        (a, b) =>
-          SEVERITY_ORDER.indexOf(a.severity) -
-          SEVERITY_ORDER.indexOf(b.severity)
-      ),
-    [ids]
-  );
+  const lookalikes = useMemo(() => lookalikesOf(species), [species]);
   // Several look-alikes share a check; say each one once.
   const checks = [
     ...new Set(

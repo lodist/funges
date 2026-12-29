@@ -12,6 +12,9 @@ import {
   localizedPath,
   pageTitle,
   pathLanguage,
+  seasonAlternates,
+  seasonOfPath,
+  seasonPage,
   speciesOfPath,
   speciesPage,
   stripLanguage,
@@ -25,6 +28,7 @@ import {
   buildPages,
   movedPage,
   movedPages,
+  readAtlas,
   renderPage,
   sitemap,
 } from '../../scripts/seo-pages';
@@ -420,50 +424,190 @@ describe('every page the site serves', () => {
     expect(html).toContain('content="0; url=/de/arten/steinpilz/"');
   });
 
-  it("writes the season atlas's pages from its files, none without them", () => {
+  describe('the season atlas', () => {
+    const autumn = [0, 0, 0, 0, 0, 0.1, 0.6, 1, 0.8, 0.5, 0, 0];
+    const place = (id: string, iso: string, name: string) => ({
+      id,
+      kind: 'country',
+      iso,
+      name,
+      continent: 'EU',
+      species: ['mushroom', 'chant'],
+    });
     const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-'));
-    expect(atlasPages(dist)).toEqual([]);
-    const atlas = path.join(dist, 'season-atlas');
-    fs.mkdirSync(atlas);
+    const without = readAtlas(dist);
+    const dir = path.join(dist, 'season-atlas');
+    fs.mkdirSync(dir);
     fs.writeFileSync(
-      path.join(atlas, 'index.json'),
+      path.join(dir, 'index.json'),
       JSON.stringify({
         places: [
-          {
-            id: 'czechia',
-            kind: 'country',
-            iso: 'CZ',
-            name: 'Czech Republic',
-            continent: 'EU',
-            species: ['mushroom', 'chant'],
-          },
+          place('czech-republic', 'CZ', 'Czech Republic'),
+          place('germany', 'DE', 'Germany'),
         ],
         slugs: { mushroom: 'porcini' },
       })
     );
-    const autumn = [0, 0, 0, 0, 0, 0.1, 0.6, 1, 0.8, 0.5, 0, 0];
-    fs.writeFileSync(
-      path.join(atlas, 'czechia.json'),
-      JSON.stringify({
-        species: {
-          mushroom: { records: 1996, curve: autumn },
-          chant: { records: 3, curve: autumn },
-        },
-      })
+    for (const [id, records] of [
+      ['czech-republic', 1996],
+      ['germany', 5156],
+    ] as const)
+      fs.writeFileSync(
+        path.join(dir, `${id}.json`),
+        JSON.stringify({
+          species: {
+            mushroom: { records, curve: autumn },
+            chant: {
+              records: id === 'czech-republic' ? 3 : 2782,
+              curve: autumn,
+            },
+          },
+        })
+      );
+    const atlas = readAtlas(dist);
+    const pages = atlasPages(
+      atlas,
+      new Map([['mushroom', '/assets/porcini-x.webp']])
     );
-    const [porcini, chant] = atlasPages(dist);
-    expect(porcini.path).toBe('/data/seasons/czechia/porcini/');
-    // The country's name as the app shows it, so the built title is the app's.
-    expect(porcini.title).toBe('Porcini season in Czechia · Funges');
-    expect(porcini.description).toBe(
-      'Porcini season in Czechia. It peaks in August. The main season is Jul–Oct. Based on 1,996 recorded finds since 2010.'
+    const at = (p: string) => pages.find(page => page.path === p)!;
+
+    it('has its pages from its files, none without them', () => {
+      expect(atlasPages(without)).toEqual([]);
+      const porcini = at('/data/seasons/czech-republic/porcini/');
+      // The country's name as the app shows it, so the built title is the
+      // app's; the months people search for in the title itself.
+      expect(porcini.title).toBe(
+        'Porcini season in Czechia (Jul–Oct, peak in Aug) · Funges'
+      );
+      expect(porcini.description).toBe(
+        'Porcini season in Czechia. It peaks in August. The main season is Jul–Oct. Based on 1,996 recorded finds since 2010.'
+      );
+      expect(porcini.noindex).toBe(false);
+      // Hardly ever recorded there: out of search engines and the sitemap.
+      const chant = at('/data/seasons/czech-republic/golden-chanterelle/');
+      expect(chant.noindex).toBe(true);
+      const xml = sitemap([porcini, chant], ORIGIN);
+      expect(xml).toContain('/data/seasons/czech-republic/porcini/');
+      expect(xml).not.toContain(
+        '/data/seasons/czech-republic/golden-chanterelle/'
+      );
+    });
+
+    it("says when, and links the other places and the place's other mushrooms", () => {
+      const html = renderPage(
+        shell,
+        at('/data/seasons/germany/porcini/'),
+        ORIGIN
+      );
+      expect(html).toContain('<h1>Porcini season in Germany</h1>');
+      expect(html).toContain('It peaks in August.');
+      expect(html).toContain(
+        '<a href="/data/seasons/czech-republic/porcini/">Czechia</a>: Jul–Oct'
+      );
+      expect(html).toContain(
+        '<a href="/data/seasons/germany/golden-chanterelle/">Golden Chanterelle</a>'
+      );
+      expect(html).toContain('<a href="/species/porcini/">');
+      expect(html).toContain(
+        `property="og:image" content="${ORIGIN}/assets/porcini-x.webp"`
+      );
+      // A page search engines don't keep is nowhere to be sent to.
+      expect(html).not.toContain(
+        '/data/seasons/czech-republic/golden-chanterelle/'
+      );
+    });
+
+    it('gives a country its pages in its own language, each naming the other', () => {
+      const de = at('/de/saison/deutschland/steinpilz/');
+      expect(de.lang).toBe('de');
+      expect(de.title).toMatch(/^Steinpilz-Saison in Deutschland \(Jul–Okt/);
+      const html = renderPage(shell, de, ORIGIN);
+      expect(html).toContain('<html lang="de"');
+      for (const page of [de, at('/data/seasons/germany/porcini/')]) {
+        const made = renderPage(shell, page, ORIGIN);
+        expect(made).toContain(
+          `hreflang="de" href="${ORIGIN}/de/saison/deutschland/steinpilz/"`
+        );
+        expect(made).toContain(
+          `hreflang="x-default" href="${ORIGIN}/data/seasons/germany/porcini/"`
+        );
+        expect(made).not.toContain('hreflang="fr"');
+      }
+      // Nobody asks for Czechia in German: English only, no hreflang.
+      expect(pages.some(p => p.path.includes('tschechien'))).toBe(false);
+      expect(
+        renderPage(shell, at('/data/seasons/czech-republic/porcini/'), ORIGIN)
+      ).not.toContain('hreflang');
+    });
+
+    it("lists a species' places on its page, the language's own first", () => {
+      const made = buildPages(new Map(), atlas);
+      const body = (p: string) => made.find(page => page.path === p)!.body;
+      const de = body('/de/arten/steinpilz/');
+      const own = de.indexOf('href="/de/saison/deutschland/steinpilz/"');
+      const other = de.indexOf('href="/data/seasons/czech-republic/porcini/"');
+      expect(own).toBeGreaterThan(0);
+      expect(other).toBeGreaterThan(own);
+      // No curve, no list.
+      expect(body('/species/nettle/')).not.toContain('/data/seasons/');
+    });
+  });
+
+  it("knows a season page's place and species in any language", () => {
+    expect(seasonOfPath('/data/seasons/california/golden-chanterelle')).toEqual(
+      { place: 'california', species: 'chant' }
     );
-    expect(porcini.noindex).toBe(false);
-    // Hardly ever recorded there: kept out of search engines and the sitemap.
-    expect(chant.path).toBe('/data/seasons/czechia/chant/');
-    expect(chant.noindex).toBe(true);
-    const xml = sitemap([porcini, chant], 'https://www.fung.es');
-    expect(xml).toContain('/data/seasons/czechia/porcini/');
-    expect(xml).not.toContain('/data/seasons/czechia/chant/');
+    expect(seasonOfPath('/pt/epoca/portugal/sancha/')).toEqual({
+      place: 'portugal',
+      species: 'saffron_milk_cap',
+    });
+    // An unknown species keeps its place, whose usual one then opens.
+    expect(seasonOfPath('/data/seasons/maine/unicorn/')).toEqual({
+      place: 'maine',
+      species: undefined,
+    });
+    for (const p of [
+      '/de/saison/frankreich/steinpilz/',
+      '/de/saison/deutschland/porcini/',
+      '/fr/saison/deutschland/steinpilz/',
+      '/de/data/seasons/germany/steinpilz/',
+      '/saison/deutschland/steinpilz/',
+      '/data/seasons/',
+      '/huerta/crops/tomato/',
+      '/de/huerta/pflanzen/tomate/',
+    ])
+      expect(seasonOfPath(p), p).toBeNull();
+    expect(seasonPage('switzerland', 'mushroom', 'fr')).toBe(
+      '/fr/saison/suisse/cepe-de-bordeaux/'
+    );
+    expect(seasonPage('norway', 'mushroom', 'de')).toBe(
+      '/data/seasons/norway/porcini/'
+    );
+    // Choosing another language on it, and hreflang.
+    expect(localizedPath('/it/stagione/svizzera/porcino/', 'en')).toBe(
+      '/data/seasons/switzerland/porcini/'
+    );
+    expect(
+      seasonAlternates('switzerland', 'mushroom', ORIGIN).map(a => a.hreflang)
+    ).toEqual(['en', 'de', 'fr', 'it', 'x-default']);
+    expect(seasonAlternates('norway', 'mushroom', ORIGIN)).toEqual([]);
+  });
+
+  it('puts poisonous look-alikes first where a species has them', () => {
+    const sancha = page('/pt/especies/sancha/');
+    expect(sancha.title).toBe(
+      'Sancha (Lactarius deliciosus): sósias venenosos, época e habitat · Funges'
+    );
+    expect(sancha.description).toContain('Lactarius torminosus');
+    // Only a bitter bolete or none at all: no word of poison.
+    expect(page('/species/dandelion/').title).toBe(
+      'Dandelion (Taraxacum officinale): season, habitat and look-alikes · Funges'
+    );
+  });
+
+  it('gives the photo ID page text before the app draws it', () => {
+    expect(page('/identify/').title).toMatch(/^Mushroom identifier by picture/);
+    expect(page('/identify/').body).toContain('<h1>');
+    expect(page('/map/').body).toBe('');
   });
 });

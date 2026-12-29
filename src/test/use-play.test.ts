@@ -38,6 +38,17 @@ describe('usePlay', () => {
     expect(result.current.value).toBeLessThan(3);
   });
 
+  it('holds for a moment while the reader taps elsewhere, then plays on', () => {
+    const { result } = renderHook(() => usePlay({ ...DAYS, loop: true }));
+    const before = result.current.value;
+    window.dispatchEvent(new Event('pointerdown'));
+    wait(400);
+    expect(result.current.value).toBe(before);
+    expect(result.current.playing).toBe(true);
+    wait(400);
+    expect(result.current.value).not.toBe(before);
+  });
+
   it('plays on from a day the reader chose', () => {
     const { result } = renderHook(() => usePlay(DAYS));
     act(() => result.current.seek(4));

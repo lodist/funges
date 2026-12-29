@@ -8,6 +8,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useIsAppleMobile } from '@/hooks/use-apple-mobile';
 import { NAV_SURFACE_CLASS, NAV_SURFACE_CLASS_LIQUID } from '@/lib/nav-surface';
 import { navItems } from '@/lib/nav-items';
+import { menuPath } from '@/lib/seo-pages';
 import { cn } from '@/lib/utils';
 import { shouldShowOfflineFeatures } from '@/lib/feature-flags';
 
@@ -72,22 +73,22 @@ export default function MobileNavbar({ hidden }: MobileNavbarProps) {
           </li>
         )}
         {navItems(currentSpace(location.pathname), i18n.language).map(item => {
+          const pathname = menuPath(location.pathname);
           // The entry's own page, or one below it (a data report).
           const isAt = (url: string) =>
-            location.pathname === url ||
-            location.pathname.startsWith(`${url}/`);
+            pathname === url || pathname.startsWith(`${url}/`);
           const isActive =
             item.icon === SettingsIcon
               ? isAt(item.url) ||
                 (shouldShowOfflineFeatures &&
-                  location.pathname === `${basePath}offline`) ||
+                  pathname === `${basePath}offline`) ||
                 isAt(`${basePath}species`) ||
-                location.pathname === `${basePath}instructions` ||
-                location.pathname === `${basePath}huerta/instructions` ||
-                location.pathname === `${basePath}support` ||
-                location.pathname === `${basePath}impressum` ||
-                location.pathname === `${basePath}privacy-policy` ||
-                location.pathname === `${basePath}termsuse`
+                pathname === `${basePath}instructions` ||
+                pathname === `${basePath}huerta/instructions` ||
+                pathname === `${basePath}support` ||
+                pathname === `${basePath}impressum` ||
+                pathname === `${basePath}privacy-policy` ||
+                pathname === `${basePath}termsuse`
               : item.url === IDENTIFY_PATH
                 ? isIsolatedPath(location.pathname)
                 : isAt(item.url);

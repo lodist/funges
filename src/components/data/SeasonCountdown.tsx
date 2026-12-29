@@ -16,13 +16,14 @@ const at = (day: number) => `${((day - 0.5) / YEAR_DAYS) * 100}%`;
  *  its year. */
 export const SeasonCountdown = memo(function SeasonCountdown({
   label,
-  place,
+  inPlace,
   curve,
   status,
   today,
 }: {
   label: string;
-  place: string;
+  /** "in Norway". */
+  inPlace: string;
   curve: number[];
   status: SeasonStatus;
   today: number;
@@ -90,13 +91,13 @@ export const SeasonCountdown = memo(function SeasonCountdown({
       </div>
       <p>
         {status.kind === 'allYear'
-          ? t('season.countdown.allYearText', { place })
+          ? t('season.countdown.allYearText', { inPlace })
           : t(
               status.kind === 'now'
                 ? 'season.countdown.ends'
                 : 'season.countdown.starts',
               {
-                place,
+                inPlace,
                 date: words.dayLong(
                   status.kind === 'now' ? status.span[1] : status.span[0]
                 ),

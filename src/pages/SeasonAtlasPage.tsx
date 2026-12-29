@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from '@tanstack/react-router';
+import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import SEO from '@/components/SEO';
 import { PlaceScorecardLine } from '@/components/ForecastScorecard';
 import { DataHeader } from '@/components/data/DataHeader';
@@ -15,8 +15,10 @@ import {
   useAtlasIndex,
   useAtlasPlace,
   useDayWords,
+  useInPlace,
   usePlaceName,
 } from '@/components/data/use-atlas';
+import { fitHeading } from '@/components/data/fit-heading';
 import { usePlay } from '@/components/data/use-play';
 import { useWordsWidth } from '@/components/data/use-words-width';
 import styles from '@/components/data/Report.module.scss';
@@ -40,8 +42,10 @@ import {
   type AtlasPlace,
   type AtlasPlaceSummary,
   IN_SEASON,
+  RARE_RECORDS,
   type Say,
   atlasDescription,
+  atlasTitle,
   curveAt,
   dayOfYear,
   mapView,
@@ -58,7 +62,13 @@ import {
   seasonStatus,
 } from '@/lib/season-year';
 import { cn, getSpeciesImage } from '@/lib/utils';
-import { Route } from '@/routes/data_.seasons.$place.$species';
+import {
+  indexedLanguage,
+  localizedPath,
+  seasonAlternates,
+  seasonOfPath,
+  seasonPage,
+} from '@/lib/seo-pages';
 
 /** The species a place opens on when the one in the URL has no curve there. */
 const PREFERRED = ['mushroom', 'morel', 'chant'];
@@ -77,13 +87,14 @@ const SHEET = {
 } as const;
 
 export default function SeasonAtlasPage() {
-  const { t } = useTranslation(['common', 'reports']);
-  const { place: placeId, species: speciesSlug } = Route.useParams();
+  const { t, i18n } = useTranslation(['common', 'reports']);
+  // In English or a country's own language: /data/seasons/germany/porcini/,
+  // /de/saison/deutschland/steinpilz/.
+  const here = seasonOfPath(useLocation().pathname);
+  const speciesKey = here?.species;
   const navigate = useNavigate();
   const index = useAtlasIndex();
-  const summary = index.data?.places.find(p => p.id === placeId);
-  const slugs = useMemo(() => index.data?.slugs ?? {}, [index.data]);
-  const speciesKey = Object.keys(slugs).find(k => slugs[k] === speciesSlug);
+  const summary = index.data?.places.find(p => p.id === here?.place);
 
   const open = (
     to: AtlasPlaceSummary,
@@ -95,8 +106,7 @@ export default function SeasonAtlasPage() {
       PREFERRED.find(k => to.species.includes(k)) ??
       to.species[0];
     void navigate({
-      to: '/data/seasons/$place/$species',
-      params: { place: to.id, species: slugs[pick] ?? pick },
+      to: seasonPage(to.id, pick, i18n.language),
       replace,
       // The map glides on to the next place; the page stays where it is.
       resetScroll: false,
@@ -127,13 +137,7 @@ export default function SeasonAtlasPage() {
           </p>
           {index.data ? (
             <Button asChild variant='outline'>
-              <Link
-                to='/data/seasons/$place/$species'
-                params={{
-                  place: 'europe',
-                  species: slugs.mushroom ?? 'porcini',
-                }}
-              >
+              <Link to={seasonPage('europe', 'mushroom', i18n.language)}>
                 {t('common:data.atlas.openEurope')}
               </Link>
             </Button>
@@ -166,8 +170,10 @@ function Atlas({
   speciesKey: string;
   open: (to: AtlasPlaceSummary, key: string | undefined) => void;
 }) {
-  const { t } = useTranslation(['common', 'reports']);
+  const { t, i18n } = useTranslation(['common', 'reports']);
+  const { language } = i18n;
   const placeName = usePlaceName();
+  const inPlace = useInPlace();
   const dayWords = useDayWords();
   const speciesName = useSpeciesName();
 
@@ -316,7 +322,7 @@ function Atlas({
                 : 'reports:season.countdown.nowLabel',
               { species: sName }
             )}
-            place={pName}
+            inPlace={inPlace(summary)}
             curve={curve.curve}
             status={status}
             today={today}
@@ -325,13 +331,25 @@ function Atlas({
       ) : null}
 
       {neighbours.length > 2 ? (
-        <PlacesCalendar
+        <SeasonCalendar
           key={`${summary.continent}-${speciesKey}`}
+          title={t('reports:season.places.title')}
+          text={t('reports:season.places.text')}
           curves={neighbours}
+          shown={PLACES}
           day={day}
           current={summary.id}
           nameOf={id => placeName(find(id)!)}
-          slug={index.slugs[speciesKey] ?? speciesKey}
+          hrefOf={id => seasonPage(id, speciesKey, language)}
+        />
+      ) : null}
+
+      {place.data ? (
+        <MushroomCalendar
+          place={place.data}
+          inPlace={inPlace(summary)}
+          speciesKey={speciesKey}
+          today={today}
         />
       ) : null}
 
@@ -349,6 +367,43 @@ function Atlas({
     </article>
   );
 }
+
+/** What else the place has and when, on today's date. Apart from the page: it
+ *  stands still while the day above plays. */
+const MushroomCalendar = memo(function MushroomCalendar({
+  place,
+  inPlace,
+  speciesKey,
+  today,
+}: {
+  place: AtlasPlace;
+  inPlace: string;
+  speciesKey: string;
+  today: number;
+}) {
+  const { t, i18n } = useTranslation('reports');
+  const speciesName = useSpeciesName();
+  // But for the ones hardly ever seen there.
+  const curves = useMemo(
+    () =>
+      Object.entries(place.species).filter(
+        ([, entry]) => entry.records >= RARE_RECORDS
+      ),
+    [place]
+  );
+  if (curves.length < 2) return null;
+  return (
+    <SeasonCalendar
+      title={t('season.calendar.title')}
+      text={t('season.calendar.text', { inPlace })}
+      curves={curves}
+      day={today}
+      current={speciesKey}
+      nameOf={speciesName}
+      hrefOf={key => seasonPage(place.id, key, i18n.language)}
+    />
+  );
+});
 
 function useSpeciesName() {
   const species = useSpeciesData();
@@ -378,16 +433,16 @@ const Words = memo(function Words({
   const { t, i18n } = useTranslation(['common', 'reports']);
   const language = i18n.language;
   const placeName = usePlaceName();
+  const inPlace = useInPlace();
   const speciesName = useSpeciesName();
   const continentId = CONTINENT_PLACE[summary.continent];
   const whole =
     summary.id === continentId
       ? undefined
       : index.places.find(p => p.id === continentId);
-  const title = t('common:data.atlas.title', {
-    species: speciesName(speciesKey),
-    place: placeName(summary),
-  });
+  const title = `${t(`reports:seasonOf.${speciesKey}`, {
+    defaultValue: speciesName(speciesKey),
+  })} ${inPlace(summary)}`;
   const say: Say = (key, vars) => t(`common:data.${key}`, vars);
 
   const nowLine = () => {
@@ -408,7 +463,12 @@ const Words = memo(function Words({
   return (
     <>
       <SEO
-        title={title}
+        title={curve ? atlasTitle(title, curve.curve, language, say) : title}
+        alternates={seasonAlternates(
+          summary.id,
+          speciesKey,
+          window.location.origin
+        )}
         description={
           curve
             ? atlasDescription(title, curve, language, say)
@@ -434,7 +494,7 @@ const Words = memo(function Words({
           </SelectContent>
         </Select>
       </div>
-      <h1>{title}</h1>
+      <h1 style={fitHeading(title)}>{title}</h1>
       <p className={styles.lead}>
         {curve
           ? [...seasonSentences(curve.curve, language, say), nowLine()]
@@ -456,7 +516,9 @@ const Words = memo(function Words({
             onClick={() => open(whole, speciesKey)}
           >
             <ArrowLeft aria-hidden='true' />
-            {t('reports:season.whole', { place: placeName(whole) })}
+            {t(`reports:season.whole.${whole.id}`, {
+              defaultValue: placeName(whole),
+            })}
           </button>
         </div>
       ) : null}
@@ -493,21 +555,39 @@ const Behind = memo(function Behind({
           {recordsSentence(curve.records, i18n.language, say)}
         </p>
         <PlaceScorecardLine placeId={placeId} placeName={placeName} />
-        {place ? (
-          <Button asChild className='self-start'>
-            {/* Opens the map on this place, not where it was left. */}
+        <div className='flex flex-wrap gap-3'>
+          {place ? (
+            <Button asChild>
+              {/* Opens the map on this place, not where it was left. */}
+              <Link
+                to='/map'
+                search={{
+                  species: speciesKey,
+                  ...mapView(
+                    place.extent,
+                    window.innerWidth,
+                    window.innerHeight
+                  ),
+                }}
+              >
+                {t('common:data.atlas.forecast')}
+                <ArrowRight />
+              </Link>
+            </Button>
+          ) : null}
+          <Button asChild variant='outline'>
             <Link
-              to='/map'
-              search={{
-                species: speciesKey,
-                ...mapView(place.extent, window.innerWidth, window.innerHeight),
-              }}
+              to={localizedPath(
+                `/species/${speciesKey}/`,
+                indexedLanguage(i18n.language)
+              )}
             >
-              {t('common:data.atlas.forecast')}
-              <ArrowRight />
+              {t(`reports:recognise.${speciesKey}`, {
+                defaultValue: speciesName,
+              })}
             </Link>
           </Button>
-        ) : null}
+        </div>
       </div>
     </section>
   );
@@ -523,26 +603,33 @@ function spanPieces([from, to]: DaySpan): [number, number][] {
       ];
 }
 
-/** The same mushroom's main season place by place, with the day the map shows
- *  running through them all. */
-function PlacesCalendar({
+/** Main seasons under one another, the earliest first, with a day running
+ *  through them all: one mushroom place by place, or one place's mushrooms. */
+function SeasonCalendar({
+  title,
+  text,
   curves,
+  shown = Infinity,
   day,
   current,
   nameOf,
-  slug,
+  hrefOf,
 }: {
+  title: string;
+  text: string;
   curves: [string, AtlasCurve][];
+  /** Rows before "Show all". */
+  shown?: number;
   day: number;
   current: string;
   nameOf: (id: string) => string;
-  slug: string;
+  hrefOf: (id: string) => string;
 }) {
   const { t } = useTranslation('reports');
   const words = useDayWords();
   const [all, setAll] = useState(false);
   const rows = useMemo(() => {
-    // The best known places first; the one the map is on always among them.
+    // The best known first; the one the map is on always among them.
     const listed = all
       ? curves
       : [...curves]
@@ -551,16 +638,16 @@ function PlacesCalendar({
               Number(b === current) - Number(a === current) ||
               y.records - x.records
           )
-          .slice(0, PLACES);
+          .slice(0, shown);
     return seasonRows(listed).rows;
-  }, [curves, all, current]);
+  }, [curves, all, current, shown]);
 
   return (
-    <section className={styles.section}>
+    <section className={cn(styles.section, own.later)}>
       <div className={styles.intro}>
-        <h2>{t('season.places.title')}</h2>
-        <p>{t('season.places.text')}</p>
-        {curves.length > PLACES ? (
+        <h2>{title}</h2>
+        <p>{text}</p>
+        {curves.length > shown ? (
           <Button variant='outline' onClick={() => setAll(was => !was)}>
             {all
               ? t('season.places.fewer')
@@ -575,12 +662,11 @@ function PlacesCalendar({
               from <= to ? day >= from && day <= to : day >= from || day <= to
             );
             return (
-              <PlaceRow
+              <SeasonRow
                 key={row.id}
-                id={row.id}
+                href={hrefOf(row.id)}
                 name={nameOf(row.id)}
                 spans={row.spans}
-                slug={slug}
                 current={row.id === current}
                 on={on}
               />
@@ -600,28 +686,25 @@ function PlacesCalendar({
 
 const at = (day: number) => `${((day - 1) / YEAR_DAYS) * 100}%`;
 
-const PlaceRow = memo(function PlaceRow({
-  id,
+const SeasonRow = memo(function SeasonRow({
+  href,
   name,
   spans,
-  slug,
   current,
   on,
 }: {
-  id: string;
+  href: string;
   name: string;
   spans: DaySpan[];
-  slug: string;
   current: boolean;
-  /** In season on the day the map shows. */
+  /** In season on the calendar's day. */
   on: boolean;
 }) {
   const words = useDayWords();
   return (
     <li>
       <Link
-        to='/data/seasons/$place/$species'
-        params={{ place: id, species: slug }}
+        to={href}
         aria-current={current ? 'true' : undefined}
         className={cn(own.placeRow, on && own.on, 'focus-ring')}
       >

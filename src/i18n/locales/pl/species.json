@@ -113,9 +113,12 @@
   },
   "page": {
     "title": "{{name}} ({{latin}}): sezon, siedlisko i sobowtóry",
+    "titleToxic": "{{name}} ({{latin}}): trujące sobowtóry, sezon i siedlisko",
     "description": "{{name}} ({{latin}}): jak rozpoznać ten gatunek, gdzie i kiedy rośnie, z czym go pomylić i jak go użyć w kuchni.",
+    "descriptionToxic": "{{name}} ({{latin}}): jak rozpoznać, trujące sobowtóry, np. {{toxic}}, gdzie i kiedy rośnie, porady do kuchni.",
     "descriptionPsychoactive": "{{name}} ({{latin}}), magiczny grzyb: jak go rozpoznać, gdzie i kiedy rośnie, śmiertelnie trujące sobowtóry i badania nad psylocybiną.",
-    "allSpecies": "Wszystkie gatunki"
+    "allSpecies": "Wszystkie gatunki",
+    "seasons": "Sezon w różnych miejscach"
   },
   "list_of_species": {
     "chant": {

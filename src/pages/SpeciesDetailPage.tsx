@@ -2,10 +2,12 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { PageLinks } from '@/components/PageLinks';
 import SEO from '@/components/SEO';
+import { SeasonPlaces } from '@/components/SeasonPlaces';
 import { SpeciesBody } from '@/components/SpeciesSheet';
 import { useRecipesData } from '@/data/recipes';
 import { useSpeciesData } from '@/data/species';
 import { ArrowLeft } from '@/lib/icons';
+import { speciesHead } from '@/lib/lookalikes';
 import {
   alternates,
   localizedPath,
@@ -25,18 +27,15 @@ export default function SpeciesDetailPage() {
 
   const path = `/species/${species.id}/`;
   const lang = pathLanguage(window.location.pathname) ?? 'en';
-  const vars = { name: species.name, latin: species.scientificName };
+  const head = speciesHead(species, species.name, (key, vars) =>
+    t(`page.${key}`, vars)
+  );
 
   return (
     <>
       <SEO
-        title={t('page.title', vars)}
-        description={t(
-          species.psychoactive
-            ? 'page.descriptionPsychoactive'
-            : 'page.description',
-          vars
-        )}
+        title={head.title}
+        description={head.description}
         canonicalUrl={localizedPath(path, lang)}
         alternates={alternates(path, window.location.origin)}
       />
@@ -49,6 +48,7 @@ export default function SpeciesDetailPage() {
           {t('page.allSpecies')}
         </Link>
         <SpeciesBody species={species} recipes={recipes} asPage />
+        <SeasonPlaces speciesId={species.id} lang={lang} />
         <PageLinks
           title={t('page.allSpecies')}
           links={[...all]

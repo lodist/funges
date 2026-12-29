@@ -46,6 +46,7 @@ import { Route as LangFolderWordRouteImport } from './routes/$lang_.$folder_.$wo
 import { Route as LangHuertaPageRouteImport } from './routes/$lang_.huerta_.$page'
 import { Route as DataSeasonsIndexRouteImport } from './routes/data_.seasons.index'
 import { Route as HuertaCropsIdRouteImport } from './routes/huerta_.crops_.$id'
+import { Route as LangFolderPlaceSpeciesRouteImport } from './routes/$lang_.$folder_.$place.$species'
 import { Route as LangHuertaPageIdRouteImport } from './routes/$lang_.huerta_.$page_.$id'
 import { Route as DataSeasonsPlaceSpeciesRouteImport } from './routes/data_.seasons.$place.$species'
 
@@ -234,6 +235,11 @@ const HuertaCropsIdRoute = HuertaCropsIdRouteImport.update({
   path: '/huerta/crops/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangFolderPlaceSpeciesRoute = LangFolderPlaceSpeciesRouteImport.update({
+  id: '/$lang_/$folder_/$place/$species',
+  path: '/$lang/$folder/$place/$species',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LangHuertaPageIdRoute = LangHuertaPageIdRouteImport.update({
   id: '/$lang_/huerta_/$page_/$id',
   path: '/$lang/huerta/$page/$id',
@@ -283,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/$lang/huerta/$page': typeof LangHuertaPageRoute
   '/huerta/crops/$id': typeof HuertaCropsIdRoute
   '/data/seasons/': typeof DataSeasonsIndexRoute
+  '/$lang/$folder/$place/$species': typeof LangFolderPlaceSpeciesRoute
   '/$lang/huerta/$page/$id': typeof LangHuertaPageIdRoute
   '/data/seasons/$place/$species': typeof DataSeasonsPlaceSpeciesRoute
 }
@@ -324,6 +331,7 @@ export interface FileRoutesByTo {
   '/$lang/huerta/$page': typeof LangHuertaPageRoute
   '/huerta/crops/$id': typeof HuertaCropsIdRoute
   '/data/seasons': typeof DataSeasonsIndexRoute
+  '/$lang/$folder/$place/$species': typeof LangFolderPlaceSpeciesRoute
   '/$lang/huerta/$page/$id': typeof LangHuertaPageIdRoute
   '/data/seasons/$place/$species': typeof DataSeasonsPlaceSpeciesRoute
 }
@@ -366,6 +374,7 @@ export interface FileRoutesById {
   '/$lang_/huerta_/$page': typeof LangHuertaPageRoute
   '/huerta_/crops_/$id': typeof HuertaCropsIdRoute
   '/data_/seasons/': typeof DataSeasonsIndexRoute
+  '/$lang_/$folder_/$place/$species': typeof LangFolderPlaceSpeciesRoute
   '/$lang_/huerta_/$page_/$id': typeof LangHuertaPageIdRoute
   '/data_/seasons/$place/$species': typeof DataSeasonsPlaceSpeciesRoute
 }
@@ -409,6 +418,7 @@ export interface FileRouteTypes {
     | '/$lang/huerta/$page'
     | '/huerta/crops/$id'
     | '/data/seasons/'
+    | '/$lang/$folder/$place/$species'
     | '/$lang/huerta/$page/$id'
     | '/data/seasons/$place/$species'
   fileRoutesByTo: FileRoutesByTo
@@ -450,6 +460,7 @@ export interface FileRouteTypes {
     | '/$lang/huerta/$page'
     | '/huerta/crops/$id'
     | '/data/seasons'
+    | '/$lang/$folder/$place/$species'
     | '/$lang/huerta/$page/$id'
     | '/data/seasons/$place/$species'
   id:
@@ -491,6 +502,7 @@ export interface FileRouteTypes {
     | '/$lang_/huerta_/$page'
     | '/huerta_/crops_/$id'
     | '/data_/seasons/'
+    | '/$lang_/$folder_/$place/$species'
     | '/$lang_/huerta_/$page_/$id'
     | '/data_/seasons/$place/$species'
   fileRoutesById: FileRoutesById
@@ -533,6 +545,7 @@ export interface RootRouteChildren {
   LangHuertaPageRoute: typeof LangHuertaPageRoute
   HuertaCropsIdRoute: typeof HuertaCropsIdRoute
   DataSeasonsIndexRoute: typeof DataSeasonsIndexRoute
+  LangFolderPlaceSpeciesRoute: typeof LangFolderPlaceSpeciesRoute
   LangHuertaPageIdRoute: typeof LangHuertaPageIdRoute
   DataSeasonsPlaceSpeciesRoute: typeof DataSeasonsPlaceSpeciesRoute
 }
@@ -798,6 +811,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HuertaCropsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang_/$folder_/$place/$species': {
+      id: '/$lang_/$folder_/$place/$species'
+      path: '/$lang/$folder/$place/$species'
+      fullPath: '/$lang/$folder/$place/$species'
+      preLoaderRoute: typeof LangFolderPlaceSpeciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang_/huerta_/$page_/$id': {
       id: '/$lang_/huerta_/$page_/$id'
       path: '/$lang/huerta/$page/$id'
@@ -853,6 +873,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangHuertaPageRoute: LangHuertaPageRoute,
   HuertaCropsIdRoute: HuertaCropsIdRoute,
   DataSeasonsIndexRoute: DataSeasonsIndexRoute,
+  LangFolderPlaceSpeciesRoute: LangFolderPlaceSpeciesRoute,
   LangHuertaPageIdRoute: LangHuertaPageIdRoute,
   DataSeasonsPlaceSpeciesRoute: DataSeasonsPlaceSpeciesRoute,
 }

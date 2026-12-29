@@ -45,7 +45,13 @@
   color: var(--band-foreground);
   h1 {
     @extend .shout;
-    font-size: clamp(2.25rem, 10cqw, 3rem);
+    // The longest word whole on its line (fitHeading), at 0.62em a letter.
+    --size: clamp(2.25rem, 10cqw, 3rem);
+    --room: calc(100cqw - 3rem);
+    font-size: max(
+      1.5rem,
+      min(var(--size), var(--room) / (var(--longest, 1) * 0.62))
+    );
   }
 }
 .words {
@@ -85,7 +91,8 @@
     grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
     grid-template-rows: minmax(clamp(27rem, 62vh, 40rem), auto) auto;
     h1 {
-      font-size: clamp(2.75rem, 4.6cqw, 3.75rem);
+      --size: clamp(2.75rem, 4.6cqw, 3.75rem);
+      --room: 21.5rem;
     }
   }
   .words {

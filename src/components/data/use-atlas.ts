@@ -45,6 +45,18 @@ export function usePlaceName() {
   ) => placeLabel(place, i18n.language, (key, vars) => t(`data.${key}`, vars));
 }
 
+/** "in Norway", "en Norvège", "w Norwegii": the reports namespace says it for
+ *  every place, because no rule makes it from the name. A place newer than the
+ *  app stands in brackets. */
+export function useInPlace() {
+  const { t } = useTranslation('reports');
+  const placeName = usePlaceName();
+  return (
+    place: Pick<AtlasPlaceSummary, 'id' | 'kind' | 'iso' | 'name' | 'continent'>
+  ): string =>
+    t(`inPlace.${place.id}`, { defaultValue: `(${placeName(place)})` });
+}
+
 /** Days and months of a year without a 29 February. */
 function dayWords(language: string) {
   const format = (options: Intl.DateTimeFormatOptions) => {

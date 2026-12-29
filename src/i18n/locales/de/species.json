@@ -1197,8 +1197,11 @@
   },
   "page": {
     "title": "{{name}} ({{latin}}): Saison, Standort und Doppelgänger",
+    "titleToxic": "{{name}} ({{latin}}): giftige Doppelgänger, Saison und Standort",
     "description": "{{name}} ({{latin}}) erkennen: Merkmale, Standort, Saison, Doppelgänger und Tipps für die Küche.",
+    "descriptionToxic": "{{name}} ({{latin}}) erkennen: giftige Doppelgänger wie {{toxic}}, Standort, Saison und Tipps für die Küche.",
     "descriptionPsychoactive": "Zauberpilz {{name}} ({{latin}}) erkennen: Standort, Saison, tödliche Doppelgänger und die Forschung zu Psilocybin.",
-    "allSpecies": "Alle Arten"
+    "allSpecies": "Alle Arten",
+    "seasons": "Saison Ort für Ort"
   }
 }
