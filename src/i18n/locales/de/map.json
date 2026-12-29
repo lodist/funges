@@ -89,6 +89,68 @@
     "location": "Standort",
     "dataNerd": "Gebietsdaten anzeigen"
   },
+  "pickingRules": {
+    "title": "Regeln fürs Pilzesammeln",
+    "permit": {
+      "none": "Keine Genehmigung nötig",
+      "stateLand": "Auf staatlichem Land keine Genehmigung nötig",
+      "some_areas": "Genehmigung in manchen Gebieten nötig",
+      "required": "Genehmigung nötig",
+      "visitors": "Auswärtige brauchen eine Genehmigung",
+      "varies": "Regeln je nach Ort verschieden",
+      "banned": "Auf öffentlichem Land verboten",
+      "unclear": "Frag zuerst beim Park nach",
+      "unknown": "Frag zuerst bei der Behörde nach"
+    },
+    "upTo": "höchstens {{amount}} am Tag",
+    "ask": {
+      "unclear": "Auf öffentlichem Land ist es verboten, Pflanzen mitzunehmen. Pilze werden in den Regeln nicht erwähnt. Frag vor dem Sammeln beim Park oder Forstamt nach.",
+      "unknown": "Wir konnten die Regeln hier nicht bestätigen. Frag vor dem Sammeln beim Forstamt oder bei der örtlichen Behörde nach."
+    },
+    "ownUse": "Diese Regeln gelten für den eigenen Bedarf. Für den Verkauf können andere gelten.",
+    "limit": {
+      "none": "Es gibt keine feste Tagesmenge.",
+      "varies": "Die erlaubte Tagesmenge ist je nach Ort verschieden.",
+      "unknown": "Wir haben keine Tagesmenge gefunden. Frag nach, wenn du viel mitnehmen willst."
+    },
+    "notes": {
+      "martialLaw": "Viele Wälder sind wegen des Kriegsrechts gesperrt. Frag vorher bei der Regionalverwaltung nach.",
+      "publicForests": "Die Höchstmenge gilt für öffentliche Wälder.",
+      "smallAmounts": "Nur kleine Mengen sind erlaubt.",
+      "lowerForSome": "Für manche Arten gilt eine kleinere Menge.",
+      "locals": "Für Einheimische gelten andere Regeln.",
+      "owner": "Auf Privatgrund brauchst du die Erlaubnis des Eigentümers.",
+      "signs": "Schilder zeigen, wo gesperrt ist oder eine Genehmigung nötig ist.",
+      "local": "Einzelne Gebiete können eigene Regeln haben.",
+      "land": "Staatswälder, Parks und anderes öffentliches Land haben jeweils eigene Regeln.",
+      "listed": "Nur Arten auf der amtlichen Liste dürfen gesammelt werden.",
+      "noHobbyPermit": "Wir haben keine Genehmigung für Hobbysammler gefunden.",
+      "pathsOnly": "In Privatwäldern musst du auf Wegen und Straßen bleiben.",
+      "closedUntil": "Kein Sammeln vom 1. bis zum {{day}}. jedes Monats.",
+      "evenDays": "Nur an geraden Tagen des Monats.",
+      "closedWeekdays": "Gesperrte Tage: {{days}}.",
+      "openWeekdays": "Sammeltage: {{days}}.",
+      "daylight": "Nur bei Tageslicht.",
+      "hours": "Nur von {{from}} bis {{to}} Uhr.",
+      "fromToNightfall": "Nur von {{from}} Uhr bis zum Einbruch der Dunkelheit.",
+      "untilFromOctober": "Ab Oktober nur bis {{to}} Uhr.",
+      "season": "{{species}}: nur vom {{from}} bis zum {{to}}.",
+      "seasonFrom": "{{species}}: erst ab dem {{from}}.",
+      "bannedIn": "Verboten in: {{places}}.",
+      "groups": "Höchstens 3 Personen pro Gruppe, Familien ausgenommen.",
+      "noEvents": "Organisiertes Sammeln in Gruppen ist verboten.",
+      "minSize": "Es gelten Mindestgrößen.",
+      "protected": "Geschützte Arten dürfen nicht gesammelt werden.",
+      "noRakes": "Rechen und Haken sind verboten.",
+      "basket": "Nimm einen Korb, keine Plastiktüte.",
+      "closedCaesar": "Kaiserlinge dürfen nicht gesammelt werden, solange sie noch eiförmig geschlossen sind."
+    },
+    "truffles": "Trüffel sind hier nicht gemeint, für sie gelten oft eigene Regeln.",
+    "reserves": "In Naturschutzgebieten und Nationalparks ist Sammeln oft verboten.",
+    "official": "Amtliche Quelle",
+    "source": "Quelle",
+    "checked": "Geprüft am {{date}}. Regeln ändern sich: Es gilt der amtliche Text."
+  },
   "onboarding": {
     "title": "Wilde Arten erkunden",
     "description": "Nutze die Karte, um Sammelorte und Arten zu entdecken.",

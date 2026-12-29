@@ -117,3 +117,6 @@ src/data/zone-shapes.json
 public/offline-packages.json
 public/map-assets/sprites/
 scripts/offline_outline_ru.geojson
+
+# One long line of numbers, written by scripts/build_picking_regions.py
+src/data/picking-regions.json
