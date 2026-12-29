@@ -119,6 +119,10 @@
       "all_other": "Ver los {{count}} lugares",
       "fewer": "Ver menos"
     },
+    "calendar": {
+      "title": "Calendario de setas",
+      "text": "{{place}}: la temporada principal de cada seta, la más temprana primero."
+    },
     "behind": "Detrás del mapa"
   },
   "year": {

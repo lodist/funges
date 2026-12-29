@@ -131,6 +131,10 @@
       "all_many": "Pokaż wszystkie {{count}} miejsc",
       "all_other": "Pokaż wszystkie {{count}} miejsca"
     },
+    "calendar": {
+      "title": "Kalendarz grzybów",
+      "text": "{{place}}: główny sezon każdego grzyba, najwcześniejszy na początku."
+    },
     "behind": "Za mapą"
   },
   "year": {

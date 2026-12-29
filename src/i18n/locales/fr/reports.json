@@ -119,6 +119,10 @@
       "all_other": "Voir les {{count}} lieux",
       "fewer": "Voir moins"
     },
+    "calendar": {
+      "title": "Calendrier des champignons",
+      "text": "{{place}} : la saison principale de chaque champignon, la plus précoce d’abord."
+    },
     "behind": "Derrière la carte"
   },
   "year": {

@@ -119,6 +119,10 @@
       "all_other": "Show all {{count}} places",
       "fewer": "Show fewer"
     },
+    "calendar": {
+      "title": "Mushroom calendar",
+      "text": "{{place}}: the main season of each mushroom, the earliest first."
+    },
     "behind": "Behind the map"
   },
   "year": {

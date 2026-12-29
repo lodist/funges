@@ -1197,8 +1197,11 @@
   },
   "page": {
     "title": "{{name}} ({{latin}}): temporada, hábitat y especies parecidas",
+    "titleToxic": "{{name}} ({{latin}}): parecidos venenosos, temporada y hábitat",
     "description": "Cómo reconocer {{name}} ({{latin}}): dónde y cuándo crece, especies parecidas y consejos de cocina.",
+    "descriptionToxic": "Cómo reconocer {{name}} ({{latin}}): parecidos venenosos como {{toxic}}, dónde y cuándo crece y consejos de cocina.",
     "descriptionPsychoactive": "Cómo reconocer {{name}} ({{latin}}), una seta mágica: hábitat, temporada, parecidos mortales y la investigación sobre la psilocibina.",
-    "allSpecies": "Todas las especies"
+    "allSpecies": "Todas las especies",
+    "seasons": "La temporada, lugar por lugar"
   }
 }

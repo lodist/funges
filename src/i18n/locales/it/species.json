@@ -1197,8 +1197,11 @@
   },
   "page": {
     "title": "{{name}} ({{latin}}): stagione, habitat e sosia",
+    "titleToxic": "{{name}} ({{latin}}): sosia velenosi, stagione e habitat",
     "description": "Come riconoscere {{name}} ({{latin}}): habitat, stagione, specie simili e consigli in cucina.",
+    "descriptionToxic": "Come riconoscere {{name}} ({{latin}}): sosia velenosi come {{toxic}}, habitat, stagione e consigli in cucina.",
     "descriptionPsychoactive": "Come riconoscere {{name}} ({{latin}}), un fungo magico: habitat, stagione, sosia mortali e cosa dice la ricerca sulla psilocibina.",
-    "allSpecies": "Tutte le specie"
+    "allSpecies": "Tutte le specie",
+    "seasons": "La stagione, luogo per luogo"
   }
 }

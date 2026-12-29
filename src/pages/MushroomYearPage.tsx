@@ -35,6 +35,7 @@ import {
   seasonStatus,
   spanLength,
 } from '@/lib/season-year';
+import { seasonPage } from '@/lib/seo-pages';
 import { cn, getSpeciesImage } from '@/lib/utils';
 import { Route } from '@/routes/data_.mushroom-year';
 import { useMapStore } from '@/store/mapStore';
@@ -84,7 +85,7 @@ export default function MushroomYearPage() {
 }
 
 function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
-  const { t } = useTranslation(['reports', 'common']);
+  const { t, i18n } = useTranslation(['reports', 'common']);
   const navigate = useNavigate();
   const words = useDayWords();
   const placeName = usePlaceName();
@@ -146,10 +147,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
   const now = inSeasonOn(species, day);
 
   const at = (d: number) => `${((d - 0.5) / YEAR_DAYS) * 100}%`;
-  const link = (id: string) => ({
-    place: place.id,
-    species: index.slugs[id] ?? id,
-  });
+  const link = (id: string) => seasonPage(place.id, id, i18n.language);
 
   return (
     <article className={styles.report}>
@@ -198,8 +196,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
               return (
                 <li key={row.id}>
                   <Link
-                    to='/data/seasons/$place/$species'
-                    params={link(row.id)}
+                    to={link(row.id)}
                     className={cn(own.ridge, on && own.on, 'focus-ring')}
                   >
                     <img
@@ -295,7 +292,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
               key={id}
               id={id}
               name={nameOf(id)}
-              params={link(id)}
+              to={link(id)}
               when={
                 status.kind === 'now'
                   ? t('year.now.left', { count: status.days })
@@ -324,7 +321,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
                 key={id}
                 id={id}
                 name={nameOf(id)}
-                params={link(id)}
+                to={link(id)}
                 when={t('year.next.in', { count: status.days })}
               />
             ))}
@@ -339,24 +336,20 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
 function MushroomRow({
   id,
   name,
-  params,
+  to,
   when,
   through,
 }: {
   id: string;
   name: string;
-  params: { place: string; species: string };
+  to: string;
   when: string;
   /** How far through its season it is, 0-1. */
   through?: number;
 }) {
   return (
     <li>
-      <Link
-        to='/data/seasons/$place/$species'
-        params={params}
-        className={cn(styles.row, 'focus-ring')}
-      >
+      <Link to={to} className={cn(styles.row, 'focus-ring')}>
         <img src={getSpeciesImage(id) ?? ''} alt='' loading='lazy' />
         <div className={styles.rowBody}>
           <div className={styles.rowHead}>

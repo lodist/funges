@@ -1197,8 +1197,11 @@
   },
   "page": {
     "title": "{{name}} ({{latin}}): season, habitat and look-alikes",
+    "titleToxic": "{{name}} ({{latin}}): toxic look-alikes, season and habitat",
     "description": "How to recognise {{name}} ({{latin}}): where and when it grows, its look-alikes and tips for the kitchen.",
+    "descriptionToxic": "How to recognise {{name}} ({{latin}}): toxic look-alikes such as {{toxic}}, where and when it grows, and tips for the kitchen.",
     "descriptionPsychoactive": "How to recognise {{name}} ({{latin}}), a magic mushroom: where and when it grows, its deadly look-alikes and the research on psilocybin.",
-    "allSpecies": "All species"
+    "allSpecies": "All species",
+    "seasons": "When it grows, place by place"
   }
 }

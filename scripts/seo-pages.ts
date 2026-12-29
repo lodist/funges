@@ -14,26 +14,38 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { GENERATED_SPECIES_DATA } from '../src/generated/species-catalog';
-import { TOXIC_SPECIES } from '../src/data/toxic-species';
 import { CROPS } from '../src/lib/huerta';
 import { GUIDES } from '../src/lib/crop-guides';
 import { heroPhoto } from '../src/lib/hero-photos';
+import { lookalikesOf, speciesHead } from '../src/lib/lookalikes';
 import {
+  type AtlasCurve,
   type AtlasIndex,
   type AtlasPlace,
+  type AtlasPlaceSummary,
   RARE_RECORDS,
   type Say,
   atlasDescription,
+  atlasTitle,
+  bestPlaces,
+  curveMonths,
   placeLabel,
+  recordsSentence,
+  seasonSentences,
 } from '../src/lib/season-atlas';
 import {
   APP_PAGES,
   INDEXED_LANGUAGES,
   alternates,
   cropPageDescription,
+  localPlace,
+  localPlaces,
   localizedPath,
   pageLanguages,
   pageTitle,
+  seasonAlternates,
+  seasonLanguages,
+  seasonPage,
   type IndexedLanguage,
 } from '../src/lib/seo-pages';
 
@@ -48,6 +60,9 @@ export interface Page {
   body: string;
   /** Written in each indexed language: hreflang links, in the sitemap too. */
   hreflang?: boolean;
+  /** The page's languages when they are not all of them (a country's season
+   *  pages): its hreflang links, given the site's origin. */
+  alternates?: (origin: string) => { hreflang: string; href: string }[];
   /** Kept out of search engines and the sitemap. */
   noindex?: boolean;
   /** The picture a shared link shows, a path on the site; the share card
@@ -185,7 +200,6 @@ const SEVERITY_LABEL = {
   toxic: 'results.toxicLabel',
   inedible: 'results.inedibleLabel',
 } as const;
-const SEVERITY_ORDER = ['lethal', 'toxic', 'inedible'];
 const GUIDE_PARTS = [
   'identify',
   'habitat',
@@ -195,26 +209,85 @@ const GUIDE_PARTS = [
   'keeps',
 ];
 
+/** The season atlas's files, which the deploy builds into the site before the
+ *  build: the places, and each one's curves by species. */
+interface Atlas {
+  index: AtlasIndex;
+  curves: Map<string, Record<string, AtlasCurve>>;
+}
+export function readAtlas(outDir: string): Atlas | undefined {
+  const read = <T>(name: string): T | undefined => {
+    const file = path.join(outDir, 'season-atlas', name);
+    return fs.existsSync(file)
+      ? (JSON.parse(fs.readFileSync(file, 'utf8')) as T)
+      : undefined;
+  };
+  const index = read<AtlasIndex>('index.json');
+  if (!index) return undefined;
+  return {
+    index,
+    curves: new Map(
+      index.places.map(place => [
+        place.id,
+        read<AtlasPlace>(`${place.id}.json`)?.species ?? {},
+      ])
+    ),
+  };
+}
+
+/** The atlas's own texts (`data.*`) in a language, as the app says them. */
+const atlasSay = (lang: IndexedLanguage): Say => {
+  const { t } = translator(lang);
+  return (key, vars) => t('common', `data.${key}`, vars);
+};
+
+/** A list of season pages: each a link and its months, "Oregon: Sep–Nov". */
+const seasonList = (
+  title: string,
+  items: { href: string; name: string; curve: number[] }[],
+  lang: IndexedLanguage
+) =>
+  items.length
+    ? `<section><h2>${escape(title)}</h2><ul>${items
+        .map(
+          item =>
+            `<li><a href="${item.href}">${escape(item.name)}</a>: ${escape(
+              curveMonths(item.curve, lang, atlasSay(lang))
+            )}</li>`
+        )
+        .join('')}</ul></section>`
+    : '';
+
+/** When a species grows, place by place, as links to its season pages. */
+function speciesSeasons(id: string, lang: IndexedLanguage, atlas: Atlas) {
+  const { t } = translator(lang);
+  return seasonList(
+    t('species', 'page.seasons'),
+    bestPlaces(
+      atlas.index.places,
+      place => atlas.curves.get(place)?.[id],
+      localPlaces(lang)
+    ).map(({ place, entry }) => ({
+      href: seasonPage(place.id, id, lang),
+      name: placeLabel(place, lang, atlasSay(lang)),
+      curve: entry.curve,
+    })),
+    lang
+  );
+}
+
 function speciesPage(
   species: (typeof GENERATED_SPECIES_DATA)[number],
   lang: IndexedLanguage,
-  photo?: string
+  photo?: string,
+  atlas?: Atlas
 ): Page {
   const { t } = translator(lang);
   const key = species.nameKey.replace(/\.name$/, '');
   const name = t('species', `list_of_species.${key}.name`);
-  const vars = { name, latin: species.scientificName };
   const guide = (p: string) =>
     t('species', `list_of_species.${key}.guide.${p}`);
-  // A composite (Chanterelles, Boletus) warns of its members' look-alikes.
-  const ids = [species.id, ...(species.compositeOf ?? [])];
-  // Deadliest first, as the sheet lists them.
-  const lookalikes = TOXIC_SPECIES.filter(toxic =>
-    toxic.confusedWithSpeciesIds.some(id => ids.includes(id))
-  ).sort(
-    (a, b) =>
-      SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity)
-  );
+  const lookalikes = lookalikesOf(species);
   const body = [
     `<h1>${escape(name)}</h1>`,
     `<p><i>${escape(species.scientificName)}</i></p>`,
@@ -247,19 +320,17 @@ function speciesPage(
       ? `<p>${escape(`${t('species', 'guide.source')}: ${guide('source')}`)}</p>`
       : '',
     `<p>${escape(t('species', 'safetyWarning'))}</p>`,
+    atlas ? speciesSeasons(species.id, lang, atlas) : '',
     speciesLinks(lang),
   ];
+  const head = speciesHead(species, name, (text, vars) =>
+    t('species', `page.${text}`, vars)
+  );
   return {
     path: localizedPath(`/species/${species.id}/`, lang),
     lang,
-    title: pageTitle(t('species', 'page.title', vars)),
-    description: t(
-      'species',
-      species.psychoactive
-        ? 'page.descriptionPsychoactive'
-        : 'page.description',
-      vars
-    ),
+    title: pageTitle(head.title),
+    description: head.description,
     body: `<main data-static>${body.join('')}</main>`,
     hreflang: true,
     image: photo,
@@ -414,14 +485,14 @@ function frontPage(
 }
 
 /** Every indexed page, in every indexed language. */
-export function buildPages(photos: Photos = new Map()): Page[] {
+export function buildPages(photos: Photos = new Map(), atlas?: Atlas): Page[] {
   return INDEXED_LANGUAGES.flatMap(lang => [
     frontPage('/', lang),
     frontPage('/terra/', lang),
     frontPage('/huerta/', lang),
     calendarPage(lang),
     ...GENERATED_SPECIES_DATA.map(species =>
-      speciesPage(species, lang, photos.get(species.id))
+      speciesPage(species, lang, photos.get(species.id), atlas)
     ),
     ...CROPS.map(crop => cropPage(crop, lang)),
   ]);
@@ -457,18 +528,24 @@ export const movedPage = (
 </html>
 `;
 
-/** The app's own pages (APP_PAGES): a head and no text, the app draws them. */
+/** The app's own pages (APP_PAGES): a head, and their opening text where the
+ *  table names it; the app draws the rest. */
 export function appPages(): Page[] {
   return APP_PAGES.flatMap(page => {
     const languages = pageLanguages(page.path);
     return languages.map(lang => {
       const { text } = translator(lang);
+      const [heading, ...lines] = (page.text ?? []).map(text);
       return {
         path: localizedPath(page.path, lang),
         lang,
         title: pageTitle(text(page.title)),
         description: text(page.description),
-        body: '',
+        body: heading
+          ? `<main data-static><h1>${escape(heading)}</h1>${lines
+              .map(line => `<p>${escape(line)}</p>`)
+              .join('')}</main>`
+          : '',
         hreflang: languages.length > 1,
         noindex: page.noindex,
       };
@@ -476,49 +553,112 @@ export function appPages(): Page[] {
   });
 }
 
-/** The season atlas's pages, each place's species, from the files the deploy
- *  builds into the site before the build (none without them). English only.
- *  A species hardly ever recorded in a place shows another climate's season,
- *  so that page stays out of search engines. */
-export function atlasPages(outDir: string): Page[] {
-  const dir = path.join(outDir, 'season-atlas');
-  const read = <T>(name: string): T | undefined => {
-    const file = path.join(dir, name);
-    return fs.existsSync(file)
-      ? (JSON.parse(fs.readFileSync(file, 'utf8')) as T)
-      : undefined;
-  };
-  const index = read<AtlasIndex>('index.json');
-  if (!index) return [];
-  const { t } = translator('en');
-  const say: Say = (key, vars) => t('common', `data.${key}`, vars);
-  const names = new Map(
-    GENERATED_SPECIES_DATA.map(s => [
-      s.id,
-      t('species', `list_of_species.${s.nameKey}`),
-    ])
+/** The season atlas's pages, each place's species (none without its files): in
+ *  English, and a country's in its own languages too. A species hardly ever
+ *  recorded in a place shows another climate's season, so that page stays out
+ *  of search engines. */
+export function atlasPages(
+  atlas: Atlas | undefined,
+  photos: Photos = new Map()
+): Page[] {
+  if (!atlas) return [];
+  return atlas.index.places.flatMap(place =>
+    seasonLanguages(place.id).flatMap(lang =>
+      place.species.map(id => atlasPage(atlas, place, id, lang, photos.get(id)))
+    )
   );
-  return index.places.flatMap(place => {
-    const curves = read<AtlasPlace>(`${place.id}.json`)?.species ?? {};
-    return place.species.map(id => {
-      const title = t('common', 'data.atlas.title', {
-        species: names.get(id) ?? id,
-        place: placeLabel(place, 'en', say),
-      });
-      const entry = curves[id];
-      return {
-        path: `/data/seasons/${place.id}/${index.slugs[id] ?? id}/`,
-        lang: 'en' as const,
-        title: pageTitle(title),
-        description: entry
-          ? atlasDescription(title, entry, 'en', say)
-          : t('common', 'data.atlas.subtitle'),
-        body: '',
-        noindex: !entry || entry.records < RARE_RECORDS,
-      };
-    });
-  });
 }
+
+function atlasPage(
+  atlas: Atlas,
+  place: AtlasPlaceSummary,
+  id: string,
+  lang: IndexedLanguage,
+  photo?: string
+): Page {
+  const { t } = translator(lang);
+  const say = atlasSay(lang);
+  const speciesName = (key: string) => {
+    const species = GENERATED_SPECIES_DATA.find(s => s.id === key);
+    return species ? t('species', `list_of_species.${species.nameKey}`) : key;
+  };
+  const name = speciesName(id);
+  const label = placeLabel(place, lang, say);
+  const local = localPlace(place.id, lang);
+  const heading = local
+    ? say('atlas.titleIn', { species: name, inPlace: local.inPlace })
+    : say('atlas.title', { species: name, place: label });
+  const curves = atlas.curves.get(place.id) ?? {};
+  const entry = curves[id];
+  const known = (e: AtlasCurve | undefined): e is AtlasCurve =>
+    (e?.records ?? 0) >= RARE_RECORDS;
+  const byName = (a: { name: string }, b: { name: string }) =>
+    a.name.localeCompare(b.name, lang);
+  // The same species across the continent, then the place's other ones: from
+  // any season page a crawler (and a reader) gets to all the others.
+  const places = atlas.index.places
+    .filter(p => p.continent === place.continent && p.id !== place.id)
+    .flatMap(p => {
+      const there = atlas.curves.get(p.id)?.[id];
+      return known(there)
+        ? [
+            {
+              href: seasonPage(p.id, id, lang),
+              name: placeLabel(p, lang, say),
+              curve: there.curve,
+            },
+          ]
+        : [];
+    })
+    .sort(byName);
+  const others = Object.entries(curves)
+    .filter(([key, e]) => key !== id && known(e))
+    .map(([key, e]) => ({
+      href: seasonPage(place.id, key, lang),
+      name: speciesName(key),
+      curve: e.curve,
+    }))
+    .sort(byName);
+  const guide = localizedPath(`/species/${id}/`, lang);
+  const body = entry
+    ? [
+        `<h1>${escape(heading)}</h1>`,
+        photo ? `<img src="${photo}" alt="${escape(name)}" />` : '',
+        `<p>${escape(seasonSentences(entry.curve, lang, say).join(' '))}</p>`,
+        `<p>${escape(
+          `${say('atlas.note', { species: name })} ${recordsSentence(entry.records, lang, say)}`
+        )}</p>`,
+        `<p><a href="${guide}">${escape(say('atlas.guide', { species: name }))}</a></p>`,
+        seasonList(t('reports', 'season.places.title'), places, lang),
+        seasonList(t('reports', 'season.calendar.title'), others, lang),
+      ].join('')
+    : '';
+  return {
+    path: seasonPage(place.id, id, lang),
+    lang,
+    title: pageTitle(
+      entry ? atlasTitle(heading, entry.curve, lang, say) : heading
+    ),
+    description: entry
+      ? atlasDescription(heading, entry, lang, say)
+      : say('atlas.subtitle'),
+    body: body && `<main data-static>${body}</main>`,
+    alternates: origin => seasonAlternates(place.id, id, origin),
+    noindex: !known(entry),
+    image: photo,
+    jsonLd: origin =>
+      breadcrumbs(origin, [
+        ['Terra', localizedPath('/terra/', lang)],
+        [name, guide],
+        [heading],
+      ]),
+  };
+}
+
+/** A page's language versions; none for a page in one language. */
+const pageAlternates = (page: Page, origin: string) =>
+  page.alternates?.(origin) ??
+  (page.hreflang ? alternates(page.path, origin) : []);
 
 /** The built index.html, made into one page's own HTML. The app drops the
  *  tags its <SEO> writes again when it starts (main.tsx), so they are there
@@ -526,12 +666,9 @@ export function atlasPages(outDir: string): Page[] {
 export function renderPage(shell: string, page: Page, origin: string): string {
   const head = [
     `<link rel="canonical" href="${origin}${page.path}" />`,
-    ...(page.hreflang
-      ? alternates(page.path, origin).map(
-          a =>
-            `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`
-        )
-      : []),
+    ...pageAlternates(page, origin).map(
+      a => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`
+    ),
     ...(page.noindex ? ['<meta name="robots" content="noindex" />'] : []),
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="Funges" />',
@@ -582,16 +719,15 @@ export function sitemap(pages: Page[], origin: string): string {
     .filter(page => !page.noindex)
     .map(
       page =>
-        `  <url>\n    <loc>${origin}${page.path}</loc>${
-          page.hreflang
-            ? alternates(page.path, origin)
-                .map(
-                  a =>
-                    `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`
-                )
-                .join('')
-            : ''
-        }\n  </url>`
+        `  <url>\n    <loc>${origin}${page.path}</loc>${pageAlternates(
+          page,
+          origin
+        )
+          .map(
+            a =>
+              `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`
+          )
+          .join('')}\n  </url>`
     );
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -643,10 +779,11 @@ export function seoPages({ origin }: { origin: string }): Plugin {
     },
     closeBundle() {
       if (!shell) return;
+      const atlas = readAtlas(outDir);
       const pages = [
-        ...buildPages(photos),
+        ...buildPages(photos, atlas),
         ...appPages(),
-        ...atlasPages(outDir),
+        ...atlasPages(atlas, photos),
       ];
       for (const page of pages) {
         if (page.path === '/') continue;

@@ -119,6 +119,10 @@
       "all_other": "Alle {{count}} Orte zeigen",
       "fewer": "Weniger zeigen"
     },
+    "calendar": {
+      "title": "Pilzkalender",
+      "text": "{{place}}: die Hauptsaison jedes Pilzes, die früheste zuerst."
+    },
     "behind": "Hinter der Karte"
   },
   "year": {

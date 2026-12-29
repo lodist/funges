@@ -1197,8 +1197,11 @@
   },
   "page": {
     "title": "{{name}} ({{latin}}): época, habitat e espécies parecidas",
+    "titleToxic": "{{name}} ({{latin}}): sósias venenosos, época e habitat",
     "description": "Como reconhecer {{name}} ({{latin}}): habitat, época, espécies parecidas e dicas de cozinha.",
+    "descriptionToxic": "Como reconhecer {{name}} ({{latin}}): sósias venenosos como {{toxic}}, habitat, época e dicas de cozinha.",
     "descriptionPsychoactive": "Como reconhecer {{name}} ({{latin}}), um cogumelo mágico: habitat, época, sósias mortais e a investigação sobre a psilocibina.",
-    "allSpecies": "Todas as espécies"
+    "allSpecies": "Todas as espécies",
+    "seasons": "A época, lugar por lugar"
   }
 }

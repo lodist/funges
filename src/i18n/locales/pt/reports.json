@@ -1,7 +1,7 @@
 {
   "tabs": {
     "conditions": "Agora",
-    "seasons": "Atlas de temporadas",
+    "seasons": "Atlas de épocas",
     "year": "Ano dos cogumelos",
     "test": "Teste da previsão",
     "lifetime": "Desde que você nasceu"
@@ -13,8 +13,8 @@
       "text": "A chuva e o calor das últimas semanas, região por região, e o que cresce depois."
     },
     "seasons": {
-      "title": "Atlas de temporadas",
-      "text": "Veja a temporada de um cogumelo atravessar o mapa, de janeiro a dezembro."
+      "title": "Atlas de épocas",
+      "text": "Veja a época de um cogumelo atravessar o mapa, de janeiro a dezembro."
     },
     "year": {
       "title": "Ano dos cogumelos",
@@ -56,7 +56,7 @@
       "days_one": "dia atrás",
       "days_other": "dias atrás",
       "today": "Hoje",
-      "none": "Sem chuva forte registrada",
+      "none": "Sem chuva forte registada",
       "window": "vêm cogumelos",
       "rain": "chuva",
       "weeks_one": "{{count}} semana",
@@ -98,54 +98,58 @@
   },
   "season": {
     "whole": "Voltar: {{place}}",
-    "front": "Dentro da linha: em temporada",
+    "front": "Dentro da linha: na época",
     "countdown": {
-      "nowLabel": "{{species}}: em temporada",
-      "nextLabel": "{{species}}: fora de temporada",
+      "nowLabel": "{{species}}: na época",
+      "nextLabel": "{{species}}: fora da época",
       "left_one": "dia restante",
       "left_other": "dias restantes",
       "toGo_one": "dia para começar",
       "toGo_other": "dias para começar",
       "allYear": "O ano todo",
-      "season": "temporada",
-      "ends": "{{place}}: num ano normal, a temporada principal termina por volta de {{date}}. O tempo pode mudá-la em semanas.",
-      "starts": "{{place}}: num ano normal, a temporada principal começa por volta de {{date}}. O tempo pode mudá-la em semanas.",
+      "season": "época",
+      "ends": "{{place}}: num ano normal, a época principal termina por volta de {{date}}. O tempo pode mudá-la em semanas.",
+      "starts": "{{place}}: num ano normal, a época principal começa por volta de {{date}}. O tempo pode mudá-la em semanas.",
       "allYearText": "{{place}}: nenhum mês é muito mais calmo do que os outros."
     },
     "places": {
-      "title": "Como ela se move",
-      "text": "A temporada principal lugar por lugar, a mais cedo primeiro. Só aparecem lugares com achados próprios suficientes.",
+      "title": "Como se desloca",
+      "text": "A época principal lugar por lugar, a mais precoce primeiro. Só aparecem lugares com achados próprios suficientes.",
       "all_one": "Mostrar os {{count}} lugares",
       "all_other": "Mostrar os {{count}} lugares",
       "fewer": "Mostrar menos"
+    },
+    "calendar": {
+      "title": "Calendário dos cogumelos",
+      "text": "{{place}}: a época principal de cada cogumelo, a mais precoce primeiro."
     },
     "behind": "Por trás do mapa"
   },
   "year": {
     "title": "O ano dos cogumelos: {{place}}",
-    "seoTitle": "O ano dos cogumelos: {{place}}, o que está em temporada e quando",
-    "seoDescription": "A temporada de cada cogumelo numa imagem, de janeiro a dezembro: o que está em temporada agora, o que vem a seguir e qual é o mês mais cheio.",
-    "chart": "As temporadas do ano, cogumelo por cogumelo",
-    "strip": "Cogumelos em temporada, dia a dia",
+    "seoTitle": "O ano dos cogumelos: {{place}}, o que está na época e quando",
+    "seoDescription": "A época de cada cogumelo numa imagem, de janeiro a dezembro: o que está na época agora, o que vem a seguir e qual é o mês mais cheio.",
+    "chart": "As épocas do ano, cogumelo por cogumelo",
+    "strip": "Cogumelos na época, dia a dia",
     "nextUp": "O próximo: {{species}}",
     "now": {
-      "title": "Em temporada agora",
-      "text": "{{place}}: o que está hoje na temporada principal, primeiro o que termina antes.",
-      "none": "{{place}}: hoje nada está na temporada principal.",
+      "title": "Na época agora",
+      "text": "{{place}}: o que está hoje na época principal, primeiro o que termina antes.",
+      "none": "{{place}}: hoje nada está na época principal.",
       "left_one": "mais {{count}} dia, mais ou menos",
       "left_other": "mais uns {{count}} dias",
       "allYear": "o ano todo"
     },
     "note": "Cada colina é o ano de um cogumelo: a altura mostra quando ele é mais encontrado, não quantos existem.",
-    "inSeason": "em temporada em {{date}}",
-    "lead": "O mês mais cheio é {{month}}: {{most}} de {{total}} cogumelos estão na temporada principal.",
+    "inSeason": "na época em {{date}}",
+    "lead": "O mês mais cheio é {{month}}: {{most}} de {{total}} cogumelos estão na época principal.",
     "next": {
       "title": "A seguir",
-      "text": "{{place}}: os próximos cogumelos a começar a temporada principal.",
+      "text": "{{place}}: os próximos cogumelos a começar a época principal.",
       "in_one": "em {{count}} dia, mais ou menos",
       "in_other": "em uns {{count}} dias"
     },
-    "seoTitleAll": "O ano dos cogumelos: o que está em temporada e quando"
+    "seoTitleAll": "O ano dos cogumelos: o que está na época e quando"
   },
   "test": {
     "title": "Certa {{share}} vezes em 100",
@@ -158,7 +162,7 @@
     "place": "Aonde ir",
     "season": "Quando ir",
     "placeLead": "Comparamos o lugar de cada achado com outro onde havia gente nesse dia, mas ninguém encontrou essa espécie. A previsão deu nota mais alta ao lugar certo {{share}} vezes em 100.",
-    "seasonLead": "Comparamos dois dias no mesmo lugar: um na temporada de um cogumelo e outro fora dela. A previsão deu nota mais alta ao dia da temporada {{share}} vezes em 100.",
+    "seasonLead": "Comparamos dois dias no mesmo lugar: um na época de um cogumelo e outro fora dela. A previsão deu nota mais alta ao dia da época {{share}} vezes em 100.",
     "dots": "{{share}} de 100 pontos acesos; uma moeda ao ar acenderia 50",
     "coin": "uma moeda ao ar chega até aqui",
     "finds": "Testada com",

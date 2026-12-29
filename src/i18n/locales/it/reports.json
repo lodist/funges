@@ -119,6 +119,10 @@
       "all_other": "Mostra tutti i {{count}} luoghi",
       "fewer": "Mostra meno"
     },
+    "calendar": {
+      "title": "Calendario dei funghi",
+      "text": "{{place}}: la stagione principale di ogni fungo, la più precoce per prima."
+    },
     "behind": "Dietro la mappa"
   },
   "year": {

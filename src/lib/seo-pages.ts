@@ -179,6 +179,129 @@ export function speciesOfPath(pathname: string): string | null {
 export const speciesPage = (id: string, language: string): string =>
   speciesPath(id, indexedLanguage(language));
 
+// The season atlas (/data/seasons/california/golden-chanterelle/) is in
+// English, but a country has its pages in its own languages too, in their
+// words: /de/saison/deutschland/steinpilz/. Not every place in every language:
+// thousands of pages nobody looks for would weigh on the ones people do.
+const SEASON_FOLDER = {
+  de: 'saison',
+  fr: 'saison',
+  es: 'temporada',
+  it: 'stagione',
+  pt: 'epoca',
+  pl: 'sezon',
+  ru: 'sezon',
+} as const satisfies Record<Exclude<IndexedLanguage, 'en'>, string>;
+type LocalLanguage = keyof typeof SEASON_FOLDER;
+/** The country's word in the path, and "in <country>" as its titles say it. */
+interface LocalPlace {
+  word: string;
+  inPlace: string;
+}
+const SEASON_PLACES: Record<
+  string,
+  Partial<Record<LocalLanguage, LocalPlace>>
+> = {
+  germany: { de: { word: 'deutschland', inPlace: 'in Deutschland' } },
+  austria: { de: { word: 'oesterreich', inPlace: 'in Österreich' } },
+  switzerland: {
+    de: { word: 'schweiz', inPlace: 'in der Schweiz' },
+    fr: { word: 'suisse', inPlace: 'en Suisse' },
+    it: { word: 'svizzera', inPlace: 'in Svizzera' },
+  },
+  france: { fr: { word: 'france', inPlace: 'en France' } },
+  belgium: { fr: { word: 'belgique', inPlace: 'en Belgique' } },
+  luxembourg: {
+    de: { word: 'luxemburg', inPlace: 'in Luxemburg' },
+    fr: { word: 'luxembourg', inPlace: 'au Luxembourg' },
+  },
+  spain: { es: { word: 'espana', inPlace: 'en España' } },
+  italy: { it: { word: 'italia', inPlace: 'in Italia' } },
+  portugal: { pt: { word: 'portugal', inPlace: 'em Portugal' } },
+  poland: { pl: { word: 'polska', inPlace: 'w Polsce' } },
+  russia: { ru: { word: 'rossiya', inPlace: 'в России' } },
+  belarus: { ru: { word: 'belarus', inPlace: 'в Беларуси' } },
+};
+const isLocal = (lang: IndexedLanguage): lang is LocalLanguage => lang !== 'en';
+
+/** A place as a language's own season pages name it; undefined where the
+ *  place has none in that language. */
+export const localPlace = (
+  place: string,
+  language: string
+): LocalPlace | undefined => {
+  const lang = indexedLanguage(language);
+  return isLocal(lang) ? SEASON_PLACES[place]?.[lang] : undefined;
+};
+
+/** The languages a place's season pages are written in. */
+export const seasonLanguages = (place: string): IndexedLanguage[] =>
+  INDEXED_LANGUAGES.filter(l => l === 'en' || localPlace(place, l));
+
+/** The places with season pages in a language of their own. */
+export const localPlaces = (language: string): string[] =>
+  Object.keys(SEASON_PLACES).filter(place => localPlace(place, language));
+
+/** A season page's path for an app language: the country's own page in it,
+ *  else the English one, which the app shows in the visitor's language. */
+export function seasonPage(
+  place: string,
+  species: string,
+  language: string
+): string {
+  const lang = indexedLanguage(language);
+  const words = SPECIES_WORDS[species];
+  const local = localPlace(place, lang);
+  return local && words && isLocal(lang)
+    ? `/${lang}/${SEASON_FOLDER[lang]}/${local.word}/${words[lang]}/`
+    : `/data/seasons/${place}/${words?.en ?? species}/`;
+}
+
+const SEASON_PAGE = /^\/(?:data\/seasons|([^/]+))\/([^/]+)\/([^/]+)\/$/;
+/** The place and species a season page's path is for, in any language; null
+ *  for any other page. The English path may name a species we don't know (the
+ *  page then opens another of the place's). */
+export function seasonOfPath(
+  pathname: string
+): { place: string; species: string | undefined } | null {
+  const lang = pathLanguage(pathname) ?? 'en';
+  const match = SEASON_PAGE.exec(stripLanguage(pathname));
+  if (!match) return null;
+  const [, folder, placeWord, speciesWord] = match;
+  const species = SPECIES_BY_WORD[lang].get(speciesWord);
+  if (!isLocal(lang))
+    return folder === undefined ? { place: placeWord, species } : null;
+  if (folder !== SEASON_FOLDER[lang] || !species) return null;
+  const place = Object.keys(SEASON_PLACES).find(
+    id => SEASON_PLACES[id][lang]?.word === placeWord
+  );
+  return place ? { place, species } : null;
+}
+
+/** The path the menus know a page by: a species' or season page in another
+ *  language sits under the same entry as the English one. */
+export const menuPath = (pathname: string): string =>
+  pathLanguage(pathname) && (seasonOfPath(pathname) || speciesOfPath(pathname))
+    ? localizedPath(pathname, 'en')
+    : pathname;
+
+/** hreflang links for a country's season page; none for a place that has it
+ *  in English only. */
+export function seasonAlternates(
+  place: string,
+  species: string,
+  origin: string
+) {
+  const languages = seasonLanguages(place);
+  if (languages.length < 2) return [];
+  const href = (lang: IndexedLanguage) =>
+    origin + seasonPage(place, species, lang);
+  return [
+    ...languages.map(lang => ({ hreflang: lang as string, href: href(lang) })),
+    { hreflang: 'x-default', href: href('en') },
+  ];
+}
+
 /** A page's path in a language, ending in a slash (GitHub Pages serves folders). */
 export function localizedPath(path: string, lang: IndexedLanguage): string {
   const bare = stripLanguage(path);
@@ -186,6 +309,8 @@ export function localizedPath(path: string, lang: IndexedLanguage): string {
   if (crop) return cropPath(crop, lang);
   const species = speciesOfPath(path);
   if (species) return speciesPath(species, lang);
+  const season = seasonOfPath(path);
+  if (season?.species) return seasonPage(season.place, season.species, lang);
   const huerta = HUERTA_PAGE.get(bare);
   if (huerta) return withSlash(huerta[lang]);
   return lang === 'en' ? bare : `/${lang}${bare}`;
@@ -212,6 +337,9 @@ export interface AppPage {
   path: string;
   title: string;
   description: string;
+  /** The page's heading and opening lines, for a page people search for: its
+   *  HTML then has text before the app draws it. */
+  text?: string[];
   noindex?: boolean;
 }
 export const APP_PAGES: AppPage[] = [
@@ -225,6 +353,14 @@ export const APP_PAGES: AppPage[] = [
     path: '/identify/',
     title: 'identify:page.seoTitle',
     description: 'identify:page.seoDescription',
+    text: [
+      'identify:page.title',
+      'identify:page.lead',
+      'identify:page.seoDescription',
+      'identify:page.onDevice',
+      'identify:page.noUpload',
+      'identify:page.offline',
+    ],
   },
   {
     path: '/recipes/',

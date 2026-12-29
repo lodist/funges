@@ -61,6 +61,13 @@
   }
 }
 
+// Below the fold: no layout or paint until it comes near the screen, so the
+// year playing above doesn't pay for it.
+.later {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
+
 // The places' seasons under one another, the months below them.
 .calendar {
   --name: 8.5rem;
@@ -84,8 +91,11 @@
   font-size: 0.875rem;
   text-decoration: none;
   > :first-child {
+    min-width: 0;
     padding-right: 0.75rem;
     line-height: 1.2;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
   &:hover > :first-child {
     text-decoration: underline;

@@ -120,6 +120,13 @@ describe('MobileNavbar', () => {
     expect(activeLink()).toHaveAttribute('href', '/data');
   });
 
+  it("knows a country's season page in its own language as Data", () => {
+    pathname.current = '/de/saison/deutschland/steinpilz/';
+    render(<MobileNavbar hidden={false} />);
+
+    expect(activeLink()).toHaveAttribute('href', '/data');
+  });
+
   it('gives the active entry the accent tint and no other entry', () => {
     pathname.current = '/recipes';
     render(<MobileNavbar hidden={false} />);

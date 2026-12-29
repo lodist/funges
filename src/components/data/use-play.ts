@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
 
+const HOLD_MS = 500;
+
 /**
  * Plays through steps `first` to `last` while its element is on screen.
  * `loop` starts over at the end; otherwise it plays once and rests at `rest`.
  * A loop's first run begins at `from`.
  * It starts by itself (not under reduced motion); a press on the strip or on
- * Pause takes over.
+ * Pause takes over. Any other press or key holds it for a moment: drawing a day
+ * is work, and a slow phone would answer the tap only after it.
  */
 export function usePlay({
   first,
@@ -69,7 +72,16 @@ export function usePlay({
     const pace = (last - first + 1) / (seconds * 1000);
     let frame = 0;
     let before = performance.now();
+    let heldUntil = 0;
+    const hold = () => {
+      heldUntil = performance.now() + HOLD_MS;
+    };
     const step = (now: number) => {
+      if (now < heldUntil) {
+        before = now;
+        frame = requestAnimationFrame(step);
+        return;
+      }
       // A tab left in the background doesn't jump ahead on return.
       position.current += Math.min(100, now - before) * pace;
       before = now;
@@ -87,7 +99,14 @@ export function usePlay({
       frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
+    const presses = ['pointerdown', 'pointerup', 'keydown'] as const;
+    for (const press of presses)
+      window.addEventListener(press, hold, { capture: true, passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      for (const press of presses)
+        window.removeEventListener(press, hold, { capture: true });
+    };
   }, [playing, onScreen, first, last, rest, seconds, loop]);
 
   const seek = useCallback((to: number) => {
