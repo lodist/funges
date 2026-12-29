@@ -80,7 +80,10 @@ test('downloads, validates, activates, and removes a package', async ({
   await page.goto('/offline');
   await page.getByRole('button', { name: 'Download' }).click();
 
-  await expect(page.getByText(/version test-v1/i)).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Ready for offline' })
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open map' })).toBeVisible();
   await page.getByRole('button', { name: 'Remove' }).click();
   await expect(page.getByRole('button', { name: 'Download' })).toBeVisible();
 });

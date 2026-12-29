@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 test.describe('data reports', () => {
@@ -33,7 +34,10 @@ test.describe('data reports', () => {
     // Before 25 Dec 2026 the file's zones were ovals, and Central Europe was
     // in the North's file.
     await page.route('**/data/data_nerd.json', async route => {
-      const file = await (await route.fetch()).json();
+      // From disk: fetching the 5 MB again now and then took ten seconds.
+      const file = JSON.parse(
+        readFileSync('public/data/data_nerd.json', 'utf8')
+      );
       for (const region of Object.values<{
         zones_geo: unknown;
         data: { zone: string }[];
