@@ -534,7 +534,9 @@ def build_mbtiles_from_geojson(geojson_path: Path, mbtiles_path: Path, layer_nam
         "-o", str(mbtiles_path),
         "-z6",
         "--force",
-        "--drop-densest-as-needed",
+        # The same share of pieces everywhere at zooms 0-5. Dropping the densest emptied Russia
+        # east of 45° E, where the places lie twice as far apart.
+        "--drop-fraction-as-needed",
         "--simplification=4",
         "-d9",  # ~1.2km coord grid at z6: ~half the vertices of -d10 again; drops the smallest slivers. today+forecast use the same detail so the slider stays consistent
         "-l", layer_name,
