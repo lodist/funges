@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import io
 import json
 import math
 import time
@@ -21,7 +20,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 import numpy as np
-import pyarrow.parquet as pq
 import requests
 from scipy.spatial import cKDTree
 
@@ -30,6 +28,7 @@ import sys
 sys.path.insert(0, str(ROOT / "backend"))
 from species_registry import gbif_taxon_param, get_empirical_taxon_map, get_species_metadata, get_species_params
 import r2  # noqa: E402
+import score_history  # noqa: E402
 
 
 R2_ROOT = "https://data.fung.es"
@@ -245,85 +244,84 @@ def analyse_region(
     region: str, url: str, occurrences: list[dict], start: str, end: str, specs: dict
 ) -> tuple[list[dict], dict]:
     print(f"R2 {region}: reading coordinates and score columns", flush=True)
-    with io.BytesIO(r2.fetch(url)) as handle:
-        parquet = pq.ParquetFile(handle)
-        coordinate_parts = []
-        for batch in parquet.iter_batches(
-            columns=["Location_Id", "Latitude", "Longitude", "climate_zone"]
-        ):
-            frame = batch.to_pandas().drop_duplicates("Location_Id")
-            coordinate_parts.append(frame)
-        coordinates = (
-            __import__("pandas").concat(coordinate_parts, ignore_index=True)
-            .drop_duplicates("Location_Id")
-            .reset_index(drop=True)
+    parts = score_history.parts(url)
+    coordinate_parts = []
+    for batch in (batch for part in parts for batch in part.iter_batches(
+        columns=["Location_Id", "Latitude", "Longitude", "climate_zone"]
+    )):
+        frame = batch.to_pandas().drop_duplicates("Location_Id")
+        coordinate_parts.append(frame)
+    coordinates = (
+        __import__("pandas").concat(coordinate_parts, ignore_index=True)
+        .drop_duplicates("Location_Id")
+        .reset_index(drop=True)
+    )
+    tree = cKDTree(unit_xyz(coordinates.Latitude.to_numpy(), coordinates.Longitude.to_numpy()))
+    region_occ = [row for row in occurrences if row["region"] == region]
+    if region_occ:
+        query = unit_xyz(
+            np.array([row["lat"] for row in region_occ]),
+            np.array([row["lon"] for row in region_occ]),
         )
-        tree = cKDTree(unit_xyz(coordinates.Latitude.to_numpy(), coordinates.Longitude.to_numpy()))
-        region_occ = [row for row in occurrences if row["region"] == region]
-        if region_occ:
-            query = unit_xyz(
-                np.array([row["lat"] for row in region_occ]),
-                np.array([row["lon"] for row in region_occ]),
+        distance, index = tree.query(query, k=1)
+        for row, dist, idx in zip(region_occ, chord_to_km(distance), index):
+            row["distance_km"] = float(dist)
+            row["location_id"] = coordinates.iloc[int(idx)].Location_Id
+            row["climate_zone"] = str(coordinates.iloc[int(idx)].climate_zone)
+            row["season_eligible"], row["season_multiplier"] = active_for_validation(
+                row["species_id"], region, row["climate_zone"], row["date"], specs
             )
-            distance, index = tree.query(query, k=1)
-            for row, dist, idx in zip(region_occ, chord_to_km(distance), index):
-                row["distance_km"] = float(dist)
-                row["location_id"] = coordinates.iloc[int(idx)].Location_Id
-                row["climate_zone"] = str(coordinates.iloc[int(idx)].climate_zone)
-                row["season_eligible"], row["season_multiplier"] = active_for_validation(
-                    row["species_id"], region, row["climate_zone"], row["date"], specs
-                )
 
-        # Only evaluate dates explicitly in season according to production configuration.
-        eligible_occ = [row for row in region_occ if row.get("season_eligible")]
-        # Several species can share a point-day, so retain a list rather than one row.
-        wanted_many: dict[tuple, list] = defaultdict(list)
-        for row in eligible_occ:
-            wanted_many[(row["date"], row["location_id"])].append(row)
-        wanted_dates = {key[0] for key in wanted_many}
-        wanted_locations = {key[1] for key in wanted_many}
+    # Only evaluate dates explicitly in season according to production configuration.
+    eligible_occ = [row for row in region_occ if row.get("season_eligible")]
+    # Several species can share a point-day, so retain a list rather than one row.
+    wanted_many: dict[tuple, list] = defaultdict(list)
+    for row in eligible_occ:
+        wanted_many[(row["date"], row["location_id"])].append(row)
+    wanted_dates = {key[0] for key in wanted_many}
+    wanted_locations = {key[1] for key in wanted_many}
 
-        histograms: dict[tuple[str, str, str], np.ndarray] = defaultdict(
-            lambda: np.zeros(101, dtype=np.int64)
+    histograms: dict[tuple[str, str, str], np.ndarray] = defaultdict(
+        lambda: np.zeros(101, dtype=np.int64)
+    )
+    date_counts: dict[str, int] = defaultdict(int)
+    region_species = list(specs[region]["params"])
+    available_columns = set(parts[-1].schema_arrow.names)
+    # Fail instead of intersecting: a species the registry declares available in
+    # the region but whose score column the pipeline never wrote is a pipeline
+    # gap, and silently dropping it turns that gap into a clean QA run.
+    missing = [
+        species_id
+        for species_id in region_species
+        if f"{species_id}_score" not in available_columns
+    ]
+    if missing:
+        raise SystemExit(
+            f"{region}: parquet is missing score columns for {sorted(missing)}"
         )
-        date_counts: dict[str, int] = defaultdict(int)
-        region_species = list(specs[region]["params"])
-        available_columns = set(parquet.schema_arrow.names)
-        # Fail instead of intersecting: a species the registry declares available in
-        # the region but whose score column the pipeline never wrote is a pipeline
-        # gap, and silently dropping it turns that gap into a clean QA run.
-        missing = [
-            species_id
-            for species_id in region_species
-            if f"{species_id}_score" not in available_columns
+    score_columns = [f"{species_id}_score" for species_id in region_species]
+    columns = ["Location_Id", "Date", "climate_zone", *score_columns]
+    for batch in (batch for part in parts for batch in part.iter_batches(columns=columns)):
+        frame = batch.to_pandas().reindex(columns=columns)      # an old week lacks the newer species
+        frame["Date"] = frame["Date"].astype("datetime64[ns]").dt.strftime("%Y-%m-%d")
+        frame = frame[(frame.Date >= start) & (frame.Date <= end)]
+        if frame.empty:
+            continue
+        frame["climate_zone"] = frame["climate_zone"].astype(str)
+        for (day, zone), day_frame in frame.groupby(["Date", "climate_zone"], sort=False):
+            date_counts[day] += len(day_frame)
+            for species_id in region_species:
+                values = day_frame[f"{species_id}_score"].to_numpy(float)
+                bins = np.clip(np.rint(np.nan_to_num(values) * 10), 0, 100).astype(int)
+                histograms[(day, zone, species_id)] += np.bincount(bins, minlength=101)
+        target_rows = frame[
+            frame.Date.isin(wanted_dates) & frame.Location_Id.isin(wanted_locations)
         ]
-        if missing:
-            raise SystemExit(
-                f"{region}: parquet is missing score columns for {sorted(missing)}"
-            )
-        score_columns = [f"{species_id}_score" for species_id in region_species]
-        columns = ["Location_Id", "Date", "climate_zone", *score_columns]
-        for batch in parquet.iter_batches(columns=columns):
-            frame = batch.to_pandas()
-            frame["Date"] = frame["Date"].astype("datetime64[ns]").dt.strftime("%Y-%m-%d")
-            frame = frame[(frame.Date >= start) & (frame.Date <= end)]
-            if frame.empty:
-                continue
-            frame["climate_zone"] = frame["climate_zone"].astype(str)
-            for (day, zone), day_frame in frame.groupby(["Date", "climate_zone"], sort=False):
-                date_counts[day] += len(day_frame)
-                for species_id in region_species:
-                    values = day_frame[f"{species_id}_score"].to_numpy(float)
-                    bins = np.clip(np.rint(np.nan_to_num(values) * 10), 0, 100).astype(int)
-                    histograms[(day, zone, species_id)] += np.bincount(bins, minlength=101)
-            target_rows = frame[
-                frame.Date.isin(wanted_dates) & frame.Location_Id.isin(wanted_locations)
-            ]
-            for _, score_row in target_rows.iterrows():
-                for occurrence in wanted_many.get((score_row.Date, score_row.Location_Id), []):
-                    score_column = f"{occurrence['species_id']}_score"
-                    if score_column in score_row:
-                        occurrence["score"] = float(score_row[score_column])
+        for _, score_row in target_rows.iterrows():
+            for occurrence in wanted_many.get((score_row.Date, score_row.Location_Id), []):
+                score_column = f"{occurrence['species_id']}_score"
+                if score_column in score_row:
+                    occurrence["score"] = float(score_row[score_column])
 
     for row in eligible_occ:
         score = row.get("score")
@@ -338,8 +336,8 @@ def analyse_region(
         )
     return region_occ, {
         "source_url": url,
-        "rows": parquet.metadata.num_rows,
-        "row_groups": parquet.num_row_groups,
+        "rows": sum(part.metadata.num_rows for part in parts),
+        "row_groups": sum(part.num_row_groups for part in parts),
         "grid_points": len(coordinates),
         "dates_seen": len(date_counts),
         "min_points_per_day": min(date_counts.values(), default=0),

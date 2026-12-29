@@ -102,6 +102,7 @@ sys.path.insert(0, str(_TOOLS.parent))
 sys.path.insert(0, str(_TOOLS))
 import bloom  # noqa: E402
 import r2  # noqa: E402
+import score_history  # noqa: E402
 
 ROOT = _TOOLS.parents[1]
 APP = ROOT.parent  # app_operation: the local data next to the repo
@@ -438,21 +439,6 @@ def npn(cache):
     return site.reset_index(drop=True)
 
 
-def master(region, cache, local=None):
-    """The region's master (a local copy, or downloaded once into the cache)."""
-    if local:
-        return Path(local)
-    path = cache / "master" / f"{region.upper()}_weather_data.parquet"
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        name, _ = bloom._local_master(MASTER_URL.format(R=region.upper()))
-        import pyarrow.parquet as pq
-
-        pq.ParquetFile(name).metadata  # a truncated file fails here, before it is kept
-        Path(name).replace(path)
-    return path
-
-
 def forests(region, cache):
     """The region's wilderness polygons of NLCD classes 41, 42 and 43 (raster_val), cached as GeoParquet."""
     import geopandas as gpd
@@ -465,7 +451,7 @@ def forests(region, cache):
         if not src.exists():
             src = cache / "ground" / src.name
             if not src.exists():
-                name, _ = bloom._local_master(WILDERNESS_URL.format(R=region.upper()))
+                name = r2.download_to_temp(WILDERNESS_URL.format(R=region.upper()))
                 Path(name).replace(src)
         df = pyogrio.read_dataframe(src, where="raster_val IN (41, 42, 43)")
         df = gpd.GeoDataFrame({"nlcd": df.raster_val.astype("int16").to_numpy()}, geometry=df.geometry.values,
@@ -715,14 +701,12 @@ COMPARE = (date(2026, 9, 1), date(2026, 10, 7))  # WeatherAPI days POWER also ha
 def master_summary(region, cache, local=None):
     """From the region's master: production's 0.1-degree cells (base points' mean elevation),
     and WeatherAPI's daily (Tmax + Tmin) / 2 and base-point elevation per POWER cell over COMPARE."""
-    import pyarrow.parquet as pq
-
     cells_path = cache / "master" / f"{region}_cells.parquet"
     wapi_path = cache / "master" / f"{region}_wapi.parquet"
     if not (cells_path.exists() and wapi_path.exists()):
-        pf = pq.ParquetFile(master(region, cache, local))
+        parts = score_history.parts(local or MASTER_URL.format(R=region.upper()))
         pts, days = [], []
-        for rg in range(pf.num_row_groups):
+        for pf, rg in [(part, rg) for part in parts for rg in range(part.num_row_groups)]:
             df = pf.read_row_group(rg, columns=bloom._COLS).to_pandas()
             pts.append(df[["Latitude", "Longitude", "Elevation (m)"]].drop_duplicates())
             df["Date"] = pd.to_datetime(df.Date).dt.normalize()

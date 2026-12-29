@@ -3,11 +3,15 @@
 Run: python scripts/test_generate_data.py
 """
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import pandas as pd
 
 from generate_data import (
     REGION_LABELS,
     REGION_URLS,
+    aggregate_region,
     assign_zones,
     build_zones_geo,
     load_zone_shapes,
@@ -126,5 +130,30 @@ assert pd.isna(_zone_of("RU", 150.8, 59.57))  # Magadan
 for zones in ZONES.values():
     for feature in build_zones_geo(zones)["features"]:
         assert {"zone", "label", "at"} <= feature["properties"].keys()
+
+# The finished weeks beside the master give the same numbers as one file holding every day, for a
+# species they lack too.
+def _days(first, last):
+    days = pd.date_range(first, last)
+    return pd.DataFrame({"Date": days, "Latitude": 45.46, "Longitude": 9.19, "Temperature (C)": 5.0,
+                         "TotalPrecipitation_mm": 1.0, "porcini_score": [float(d.day) for d in days],
+                         "new_score": [float(d.day) if d.day > 9 else None for d in days]})
+
+
+month = (pd.Timestamp.now().normalize() - pd.Timedelta(days=60)).replace(day=1)
+first = month + pd.Timedelta(days=(7 - month.weekday()) % 7)  # its first Monday
+with TemporaryDirectory() as folder:
+    whole, master = Path(folder) / "whole.parquet", Path(folder) / "master.parquet"
+    days = _days(first, first + pd.Timedelta(days=20))
+    days["new_score"] = days["new_score"].where(days["Date"] >= first + pd.Timedelta(days=7))
+    days.to_parquet(whole)
+    days[14:].to_parquet(master)
+    (Path(folder) / "master").mkdir()
+    for start in (0, 7):
+        week = days[start:start + 7]
+        week = week.dropna(axis=1, how="all")
+        week.to_parquet(Path(folder) / "master" / f"{week['Date'].iloc[0]:%Y-%m-%d}.parquet")
+    one, split = (aggregate_region(path, ZONES["SE"], places=FakePlaces()) for path in (whole, master))
+    assert len(one[0]) == 2 * 21 and one == split  # Italy and the whole region
 
 print("ok")

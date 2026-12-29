@@ -267,12 +267,11 @@ def stored_corrections(out: Path, region: str, columns=("Humidity (%)",), points
     since STORED_FROM. Stored humidity reads 2-7 points lower, most on dry days."""
     import pyarrow as pa
     import pyarrow.compute as pc
-    import pyarrow.parquet as pq
-    from qa_weather_skill import r2_filesystem
+    import score_history
 
     columns = list(columns)
-    key = f"{fp.get_required_env('R2_BUCKET_NAME')}/{fp._r2_key(fp.get_required_env(f'{region}_WEATHER_DATA'))}"
-    parquet = pq.ParquetFile(r2_filesystem().open_input_file(key))
+    parts = score_history.parts(fp.get_required_env(f"{region}_WEATHER_DATA"))
+    parquet = parts[-1]
     places = (parquet.read_row_group(parquet.num_row_groups - 1, columns=["Location_Id", "Latitude", "Longitude"])
               .to_pandas().drop_duplicates("Location_Id"))
     places["cell_lat"] = (np.round(places["Latitude"] / 0.25) * 0.25).round(2)
@@ -283,8 +282,8 @@ def stored_corrections(out: Path, region: str, columns=("Humidity (%)",), points
     places = places.sample(min(points, len(places)), random_state=291)
     wanted = pa.array(places["Location_Id"].tolist())
     pieces = []
-    for group in range(parquet.num_row_groups):
-        rows = parquet.read_row_group(group, columns=["Location_Id", "Date", *columns])
+    for part, group in [(part, group) for part in parts for group in range(part.num_row_groups)]:
+        rows = part.read_row_group(group, columns=["Location_Id", "Date", *columns])
         pieces.append(rows.filter(pc.is_in(rows["Location_Id"], value_set=wanted)).to_pandas())
     stored = pd.concat(pieces, ignore_index=True)
     stored["Date"] = pd.to_datetime(stored["Date"]).dt.normalize()
