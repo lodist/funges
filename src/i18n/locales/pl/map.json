@@ -109,7 +109,7 @@
       "unclear": "Zasady na terenach publicznych zabraniają zabierania roślin i nie wspominają o grzybach. Przed zbieraniem zapytaj w parku lub nadleśnictwie.",
       "unknown": "Nie udało nam się potwierdzić tutejszych zasad. Przed zbieraniem zapytaj w nadleśnictwie lub lokalnym urzędzie."
     },
-    "ownUse": "Te zasady dotyczą zbierania na własny użytek. Przy sprzedaży obowiązują inne.",
+    "ownUse": "Te zasady dotyczą zbierania na własny użytek. Przy sprzedaży mogą obowiązywać inne.",
     "limit": {
       "none": "Nie ma ustalonego limitu dziennego.",
       "varies": "Limit dzienny zależy od miejsca.",

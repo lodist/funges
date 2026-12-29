@@ -107,7 +107,7 @@
       "unclear": "Les règles des terrains publics interdisent d'emporter des plantes et ne parlent pas des champignons. Demandez au parc ou au service forestier avant de cueillir.",
       "unknown": "Nous n'avons pas pu confirmer les règles ici. Demandez au service forestier ou aux autorités locales avant de cueillir."
     },
-    "ownUse": "Ces règles valent pour votre consommation personnelle. La vente en a d'autres.",
+    "ownUse": "Ces règles valent pour votre consommation personnelle. Pour la vente, il peut y en avoir d'autres.",
     "limit": {
       "none": "Aucune limite par jour n'est fixée.",
       "varies": "La limite par jour varie selon le lieu.",

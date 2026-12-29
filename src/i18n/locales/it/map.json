@@ -107,7 +107,7 @@
       "unclear": "Le regole dei terreni pubblici vietano di portare via piante e non parlano di funghi. Chiedi al parco o all'ufficio forestale prima di raccogliere.",
       "unknown": "Non abbiamo potuto confermare le regole qui. Chiedi all'ufficio forestale o alle autorità locali prima di raccogliere."
     },
-    "ownUse": "Queste regole valgono per il consumo personale. Per la vendita ce ne sono altre.",
+    "ownUse": "Queste regole valgono per il consumo personale. Per la vendita possono essercene altre.",
     "limit": {
       "none": "Non è fissato un limite giornaliero.",
       "varies": "Il limite giornaliero cambia da luogo a luogo.",
