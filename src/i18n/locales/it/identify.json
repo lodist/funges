@@ -1,10 +1,10 @@
 {
   "title": "Identifica",
   "page": {
-    "title": "Identifica un ritrovamento",
-    "seoTitle": "Riconosci funghi e piante da una foto",
-    "lead": "Fotografalo, poi confronta le corrispondenze più vicine con i loro sosia pericolosi.",
-    "seoDescription": "Identifica funghi e piante selvatiche da una foto, sul tuo dispositivo. Confronta le corrispondenze più vicine con i loro sosia tossici.",
+    "title": "Riconosci un fungo o una pianta da una foto",
+    "seoTitle": "Riconoscere i funghi da una foto (e le piante)",
+    "lead": "Scatta una foto, poi confronta le corrispondenze più vicine con i loro sosia pericolosi.",
+    "seoDescription": "Riconosci gratis funghi e piante da una foto e confronta le corrispondenze più vicine con i loro sosia tossici. La foto non lascia mai il tuo dispositivo.",
     "onDevice": "Funziona su questo dispositivo",
     "noUpload": "Non viene caricato nulla",
     "offline": "Funziona offline dopo il download",

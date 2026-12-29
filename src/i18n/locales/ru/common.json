@@ -361,7 +361,7 @@
         "states": "Штаты США",
         "auStates": "Штаты и территории Австралии"
       },
-      "title": "Сезон: {{species}}, {{place}}",
+      "title": "{{species}}: сезон, {{place}}",
       "titleIn": "{{species}}: сезон {{inPlace}}",
       "seoTitle": "{{title}} ({{months}}, пик: {{month}})",
       "peak": "Пик приходится на {{month}}.",

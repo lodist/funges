@@ -474,7 +474,7 @@ describe('every page the site serves', () => {
       // The country's name as the app shows it, so the built title is the
       // app's; the months people search for in the title itself.
       expect(porcini.title).toBe(
-        'Porcini season in Czechia: Jul–Oct, peak Aug · Funges'
+        'Porcini season in Czechia (Jul–Oct, peak: Aug) · Funges'
       );
       expect(porcini.description).toBe(
         'Porcini season in Czechia. It peaks in August. The main season is Jul–Oct. Based on 1,996 recorded finds since 2010.'
@@ -513,7 +513,7 @@ describe('every page the site serves', () => {
     it('gives a country its pages in its own language, each naming the other', () => {
       const de = at('/de/saison/deutschland/steinpilz/');
       expect(de.lang).toBe('de');
-      expect(de.title).toMatch(/^Steinpilz-Saison in Deutschland: Jul–Okt/);
+      expect(de.title).toMatch(/^Steinpilz-Saison in Deutschland \(Jul–Okt/);
       const html = renderPage(shell, de, ORIGIN);
       expect(html).toContain('<html lang="de"');
       for (const page of [de, at('/data/seasons/germany/porcini/')]) {

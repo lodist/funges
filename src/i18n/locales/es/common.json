@@ -348,7 +348,7 @@
         "states": "Estados de EE. UU.",
         "auStates": "Estados y territorios de Australia"
       },
-      "title": "Temporada de {{species}}: {{place}}",
+      "title": "{{species}}: temporada en {{place}}",
       "titleIn": "{{species}}: temporada {{inPlace}}",
       "seoTitle": "{{title}} ({{months}}, máximo: {{month}})",
       "peak": "Alcanza su máximo en {{month}}.",

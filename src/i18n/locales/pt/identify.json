@@ -1,10 +1,10 @@
 {
   "title": "Identificar",
   "page": {
-    "title": "Identificar um achado",
-    "seoTitle": "Identifique cogumelos e plantas por foto",
-    "lead": "Fotografa-o e compara as correspondências mais próximas com os seus sósias perigosos.",
-    "seoDescription": "Identifica cogumelos e plantas silvestres a partir de uma foto, no teu próprio dispositivo. Compara as correspondências mais próximas com os seus sósias tóxicos.",
+    "title": "Identifica um cogumelo ou uma planta por foto",
+    "seoTitle": "Identificar cogumelos por foto (e plantas)",
+    "lead": "Tira uma foto e compara as correspondências mais próximas com os seus sósias perigosos.",
+    "seoDescription": "Identifica grátis cogumelos e plantas por foto e compara as correspondências mais próximas com os seus sósias tóxicos. A tua foto nunca sai do dispositivo.",
     "onDevice": "Funciona neste dispositivo",
     "noUpload": "Nada é enviado",
     "offline": "Funciona offline depois de transferido",

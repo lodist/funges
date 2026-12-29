@@ -348,7 +348,7 @@
         "states": "États des États-Unis",
         "auStates": "États et territoires australiens"
       },
-      "title": "Saison de {{species}} : {{place}}",
+      "title": "{{species}} : saison, {{place}}",
       "titleIn": "{{species}} : saison {{inPlace}}",
       "seoTitle": "{{title}} ({{months}}, pic : {{month}})",
       "peak": "Le pic est en {{month}}.",

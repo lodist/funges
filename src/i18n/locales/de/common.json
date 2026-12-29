@@ -350,7 +350,7 @@
       },
       "title": "{{species}}-Saison: {{place}}",
       "titleIn": "{{species}}-Saison {{inPlace}}",
-      "seoTitle": "{{title}}: {{months}}, Höhepunkt {{month}}",
+      "seoTitle": "{{title}} ({{months}}, Höhepunkt: {{month}})",
       "peak": "Höhepunkt im {{month}}.",
       "window": "Hauptsaison: {{months}}.",
       "windows": "Mehr als eine Saison: {{first}} und {{last}}.",

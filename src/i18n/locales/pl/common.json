@@ -361,7 +361,7 @@
         "states": "Stany USA",
         "auStates": "Stany i terytoria Australii"
       },
-      "title": "Sezon: {{species}}, {{place}}",
+      "title": "{{species}}: sezon, {{place}}",
       "titleIn": "{{species}}: sezon {{inPlace}}",
       "seoTitle": "{{title}} ({{months}}, szczyt: {{month}})",
       "peak": "Szczyt przypada na {{month}}.",

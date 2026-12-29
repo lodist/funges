@@ -1,10 +1,10 @@
 {
   "title": "Rozpoznaj",
   "page": {
-    "title": "Rozpoznaj znalezisko",
-    "seoTitle": "Rozpoznawanie grzybów i roślin po zdjęciu",
+    "title": "Rozpoznaj grzyb lub roślinę po zdjęciu",
+    "seoTitle": "Rozpoznawanie grzybów po zdjęciu (i roślin)",
     "lead": "Zrób zdjęcie, a potem porównaj najbliższe dopasowania z ich niebezpiecznymi sobowtórami.",
-    "seoDescription": "Rozpoznawaj dziko rosnące grzyby i rośliny po zdjęciu, na własnym urządzeniu. Porównaj najbliższe dopasowania z ich toksycznymi sobowtórami.",
+    "seoDescription": "Rozpoznawaj za darmo grzyby i rośliny po zdjęciu i porównuj najbliższe dopasowania z ich trującymi sobowtórami. Zdjęcie nie opuszcza urządzenia.",
     "onDevice": "Działa na tym urządzeniu",
     "noUpload": "Nic nie jest wysyłane",
     "offline": "Po pobraniu działa offline",

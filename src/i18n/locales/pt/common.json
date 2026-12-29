@@ -348,7 +348,7 @@
         "states": "Estados dos EUA",
         "auStates": "Estados e territórios da Austrália"
       },
-      "title": "Época de {{species}}: {{place}}",
+      "title": "{{species}}: época, {{place}}",
       "titleIn": "{{species}}: época {{inPlace}}",
       "seoTitle": "{{title}} ({{months}}, pico: {{month}})",
       "peak": "Atinge o pico em {{month}}.",
