@@ -205,6 +205,32 @@ def test_build_spectacles_downloads_once_and_survives_a_failing_spectacle(tmp_pa
     assert out == {"a": None, "b": {"drawn": 1}}
 
 
+def test_build_spectacles_loads_the_land_once_and_only_when_needed(tmp_path, monkeypatch):
+    import bloom
+
+    monkeypatch.setattr(bloom, "_local_master", lambda path: (str(tmp_path / "local"), False))
+    loads, got = [], []
+
+    def land():
+        loads.append(1)
+        return "the land pieces"
+
+    def on_towns(path, region, prefix, to_pmtiles, upload, *, today):
+        got.append(None)
+
+    def on_land(path, region, prefix, to_pmtiles, upload, *, land=None, today):
+        got.append(land)
+
+    def build(*builders):
+        return bloom.build_spectacles("m", "ne", "EU/NE", None, None, today=date(2027, 4, 1), land=land,
+                                      spectacles=[(str(i), {"ne"}, lambda today: True, b) for i, b in enumerate(builders)])
+
+    build(on_towns)
+    assert loads == []
+    build(on_land, on_towns, on_land)
+    assert loads == [1] and got == [None, "the land pieces", None, "the land pieces"]
+
+
 def test_build_spectacles_downloads_nothing_when_none_is_due(monkeypatch):
     import bloom
 
