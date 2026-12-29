@@ -181,7 +181,7 @@ export default function FeatureInfoModal({
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className='sm:max-w-lg max-w-[95vw]'>
-        <DialogHeader className='pr-8'>
+        <DialogHeader className='px-8'>
           <DialogTitle className='sm:text-center'>
             {t('featureInfo.title')}
           </DialogTitle>
@@ -200,28 +200,32 @@ export default function FeatureInfoModal({
                 <Copy className='size-3' />
               )}
             </button>
+            {/* The tick in the button shows a copy; only a failure is worth a
+                line of the list's room. */}
             <p
               aria-live='polite'
-              className={`min-h-5 text-sm ${
+              className={
                 copyStatus === 'error'
-                  ? 'text-destructive-text'
-                  : 'text-muted-foreground'
-              }`}
+                  ? 'text-sm text-destructive-text'
+                  : 'sr-only'
+              }
             >
               {copyStatus === 'error' && tCommon('errors.copy')}
               {copyStatus === 'copied' && tCommon('common.copied')}
             </p>
           </div>
-          {categoryFilters.length > 1 && (
-            <CategoryChips
-              chips={chips}
-              value={activeCategory}
-              onChange={setCategory}
-            />
-          )}
         </DialogHeader>
-        {/* Opened picking rules take room from this list, but leave it a row or
-            two; past that the whole panel scrolls. */}
+        {categoryFilters.length > 1 && (
+          <CategoryChips
+            chips={chips}
+            value={activeCategory}
+            onChange={setCategory}
+            compact
+          />
+        )}
+        {/* The list is what the panel is for: everything else stays small or
+            scrolls with it. On a phone held sideways it keeps a row or two and
+            the whole panel scrolls. */}
         <div
           className={cn(
             'max-h-[70vh] overflow-y-auto pr-2',
@@ -229,6 +233,9 @@ export default function FeatureInfoModal({
           )}
         >
           <div className='space-y-3'>
+            {hasMushrooms && (
+              <PickingRules feature={feature} truffles={hasTruffles} />
+            )}
             {bloomPeak !== null && bloomDay !== undefined && (
               <div className='flex items-center space-x-3 p-2 sm:p-3 bg-muted rounded-lg'>
                 <div className='flex-shrink-0'>
@@ -337,23 +344,23 @@ export default function FeatureInfoModal({
             ))}
           </div>
         </div>
-        {hasMushrooms && (
-          <PickingRules feature={feature} truffles={hasTruffles} />
-        )}
-        <DialogFooter className='pt-2 sm:pt-4 flex flex-row flex-wrap justify-end gap-2'>
+        <DialogFooter className='flex flex-row flex-wrap justify-end gap-2'>
           {!hideDirections && (
-            <Button onClick={handleDirections} className='flex-1 sm:flex-none'>
-              <Navigation className='h-4 w-4 mr-2' />
+            <Button
+              onClick={handleDirections}
+              className='flex-1 has-[>svg]:px-3 sm:flex-none sm:has-[>svg]:px-4'
+            >
+              <Navigation />
               {t('featureInfo.getDirections')}
             </Button>
           )}
           {dataNerdRegion && (
             <Button
               onClick={handleDataNerd}
-              className='flex-1 sm:flex-none'
+              className='flex-1 has-[>svg]:px-3 sm:flex-none sm:has-[>svg]:px-4'
               variant='outline'
             >
-              <BarChart2 className='h-4 w-4 mr-2' />
+              <BarChart2 />
               {t('featureInfo.dataNerd')}
             </Button>
           )}
