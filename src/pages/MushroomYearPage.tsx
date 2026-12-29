@@ -11,8 +11,9 @@ import {
   useAtlasIndex,
   useAtlasPlace,
   useDayWords,
-  usePlaceName,
+  useInPlace,
 } from '@/components/data/use-atlas';
+import { fitHeading } from '@/components/data/fit-heading';
 import { usePlay } from '@/components/data/use-play';
 import styles from '@/components/data/Report.module.scss';
 import own from './MushroomYearPage.module.scss';
@@ -88,7 +89,6 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
   const { t, i18n } = useTranslation(['reports', 'common']);
   const navigate = useNavigate();
   const words = useDayWords();
-  const placeName = usePlaceName();
   const speciesData = useSpeciesData();
   const nameOf = (key: string) =>
     speciesData.find(s => s.id === key)?.name ?? key;
@@ -126,7 +126,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
     from: next && current.length < 3 ? openingDay(next.curve, today) : today,
   });
   const day = play.value;
-  const pName = placeName(place);
+  const inPlace = useInPlace()(place);
   const total = Object.keys(species).length;
 
   const { rows, counts, fullest } = useMemo(() => {
@@ -152,7 +152,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
   return (
     <article className={styles.report}>
       <SEO
-        title={t('year.seoTitle', { place: pName })}
+        title={t('year.seoTitle', { inPlace })}
         description={t('year.seoDescription')}
       />
       <header className={styles.scene} ref={play.stage}>
@@ -170,7 +170,9 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
               }
             />
           </div>
-          <h1>{t('year.title', { place: pName })}</h1>
+          <h1 style={fitHeading(t('year.title', { inPlace }))}>
+            {t('year.title', { inPlace })}
+          </h1>
           <p className={own.live} aria-hidden='true'>
             <strong>{now.length}</strong>
             <span>{t('year.inSeason', { date: words.dayLong(day) })}</span>
@@ -269,7 +271,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
           </figure>
           <SeasonCountdown
             label={t('year.nextUp', { species: nameOf(next.id) })}
-            place={pName}
+            inPlace={inPlace}
             curve={next.curve}
             status={next.status}
             today={today}
@@ -282,7 +284,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
           <h2>{t('year.now.title')}</h2>
           <p>
             {t(current.length ? 'year.now.text' : 'year.now.none', {
-              place: pName,
+              inPlace,
             })}
           </p>
         </div>
@@ -312,7 +314,7 @@ function Year({ index, place }: { index: AtlasIndex; place: AtlasPlace }) {
         <section className={styles.section}>
           <div className={styles.intro}>
             <h2>{t('year.next.title')}</h2>
-            <p>{t('year.next.text', { place: pName })}</p>
+            <p>{t('year.next.text', { inPlace })}</p>
             <p className={styles.quiet}>{t('year.note')}</p>
           </div>
           <ul className={cn(styles.body, styles.rows)}>

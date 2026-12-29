@@ -193,43 +193,33 @@ const SEASON_FOLDER = {
   ru: 'sezon',
 } as const satisfies Record<Exclude<IndexedLanguage, 'en'>, string>;
 type LocalLanguage = keyof typeof SEASON_FOLDER;
-/** The country's word in the path, and "in <country>" as its titles say it. */
-interface LocalPlace {
-  word: string;
-  inPlace: string;
-}
-const SEASON_PLACES: Record<
-  string,
-  Partial<Record<LocalLanguage, LocalPlace>>
-> = {
-  germany: { de: { word: 'deutschland', inPlace: 'in Deutschland' } },
-  austria: { de: { word: 'oesterreich', inPlace: 'in Österreich' } },
+/** Each country's word in its own languages' paths. */
+const SEASON_PLACES: Record<string, Partial<Record<LocalLanguage, string>>> = {
+  germany: { de: 'deutschland' },
+  austria: { de: 'oesterreich' },
   switzerland: {
-    de: { word: 'schweiz', inPlace: 'in der Schweiz' },
-    fr: { word: 'suisse', inPlace: 'en Suisse' },
-    it: { word: 'svizzera', inPlace: 'in Svizzera' },
+    de: 'schweiz',
+    fr: 'suisse',
+    it: 'svizzera',
   },
-  france: { fr: { word: 'france', inPlace: 'en France' } },
-  belgium: { fr: { word: 'belgique', inPlace: 'en Belgique' } },
+  france: { fr: 'france' },
+  belgium: { fr: 'belgique' },
   luxembourg: {
-    de: { word: 'luxemburg', inPlace: 'in Luxemburg' },
-    fr: { word: 'luxembourg', inPlace: 'au Luxembourg' },
+    de: 'luxemburg',
+    fr: 'luxembourg',
   },
-  spain: { es: { word: 'espana', inPlace: 'en España' } },
-  italy: { it: { word: 'italia', inPlace: 'in Italia' } },
-  portugal: { pt: { word: 'portugal', inPlace: 'em Portugal' } },
-  poland: { pl: { word: 'polska', inPlace: 'w Polsce' } },
-  russia: { ru: { word: 'rossiya', inPlace: 'в России' } },
-  belarus: { ru: { word: 'belarus', inPlace: 'в Беларуси' } },
+  spain: { es: 'espana' },
+  italy: { it: 'italia' },
+  portugal: { pt: 'portugal' },
+  poland: { pl: 'polska' },
+  russia: { ru: 'rossiya' },
+  belarus: { ru: 'belarus' },
 };
 const isLocal = (lang: IndexedLanguage): lang is LocalLanguage => lang !== 'en';
 
-/** A place as a language's own season pages name it; undefined where the
- *  place has none in that language. */
-export const localPlace = (
-  place: string,
-  language: string
-): LocalPlace | undefined => {
+/** A place's word in a language's own season paths; undefined where the place
+ *  has none in that language. */
+const localPlace = (place: string, language: string): string | undefined => {
   const lang = indexedLanguage(language);
   return isLocal(lang) ? SEASON_PLACES[place]?.[lang] : undefined;
 };
@@ -253,7 +243,7 @@ export function seasonPage(
   const words = SPECIES_WORDS[species];
   const local = localPlace(place, lang);
   return local && words && isLocal(lang)
-    ? `/${lang}/${SEASON_FOLDER[lang]}/${local.word}/${words[lang]}/`
+    ? `/${lang}/${SEASON_FOLDER[lang]}/${local}/${words[lang]}/`
     : `/data/seasons/${place}/${words?.en ?? species}/`;
 }
 
@@ -273,7 +263,7 @@ export function seasonOfPath(
     return folder === undefined ? { place: placeWord, species } : null;
   if (folder !== SEASON_FOLDER[lang] || !species) return null;
   const place = Object.keys(SEASON_PLACES).find(
-    id => SEASON_PLACES[id][lang]?.word === placeWord
+    id => SEASON_PLACES[id][lang] === placeWord
   );
   return place ? { place, species } : null;
 }

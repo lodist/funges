@@ -348,9 +348,7 @@
         "states": "Estados dos EUA",
         "auStates": "Estados e territórios da Austrália"
       },
-      "title": "{{species}}: época, {{place}}",
-      "titleIn": "{{species}}: época {{inPlace}}",
-      "seoTitle": "{{title}} ({{months}}, pico: {{month}})",
+      "seoTitle": "{{title}} ({{months}}, pico em {{month}})",
       "peak": "Atinge o pico em {{month}}.",
       "window": "A época principal é {{months}}.",
       "windows": "Tem mais do que uma época: {{first}} e {{last}}.",
@@ -366,7 +364,6 @@
       "day": "Dia do ano",
       "mapLabel": "Mapa da época: {{species}}, {{place}}, {{date}}",
       "forecast": "Ver a previsão de hoje",
-      "guide": "Como reconhecer: {{species}}",
       "unavailable": "O atlas de épocas não está disponível de momento. Tenta mais tarde.",
       "notFound": "Ainda não temos mapa da época para este lugar.",
       "openEurope": "Abrir a Europa",

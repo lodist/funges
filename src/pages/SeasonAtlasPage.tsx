@@ -15,8 +15,10 @@ import {
   useAtlasIndex,
   useAtlasPlace,
   useDayWords,
+  useInPlace,
   usePlaceName,
 } from '@/components/data/use-atlas';
+import { fitHeading } from '@/components/data/fit-heading';
 import { usePlay } from '@/components/data/use-play';
 import { useWordsWidth } from '@/components/data/use-words-width';
 import styles from '@/components/data/Report.module.scss';
@@ -62,7 +64,6 @@ import {
 import { cn, getSpeciesImage } from '@/lib/utils';
 import {
   indexedLanguage,
-  localPlace,
   localizedPath,
   seasonAlternates,
   seasonOfPath,
@@ -172,6 +173,7 @@ function Atlas({
   const { t, i18n } = useTranslation(['common', 'reports']);
   const { language } = i18n;
   const placeName = usePlaceName();
+  const inPlace = useInPlace();
   const dayWords = useDayWords();
   const speciesName = useSpeciesName();
 
@@ -320,7 +322,7 @@ function Atlas({
                 : 'reports:season.countdown.nowLabel',
               { species: sName }
             )}
-            place={pName}
+            inPlace={inPlace(summary)}
             curve={curve.curve}
             status={status}
             today={today}
@@ -345,7 +347,7 @@ function Atlas({
       {place.data ? (
         <MushroomCalendar
           place={place.data}
-          placeName={pName}
+          inPlace={inPlace(summary)}
           speciesKey={speciesKey}
           today={today}
         />
@@ -370,12 +372,12 @@ function Atlas({
  *  stands still while the day above plays. */
 const MushroomCalendar = memo(function MushroomCalendar({
   place,
-  placeName,
+  inPlace,
   speciesKey,
   today,
 }: {
   place: AtlasPlace;
-  placeName: string;
+  inPlace: string;
   speciesKey: string;
   today: number;
 }) {
@@ -393,7 +395,7 @@ const MushroomCalendar = memo(function MushroomCalendar({
   return (
     <SeasonCalendar
       title={t('season.calendar.title')}
-      text={t('season.calendar.text', { place: placeName })}
+      text={t('season.calendar.text', { inPlace })}
       curves={curves}
       day={today}
       current={speciesKey}
@@ -431,23 +433,16 @@ const Words = memo(function Words({
   const { t, i18n } = useTranslation(['common', 'reports']);
   const language = i18n.language;
   const placeName = usePlaceName();
+  const inPlace = useInPlace();
   const speciesName = useSpeciesName();
   const continentId = CONTINENT_PLACE[summary.continent];
   const whole =
     summary.id === continentId
       ? undefined
       : index.places.find(p => p.id === continentId);
-  // A country's page in its own language says "in der Schweiz".
-  const local = localPlace(summary.id, language);
-  const title = local
-    ? t('common:data.atlas.titleIn', {
-        species: speciesName(speciesKey),
-        inPlace: local.inPlace,
-      })
-    : t('common:data.atlas.title', {
-        species: speciesName(speciesKey),
-        place: placeName(summary),
-      });
+  const title = `${t(`reports:seasonOf.${speciesKey}`, {
+    defaultValue: speciesName(speciesKey),
+  })} ${inPlace(summary)}`;
   const say: Say = (key, vars) => t(`common:data.${key}`, vars);
 
   const nowLine = () => {
@@ -499,7 +494,7 @@ const Words = memo(function Words({
           </SelectContent>
         </Select>
       </div>
-      <h1>{title}</h1>
+      <h1 style={fitHeading(title)}>{title}</h1>
       <p className={styles.lead}>
         {curve
           ? [...seasonSentences(curve.curve, language, say), nowLine()]
@@ -521,7 +516,9 @@ const Words = memo(function Words({
             onClick={() => open(whole, speciesKey)}
           >
             <ArrowLeft aria-hidden='true' />
-            {t('reports:season.whole', { place: placeName(whole) })}
+            {t(`reports:season.whole.${whole.id}`, {
+              defaultValue: placeName(whole),
+            })}
           </button>
         </div>
       ) : null}
@@ -585,7 +582,9 @@ const Behind = memo(function Behind({
                 indexedLanguage(i18n.language)
               )}
             >
-              {t('common:data.atlas.guide', { species: speciesName })}
+              {t(`reports:recognise.${speciesKey}`, {
+                defaultValue: speciesName,
+              })}
             </Link>
           </Button>
         </div>

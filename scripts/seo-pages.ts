@@ -38,7 +38,6 @@ import {
   INDEXED_LANGUAGES,
   alternates,
   cropPageDescription,
-  localPlace,
   localPlaces,
   localizedPath,
   pageLanguages,
@@ -583,11 +582,10 @@ function atlasPage(
     return species ? t('species', `list_of_species.${species.nameKey}`) : key;
   };
   const name = speciesName(id);
-  const label = placeLabel(place, lang, say);
-  const local = localPlace(place.id, lang);
-  const heading = local
-    ? say('atlas.titleIn', { species: name, inPlace: local.inPlace })
-    : say('atlas.title', { species: name, place: label });
+  // As the app says it (useInPlace): "Saison du cèpe de Bordeaux en Norvège".
+  const heading = `${t('reports', `seasonOf.${id}`) || name} ${
+    t('reports', `inPlace.${place.id}`) || `(${placeLabel(place, lang, say)})`
+  }`;
   const curves = atlas.curves.get(place.id) ?? {};
   const entry = curves[id];
   const known = (e: AtlasCurve | undefined): e is AtlasCurve =>
@@ -628,7 +626,7 @@ function atlasPage(
         `<p>${escape(
           `${say('atlas.note', { species: name })} ${recordsSentence(entry.records, lang, say)}`
         )}</p>`,
-        `<p><a href="${guide}">${escape(say('atlas.guide', { species: name }))}</a></p>`,
+        `<p><a href="${guide}">${escape(t('reports', `recognise.${id}`) || name)}</a></p>`,
         seasonList(t('reports', 'season.places.title'), places, lang),
         seasonList(t('reports', 'season.calendar.title'), others, lang),
       ].join('')

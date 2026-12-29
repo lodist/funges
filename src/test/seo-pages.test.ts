@@ -442,14 +442,14 @@ describe('every page the site serves', () => {
       path.join(dir, 'index.json'),
       JSON.stringify({
         places: [
-          place('czechia', 'CZ', 'Czech Republic'),
+          place('czech-republic', 'CZ', 'Czech Republic'),
           place('germany', 'DE', 'Germany'),
         ],
         slugs: { mushroom: 'porcini' },
       })
     );
     for (const [id, records] of [
-      ['czechia', 1996],
+      ['czech-republic', 1996],
       ['germany', 5156],
     ] as const)
       fs.writeFileSync(
@@ -457,7 +457,10 @@ describe('every page the site serves', () => {
         JSON.stringify({
           species: {
             mushroom: { records, curve: autumn },
-            chant: { records: id === 'czechia' ? 3 : 2782, curve: autumn },
+            chant: {
+              records: id === 'czech-republic' ? 3 : 2782,
+              curve: autumn,
+            },
           },
         })
       );
@@ -470,22 +473,24 @@ describe('every page the site serves', () => {
 
     it('has its pages from its files, none without them', () => {
       expect(atlasPages(without)).toEqual([]);
-      const porcini = at('/data/seasons/czechia/porcini/');
+      const porcini = at('/data/seasons/czech-republic/porcini/');
       // The country's name as the app shows it, so the built title is the
       // app's; the months people search for in the title itself.
       expect(porcini.title).toBe(
-        'Porcini season in Czechia (Jul–Oct, peak: Aug) · Funges'
+        'Porcini season in Czechia (Jul–Oct, peak in Aug) · Funges'
       );
       expect(porcini.description).toBe(
         'Porcini season in Czechia. It peaks in August. The main season is Jul–Oct. Based on 1,996 recorded finds since 2010.'
       );
       expect(porcini.noindex).toBe(false);
       // Hardly ever recorded there: out of search engines and the sitemap.
-      const chant = at('/data/seasons/czechia/golden-chanterelle/');
+      const chant = at('/data/seasons/czech-republic/golden-chanterelle/');
       expect(chant.noindex).toBe(true);
       const xml = sitemap([porcini, chant], ORIGIN);
-      expect(xml).toContain('/data/seasons/czechia/porcini/');
-      expect(xml).not.toContain('/data/seasons/czechia/golden-chanterelle/');
+      expect(xml).toContain('/data/seasons/czech-republic/porcini/');
+      expect(xml).not.toContain(
+        '/data/seasons/czech-republic/golden-chanterelle/'
+      );
     });
 
     it("says when, and links the other places and the place's other mushrooms", () => {
@@ -497,7 +502,7 @@ describe('every page the site serves', () => {
       expect(html).toContain('<h1>Porcini season in Germany</h1>');
       expect(html).toContain('It peaks in August.');
       expect(html).toContain(
-        '<a href="/data/seasons/czechia/porcini/">Czechia</a>: Jul–Oct'
+        '<a href="/data/seasons/czech-republic/porcini/">Czechia</a>: Jul–Oct'
       );
       expect(html).toContain(
         '<a href="/data/seasons/germany/golden-chanterelle/">Golden Chanterelle</a>'
@@ -507,7 +512,9 @@ describe('every page the site serves', () => {
         `property="og:image" content="${ORIGIN}/assets/porcini-x.webp"`
       );
       // A page search engines don't keep is nowhere to be sent to.
-      expect(html).not.toContain('/data/seasons/czechia/golden-chanterelle/');
+      expect(html).not.toContain(
+        '/data/seasons/czech-republic/golden-chanterelle/'
+      );
     });
 
     it('gives a country its pages in its own language, each naming the other', () => {
@@ -529,7 +536,7 @@ describe('every page the site serves', () => {
       // Nobody asks for Czechia in German: English only, no hreflang.
       expect(pages.some(p => p.path.includes('tschechien'))).toBe(false);
       expect(
-        renderPage(shell, at('/data/seasons/czechia/porcini/'), ORIGIN)
+        renderPage(shell, at('/data/seasons/czech-republic/porcini/'), ORIGIN)
       ).not.toContain('hreflang');
     });
 
@@ -538,7 +545,7 @@ describe('every page the site serves', () => {
       const body = (p: string) => made.find(page => page.path === p)!.body;
       const de = body('/de/arten/steinpilz/');
       const own = de.indexOf('href="/de/saison/deutschland/steinpilz/"');
-      const other = de.indexOf('href="/data/seasons/czechia/porcini/"');
+      const other = de.indexOf('href="/data/seasons/czech-republic/porcini/"');
       expect(own).toBeGreaterThan(0);
       expect(other).toBeGreaterThan(own);
       // No curve, no list.

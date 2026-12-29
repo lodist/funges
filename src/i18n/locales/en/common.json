@@ -353,9 +353,7 @@
         "states": "US states",
         "auStates": "Australian states and territories"
       },
-      "title": "{{species}} season in {{place}}",
-      "titleIn": "{{species}} season {{inPlace}}",
-      "seoTitle": "{{title}} ({{months}}, peak: {{month}})",
+      "seoTitle": "{{title}} ({{months}}, peak in {{month}})",
       "peak": "It peaks in {{month}}.",
       "window": "The main season is {{months}}.",
       "windows": "It has more than one season: {{first}} and {{last}}.",
@@ -371,7 +369,6 @@
       "day": "Day of the year",
       "mapLabel": "Season map: {{species}}, {{place}}, {{date}}",
       "forecast": "See today's forecast",
-      "guide": "How to recognise {{species}}",
       "unavailable": "The season atlas is not available right now. Try again later.",
       "notFound": "We have no season map for this place yet.",
       "openEurope": "Open Europe",
