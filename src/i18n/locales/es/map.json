@@ -89,6 +89,68 @@
     "location": "Ubicación",
     "dataNerd": "Ver datos del área"
   },
+  "pickingRules": {
+    "title": "Normas para coger setas",
+    "permit": {
+      "none": "No hace falta permiso",
+      "stateLand": "No hace falta permiso en terrenos del estado",
+      "some_areas": "Hace falta permiso en algunas zonas",
+      "required": "Hace falta permiso",
+      "visitors": "Los visitantes necesitan permiso",
+      "varies": "Las normas cambian según el lugar",
+      "banned": "Prohibido en terreno público",
+      "unclear": "Pregunta antes en el parque",
+      "unknown": "Pregunta antes a la autoridad"
+    },
+    "upTo": "hasta {{amount}} al día",
+    "ask": {
+      "unclear": "Las normas del terreno público prohíben llevarse plantas y no mencionan las setas. Pregunta en el parque o en la oficina forestal antes de coger.",
+      "unknown": "No hemos podido confirmar las normas aquí. Pregunta en la oficina forestal o a la autoridad local antes de coger."
+    },
+    "ownUse": "Estas normas son para consumo propio. Para vender hay otras.",
+    "limit": {
+      "none": "No hay un límite diario fijado.",
+      "varies": "El límite diario cambia según el lugar.",
+      "unknown": "No hemos encontrado un límite diario. Pregunta si piensas coger muchas."
+    },
+    "notes": {
+      "martialLaw": "Muchos bosques están cerrados por la ley marcial. Pregunta a la administración regional antes de ir.",
+      "publicForests": "El límite es para los bosques públicos.",
+      "smallAmounts": "Solo se permiten pequeñas cantidades.",
+      "lowerForSome": "Algunas especies tienen un límite menor.",
+      "locals": "Para los residentes hay normas distintas.",
+      "owner": "En terreno privado necesitas el permiso del propietario.",
+      "signs": "Las señales indican las zonas cerradas o con permiso obligatorio.",
+      "local": "Algunas zonas pueden tener normas propias.",
+      "land": "Los bosques estatales, los parques y otros terrenos públicos tienen cada uno sus normas.",
+      "listed": "Solo se pueden coger las especies de la lista oficial.",
+      "noHobbyPermit": "No hemos encontrado ningún permiso para aficionados.",
+      "pathsOnly": "En los bosques privados no puedes salir de caminos y carreteras.",
+      "closedUntil": "Prohibido del día 1 al {{day}} de cada mes.",
+      "evenDays": "Solo en días pares del mes.",
+      "closedWeekdays": "Días sin recolección: {{days}}.",
+      "openWeekdays": "Días de recolección: {{days}}.",
+      "daylight": "Solo con luz del día.",
+      "hours": "Solo de {{from}} a {{to}}.",
+      "fromToNightfall": "Solo desde las {{from}} hasta el anochecer.",
+      "untilFromOctober": "Desde octubre, solo hasta las {{to}}.",
+      "season": "{{species}}: solo del {{from}} al {{to}}.",
+      "seasonFrom": "{{species}}: solo a partir del {{from}}.",
+      "bannedIn": "Prohibido en: {{places}}.",
+      "groups": "Máximo 3 personas por grupo, salvo familias.",
+      "noEvents": "La recolección organizada en grupo está prohibida.",
+      "minSize": "Hay tamaños mínimos.",
+      "protected": "No se pueden coger especies protegidas.",
+      "noRakes": "Los rastrillos y ganchos están prohibidos.",
+      "basket": "Llévalas en una cesta, no en una bolsa de plástico.",
+      "closedCaesar": "La oronja no se puede coger mientras siga cerrada en forma de huevo."
+    },
+    "truffles": "Estas normas no incluyen las trufas, que suelen tener las suyas.",
+    "reserves": "Las reservas naturales y los parques nacionales suelen prohibir la recolección.",
+    "official": "Fuente oficial",
+    "source": "Fuente",
+    "checked": "Comprobado el {{date}}. Las normas cambian: vale el texto oficial."
+  },
   "onboarding": {
     "title": "Explora especies silvestres",
     "description": "Usa el mapa para descubrir lugares de recolección y especies.",

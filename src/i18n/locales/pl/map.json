@@ -91,6 +91,68 @@
     "location": "Lokalizacja",
     "dataNerd": "Zobacz dane obszaru"
   },
+  "pickingRules": {
+    "title": "Zasady zbierania grzybów",
+    "permit": {
+      "none": "Zezwolenie nie jest potrzebne",
+      "stateLand": "Na terenach stanowych zezwolenie nie jest potrzebne",
+      "some_areas": "Zezwolenie potrzebne na niektórych obszarach",
+      "required": "Potrzebne zezwolenie",
+      "visitors": "Przyjezdni potrzebują zezwolenia",
+      "varies": "Zasady zależą od miejsca",
+      "banned": "Zakaz na terenach publicznych",
+      "unclear": "Najpierw zapytaj w parku",
+      "unknown": "Najpierw zapytaj w urzędzie"
+    },
+    "upTo": "najwyżej {{amount}} dziennie",
+    "ask": {
+      "unclear": "Zasady na terenach publicznych zabraniają zabierania roślin i nie wspominają o grzybach. Przed zbieraniem zapytaj w parku lub nadleśnictwie.",
+      "unknown": "Nie udało nam się potwierdzić tutejszych zasad. Przed zbieraniem zapytaj w nadleśnictwie lub lokalnym urzędzie."
+    },
+    "ownUse": "Te zasady dotyczą zbierania na własny użytek. Przy sprzedaży obowiązują inne.",
+    "limit": {
+      "none": "Nie ma ustalonego limitu dziennego.",
+      "varies": "Limit dzienny zależy od miejsca.",
+      "unknown": "Nie znaleźliśmy limitu dziennego. Zapytaj, jeśli chcesz zebrać dużo."
+    },
+    "notes": {
+      "martialLaw": "Wiele lasów jest zamkniętych z powodu stanu wojennego. Przed wyjściem zapytaj w administracji obwodowej.",
+      "publicForests": "Limit dotyczy lasów publicznych.",
+      "smallAmounts": "Dozwolone są tylko małe ilości.",
+      "lowerForSome": "Dla niektórych gatunków limit jest niższy.",
+      "locals": "Mieszkańców obowiązują inne zasady.",
+      "owner": "Na terenie prywatnym potrzebna jest zgoda właściciela.",
+      "signs": "Tablice oznaczają obszary zamknięte lub wymagające zezwolenia.",
+      "local": "Poszczególne obszary mogą mieć własne zasady.",
+      "land": "Lasy stanowe, parki i inne tereny publiczne mają własne zasady.",
+      "listed": "Wolno zbierać tylko gatunki z urzędowej listy.",
+      "noHobbyPermit": "Nie znaleźliśmy zezwolenia dla zbieraczy amatorów.",
+      "pathsOnly": "W lasach prywatnych trzeba trzymać się ścieżek i dróg.",
+      "closedUntil": "Zakaz zbierania od 1. do {{day}}. dnia każdego miesiąca.",
+      "evenDays": "Tylko w parzyste dni miesiąca.",
+      "closedWeekdays": "Dni z zakazem: {{days}}.",
+      "openWeekdays": "Dni zbierania: {{days}}.",
+      "daylight": "Tylko przy świetle dziennym.",
+      "hours": "Tylko od {{from}} do {{to}}.",
+      "fromToNightfall": "Tylko od {{from}} do zmroku.",
+      "untilFromOctober": "Od października tylko do {{to}}.",
+      "season": "{{species}}: tylko od {{from}} do {{to}}.",
+      "seasonFrom": "{{species}}: dopiero od {{from}}.",
+      "bannedIn": "Zakaz w: {{places}}.",
+      "groups": "Najwyżej 3 osoby w grupie, z wyjątkiem rodzin.",
+      "noEvents": "Zorganizowane zbieranie w grupach jest zabronione.",
+      "minSize": "Obowiązują minimalne rozmiary.",
+      "protected": "Gatunków chronionych nie wolno zbierać.",
+      "noRakes": "Grabie i haki są zabronione.",
+      "basket": "Zbieraj do koszyka, nie do plastikowej torby.",
+      "closedCaesar": "Muchomora cesarskiego nie wolno zbierać, dopóki jest zamknięty w kształcie jaja."
+    },
+    "truffles": "Te zasady nie dotyczą trufli, które często mają własne.",
+    "reserves": "W rezerwatach przyrody i parkach narodowych zbieranie jest często zabronione.",
+    "official": "Źródło urzędowe",
+    "source": "Źródło",
+    "checked": "Sprawdzono: {{date}}. Zasady się zmieniają: obowiązuje tekst urzędowy."
+  },
   "onboarding": {
     "title": "Odkrywaj dzikie gatunki",
     "description": "Na mapie odkryjesz miejsca do zbierania i gatunki.",

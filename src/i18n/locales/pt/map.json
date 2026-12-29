@@ -89,6 +89,68 @@
     "location": "Localização",
     "dataNerd": "Ver dados da área"
   },
+  "pickingRules": {
+    "title": "Regras da apanha de cogumelos",
+    "permit": {
+      "none": "Não é preciso licença",
+      "stateLand": "Em terrenos do estado não é preciso licença",
+      "some_areas": "É preciso licença em algumas zonas",
+      "required": "É preciso licença",
+      "visitors": "Os visitantes precisam de licença",
+      "varies": "As regras mudam de lugar para lugar",
+      "banned": "Proibido em terrenos públicos",
+      "unclear": "Pergunte primeiro no parque",
+      "unknown": "Pergunte primeiro às autoridades"
+    },
+    "upTo": "até {{amount}} por dia",
+    "ask": {
+      "unclear": "As regras dos terrenos públicos proíbem levar plantas e não falam de cogumelos. Pergunte no parque ou nos serviços florestais antes de apanhar.",
+      "unknown": "Não conseguimos confirmar as regras aqui. Pergunte nos serviços florestais ou às autoridades locais antes de apanhar."
+    },
+    "ownUse": "Estas regras são para consumo próprio. Para venda há outras.",
+    "limit": {
+      "none": "Não há limite diário fixado.",
+      "varies": "O limite diário muda de lugar para lugar.",
+      "unknown": "Não encontrámos um limite diário. Informe-se se quiser apanhar muitos."
+    },
+    "notes": {
+      "martialLaw": "Muitas florestas estão fechadas devido à lei marcial. Pergunte à administração regional antes de ir.",
+      "publicForests": "O limite aplica-se às florestas públicas.",
+      "smallAmounts": "Só são permitidas pequenas quantidades.",
+      "lowerForSome": "Algumas espécies têm um limite mais baixo.",
+      "locals": "Para os residentes há regras diferentes.",
+      "owner": "Em terrenos privados é preciso a autorização do proprietário.",
+      "signs": "As placas indicam zonas fechadas ou onde é preciso licença.",
+      "local": "Algumas zonas podem ter regras próprias.",
+      "land": "As florestas estatais, os parques e outros terrenos públicos têm cada um as suas regras.",
+      "listed": "Só se podem apanhar as espécies da lista oficial.",
+      "noHobbyPermit": "Não encontrámos nenhuma licença para amadores.",
+      "pathsOnly": "Nas florestas privadas é preciso ficar nos caminhos e estradas.",
+      "closedUntil": "Apanha proibida do dia 1 ao dia {{day}} de cada mês.",
+      "evenDays": "Só nos dias pares do mês.",
+      "closedWeekdays": "Dias proibidos: {{days}}.",
+      "openWeekdays": "Dias de apanha: {{days}}.",
+      "daylight": "Só com luz do dia.",
+      "hours": "Só das {{from}} às {{to}}.",
+      "fromToNightfall": "Só das {{from}} até ao anoitecer.",
+      "untilFromOctober": "A partir de outubro, só até às {{to}}.",
+      "season": "{{species}}: só de {{from}} a {{to}}.",
+      "seasonFrom": "{{species}}: só a partir de {{from}}.",
+      "bannedIn": "Proibido em: {{places}}.",
+      "groups": "No máximo 3 pessoas por grupo, exceto famílias.",
+      "noEvents": "A apanha organizada em grupo é proibida.",
+      "minSize": "Há tamanhos mínimos.",
+      "protected": "As espécies protegidas não podem ser apanhadas.",
+      "noRakes": "Ancinhos e ganchos são proibidos.",
+      "basket": "Use um cesto, não um saco de plástico.",
+      "closedCaesar": "A amanita-dos-césares não pode ser apanhada enquanto estiver fechada em forma de ovo."
+    },
+    "truffles": "Estas regras não incluem as trufas, que têm muitas vezes as suas.",
+    "reserves": "As reservas naturais e os parques nacionais proíbem muitas vezes a apanha.",
+    "official": "Fonte oficial",
+    "source": "Fonte",
+    "checked": "Verificado em {{date}}. As regras mudam: vale o texto oficial."
+  },
   "onboarding": {
     "title": "Explore espécies selvagens",
     "description": "Use o mapa para descobrir locais de coleta e espécies.",
