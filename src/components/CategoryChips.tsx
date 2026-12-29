@@ -15,6 +15,9 @@ interface CategoryChipsProps {
   onChange: (value: string) => void;
   /** `muted` on page and dialog surfaces; `glass` over the map or a photo. */
   tone?: 'muted' | 'glass';
+  /** Icons only at every width and closer together, so that all types fit one
+   *  row where height is scarce. */
+  compact?: boolean;
   className?: string;
 }
 
@@ -33,10 +36,17 @@ export function CategoryChips({
   value,
   onChange,
   tone = 'muted',
+  compact = false,
   className,
 }: CategoryChipsProps) {
   return (
-    <div className={cn('flex flex-wrap justify-center gap-2', className)}>
+    <div
+      className={cn(
+        'flex flex-wrap justify-center',
+        compact ? 'gap-1 sm:gap-2' : 'gap-2',
+        className
+      )}
+    >
       {chips.map(chip => {
         const selected = chip.value === value;
         return (
@@ -46,13 +56,14 @@ export function CategoryChips({
             variant='ghost'
             aria-pressed={selected}
             aria-label={chip.label}
+            title={compact ? chip.label : undefined}
             onClick={() => onChange(chip.value)}
             // Ghost brings the focus ring and pill; its green hover is
             // replaced in both themes, since a filter is not a call to action.
             // Default size: 44px is the touch floor (touch-target.test.ts);
             // only the side padding is trimmed to chip width.
             className={cn(
-              'px-4',
+              compact ? 'w-11 px-0 sm:w-auto sm:px-4' : 'px-4',
               selected
                 ? SELECTED_CHIP_CLASS
                 : cn(
@@ -66,7 +77,11 @@ export function CategoryChips({
             {chip.icon ? (
               <img src={chip.icon} alt='' className='size-6' />
             ) : null}
-            <span className={cn(chip.icon && 'hidden sm:inline')}>
+            <span
+              className={cn(
+                chip.icon && (compact ? 'hidden' : 'hidden sm:inline')
+              )}
+            >
               {chip.label}
             </span>
           </Button>

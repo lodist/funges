@@ -1,0 +1,2558 @@
+{
+  "checked": "2026-12-29",
+  "regions": {
+    "es-andalucia": {
+      "name": {
+        "en": "Andalusia",
+        "de": "Andalusien",
+        "es": "Andalucía",
+        "fr": "Andalousie",
+        "pl": "Andaluzja",
+        "pt": "Andaluzia",
+        "ru": "Андалусия"
+      },
+      "permit": "some_areas",
+      "limit": "varies",
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "noRakes",
+        "basket",
+        "owner",
+        "local"
+      ],
+      "until": "2027-05-31",
+      "source": "https://www.juntadeandalucia.es/boja/2026/222/BOJA26-222-00003-14916-01_00346145.pdf",
+      "official": true
+    },
+    "es-aragon": {
+      "name": {
+        "en": "Aragon",
+        "de": "Aragonien",
+        "es": "Aragón",
+        "it": "Aragona",
+        "pl": "Aragonia",
+        "pt": "Aragão",
+        "ru": "Арагон"
+      },
+      "permit": "some_areas",
+      "limit": [3, "kg"],
+      "notes": ["signs"],
+      "source": "https://www.aragon.es/planificacion-y-conservacion-de-areas-forestales/gestion/setas-y-trufas",
+      "official": true
+    },
+    "es-asturias": {
+      "name": {
+        "en": "Asturias",
+        "de": "Asturien",
+        "fr": "Asturies",
+        "it": "Asturie",
+        "pl": "Asturia",
+        "pt": "Astúrias",
+        "ru": "Астурия"
+      },
+      "permit": "unknown",
+      "source": "https://www.boal.es/en/recogida-de-setas",
+      "official": true
+    },
+    "es-baleares": {
+      "name": {
+        "en": "Balearic Islands",
+        "de": "Balearen",
+        "es": "Islas Baleares",
+        "fr": "Îles Baléares",
+        "it": "Isole Baleari",
+        "pl": "Baleary",
+        "pt": "Ilhas Baleares",
+        "ru": "Балеарские острова"
+      },
+      "permit": "some_areas",
+      "notes": ["signs"],
+      "source": "https://www.caib.es/sites/institutestudisautonomics/f/310550",
+      "official": true
+    },
+    "es-cantabria": {
+      "name": {
+        "en": "Cantabria",
+        "de": "Kantabrien",
+        "fr": "Cantabrie",
+        "pl": "Kantabria",
+        "pt": "Cantábria",
+        "ru": "Кантабрия"
+      },
+      "permit": "unknown"
+    },
+    "es-castilla-la-mancha": {
+      "name": {
+        "en": "Castilla–La Mancha",
+        "de": "Kastilien-La Mancha",
+        "es": "Castilla-La Mancha",
+        "fr": "Castille-La Manche",
+        "it": "Castiglia-La Mancia",
+        "pl": "Kastylia-La Mancha",
+        "pt": "Castela-Mancha",
+        "ru": "Кастилия-Ла-Манча"
+      },
+      "permit": "some_areas",
+      "limit": [5, "kg"],
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "noRakes",
+        "basket",
+        "signs"
+      ],
+      "source": "https://www.castillalamancha.es/actualidad/notasdeprensa/el-gobierno-regional-recuerda-las-buenas-pr%C3%A1cticas-en-el-aprovechamiento-de-las-setas-y-el-l%C3%ADmite-de",
+      "official": true
+    },
+    "es-castilla-y-leon": {
+      "name": {
+        "en": "Castile and León",
+        "de": "Kastilien und León",
+        "es": "Castilla y León",
+        "fr": "Castille-et-León",
+        "it": "Castiglia e León",
+        "pl": "Kastylia i León",
+        "pt": "Castela e Leão",
+        "ru": "Кастилия и Леон"
+      },
+      "permit": "some_areas",
+      "limit": [3, "kg"],
+      "notes": ["signs"],
+      "source": "https://medioambiente.jcyl.es/web/jcyl/binarios/577/355/BOCYL-D-09102017-1.pdf",
+      "official": true
+    },
+    "es-cataluna": {
+      "name": {
+        "en": "Catalonia",
+        "de": "Katalonien",
+        "es": "Cataluña",
+        "fr": "Catalogne",
+        "it": "Catalogna",
+        "pl": "Katalonia",
+        "pt": "Catalunha",
+        "ru": "Каталония"
+      },
+      "permit": "some_areas",
+      "limit": "none",
+      "notes": [
+        {
+          "bannedIn": ["Aigüestortes i Estany de Sant Maurici"]
+        },
+        "signs",
+        "local"
+      ],
+      "source": "https://interior.gencat.cat/ca/arees_dactuacio/agents-rurals/preguntes-frequents/",
+      "official": true
+    },
+    "es-extremadura": {
+      "name": {
+        "en": "Extremadura",
+        "fr": "Estrémadure",
+        "it": "Estremadura",
+        "pl": "Estremadura",
+        "pt": "Estremadura",
+        "ru": "Эстремадура"
+      },
+      "permit": "some_areas",
+      "notes": ["local"],
+      "source": "https://www.boe.es/buscar/pdf/2015/BOE-A-2015-4102-consolidado.pdf",
+      "official": true
+    },
+    "es-galicia": {
+      "name": {
+        "en": "Galicia",
+        "de": "Galicien",
+        "fr": "Galice",
+        "it": "Galizia",
+        "pl": "Galicja",
+        "pt": "Galiza",
+        "ru": "Галисия"
+      },
+      "permit": "some_areas",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "noRakes",
+        "basket",
+        "signs"
+      ],
+      "source": "https://www.xunta.gal/dog/Publicados/2020/20200520/AnuncioG0426-080520-0001_es.html",
+      "official": true
+    },
+    "es-la-rioja": {
+      "name": {
+        "en": "La Rioja",
+        "ru": "Риоха"
+      },
+      "permit": "some_areas",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "closedWeekdays": [1, 2]
+        },
+        {
+          "hours": "daylight"
+        },
+        "noRakes",
+        "basket",
+        "signs"
+      ],
+      "source": "https://nuevecuatrouno.com/wp-content/uploads/2017/09/888911_FolletoSETAS_baja_REIM.pdf",
+      "official": false
+    },
+    "es-madrid": {
+      "name": {
+        "en": "Madrid",
+        "pl": "Madryt",
+        "ru": "Мадрид"
+      },
+      "permit": "some_areas",
+      "limit": "varies",
+      "notes": ["signs", "local"],
+      "source": "https://www.parquenacionalsierraguadarrama.es/normativa/actividades-prug/329-recogida-setas",
+      "official": true
+    },
+    "es-murcia": {
+      "name": {
+        "en": "Murcia",
+        "fr": "Murcie",
+        "pl": "Murcja",
+        "pt": "Múrcia",
+        "ru": "Мурсия"
+      },
+      "permit": "unknown"
+    },
+    "es-navarra": {
+      "name": {
+        "en": "Navarre",
+        "de": "Navarra",
+        "es": "Navarra",
+        "it": "Navarra",
+        "pl": "Nawarra",
+        "pt": "Navarra",
+        "ru": "Наварра"
+      },
+      "permit": "some_areas",
+      "limit": "varies",
+      "notes": ["signs", "listed"],
+      "source": "https://www.lexnavarra.navarra.es/detalle.asp?r=28682",
+      "official": true
+    },
+    "es-pais-vasco": {
+      "name": {
+        "en": "Basque Country",
+        "de": "Baskenland",
+        "es": "País Vasco",
+        "fr": "Pays basque",
+        "it": "Paesi Baschi",
+        "pl": "Kraj Basków",
+        "pt": "País Basco",
+        "ru": "Страна Басков"
+      },
+      "permit": "some_areas",
+      "limit": "varies",
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "signs",
+        "local"
+      ],
+      "source": "https://web.araba.eus/es/montes/aprovechamiento-de-hongos-flores-y-frutos-silvestres",
+      "official": true
+    },
+    "es-valencia": {
+      "name": {
+        "en": "Valencian Community",
+        "de": "Valencianische Gemeinschaft",
+        "es": "Comunidad Valenciana",
+        "fr": "Communauté valencienne",
+        "it": "Comunità Valenciana",
+        "pl": "Walencja",
+        "pt": "Comunidade Valenciana",
+        "ru": "Валенсия"
+      },
+      "permit": "none",
+      "limit": [6, "kg"],
+      "notes": ["owner", "local"],
+      "source": "https://mediambient.gva.es/es/web/medio-natural/visor_noticias/-/asset_publisher/0lEnhv83dauH/content/es-temporada-de-setas-todo-lo-que-debes-saber-antes-de-salir-al-monte",
+      "official": true
+    },
+    "portugal": {
+      "iso": "PT",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["owner"],
+      "source": "https://www.ccres.pt/cogumelos/enquadramento-legal",
+      "official": false
+    },
+    "andorra": {
+      "iso": "AD",
+      "permit": "unknown",
+      "source": "https://www.comapedrosa.ad/continguts/multimedia/gestio_documental/Nou-Pla-Rector-2022.pdf",
+      "official": true
+    },
+    "it-abruzzo": {
+      "name": {
+        "en": "Abruzzo",
+        "de": "Abruzzen",
+        "es": "Abruzos",
+        "fr": "Abruzzes",
+        "pl": "Abruzja",
+        "pt": "Abruzos",
+        "ru": "Абруцци"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": ["locals", "noRakes", "basket", "closedCaesar"],
+      "source": "https://development.isprambiente.gov.it/files/biodiversita/raccolta-dei-funghi-epigei-regione-abruzzo.pdf",
+      "official": true
+    },
+    "it-basilicata": {
+      "name": {
+        "en": "Basilicata",
+        "de": "Basilikata",
+        "fr": "Basilicate",
+        "ru": "Базиликата"
+      },
+      "permit": "required",
+      "limit": [2, "kg"],
+      "notes": [
+        "locals",
+        "lowerForSome",
+        {
+          "hours": "daylight"
+        },
+        "minSize",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://www.consiglioregionale.calabria.it/upload/istruttoria/14%20L.R.%20BASILICATA%20N.48-1998.pdf",
+      "official": true
+    },
+    "it-calabria": {
+      "name": {
+        "en": "Calabria",
+        "de": "Kalabrien",
+        "fr": "Calabre",
+        "pl": "Kalabria",
+        "pt": "Calábria",
+        "ru": "Калабрия"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": ["locals", "noRakes", "basket", "closedCaesar"],
+      "source": "https://www.regione.calabria.it/wp-content/uploads/2025/06/Regolamento-LR-30-2001-approvato-CT-13-5-2025-1.pdf",
+      "official": true
+    },
+    "it-campania": {
+      "name": {
+        "en": "Campania",
+        "de": "Kampanien",
+        "fr": "Campanie",
+        "pl": "Kampania",
+        "pt": "Campânia",
+        "ru": "Кампания"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": [
+        "lowerForSome",
+        {
+          "hours": "daylight"
+        },
+        "minSize",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://development.isprambiente.gov.it/files/biodiversita/raccolta-dei-funghi-epigei-regione-campania.pdf",
+      "official": true
+    },
+    "it-emilia-romagna": {
+      "name": {
+        "en": "Emilia-Romagna",
+        "es": "Emilia-Romaña",
+        "fr": "Émilie-Romagne",
+        "pl": "Emilia-Romania",
+        "pt": "Emília-Romanha",
+        "ru": "Эмилия-Романья"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "openWeekdays": [2, 4, 6, 0]
+        },
+        "lowerForSome",
+        {
+          "hours": "daylight"
+        },
+        "minSize",
+        "local",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://ambiente.regione.emilia-romagna.it/it/parchi-natura2000/sistema-regionale/funghi-sottobosco-tartufi/le-regole-per-la-raccolta-dei-funghi",
+      "official": true
+    },
+    "it-friuli-venezia-giulia": {
+      "name": {
+        "en": "Friuli Venezia Giulia",
+        "de": "Friaul-Julisch Venetien",
+        "es": "Friul-Venecia Julia",
+        "fr": "Frioul-Vénétie Julienne",
+        "it": "Friuli-Venezia Giulia",
+        "pl": "Friuli-Wenecja Julijska",
+        "pt": "Friul-Veneza Júlia",
+        "ru": "Фриули-Венеция-Джулия"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": ["local", "noRakes", "basket", "closedCaesar"],
+      "source": "https://www.regione.fvg.it/rafvg/cms/RAFVG/economia-imprese/agricoltura-foreste/raccolta-funghi/",
+      "official": true
+    },
+    "it-lazio": {
+      "name": {
+        "en": "Lazio",
+        "de": "Latium",
+        "es": "Lacio",
+        "fr": "Latium",
+        "pl": "Lacjum",
+        "pt": "Lácio",
+        "ru": "Лацио"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": ["noRakes", "basket", "closedCaesar"],
+      "source": "https://www.regione.lazio.it/cittadini/agricoltura/Funghi",
+      "official": true
+    },
+    "it-liguria": {
+      "name": {
+        "en": "Liguria",
+        "de": "Ligurien",
+        "fr": "Ligurie",
+        "pt": "Ligúria",
+        "ru": "Лигурия"
+      },
+      "permit": "some_areas",
+      "limit": [3, "kg"],
+      "notes": [
+        "lowerForSome",
+        {
+          "hours": "daylight"
+        },
+        "signs",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://lrv.regione.liguria.it/liguriass_prod/articolo?urndoc=urn%3Anir%3Aregione.liguria%3Alegge%3A2014-07-11%3B17&pr=idx%2C0%3Bartic%2C1%3Barticparziale%2C0",
+      "official": true
+    },
+    "it-lombardia": {
+      "name": {
+        "en": "Lombardy",
+        "de": "Lombardei",
+        "es": "Lombardía",
+        "fr": "Lombardie",
+        "it": "Lombardia",
+        "pl": "Lombardia",
+        "pt": "Lombardia",
+        "ru": "Ломбардия"
+      },
+      "permit": "some_areas",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "local",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://www.regione.lombardia.it/agricoltura/raccolta-funghi-e-tartufi/raccolta-funghi--le-regole",
+      "official": true
+    },
+    "it-marche": {
+      "name": {
+        "en": "Marche",
+        "de": "Marken",
+        "es": "Marcas",
+        "fr": "Marches",
+        "pt": "Marcas",
+        "ru": "Марке"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "minSize",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://bur.regione.marche.it/bur/PDF/2026/N75%20del%2013%20agosto%202026.pdf",
+      "official": true
+    },
+    "it-molise": {
+      "name": {
+        "en": "Molise",
+        "ru": "Молизе"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": ["minSize", "noRakes", "basket", "closedCaesar"],
+      "source": "https://development.isprambiente.gov.it/files/biodiversita/raccolta-dei-funghi-epigei-regione-molise.pdf",
+      "official": true
+    },
+    "it-piemonte": {
+      "name": {
+        "en": "Piedmont",
+        "de": "Piemont",
+        "es": "Piamonte",
+        "fr": "Piémont",
+        "it": "Piemonte",
+        "pl": "Piemont",
+        "pt": "Piemonte",
+        "ru": "Пьемонт"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://www.regione.piemonte.it/web/temi/ambiente-territorio/biodiversita-aree-naturali/conservazione-salvaguardia/guida-alla-raccolta-funghi-piemonte-normative-procedure",
+      "official": true
+    },
+    "it-puglia": {
+      "name": {
+        "en": "Puglia",
+        "de": "Apulien",
+        "es": "Apulia",
+        "fr": "Pouilles",
+        "pl": "Apulia",
+        "pt": "Apúlia",
+        "ru": "Апулия"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": ["noRakes", "basket", "closedCaesar"],
+      "source": "https://development.isprambiente.gov.it/files/biodiversita/raccolta-dei-funghi-epigei-regione-puglia.pdf",
+      "official": true
+    },
+    "it-sardegna": {
+      "name": {
+        "en": "Sardinia",
+        "de": "Sardinien",
+        "es": "Cerdeña",
+        "fr": "Sardaigne",
+        "it": "Sardegna",
+        "pl": "Sardynia",
+        "pt": "Sardenha",
+        "ru": "Сардиния"
+      },
+      "permit": "unknown",
+      "source": "https://development.isprambiente.gov.it/files/biodiversita/raccolta-dei-funghi-epigei-regione-sardegna.pdf",
+      "official": true
+    },
+    "it-sicilia": {
+      "name": {
+        "en": "Sicily",
+        "de": "Sizilien",
+        "es": "Sicilia",
+        "fr": "Sicile",
+        "it": "Sicilia",
+        "pl": "Sycylia",
+        "pt": "Sicília",
+        "ru": "Сицилия"
+      },
+      "permit": "required",
+      "limit": [4, "kg"],
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://development.isprambiente.gov.it/files/biodiversita/raccolta-dei-funghi-epigei-regione-sicilia.pdf",
+      "official": true
+    },
+    "it-toscana": {
+      "name": {
+        "en": "Tuscany",
+        "de": "Toskana",
+        "es": "Toscana",
+        "fr": "Toscane",
+        "it": "Toscana",
+        "pl": "Toskania",
+        "pt": "Toscana",
+        "ru": "Тоскана"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": [
+        "locals",
+        {
+          "hours": "daylight"
+        },
+        "minSize",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://www.regione.toscana.it/documents/10180/13325619/Norme+raccolta+funghi_2022_V3.pdf/c998e805-da0d-6214-197e-c8092a356cb2?t=1645194195500",
+      "official": true
+    },
+    "it-umbria": {
+      "name": {
+        "en": "Umbria",
+        "de": "Umbrien",
+        "es": "Umbría",
+        "fr": "Ombrie",
+        "pt": "Úmbria",
+        "ru": "Умбрия"
+      },
+      "permit": "visitors",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "minSize",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://leggi.alumbria.it/mostra_atto.php?id=81446&v=FI%2CSA%2CTE%2CIS%2CVE%2CRA%2CMM&regolamento=0&m=5",
+      "official": true
+    },
+    "it-valle-daosta": {
+      "name": {
+        "en": "Aosta Valley",
+        "de": "Aostatal",
+        "es": "Valle de Aosta",
+        "fr": "Vallée d'Aoste",
+        "it": "Valle d'Aosta",
+        "pl": "Dolina Aosty",
+        "pt": "Vale de Aosta",
+        "ru": "Валле-д’Аоста"
+      },
+      "permit": "none",
+      "limit": [1, "kg"],
+      "notes": [
+        {
+          "hours": "daylight"
+        },
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://www.regione.vda.it/corpoforestale/competenze/raccoltafunghi_i.aspx",
+      "official": true
+    },
+    "it-veneto": {
+      "name": {
+        "en": "Veneto",
+        "de": "Venetien",
+        "es": "Véneto",
+        "fr": "Vénétie",
+        "pl": "Wenecja Euganejska",
+        "pt": "Véneto",
+        "ru": "Венето"
+      },
+      "permit": "required",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "openWeekdays": [2, 5, 0]
+        },
+        "local",
+        "lowerForSome",
+        {
+          "hours": "daylight"
+        },
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://www.regione.veneto.it/web/enti-locali/raccolta-funghi",
+      "official": true
+    },
+    "it-trento": {
+      "name": {
+        "en": "Trentino",
+        "fr": "Trentin",
+        "pl": "Trydent",
+        "ru": "Трентино"
+      },
+      "permit": "visitors",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "hours": ["07:00", "19:00"]
+        },
+        "local",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://www.ufficiostampa.provincia.tn.it/Comunicati/Raccolta-funghi-il-limite-giornaliero-passa-da-2-a-3-chili-a-persona",
+      "official": true
+    },
+    "it-bolzano": {
+      "name": {
+        "en": "South Tyrol",
+        "de": "Südtirol",
+        "es": "Tirol del Sur",
+        "fr": "Tyrol du Sud",
+        "it": "Alto Adige",
+        "pl": "Tyrol Południowy",
+        "pt": "Tirol do Sul",
+        "ru": "Южный Тироль"
+      },
+      "permit": "visitors",
+      "limit": [1, "kg"],
+      "notes": [
+        "evenDays",
+        {
+          "hours": ["07:00", "19:00"]
+        },
+        {
+          "bannedIn": ["Cornedo", "Nova Levante", "Tires"]
+        },
+        "signs",
+        "noRakes",
+        "basket",
+        "closedCaesar"
+      ],
+      "source": "https://assets-eu-01.kc-usercontent.com:443/e705ccf7-e606-0153-8112-2688ed406044/d4f15ced-c6a4-4b43-af18-be1aa5a357ff/Informationen_Pilzesammeln_it_2024.pdf",
+      "official": true
+    },
+    "ch-zurich": {
+      "name": {
+        "en": "Zurich",
+        "de": "Zürich",
+        "es": "Zúrich",
+        "it": "Zurigo",
+        "pl": "Zurych",
+        "pt": "Zurique",
+        "ru": "Цюрих"
+      },
+      "permit": "none",
+      "limit": [1, "kg"],
+      "notes": [
+        {
+          "closedUntil": 10
+        }
+      ],
+      "source": "https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/gesundheit/lebensmittelkontrollen/MD-00134.pdf",
+      "official": true
+    },
+    "ch-bern": {
+      "name": {
+        "en": "Berne",
+        "de": "Bern",
+        "es": "Berna",
+        "it": "Berna",
+        "pl": "Berno",
+        "pt": "Berna",
+        "ru": "Берн"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["noRakes", "noEvents"],
+      "source": "https://www.belex.sites.be.ch/app/de/texts_of_law/426.111",
+      "official": true
+    },
+    "ch-lucerne": {
+      "name": {
+        "en": "Lucerne",
+        "de": "Luzern",
+        "es": "Lucerna",
+        "it": "Lucerna",
+        "pl": "Lucerna",
+        "pt": "Lucerna",
+        "ru": "Люцерн"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "closedUntil": 7
+        },
+        "lowerForSome",
+        "noEvents"
+      ],
+      "source": "https://srl.lu.ch/app/de/texts_of_law/715c",
+      "official": true
+    },
+    "ch-uri": {
+      "name": {
+        "en": "Uri",
+        "ru": "Ури"
+      },
+      "permit": "none",
+      "limit": [3, "kg"],
+      "notes": [
+        "lowerForSome",
+        {
+          "season": {
+            "species": ["morel"],
+            "from": "04-01"
+          }
+        },
+        "noRakes",
+        "noEvents"
+      ],
+      "source": "https://rechtsbuch.ur.ch/app/de/texts_of_law/10.5131",
+      "official": true
+    },
+    "ch-schwyz": {
+      "name": {
+        "en": "Schwyz",
+        "fr": "Schwytz",
+        "it": "Svitto",
+        "ru": "Швиц"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["lowerForSome", "noEvents"],
+      "source": "https://www.sz.ch/umweltdepartement/amt-fuer-wald-und-natur/natur-und-landschaft/artenschutz/pilz-und-beerensammeln.html/8756-8758-8802-9447-9454-9459-10665-10668",
+      "official": true
+    },
+    "ch-obwalden": {
+      "name": {
+        "en": "Obwalden",
+        "fr": "Obwald",
+        "it": "Obvaldo",
+        "pt": "Obwald",
+        "ru": "Обвальден"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "closedUntil": 7
+        },
+        "lowerForSome",
+        {
+          "hours": "daylight"
+        },
+        "noEvents"
+      ],
+      "source": "https://gdb.ow.ch/app/de/texts_of_law/786.21",
+      "official": true
+    },
+    "ch-nidwalden": {
+      "name": {
+        "en": "Nidwalden",
+        "fr": "Nidwald",
+        "it": "Nidvaldo",
+        "pt": "Nidwald",
+        "ru": "Нидвальден"
+      },
+      "permit": "none",
+      "limit": [1, "kg"],
+      "notes": ["noEvents"],
+      "source": "https://www.nw.ch/fsnaturlandschaftdienste/8086",
+      "official": true
+    },
+    "ch-glarus": {
+      "name": {
+        "en": "Glarus",
+        "es": "Glaris",
+        "fr": "Glaris",
+        "it": "Glarona",
+        "ru": "Гларус"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "closedUntil": 10
+        },
+        "local",
+        "noEvents"
+      ],
+      "source": "https://gesetze.gl.ch/app/de/texts_of_law/IV%20G%2F3%2F3",
+      "official": true
+    },
+    "ch-zug": {
+      "name": {
+        "en": "Zug",
+        "fr": "Zoug",
+        "it": "Zugo",
+        "ru": "Цуг"
+      },
+      "permit": "none",
+      "limit": "none",
+      "source": "https://www.vapko.ch/phocadownload/public/DE/Oekologie/Pilzsammelbestimmungen_in_der_Schweiz.pdf",
+      "official": false
+    },
+    "ch-fribourg": {
+      "name": {
+        "en": "Fribourg",
+        "de": "Freiburg",
+        "es": "Friburgo",
+        "it": "Friburgo",
+        "pl": "Fryburg",
+        "pt": "Friburgo",
+        "ru": "Фрибур"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "hours": ["07:00", "20:00"]
+        }
+      ],
+      "source": "https://bdlf.fr.ch/app/de/texts_of_law/721.0.11",
+      "official": true
+    },
+    "ch-solothurn": {
+      "name": {
+        "en": "Solothurn",
+        "es": "Soleura",
+        "fr": "Soleure",
+        "it": "Soletta",
+        "pl": "Solura",
+        "pt": "Soleura",
+        "ru": "Золотурн"
+      },
+      "permit": "none",
+      "limit": "none",
+      "source": "https://www.vapko.ch/phocadownload/public/DE/Oekologie/Pilzsammelbestimmungen_in_der_Schweiz.pdf",
+      "official": false
+    },
+    "ch-basel-stadt": {
+      "name": {
+        "en": "Basel-Stadt",
+        "es": "Basilea-Ciudad",
+        "fr": "Bâle-Ville",
+        "it": "Basilea Città",
+        "pl": "Bazylea-Miasto",
+        "pt": "Basileia-Cidade",
+        "ru": "Базель-Штадт"
+      },
+      "permit": "none",
+      "limit": "none",
+      "source": "https://www.vapko.ch/phocadownload/public/DE/Oekologie/Pilzsammelbestimmungen_in_der_Schweiz.pdf",
+      "official": false
+    },
+    "ch-basel-landschaft": {
+      "name": {
+        "en": "Basel-Landschaft",
+        "es": "Basilea-Campiña",
+        "fr": "Bâle-Campagne",
+        "it": "Basilea Campagna",
+        "pl": "Bazylea-Okręg",
+        "pt": "Basileia-Campo",
+        "ru": "Базель-Ланд"
+      },
+      "permit": "none",
+      "limit": "none",
+      "notes": ["local"],
+      "source": "https://www.vapko.ch/phocadownload/public/DE/Oekologie/Pilzsammelbestimmungen_in_der_Schweiz.pdf",
+      "official": false
+    },
+    "ch-schaffhausen": {
+      "name": {
+        "en": "Schaffhausen",
+        "fr": "Schaffhouse",
+        "it": "Sciaffusa",
+        "pl": "Szafuza",
+        "ru": "Шаффхаузен"
+      },
+      "permit": "none",
+      "limit": "varies",
+      "notes": ["local"],
+      "source": "https://www.vapko.ch/phocadownload/public/DE/Oekologie/Pilzsammelbestimmungen_in_der_Schweiz.pdf",
+      "official": false
+    },
+    "ch-appenzell-ausserrhoden": {
+      "name": {
+        "en": "Appenzell Ausserrhoden",
+        "es": "Appenzell Rodas Exteriores",
+        "fr": "Appenzell Rhodes-Extérieures",
+        "it": "Appenzello Esterno",
+        "pt": "Appenzell Exterior",
+        "ru": "Аппенцелль-Ауссерроден"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["noEvents"],
+      "source": "https://ar.clex.ch/app/de/texts_of_law/422.111.3",
+      "official": true
+    },
+    "ch-appenzell-innerrhoden": {
+      "name": {
+        "en": "Appenzell Innerrhoden",
+        "es": "Appenzell Rodas Interiores",
+        "fr": "Appenzell Rhodes-Intérieures",
+        "it": "Appenzello Interno",
+        "pt": "Appenzell Interior",
+        "ru": "Аппенцелль-Иннерроден"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "source": "https://ai.clex.ch/app/de/texts_of_law/450.010",
+      "official": true
+    },
+    "ch-st-gallen": {
+      "name": {
+        "en": "St. Gallen",
+        "es": "San Galo",
+        "fr": "Saint-Gall",
+        "it": "San Gallo",
+        "pt": "São Galo",
+        "ru": "Санкт-Галлен"
+      },
+      "permit": "none",
+      "limit": "varies",
+      "notes": ["local"],
+      "source": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/671.1",
+      "official": true
+    },
+    "ch-graubunden": {
+      "name": {
+        "en": "Graubünden",
+        "es": "Grisones",
+        "fr": "Grisons",
+        "it": "Grigioni",
+        "pl": "Gryzonia",
+        "pt": "Grisões",
+        "ru": "Граубюнден"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "closedUntil": 10
+        },
+        "groups",
+        "noRakes"
+      ],
+      "source": "https://www.gr-lex.gr.ch/app/de/texts_of_law/496.100",
+      "official": true
+    },
+    "ch-aargau": {
+      "name": {
+        "en": "Aargau",
+        "es": "Argovia",
+        "fr": "Argovie",
+        "it": "Argovia",
+        "pl": "Argowia",
+        "pt": "Argóvia",
+        "ru": "Аргау"
+      },
+      "permit": "none",
+      "limit": "none",
+      "notes": ["noEvents"],
+      "source": "https://www.ag.ch/de/themen/umwelt-natur/wald/erholungsraum-wald/sammeln-von-beeren-pilzen-und-holz",
+      "official": true
+    },
+    "ch-thurgau": {
+      "name": {
+        "en": "Thurgau",
+        "es": "Turgovia",
+        "fr": "Thurgovie",
+        "it": "Turgovia",
+        "pl": "Turgowia",
+        "pt": "Turgóvia",
+        "ru": "Тургау"
+      },
+      "permit": "none",
+      "limit": [1, "kg"],
+      "notes": ["protected"],
+      "source": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/450.11",
+      "official": true
+    },
+    "ch-ticino": {
+      "name": {
+        "en": "Ticino",
+        "de": "Tessin",
+        "es": "Tesino",
+        "fr": "Tessin",
+        "ru": "Тичино"
+      },
+      "permit": "none",
+      "limit": [3, "kg"],
+      "notes": [
+        {
+          "hours": ["07:00", "20:00"]
+        },
+        "noRakes"
+      ],
+      "source": "https://www.lexfind.ch/tol/20535/it",
+      "official": true
+    },
+    "ch-vaud": {
+      "name": {
+        "en": "Vaud",
+        "de": "Waadt",
+        "ru": "Во"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "hours": ["07:00", "20:00"]
+        },
+        "lowerForSome"
+      ],
+      "source": "https://www.vd.ch/environnement/biodiversite-et-paysage/recolte-des-champignons",
+      "official": true
+    },
+    "ch-valais": {
+      "name": {
+        "en": "Valais",
+        "de": "Wallis",
+        "it": "Vallese",
+        "ru": "Вале"
+      },
+      "permit": "none",
+      "limit": "none",
+      "notes": ["local"],
+      "source": "https://www.vapko.ch/phocadownload/public/DE/Oekologie/Pilzsammelbestimmungen_in_der_Schweiz.pdf",
+      "official": false
+    },
+    "ch-neuchatel": {
+      "name": {
+        "en": "Neuchâtel",
+        "de": "Neuenburg",
+        "ru": "Невшатель"
+      },
+      "permit": "none",
+      "limit": "none",
+      "source": "https://www.vapko.ch/phocadownload/public/DE/Oekologie/Pilzsammelbestimmungen_in_der_Schweiz.pdf",
+      "official": false
+    },
+    "ch-geneva": {
+      "name": {
+        "en": "Geneva",
+        "de": "Genf",
+        "es": "Ginebra",
+        "fr": "Genève",
+        "it": "Ginevra",
+        "pl": "Genewa",
+        "pt": "Genebra",
+        "ru": "Женева"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "source": "https://silgeneve.ch/legis/data/rsg_l4_05p11.htm",
+      "official": true
+    },
+    "ch-jura": {
+      "name": {
+        "en": "Jura",
+        "it": "Giura",
+        "ru": "Юра"
+      },
+      "permit": "none",
+      "limit": [3, "kg"],
+      "source": "https://rsju.jura.ch/fr/viewdocument.html?idn=20085&id=39311&download=1",
+      "official": true
+    },
+    "at-burgenland": {
+      "name": {
+        "en": "Burgenland",
+        "ru": "Бургенланд"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["noEvents"],
+      "source": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010371&Paragraf=174",
+      "official": true
+    },
+    "at-carinthia": {
+      "name": {
+        "en": "Carinthia",
+        "de": "Kärnten",
+        "es": "Carintia",
+        "fr": "Carinthie",
+        "it": "Carinzia",
+        "pl": "Karyntia",
+        "pt": "Caríntia",
+        "ru": "Каринтия"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "season": {
+            "species": ["boletus", "chant"],
+            "from": "06-15",
+            "to": "09-30"
+          }
+        },
+        {
+          "hours": ["07:00", "18:00"]
+        },
+        "noRakes",
+        "protected",
+        "noEvents"
+      ],
+      "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrK&Gesetzesnummer=20000262",
+      "official": true
+    },
+    "at-lower-austria": {
+      "name": {
+        "en": "Lower Austria",
+        "de": "Niederösterreich",
+        "es": "Baja Austria",
+        "fr": "Basse-Autriche",
+        "it": "Bassa Austria",
+        "pl": "Dolna Austria",
+        "pt": "Baixa Áustria",
+        "ru": "Нижняя Австрия"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["noEvents"],
+      "source": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010371&Paragraf=174",
+      "official": true
+    },
+    "at-upper-austria": {
+      "name": {
+        "en": "Upper Austria",
+        "de": "Oberösterreich",
+        "es": "Alta Austria",
+        "fr": "Haute-Autriche",
+        "it": "Alta Austria",
+        "pl": "Górna Austria",
+        "pt": "Alta Áustria",
+        "ru": "Верхняя Австрия"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["protected", "noEvents"],
+      "source": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010371&Paragraf=174",
+      "official": true
+    },
+    "at-salzburg": {
+      "name": {
+        "en": "Salzburg",
+        "es": "Salzburgo",
+        "fr": "Salzbourg",
+        "it": "Salisburgo",
+        "pt": "Salzburgo",
+        "ru": "Зальцбург"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "hours": ["07:00", "19:00"]
+        },
+        {
+          "untilFromOctober": "17:00"
+        },
+        "noRakes",
+        "noEvents"
+      ],
+      "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrSbg&Gesetzesnummer=10000841",
+      "official": true
+    },
+    "at-styria": {
+      "name": {
+        "en": "Styria",
+        "de": "Steiermark",
+        "es": "Estiria",
+        "fr": "Styrie",
+        "it": "Stiria",
+        "pt": "Estíria",
+        "ru": "Штирия"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["noEvents"],
+      "source": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010371&Paragraf=174",
+      "official": true
+    },
+    "at-tyrol": {
+      "name": {
+        "en": "Tyrol",
+        "de": "Tirol",
+        "es": "Tirol",
+        "it": "Tirolo",
+        "pt": "Tirol",
+        "ru": "Тироль"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "hours": ["07:00", "19:00"]
+        },
+        "noRakes",
+        "noEvents"
+      ],
+      "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=10000141",
+      "official": true
+    },
+    "at-vorarlberg": {
+      "name": {
+        "en": "Vorarlberg",
+        "ru": "Форарльберг"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "hours": ["08:00", "17:00"]
+        },
+        "noEvents"
+      ],
+      "source": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrVbg&Gesetzesnummer=20000467",
+      "official": true
+    },
+    "at-vienna": {
+      "name": {
+        "en": "Vienna",
+        "de": "Wien",
+        "es": "Viena",
+        "fr": "Vienne",
+        "pl": "Wiedeń",
+        "pt": "Viena",
+        "ru": "Вена"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["noEvents"],
+      "source": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10010371&Paragraf=174",
+      "official": true
+    },
+    "germany": {
+      "iso": "DE",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["smallAmounts", "protected"],
+      "source": "https://www.gesetze-im-internet.de/bnatschg_2009/__39.html",
+      "official": true
+    },
+    "liechtenstein": {
+      "iso": "LI",
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": [
+        {
+          "closedUntil": 10
+        },
+        {
+          "hours": ["08:00", "20:00"]
+        },
+        "lowerForSome",
+        "groups"
+      ],
+      "source": "https://www.gesetze.li/konso/pdf/2002084000",
+      "official": true
+    },
+    "france": {
+      "iso": "FR",
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": ["publicForests", "owner", "local"],
+      "source": "https://www.allier.gouv.fr/contenu/telechargement/13739/95368/file/recueil-03-2023-113-recueil-des-actes-administratifs.pdf",
+      "official": true
+    },
+    "fr-ain": {
+      "name": {
+        "en": "Ain",
+        "ru": "Эн"
+      },
+      "permit": "none",
+      "limit": [3, "kg"],
+      "notes": ["owner", "noRakes"],
+      "source": "https://www.ain.gouv.fr/contenu/telechargement/6162/66216/file/Ramassage_Champignon.pdf",
+      "official": true
+    },
+    "fr-ardeche": {
+      "name": {
+        "en": "Ardèche",
+        "es": "Ardecha",
+        "ru": "Ардеш"
+      },
+      "permit": "some_areas",
+      "limit": [5, "kg"],
+      "notes": ["signs"],
+      "source": "https://www.ardeche.gouv.fr/contenu/telechargement/16500/136398/file/cp_cueillette_des_champignons.pdf",
+      "official": true
+    },
+    "fr-calvados": {
+      "name": {
+        "en": "Calvados",
+        "ru": "Кальвадос"
+      },
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": [
+        "publicForests",
+        {
+          "closedWeekdays": [2, 4]
+        },
+        "owner"
+      ],
+      "source": "https://www.onf.fr/vivre-la-foret/+/1e4b::la-cueillette-des-champignons-dans-les-forets-domaniales-de-lorne-la-manche-et-le-calvados.html",
+      "official": true
+    },
+    "fr-manche": {
+      "name": {
+        "en": "Manche",
+        "es": "Mancha",
+        "it": "Manica",
+        "pt": "Mancha",
+        "ru": "Манш"
+      },
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": [
+        "publicForests",
+        {
+          "closedWeekdays": [2, 4]
+        },
+        "owner"
+      ],
+      "source": "https://www.onf.fr/vivre-la-foret/+/1e4b::la-cueillette-des-champignons-dans-les-forets-domaniales-de-lorne-la-manche-et-le-calvados.html",
+      "official": true
+    },
+    "fr-orne": {
+      "name": {
+        "en": "Orne",
+        "ru": "Орн"
+      },
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": [
+        "publicForests",
+        {
+          "closedWeekdays": [2, 4]
+        },
+        "owner"
+      ],
+      "source": "https://www.onf.fr/vivre-la-foret/+/1e4b::la-cueillette-des-champignons-dans-les-forets-domaniales-de-lorne-la-manche-et-le-calvados.html",
+      "official": true
+    },
+    "fr-doubs": {
+      "name": {
+        "en": "Doubs",
+        "ru": "Ду"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["owner", "noRakes"],
+      "source": "https://www.doubs.gouv.fr/contenu/telechargement/6258/43144/file/910311Cueillette_Champignon_cle22c5db.pdf",
+      "official": true
+    },
+    "fr-jura": {
+      "name": {
+        "en": "Jura",
+        "it": "Giura",
+        "ru": "Юра"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["owner", "noRakes"],
+      "source": "https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/IMG/pdf/147_39_Cueillette_Champignons_AP_19930118_cle615b21.pdf",
+      "official": true
+    },
+    "fr-territoire-de-belfort": {
+      "name": {
+        "en": "Territoire de Belfort",
+        "es": "Territorio de Belfort",
+        "it": "Territorio di Belfort",
+        "pt": "Território de Belfort",
+        "ru": "Территория Бельфор"
+      },
+      "permit": "none",
+      "limit": [3, "kg"],
+      "notes": ["owner", "noRakes"],
+      "source": "https://www.bourgogne-franche-comte.developpement-durable.gouv.fr/IMG/pdf/222_90_Cueillette_Champignons_AP_19930506_cle6c11bc.pdf",
+      "official": true
+    },
+    "fr-haute-saone": {
+      "name": {
+        "en": "Haute-Saône",
+        "es": "Alto Saona",
+        "it": "Alta Saona",
+        "pl": "Górna Saona",
+        "ru": "Верхняя Сона"
+      },
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": [
+        "owner",
+        {
+          "hours": "daylight"
+        },
+        "noRakes"
+      ],
+      "source": "https://www.haute-saone.gouv.fr/Actions-de-l-Etat/Environnement/Foret-et-chasse/Foret/Reglementation/Arrete-Prefectoral-reglementant-la-cueillette-des-champignons",
+      "official": true
+    },
+    "fr-haute-savoie": {
+      "name": {
+        "en": "Haute-Savoie",
+        "es": "Alta Saboya",
+        "it": "Alta Savoia",
+        "pl": "Górna Sabaudia",
+        "pt": "Alta Saboia",
+        "ru": "Верхняя Савойя"
+      },
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": ["lowerForSome", "owner"],
+      "source": "https://www.haute-savoie.gouv.fr/actions-de-letat/vos-loisirs/foret/cueillette-des-champignons-en-haute-savoie",
+      "official": true
+    },
+    "fr-savoie": {
+      "name": {
+        "en": "Savoie",
+        "es": "Saboya",
+        "it": "Savoia",
+        "pl": "Sabaudia",
+        "pt": "Saboia",
+        "ru": "Савойя"
+      },
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": ["owner"],
+      "source": "https://www.savoie.gouv.fr/sites/default/files/contenu/telechargement/52455/418164/file/AP_2025-1142_R%C3%A9glementation_Cueillette_2025.pdf",
+      "official": true
+    },
+    "fr-vosges": {
+      "name": {
+        "en": "Vosges",
+        "es": "Vosgos",
+        "it": "Vosgi",
+        "pl": "Wogezy",
+        "ru": "Вогезы"
+      },
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": [
+        "publicForests",
+        "owner",
+        {
+          "hours": "daylight"
+        },
+        "noRakes"
+      ],
+      "source": "https://www.vosges.gouv.fr/contenu/telechargement/28745/226734/file/Arrete.pdf",
+      "official": true
+    },
+    "fr-haut-rhin": {
+      "name": {
+        "en": "Haut-Rhin",
+        "es": "Alto Rin",
+        "it": "Alto Reno",
+        "pl": "Górny Ren",
+        "pt": "Alto Reno",
+        "ru": "Верхний Рейн"
+      },
+      "permit": "none",
+      "limit": [5, "l"],
+      "notes": ["publicForests", "owner", "noRakes"],
+      "source": "https://www.haut-rhin.gouv.fr/contenu/telechargement/49190/345858/file/AP%20cueillette%20myrtilles_champignons_Haut-Rhin%202024_signe.pdf",
+      "official": true
+    },
+    "fr-lozere": {
+      "name": {
+        "en": "Lozère",
+        "ru": "Лозер"
+      },
+      "permit": "some_areas",
+      "limit": [10, "l"],
+      "notes": [
+        "lowerForSome",
+        {
+          "hours": "daylight"
+        },
+        "signs",
+        "noRakes"
+      ],
+      "source": "https://www.lozere.gouv.fr/content/download/22236/165608/file/RAA_OCT2018_part2_5nov2018.pdf",
+      "official": true
+    },
+    "fr-sarthe": {
+      "name": {
+        "en": "Sarthe",
+        "ru": "Сарта"
+      },
+      "permit": "none",
+      "limit": [5, "kg"],
+      "notes": [
+        "publicForests",
+        {
+          "closedWeekdays": [4]
+        },
+        {
+          "hours": ["09:00", null]
+        },
+        "owner",
+        "noRakes"
+      ],
+      "source": "https://www.sarthe.gouv.fr/contenu/telechargement/17614/113745/file/APchampignon_cle79317b-1.pdf",
+      "official": true
+    },
+    "be-wallonia": {
+      "name": {
+        "en": "Wallonia",
+        "de": "Wallonien",
+        "es": "Valonia",
+        "fr": "Wallonie",
+        "it": "Vallonia",
+        "pl": "Walonia",
+        "pt": "Valónia",
+        "ru": "Валлония"
+      },
+      "permit": "none",
+      "limit": [10, "l"],
+      "notes": [
+        "owner",
+        {
+          "hours": "daylight"
+        },
+        {
+          "bannedIn": ["Forêt de Soignes"]
+        }
+      ],
+      "source": "https://www.lalibre.be/debats/ripostes/2019/10/24/cueillir-les-champignons-dans-les-bois-une-atteinte-a-la-biodiversite-CXLKJLGTLZDT5GOA7UX3L6JDQI/",
+      "official": false
+    },
+    "be-flanders": {
+      "name": {
+        "en": "Flanders",
+        "de": "Flandern",
+        "es": "Flandes",
+        "fr": "Flandre",
+        "it": "Fiandre",
+        "pl": "Flandria",
+        "pt": "Flandres",
+        "ru": "Фландрия"
+      },
+      "permit": "banned",
+      "notes": ["owner"],
+      "source": "https://natuurenbos.vlaanderen.be/toegankelijkheid-en-activiteiten/wat-mag-u-doen-onze-natuur-bezoekers",
+      "official": true
+    },
+    "be-brussels": {
+      "name": {
+        "en": "Brussels",
+        "de": "Brüssel",
+        "es": "Bruselas",
+        "fr": "Bruxelles",
+        "it": "Bruxelles",
+        "pl": "Bruksela",
+        "pt": "Bruxelas",
+        "ru": "Брюссель"
+      },
+      "permit": "banned",
+      "source": "https://environnement.brussels/citoyen/reglementation-et-inspection/obligations-et-autorisations/legislation-et-interdictions-pour-la-protection-des-especes-animales-et-vegetales-bruxelles",
+      "official": true
+    },
+    "netherlands": {
+      "iso": "NL",
+      "permit": "varies",
+      "limit": "varies",
+      "notes": ["local", "protected"],
+      "source": "https://www.staatsbosbeheer.nl/contact/toegangsregels/wildplukken",
+      "official": true
+    },
+    "luxembourg": {
+      "iso": "LU",
+      "permit": "none",
+      "limit": [1, "kg"],
+      "notes": ["listed"],
+      "source": "https://legilux.public.lu/eli/etat/leg/rgd/2010/01/08/n3/jo",
+      "official": true
+    },
+    "gb-england": {
+      "name": {
+        "en": "England",
+        "es": "Inglaterra",
+        "fr": "Angleterre",
+        "it": "Inghilterra",
+        "pl": "Anglia",
+        "pt": "Inglaterra",
+        "ru": "Англия"
+      },
+      "permit": "none",
+      "limit": "none",
+      "notes": [
+        {
+          "bannedIn": ["Epping Forest", "New Forest"]
+        },
+        "protected"
+      ],
+      "source": "https://www.legislation.gov.uk/ukpga/1968/60/section/4",
+      "official": true
+    },
+    "gb-scotland": {
+      "name": {
+        "en": "Scotland",
+        "de": "Schottland",
+        "es": "Escocia",
+        "fr": "Écosse",
+        "it": "Scozia",
+        "pl": "Szkocja",
+        "pt": "Escócia",
+        "ru": "Шотландия"
+      },
+      "permit": "none",
+      "limit": "none",
+      "source": "https://www.outdooraccess-scotland.scot/practical-guide-all/out-and-about/collecting-wild-food",
+      "official": true
+    },
+    "gb-wales": {
+      "name": {
+        "en": "Wales",
+        "es": "Gales",
+        "fr": "Pays de Galles",
+        "it": "Galles",
+        "pl": "Walia",
+        "pt": "País de Gales",
+        "ru": "Уэльс"
+      },
+      "permit": "none",
+      "limit": "none",
+      "notes": ["protected"],
+      "source": "https://www.legislation.gov.uk/ukpga/1968/60/section/4",
+      "official": true
+    },
+    "gb-northern-ireland": {
+      "name": {
+        "en": "Northern Ireland",
+        "de": "Nordirland",
+        "es": "Irlanda del Norte",
+        "fr": "Irlande du Nord",
+        "it": "Irlanda del Nord",
+        "pl": "Irlandia Północna",
+        "pt": "Irlanda do Norte",
+        "ru": "Северная Ирландия"
+      },
+      "permit": "none",
+      "notes": ["owner"],
+      "source": "https://www.daera-ni.gov.uk/sites/default/files/publications/doe/natural-guidance-wildlife-law-and-you-2015.pdf",
+      "official": true
+    },
+    "ireland": {
+      "iso": "IE",
+      "permit": "none",
+      "limit": "none",
+      "notes": [
+        {
+          "bannedIn": ["Wicklow Mountains National Park"]
+        }
+      ],
+      "source": "https://revisedacts.lawreform.ie/eli/2001/act/50/section/5/revised/en/html",
+      "official": true
+    },
+    "isle-of-man": {
+      "iso": "IM",
+      "permit": "unknown",
+      "source": "https://gov.im/about-the-government/departments/environment-food-and-agriculture/environment-directorate/ecosystem-policy-team/wildlife-biodiversity-and-protected-sites/wildlife/protected-plants",
+      "official": true
+    },
+    "iceland": {
+      "iso": "IS",
+      "permit": "none",
+      "notes": ["owner", "protected"],
+      "source": "https://www.aeco.no/wp-content/uploads/2021/07/icelandic-conservation-act-nr-60-10-april-2013.pdf",
+      "official": false
+    },
+    "faroe-islands": {
+      "iso": "FO",
+      "permit": "unknown",
+      "source": "https://www.odalsfelag.fo/hapartarogfj%C3%B8ll",
+      "official": false
+    },
+    "norway": {
+      "iso": "NO",
+      "permit": "none",
+      "limit": "none",
+      "source": "https://lovdata.no/dokument/NL/lov/1957-06-28-16",
+      "official": true
+    },
+    "sweden": {
+      "iso": "SE",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["protected"],
+      "source": "https://www.naturvardsverket.se/amnesomraden/allemansratten/aktiviteter/plocka-blommor-bar-och-svamp/",
+      "official": true
+    },
+    "finland": {
+      "iso": "FI",
+      "permit": "none",
+      "limit": "none",
+      "source": "https://ym.fi/jokaisenoikeudet",
+      "official": true
+    },
+    "aland": {
+      "iso": "AX",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["smallAmounts", "protected"],
+      "source": "https://www.regeringen.ax/miljo-natur/allemansratten",
+      "official": true
+    },
+    "denmark": {
+      "iso": "DK",
+      "permit": "none",
+      "notes": ["smallAmounts", "pathsOnly"],
+      "source": "https://www.retsinformation.dk/api/pdf/182079",
+      "official": true
+    },
+    "estonia": {
+      "iso": "EE",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["signs"],
+      "source": "https://www.riigiteataja.ee/public-api/api/v1/akt/112052026020/blob-html",
+      "official": true
+    },
+    "latvia": {
+      "iso": "LV",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["signs"],
+      "source": "https://likumi.lv/ta/id/2825-meza-likums",
+      "official": true
+    },
+    "lithuania": {
+      "iso": "LT",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["local", "protected"],
+      "source": "https://www.infolex.lt/ta/105561:str8",
+      "official": false
+    },
+    "poland": {
+      "iso": "PL",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["noRakes", "protected", "signs"],
+      "source": "https://www.gov.pl/web/gdos/grzybobranie",
+      "official": true
+    },
+    "belarus": {
+      "iso": "BY",
+      "permit": "none",
+      "limit": "none",
+      "notes": ["local", "protected"],
+      "source": "https://etalonline.by/document/?regnum=hk1500332",
+      "official": true
+    },
+    "ukraine": {
+      "iso": "UA",
+      "permit": "none",
+      "notes": ["martialLaw", "owner"],
+      "source": "https://polissyareg.dei.gov.ua/post/zbir-dikoroslikh-gribiv-yagid-ta-likarskikh-roslin-u-lisi-shcho-varto-znati...",
+      "official": true
+    },
+    "moldova": {
+      "iso": "MD",
+      "permit": "none",
+      "notes": ["owner"],
+      "source": "https://straseni.silvicultura.md/public/files/Codul_Silvic_nr.CS69_din_28.03.2024.pdf",
+      "official": true
+    },
+    "czech-republic": {
+      "iso": "CZ",
+      "permit": "none",
+      "limit": "none",
+      "source": "https://www.zakonyprolidi.cz/cs/1995-289",
+      "official": false
+    },
+    "slovakia": {
+      "iso": "SK",
+      "permit": "none",
+      "limit": "none",
+      "source": "https://static.slov-lex.sk/pdf/SK/ZZ/2002/543/ZZ_2002_543_20261110.pdf",
+      "official": true
+    },
+    "hungary": {
+      "iso": "HU",
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["publicForests", "owner"],
+      "source": "https://njt.jog.gov.hu/jogszabaly/2009-153-20-82",
+      "official": true
+    },
+    "slovenia": {
+      "iso": "SI",
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["protected"],
+      "source": "https://www.gov.si/novice/2026-09-29-nadzor-nad-nabiranjem-gob/",
+      "official": true
+    },
+    "croatia": {
+      "iso": "HR",
+      "permit": "none",
+      "limit": [3, "kg"],
+      "notes": ["minSize", "noRakes"],
+      "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2017_11_114_2663.html",
+      "official": true
+    },
+    "ba-federation": {
+      "name": {
+        "en": "Federation of Bosnia and Herzegovina",
+        "de": "Föderation Bosnien und Herzegowina",
+        "es": "Federación de Bosnia y Herzegovina",
+        "fr": "Fédération de Bosnie-et-Herzégovine",
+        "it": "Federazione di Bosnia ed Erzegovina",
+        "pl": "Federacja Bośni i Hercegowiny",
+        "pt": "Federação da Bósnia e Herzegovina",
+        "ru": "Федерация Боснии и Герцеговины"
+      },
+      "permit": "unknown",
+      "source": "https://faolex.fao.org/docs/pdf/bih148222.pdf",
+      "official": true
+    },
+    "ba-srpska": {
+      "name": {
+        "en": "Republika Srpska",
+        "es": "República Srpska",
+        "fr": "République serbe de Bosnie",
+        "it": "Repubblica Serba di Bosnia ed Erzegovina",
+        "pl": "Republika Serbska",
+        "pt": "República Sérvia",
+        "ru": "Республика Сербская"
+      },
+      "permit": "none",
+      "limit": [2, "kg"],
+      "notes": ["publicForests"],
+      "source": "https://faolex.fao.org/docs/pdf/bih206173.pdf",
+      "official": true
+    },
+    "serbia": {
+      "iso": "RS",
+      "permit": "required",
+      "notes": ["owner"],
+      "source": "https://www.putevi-srbije.rs/images/pdf/regulativa/Zakon-o-sumama.pdf",
+      "official": false
+    },
+    "montenegro": {
+      "iso": "ME",
+      "permit": "none",
+      "source": "https://nparkovi.me/uploads/2023/04/Zakon-o-zastiti-prirode.pdf",
+      "official": true
+    },
+    "kosovo": {
+      "iso": "XK",
+      "permit": "required",
+      "limit": [2, "kg"],
+      "notes": ["owner"],
+      "source": "https://faolex.fao.org/docs/pdf/kos242581.pdf",
+      "official": true
+    },
+    "north-macedonia": {
+      "iso": "MK",
+      "permit": "unknown",
+      "source": "https://faolex.fao.org/docs/pdf/mac217040.pdf",
+      "official": true
+    },
+    "albania": {
+      "iso": "AL",
+      "permit": "unknown",
+      "source": "https://faolex.fao.org/docs/pdf/alb212764.pdf",
+      "official": true
+    },
+    "bulgaria": {
+      "iso": "BG",
+      "permit": "none",
+      "limit": "none",
+      "source": "https://www.iag.bg/data/docs/Zakon_za_gorite.pdf",
+      "official": true
+    },
+    "romania": {
+      "iso": "RO",
+      "permit": "none",
+      "source": "https://legislatie.just.ro/public/DetaliiDocument/293218",
+      "official": true
+    },
+    "greece": {
+      "iso": "GR",
+      "permit": "varies",
+      "limit": "varies",
+      "notes": ["local", "noRakes"],
+      "source": "https://dasarxeio.com/2016/09/23/34958/",
+      "official": false
+    },
+    "cyprus": {
+      "iso": "CY",
+      "permit": "none",
+      "notes": ["noRakes"],
+      "source": "https://pedoulas.org.cy/index.php/en/articles-en/nature-en/mushrooms-en",
+      "official": false
+    },
+    "turkey": {
+      "iso": "TR",
+      "permit": "required",
+      "source": "https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=5443&mevzuatTur=KurumVeKurulusYonetmeligi&mevzuatTertip=5",
+      "official": true
+    },
+    "syria": {
+      "iso": "SY",
+      "permit": "unknown"
+    },
+    "russia": {
+      "iso": "RU",
+      "permit": "none",
+      "notes": ["protected", "local"],
+      "source": "https://www.consultant.ru/document/cons_doc_LAW_64299/fdc3eb1198e1ac4458b4fc50c923d51cb84abab6/",
+      "official": false
+    },
+    "new-south-wales": {
+      "name": {
+        "en": "New South Wales"
+      },
+      "permit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://www.abc.net.au/news/2026-08-06/mushroom-foragers-warn-about-unreliable-id-apps/106994906",
+      "official": false
+    },
+    "australian-capital-territory": {
+      "name": {
+        "en": "Australian Capital Territory"
+      },
+      "permit": "unknown",
+      "source": "https://fungiatlas.com/mushrooms-in-australia/",
+      "official": false
+    },
+    "northern-territory": {
+      "name": {
+        "en": "Northern Territory"
+      },
+      "permit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12211",
+      "official": true
+    },
+    "queensland": {
+      "name": {
+        "en": "Queensland"
+      },
+      "permit": "required",
+      "notes": ["land", "noHobbyPermit", "owner"],
+      "source": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1992-020",
+      "official": true
+    },
+    "south-australia": {
+      "name": {
+        "en": "South Australia"
+      },
+      "permit": "banned",
+      "notes": ["owner"],
+      "source": "https://www.forestrysa.com.au/before-you-visit/soil-fungi-and-plant-collection/",
+      "official": true
+    },
+    "tasmania": {
+      "name": {
+        "en": "Tasmania"
+      },
+      "permit": "unknown",
+      "source": "https://fungimap.org.au/wp-content/uploads/2018/04/Fmap-NL-57.pdf",
+      "official": false
+    },
+    "victoria": {
+      "name": {
+        "en": "Victoria"
+      },
+      "permit": "required",
+      "notes": ["land", "noHobbyPermit", "owner"],
+      "source": "https://fungiatlas.com/mushrooms-in-australia/",
+      "official": false
+    },
+    "western-australia": {
+      "name": {
+        "en": "Western Australia"
+      },
+      "permit": "required",
+      "notes": ["land", "noHobbyPermit", "owner"],
+      "source": "https://library.dbca.wa.gov.au/FullTextFiles/202459.pdf",
+      "official": true
+    },
+    "new-zealand": {
+      "iso": "NZ",
+      "permit": "some_areas",
+      "notes": ["owner"],
+      "source": "https://www.doc.govt.nz/globalassets/documents/science-and-technical/nztcs38entire.pdf",
+      "official": true
+    },
+    "maine": {
+      "name": {
+        "en": "Maine"
+      },
+      "permit": "unknown",
+      "notes": ["land"],
+      "source": "https://mywild.report/foraging-calendar-maine",
+      "official": false
+    },
+    "new-hampshire": {
+      "name": {
+        "en": "New Hampshire"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.nhstateparks.org/NHStateParks/media/NHStateParks/PDFs/Legislation/2025-49-Adopted-Text-Ncr-730.pdf",
+      "official": true
+    },
+    "vermont": {
+      "name": {
+        "en": "Vermont"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/vermont/12-009-Code-Vt-R-12-020-009-X",
+      "official": false
+    },
+    "massachusetts": {
+      "name": {
+        "en": "Massachusetts"
+      },
+      "permit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/massachusetts/321-CMR-3-01-1",
+      "official": false
+    },
+    "rhode-island": {
+      "name": {
+        "en": "Rhode Island"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://rules.sos.ri.gov/regulations/part/250-100-00-7",
+      "official": true
+    },
+    "connecticut": {
+      "name": {
+        "en": "Connecticut"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://cga.ct.gov/current/pub/chap_447.htm",
+      "official": true
+    },
+    "new-york": {
+      "name": {
+        "en": "New York"
+      },
+      "permit": "varies",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/new-york/6-NYCRR-190.8",
+      "official": false
+    },
+    "new-jersey": {
+      "name": {
+        "en": "New Jersey"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-2-2-10",
+      "official": false
+    },
+    "pennsylvania": {
+      "name": {
+        "en": "Pennsylvania"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-forests/rules-and-regulations",
+      "official": true
+    },
+    "delaware": {
+      "name": {
+        "en": "Delaware"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/delaware/7-Del-Admin-Code-SS-3900-8.0",
+      "official": false
+    },
+    "maryland": {
+      "name": {
+        "en": "Maryland"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/maryland/COMAR-08-07-06-13",
+      "official": false
+    },
+    "virginia": {
+      "name": {
+        "en": "Virginia"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://law.lis.virginia.gov/admincode/title4/agency5/chapter30/section50/",
+      "official": true
+    },
+    "west-virginia": {
+      "name": {
+        "en": "West Virginia"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-58-31-2",
+      "official": false
+    },
+    "north-carolina": {
+      "name": {
+        "en": "North Carolina"
+      },
+      "permit": "varies",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "http://reports.oah.state.nc.us/ncac/title%2015a%20-%20environmental%20quality/chapter%2010%20-%20wildlife%20resources%20and%20water%20safety/subchapter%20d/subchapter%20d%20rules.pdf",
+      "official": true
+    },
+    "south-carolina": {
+      "name": {
+        "en": "South Carolina"
+      },
+      "permit": "banned",
+      "notes": ["land", "owner"],
+      "source": "https://southcarolinaparks.com/faqs",
+      "official": true
+    },
+    "georgia-us": {
+      "name": {
+        "en": "Georgia"
+      },
+      "permit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://rules.sos.ga.gov/gac/391-5-1",
+      "official": true
+    },
+    "florida": {
+      "name": {
+        "en": "Florida"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-5I-4-005",
+      "official": false
+    },
+    "alabama": {
+      "name": {
+        "en": "Alabama"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/alabama/Ala-Admin-Code-r-220-5-.07",
+      "official": false
+    },
+    "mississippi": {
+      "name": {
+        "en": "Mississippi"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/mississippi/40-Miss-Code-R-SS-6-1-2",
+      "official": false
+    },
+    "tennessee": {
+      "name": {
+        "en": "Tennessee"
+      },
+      "permit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-0400-02-02-.18",
+      "official": false
+    },
+    "kentucky": {
+      "name": {
+        "en": "Kentucky"
+      },
+      "permit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/FOR171.pdf",
+      "official": false
+    },
+    "ohio": {
+      "name": {
+        "en": "Ohio"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-1501-46-3-10",
+      "official": false
+    },
+    "indiana": {
+      "name": {
+        "en": "Indiana"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.in.gov/dnr/state-parks/files/sp-MushroomsBrochure.pdf",
+      "official": true
+    },
+    "louisiana": {
+      "name": {
+        "en": "Louisiana"
+      },
+      "permit": "varies",
+      "limit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/louisiana/La-Admin-Code-tit-76-SS-XIX-111",
+      "official": false
+    },
+    "michigan": {
+      "name": {
+        "en": "Michigan"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-299-922",
+      "official": true
+    },
+    "wisconsin": {
+      "name": {
+        "en": "Wisconsin"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://dnr.wisconsin.gov/topic/parks/rules/gathering",
+      "official": true
+    },
+    "minnesota": {
+      "name": {
+        "en": "Minnesota"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["smallAmounts", "land", "owner"],
+      "source": "https://www.lcc.mn.gov/foraging/meetings/20250820/Foraging-on-state-forest-land-English.pdf",
+      "official": true
+    },
+    "illinois": {
+      "name": {
+        "en": "Illinois"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-17-SS-110.70",
+      "official": true
+    },
+    "iowa": {
+      "name": {
+        "en": "Iowa"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.legis.iowa.gov/docs/iac/rule/05-14-2025.571.54.1.pdf",
+      "official": true
+    },
+    "missouri": {
+      "name": {
+        "en": "Missouri"
+      },
+      "permit": "stateLand",
+      "limit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/missouri/10-CSR-90-2-040",
+      "official": true
+    },
+    "arkansas": {
+      "name": {
+        "en": "Arkansas"
+      },
+      "permit": "unknown",
+      "notes": ["land"],
+      "source": "https://www.allaboutarkansas.com/arkansas-foraging-laws-regulations/",
+      "official": false
+    },
+    "oklahoma": {
+      "name": {
+        "en": "Oklahoma"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["smallAmounts", "land", "owner"],
+      "source": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/SB/SB447%20ENR.PDF",
+      "official": true
+    },
+    "kansas": {
+      "name": {
+        "en": "Kansas"
+      },
+      "permit": "stateLand",
+      "limit": "none",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/kansas/K-A-R-115-8-20",
+      "official": true
+    },
+    "nebraska": {
+      "name": {
+        "en": "Nebraska"
+      },
+      "permit": "unknown",
+      "notes": ["land"],
+      "source": "https://law.cornell.edu/regulations/nebraska/163-Neb-Admin-Code-ch-5-SS-001",
+      "official": true
+    },
+    "south-dakota": {
+      "name": {
+        "en": "South Dakota"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/south-dakota/ARSD-41-03-01-05",
+      "official": true
+    },
+    "north-dakota": {
+      "name": {
+        "en": "North Dakota"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.parkrec.nd.gov/business/sites/www/files/documents/Resources/Admin%20Code%20_2.20.18.pdf",
+      "official": true
+    },
+    "texas": {
+      "name": {
+        "en": "Texas"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/texas/31-Tex-Admin-Code-SS-59-134",
+      "official": true
+    },
+    "new-mexico": {
+      "name": {
+        "en": "New Mexico"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://currenthomesteading.com/foraging-laws-by-state/",
+      "official": false
+    },
+    "arizona": {
+      "name": {
+        "en": "Arizona"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R12-8-103",
+      "official": true
+    },
+    "colorado": {
+      "name": {
+        "en": "Colorado"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://currenthomesteading.com/foraging-laws-by-state/",
+      "official": false
+    },
+    "utah": {
+      "name": {
+        "en": "Utah"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R651-620-2",
+      "official": true
+    },
+    "nevada": {
+      "name": {
+        "en": "Nevada"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://currenthomesteading.com/foraging-laws-by-state/",
+      "official": false
+    },
+    "wyoming": {
+      "name": {
+        "en": "Wyoming"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://www.law.cornell.edu/regulations/wyoming/024-1-Wyo-Code-R-SS-1-15",
+      "official": true
+    },
+    "montana": {
+      "name": {
+        "en": "Montana"
+      },
+      "permit": "unclear",
+      "notes": ["land"],
+      "source": "https://fwp.mt.gov/conservation/wildlife-management-areas/public-use-rules",
+      "official": true
+    },
+    "idaho": {
+      "name": {
+        "en": "Idaho"
+      },
+      "permit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://content.govdelivery.com/attachments/IDLANDS/2023/05/11/file_attachments/2495181/5-10-23,%20St.%20Maries%20Gazette%20Record,%20Most%20do%20not%20need%20permit%20to%20harvest%20mushrooms.pdf",
+      "official": false
+    },
+    "washington": {
+      "name": {
+        "en": "Washington"
+      },
+      "permit": "stateLand",
+      "limit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/washington/WAC-352-28-030",
+      "official": true
+    },
+    "oregon": {
+      "name": {
+        "en": "Oregon"
+      },
+      "permit": "stateLand",
+      "limit": [1, "gal"],
+      "notes": ["land", "owner"],
+      "source": "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-736-010-0055",
+      "official": true
+    },
+    "california": {
+      "name": {
+        "en": "California"
+      },
+      "permit": "varies",
+      "limit": "varies",
+      "notes": ["land", "owner"],
+      "source": "https://www.parks.ca.gov/?page_id=31803",
+      "official": true
+    }
+  }
+}
