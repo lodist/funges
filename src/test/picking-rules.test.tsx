@@ -86,6 +86,10 @@ describe('the line in the area panel', () => {
     const line = await screen.findByRole('button', { name: /^Veneto:/ });
     expect(line).toHaveTextContent('Veneto: Permit needed, up to 3 kg a day');
     expect(screen.queryByText('Only in daylight.')).not.toBeInTheDocument();
+    // It scrolls with the species, so that it takes no fixed room from them.
+    expect(line.closest('.overflow-y-auto')).toContainElement(
+      screen.getByText('Boletus')
+    );
 
     await user.click(line);
     expect(
