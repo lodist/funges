@@ -74,6 +74,20 @@ def test_score_days_skips_invalid_habitat():
     assert out[0][0] == {}   # raster 999 not in mushroom's valid set
 
 
+def test_every_region_is_thinned_evenly():
+    # Dropping the densest pieces at low zooms emptied Russia east of 45 E, and regions
+    # thinned in different ways would not match at their borders.
+    backend = os.path.join(os.path.dirname(__file__), "..", "backend")
+    layers = [os.path.join(folder, name) for folder, _, names in os.walk(backend)
+              for name in names if name.endswith("_MapLayer.py")]
+    assert len(layers) == 6
+    for path in layers:
+        with open(path, encoding="utf-8") as f:
+            options = [line.strip() for line in f if line.strip().startswith('"--')]
+        assert '"--drop-fraction-as-needed",' in options, path
+        assert '"--drop-densest-as-needed",' not in options, path
+
+
 if __name__ == "__main__":
     test_interp_props_keeps_peak_and_omits_zeros()
     test_interp_props_omits_d6_when_flat()
@@ -82,4 +96,5 @@ if __name__ == "__main__":
     test_interp_props_keeps_species_order()
     test_score_days_interpolates_per_day()
     test_score_days_skips_invalid_habitat()
+    test_every_region_is_thinned_evenly()
     print("OK")
