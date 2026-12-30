@@ -30,6 +30,8 @@ export interface Spot {
   note: string;
   /** The id of its photo in src/lib/spot-photos.ts. */
   photo?: string;
+  /** The id of the photo it should have: it came in a file without it. */
+  missingPhoto?: string;
   created: number;
   /** When it last changed, ms. */
   updated: number;
@@ -63,6 +65,9 @@ const within = (value: unknown, limit: number): value is number =>
   typeof value === 'number' &&
   Number.isFinite(value) &&
   Math.abs(value) <= limit;
+/** Up to the year 9999, the last one a YYYY-MM-DD can name. */
+const isMoment = (value: unknown): value is number =>
+  within(value, Date.UTC(9999, 0)) && value >= 0;
 /** About 10 cm: finer than any phone's position. */
 const rounded = (value: number) => Math.round(value * 1e6) / 1e6;
 
@@ -84,9 +89,10 @@ export function toSpot(value: unknown): Spot | null {
   const spot = (value ?? {}) as Record<string, unknown>;
   const id = text(spot.id, NAME_LENGTH);
   if (!id || !within(spot.lat, 90) || !within(spot.lon, 180)) return null;
-  const updated = within(spot.updated, Infinity) ? spot.updated : 0;
-  const created = within(spot.created, Infinity) ? spot.created : updated;
+  const updated = isMoment(spot.updated) ? spot.updated : 0;
+  const created = isMoment(spot.created) ? spot.created : updated;
   const photo = text(spot.photo, NAME_LENGTH);
+  const missingPhoto = text(spot.missingPhoto, NAME_LENGTH);
   return {
     id,
     lat: rounded(spot.lat),
@@ -95,6 +101,7 @@ export function toSpot(value: unknown): Spot | null {
     found: isDay(spot.found) ? spot.found : localDay(created),
     note: text(spot.note, NOTE_LENGTH),
     ...(photo ? { photo } : {}),
+    ...(missingPhoto ? { missingPhoto } : {}),
     created,
     updated,
   };
@@ -196,19 +203,23 @@ interface SpotsFile {
 }
 
 /** The spots as GeoJSON, which other map apps open too. `title` names a spot
- *  for them; what this app reads back is under `funges` and `photos`. */
+ *  for them; what this app reads back is under `funges` and `photos`. `missing`
+ *  counts the photos that could not be read and are not in it. */
 export async function spotsToFile(
   all: Spot[],
   title: (spot: Spot) => string,
   withPhotos: boolean
-): Promise<string> {
+): Promise<{ content: string; missing: number }> {
   const photos: Record<string, string> = {};
+  let missing = 0;
   // One at a time: together they can be a hundred megabytes.
   for (const { photo } of withPhotos ? all : []) {
-    const blob = photo && (await readPhoto(photo).catch(() => null));
-    if (photo && blob) photos[photo] = await photoToText(blob);
+    if (!photo) continue;
+    const blob = await readPhoto(photo).catch(() => null);
+    if (blob) photos[photo] = await photoToText(blob);
+    else missing++;
   }
-  return JSON.stringify(
+  const content = JSON.stringify(
     {
       type: 'FeatureCollection',
       features: all.map(spot => ({
@@ -221,6 +232,7 @@ export async function spotsToFile(
     null,
     2
   );
+  return { content, missing };
 }
 
 /** What an exported file holds. Throws when it is not one. */
@@ -258,18 +270,28 @@ export async function importSpots({
       const own = here.get(spot.id);
       const sent = wanted ? photoFromText(photos[wanted]) : null;
       const newer = !own || own.updated < spot.updated;
-      // The same spot, loaded before from a file without its photo.
-      const completes = own?.updated === spot.updated && !own.photo && sent;
+      // The same spot, but its photo is not here: it came in a file without
+      // it, or the browser lost it.
+      const lacking = wanted && !(await readPhoto(wanted).catch(() => null));
+      const completes =
+        own?.updated === spot.updated &&
+        sent &&
+        lacking &&
+        [own.photo, own.missingPhoto].includes(wanted);
       if (!newer && !completes) continue;
       let photo = wanted;
-      if (wanted && !(await readPhoto(wanted).catch(() => null))) {
+      let missingPhoto = spot.missingPhoto;
+      if (lacking) {
         if (sent) {
           await keepPhoto(wanted, sent);
           added.push(wanted);
-        } else photo = own?.photo;
+        } else {
+          photo = own?.photo;
+          missingPhoto = wanted;
+        }
       }
       if (own?.photo && own.photo !== photo) replaced.push(own.photo);
-      renewed.push(photo ? { ...spot, photo } : spot);
+      renewed.push({ ...spot, photo, missingPhoto });
     }
     if (renewed.length) {
       // Read again: the photos took their time.

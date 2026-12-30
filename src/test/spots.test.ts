@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { photoFromText } from '@/lib/spot-photos';
+import { BlankImageError } from '@/lib/bioclip/imagePrep';
+import { photoFromText, shrinkPhoto } from '@/lib/spot-photos';
 import {
   importSpots,
+  localDay,
   removeSpot,
   reset,
   saveSpot,
@@ -29,6 +31,8 @@ vi.mock('@/lib/spot-photos', async original => ({
     ids.forEach(id => kept.photos.delete(id));
   },
 }));
+const toFile = async (...args: Parameters<typeof spotsToFile>) =>
+  (await spotsToFile(...args)).content;
 const photo = (content = 'x') =>
   photoFromText(`data:image/jpeg;base64,${btoa(content)}`)!;
 
@@ -92,6 +96,15 @@ describe('my spots', () => {
     );
     reset();
     expect(spots()).toMatchObject([{ id: 'a', note: '', species: null }]);
+  });
+
+  it('gives a spot with an impossible date a real day', () => {
+    const place = { id: 'a', lat: 46, lon: 8 };
+    for (const time of [1e300, 8.64e15, -1e14, Infinity])
+      expect(
+        toSpot({ ...place, created: time, updated: time })?.found,
+        String(time)
+      ).toBe(localDay(0));
   });
 
   it('keeps the first species of a spot from the first staging version', async () => {
@@ -159,8 +172,8 @@ describe('the photo of a spot', () => {
 
   it('comes along in the file, or stays out of it', async () => {
     const spot = await saveSpot({ ...fields, photo: photo() });
-    const full = await spotsToFile(spots(), () => '', true);
-    const light = await spotsToFile(spots(), () => '', false);
+    const full = await toFile(spots(), () => '', true);
+    const light = await toFile(spots(), () => '', false);
     expect(light).not.toContain('base64');
 
     // Another device: first without the photo, then the photo after all.
@@ -175,14 +188,52 @@ describe('the photo of a spot', () => {
     expect(await importSpots(spotsFromFile(full))).toBe(0);
   });
 
-  it('stays when a newer copy of the spot comes without photos', async () => {
-    vi.useFakeTimers({ now: 1000 });
+  it('stays until the newer copy of the spot brings its own', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: 1000 });
     const spot = await saveSpot({ ...fields, photo: photo() });
     const newer = { ...spot, note: 'Newer', updated: 2000, photo: 'elsewhere' };
-    const file = await spotsToFile([newer], () => '', false);
-    expect(await importSpots(spotsFromFile(file))).toBe(1);
+    const light = await toFile([newer], () => '', false);
+    expect(await importSpots(spotsFromFile(light))).toBe(1);
     expect(spots()).toMatchObject([{ note: 'Newer', photo: spot.photo }]);
     expect(kept.photos.has(spot.photo!)).toBe(true);
+    const mixed = await toFile(spots(), () => '', true);
+
+    kept.photos.set('elsewhere', photo('yy'));
+    const full = await toFile([newer], () => '', true);
+    kept.photos.delete('elsewhere');
+    expect(await importSpots(spotsFromFile(full))).toBe(1);
+    expect(spots()[0].photo).toBe('elsewhere');
+    expect(kept.photos.get('elsewhere')?.size).toBe(2);
+    expect(kept.photos.has(spot.photo!)).toBe(false);
+    // The copy that still had the old photo does not bring it back.
+    expect(await importSpots(spotsFromFile(mixed))).toBe(0);
+    expect(spots()[0].photo).toBe('elsewhere');
+  });
+
+  it('is counted when the file goes without it, and comes back from a file', async () => {
+    const spot = await saveSpot({ ...fields, photo: photo() });
+    const full = await toFile(spots(), () => '', true);
+    kept.photos.clear();
+    const { content, missing } = await spotsToFile(spots(), () => '', true);
+    expect(missing).toBe(1);
+    expect(content).toContain('Beech wood');
+    expect((await spotsToFile(spots(), () => '', false)).missing).toBe(0);
+    expect(await importSpots(spotsFromFile(full))).toBe(1);
+    expect(kept.photos.has(spot.photo!)).toBe(true);
+  });
+
+  it('is refused when the browser draws it blank', async () => {
+    vi.stubGlobal('createImageBitmap', async () => ({
+      width: 4,
+      height: 4,
+      close: () => {},
+    }));
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      drawImage: () => {},
+      getImageData: () => ({ data: new Uint8ClampedArray(4 * 4 * 4) }),
+    } as unknown as CanvasRenderingContext2D & ImageBitmapRenderingContext);
+    await expect(shrinkPhoto(photo())).rejects.toThrow(BlankImageError);
+    vi.unstubAllGlobals();
   });
 
   it('takes nothing but a picture from a file', () => {
@@ -197,7 +248,7 @@ describe('the spots file', () => {
   it('brings everything back on another device', async () => {
     await saveSpot(fields);
     const before = spots();
-    const file = await spotsToFile(before, spot => spot.note, true);
+    const file = await toFile(before, spot => spot.note, true);
     expect(JSON.parse(file).features[0]).toMatchObject({
       geometry: { type: 'Point', coordinates: [8.9, 46.312346] },
       properties: { name: 'Beech wood' },
@@ -212,7 +263,7 @@ describe('the spots file', () => {
   it('keeps the newer copy of a spot and removes nothing', async () => {
     vi.useFakeTimers({ now: 1000 });
     const spot = await saveSpot(fields);
-    const file = await spotsToFile(spots(), () => '', true);
+    const file = await toFile(spots(), () => '', true);
     vi.setSystemTime(2000);
     await saveSpot({ ...fields, note: 'Newer here' }, spot.id);
     await saveSpot({ ...fields, note: 'Only here' });

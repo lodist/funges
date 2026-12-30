@@ -115,6 +115,29 @@ test('hidden pins stay hidden until they are asked for', async ({ page }) => {
   await expect(pins).toHaveCount(2, { timeout: 45_000 });
 });
 
+test('a spot shown on the map stays there after Locate me', async ({
+  page,
+  context,
+}) => {
+  test.slow(); // two maps to load
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 41.9, longitude: 12.5 }); // Rome
+  await keepTwoSpots(page, 0.02);
+  await openMap(page);
+  const at = () => page.evaluate(() => localStorage.getItem('mapCenter'));
+  await page.getByRole('button', { name: 'Get My Location' }).click();
+  await expect.poll(at, { timeout: 15_000 }).toMatch(/^\[12\.[45]/);
+
+  await page.getByRole('button', { name: 'My spots', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'My spots', exact: true }).click();
+  await page.getByRole('button', { name: 'Show on map' }).first().click();
+  const pin = page.locator('.my-spot-marker').first();
+  await expect(pin).toBeInViewport({ timeout: 45_000 });
+  await page.waitForTimeout(3000); // the flight to Rome would have begun
+  expect(await at()).toMatch(/^\[(9|8\.99)/);
+  await expect(pin).toBeInViewport();
+});
+
 test('the menu picks which kinds of spots show', async ({ page }) => {
   await keepTwoSpots(page, 0.02); // both with a name of their own
   await openMap(page);
