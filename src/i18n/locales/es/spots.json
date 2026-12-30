@@ -1,0 +1,66 @@
+{
+  "title": "Mis sitios",
+  "description": "Los lugares donde encontraste algo, cada uno con la previsión de hoy. Guardados solo en tu dispositivo.",
+  "lead": "Solo tú ves estos lugares. Se quedan en este dispositivo y nunca se nos envían.",
+  "saveHere": "Guardar dónde estoy",
+  "openMap": "Abrir el mapa",
+  "hint": {
+    "touch": "Para otro lugar, mantén pulsado el mapa.",
+    "mouse": "Para otro lugar, haz clic derecho en el mapa."
+  },
+  "empty": {
+    "title": "Aún no tienes sitios",
+    "text": "Guarda el lugar donde estás ahora. Para cualquier otro, abre el mapa y mantén pulsado ese punto, o haz clic derecho con el ratón."
+  },
+  "form": {
+    "new": "Guardar un sitio",
+    "edit": "Editar el sitio",
+    "locating": "Buscando tu posición…",
+    "accuracy": "Precisión de unos {{metres}} m",
+    "noPosition": "No hemos podido encontrar tu posición. Permite a Funges acceder a la ubicación o marca el lugar en el mapa.",
+    "species": "¿Qué crece aquí?",
+    "unknownHint": "¿Aún no lo sabes? Guarda el sitio ahora y añade la especie más tarde.",
+    "addSpecies": "Añadir una especie",
+    "removeSpecies": "Quitar {{species}}",
+    "name": "Nombre del lugar",
+    "namePlaceholder": "Hayedo detrás de la ermita",
+    "note": "Nota",
+    "notePlaceholder": "Bajo el roble grande, a la izquierda del camino",
+    "save": "Guardar",
+    "notSaved": "Tu navegador no ha podido guardar el cambio. Libera espacio en el dispositivo o sal de la navegación privada e inténtalo de nuevo.",
+    "delete": "Eliminar el sitio",
+    "deleteText": "¿Eliminar este sitio para siempre? No se puede recuperar."
+  },
+  "picker": {
+    "search": "Especie o nombre propio",
+    "here": "En esta región",
+    "elsewhere": "Otras especies",
+    "own": "Añadir «{{name}}»",
+    "ownNote": "Tus propios nombres son solo una nota y no tienen previsión."
+  },
+  "dates": {
+    "add": "Añadir una fecha",
+    "day": "Día en que la encontraste",
+    "confirm": "Añadir",
+    "remove": "Quitar {{date}}"
+  },
+  "card": {
+    "savedOn": "Guardado el {{date}}",
+    "unknown": "Especie aún desconocida",
+    "lastFound": "Encontrada por última vez el {{date}}",
+    "today": "hoy",
+    "showOnMap": "Ver en el mapa"
+  },
+  "scoreNote": "La puntuación es la previsión de hoy para la zona más cercana del mapa, a 5 km como mucho. No comprueba el sitio en sí.",
+  "backup": {
+    "title": "Guarda una copia",
+    "text": "Tus sitios solo existen en este dispositivo. Si borras los datos del navegador o pierdes el dispositivo, desaparecen. Guárdalos en un archivo de vez en cuando.",
+    "safari": "Safari puede borrar tus sitios si no abres Funges durante una semana. Para evitarlo, añade Funges a tu pantalla de inicio. Allí empieza vacío, así que lleva tus sitios en un archivo.",
+    "save": "Guardar en un archivo",
+    "load": "Cargar desde un archivo",
+    "loaded_one": "{{count}} sitio cargado.",
+    "loaded_other": "{{count}} sitios cargados.",
+    "nothingNew": "Todos los sitios de este archivo ya están aquí.",
+    "badFile": "En este archivo no hay sitios de Funges."
+  }
+}

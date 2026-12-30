@@ -26,6 +26,7 @@
     "recipes": "Affiche les recettes proches et des trajets vers les etapes ingredients",
     "location": "Centre la carte sur la position de l'utilisateur",
     "theme": "Choisissez un thème de carte : Clair, Sombre, Blanc, Dark Matter ou Topographique",
+    "spots": "Appuyez longuement sur la carte, ou faites un clic droit, pour enregistrer vos propres coins. Vous seul les voyez",
     "numbers": "Affiche la note numérique"
   },
   "mapInteraction": {

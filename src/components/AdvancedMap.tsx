@@ -62,6 +62,7 @@ import FeatureInfoModal from './FeatureInfoModal';
 import MapFallback from './MapFallback';
 import LoadingSquirrel from '@/assets/images/loading_squirrel.gif';
 import MapDock from '@/components/MapDock';
+import MapSpots from '@/components/MapSpots';
 import {
   bloomFillColor,
   bloomFillOpacity,
@@ -1749,6 +1750,8 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
               <Navigation className='h-4 w-4' />
             )}
           </Button>
+
+          <MapSpots />
 
           {/* Map theme selector (Light/Dark/White/Dark Matter/Topographic) */}
           <MapThemeSelector isOnline={isOnline} onBand />

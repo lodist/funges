@@ -26,6 +26,7 @@
     "recipes": "Exibe receitas proximas e rotas para as paradas de ingredientes",
     "location": "Centraliza o mapa na localização do usuário",
     "theme": "Escolha um tema de mapa: Claro, Escuro, Branco, Dark Matter ou Topográfico",
+    "spots": "Mantenha o dedo no mapa, ou clique com o botão direito, para guardar os seus lugares. Só você os vê",
     "numbers": "Exibe classificação numérica"
   },
   "mapInteraction": {

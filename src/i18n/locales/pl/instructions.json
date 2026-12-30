@@ -26,6 +26,7 @@
     "recipes": "Pokazuje pobliskie przepisy i trasy do miejsc ze składnikami",
     "location": "Wyśrodkowuje mapę na twojej lokalizacji",
     "theme": "Wybierz motyw mapy: Jasny, Ciemny, Biały, Dark Matter lub Topograficzny",
+    "spots": "Przytrzymaj palec na mapie lub kliknij ją prawym przyciskiem myszy, aby zapisać własne miejsca. Widzisz je tylko ty",
     "numbers": "Pokazuje ocenę liczbową"
   },
   "mapInteraction": {

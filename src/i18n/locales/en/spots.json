@@ -1,0 +1,66 @@
+{
+  "title": "My spots",
+  "description": "The places where you found something, with today's forecast for each one. Kept only on your device.",
+  "lead": "Only you can see these places. They stay on this device and are never sent to us.",
+  "saveHere": "Save where I am",
+  "openMap": "Open the map",
+  "hint": {
+    "touch": "For another place, press and hold the map.",
+    "mouse": "For another place, right-click the map."
+  },
+  "empty": {
+    "title": "No spots yet",
+    "text": "Save the place where you are standing. For any other place, open the map and press and hold it there, or right-click it with a mouse."
+  },
+  "form": {
+    "new": "Save a spot",
+    "edit": "Edit spot",
+    "locating": "Finding your position…",
+    "accuracy": "Accurate to about {{metres}} m",
+    "noPosition": "We couldn't find your position. Allow location access for Funges, or mark the place on the map instead.",
+    "species": "What grows here?",
+    "unknownHint": "Not sure yet? Save the spot now and add the species later.",
+    "addSpecies": "Add a species",
+    "removeSpecies": "Remove {{species}}",
+    "name": "Name of the place",
+    "namePlaceholder": "Beech wood behind the chapel",
+    "note": "Note",
+    "notePlaceholder": "Under the big oak, left of the path",
+    "save": "Save spot",
+    "notSaved": "Your browser couldn't keep this change. Free some space on the device or leave private browsing, then try again.",
+    "delete": "Delete spot",
+    "deleteText": "Delete this spot for good? You can't bring it back."
+  },
+  "picker": {
+    "search": "Species or your own name",
+    "here": "In this region",
+    "elsewhere": "Other species",
+    "own": "Add “{{name}}”",
+    "ownNote": "Your own names are only a note and get no forecast."
+  },
+  "dates": {
+    "add": "Add a date",
+    "day": "Day you found it",
+    "confirm": "Add",
+    "remove": "Remove {{date}}"
+  },
+  "card": {
+    "savedOn": "Saved on {{date}}",
+    "unknown": "Species not known yet",
+    "lastFound": "Last found on {{date}}",
+    "today": "today",
+    "showOnMap": "Show on map"
+  },
+  "scoreNote": "The score is today's forecast for the nearest area on the map, up to 5 km away. It doesn't check the spot itself.",
+  "backup": {
+    "title": "Keep a copy",
+    "text": "Your spots exist only on this device. If you clear the browser's data or lose the device, they are gone. Save them to a file now and then.",
+    "safari": "Safari can delete your spots if you don't open Funges for a week. Add Funges to your Home Screen to avoid this. It starts empty there, so take your spots along in a file.",
+    "save": "Save to a file",
+    "load": "Load from a file",
+    "loaded_one": "{{count}} spot loaded.",
+    "loaded_other": "{{count}} spots loaded.",
+    "nothingNew": "All the spots in this file are already here.",
+    "badFile": "There are no Funges spots in this file."
+  }
+}

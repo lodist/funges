@@ -14,6 +14,12 @@
     "title": "Datos de ubicación",
     "content": "Para centrar el mapa en tu posición y mostrar lugares de recolección cercanos, la aplicación solicita acceso a la ubicación de tu dispositivo. Esta ubicación se utiliza únicamente en tu dispositivo para mostrar el mapa y nunca se transmite ni se almacena en nuestros servidores. Puedes denegar o revocar este permiso en cualquier momento desde la configuración de tu navegador o dispositivo sin perder acceso al resto de la aplicación."
   },
+  "spots": {
+    "title": "Tus sitios guardados",
+    "content": "Los sitios que guardas en Mis sitios se quedan solo en el almacenamiento de la app en tu dispositivo. Sus lugares, especies, fechas y notas nunca se nos envían y no podemos verlos. Puedes eliminar cada sitio en la app, y si borras los datos de la app se eliminan todos.",
+    "score": "Para mostrar un sitio en el mapa, o su previsión de hoy, la app descarga el mapa de la zona que lo rodea, como hace con cualquier lugar que miras. La petición no dice que hayas guardado un sitio allí.",
+    "sharing": "La posición de un sitio solo sale de tu dispositivo cuando la envías tú: al tocar Navegar, que abre el lugar en Google Maps, o al pasar a alguien un archivo con tus sitios."
+  },
   "photos": {
     "title": "Fotos e identificación de especies",
     "content": "La identificación de especies a partir de una foto se ejecuta íntegramente en tu dispositivo. Las fotos que capturas o seleccionas se analizan localmente en tu navegador y nunca se suben, nunca se transmiten a ningún servidor y nunca las conserva este servicio. Nada de una foto sale de tu dispositivo, incluida la información de ubicación que tu cámara haya guardado en ella.",
@@ -49,7 +55,7 @@
     "intro": "Para cualquier pregunta o inquietud sobre esta Política de Privacidad, por favor contacta a:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Última actualización: 07.11.2026",
+  "lastUpdated": "Última actualización: 30.12.2026",
   "accounts": {
     "title": "Cuentas de Huerta",
     "content": "Inicias sesión en Huerta con tu cuenta de Google. Google nos facilita tu dirección de correo y un número que identifica tu cuenta de Google; guardamos ambos, junto con tu idioma y tu zona horaria, para que puedas iniciar sesión en cualquier dispositivo y recibir los avisos a la hora adecuada. Guardamos tus huertos: sus nombres, sus planes y su ubicación redondeada a aproximadamente 1 km, nunca tu dirección.",

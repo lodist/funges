@@ -95,3 +95,31 @@ test('photo ID opens offline, still cross-origin isolated', async ({
   ).toBeVisible();
   expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
 });
+
+test('my spots can be saved and seen without a connection', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 46.2, longitude: 9, accuracy: 8 });
+  await page.addInitScript(() =>
+    localStorage.setItem('onboardingDismissed', 'true')
+  );
+  await page.goto('/spots');
+  await waitForServiceWorker(page);
+  await context.setOffline(true);
+  await page.reload();
+
+  await page.getByRole('button', { name: 'Save where I am' }).click();
+  await page.getByLabel('Name of the place').fill('Beech wood');
+  await page.getByRole('button', { name: 'Save spot' }).click();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Beech wood' })).toBeVisible();
+  // Google Maps needs a connection.
+  await expect(page.getByRole('link', { name: 'Navigate' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Show on map' }).click();
+  await expect(page.getByRole('button', { name: 'Beech wood' })).toBeVisible({
+    timeout: 20_000,
+  });
+});

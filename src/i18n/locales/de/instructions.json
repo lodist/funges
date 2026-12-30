@@ -26,6 +26,7 @@
     "recipes": "Zeigt Rezepte in der Nähe und Routen zu Zutatenstopps",
     "location": "Zentriert die Karte auf den Standort des Nutzers",
     "theme": "Wähle ein Kartenthema: Hell, Dunkel, Weiss, Dark Matter oder Topografisch",
+    "spots": "Halte den Finger auf die Karte oder klicke mit der rechten Maustaste, um eigene Fundstellen zu speichern. Nur du siehst sie",
     "numbers": "Zeigt numerische Bewertung an"
   },
   "mapInteraction": {

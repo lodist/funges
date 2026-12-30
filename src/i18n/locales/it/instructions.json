@@ -26,6 +26,7 @@
     "recipes": "Mostra ricette vicine e percorsi verso le tappe degli ingredienti",
     "location": "Centra la Mappa sulla Posizione dell'Utente",
     "theme": "Scegli un tema mappa: Chiaro, Scuro, Bianco, Dark Matter o Topografico",
+    "spots": "Tieni premuto sulla mappa, o fai clic destro, per salvare i tuoi posti. Li vedi solo tu",
     "numbers": "Mostra Valutazione Numerica"
   },
   "mapInteraction": {

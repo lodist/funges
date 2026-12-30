@@ -7,6 +7,7 @@ import {
   Download,
   Heart,
   List,
+  MapPin,
   MousePointerClick,
   Navigation,
   Palette,
@@ -76,6 +77,10 @@ export default function OnboardingModal() {
           <li className='flex items-center gap-2'>
             <MousePointerClick className='h-4 w-4' />
             {t('onboarding.features.zones')}
+          </li>
+          <li className='flex items-center gap-2'>
+            <MapPin className='h-4 w-4' />
+            {t('onboarding.features.spots')}
           </li>
           {isOnline && (
             <li className='flex items-center gap-2'>

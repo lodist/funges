@@ -160,6 +160,7 @@
       "numbers": "Afficher ou masquer l’index numérique",
       "theme": "Choisissez un thème de carte : Clair, Sombre, Blanc, Dark Matter ou Topographique",
       "zones": "Touchez une zone pour voir la liste des espèces",
+      "spots": "Appuyez longuement sur la carte pour enregistrer votre propre coin",
       "recipes": "Ouvrez les recettes proches et tracez un itineraire vers chaque etape ingredient",
       "offline": "Enregistrez une carte avant votre sortie pour l’utiliser hors ligne"
     },
