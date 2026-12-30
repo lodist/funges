@@ -16,7 +16,8 @@
   },
   "spots": {
     "title": "Vos coins enregistrés",
-    "content": "Les coins que vous enregistrez dans Mes coins restent uniquement dans le stockage de l’application, sur votre appareil. Leurs emplacements, espèces, dates et notes ne nous sont jamais envoyés et nous ne pouvons pas les voir. Vous pouvez supprimer chaque coin dans l’application, et effacer les données de l’application les supprime tous.",
+    "content": "Les coins que vous enregistrez dans Mes coins restent uniquement dans le stockage de l’application, sur votre appareil. Leurs emplacements, espèces, dates, notes et photos ne nous sont jamais envoyés et nous ne pouvons pas les voir. Vous pouvez supprimer chaque coin dans l’application, et effacer les données de l’application les supprime tous.",
+    "photo": "Une photo que vous ajoutez à un coin est réduite et enregistrée sans la position ni les autres informations que l’appareil photo y cache. Elle ne quitte votre appareil que si vous transmettez un fichier qui contient les photos.",
     "score": "Pour afficher un coin sur la carte, ou sa prévision du jour, l’application télécharge la carte des environs, comme pour tout endroit que vous regardez. La requête n’indique pas que vous y avez enregistré un coin.",
     "sharing": "La position d’un coin ne quitte votre appareil que si vous l’envoyez vous-même : lorsque vous touchez Naviguer, qui ouvre l’endroit dans Google Maps, ou lorsque vous transmettez un fichier contenant vos coins."
   },

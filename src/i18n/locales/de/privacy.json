@@ -16,7 +16,8 @@
   },
   "spots": {
     "title": "Deine gespeicherten Fundstellen",
-    "content": "Die Fundstellen, die du unter Meine Fundstellen speicherst, liegen nur im Speicher der App auf deinem Gerät. Orte, Arten, Daten und Notizen werden nie an uns gesendet und wir können sie nicht sehen. Du kannst jede Fundstelle in der App löschen. Wenn du die Daten der App löschst, sind alle weg.",
+    "content": "Die Fundstellen, die du unter Meine Fundstellen speicherst, liegen nur im Speicher der App auf deinem Gerät. Orte, Arten, Daten, Notizen und Fotos werden nie an uns gesendet und wir können sie nicht sehen. Du kannst jede Fundstelle in der App löschen. Wenn du die Daten der App löschst, sind alle weg.",
+    "photo": "Ein Foto, das du einer Fundstelle hinzufügst, wird verkleinert und ohne den Standort und die anderen Angaben gespeichert, die die Kamera darin versteckt. Es verlässt dein Gerät nur, wenn du eine Datei weitergibst, die die Fotos enthält.",
     "score": "Um eine Fundstelle auf der Karte oder ihre Prognose für heute zu zeigen, lädt die App die Karte der Umgebung herunter, wie bei jedem Ort, den du dir ansiehst. Aus der Anfrage geht nicht hervor, dass du dort eine Fundstelle gespeichert hast.",
     "sharing": "Der Ort einer Fundstelle verlässt dein Gerät nur, wenn du ihn selbst verschickst: wenn du auf Navigieren tippst, was den Ort in Google Maps öffnet, oder wenn du eine Datei mit deinen Fundstellen weitergibst."
   },

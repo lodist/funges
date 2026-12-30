@@ -130,3 +130,87 @@ test('the list saves to a file and loads from it', async ({
   await expect(page.getByText('1 spot loaded.')).toBeVisible();
   await expect(found).toBeVisible();
 });
+
+test('a photo stays with its spot, without the position in it', async ({
+  page,
+}) => {
+  /** What the browser has kept, as the browser sees it. */
+  const stored = () =>
+    page.evaluate(
+      () =>
+        new Promise<{ text: string; width: number; height: number }[]>(
+          (resolve, reject) => {
+            const request = indexedDB.open('funges-spots');
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+              const db = request.result;
+              const all = db.transaction('photos').objectStore('photos');
+              const photos = all.getAll();
+              photos.onsuccess = () => {
+                db.close();
+                resolve(
+                  Promise.all(
+                    photos.result.map(async ({ bytes, type }) => {
+                      const image = await createImageBitmap(
+                        new Blob([bytes], { type })
+                      );
+                      return {
+                        text: new TextDecoder('latin1').decode(bytes),
+                        width: image.width,
+                        height: image.height,
+                      };
+                    })
+                  )
+                );
+              };
+            };
+          }
+        )
+    );
+  const original = await readFile('e2e/fixtures/photo-with-position.jpg');
+  expect(original.toString('latin1')).toContain('SecretCam');
+
+  await page.context().grantPermissions(['geolocation']);
+  await page.context().setGeolocation({ latitude: 46.2, longitude: 9 });
+  await page.goto('/spots');
+  await page.getByRole('button', { name: 'Save where I am' }).click();
+  await page
+    .getByTestId('spot-gallery')
+    .setInputFiles('e2e/fixtures/photo-with-position.jpg');
+  await expect(
+    page.getByRole('button', { name: 'Remove this photo' })
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Save spot' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
+  const [photo] = await stored();
+  // Taken on its side (120 x 80, turned by its EXIF): kept upright.
+  expect(photo).toMatchObject({ width: 80, height: 120 });
+  expect(photo.text).not.toContain('Exif');
+  expect(photo.text).not.toContain('SecretCam');
+
+  await page.reload();
+  const thumbnail = page.getByRole('button', { name: 'Enlarge' });
+  await expect(thumbnail).toBeVisible();
+
+  const save = async () => {
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Save to a file' }).click();
+    return (await download).path();
+  };
+  const full = await save();
+  await page.getByRole('checkbox').click();
+  const light = await save();
+  expect(await readFile(full, 'utf8')).toContain('data:image/jpeg;base64,');
+  expect(await readFile(light, 'utf8')).not.toContain('base64');
+
+  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: 'Delete spot' }).click();
+  await page.getByRole('button', { name: 'Delete spot' }).click();
+  await expect(thumbnail).toHaveCount(0);
+  await expect.poll(async () => (await stored()).length).toBe(0);
+
+  await page.getByLabel('Load from a file').setInputFiles(full);
+  await expect(thumbnail).toBeVisible();
+  expect(await stored()).toHaveLength(1);
+});

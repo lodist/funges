@@ -16,7 +16,8 @@
   },
   "spots": {
     "title": "Your saved spots",
-    "content": "The spots you save under My spots are kept only in the app's storage on your device. Their places, species, dates and notes are never sent to us and we cannot see them. You can delete each spot in the app, and clearing the app's data deletes them all.",
+    "content": "The spots you save under My spots are kept only in the app's storage on your device. Their places, species, dates, notes and photos are never sent to us and we cannot see them. You can delete each spot in the app, and clearing the app's data deletes them all.",
+    "photo": "A photo you add to a spot is made smaller and stored without the location and other details the camera hides in it. It leaves your device only if you pass on a file that includes the photos.",
     "score": "To show a spot on the map, or today's forecast for it, the app downloads the map of the area around it, as it does for any place you look at. The request does not say that you saved a spot there.",
     "sharing": "A spot's position leaves your device only when you send it yourself: when you tap Navigate, which opens the place in Google Maps, or when you pass on a file with your spots."
   },

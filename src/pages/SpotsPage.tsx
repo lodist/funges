@@ -5,6 +5,8 @@ import SEO from '@/components/SEO';
 import { SpotCard } from '@/components/SpotCard';
 import { SpotDialog, type SpotTarget } from '@/components/SpotDialog';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
 import { usePWA } from '@/hooks/use-pwa';
 import { useSpotScores } from '@/hooks/use-spot-scores';
@@ -26,15 +28,17 @@ import { useMapStore } from '@/store/mapStore';
 const SPOT_ZOOM = 12;
 
 /** Hand the file over: iPhones share it (an app on their Home Screen cannot
- *  download), everything else downloads it. */
-async function giveFile(content: string) {
-  const file = new File([content], `funges-spots-${localDay()}.json`, {
-    type: 'application/json',
-  });
+ *  download), everything else downloads it. False when an iPhone wants another
+ *  tap first: gathering the photos took longer than a tap counts there. */
+async function giveFile(file: File): Promise<boolean> {
   if (isAppleMobileDevice() && navigator.canShare?.({ files: [file] })) {
-    // Rejects when the visitor closes the share sheet: nothing to say.
-    await navigator.share({ files: [file] }).catch(() => {});
-    return;
+    try {
+      await navigator.share({ files: [file] });
+    } catch (error) {
+      // Also rejects when the visitor closes the share sheet: nothing to say.
+      return (error as Error).name !== 'NotAllowedError';
+    }
+    return true;
   }
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');
@@ -42,6 +46,7 @@ async function giveFile(content: string) {
   link.download = file.name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  return true;
 }
 
 export default function SpotsPage() {
@@ -57,6 +62,10 @@ export default function SpotsPage() {
   const [message, setMessage] = useState<{ text: string; bad?: true } | null>(
     null
   );
+  const [withPhotos, setWithPhotos] = useState(true);
+  const [busy, setBusy] = useState(false);
+  /** Made of these spots, but waiting for the tap that shares it. */
+  const ready = useRef<{ spots: Spot[]; file: File } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
   const scoreToday = (spot: Spot) =>
@@ -75,12 +84,32 @@ export default function SpotsPage() {
     void navigate({ to: '/map' });
   };
 
+  const save = async () => {
+    setMessage(null);
+    setBusy(true);
+    try {
+      const file =
+        (ready.current?.spots === spots && ready.current.file) ||
+        new File(
+          [await spotsToFile(spots, spotLabel, withPhotos)],
+          `funges-spots-${localDay()}.json`,
+          { type: 'application/json' }
+        );
+      const given = await giveFile(file);
+      ready.current = given ? null : { spots, file };
+      if (!given) setMessage({ text: t('backup.ready') });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const load = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = ''; // the same file can be picked again
     if (!file) return;
+    setBusy(true);
     try {
-      const count = importSpots(spotsFromFile(await file.text()));
+      const count = await importSpots(spotsFromFile(await file.text()));
       setMessage({
         text: count ? t('backup.loaded', { count }) : t('backup.nothingNew'),
       });
@@ -94,6 +123,7 @@ export default function SpotsPage() {
         bad: true,
       });
     }
+    setBusy(false);
   };
 
   return (
@@ -179,17 +209,30 @@ export default function SpotsPage() {
               {t('backup.safari')}
             </p>
           ) : null}
+          {spots.some(spot => spot.photo) ? (
+            <Label className='mt-3 flex min-h-11 items-center gap-3'>
+              <Checkbox
+                checked={withPhotos}
+                onCheckedChange={checked => {
+                  setWithPhotos(checked === true);
+                  ready.current = null;
+                }}
+              />
+              {t('backup.withPhotos')}
+            </Label>
+          ) : null}
           <div className='mt-4 flex flex-wrap gap-3'>
             <Button
               variant='outline'
-              disabled={spots.length === 0}
-              onClick={() => void giveFile(spotsToFile(spots, spotLabel))}
+              disabled={spots.length === 0 || busy}
+              onClick={() => void save()}
             >
               <Download />
               {t('backup.save')}
             </Button>
             <Button
               variant='outline'
+              disabled={busy}
               onClick={() => fileInput.current?.click()}
             >
               <Upload />

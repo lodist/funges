@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SpeciesPicture } from '@/components/SpotCard';
+import { SpotPhotoField } from '@/components/SpotPhotoField';
 import { SpotSpeciesPicker } from '@/components/SpotSpeciesPicker';
 import { Button } from '@/components/ui/button';
 import {
@@ -98,23 +99,31 @@ function SpotForm({
   const [species, setSpecies] = useState(spot?.species ?? null);
   const [found, setFound] = useState(spot?.found ?? localDay());
   const [note, setNote] = useState(spot?.note ?? '');
+  const [photo, setPhoto] = useState<Blob | string | undefined>(spot?.photo);
+  const [readingPhoto, setReadingPhoto] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [notSaved, setNotSaved] = useState(false);
 
-  const keep = (action: () => void) => {
+  const keep = async (action: () => Promise<void>) => {
+    setSaving(true);
     try {
-      action();
+      await action();
       onClose();
     } catch {
       setNotSaved(true);
+      setSaving(false);
     }
   };
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!place) return;
+    if (!place || saving) return;
     const { lat, lon } = place;
-    keep(() => {
-      const saved = saveSpot({ lat, lon, species, found, note }, spot?.id);
+    void keep(async () => {
+      const saved = await saveSpot(
+        { lat, lon, species, found, note, photo },
+        spot?.id
+      );
       onSaved?.(saved);
     });
   };
@@ -228,6 +237,13 @@ function SpotForm({
         />
       </div>
 
+      <SpotPhotoField
+        photo={photo}
+        onChange={setPhoto}
+        reading={readingPhoto}
+        setReading={setReadingPhoto}
+      />
+
       {notSaved ? (
         <p role='alert' className='text-sm text-destructive-text'>
           {t('form.notSaved')}
@@ -247,7 +263,8 @@ function SpotForm({
             <Button
               type='button'
               variant='destructive'
-              onClick={() => keep(() => removeSpot(spot.id))}
+              disabled={saving}
+              onClick={() => void keep(() => removeSpot(spot.id))}
             >
               <Trash2 />
               {t('form.delete')}
@@ -256,7 +273,11 @@ function SpotForm({
         </div>
       ) : (
         <div className='flex flex-col gap-2'>
-          <Button type='submit' size='lg' disabled={!place}>
+          <Button
+            type='submit'
+            size='lg'
+            disabled={!place || saving || readingPhoto}
+          >
             {t('form.save')}
           </Button>
           {spot ? (

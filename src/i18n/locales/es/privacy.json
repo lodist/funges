@@ -16,7 +16,8 @@
   },
   "spots": {
     "title": "Tus sitios guardados",
-    "content": "Los sitios que guardas en Mis sitios se quedan solo en el almacenamiento de la app en tu dispositivo. Sus lugares, especies, fechas y notas nunca se nos envían y no podemos verlos. Puedes eliminar cada sitio en la app, y si borras los datos de la app se eliminan todos.",
+    "content": "Los sitios que guardas en Mis sitios se quedan solo en el almacenamiento de la app en tu dispositivo. Sus lugares, especies, fechas, notas y fotos nunca se nos envían y no podemos verlos. Puedes eliminar cada sitio en la app, y si borras los datos de la app se eliminan todos.",
+    "photo": "La foto que añades a un sitio se reduce y se guarda sin la ubicación ni los demás datos que la cámara esconde en ella. Solo sale de tu dispositivo si pasas a alguien un archivo que incluya las fotos.",
     "score": "Para mostrar un sitio en el mapa, o su previsión de hoy, la app descarga el mapa de la zona que lo rodea, como hace con cualquier lugar que miras. La petición no dice que hayas guardado un sitio allí.",
     "sharing": "La posición de un sitio solo sale de tu dispositivo cuando la envías tú: al tocar Navegar, que abre el lugar en Google Maps, o al pasar a alguien un archivo con tus sitios."
   },

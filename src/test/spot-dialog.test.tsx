@@ -6,6 +6,16 @@ import i18n from '@/i18n';
 import { SpotDialog, type SpotTarget } from '@/components/SpotDialog';
 import { reset, saveSpot, spots } from '@/lib/spots';
 
+vi.mock('@/lib/spot-photos', () => ({
+  shrinkPhoto: async (file: File) => {
+    if (file.name === 'broken.jpg') throw new Error('unreadable');
+    return new Blob(['small'], { type: 'image/jpeg' });
+  },
+  putPhoto: async () => {},
+  readPhoto: async () => null,
+  removePhotos: async () => {},
+}));
+
 const onClose = vi.fn();
 const show = (target: SpotTarget) =>
   render(<SpotDialog target={target} onClose={onClose} />);
@@ -71,7 +81,7 @@ describe('the spot form', () => {
   });
 
   it('can go back to not knowing', async () => {
-    const spot = saveSpot({
+    const spot = await saveSpot({
       lat: 1,
       lon: 2,
       species: { id: 'mushroom' },
@@ -118,8 +128,26 @@ describe('the spot form', () => {
     expect(spots()).toMatchObject([{ lat: 46.2, found: today }]);
   });
 
+  it('takes a photo along, and says when it cannot be read', async () => {
+    URL.createObjectURL = vi.fn(() => 'blob:photo');
+    URL.revokeObjectURL = vi.fn();
+    show({ lat: 46.2, lon: 9 });
+    const file = (name: string) =>
+      new File(['x'], name, { type: 'image/jpeg' });
+    const gallery = screen.getByTestId('spot-gallery');
+    await userEvent.upload(gallery, file('broken.jpg'));
+    expect(screen.getByRole('alert')).toHaveTextContent(/can't be read/);
+    await userEvent.upload(gallery, file('good.jpg'));
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(
+      await screen.findByRole('button', { name: 'Remove this photo' })
+    ).toBeInTheDocument();
+    await userEvent.click(save());
+    expect(spots()[0].photo).toEqual(expect.any(String));
+  });
+
   it('asks before it deletes', async () => {
-    const spot = saveSpot({
+    const spot = await saveSpot({
       lat: 1,
       lon: 2,
       species: null,

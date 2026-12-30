@@ -16,7 +16,8 @@
   },
   "spots": {
     "title": "I posti che salvi",
-    "content": "I posti che salvi in I miei posti restano solo nella memoria dell’app sul tuo dispositivo. Luoghi, specie, date e note non ci vengono mai inviati e non possiamo vederli. Puoi eliminare ogni posto nell’app, e cancellando i dati dell’app li elimini tutti.",
+    "content": "I posti che salvi in I miei posti restano solo nella memoria dell’app sul tuo dispositivo. Luoghi, specie, date, note e foto non ci vengono mai inviati e non possiamo vederli. Puoi eliminare ogni posto nell’app, e cancellando i dati dell’app li elimini tutti.",
+    "photo": "Una foto che aggiungi a un posto viene rimpicciolita e salvata senza la posizione e gli altri dati che la fotocamera vi nasconde. Lascia il tuo dispositivo solo se passi a qualcuno un file che include le foto.",
     "score": "Per mostrare un posto sulla mappa, o la sua previsione di oggi, l’app scarica la mappa della zona circostante, come fa per qualsiasi luogo che guardi. La richiesta non dice che lì hai salvato un posto.",
     "sharing": "La posizione di un posto lascia il tuo dispositivo solo se la invii tu: quando tocchi Naviga, che apre il luogo in Google Maps, o quando passi a qualcuno un file con i tuoi posti."
   },

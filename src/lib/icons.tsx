@@ -45,6 +45,7 @@ import {
   Heart as LucideHeart,
   HelpCircle as LucideHelpCircle,
   ImageIcon as LucideImageIcon,
+  ImagePlus as LucideImagePlus,
   Info as LucideInfo,
   LayoutGrid as LucideLayoutGrid,
   Leaf as LucideLeaf,
@@ -192,6 +193,7 @@ export const Grape = decorativeByDefault(LucideGrape);
 export const Heart = decorativeByDefault(LucideHeart);
 export const HelpCircle = decorativeByDefault(LucideHelpCircle);
 export const ImageIcon = decorativeByDefault(LucideImageIcon);
+export const ImagePlus = decorativeByDefault(LucideImagePlus);
 export const Info = decorativeByDefault(LucideInfo);
 export const LayoutGrid = decorativeByDefault(LucideLayoutGrid);
 export const Leaf = decorativeByDefault(LucideLeaf);

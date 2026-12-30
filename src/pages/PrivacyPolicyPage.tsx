@@ -61,6 +61,7 @@ export default function PrivacyPolicyPage() {
             </h2>
             <div className='space-y-4 text-foreground leading-relaxed'>
               <p>{t('spots.content')}</p>
+              <p>{t('spots.photo')}</p>
               <p>{t('spots.score')}</p>
               <p>{t('spots.sharing')}</p>
             </div>
