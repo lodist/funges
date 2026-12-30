@@ -63,6 +63,7 @@ import { shownPlace } from '@/lib/place-names';
 import { cn } from '@/lib/utils';
 import { HILLSHADE_LAYER_ID, useMapStore } from '@/store/mapStore';
 import { huertaPage, localizedPath, pathLanguage } from '@/lib/seo-pages';
+import { MapCredit } from '@/components/MapCredit';
 import MapThemeSelector from '@/components/MapThemeSelector';
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
@@ -668,6 +669,7 @@ export default function HuertaMapPage() {
               : 'absolute inset-x-0 bottom-0 p-3 sm:p-4'
           )}
         >
+          <MapCredit className='pointer-events-auto relative -mb-1 ml-2' />
           {picked ? (
             <PlaceCard
               compact={isMobile}
