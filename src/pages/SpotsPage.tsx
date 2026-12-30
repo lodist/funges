@@ -165,17 +165,17 @@ export default function SpotsPage() {
             '@container relative overflow-hidden rounded-card elevation-raised'
           )}
         >
-          <div className='flex flex-col @3xl:min-h-120'>
-            <div className='pointer-events-none relative z-10 flex flex-col items-start gap-5 p-6 *:pointer-events-auto sm:p-8 @3xl:my-auto @3xl:w-112 @3xl:py-12 @3xl:pr-0 @3xl:pl-12'>
-              <h1 className='text-4xl leading-none font-semibold tracking-tight text-balance break-words hyphens-auto text-happy-50 @xs:text-5xl @3xl:text-7xl'>
+          <div className='flex flex-col @3xl:min-h-64'>
+            <div className='pointer-events-none relative z-10 flex flex-col items-start gap-4 p-5 *:pointer-events-auto @3xl:my-auto @3xl:w-100 @3xl:py-6 @3xl:pr-0 @3xl:pl-8'>
+              <h1 className='text-3xl leading-none font-semibold tracking-tight text-balance break-words hyphens-auto text-happy-50 @3xl:text-5xl'>
                 {t('title')}
               </h1>
               {spots.length === 0 ? (
-                <p className='text-lg leading-relaxed text-happy-50'>
+                <p className='leading-relaxed text-happy-50'>
                   {t('empty.text')}
                 </p>
               ) : null}
-              <p className='flex items-start gap-2.5 text-sm leading-relaxed text-happy-100'>
+              <p className='flex items-start gap-2 text-sm text-happy-100'>
                 <Lock className='mt-0.5 size-4 shrink-0' />
                 {t('lead')}
               </p>
@@ -184,19 +184,21 @@ export default function SpotsPage() {
                   <MapPin />
                   {t('saveHere')}
                 </Button>
-                <Button
-                  variant='outline'
-                  asChild
-                  className={BAND_OUTLINE_CLASS}
-                >
-                  <Link to='/map'>
-                    <Map />
-                    {t('openMap')}
-                  </Link>
-                </Button>
+                {spots.length === 0 ? (
+                  <Button
+                    variant='outline'
+                    asChild
+                    className={BAND_OUTLINE_CLASS}
+                  >
+                    <Link to='/map'>
+                      <Map />
+                      {t('openMap')}
+                    </Link>
+                  </Button>
+                ) : null}
               </div>
             </div>
-            <div className='relative h-80 @3xl:absolute @3xl:inset-0 @3xl:h-auto'>
+            <div className='relative h-44 @3xl:absolute @3xl:inset-0 @3xl:h-auto'>
               {spots.length > 0 && !noMap ? (
                 <Suspense>
                   <SpotsMap
@@ -210,7 +212,7 @@ export default function SpotsPage() {
                 <img
                   src={`${import.meta.env.BASE_URL}${heroPhoto('terra')}`}
                   alt=''
-                  className='absolute inset-0 size-full object-cover @3xl:left-auto @3xl:w-[calc(100%-31rem)]'
+                  className='absolute inset-0 size-full object-cover @3xl:left-auto @3xl:w-[calc(100%-27rem)]'
                 />
               )}
             </div>
@@ -222,43 +224,35 @@ export default function SpotsPage() {
           {spots.length === 0 ? null : forecasts === null ? (
             <SkeletonGroup
               label={tCommon('common.loading')}
-              className='grid gap-6 @2xl:grid-cols-2'
+              className='grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-3'
             >
-              {spots.slice(0, 4).map(spot => (
-                <Skeleton key={spot.id} className='h-120 rounded-card' />
+              {spots.slice(0, 6).map(spot => (
+                <Skeleton key={spot.id} className='h-84 rounded-card' />
               ))}
             </SkeletonGroup>
           ) : (
             <>
-              <ul className='grid gap-6 @2xl:grid-cols-2'>
-                {sorted.map((spot, index) => {
-                  // An odd list opens on a wide card, so no row has a gap.
-                  const lead = index === 0 && sorted.length % 2 === 1;
-                  return (
-                    <li
-                      key={spot.id}
-                      id={`spot-${spot.id}`}
-                      tabIndex={-1}
-                      onPointerEnter={event =>
-                        event.pointerType === 'mouse' && setActiveId(spot.id)
-                      }
-                      onPointerLeave={() => setActiveId(null)}
-                      className={cn(
-                        'focus-ring min-w-0 overflow-hidden rounded-card bg-card elevation-raised',
-                        lead && '@2xl:col-span-2'
-                      )}
-                    >
-                      <SpotCard
-                        spot={spot}
-                        forecast={forecasts.get(spot.id)}
-                        online={isOnline}
-                        lead={lead}
-                        onEdit={() => setTarget({ spot })}
-                        onShow={() => show(spot)}
-                      />
-                    </li>
-                  );
-                })}
+              <ul className='grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-3'>
+                {sorted.map(spot => (
+                  <li
+                    key={spot.id}
+                    id={`spot-${spot.id}`}
+                    tabIndex={-1}
+                    onPointerEnter={event =>
+                      event.pointerType === 'mouse' && setActiveId(spot.id)
+                    }
+                    onPointerLeave={() => setActiveId(null)}
+                    className='focus-ring min-w-0 overflow-hidden rounded-card bg-card elevation-raised'
+                  >
+                    <SpotCard
+                      spot={spot}
+                      forecast={forecasts.get(spot.id)}
+                      online={isOnline}
+                      onEdit={() => setTarget({ spot })}
+                      onShow={() => show(spot)}
+                    />
+                  </li>
+                ))}
               </ul>
               {anyScore ? (
                 <p className='mt-4 text-sm text-muted-foreground'>
