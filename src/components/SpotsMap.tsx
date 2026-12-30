@@ -175,7 +175,11 @@ export default function SpotsMap({
     };
   }, [map, spots]);
 
-  const places = spots.map(({ lat, lon }) => `${lat},${lon}`).join(' ');
+  // Sorted: the list's order follows the scores, the places stay the same.
+  const places = spots
+    .map(({ lat, lon }) => `${lat},${lon}`)
+    .sort()
+    .join(' ');
   const fitted = useRef(places);
   useEffect(() => {
     if (!map || fitted.current === places) return;

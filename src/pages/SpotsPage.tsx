@@ -36,14 +36,17 @@ const SPOT_ZOOM = 12;
 
 /** Hand the file over: iPhones share it (an app on their Home Screen cannot
  *  download), everything else downloads it. False when an iPhone wants another
- *  tap first: gathering the photos took longer than a tap counts there. */
+ *  tap first: gathering the photos took longer than a tap counts there. Rejects
+ *  when it cannot be shared. */
 async function giveFile(file: File): Promise<boolean> {
   if (isAppleMobileDevice() && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] });
     } catch (error) {
-      // Also rejects when the visitor closes the share sheet: nothing to say.
-      return (error as Error).name !== 'NotAllowedError';
+      const { name } = error as Error;
+      if (name === 'NotAllowedError') return false;
+      // The visitor closed the share sheet: nothing to say.
+      if (name !== 'AbortError') throw error;
     }
     return true;
   }
@@ -61,8 +64,13 @@ export default function SpotsPage() {
   const { t: tCommon } = useTranslation('common');
   const navigate = useNavigate();
   const { isOnline, isInstalled } = usePWA();
-  const { setCenter, setZoom, setSpotsVisible, setSpotKindVisible } =
-    useMapStore();
+  const {
+    setCenter,
+    setZoom,
+    setShowUserLocation,
+    setSpotsVisible,
+    setSpotKindVisible,
+  } = useMapStore();
   const spots = useSpots();
   const { spotLabel } = useSpotText();
   const forecasts = useSpotScores(spots);
@@ -76,7 +84,9 @@ export default function SpotsPage() {
   const [noMap, setNoMap] = useState(false);
   const [busy, setBusy] = useState(false);
   /** Made of these spots, but waiting for the tap that shares it. */
-  const ready = useRef<{ spots: Spot[]; file: File } | null>(null);
+  const ready = useRef<{ spots: Spot[]; file: File; missing: number } | null>(
+    null
+  );
   const fileInput = useRef<HTMLInputElement>(null);
 
   const scoreToday = (spot: Spot) =>
@@ -105,6 +115,8 @@ export default function SpotsPage() {
   const show = (spot: Spot) => {
     setCenter([spot.lon, spot.lat]);
     setZoom(SPOT_ZOOM);
+    // A map that follows the visitor would go to them instead.
+    setShowUserLocation(false);
     setSpotsVisible(true);
     setSpotKindVisible(spotKind(spot.species), true);
     void navigate({ to: '/map' });
@@ -114,19 +126,31 @@ export default function SpotsPage() {
     setMessage(null);
     setBusy(true);
     try {
-      const file =
-        (ready.current?.spots === spots && ready.current.file) ||
-        new File(
-          [await spotsToFile(spots, spotLabel, withPhotos)],
-          `funges-spots-${localDay()}.json`,
-          { type: 'application/json' }
+      if (ready.current?.spots !== spots) {
+        const { content, missing } = await spotsToFile(
+          spots,
+          spotLabel,
+          withPhotos
         );
-      const given = await giveFile(file);
-      ready.current = given ? null : { spots, file };
-      if (!given) setMessage({ text: t('backup.ready') });
-    } finally {
-      setBusy(false);
+        const file = new File([content], `funges-spots-${localDay()}.json`, {
+          type: 'application/json',
+        });
+        ready.current = { spots, file, missing };
+      }
+      const { file, missing } = ready.current;
+      if (await giveFile(file)) {
+        ready.current = null;
+        if (missing)
+          setMessage({
+            text: t('backup.photosMissing', { count: missing }),
+            bad: true,
+          });
+      } else setMessage({ text: t('backup.ready') });
+    } catch {
+      ready.current = null;
+      setMessage({ text: t('backup.failed'), bad: true });
     }
+    setBusy(false);
   };
 
   const load = async (event: ChangeEvent<HTMLInputElement>) => {

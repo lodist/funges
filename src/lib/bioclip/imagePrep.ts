@@ -168,6 +168,12 @@ function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
 /**
  * Decode a photo and draw it upright on a canvas, its long edge no longer than
  * `maxLongEdge`.
+ *
+ * Throws `BlankImageError` when the decode yielded no signal. That is not
+ * defensive padding: an Android phone produced species rows with 6/5/3%
+ * confidence for a photo whose thumbnail did not render, i.e. the model was
+ * asked to classify pixels nobody had ever seen. Showing toxicity candidates for
+ * an image the app failed to read is the worst failure this feature has.
  */
 export async function drawPhoto(file: Blob, maxLongEdge: number) {
   const decoded = await decodePhoto(file);
@@ -194,7 +200,17 @@ export async function drawPhoto(file: Blob, maxLongEdge: number) {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     await drawDecodedPhoto(decoded, ctx, width, height);
-    return { canvas, ctx, sourceWidth, sourceHeight };
+
+    const { data } = ctx.getImageData(0, 0, width, height);
+    const stats: ImageStats = {
+      sourceWidth,
+      sourceHeight,
+      width,
+      height,
+      ...pixelStats(data),
+    };
+    if (stats.stddev < MIN_PIXEL_STDDEV) throw new BlankImageError(stats);
+    return { canvas, data, stats };
   } finally {
     if (decoded.kind === 'bitmap') decoded.image.close();
   }
@@ -212,32 +228,9 @@ export async function drawPhoto(file: Blob, maxLongEdge: number) {
  * accuracy — `preprocessToTensor` resizes to 224 anyway. Doing it here keeps a
  * 12-megapixel capture from being held as full-size RGBA (~48MB) alongside a
  * ~280MB model.
- *
- * Throws `BlankImageError` when the decode yielded no signal. That is not
- * defensive padding: an Android phone produced species rows with 6/5/3%
- * confidence for a photo whose thumbnail did not render, i.e. the model was
- * asked to classify pixels nobody had ever seen. Showing toxicity candidates for
- * an image the app failed to read is the worst failure this feature has.
  */
 export async function prepareImage(file: Blob): Promise<PreparedImage> {
-  const { canvas, ctx, sourceWidth, sourceHeight } = await drawPhoto(
-    file,
-    MAX_LONG_EDGE
-  );
-  const { width, height } = canvas;
-
-  const data = ctx.getImageData(0, 0, width, height);
-  const { mean, stddev } = pixelStats(data.data);
-  const stats: ImageStats = {
-    sourceWidth,
-    sourceHeight,
-    width,
-    height,
-    mean,
-    stddev,
-  };
-
-  if (stddev < MIN_PIXEL_STDDEV) throw new BlankImageError(stats);
+  const { canvas, data, stats } = await drawPhoto(file, MAX_LONG_EDGE);
 
   // The thumbnail comes from the DOWNSCALED canvas, not the original file.
   // `URL.createObjectURL(file)` hands the <img> the full-resolution capture,
@@ -247,7 +240,7 @@ export async function prepareImage(file: Blob): Promise<PreparedImage> {
   // if the tensor is blank, so is the thumbnail.
   const previewBlob = await canvasToBlob(canvas);
   return {
-    rgba: { width, height, data: data.data },
+    rgba: { width: stats.width, height: stats.height, data },
     previewUrl: URL.createObjectURL(previewBlob ?? file),
     stats,
   };

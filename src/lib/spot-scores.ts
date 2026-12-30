@@ -5,7 +5,7 @@
  */
 import { VectorTile } from '@mapbox/vector-tile';
 import { PbfReader } from 'pbf';
-import { PMTiles } from 'pmtiles';
+import { FileSource, PMTiles } from 'pmtiles';
 import { getSpeciesById } from '@/data/species';
 import type { FORECAST_REGIONS } from '@/lib/forecast';
 import { hydrateOfflineSources } from '@/lib/offlineCache';
@@ -109,8 +109,11 @@ export const patchScores = (
 const tiles = new Map<string, Promise<Tile | null>>();
 
 function loadTile(region: Region, column: number, row: number, day: string) {
-  const key = `${day}/${region}/${column}/${row}`;
-  let tile = tiles.get(key);
+  const online = `${day}/${region}/${column}/${row}`;
+  // Offline, what was read online still counts; back online, what came from a
+  // download does not: it can be days old.
+  const key = navigator.onLine ? online : `${online}/offline`;
+  let tile = tiles.get(online) ?? tiles.get(key);
   if (!tile) {
     tile = readTile(region, column, row).catch((error: unknown) => {
       tiles.delete(key); // try again next time
@@ -127,8 +130,10 @@ async function readTile(
   row: number
 ): Promise<Tile | null> {
   const url = FORECAST_TILES[region];
-  // The map's own reader when it has one: a downloaded map package, offline.
-  const source = protocol.get(url) ?? new PMTiles(url);
+  // The map's own reader when it has one: offline, a downloaded map package.
+  const known = protocol.get(url);
+  const outdated = navigator.onLine && known?.source instanceof FileSource;
+  const source = known && !outdated ? known : new PMTiles(url);
   const data = await source.getZxy(ZOOM, column, row);
   if (!data) return null;
   const layer = new VectorTile(new PbfReader(new Uint8Array(data.data))).layers[
@@ -159,7 +164,8 @@ export function regionsAt(lat: number, lon: number): Region[] {
 }
 
 /** The forecast of the nearest patch within NEAREST_KM; null where the map has
- *  none. Rejects when the tiles cannot be reached. */
+ *  none. Rejects when there is none in the tiles that could be reached and
+ *  others could not. */
 export async function forecastAt(
   lat: number,
   lon: number
@@ -169,8 +175,15 @@ export async function forecastAt(
   const tileKm = (EARTH_KM * Math.cos((lat * Math.PI) / 180)) / 2 ** ZOOM;
   let best: SpotForecast | null = null;
   let bestKm = NEAREST_KM;
+  let unreached: unknown;
   for (const region of regionsAt(lat, lon)) {
-    const tile = await loadTile(region, column, row, day);
+    // Regions overlap, and offline only some of them are on the device.
+    const tile = await loadTile(region, column, row, day).catch(
+      (error: unknown) => {
+        unreached = error;
+        return null;
+      }
+    );
     if (!tile) continue;
     const at = { x: x * tile.extent, y: y * tile.extent };
     for (const patch of tile.patches) {
@@ -185,6 +198,7 @@ export async function forecastAt(
     }
     if (best && bestKm === 0) break;
   }
+  if (!best && unreached) throw unreached;
   return best;
 }
 

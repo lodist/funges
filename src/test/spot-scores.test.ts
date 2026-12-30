@@ -1,15 +1,68 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { FileSource, type PMTiles } from 'pmtiles';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FORECAST_REGIONS } from '@/lib/forecast';
+import { protocol } from '@/lib/pmtiles-protocol';
 import {
   distanceTo,
   FORECAST_TILES,
+  forecastAt,
   regionsAt,
   scoreOf,
   tilePosition,
   patchScores,
   type SpotForecast,
 } from '@/lib/spot-scores';
+
+// A tile here is just its patch's scores, as JSON.
+vi.mock('@mapbox/vector-tile', () => ({
+  VectorTile: class {
+    layers: Record<string, unknown>;
+    constructor({ buf }: { buf: Uint8Array }) {
+      const { region, properties } = JSON.parse(new TextDecoder().decode(buf));
+      const feature = { loadGeometry: () => [everywhere], properties };
+      this.layers = {
+        [`${region}_forecast`]: {
+          extent: 10,
+          length: 1,
+          feature: () => feature,
+        },
+      };
+    }
+  },
+}));
+const net = vi.hoisted(() => ({
+  read: async (_url: string): Promise<{ data: ArrayBuffer } | undefined> => {
+    throw new Error('no network');
+  },
+}));
+vi.mock('pmtiles', async original => ({
+  ...(await original<typeof import('pmtiles')>()),
+  PMTiles: class {
+    constructor(private url: string) {}
+    getZxy = () => net.read(this.url);
+  },
+}));
+const everywhere = vi.hoisted(() => [
+  { x: 0, y: 0 },
+  { x: 10, y: 0 },
+  { x: 10, y: 10 },
+  { x: 0, y: 10 },
+  { x: 0, y: 0 },
+]);
+const tile = (region: string, mushroom_score: number) => ({
+  data: new TextEncoder().encode(
+    JSON.stringify({ region, properties: { mushroom_score } })
+  ).buffer as ArrayBuffer,
+});
+const connection = (onLine: boolean) =>
+  vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(onLine);
+/** A downloaded package's forecast of a region. */
+const download = (region: 'se' | 'ne', score: number) =>
+  protocol.tiles.set(FORECAST_TILES[region], {
+    source: new FileSource(new File([], FORECAST_TILES[region])),
+    getZxy: async () => tile(region, score),
+  } as unknown as PMTiles);
 
 const square = [
   [
@@ -20,7 +73,36 @@ const square = [
     { x: 0, y: 0 },
   ],
 ];
+afterEach(() => {
+  vi.restoreAllMocks();
+  protocol.tiles.clear();
+});
+
 describe('the forecast at a spot', () => {
+  it('offline, reads the regions on the device when others are not', async () => {
+    connection(false);
+    download('se', 7);
+    // Romania: Europe's map and Russia's both reach it.
+    expect(regionsAt(45.5, 25.5)).toEqual(expect.arrayContaining(['se', 'ru']));
+    expect((await forecastAt(45.5, 25.5))?.scores).toEqual({ mushroom: 7 });
+    // Nothing on the device: unknown, not "no forecast here".
+    await expect(forecastAt(44, -72)).rejects.toThrow('no network');
+  });
+
+  it('back online, reads the forecast anew', async () => {
+    const online = connection(false);
+    download('se', 7);
+    expect((await forecastAt(41.9, 12.5))?.scores).toEqual({ mushroom: 7 });
+    online.mockReturnValue(true);
+    vi.spyOn(net, 'read').mockImplementation(async url =>
+      url === FORECAST_TILES.se ? tile('se', 3) : undefined
+    );
+    expect((await forecastAt(41.9, 12.5))?.scores).toEqual({ mushroom: 3 });
+    // And offline again, the newer one still counts.
+    online.mockReturnValue(false);
+    expect((await forecastAt(41.9, 12.5))?.scores).toEqual({ mushroom: 3 });
+  });
+
   it('reads the files the map draws', () => {
     const styles = readdirSync('public').filter(name =>
       /^funges_style.*\.json$/.test(name)
