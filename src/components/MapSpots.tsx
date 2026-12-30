@@ -16,7 +16,7 @@ import { usePWA } from '@/hooks/use-pwa';
 import { useSpotScores } from '@/hooks/use-spot-scores';
 import { useSpotText } from '@/hooks/use-spot-text';
 import { BAND_ACTIVE_CLASS, BAND_GHOST_CLASS } from '@/lib/band-surface';
-import { List, MapPin, Plus } from '@/lib/icons';
+import { Eye, EyeOff, List, MapPin, MapPinOff, Plus } from '@/lib/icons';
 import { useSpots, type Spot } from '@/lib/spots';
 import { useMapStore } from '@/store/mapStore';
 
@@ -26,6 +26,13 @@ const STILL_PX = 10;
 /** Close enough to see the wood around a spot just saved. */
 const SPOT_ZOOM = 12;
 const MARKER_CLASS = 'my-spot-marker';
+/** White with a dark rim: the map's own colours take in every hue, and this
+ *  stands out from all of them, on every map theme. A finger gets 44px. */
+const PIN_CLASS = `${MARKER_CLASS} focus-ring cursor-pointer rounded-full before:absolute before:-inset-[3px] pointer-coarse:before:-inset-x-[13px] pointer-coarse:before:-inset-y-2.5`;
+const PIN = `<svg aria-hidden="true" width="18" height="24" viewBox="0 0 18 24" class="relative block fill-white stroke-happy-900 drop-shadow-md">
+  <path stroke-width="1.5" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
+  <circle cx="9" cy="9" r="3" class="fill-happy-900 stroke-none"/>
+</svg>`;
 
 /** The visitor's own spots on the map: their pins, the button that saves one
  *  where they stand, and a long press (a right click with a mouse) for any
@@ -35,11 +42,13 @@ export default function MapSpots() {
   const navigate = useNavigate();
   const spots = useSpots();
   const { spotLabel } = useSpotText();
-  const { mapRef, darkLayersVisible, setCenter, setZoom } = useMapStore();
+  const { mapRef, spotsVisible, setSpotsVisible, setCenter, setZoom } =
+    useMapStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [target, setTarget] = useState<SpotTarget | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const opened = spots.find(spot => spot.id === openId);
+  const hidden = !spotsVisible && spots.length > 0;
 
   // A long press or right click: a new spot there.
   useEffect(() => {
@@ -100,43 +109,47 @@ export default function MapSpots() {
   }, [mapRef]);
 
   // The pins. Labels change with the language, so they are part of the key.
-  const labels = spots.map(spotLabel);
-  const labelKey = labels.join('\n');
+  const labelKey = spots.map(spotLabel).join('\n');
   useEffect(() => {
-    if (!mapRef) return;
-    // An SVG fill takes no var(): the resolved step that reads on this map.
-    const color = getComputedStyle(document.documentElement)
-      .getPropertyValue(darkLayersVisible ? '--happy-300' : '--happy-700')
-      .trim();
-    const markers = spots.map((spot, index) => {
-      const marker = new Marker({ color, className: MARKER_CLASS })
-        .setLngLat([spot.lon, spot.lat])
-        .addTo(mapRef);
-      const element = marker.getElement();
-      element.setAttribute('role', 'button');
-      element.setAttribute('tabindex', '0');
-      element.setAttribute('aria-label', labels[index]);
-      element.style.cursor = 'pointer';
-      // A rim, so the pin reads on dark woodland and on a forecast area alike.
-      const rim = `drop-shadow(0 0 1px var(${darkLayersVisible ? '--happy-900' : '--happy-50'}))`;
-      element.style.filter = `${rim} ${rim}`;
+    if (!mapRef || !spotsVisible) return;
+    // From north to south, so a pin overlaps the one behind it.
+    const pins = [...spots]
+      .sort((a, b) => b.lat - a.lat)
+      .map(spot => {
+        const element = document.createElement('button');
+        element.type = 'button';
+        element.className = PIN_CLASS;
+        element.innerHTML = PIN;
+        element.setAttribute('aria-label', spotLabel(spot));
+        const marker = new Marker({ element, anchor: 'bottom' })
+          .setLngLat([spot.lon, spot.lat])
+          .addTo(mapRef);
+        return { spot, element, marker };
+      });
+    // The touch areas of close pins overlap: the pin nearest the finger wins.
+    const nearest = ({ clientX, clientY }: MouseEvent) => {
+      const distance = (element: HTMLElement) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return Math.hypot(x + width / 2 - clientX, y + height / 2 - clientY);
+      };
+      return pins.reduce((best, pin) =>
+        distance(pin.element) < distance(best.element) ? pin : best
+      ).spot;
+    };
+    pins.forEach(({ spot, element }) =>
       element.addEventListener('click', event => {
         event.stopPropagation(); // not the area under the pin
-        setOpenId(spot.id);
-      });
-      element.addEventListener('keydown', event => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        setOpenId(spot.id);
-      });
-      return marker;
-    });
-    return () => markers.forEach(marker => marker.remove());
+        // A click without a pointer comes from the keyboard.
+        setOpenId((event.detail === 0 ? spot : nearest(event)).id);
+      })
+    );
+    return () => pins.forEach(({ marker }) => marker.remove());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapRef, spots, labelKey, darkLayersVisible]);
+  }, [mapRef, spots, labelKey, spotsVisible]);
 
   // Saved where the visitor stands, the map may be looking elsewhere.
   const showSaved = (spot: Spot) => {
+    setSpotsVisible(true);
     if (!target || !('here' in target)) return;
     setCenter([spot.lon, spot.lat]);
     setZoom(Math.max(useMapStore.getState().zoom, SPOT_ZOOM));
@@ -154,7 +167,11 @@ export default function MapSpots() {
             title={t('title')}
             aria-label={t('title')}
           >
-            <MapPin className='h-4 w-4' />
+            {hidden ? (
+              <MapPinOff className='h-4 w-4' />
+            ) : (
+              <MapPin className='h-4 w-4' />
+            )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align='end' className='max-w-64'>
@@ -165,6 +182,13 @@ export default function MapSpots() {
             <Plus />
             {t('saveHere')}
           </DropdownMenuItem>
+          <p className='-mt-1 pr-4 pb-2 pl-10 text-xs text-muted-foreground'>
+            {t(
+              window.matchMedia('(pointer: coarse)').matches
+                ? 'hint.touch'
+                : 'hint.mouse'
+            )}
+          </p>
           <DropdownMenuItem
             className='min-h-11'
             onSelect={() => void navigate({ to: '/spots' })}
@@ -172,13 +196,15 @@ export default function MapSpots() {
             <List />
             {t('title')}
           </DropdownMenuItem>
-          <p className='px-4 pt-1 pb-2 text-xs text-muted-foreground'>
-            {t(
-              window.matchMedia('(pointer: coarse)').matches
-                ? 'hint.touch'
-                : 'hint.mouse'
-            )}
-          </p>
+          {spots.length > 0 ? (
+            <DropdownMenuItem
+              className='min-h-11'
+              onSelect={() => setSpotsVisible(!spotsVisible)}
+            >
+              {spotsVisible ? <EyeOff /> : <Eye />}
+              {t(spotsVisible ? 'pins.hide' : 'pins.show')}
+            </DropdownMenuItem>
+          ) : null}
         </DropdownMenuContent>
       </DropdownMenu>
 

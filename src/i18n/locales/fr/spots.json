@@ -4,6 +4,10 @@
   "lead": "Vous seul voyez ces endroits. Ils restent sur cet appareil et ne nous sont jamais envoyés.",
   "saveHere": "Enregistrer ma position",
   "openMap": "Ouvrir la carte",
+  "pins": {
+    "hide": "Masquer mes coins",
+    "show": "Afficher mes coins"
+  },
   "hint": {
     "touch": "Pour un autre endroit, appuyez longuement sur la carte.",
     "mouse": "Pour un autre endroit, faites un clic droit sur la carte."

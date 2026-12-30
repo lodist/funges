@@ -67,11 +67,61 @@ test('a place marked on the map is still there after a reload', async ({
   expect(errors).toEqual([]);
 });
 
+/** Two spots close together, `apart` degrees from north to south. */
+const keepTwoSpots = (page: Page, apart: number) =>
+  page.addInitScript(apart => {
+    const spot = { lon: 9, note: '', found: '2026-10-03', updated: 1 };
+    localStorage.setItem(
+      'my-spots',
+      JSON.stringify([
+        { ...spot, id: 'a', lat: 46.2, species: { name: 'North' } },
+        { ...spot, id: 'b', lat: 46.2 - apart, species: { name: 'South' } },
+      ])
+    );
+  }, apart);
+
+test('hidden pins stay hidden until they are asked for', async ({ page }) => {
+  test.slow(); // three maps to load
+  await keepTwoSpots(page, 0.02);
+  await openMap(page);
+  const pins = page.locator('.my-spot-marker');
+  await expect(pins).toHaveCount(2);
+  const menu = page.getByRole('button', { name: 'My spots', exact: true });
+  await menu.click();
+  await page.getByRole('menuitem', { name: 'Hide my spots' }).click();
+  await expect(pins).toHaveCount(0);
+
+  await openMap(page);
+  await menu.click();
+  await expect(
+    page.getByRole('menuitem', { name: 'Show my spots' })
+  ).toBeVisible();
+  await expect(pins).toHaveCount(0);
+  await page.getByRole('menuitem', { name: 'My spots', exact: true }).click();
+  await page.getByRole('button', { name: 'Show on map' }).first().click();
+  await expect(pins).toHaveCount(2, { timeout: 45_000 });
+});
+
 test.describe('with a finger', () => {
   test.use({
     hasTouch: true,
     isMobile: true,
     viewport: { width: 390, height: 844 },
+  });
+
+  test('of two close pins, the one touched opens', async ({ page }) => {
+    await keepTwoSpots(page, 0.015); // about 16 pixels at zoom 9
+    await openMap(page);
+    for (const name of ['North', 'South']) {
+      const box = await page
+        .getByRole('button', { name: new RegExp(`^${name}, `) })
+        .boundingBox();
+      if (!box) throw new Error('No pin');
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(page.getByRole('dialog', { name })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    }
   });
 
   test('a long press opens the form, a pan does not', async ({ page }) => {

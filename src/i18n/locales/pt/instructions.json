@@ -32,7 +32,7 @@
   "spots": {
     "title": "Meus lugares",
     "save": "Lembre-se de onde encontrou algo. “Guardar onde estou” usa a sua posição. Para qualquer outro lugar, mantenha o dedo no mapa ou clique com o botão direito do mouse. Depois adicione a espécie, o dia, uma nota e, se quiser, uma foto. Não sabe o que é? Deixe a espécie em branco e adicione-a mais tarde.",
-    "list": "Você vê os seus lugares como marcadores no mapa e numa lista em Meus lugares, na barra lateral do computador e em Configurações no celular. A lista começa pela melhor previsão de hoje.",
+    "list": "Você vê os seus lugares como marcadores no mapa e numa lista em Meus lugares, na barra lateral do computador e em Configurações no celular. A lista começa pela melhor previsão de hoje. Se os marcadores atrapalharem, oculte-os com o botão de marcador no mapa.",
     "offline": "Meus lugares funciona sem conexão, então você pode guardar e abrir lugares no meio da floresta. Para ver ali também a previsão, baixe a sua região em Mapas offline antes de sair.",
     "backup": "Só você vê os seus lugares, porque eles só existem no seu dispositivo. Guarde-os num arquivo de vez em quando. Assim você não os perde se ficar sem o celular ou apagar os dados do navegador. Você decide se as fotos vão no arquivo."
   },

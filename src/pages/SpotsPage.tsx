@@ -54,7 +54,7 @@ export default function SpotsPage() {
   const { t: tCommon } = useTranslation('common');
   const navigate = useNavigate();
   const { isOnline, isInstalled } = usePWA();
-  const { setCenter, setZoom } = useMapStore();
+  const { setCenter, setZoom, setSpotsVisible } = useMapStore();
   const spots = useSpots();
   const { spotLabel } = useSpotText();
   const forecasts = useSpotScores(spots);
@@ -81,6 +81,7 @@ export default function SpotsPage() {
   const show = (spot: Spot) => {
     setCenter([spot.lon, spot.lat]);
     setZoom(SPOT_ZOOM);
+    setSpotsVisible(true);
     void navigate({ to: '/map' });
   };
 
