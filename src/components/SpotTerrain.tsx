@@ -41,7 +41,7 @@ export function SpotTerrain({
           drawn && 'opacity-100'
         )}
       />
-      <span className='absolute top-[38%] left-1/2 grid size-12 -translate-1/2 place-items-center rounded-full bg-happy-50 dark:bg-happy-50 text-happy-900 elevation-floating'>
+      <span className='absolute top-[38%] left-1/2 grid size-9 -translate-1/2 @xl:size-12 place-items-center rounded-full bg-happy-50 dark:bg-happy-50 text-happy-900 elevation-floating'>
         <MapPin className='size-5' />
       </span>
     </span>

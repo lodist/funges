@@ -7,7 +7,12 @@
   "showAll": "Todos os meus lugares",
   "pins": {
     "hide": "Ocultar meus lugares",
-    "show": "Mostrar meus lugares"
+    "show": "Mostrar meus lugares",
+    "kinds": "O que mostrar",
+    "mushroom": "Cogumelos",
+    "plant": "Plantas",
+    "berry": "Frutas silvestres e nozes",
+    "unknown": "Sem classificação"
   },
   "hint": {
     "touch": "Para outro lugar, toque no mapa e mantenha o dedo.",

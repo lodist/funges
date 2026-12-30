@@ -59,11 +59,14 @@ test('a place marked on the map is still there after a reload', async ({
   await openMap(page);
   await expect(pin).toHaveCount(1);
   await pin.click();
-  await expect(page.getByRole('dialog', { name: 'Porcini' })).toContainText(
-    'Beech wood'
-  );
+  const opened = page.getByRole('dialog', { name: 'Porcini' });
+  await expect(opened).toBeVisible();
   // The area under the pin stays closed.
   await expect(page.getByRole('dialog')).toHaveCount(1);
+  // The note shows in the form only.
+  await expect(opened).not.toContainText('Beech wood');
+  await opened.getByRole('button', { name: 'Edit' }).click();
+  await expect(page.getByLabel('Note')).toHaveValue('Beech wood');
   expect(errors).toEqual([]);
 });
 
@@ -100,6 +103,21 @@ test('hidden pins stay hidden until they are asked for', async ({ page }) => {
   await page.getByRole('menuitem', { name: 'My spots', exact: true }).click();
   await page.getByRole('button', { name: 'Show on map' }).first().click();
   await expect(pins).toHaveCount(2, { timeout: 45_000 });
+});
+
+test('the menu picks which kinds of spots show', async ({ page }) => {
+  await keepTwoSpots(page, 0.02); // both with a name of their own
+  await openMap(page);
+  const pins = page.locator('.my-spot-marker');
+  await expect(pins).toHaveCount(2);
+  await page.getByRole('button', { name: 'My spots', exact: true }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'Mushrooms' }).click();
+  await expect(pins).toHaveCount(2);
+  const unknown = page.getByRole('menuitemcheckbox', { name: 'Unclassified' });
+  await unknown.click();
+  await expect(pins).toHaveCount(0);
+  await unknown.click();
+  await expect(pins).toHaveCount(2);
 });
 
 test.describe('with a finger', () => {

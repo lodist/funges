@@ -228,6 +228,20 @@ describe('the pins of My spots', () => {
     expect(localStorage.getItem('spotsVisible')).toBe('false');
     useMapStore.getState().setSpotsVisible(true);
   });
+
+  it('can leave out some kinds, and the choice is kept', () => {
+    const { setSpotKindVisible } = useMapStore.getState();
+    setSpotKindVisible('berry', false);
+    setSpotKindVisible('mushroom', false);
+    expect(useMapStore.getState().spotKindsHidden).toEqual([
+      'mushroom',
+      'berry',
+    ]);
+    expect(localStorage.getItem('spotKindsHidden')).toBe('mushroom,berry');
+    setSpotKindVisible('mushroom', true);
+    setSpotKindVisible('berry', true);
+    expect(useMapStore.getState().spotKindsHidden).toEqual([]);
+  });
 });
 
 describe('MAP_THEMES', () => {

@@ -8,8 +8,11 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { usePWA } from '@/hooks/use-pwa';
@@ -17,8 +20,10 @@ import { useSpotScores } from '@/hooks/use-spot-scores';
 import { useSpotText } from '@/hooks/use-spot-text';
 import { BAND_ACTIVE_CLASS, BAND_GHOST_CLASS } from '@/lib/band-surface';
 import { Eye, EyeOff, List, MapPin, MapPinOff, Plus } from '@/lib/icons';
+import { SPOT_KINDS, spotKind, type SpotKind } from '@/lib/spot-kinds';
 import { scoreOf } from '@/lib/spot-scores';
 import { useSpots, type Spot } from '@/lib/spots';
+import { cn } from '@/lib/utils';
 import { useMapStore } from '@/store/mapStore';
 
 const LONG_PRESS_MS = 550;
@@ -27,12 +32,21 @@ const STILL_PX = 10;
 /** Close enough to see the wood around a spot just saved. */
 const SPOT_ZOOM = 12;
 const MARKER_CLASS = 'my-spot-marker';
-/** The logo's red in a light rim: no map theme has a red ground, and the rim
- *  holds it on the red end of the habitat ramp. A finger gets 44px. */
+/** The logo's red, no map theme has a red ground, in a rim that says what grows
+ *  there and holds the pin on the red end of the habitat ramp. A finger gets
+ *  44px. */
 const PIN_CLASS = `${MARKER_CLASS} focus-ring cursor-pointer rounded-full before:absolute before:-inset-[3px] pointer-coarse:before:-inset-x-[13px] pointer-coarse:before:-inset-y-2.5`;
-const PIN = `<svg aria-hidden="true" width="18" height="24" viewBox="0 0 18 24" class="relative block overflow-visible fill-spot-pin stroke-happy-50 drop-shadow-md">
-  <path class="fill-none stroke-happy-900/60" stroke-width="4" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
-  <path stroke-width="2" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
+const RIM: Record<SpotKind, { stroke: string; border: string }> = {
+  mushroom: { stroke: 'stroke-spot-mushroom', border: 'border-spot-mushroom' },
+  plant: { stroke: 'stroke-spot-plant', border: 'border-spot-plant' },
+  berry: { stroke: 'stroke-spot-berry', border: 'border-spot-berry' },
+  unknown: { stroke: 'stroke-spot-unknown', border: 'border-spot-unknown' },
+};
+const pin = (
+  kind: SpotKind
+) => `<svg aria-hidden="true" width="18" height="24" viewBox="0 0 18 24" class="relative block overflow-visible fill-spot-pin ${RIM[kind].stroke} drop-shadow-md">
+  <path class="fill-none stroke-happy-900/75" stroke-width="5" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
+  <path stroke-width="3" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
   <circle cx="9" cy="9" r="3" class="fill-happy-50 stroke-none"/>
 </svg>`;
 
@@ -44,13 +58,25 @@ export default function MapSpots() {
   const navigate = useNavigate();
   const spots = useSpots();
   const { spotLabel } = useSpotText();
-  const { mapRef, spotsVisible, setSpotsVisible, setCenter, setZoom } =
-    useMapStore();
+  const {
+    mapRef,
+    spotsVisible,
+    setSpotsVisible,
+    spotKindsHidden,
+    setSpotKindVisible,
+    setCenter,
+    setZoom,
+  } = useMapStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [target, setTarget] = useState<SpotTarget | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const opened = spots.find(spot => spot.id === openId);
-  const hidden = !spotsVisible && spots.length > 0;
+  const shown = spotsVisible
+    ? spots.filter(
+        ({ species }) => !spotKindsHidden.includes(spotKind(species))
+      )
+    : [];
+  const hidden = shown.length === 0 && spots.length > 0;
 
   // A long press or right click: a new spot there.
   useEffect(() => {
@@ -113,15 +139,15 @@ export default function MapSpots() {
   // The pins. Labels change with the language, so they are part of the key.
   const labelKey = spots.map(spotLabel).join('\n');
   useEffect(() => {
-    if (!mapRef || !spotsVisible) return;
+    if (!mapRef || shown.length === 0) return;
     // From north to south, so a pin overlaps the one behind it.
-    const pins = [...spots]
+    const pins = [...shown]
       .sort((a, b) => b.lat - a.lat)
       .map(spot => {
         const element = document.createElement('button');
         element.type = 'button';
         element.className = PIN_CLASS;
-        element.innerHTML = PIN;
+        element.innerHTML = pin(spotKind(spot.species));
         element.setAttribute('aria-label', spotLabel(spot));
         const marker = new Marker({ element, anchor: 'bottom' })
           .setLngLat([spot.lon, spot.lat])
@@ -147,11 +173,12 @@ export default function MapSpots() {
     );
     return () => pins.forEach(({ marker }) => marker.remove());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapRef, spots, labelKey, spotsVisible]);
+  }, [mapRef, spots, labelKey, spotsVisible, spotKindsHidden]);
 
   // Saved where the visitor stands, the map may be looking elsewhere.
   const showSaved = (spot: Spot) => {
     setSpotsVisible(true);
+    setSpotKindVisible(spotKind(spot.species), true);
     if (!target || !('here' in target)) return;
     setCenter([spot.lon, spot.lat]);
     setZoom(Math.max(useMapStore.getState().zoom, SPOT_ZOOM));
@@ -206,6 +233,28 @@ export default function MapSpots() {
               {spotsVisible ? <EyeOff /> : <Eye />}
               {t(spotsVisible ? 'pins.hide' : 'pins.show')}
             </DropdownMenuItem>
+          ) : null}
+          {spots.length > 0 && spotsVisible ? (
+            <DropdownMenuGroup aria-label={t('pins.kinds')}>
+              <DropdownMenuSeparator />
+              {SPOT_KINDS.map(kind => (
+                <DropdownMenuCheckboxItem
+                  key={kind}
+                  className='min-h-11'
+                  checked={!spotKindsHidden.includes(kind)}
+                  onCheckedChange={visible => setSpotKindVisible(kind, visible)}
+                >
+                  <span
+                    aria-hidden='true'
+                    className={cn(
+                      'size-4 shrink-0 rounded-full border-3 bg-spot-pin ring-1 ring-happy-900/75',
+                      RIM[kind].border
+                    )}
+                  />
+                  {t(`pins.${kind}`)}
+                </DropdownMenuCheckboxItem>
+              ))}
+            </DropdownMenuGroup>
           ) : null}
         </DropdownMenuContent>
       </DropdownMenu>

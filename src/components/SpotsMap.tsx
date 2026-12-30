@@ -74,7 +74,7 @@ function fitOptions(container: HTMLElement): maplibregl.FitBoundsOptions {
     padding:
       width >= WIDE_PX
         ? { top: 88, right: 64, bottom: 36, left: Math.min(width / 2, 460) }
-        : { top: 64, right: 40, bottom: 28, left: 40 },
+        : { top: 58, right: 40, bottom: 14, left: 40 },
     maxZoom: CLOSEST,
   };
 }

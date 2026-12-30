@@ -8,7 +8,6 @@ import { ZoomableImage } from '@/components/ZoomableImage';
 import { getSpeciesById } from '@/data/species';
 import { useSpotPhoto } from '@/hooks/use-spot-photo';
 import { useSpotText } from '@/hooks/use-spot-text';
-import { BAND_BUTTON_CLASS } from '@/lib/band-surface';
 import { FORECAST_DAYS } from '@/lib/forecast';
 import {
   CalendarRange,
@@ -100,14 +99,14 @@ function SpotOutlook({
           <div className='flex min-w-0 flex-col gap-1.5'>
             {/* Offline it can be days old; the note on the page says so. */}
             {online ? (
-              <span className='text-xs text-muted-foreground'>
+              <span className='hidden text-xs text-muted-foreground @xl:block'>
                 {t('card.today')}
               </span>
             ) : null}
             <ConditionsMeter score={Math.round(score * 10) / 10} />
           </div>
           {online && last !== null ? (
-            <p className='flex shrink-0 flex-col gap-1.5 text-xs text-muted-foreground'>
+            <p className='hidden shrink-0 flex-col gap-1.5 @xl:flex text-xs text-muted-foreground'>
               {new Intl.DateTimeFormat(i18n.language, {
                 weekday: 'short',
                 day: 'numeric',
@@ -124,7 +123,7 @@ function SpotOutlook({
           ) : null}
         </div>
       ) : seasons.length > 0 ? (
-        <p className='flex items-center gap-2 font-medium text-foreground'>
+        <p className='flex items-center gap-2 text-sm font-medium text-foreground @xl:text-base'>
           <CalendarRange className='size-4 shrink-0 text-primary-text' />
           {inSeason || back === null
             ? tSpecies('groups.now')
@@ -132,14 +131,18 @@ function SpotOutlook({
         </p>
       ) : null}
       {seasons.length > 0 ? (
-        <SeasonBar seasons={seasons} south={south} />
+        <div className='hidden @xl:block'>
+          <SeasonBar seasons={seasons} south={south} />
+        </div>
       ) : null}
     </div>
   );
 }
 
-/** A spot as a plate: its photo with the name on it (the species' photo, or the
- *  land around it, until it has one), how it stands today, the note. */
+/** A spot: its photo (the species', or the land around it, until it has one),
+ *  its name and how it stands today. A low row on a phone and in a dialog, a
+ *  plate with the name on the photo where the list, a container, has the room.
+ *  The note stays in the form. */
 export function SpotCard({
   spot,
   forecast,
@@ -169,10 +172,10 @@ export function SpotCard({
   const Title = inDialog ? DialogTitle : 'h2';
 
   return (
-    <article className='flex h-full flex-col'>
-      {/* A card with little to say gives the photo the row's spare height; one
-          card to a wide row (the list is the container) keeps it low. */}
-      <div className='relative aspect-video w-full shrink-0 grow bg-muted @md:aspect-[5/2] @xl:aspect-video'>
+    <article className='relative grid h-full grid-cols-[6.5rem_minmax(0,1fr)] grid-rows-[auto_1fr] @xl:grid-cols-1 @xl:grid-rows-[1fr_auto]'>
+      {/* 16:9 at least (the ::before); a card with little to say gives the photo
+          the row's spare height. */}
+      <div className='relative col-start-1 row-start-1 row-end-3 bg-muted @xl:row-end-2 @xl:before:block @xl:before:aspect-video'>
         {photo ? (
           <ZoomableImage
             src={photo}
@@ -192,47 +195,52 @@ export function SpotCard({
             className='absolute inset-0'
           />
         )}
-        {/* In a dialog the corner belongs to the X. */}
-        {inDialog ? null : (
-          <Button
-            size='icon'
-            onClick={onEdit}
-            title={tCommon('common.edit')}
-            aria-label={tCommon('common.edit')}
-            className={cn(
-              BAND_BUTTON_CLASS,
-              // 36px to the eye, 44px to a finger.
-              'absolute top-2.5 right-2.5 size-9 before:absolute before:-inset-1'
-            )}
-          >
-            <Pencil />
-          </Button>
-        )}
-        {/* The name on the picture: the band's green rises behind it. A press
-            beside the name still reaches the photo. */}
-        <div className='pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-happy-900 via-happy-900/75 to-transparent p-4 pt-14 text-happy-50 [--ring:var(--happy-100)]'>
-          <Title className='font-display text-xl leading-tight font-semibold text-balance break-words hyphens-auto text-happy-50'>
-            {listed ? (
-              <Link
-                to={speciesPage(listed.id, i18n.language)}
-                className='focus-ring pointer-events-auto rounded-sm font-semibold text-happy-50 hover:text-happy-50 hover:underline'
-              >
-                {speciesLabel(species)}
-              </Link>
-            ) : (
-              speciesLabel(species)
-            )}
-          </Title>
-          <p className='mt-0.5 text-sm text-happy-100'>
-            {t('card.found', { date: dayLabel(spot.found) })}
-          </p>
-        </div>
       </div>
+      {/* The name beside the picture, on it where the card is a plate: the band's
+          green rises behind it. A press beside the name still reaches the
+          photo. */}
+      <div
+        className={cn(
+          'col-start-2 row-start-1 min-w-0 p-3 pb-0 @xl:pointer-events-none @xl:relative @xl:col-start-1 @xl:self-end @xl:bg-linear-to-t @xl:from-happy-900 @xl:via-happy-900/75 @xl:to-transparent @xl:p-4 @xl:pt-14 @xl:[--ring:var(--happy-100)]',
+          inDialog && 'pt-4 pr-18'
+        )}
+      >
+        <Title className='font-display text-lg leading-tight font-semibold text-balance break-words hyphens-auto text-foreground @xl:text-xl @xl:text-happy-50'>
+          {listed ? (
+            <Link
+              to={speciesPage(listed.id, i18n.language)}
+              className='focus-ring pointer-events-auto rounded-sm font-semibold text-foreground hover:text-foreground hover:underline @xl:text-happy-50 @xl:hover:text-happy-50'
+            >
+              {speciesLabel(species)}
+            </Link>
+          ) : (
+            speciesLabel(species)
+          )}
+        </Title>
+        <p className='mt-0.5 text-sm text-muted-foreground @xl:text-happy-100'>
+          {t('card.found', { date: dayLabel(spot.found) })}
+        </p>
+      </div>
+      {/* In a dialog the corner belongs to the X. */}
+      {inDialog ? null : (
+        <Button
+          variant='ghost'
+          size='icon'
+          onClick={onEdit}
+          title={tCommon('common.edit')}
+          aria-label={tCommon('common.edit')}
+          // At the end of the row's icons; on a plate a disc on the photo, 36px
+          // to the eye and 44px to a finger.
+          className='absolute right-1 bottom-0.5 @xl:top-2.5 @xl:right-2.5 @xl:bottom-auto @xl:size-9 @xl:bg-band @xl:text-band-foreground @xl:[--ring:var(--happy-100)] @xl:before:absolute @xl:before:-inset-1 @xl:hover:bg-happy-700 @xl:hover:text-happy-50 @xl:dark:hover:bg-happy-700'
+        >
+          <Pencil />
+        </Button>
+      )}
 
-      <div className='flex min-w-0 flex-col gap-3 p-4 pb-2'>
+      <div className='col-start-2 row-start-2 flex min-w-0 flex-col gap-1 p-3 pt-1.5 pb-0.5 @xl:col-start-1 @xl:gap-3 @xl:p-4 @xl:pb-2'>
         <SpotOutlook spot={spot} forecast={forecast} online={online} />
         {species ? null : (
-          <div className='flex flex-col items-start gap-3'>
+          <div className='hidden flex-col items-start gap-3 @xl:flex'>
             <p className='font-medium text-foreground'>{t('form.species')}</p>
             <Button variant='outline' onClick={onEdit}>
               <Plus />
@@ -240,17 +248,13 @@ export function SpotCard({
             </Button>
           </div>
         )}
-        {spot.note ? (
-          <p className='leading-snug break-words whitespace-pre-line text-foreground'>
-            {spot.note}
-          </p>
-        ) : null}
-
-        <div className='-mx-2 flex flex-wrap *:gap-1.5 *:has-[>svg]:px-2'>
+        <div className='-mx-2 mt-auto flex flex-wrap *:gap-1.5 *:min-w-11 *:has-[>svg]:px-2'>
           {onShow ? (
             <Button variant='ghost' onClick={onShow}>
               <Map />
-              {t('card.showOnMap')}
+              <span className='sr-only @xl:not-sr-only'>
+                {t('card.showOnMap')}
+              </span>
             </Button>
           ) : null}
           {/* Opens Google Maps, which needs a connection. */}
@@ -262,7 +266,9 @@ export function SpotCard({
                 rel='noopener noreferrer'
               >
                 <Navigation />
-                {tMap('featureInfo.getDirections')}
+                <span className={cn(!inDialog && 'sr-only @xl:not-sr-only')}>
+                  {tMap('featureInfo.getDirections')}
+                </span>
               </a>
             </Button>
           ) : null}

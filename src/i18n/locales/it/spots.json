@@ -7,7 +7,12 @@
   "showAll": "Tutti i miei posti",
   "pins": {
     "hide": "Nascondi i miei posti",
-    "show": "Mostra i miei posti"
+    "show": "Mostra i miei posti",
+    "kinds": "Cosa mostrare",
+    "mushroom": "Funghi",
+    "plant": "Piante",
+    "berry": "Bacche e noci",
+    "unknown": "Non classificati"
   },
   "hint": {
     "touch": "Per un altro luogo, tieni premuto sulla mappa.",
