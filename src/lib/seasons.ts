@@ -133,24 +133,3 @@ export function monthsLabel(
     .map(span => monthRange(span, language))
     .join(', ');
 }
-
-/** The month a season out of its time starts again (0-based). */
-export function backInMonth(
-  seasons: Season[],
-  date: Date,
-  south = false
-): number | null {
-  const months = seasonMonthSet(seasons, south);
-  for (let ahead = 1; ahead < 12; ahead++) {
-    const month = (date.getMonth() + ahead) % 12;
-    if (months.has(month)) return month;
-  }
-  return null;
-}
-
-/** A month as it reads after "from": Polish and Russian decline it, as they do
- *  in a date. */
-export const monthInDate = (month: number, language: string): string =>
-  new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long' })
-    .formatToParts(new Date(2026, month, 1))
-    .find(part => part.type === 'month')!.value;

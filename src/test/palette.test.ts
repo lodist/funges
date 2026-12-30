@@ -49,7 +49,8 @@ describe('palette hues', () => {
   //
   // Hue 305 is the fourth: the violet rim of a berry's pin on the map (My
   // spots), asked for by the owner. Four kinds of find have to be told apart at
-  // 3px over any map theme. It is used only by --spot-berry.
+  // 3px over any map theme. It is used only by --spot-berry; a flower's rim,
+  // --spot-flower, borrows the charts' 245.
   //
   // Seven angles is where this stops being a rule. If an eighth appears, colour
   // has scattered and this test should fail.

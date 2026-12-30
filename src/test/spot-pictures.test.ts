@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { RELIEF_TILES, reliefTiles } from '@/lib/relief';
-import { backInMonth, monthInDate } from '@/lib/seasons';
 import { groupSpots } from '@/lib/spot-groups';
 
 describe('spots on their map', () => {
@@ -46,22 +45,5 @@ describe('the relief around a spot', () => {
     expect(own.left + size).toBeGreaterThan(width / 2);
     expect(own.top).toBeLessThanOrEqual(height * 0.38);
     expect(own.top + size).toBeGreaterThan(height * 0.38);
-  });
-});
-
-describe('when a season comes back', () => {
-  it('finds the next month in season, half a year on in the south', () => {
-    const december = new Date(2026, 11, 30);
-    expect(backInMonth(['fall'], december)).toBe(8);
-    expect(backInMonth(['fall'], december, true)).toBe(2);
-    expect(backInMonth(['spring', 'fall'], december)).toBe(2);
-    expect(backInMonth([], december)).toBeNull();
-  });
-
-  it('declines the month where a language does', () => {
-    expect(monthInDate(2, 'en')).toBe('March');
-    expect(monthInDate(2, 'pl')).toBe('marca');
-    expect(monthInDate(2, 'ru')).toBe('марта');
-    expect(monthInDate(2, 'es')).toBe('marzo');
   });
 });

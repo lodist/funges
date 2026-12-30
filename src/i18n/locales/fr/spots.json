@@ -12,7 +12,8 @@
     "mushroom": "Champignons",
     "plant": "Plantes",
     "berry": "Baies et noix",
-    "unknown": "Non classés"
+    "unknown": "Non classés",
+    "flower": "Fleurs"
   },
   "hint": {
     "touch": "Pour un autre endroit, appuyez longuement sur la carte.",
@@ -54,7 +55,6 @@
     "unknown": "Espèce encore inconnue",
     "found": "Trouvé le {{date}}",
     "today": "aujourd’hui",
-    "back": "De retour en {{month}}",
     "showOnMap": "Voir sur la carte"
   },
   "scoreNote": "La note est la prévision du jour pour la zone la plus proche sur la carte, à 5 km au plus. Elle ne vérifie pas le coin lui-même.",

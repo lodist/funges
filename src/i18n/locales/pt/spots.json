@@ -12,7 +12,8 @@
     "mushroom": "Cogumelos",
     "plant": "Plantas",
     "berry": "Frutas silvestres e nozes",
-    "unknown": "Sem classificação"
+    "unknown": "Sem classificação",
+    "flower": "Flores"
   },
   "hint": {
     "touch": "Para outro lugar, toque no mapa e mantenha o dedo.",
@@ -54,7 +55,6 @@
     "unknown": "Espécie ainda desconhecida",
     "found": "Encontrado em {{date}}",
     "today": "hoje",
-    "back": "Volta em {{month}}",
     "showOnMap": "Ver no mapa"
   },
   "scoreNote": "A pontuação é a previsão de hoje para a área mais próxima no mapa, a 5 km no máximo. Ela não verifica o lugar em si.",

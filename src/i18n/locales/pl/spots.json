@@ -12,7 +12,8 @@
     "mushroom": "Grzyby",
     "plant": "Rośliny",
     "berry": "Owoce i orzechy",
-    "unknown": "Nieokreślone"
+    "unknown": "Nieokreślone",
+    "flower": "Kwiaty"
   },
   "hint": {
     "touch": "Aby zapisać inne miejsce, przytrzymaj palec na mapie.",
@@ -54,7 +55,6 @@
     "unknown": "Gatunek jeszcze nieznany",
     "found": "Znaleziono {{date}}",
     "today": "dziś",
-    "back": "Znów od {{month}}",
     "showOnMap": "Pokaż na mapie"
   },
   "scoreNote": "Wynik to dzisiejsza prognoza dla najbliższego obszaru na mapie, oddalonego najwyżej o 5 km. Nie sprawdza samego miejsca.",

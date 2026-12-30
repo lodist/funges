@@ -39,6 +39,7 @@ const PIN_CLASS = `${MARKER_CLASS} focus-ring cursor-pointer rounded-full before
 const RIM: Record<SpotKind, { stroke: string; border: string }> = {
   mushroom: { stroke: 'stroke-spot-mushroom', border: 'border-spot-mushroom' },
   plant: { stroke: 'stroke-spot-plant', border: 'border-spot-plant' },
+  flower: { stroke: 'stroke-spot-flower', border: 'border-spot-flower' },
   berry: { stroke: 'stroke-spot-berry', border: 'border-spot-berry' },
   unknown: { stroke: 'stroke-spot-unknown', border: 'border-spot-unknown' },
 };
@@ -228,7 +229,11 @@ export default function MapSpots() {
           {spots.length > 0 ? (
             <DropdownMenuItem
               className='min-h-11'
-              onSelect={() => setSpotsVisible(!spotsVisible)}
+              onSelect={event => {
+                // Shown again, the kinds to pick from are right below.
+                if (!spotsVisible) event.preventDefault();
+                setSpotsVisible(!spotsVisible);
+              }}
             >
               {spotsVisible ? <EyeOff /> : <Eye />}
               {t(spotsVisible ? 'pins.hide' : 'pins.show')}

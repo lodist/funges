@@ -12,7 +12,8 @@
     "mushroom": "Setas",
     "plant": "Plantas",
     "berry": "Bayas y frutos secos",
-    "unknown": "Sin clasificar"
+    "unknown": "Sin clasificar",
+    "flower": "Flores"
   },
   "hint": {
     "touch": "Para otro lugar, mantén pulsado el mapa.",
@@ -54,7 +55,6 @@
     "unknown": "Especie aún desconocida",
     "found": "Encontrada el {{date}}",
     "today": "hoy",
-    "back": "Vuelve en {{month}}",
     "showOnMap": "Ver en el mapa"
   },
   "scoreNote": "La puntuación es la previsión de hoy para la zona más cercana del mapa, a 5 km como mucho. No comprueba el sitio en sí.",

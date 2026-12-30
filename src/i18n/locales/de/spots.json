@@ -12,7 +12,8 @@
     "mushroom": "Pilze",
     "plant": "Pflanzen",
     "berry": "Beeren und Nüsse",
-    "unknown": "Nicht bestimmt"
+    "unknown": "Nicht bestimmt",
+    "flower": "Blüten"
   },
   "hint": {
     "touch": "Für einen anderen Ort halte den Finger auf die Karte.",
@@ -54,7 +55,6 @@
     "unknown": "Art noch nicht bekannt",
     "found": "Gefunden am {{date}}",
     "today": "heute",
-    "back": "Wieder ab {{month}}",
     "showOnMap": "Auf der Karte zeigen"
   },
   "scoreNote": "Der Wert ist die Prognose von heute für das nächste Gebiet auf der Karte, höchstens 5 km entfernt. Die Stelle selbst wird nicht geprüft.",
