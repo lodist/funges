@@ -120,10 +120,13 @@ test('my spots can be saved and seen without a connection', async ({
   // The form closes once the spot and its photo are kept.
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.reload();
-  await expect(page.getByText('Beech wood')).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Enlarge image' })
   ).toBeVisible();
+  await page.getByRole('button', { name: 'Edit' }).click();
+  await expect(page.getByLabel('Note')).toHaveValue('Beech wood');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   // Google Maps needs a connection.
   await expect(page.getByRole('link', { name: 'Navigate' })).toHaveCount(0);
 
