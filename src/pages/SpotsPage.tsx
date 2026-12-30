@@ -11,9 +11,10 @@ import { useSpotScores } from '@/hooks/use-spot-scores';
 import { useSpotText } from '@/hooks/use-spot-text';
 import { Download, Map, MapPin, Upload } from '@/lib/icons';
 import { isAppleMobileDevice } from '@/lib/platform';
-import { bestScore } from '@/lib/spot-scores';
+import { scoreOf } from '@/lib/spot-scores';
 import {
   importSpots,
+  localDay,
   spotsFromFile,
   spotsToFile,
   SpotsNotSavedError,
@@ -27,8 +28,7 @@ const SPOT_ZOOM = 12;
 /** Hand the file over: iPhones share it (an app on their Home Screen cannot
  *  download), everything else downloads it. */
 async function giveFile(content: string) {
-  const day = new Date().toLocaleDateString('sv');
-  const file = new File([content], `funges-spots-${day}.json`, {
+  const file = new File([content], `funges-spots-${localDay()}.json`, {
     type: 'application/json',
   });
   if (isAppleMobileDevice() && navigator.canShare?.({ files: [file] })) {
@@ -51,7 +51,7 @@ export default function SpotsPage() {
   const { isOnline, isInstalled } = usePWA();
   const { setCenter, setZoom } = useMapStore();
   const spots = useSpots();
-  const { dayLabel, spotLabel } = useSpotText();
+  const { spotLabel } = useSpotText();
   const forecasts = useSpotScores(spots);
   const [target, setTarget] = useState<SpotTarget | null>(null);
   const [message, setMessage] = useState<{ text: string; bad?: true } | null>(
@@ -59,16 +59,13 @@ export default function SpotsPage() {
   );
   const fileInput = useRef<HTMLInputElement>(null);
 
+  const scoreToday = (spot: Spot) =>
+    scoreOf(spot.species?.id, forecasts?.get(spot.id)) ?? -1;
   // The best place to go today first; without scores the newest stays first.
   const sorted = forecasts
-    ? [...spots].sort(
-        (a, b) =>
-          bestScore(b, forecasts.get(b.id)) - bestScore(a, forecasts.get(a.id))
-      )
+    ? [...spots].sort((a, b) => scoreToday(b) - scoreToday(a))
     : spots;
-  const anyScore = sorted.some(
-    spot => bestScore(spot, forecasts?.get(spot.id)) >= 0
-  );
+  const anyScore = spots.some(spot => scoreToday(spot) >= 0);
 
   // Through the store, not the map's address: a spot's place must not end up
   // in a URL, which the browser's history and a server's logs would keep.
@@ -148,14 +145,6 @@ export default function SpotsPage() {
                   key={spot.id}
                   className='flex flex-col gap-4 rounded-card bg-card p-5 elevation-raised sm:p-6'
                 >
-                  <h2 className='text-lg leading-snug font-semibold break-words text-foreground'>
-                    {spot.name ||
-                      t('card.savedOn', {
-                        date: dayLabel(
-                          new Date(spot.created).toLocaleDateString('sv')
-                        ),
-                      })}
-                  </h2>
                   <SpotCard
                     spot={spot}
                     forecast={forecasts.get(spot.id)}
@@ -168,7 +157,7 @@ export default function SpotsPage() {
             </ul>
             {anyScore ? (
               <p className='mt-4 text-sm text-muted-foreground'>
-                {t('scoreNote')}
+                {t(isOnline ? 'scoreNote' : 'scoreNoteOffline')}
               </p>
             ) : null}
           </>

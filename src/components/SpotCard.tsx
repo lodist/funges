@@ -1,26 +1,62 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { DialogTitle } from '@/components/ui/dialog';
 import { getSpeciesById } from '@/data/species';
 import { useSpotText } from '@/hooks/use-spot-text';
 import { Leaf, Map, Navigation, Pencil } from '@/lib/icons';
 import { getScoreColor } from '@/lib/scoreColor';
 import { speciesPage } from '@/lib/seo-pages';
 import { scoreOf, type SpotForecast } from '@/lib/spot-scores';
-import type { Spot } from '@/lib/spots';
-import { getSpeciesImage } from '@/lib/utils';
+import type { Spot, SpotSpecies } from '@/lib/spots';
+import { cn, getSpeciesImage } from '@/lib/utils';
 
-/** A spot: what grows there, when it was last found and today's score. */
+/** The photo of a listed species, a leaf for anything else. Decorative: the
+ *  name stands beside it. */
+export function SpeciesPicture({
+  species,
+  className,
+}: {
+  species: SpotSpecies | null;
+  className: string;
+}) {
+  const id = species?.id && getSpeciesById(species.id) ? species.id : null;
+  const image = id ? getSpeciesImage(id) : null;
+  return (
+    <span
+      className={cn(
+        'relative grid shrink-0 place-items-center overflow-hidden bg-secondary',
+        className
+      )}
+    >
+      {image ? (
+        <img
+          src={image}
+          alt=''
+          className='absolute inset-0 size-full object-cover'
+        />
+      ) : (
+        <Leaf className='size-7 text-secondary-foreground' />
+      )}
+    </span>
+  );
+}
+
+/** A spot: what grows there, when it was found and today's score. */
 export function SpotCard({
   spot,
   forecast,
   online,
+  inDialog = false,
   onEdit,
   onShow,
 }: {
   spot: Spot;
   forecast: SpotForecast | undefined;
   online: boolean;
+  /** The card is all a dialog holds: its name is the dialog's title, and the
+   *  corner belongs to the X. */
+  inDialog?: boolean;
   onEdit: () => void;
   /** Left out where the spot is already on screen, on the map. */
   onShow?: () => void;
@@ -29,82 +65,65 @@ export function SpotCard({
   const { t: tMap } = useTranslation('map');
   const { t: tCommon } = useTranslation('common');
   const { dayLabel, speciesLabel } = useSpotText();
+  const { species } = spot;
+  const score = scoreOf(species?.id, forecast);
+  const Title = inDialog ? DialogTitle : 'h2';
 
   return (
     <>
-      {spot.species.length ? (
-        <ul className='flex flex-col gap-3'>
-          {spot.species.map(entry => {
-            const image = entry.id ? getSpeciesImage(entry.id) : null;
-            const score = scoreOf(entry.id, forecast);
-            return (
-              <li
-                key={entry.id ?? `own:${entry.name}`}
-                className='flex items-center gap-3'
-              >
-                {image ? (
-                  <img
-                    src={image}
-                    alt=''
-                    className='size-12 shrink-0 rounded-lg bg-secondary object-cover'
-                  />
-                ) : (
-                  <span className='grid size-12 shrink-0 place-items-center rounded-lg bg-secondary'>
-                    <Leaf className='size-5 text-secondary-foreground' />
-                  </span>
-                )}
-                <div className='min-w-0 flex-1'>
-                  <p className='text-sm font-semibold break-words text-foreground sm:text-base'>
-                    {entry.id && getSpeciesById(entry.id) ? (
-                      <Link
-                        to={speciesPage(entry.id, i18n.language)}
-                        className='text-foreground hover:underline'
-                      >
-                        {speciesLabel(entry)}
-                      </Link>
-                    ) : (
-                      speciesLabel(entry)
-                    )}
-                  </p>
-                  {entry.found.length ? (
-                    <p className='text-xs text-muted-foreground sm:text-sm'>
-                      {t('card.lastFound', { date: dayLabel(entry.found[0]) })}
-                    </p>
-                  ) : null}
-                </div>
-                {score !== null ? (
-                  <div className='shrink-0 text-right'>
-                    <p className='flex items-center justify-end gap-1.5'>
-                      <span
-                        aria-hidden
-                        className='size-2.5 rounded-full'
-                        style={{ backgroundColor: getScoreColor(score) }}
-                      />
-                      <span className='text-xl leading-tight font-bold text-foreground tabular-nums'>
-                        {score.toLocaleString(i18n.language, {
-                          minimumFractionDigits: 1,
-                          maximumFractionDigits: 1,
-                        })}
-                        <span className='text-sm font-medium text-muted-foreground'>
-                          {'/10'}
-                        </span>
-                      </span>
-                    </p>
-                    <p className='text-xs text-muted-foreground'>
-                      {t('card.today')}
-                    </p>
-                  </div>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className='text-sm text-muted-foreground'>{t('card.unknown')}</p>
-      )}
+      <div className='flex items-center gap-4'>
+        <SpeciesPicture
+          species={species}
+          className='size-20 self-start rounded-xl'
+        />
+        <div
+          className={cn(
+            'flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4',
+            inDialog && 'pr-10'
+          )}
+        >
+          <div className='min-w-0'>
+            <Title className='font-display text-lg leading-snug font-semibold break-words text-foreground'>
+              {species?.id && getSpeciesById(species.id) ? (
+                <Link
+                  to={speciesPage(species.id, i18n.language)}
+                  className='font-semibold text-foreground hover:underline'
+                >
+                  {speciesLabel(species)}
+                </Link>
+              ) : (
+                speciesLabel(species)
+              )}
+            </Title>
+            <p className='text-sm text-muted-foreground'>
+              {t('card.found', { date: dayLabel(spot.found) })}
+            </p>
+          </div>
+          {score !== null ? (
+            <p className='flex shrink-0 items-baseline gap-1.5 text-sm text-muted-foreground'>
+              <span
+                aria-hidden
+                className='size-2.5 rounded-full'
+                style={{ backgroundColor: getScoreColor(score) }}
+              />
+              <span>
+                <span className='text-xl leading-tight font-bold text-foreground tabular-nums'>
+                  {score.toLocaleString(i18n.language, {
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })}
+                </span>
+                {'/10'}
+              </span>
+              {/* Offline it can be days old; the note below the score says so. */}
+              {online ? <span>{t('card.today')}</span> : null}
+            </p>
+          ) : null}
+        </div>
+      </div>
 
       {spot.note ? (
-        <p className='text-sm break-words whitespace-pre-line text-foreground'>
+        <p className='rounded-xl bg-muted px-4 py-3 text-sm break-words whitespace-pre-line text-foreground'>
           {spot.note}
         </p>
       ) : null}

@@ -188,6 +188,27 @@ export default function InstructionsPage() {
             </CardContent>
           </Card>
 
+          <Card className='mb-8'>
+            <CardHeader>
+              <CardTitle className='flex items-center gap-3 text-2xl'>
+                <MapPinned className='h-6 w-6 text-primary-text' />
+                {t('spots.title')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className='space-y-4 text-foreground'>
+              <p>{t('spots.save')}</p>
+              <p>{t('spots.list')}</p>
+              <p>{t('spots.offline')}</p>
+              <p>{t('spots.backup')}</p>
+              <Button asChild variant='outline'>
+                <Link to='/spots'>
+                  <MapPinned />
+                  {t('spots.title')}
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+
           {/* Photo identification. Its own card rather than a line in the
               functions list: it is the only feature that downloads anything, and
               the only one where a misread costs more than a wasted walk. */}

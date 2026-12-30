@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@/i18n';
 import i18n from '@/i18n';
@@ -22,43 +22,69 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+const today = new Date().toLocaleDateString('sv');
+const search = async (text: string) => {
+  await userEvent.click(screen.getByRole('button', { name: /Add a species/ }));
+  await userEvent.type(screen.getByRole('textbox', { name: /own name/ }), text);
+};
+
 describe('the spot form', () => {
-  it('saves a place before anyone knows what grows there', async () => {
+  it('saves a place found today, before anyone knows what grows there', async () => {
     show({ lat: 46.2, lon: 9 });
     await userEvent.click(save());
-    expect(spots()).toMatchObject([{ lat: 46.2, lon: 9, species: [] }]);
+    expect(spots()).toMatchObject([
+      { lat: 46.2, lon: 9, species: null, found: today },
+    ]);
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it('takes a listed species, without a date for a place marked from afar', async () => {
+  it('takes one listed species and another day', async () => {
     show({ lat: 46.2, lon: 9 });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Add a species' })
-    );
-    await userEvent.type(
-      screen.getByRole('textbox', { name: /own name/ }),
-      'boletus edulis'
-    );
+    await search('boletus edulis');
     await userEvent.click(
       screen.getAllByRole('button', { name: /Boletus edulis/i })[0]
     );
+    const day = screen.getByLabelText('Found on');
+    expect(day).toHaveValue(today);
+    fireEvent.change(day, { target: { value: '2026-10-03' } });
     await userEvent.click(save());
-    expect(spots()[0].species).toEqual([{ id: expect.any(String), found: [] }]);
+    expect(spots()).toMatchObject([
+      { species: { id: 'mushroom' }, found: '2026-10-03' },
+    ]);
   });
 
   it('keeps a typed name as a note, never as a species', async () => {
     show({ lat: 46.2, lon: 9 });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Add a species' })
-    );
-    await userEvent.type(
-      screen.getByRole('textbox', { name: /own name/ }),
-      'Orange thing{Enter}'
-    );
+    await search('Orange thing{Enter}');
     expect(screen.getByText('Orange thing')).toBeInTheDocument();
-    expect(spots()).toEqual([]); // Enter picked the name, not the whole form
     await userEvent.click(save());
-    expect(spots()[0].species).toEqual([{ name: 'Orange thing', found: [] }]);
+    expect(spots()[0].species).toEqual({ name: 'Orange thing' });
+  });
+
+  it('keeps the note while the species is chosen, and Escape goes back', async () => {
+    show({ lat: 46.2, lon: 9 });
+    await userEvent.type(screen.getByLabelText('Note'), 'By the oak');
+    await search('x');
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('Note')).toHaveValue('By the oak');
+  });
+
+  it('can go back to not knowing', async () => {
+    const spot = saveSpot({
+      lat: 1,
+      lon: 2,
+      species: { id: 'mushroom' },
+      found: '2026-10-03',
+      note: '',
+    });
+    show({ spot });
+    await userEvent.click(screen.getByRole('button', { name: /Change/ }));
+    await userEvent.click(
+      screen.getByRole('button', { name: "I don't know yet" })
+    );
+    await userEvent.click(save());
+    expect(spots()).toMatchObject([{ species: null, found: '2026-10-03' }]);
   });
 
   it('waits for the position, then takes the best one as found today', async () => {
@@ -88,22 +114,18 @@ describe('the spot form', () => {
     expect(clearWatch).toHaveBeenCalledWith(7);
     at(46.9, 5); // too late, already good
     expect(screen.getByText('Accurate to about 8 m')).toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Add a species' })
-    );
-    await userEvent.type(
-      screen.getByRole('textbox', { name: /own name/ }),
-      'Mine{Enter}'
-    );
     await userEvent.click(save());
-    const today = new Date().toLocaleDateString('sv');
-    expect(spots()).toMatchObject([
-      { lat: 46.2, species: [{ name: 'Mine', found: [today] }] },
-    ]);
+    expect(spots()).toMatchObject([{ lat: 46.2, found: today }]);
   });
 
   it('asks before it deletes', async () => {
-    const spot = saveSpot({ lat: 1, lon: 2, name: 'A', note: '', species: [] });
+    const spot = saveSpot({
+      lat: 1,
+      lon: 2,
+      species: null,
+      found: today,
+      note: '',
+    });
     show({ spot });
     await userEvent.click(screen.getByRole('button', { name: 'Delete spot' }));
     expect(spots()).toHaveLength(1);

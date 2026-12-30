@@ -17,7 +17,7 @@
     "prepareTitle": "Antes de sair",
     "prepare": "Enquanto estiver online, abra Mapas offline e transfira a sua região. O pacote inclui o mapa base e as previsões e é válido durante 7 dias. Aguarde até aparecer como transferido e atualize-o antes de sair se tiver expirado. Instale a aplicação para um reinício offline fiável.",
     "availableTitle": "O que continua disponível",
-    "available": "O mapa base transferido, as previsões, o seletor de espécies, o controlo da previsão, os detalhes das zonas, todos os estilos e a localização continuam disponíveis. O GPS não requer dados móveis, embora possa ser mais lento e necessite de permissão de localização.",
+    "available": "O mapa base transferido, as previsões, o seletor de espécies, o controlo da previsão, os detalhes das zonas, todos os estilos e a localização continuam disponíveis. O GPS não requer dados móveis, embora possa ser mais lento e necessite de permissão de localização. Meus lugares também funciona, mesmo sem um mapa baixado.",
     "unavailableTitle": "O que requer ligação",
     "unavailable": "A identificação por fotografia continua disponível após a transferência única do modelo. Rota para o prato, a navegação Google Maps e os dados da área ficam ocultos offline porque requerem uma ligação à Internet."
   },
@@ -28,6 +28,13 @@
     "theme": "Escolha um tema de mapa: Claro, Escuro, Branco, Dark Matter ou Topográfico",
     "spots": "Mantenha o dedo no mapa, ou clique com o botão direito, para guardar os seus lugares. Só você os vê",
     "numbers": "Exibe classificação numérica"
+  },
+  "spots": {
+    "title": "Meus lugares",
+    "save": "Lembre-se de onde encontrou algo. “Guardar onde estou” usa a sua posição. Para qualquer outro lugar, mantenha o dedo no mapa ou clique com o botão direito do mouse. Depois adicione a espécie, o dia e uma nota. Não sabe o que é? Deixe a espécie em branco e adicione-a mais tarde.",
+    "list": "Você vê os seus lugares como marcadores no mapa e numa lista em Meus lugares, na barra lateral do computador e em Configurações no celular. A lista começa pela melhor previsão de hoje.",
+    "offline": "Meus lugares funciona sem conexão, então você pode guardar e abrir lugares no meio da floresta. Para ver ali também a previsão, baixe a sua região em Mapas offline antes de sair.",
+    "backup": "Só você vê os seus lugares, porque eles só existem no seu dispositivo. Guarde-os num arquivo de vez em quando. Assim você não os perde se ficar sem o celular ou apagar os dados do navegador."
   },
   "mapInteraction": {
     "title": "Clique em uma zona para ver as espécies e sua porcentagem de descoberta:",

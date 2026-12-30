@@ -49,6 +49,11 @@ const REQUIRED: Array<{
     prefix: 'identify',
     keys: Object.keys(enInstructions.identify),
   },
+  {
+    page: 'instructions',
+    prefix: 'spots',
+    keys: Object.keys(enInstructions.spots),
+  },
 ];
 
 describe.each(REQUIRED)(

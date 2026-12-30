@@ -14,7 +14,7 @@ Live at [www.fung.es](https://www.fung.es) and on
   worth looking for there.
 - **Worth Foraging Now**: the species in season near you today.
 - **My spots**: the places where you found something, marked by GPS or on the
-  map, with the species, the dates and today's score. Kept only on the device,
+  map, with the species, the date, a note and today's score. Kept only on the device,
   with a file to back them up.
 - **Species**: 59 species (28 mushrooms, 12 plants, 12 berries, 4 flowers,
   3 nuts) with season, habitat, identification and safety notes.

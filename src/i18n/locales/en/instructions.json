@@ -17,7 +17,7 @@
     "prepareTitle": "Before you leave",
     "prepare": "While online, open Offline Maps and download your region. The package includes the basemap and forecasts and remains valid for 7 days. Wait until it shows as downloaded and update it before leaving if it has expired. Install the app for the most reliable offline restart.",
     "availableTitle": "What remains available",
-    "available": "The downloaded basemap, forecasts, species selector, forecast slider, zone details, every map style and Locate Me remain available. GPS does not require mobile data, although it may be slower and still needs location permission.",
+    "available": "The downloaded basemap, forecasts, species selector, forecast slider, zone details, every map style and Locate Me remain available. GPS does not require mobile data, although it may be slower and still needs location permission. My spots works too, even without a downloaded map.",
     "unavailableTitle": "What needs a connection",
     "unavailable": "Photo ID remains available after its one-time model download. Route to Dish, Google Maps navigation and Area Data are hidden while offline because they require an internet connection."
   },
@@ -28,6 +28,13 @@
     "theme": "Pick a map theme: Light, Dark, White, Dark Matter or Topographic",
     "spots": "Press and hold the map, or right-click it, to save your own spots. Only you can see them",
     "numbers": "Displays Numeric Rating"
+  },
+  "spots": {
+    "title": "My spots",
+    "save": "Remember where you found something. “Save where I am” takes your position. For any other place, press and hold the map, or right-click it with a mouse. Then add the species, the day and a note. Not sure what it is? Leave the species open and add it later.",
+    "list": "Your spots are pins on the map and a list under My spots, in the sidebar on a computer and in Settings on a phone. The list puts the best forecast for today first.",
+    "offline": "My spots works without a connection, so you can save and open spots deep in the woods. To see their forecast there too, download your region in Offline Maps before you leave.",
+    "backup": "Only you can see your spots, because they exist only on your device. Save them to a file now and then. That way they survive a lost phone or cleared browser data."
   },
   "mapInteraction": {
     "title": "Click on a zone to see species and their finding percentage:",

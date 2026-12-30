@@ -19,11 +19,10 @@
     "accuracy": "Précis à environ {{metres}} m",
     "noPosition": "Nous n’avons pas trouvé votre position. Autorisez Funges à y accéder, ou marquez l’endroit sur la carte.",
     "species": "Qu’est-ce qui pousse ici ?",
-    "unknownHint": "Pas encore sûr ? Enregistrez le coin maintenant et ajoutez l’espèce plus tard.",
+    "unknownHint": "Pas encore sûr ? Ajoutez-le plus tard.",
     "addSpecies": "Ajouter une espèce",
-    "removeSpecies": "Retirer {{species}}",
-    "name": "Nom de l’endroit",
-    "namePlaceholder": "Hêtraie derrière la chapelle",
+    "changeSpecies": "Changer",
+    "found": "Date de la trouvaille",
     "note": "Note",
     "notePlaceholder": "Sous le grand chêne, à gauche du chemin",
     "save": "Enregistrer",
@@ -33,25 +32,20 @@
   },
   "picker": {
     "search": "Espèce ou nom de votre choix",
+    "unknown": "Je ne sais pas encore",
     "here": "Dans cette région",
     "elsewhere": "Autres espèces",
     "own": "Ajouter « {{name}} »",
     "ownNote": "Vos propres noms sont une simple note et n’ont pas de prévision."
   },
-  "dates": {
-    "add": "Ajouter une date",
-    "day": "Jour de la trouvaille",
-    "confirm": "Ajouter",
-    "remove": "Retirer {{date}}"
-  },
   "card": {
-    "savedOn": "Enregistré le {{date}}",
     "unknown": "Espèce encore inconnue",
-    "lastFound": "Dernière trouvaille le {{date}}",
+    "found": "Trouvé le {{date}}",
     "today": "aujourd’hui",
     "showOnMap": "Voir sur la carte"
   },
   "scoreNote": "La note est la prévision du jour pour la zone la plus proche sur la carte, à 5 km au plus. Elle ne vérifie pas le coin lui-même.",
+  "scoreNoteOffline": "Vous êtes hors ligne. La note vient de la dernière prévision gardée sur cet appareil, pour la zone la plus proche, à 5 km au plus.",
   "backup": {
     "title": "Gardez une copie",
     "text": "Vos coins n’existent que sur cet appareil. Si vous effacez les données du navigateur ou perdez l’appareil, ils disparaissent. Enregistrez-les de temps en temps dans un fichier.",

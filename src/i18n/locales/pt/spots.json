@@ -19,11 +19,10 @@
     "accuracy": "Precisão de cerca de {{metres}} m",
     "noPosition": "Não conseguimos encontrar a sua posição. Permita que o Funges acesse a localização ou marque o lugar no mapa.",
     "species": "O que cresce aqui?",
-    "unknownHint": "Ainda não sabe? Guarde o lugar agora e adicione a espécie mais tarde.",
+    "unknownHint": "Ainda não sabe? Adicione mais tarde.",
     "addSpecies": "Adicionar uma espécie",
-    "removeSpecies": "Remover {{species}}",
-    "name": "Nome do lugar",
-    "namePlaceholder": "Faial atrás da capela",
+    "changeSpecies": "Mudar",
+    "found": "Data em que encontrou",
     "note": "Nota",
     "notePlaceholder": "Debaixo do carvalho grande, à esquerda do caminho",
     "save": "Guardar",
@@ -33,25 +32,20 @@
   },
   "picker": {
     "search": "Espécie ou nome seu",
+    "unknown": "Ainda não sei",
     "here": "Nesta região",
     "elsewhere": "Outras espécies",
     "own": "Adicionar “{{name}}”",
     "ownNote": "Os nomes que você escreve são só uma nota e não têm previsão."
   },
-  "dates": {
-    "add": "Adicionar uma data",
-    "day": "Dia em que encontrou",
-    "confirm": "Adicionar",
-    "remove": "Remover {{date}}"
-  },
   "card": {
-    "savedOn": "Guardado em {{date}}",
     "unknown": "Espécie ainda desconhecida",
-    "lastFound": "Encontrada pela última vez em {{date}}",
+    "found": "Encontrado em {{date}}",
     "today": "hoje",
     "showOnMap": "Ver no mapa"
   },
   "scoreNote": "A pontuação é a previsão de hoje para a área mais próxima no mapa, a 5 km no máximo. Ela não verifica o lugar em si.",
+  "scoreNoteOffline": "Você está offline. A pontuação vem da última previsão guardada neste dispositivo, para a área mais próxima, a 5 km no máximo.",
   "backup": {
     "title": "Guarde uma cópia",
     "text": "Os seus lugares só existem neste dispositivo. Se você apagar os dados do navegador ou perder o dispositivo, eles desaparecem. Guarde-os num arquivo de vez em quando.",

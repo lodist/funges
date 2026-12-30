@@ -2,7 +2,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FORECAST_REGIONS } from '@/lib/forecast';
 import {
-  bestScore,
   distanceTo,
   FORECAST_TILES,
   regionsAt,
@@ -11,7 +10,6 @@ import {
   todayScores,
   type SpotForecast,
 } from '@/lib/spot-scores';
-import type { Spot } from '@/lib/spots';
 
 const square = [
   [
@@ -22,17 +20,6 @@ const square = [
     { x: 0, y: 0 },
   ],
 ];
-const spot = (...ids: (string | undefined)[]): Spot => ({
-  id: 'a',
-  lat: 46,
-  lon: 9,
-  name: '',
-  note: '',
-  species: ids.map(id => (id ? { id, found: [] } : { name: 'x', found: [] })),
-  created: 0,
-  updated: 0,
-});
-
 describe('the forecast at a spot', () => {
   it('reads the files the map draws', () => {
     const styles = readdirSync('public').filter(name =>
@@ -87,8 +74,5 @@ describe('the forecast at a spot', () => {
     expect(scoreOf('mushroom', undefined)).toBeNull();
     expect(scoreOf(undefined, forecast)).toBeNull();
     expect(scoreOf('not-a-species', forecast)).toBeNull();
-    expect(bestScore(spot(undefined, 'mushroom'), forecast)).toBe(7.2);
-    expect(bestScore(spot(undefined), forecast)).toBe(-1);
-    expect(bestScore(spot(), forecast)).toBe(-1);
   });
 });

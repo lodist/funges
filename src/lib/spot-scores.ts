@@ -10,7 +10,6 @@ import { getSpeciesById } from '@/data/species';
 import type { FORECAST_REGIONS } from '@/lib/forecast';
 import { hydrateOfflineSources } from '@/lib/offlineCache';
 import { protocol } from '@/lib/pmtiles-protocol';
-import type { Spot } from '@/lib/spots';
 import { forecastRegionForCoordinate, REGION_BBOX } from '@/store/mapStore';
 
 type Region = (typeof FORECAST_REGIONS)[number];
@@ -207,8 +206,3 @@ export function scoreOf(
     ? (forecast.scores[id] ?? 0)
     : null;
 }
-
-/** The best score of a spot's species today, -1 without any: what the list is
- *  sorted by. */
-export const bestScore = (spot: Spot, forecast: SpotForecast | undefined) =>
-  Math.max(-1, ...spot.species.map(({ id }) => scoreOf(id, forecast) ?? -1));

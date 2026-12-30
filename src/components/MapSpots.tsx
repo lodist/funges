@@ -5,12 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SpotCard } from '@/components/SpotCard';
 import { SpotDialog, type SpotTarget } from '@/components/SpotDialog';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -190,7 +185,6 @@ export default function MapSpots() {
       {opened ? (
         <OpenedSpot
           spot={opened}
-          label={spotLabel(opened)}
           onClose={() => setOpenId(null)}
           onEdit={() => {
             setOpenId(null);
@@ -209,12 +203,10 @@ export default function MapSpots() {
 
 function OpenedSpot({
   spot,
-  label,
   onClose,
   onEdit,
 }: {
   spot: Spot;
-  label: string;
   onClose: () => void;
   onEdit: () => void;
 }) {
@@ -224,17 +216,17 @@ function OpenedSpot({
   return (
     <Dialog open onOpenChange={open => !open && onClose()}>
       <DialogContent aria-describedby={undefined}>
-        <DialogHeader className='px-8 sm:px-0 sm:pr-10'>
-          <DialogTitle className='break-words'>{label}</DialogTitle>
-        </DialogHeader>
         <SpotCard
           spot={spot}
           forecast={forecast}
           online={isOnline}
+          inDialog
           onEdit={onEdit}
         />
-        {forecast && spot.species.some(entry => entry.id) ? (
-          <p className='text-xs text-muted-foreground'>{t('scoreNote')}</p>
+        {forecast && spot.species?.id ? (
+          <p className='text-xs text-muted-foreground'>
+            {t(isOnline ? 'scoreNote' : 'scoreNoteOffline')}
+          </p>
         ) : null}
       </DialogContent>
     </Dialog>

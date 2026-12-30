@@ -19,11 +19,10 @@
     "accuracy": "Z dokładnością do około {{metres}} m",
     "noPosition": "Nie udało nam się ustalić twojej pozycji. Zezwól Funges na dostęp do lokalizacji albo zaznacz miejsce na mapie.",
     "species": "Co tu rośnie?",
-    "unknownHint": "Jeszcze nie wiesz? Zapisz miejsce teraz, a gatunek dodaj później.",
+    "unknownHint": "Jeszcze nie wiesz? Dodaj później.",
     "addSpecies": "Dodaj gatunek",
-    "removeSpecies": "Usuń {{species}}",
-    "name": "Nazwa miejsca",
-    "namePlaceholder": "Buczyna za kapliczką",
+    "changeSpecies": "Zmień",
+    "found": "Data znalezienia",
     "note": "Notatka",
     "notePlaceholder": "Pod dużym dębem, na lewo od ścieżki",
     "save": "Zapisz",
@@ -33,25 +32,20 @@
   },
   "picker": {
     "search": "Gatunek lub własna nazwa",
+    "unknown": "Jeszcze nie wiem",
     "here": "W tym regionie",
     "elsewhere": "Inne gatunki",
     "own": "Dodaj „{{name}}”",
     "ownNote": "Własne nazwy to tylko notatka i nie mają prognozy."
   },
-  "dates": {
-    "add": "Dodaj datę",
-    "day": "Dzień znalezienia",
-    "confirm": "Dodaj",
-    "remove": "Usuń {{date}}"
-  },
   "card": {
-    "savedOn": "Zapisano {{date}}",
     "unknown": "Gatunek jeszcze nieznany",
-    "lastFound": "Ostatnio znaleziono {{date}}",
+    "found": "Znaleziono {{date}}",
     "today": "dziś",
     "showOnMap": "Pokaż na mapie"
   },
   "scoreNote": "Wynik to dzisiejsza prognoza dla najbliższego obszaru na mapie, oddalonego najwyżej o 5 km. Nie sprawdza samego miejsca.",
+  "scoreNoteOffline": "Jesteś offline. Wynik pochodzi z ostatniej prognozy zapisanej na tym urządzeniu, dla najbliższego obszaru oddalonego najwyżej o 5 km.",
   "backup": {
     "title": "Zachowaj kopię",
     "text": "Twoje miejsca istnieją tylko na tym urządzeniu. Jeśli wyczyścisz dane przeglądarki albo zgubisz urządzenie, znikną. Co jakiś czas zapisz je do pliku.",

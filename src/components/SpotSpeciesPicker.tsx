@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/components/ui/input';
 import {
@@ -6,7 +6,7 @@ import {
   type ForecastRegion,
   speciesNameKey,
 } from '@/data/species';
-import { Plus, Search } from '@/lib/icons';
+import { Check, HelpCircle, Plus, Search } from '@/lib/icons';
 import { NAME_LENGTH, type SpotSpecies } from '@/lib/spots';
 import { getSpeciesImage } from '@/lib/utils';
 
@@ -14,20 +14,18 @@ import { getSpeciesImage } from '@/lib/utils';
 const plain = (text: string) =>
   text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
-const ROW_CLASS =
-  'focus-ring flex min-h-11 w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-happy-50 dark:hover:bg-accent/50';
-
-/** One species for a spot: from the app's list, the region's own first, or
- *  under a name the visitor types. A typed name stays a note. It is not matched
- *  to a species, because the app cannot know the find was that species. */
+/** What grows at a spot: a species of the app's list, the region's own first,
+ *  a name the visitor types, or nothing yet. A typed name stays a note. It is
+ *  not matched to a species, because the app cannot know the find was that
+ *  species. */
 export function SpotSpeciesPicker({
   region,
-  taken,
+  current,
   onPick,
 }: {
   region: ForecastRegion;
-  taken: SpotSpecies[];
-  onPick: (species: Omit<SpotSpecies, 'found'>) => void;
+  current: SpotSpecies | null;
+  onPick: (species: SpotSpecies | null) => void;
 }) {
   const { t, i18n } = useTranslation('spots');
   const { t: tSpecies } = useTranslation('species');
@@ -41,9 +39,8 @@ export function SpotSpeciesPicker({
   }))
     .filter(
       species =>
-        !taken.some(entry => entry.id === species.id) &&
-        (plain(species.label).includes(wanted) ||
-          plain(species.scientificName).includes(wanted))
+        plain(species.label).includes(wanted) ||
+        plain(species.scientificName).includes(wanted)
     )
     .sort((a, b) => a.label.localeCompare(b.label, i18n.language));
   const isHere = (species: (typeof found)[number]) =>
@@ -52,60 +49,60 @@ export function SpotSpeciesPicker({
     { key: 'here', species: found.filter(isHere) },
     { key: 'elsewhere', species: found.filter(species => !isHere(species)) },
   ].filter(group => group.species.length);
-  const canTakeTyped =
-    typed !== '' &&
-    !taken.some(entry => entry.name && plain(entry.name) === wanted);
 
   return (
-    <div className='flex flex-col gap-2'>
+    <div className='flex min-w-0 flex-col gap-3'>
       <div className='relative'>
         <Search className='absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground' />
         <Input
-          autoFocus
+          // On a phone the keyboard would hide the list before it is seen.
+          autoFocus={!window.matchMedia('(pointer: coarse)').matches}
           value={query}
           maxLength={NAME_LENGTH}
           onChange={event => setQuery(event.target.value)}
           onKeyDown={event => {
-            if (event.key !== 'Enter') return;
-            // Not the form's: Enter here would save the spot half filled in.
-            event.preventDefault();
-            if (wanted && found.length === 1) onPick({ id: found[0].id });
-            else if (!found.length && canTakeTyped) onPick({ name: typed });
+            if (event.key !== 'Enter' || !typed) return;
+            if (found.length === 1) onPick({ id: found[0].id });
+            else if (!found.length) onPick({ name: typed });
           }}
           aria-label={t('picker.search')}
           placeholder={t('picker.search')}
           className='pl-11'
         />
       </div>
-      <div className='max-h-64 overflow-y-auto rounded-card bg-muted p-1.5'>
+      {/* One height whatever the search leaves, so the dialog does not jump. */}
+      <div className='h-[min(26rem,55dvh)] overflow-y-auto rounded-card bg-muted p-1.5'>
+        {typed ? null : (
+          <Row
+            picture={
+              <HelpCircle className='size-5 text-secondary-foreground' />
+            }
+            title={t('picker.unknown')}
+            onClick={() => onPick(null)}
+          />
+        )}
         {groups.map(group => (
           <section key={group.key} aria-label={t(`picker.${group.key}`)}>
-            <p className='px-2 pt-2 pb-1 type-micro text-muted-foreground'>
+            <p className='px-2 pt-3 pb-1 type-micro text-muted-foreground'>
               {t(`picker.${group.key}`)}
             </p>
             <ul>
               {group.species.map(species => (
                 <li key={species.id}>
-                  <button
-                    type='button'
-                    className={ROW_CLASS}
+                  <Row
+                    picture={
+                      <img
+                        src={getSpeciesImage(species.id) ?? undefined}
+                        alt=''
+                        loading='lazy'
+                        className='size-full object-cover'
+                      />
+                    }
+                    title={species.label}
+                    detail={<i>{species.scientificName}</i>}
+                    chosen={species.id === current?.id}
                     onClick={() => onPick({ id: species.id })}
-                  >
-                    <img
-                      src={getSpeciesImage(species.id) ?? undefined}
-                      alt=''
-                      loading='lazy'
-                      className='size-10 shrink-0 rounded-lg bg-secondary object-cover'
-                    />
-                    <span className='min-w-0'>
-                      <span className='block text-sm font-medium break-words text-foreground'>
-                        {species.label}
-                      </span>
-                      <span className='block text-xs break-words text-muted-foreground italic'>
-                        {species.scientificName}
-                      </span>
-                    </span>
-                  </button>
+                  />
                 </li>
               ))}
             </ul>
@@ -113,26 +110,53 @@ export function SpotSpeciesPicker({
         ))}
         {/* Last: a listed species of that name is the better pick, it gets a
             forecast. */}
-        {canTakeTyped ? (
-          <button
-            type='button'
-            className={ROW_CLASS}
+        {typed ? (
+          <Row
+            picture={<Plus className='size-5 text-secondary-foreground' />}
+            title={t('picker.own', { name: typed })}
+            detail={t('picker.ownNote')}
             onClick={() => onPick({ name: typed })}
-          >
-            <span className='grid size-10 shrink-0 place-items-center rounded-lg bg-card'>
-              <Plus className='size-4 text-primary-text' />
-            </span>
-            <span className='min-w-0'>
-              <span className='block text-sm font-semibold break-words text-foreground'>
-                {t('picker.own', { name: typed })}
-              </span>
-              <span className='block text-xs text-muted-foreground'>
-                {t('picker.ownNote')}
-              </span>
-            </span>
-          </button>
+          />
         ) : null}
       </div>
     </div>
+  );
+}
+
+function Row({
+  picture,
+  title,
+  detail,
+  chosen = false,
+  onClick,
+}: {
+  picture: ReactNode;
+  title: string;
+  detail?: ReactNode;
+  chosen?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type='button'
+      aria-current={chosen || undefined}
+      onClick={onClick}
+      className='focus-ring flex w-full items-center gap-3 rounded-xl p-1.5 text-left transition-colors hover:bg-happy-50 dark:hover:bg-accent/50'
+    >
+      <span className='grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary'>
+        {picture}
+      </span>
+      <span className='min-w-0 flex-1'>
+        <span className='block text-sm font-medium break-words text-foreground'>
+          {title}
+        </span>
+        {detail ? (
+          <span className='block text-xs break-words text-muted-foreground'>
+            {detail}
+          </span>
+        ) : null}
+      </span>
+      {chosen ? <Check className='mr-2 size-4 text-primary-text' /> : null}
+    </button>
   );
 }

@@ -17,7 +17,7 @@
     "prepareTitle": "Vor dem Ausflug",
     "prepare": "Öffne online die Offline-Karten und lade deine Region herunter. Das Paket enthält die Grundkarte und die Prognosen und ist 7 Tage gültig. Warte, bis es als heruntergeladen angezeigt wird, und aktualisiere es vor dem Ausflug, falls es abgelaufen ist. Installiere die App, damit sie offline zuverlässig neu startet.",
     "availableTitle": "Was verfügbar bleibt",
-    "available": "Die heruntergeladene Grundkarte, Prognosen, Artenauswahl, Prognoseregler, Zonendetails, alle Kartenstile und die Standortfunktion bleiben verfügbar. GPS benötigt keine mobilen Daten, kann aber langsamer sein und braucht die Standortberechtigung.",
+    "available": "Die heruntergeladene Grundkarte, Prognosen, Artenauswahl, Prognoseregler, Zonendetails, alle Kartenstile und die Standortfunktion bleiben verfügbar. GPS benötigt keine mobilen Daten, kann aber langsamer sein und braucht die Standortberechtigung. Auch Meine Fundstellen funktioniert, sogar ohne heruntergeladene Karte.",
     "unavailableTitle": "Was eine Verbindung benötigt",
     "unavailable": "Die Foto-ID bleibt nach dem einmaligen Modelldownload verfügbar. Route zum Gericht, Google-Maps-Navigation und Gebietsdaten werden offline ausgeblendet, da sie eine Internetverbindung benötigen."
   },
@@ -28,6 +28,13 @@
     "theme": "Wähle ein Kartenthema: Hell, Dunkel, Weiss, Dark Matter oder Topografisch",
     "spots": "Halte den Finger auf die Karte oder klicke mit der rechten Maustaste, um eigene Fundstellen zu speichern. Nur du siehst sie",
     "numbers": "Zeigt numerische Bewertung an"
+  },
+  "spots": {
+    "title": "Meine Fundstellen",
+    "save": "Merke dir, wo du etwas gefunden hast. „Meinen Standort speichern“ übernimmt deine Position. Für jeden anderen Ort halte den Finger auf die Karte oder klicke mit der rechten Maustaste darauf. Ergänze dann die Art, den Tag und eine Notiz. Nicht sicher, was es ist? Lass die Art offen und trage sie später nach.",
+    "list": "Du siehst deine Fundstellen als Markierungen auf der Karte und als Liste unter „Meine Fundstellen“, am Computer in der Seitenleiste und am Handy in den Einstellungen. Zuoberst steht die beste Prognose für heute.",
+    "offline": "Meine Fundstellen funktioniert ohne Verbindung. So kannst du auch tief im Wald Stellen speichern und ansehen. Damit du dort auch die Prognose siehst, lade deine Region vorher unter „Offline-Karten“ herunter.",
+    "backup": "Nur du siehst deine Fundstellen, denn es gibt sie nur auf deinem Gerät. Speichere sie ab und zu in einer Datei. So bleiben sie dir erhalten, wenn du das Handy verlierst oder die Browserdaten löschst."
   },
   "mapInteraction": {
     "title": "Klicke auf eine Zone, um Arten und ihren Fundprozentsatz zu sehen:",
