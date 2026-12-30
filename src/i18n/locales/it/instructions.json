@@ -31,10 +31,10 @@
   },
   "spots": {
     "title": "I miei posti",
-    "save": "Ricorda dove hai trovato qualcosa. “Salva dove mi trovo” usa la tua posizione. Per un altro luogo, tieni premuto sulla mappa o fai clic destro con il mouse. Poi aggiungi la specie, il giorno, una nota e, se vuoi, una foto. Non sai cos’è? Lascia vuota la specie e aggiungila più tardi.",
-    "list": "Vedi i tuoi posti come segnaposto sulla mappa e in un elenco in I miei posti, nella barra laterale sul computer e nelle Impostazioni sul telefono. L’elenco comincia dalla migliore previsione di oggi. Il bordo del segnaposto ti dice cosa cresce lì: oro per i funghi, verde per le piante, azzurro per i fiori, viola per bacche e noci, grigio per i posti senza una specie dell’elenco. Con il pulsante a forma di segnaposto sulla mappa puoi nasconderli tutti o solo alcuni gruppi.",
-    "offline": "I miei posti funziona senza connessione, così puoi salvare e aprire i tuoi posti anche nel cuore del bosco. Per vedere lì anche la previsione, scarica la tua regione in Mappe offline prima di partire.",
-    "backup": "Solo tu vedi i tuoi posti, perché esistono solo sul tuo dispositivo. Salvali ogni tanto in un file. Così non li perdi se smarrisci il telefono o cancelli i dati del browser. Decidi tu se includere le foto nel file."
+    "save": "“Salva dove mi trovo” usa la tua posizione. Per un altro luogo, tieni premuto sulla mappa o fai clic destro con il mouse. Puoi aggiungere la specie più tardi.",
+    "list": "Trovi i tuoi posti sulla mappa e nell’elenco I miei posti, che comincia dalla migliore previsione di oggi. Sul telefono l’elenco è nelle Impostazioni.",
+    "offline": "Tutto funziona senza connessione. Per vedere anche la previsione, scarica la tua regione in Mappe offline prima di partire.",
+    "backup": "I tuoi posti esistono solo sul tuo dispositivo, quindi salvali ogni tanto in un file."
   },
   "mapInteraction": {
     "title": "Clicca su una zona per vedere le specie e la loro percentuale di ritrovamento:",
