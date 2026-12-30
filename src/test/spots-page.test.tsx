@@ -62,11 +62,11 @@ describe('the My spots page', () => {
     expect(plate).not.toHaveTextContent('Back in');
   });
 
-  it('says when the season comes back once nothing scores', async () => {
+  it('shows the season alone once nothing scores', async () => {
     const { id } = await spot({ id: 'mushroom' });
     forecasts.current = new Map([[id, forecast(0.4, 0)]]);
     render(<SpotsPage />);
-    expect(card('Porcini')).toHaveTextContent(/Back in [A-Z][a-z]+/);
+    expect(card('Porcini')).toHaveTextContent('JFMAMJJASOND');
     expect(card('Porcini')).not.toHaveTextContent('conditions');
   });
 
