@@ -239,7 +239,7 @@ The map's Habitat view paints _where_ a species can grow, as fine spikes whose h
 
 ### Pins of My spots
 
-White, 18 × 24px, with a `--happy-900` rim and dot (`src/components/MapSpots.tsx`), the same on all five map themes. Green vanished into the woodland, blue reads as "you are here", and the score and spectacle ramps take the warm hues, pink and violet. The visitor can hide them from the pin button's menu.
+`--happy-50`, 18 × 24px, with a `--happy-900` rim and dot (`src/components/MapSpots.tsx`), the same on all five map themes. A mid green vanished into the woodland, blue reads as "you are here", and the score and spectacle ramps take the warm hues, pink and violet. The visitor can hide them from the pin button's menu.
 
 ### Status
 
@@ -894,6 +894,15 @@ Every pick with a lethal or toxic look-alike names it in the Identify page's per
 **Recipes** splits into Ready to cook now (a wild ingredient, or a sibling that cooks like it, scores today) and Later in the year, ordered by when the ingredient returns. The best recipe takes the band as a split hero. Type chips replace the filter dialog.
 
 The meter and the compact look-alike tag are `SpeciesSignals` (Storybook: Molecules/Species signals), so a score and a warning look the same on all three pages.
+
+### My spots (scoped extension)
+
+`src/pages/SpotsPage.tsx` opens on the visitor's own land: the dark basemap in the brand's greens (`GREENS` in `src/components/SpotsMap.tsx`), where the water is the band itself, so the land rises out of the words beside it. Each spot stands on it as its photo in a 52px ring; spots closer than 40px share one place and a count. The map takes no gestures, so a thumb scrolls past it: a press leads to the spot's card, or opens up a shared place. With no spots, or no map on the device, the season's photograph stands there.
+
+- **A card is a plate.** The photo runs to the edges at 4:3 with the name on it, over `--happy-900` rising to 75% behind the text. The visitor's own photo comes first, then the species', then the relief around the spot (`SpotTerrain`), so no card shows an empty tile.
+- **It says when to go.** The conditions meter with today and the forecast's last day once the score reaches 1, as on the map; below that the month the season comes back. `SeasonBar` (shared with the species sheet) sits under both.
+- **No row has a gap.** An odd list opens on one wide plate, photo and text side by side.
+- **Map and list answer each other.** The card under the mouse lights its photo on the map (`--happy-500` ring).
 
 ### Identify (scoped extension)
 

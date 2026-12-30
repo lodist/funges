@@ -57,6 +57,7 @@ import {
   X,
 } from '@/lib/icons';
 import { ONLINE_MAX_ZOOM } from '@/lib/offline-packages';
+import { basemapStyle } from '@/lib/basemap-style';
 import { onStyleLost } from '@/lib/map-style-lost';
 import { protocol } from '@/lib/pmtiles-protocol';
 import { shownPlace } from '@/lib/place-names';
@@ -115,28 +116,6 @@ function startView(): MapView {
   const { center, zoom } = useMapStore.getState();
   return { center, zoom };
 }
-/** Terra's basemap style without its species layers, its sprite and glyph
- *  paths made absolute (the files give them relative to the site). */
-async function basemapStyle(
-  path: string
-): Promise<maplibregl.StyleSpecification> {
-  const base = new URL(import.meta.env.BASE_URL, window.location.origin);
-  // The style picked in Terra's map picker (the store keeps it, shared).
-  const file = path.replace(/^\//, '');
-  const style = (await (
-    await fetch(new URL(file, base))
-  ).json()) as maplibregl.StyleSpecification;
-  if (typeof style.sprite === 'string')
-    style.sprite = new URL(style.sprite, base).href;
-  if (style.glyphs) style.glyphs = decodeURI(new URL(style.glyphs, base).href);
-  // Terra's species layers stay with Terra.
-  const terra = (source: unknown) => String(source).startsWith('overlay-');
-  style.layers = style.layers.filter(l => !('source' in l) || !terra(l.source));
-  for (const id of Object.keys(style.sources))
-    if (terra(id)) delete style.sources[id];
-  return style;
-}
-
 /** The relief layer on or off, if the style has one. */
 const relief = (m: maplibregl.Map, on: boolean) => {
   if (m.getLayer(HILLSHADE_LAYER_ID))

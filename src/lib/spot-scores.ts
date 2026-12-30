@@ -36,6 +36,8 @@ export interface SpotForecast {
   /** Species id to today's score, 0-10. A species the patch does not name
    *  scores 0 there. */
   scores: Record<string, number>;
+  /** The same for the last day of the forecast, where it differs. */
+  lastDay: Record<string, number>;
 }
 
 interface XY {
@@ -52,8 +54,8 @@ interface Tile {
 }
 
 /** The spot's tile, and where in it the spot lies (0-1). */
-export function tilePosition(lat: number, lon: number) {
-  const size = 2 ** ZOOM;
+export function tilePosition(lat: number, lon: number, zoom = ZOOM) {
+  const size = 2 ** zoom;
   const sin = Math.sin((lat * Math.PI) / 180);
   const x = ((lon + 180) / 360) * size;
   const y = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * size;
@@ -92,12 +94,16 @@ export function distanceTo(rings: XY[][], p: XY): number {
   return inside ? 0 : nearest;
 }
 
-/** Today's scores of a patch: `<id>_score`, without day 6's `_score_d6`. */
-export const todayScores = (properties: Record<string, unknown>) =>
+/** A patch's scores: `<id>_score` for today, `<id>_score_d6` for the last day
+ *  of the forecast. */
+export const patchScores = (
+  properties: Record<string, unknown>,
+  suffix: '_score' | '_score_d6'
+) =>
   Object.fromEntries(
     Object.entries(properties)
-      .filter(([key]) => key.endsWith('_score'))
-      .map(([key, value]) => [key.slice(0, -'_score'.length), Number(value)])
+      .filter(([key]) => key.endsWith(suffix))
+      .map(([key, value]) => [key.slice(0, -suffix.length), Number(value)])
   );
 
 const tiles = new Map<string, Promise<Tile | null>>();
@@ -171,7 +177,11 @@ export async function forecastAt(
       const km = (distanceTo(patch.rings, at) / tile.extent) * tileKm;
       if (km > bestKm || (best && km === bestKm)) continue;
       bestKm = km;
-      best = { region, scores: todayScores(patch.properties) };
+      best = {
+        region,
+        scores: patchScores(patch.properties, '_score'),
+        lastDay: patchScores(patch.properties, '_score_d6'),
+      };
     }
     if (best && bestKm === 0) break;
   }
@@ -194,15 +204,17 @@ export async function forecastsAt(
   return new Map(found.flat());
 }
 
-/** Today's score of one of the app's species at a spot; null where the app has
- *  no forecast for it. */
+/** The score of one of the app's species at a spot, today or on the last day of
+ *  the forecast; null where the app has no forecast for it. */
 export function scoreOf(
   id: string | undefined,
-  forecast: SpotForecast | undefined
+  forecast: SpotForecast | undefined,
+  day: 'today' | 'last' = 'today'
 ): number | null {
   if (!id || !forecast) return null;
   const region = forecast.region.toUpperCase();
-  return getSpeciesById(id)?.forecastRegions?.some(r => r === region)
-    ? (forecast.scores[id] ?? 0)
-    : null;
+  if (!getSpeciesById(id)?.forecastRegions?.some(r => r === region))
+    return null;
+  const today = forecast.scores[id] ?? 0;
+  return day === 'today' ? today : (forecast.lastDay[id] ?? today);
 }

@@ -4,6 +4,7 @@
   "lead": "Nur du siehst diese Orte. Sie bleiben auf diesem Gerät und werden nie an uns gesendet.",
   "saveHere": "Meinen Standort speichern",
   "openMap": "Karte öffnen",
+  "showAll": "Alle Fundstellen",
   "pins": {
     "hide": "Fundstellen ausblenden",
     "show": "Fundstellen einblenden"
@@ -48,6 +49,7 @@
     "unknown": "Art noch nicht bekannt",
     "found": "Gefunden am {{date}}",
     "today": "heute",
+    "back": "Wieder ab {{month}}",
     "showOnMap": "Auf der Karte zeigen"
   },
   "scoreNote": "Der Wert ist die Prognose von heute für das nächste Gebiet auf der Karte, höchstens 5 km entfernt. Die Stelle selbst wird nicht geprüft.",

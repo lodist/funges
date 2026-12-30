@@ -117,6 +117,8 @@ import {
   ZoomOut as LucideZoomOut,
   SlidersHorizontal as LucideSlidersHorizontal,
   createLucideIcon,
+  TrendingDown as LucideTrendingDown,
+  TrendingUp as LucideTrendingUp,
 } from 'lucide-react';
 
 /**
@@ -256,6 +258,8 @@ export const Sunset = decorativeByDefault(LucideSunset);
 export const Target = decorativeByDefault(LucideTarget);
 export const Thermometer = decorativeByDefault(LucideThermometer);
 export const Trash2 = decorativeByDefault(LucideTrash2);
+export const TrendingDown = decorativeByDefault(LucideTrendingDown);
+export const TrendingUp = decorativeByDefault(LucideTrendingUp);
 export const Undo2 = decorativeByDefault(LucideUndo2);
 export const Upload = decorativeByDefault(LucideUpload);
 export const User = decorativeByDefault(LucideUser);

@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { lazy, Suspense, useRef, useState, type ChangeEvent } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
@@ -11,7 +11,9 @@ import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
 import { usePWA } from '@/hooks/use-pwa';
 import { useSpotScores } from '@/hooks/use-spot-scores';
 import { useSpotText } from '@/hooks/use-spot-text';
-import { Download, Map, MapPin, Upload } from '@/lib/icons';
+import { BAND_OUTLINE_CLASS, BAND_SURFACE_CLASS } from '@/lib/band-surface';
+import { heroPhoto } from '@/lib/hero-photos';
+import { Download, Lock, Map, MapPin, Upload } from '@/lib/icons';
 import { isAppleMobileDevice } from '@/lib/platform';
 import { scoreOf } from '@/lib/spot-scores';
 import {
@@ -23,7 +25,11 @@ import {
   useSpots,
   type Spot,
 } from '@/lib/spots';
+import { cn } from '@/lib/utils';
 import { useMapStore } from '@/store/mapStore';
+
+// The map's code comes after the page's words.
+const SpotsMap = lazy(() => import('@/components/SpotsMap'));
 
 const SPOT_ZOOM = 12;
 
@@ -63,6 +69,9 @@ export default function SpotsPage() {
     null
   );
   const [withPhotos, setWithPhotos] = useState(true);
+  /** The spot the visitor is on, in the list or on the map. */
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [noMap, setNoMap] = useState(false);
   const [busy, setBusy] = useState(false);
   /** Made of these spots, but waiting for the tap that shares it. */
   const ready = useRef<{ spots: Spot[]; file: File } | null>(null);
@@ -74,7 +83,20 @@ export default function SpotsPage() {
   const sorted = forecasts
     ? [...spots].sort((a, b) => scoreToday(b) - scoreToday(a))
     : spots;
-  const anyScore = spots.some(spot => scoreToday(spot) >= 0);
+  const anyScore = spots.some(spot => scoreToday(spot) >= 1);
+
+  /** From a photo on the map to its card. */
+  const find = (id: string) => {
+    setActiveId(id);
+    const card = document.getElementById(`spot-${id}`);
+    card?.focus({ preventScroll: true });
+    card?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+      block: 'center',
+    });
+  };
 
   // Through the store, not the map's address: a spot's place must not end up
   // in a URL, which the browser's history and a server's logs would keep.
@@ -134,69 +156,122 @@ export default function SpotsPage() {
         description={t('description')}
         canonicalUrl={`${import.meta.env.BASE_URL}spots`}
       />
-      <div className='container mx-auto max-w-3xl px-4 py-8'>
-        <h1 className='text-3xl leading-tight font-semibold text-foreground sm:text-4xl'>
-          {t('title')}
-        </h1>
-        <p className='mt-3 text-muted-foreground'>{t('lead')}</p>
-        <div className='mt-6 flex flex-wrap gap-3'>
-          <Button onClick={() => setTarget({ here: true })}>
-            <MapPin />
-            {t('saveHere')}
-          </Button>
-          <Button variant='outline' asChild>
-            <Link to='/map'>
-              <Map />
-              {t('openMap')}
-            </Link>
-          </Button>
-        </div>
-
-        {spots.length === 0 ? (
-          <section className='mt-8 rounded-card bg-card p-6 elevation-raised'>
-            <h2 className='text-xl font-semibold text-foreground'>
-              {t('empty.title')}
-            </h2>
-            <p className='mt-2 text-muted-foreground'>{t('empty.text')}</p>
-          </section>
-        ) : forecasts === null ? (
-          <SkeletonGroup
-            label={tCommon('common.loading')}
-            className='mt-8 flex flex-col gap-4'
-          >
-            {spots.slice(0, 3).map(spot => (
-              <Skeleton key={spot.id} className='h-44 rounded-card' />
-            ))}
-          </SkeletonGroup>
-        ) : (
-          <>
-            <ul className='mt-8 flex flex-col gap-4'>
-              {sorted.map(spot => (
-                <li
-                  key={spot.id}
-                  className='flex flex-col gap-4 rounded-card bg-card p-5 elevation-raised sm:p-6'
-                >
-                  <SpotCard
-                    spot={spot}
-                    forecast={forecasts.get(spot.id)}
-                    online={isOnline}
-                    onEdit={() => setTarget({ spot })}
-                    onShow={() => show(spot)}
-                  />
-                </li>
-              ))}
-            </ul>
-            {anyScore ? (
-              <p className='mt-4 text-sm text-muted-foreground'>
-                {t(isOnline ? 'scoreNote' : 'scoreNoteOffline')}
+      <div className='container mx-auto max-w-6xl px-4 py-8'>
+        {/* The scene: the words on the band, the visitor's own map beside or
+            below them, a photograph while there is nothing to put on it. */}
+        <header
+          className={cn(
+            BAND_SURFACE_CLASS,
+            '@container relative overflow-hidden rounded-card elevation-raised'
+          )}
+        >
+          <div className='flex flex-col @3xl:min-h-120'>
+            <div className='pointer-events-none relative z-10 flex flex-col items-start gap-5 p-6 *:pointer-events-auto sm:p-8 @3xl:my-auto @3xl:w-112 @3xl:py-12 @3xl:pr-0 @3xl:pl-12'>
+              <h1 className='text-4xl leading-none font-semibold tracking-tight text-balance break-words hyphens-auto text-happy-50 @xs:text-5xl @3xl:text-7xl'>
+                {t('title')}
+              </h1>
+              {spots.length === 0 ? (
+                <p className='text-lg leading-relaxed text-happy-50'>
+                  {t('empty.text')}
+                </p>
+              ) : null}
+              <p className='flex items-start gap-2.5 text-sm leading-relaxed text-happy-100'>
+                <Lock className='mt-0.5 size-4 shrink-0' />
+                {t('lead')}
               </p>
-            ) : null}
-          </>
-        )}
+              <div className='flex flex-wrap gap-3'>
+                <Button onClick={() => setTarget({ here: true })}>
+                  <MapPin />
+                  {t('saveHere')}
+                </Button>
+                <Button
+                  variant='outline'
+                  asChild
+                  className={BAND_OUTLINE_CLASS}
+                >
+                  <Link to='/map'>
+                    <Map />
+                    {t('openMap')}
+                  </Link>
+                </Button>
+              </div>
+            </div>
+            <div className='relative h-80 @3xl:absolute @3xl:inset-0 @3xl:h-auto'>
+              {spots.length > 0 && !noMap ? (
+                <Suspense>
+                  <SpotsMap
+                    spots={sorted}
+                    activeId={activeId}
+                    onPick={find}
+                    onFail={() => setNoMap(true)}
+                  />
+                </Suspense>
+              ) : (
+                <img
+                  src={`${import.meta.env.BASE_URL}${heroPhoto('terra')}`}
+                  alt=''
+                  className='absolute inset-0 size-full object-cover @3xl:left-auto @3xl:w-[calc(100%-31rem)]'
+                />
+              )}
+            </div>
+          </div>
+        </header>
+
+        {/* By the room beside the sidebar, not the screen's width. */}
+        <div className='@container mt-6'>
+          {spots.length === 0 ? null : forecasts === null ? (
+            <SkeletonGroup
+              label={tCommon('common.loading')}
+              className='grid gap-6 @2xl:grid-cols-2'
+            >
+              {spots.slice(0, 4).map(spot => (
+                <Skeleton key={spot.id} className='h-120 rounded-card' />
+              ))}
+            </SkeletonGroup>
+          ) : (
+            <>
+              <ul className='grid gap-6 @2xl:grid-cols-2'>
+                {sorted.map((spot, index) => {
+                  // An odd list opens on a wide card, so no row has a gap.
+                  const lead = index === 0 && sorted.length % 2 === 1;
+                  return (
+                    <li
+                      key={spot.id}
+                      id={`spot-${spot.id}`}
+                      tabIndex={-1}
+                      onPointerEnter={event =>
+                        event.pointerType === 'mouse' && setActiveId(spot.id)
+                      }
+                      onPointerLeave={() => setActiveId(null)}
+                      className={cn(
+                        'focus-ring min-w-0 overflow-hidden rounded-card bg-card elevation-raised',
+                        lead && '@2xl:col-span-2'
+                      )}
+                    >
+                      <SpotCard
+                        spot={spot}
+                        forecast={forecasts.get(spot.id)}
+                        online={isOnline}
+                        lead={lead}
+                        onEdit={() => setTarget({ spot })}
+                        onShow={() => show(spot)}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+              {anyScore ? (
+                <p className='mt-4 text-sm text-muted-foreground'>
+                  {t(isOnline ? 'scoreNote' : 'scoreNoteOffline')}
+                </p>
+              ) : null}
+            </>
+          )}
+        </div>
 
         <section
           aria-labelledby='spots-backup'
-          className='mt-10 border-t border-border pt-8'
+          className='mt-6 rounded-card bg-card p-6 elevation-raised sm:p-8'
         >
           <h2
             id='spots-backup'
@@ -253,7 +328,7 @@ export default function SpotsPage() {
             className={
               message?.bad
                 ? 'mt-3 text-sm text-destructive-text'
-                : 'mt-3 text-sm text-foreground'
+                : 'mt-3 text-sm text-foreground empty:mt-0'
             }
           >
             {message?.text}

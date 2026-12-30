@@ -7,7 +7,7 @@ import {
   regionsAt,
   scoreOf,
   tilePosition,
-  todayScores,
+  patchScores,
   type SpotForecast,
 } from '@/lib/spot-scores';
 
@@ -55,7 +55,10 @@ describe('the forecast at a spot', () => {
 
   it("takes today's scores, not day 6's", () => {
     expect(
-      todayScores({ mushroom_score: 7.2, mushroom_score_d6: 3, name: 'x' })
+      patchScores(
+        { mushroom_score: 7.2, mushroom_score_d6: 3, name: 'x' },
+        '_score'
+      )
     ).toEqual({ mushroom: 7.2 });
   });
 
@@ -67,10 +70,16 @@ describe('the forecast at a spot', () => {
   });
 
   it('scores only listed species, and only where they are forecast', () => {
-    const forecast: SpotForecast = { region: 'se', scores: { mushroom: 7.2 } };
+    const forecast: SpotForecast = {
+      region: 'se',
+      scores: { mushroom: 7.2 },
+      lastDay: { mushroom: 3 },
+    };
     expect(scoreOf('mushroom', forecast)).toBe(7.2);
     // Forecast in the region, not named by the patch: 0 there.
-    expect(scoreOf('mushroom', { region: 'se', scores: {} })).toBe(0);
+    expect(scoreOf('mushroom', { region: 'se', scores: {}, lastDay: {} })).toBe(
+      0
+    );
     expect(scoreOf('mushroom', undefined)).toBeNull();
     expect(scoreOf(undefined, forecast)).toBeNull();
     expect(scoreOf('not-a-species', forecast)).toBeNull();

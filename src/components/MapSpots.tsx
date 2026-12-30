@@ -17,6 +17,7 @@ import { useSpotScores } from '@/hooks/use-spot-scores';
 import { useSpotText } from '@/hooks/use-spot-text';
 import { BAND_ACTIVE_CLASS, BAND_GHOST_CLASS } from '@/lib/band-surface';
 import { Eye, EyeOff, List, MapPin, MapPinOff, Plus } from '@/lib/icons';
+import { scoreOf } from '@/lib/spot-scores';
 import { useSpots, type Spot } from '@/lib/spots';
 import { useMapStore } from '@/store/mapStore';
 
@@ -26,10 +27,10 @@ const STILL_PX = 10;
 /** Close enough to see the wood around a spot just saved. */
 const SPOT_ZOOM = 12;
 const MARKER_CLASS = 'my-spot-marker';
-/** White with a dark rim: the map's own colours take in every hue, and this
+/** The lightest green with a dark rim: the map's own colours take in every hue, and this
  *  stands out from all of them, on every map theme. A finger gets 44px. */
 const PIN_CLASS = `${MARKER_CLASS} focus-ring cursor-pointer rounded-full before:absolute before:-inset-[3px] pointer-coarse:before:-inset-x-[13px] pointer-coarse:before:-inset-y-2.5`;
-const PIN = `<svg aria-hidden="true" width="18" height="24" viewBox="0 0 18 24" class="relative block fill-white stroke-happy-900 drop-shadow-md">
+const PIN = `<svg aria-hidden="true" width="18" height="24" viewBox="0 0 18 24" class="relative block fill-happy-50 stroke-happy-900 drop-shadow-md">
   <path stroke-width="1.5" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
   <circle cx="9" cy="9" r="3" class="fill-happy-900 stroke-none"/>
 </svg>`;
@@ -241,7 +242,16 @@ function OpenedSpot({
   const forecast = useSpotScores([spot])?.get(spot.id);
   return (
     <Dialog open onOpenChange={open => !open && onClose()}>
-      <DialogContent aria-describedby={undefined}>
+      {/* The photo runs to the dialog's edges. */}
+      <DialogContent
+        aria-describedby={undefined}
+        // The card, not its Edit button, which Radix would pick.
+        onOpenAutoFocus={event => {
+          event.preventDefault();
+          (event.currentTarget as HTMLElement).focus();
+        }}
+        className='overflow-hidden outline-none *:data-[slot=dialog-body]:gap-0 *:data-[slot=dialog-body]:p-0'
+      >
         <SpotCard
           spot={spot}
           forecast={forecast}
@@ -249,8 +259,8 @@ function OpenedSpot({
           inDialog
           onEdit={onEdit}
         />
-        {forecast && spot.species?.id ? (
-          <p className='text-xs text-muted-foreground'>
+        {(scoreOf(spot.species?.id, forecast) ?? 0) >= 1 ? (
+          <p className='px-5 pb-5 text-xs text-muted-foreground sm:px-6 sm:pb-6'>
             {t(isOnline ? 'scoreNote' : 'scoreNoteOffline')}
           </p>
         ) : null}
