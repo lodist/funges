@@ -4,6 +4,10 @@
   "lead": "Nur du siehst diese Orte. Sie bleiben auf diesem Gerät und werden nie an uns gesendet.",
   "saveHere": "Meinen Standort speichern",
   "openMap": "Karte öffnen",
+  "pins": {
+    "hide": "Fundstellen ausblenden",
+    "show": "Fundstellen einblenden"
+  },
   "hint": {
     "touch": "Für einen anderen Ort halte den Finger auf die Karte.",
     "mouse": "Für einen anderen Ort klicke mit der rechten Maustaste auf die Karte."

@@ -35,6 +35,8 @@ import {
   Download as LucideDownload,
   Droplets as LucideDroplets,
   ExternalLink as LucideExternalLink,
+  Eye as LucideEye,
+  EyeOff as LucideEyeOff,
   Filter as LucideFilter,
   FlaskConical as LucideFlaskConical,
   Flower2 as LucideFlower2,
@@ -58,6 +60,7 @@ import {
   Map as LucideMap,
   Maximize2 as LucideMaximize2,
   MapPin as LucideMapPin,
+  MapPinOff as LucideMapPinOff,
   MapPinned as LucideMapPinned,
   Hand as LucideHand,
   Minus as LucideMinus,
@@ -183,6 +186,8 @@ export const Database = decorativeByDefault(LucideDatabase);
 export const Download = decorativeByDefault(LucideDownload);
 export const Droplets = decorativeByDefault(LucideDroplets);
 export const ExternalLink = decorativeByDefault(LucideExternalLink);
+export const Eye = decorativeByDefault(LucideEye);
+export const EyeOff = decorativeByDefault(LucideEyeOff);
 export const Filter = decorativeByDefault(LucideFilter);
 export const FlaskConical = decorativeByDefault(LucideFlaskConical);
 export const Flower2 = decorativeByDefault(LucideFlower2);
@@ -206,6 +211,7 @@ export const Mail = decorativeByDefault(LucideMail);
 export const Map = decorativeByDefault(LucideMap);
 export const Maximize2 = decorativeByDefault(LucideMaximize2);
 export const MapPin = decorativeByDefault(LucideMapPin);
+export const MapPinOff = decorativeByDefault(LucideMapPinOff);
 export const MapPinned = decorativeByDefault(LucideMapPinned);
 export const Hand = decorativeByDefault(LucideHand);
 export const Minus = decorativeByDefault(LucideMinus);

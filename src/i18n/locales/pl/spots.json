@@ -4,6 +4,10 @@
   "lead": "Tylko ty widzisz te miejsca. Zostają na tym urządzeniu i nigdy nie są do nas wysyłane.",
   "saveHere": "Zapisz, gdzie jestem",
   "openMap": "Otwórz mapę",
+  "pins": {
+    "hide": "Ukryj moje miejsca",
+    "show": "Pokaż moje miejsca"
+  },
   "hint": {
     "touch": "Aby zapisać inne miejsce, przytrzymaj palec na mapie.",
     "mouse": "Aby zapisać inne miejsce, kliknij mapę prawym przyciskiem myszy."

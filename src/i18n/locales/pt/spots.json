@@ -4,6 +4,10 @@
   "lead": "Só você vê estes lugares. Eles ficam neste dispositivo e nunca são enviados para nós.",
   "saveHere": "Guardar onde estou",
   "openMap": "Abrir o mapa",
+  "pins": {
+    "hide": "Ocultar meus lugares",
+    "show": "Mostrar meus lugares"
+  },
   "hint": {
     "touch": "Para outro lugar, toque no mapa e mantenha o dedo.",
     "mouse": "Para outro lugar, clique com o botão direito no mapa."

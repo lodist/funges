@@ -4,6 +4,10 @@
   "lead": "Only you can see these places. They stay on this device and are never sent to us.",
   "saveHere": "Save where I am",
   "openMap": "Open the map",
+  "pins": {
+    "hide": "Hide my spots",
+    "show": "Show my spots"
+  },
   "hint": {
     "touch": "For another place, press and hold the map.",
     "mouse": "For another place, right-click the map."

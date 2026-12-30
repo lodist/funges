@@ -220,6 +220,16 @@ describe('setMapStyleIndex', () => {
   });
 });
 
+describe('the pins of My spots', () => {
+  it('show until they are hidden, and the choice is kept', () => {
+    expect(useMapStore.getState().spotsVisible).toBe(true);
+    useMapStore.getState().setSpotsVisible(false);
+    expect(useMapStore.getState().spotsVisible).toBe(false);
+    expect(localStorage.getItem('spotsVisible')).toBe('false');
+    useMapStore.getState().setSpotsVisible(true);
+  });
+});
+
 describe('MAP_THEMES', () => {
   it('has exactly 5 themes, each pointing at a valid style index', () => {
     expect(MAP_THEMES).toHaveLength(5);
