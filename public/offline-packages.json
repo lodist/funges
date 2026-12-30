@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T06:55:14.101490Z",
+  "generatedAt": "2026-12-30T13:12:03.798863Z",
   "packages": [
     {
       "id": "eu",
@@ -140,7 +140,7 @@
       "minZoom": 3,
       "maxZoom": 8,
       "version": "b52b2c111b76",
-      "updatedAt": "2026-12-30T02:56:56Z",
+      "updatedAt": "2026-12-30T09:27:48Z",
       "published": true,
       "resources": [
         {
