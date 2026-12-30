@@ -3,6 +3,7 @@ import { Link, useLocation } from '@tanstack/react-router';
 import {
   LayoutGrid,
   Map,
+  MapPinned,
   Database,
   ChefHat,
   BookOpen,
@@ -111,6 +112,12 @@ export const AppSidebar = (props: React.ComponentProps<typeof Sidebar>) => {
         title: t('worthForagingNow'),
         url: `${basePath}worth-foraging-now`,
         icon: CalendarRange,
+        isActive: false,
+      },
+      {
+        title: t('spots'),
+        url: `${basePath}spots`,
+        icon: MapPinned,
         isActive: false,
       },
       {

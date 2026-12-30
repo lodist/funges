@@ -14,6 +14,13 @@
     "title": "Dati di Localizzazione",
     "content": "Per centrare la mappa sulla tua posizione e mostrare i punti di raccolta vicini, l'app richiede l'accesso alla posizione del tuo dispositivo. Questa posizione viene utilizzata solo sul tuo dispositivo per visualizzare la mappa e non viene mai trasmessa o memorizzata sui nostri server. Puoi negare o revocare questo permesso in qualsiasi momento nelle impostazioni del browser o del dispositivo senza perdere l'accesso al resto dell'app."
   },
+  "spots": {
+    "title": "I posti che salvi",
+    "content": "I posti che salvi in I miei posti restano solo nella memoria dell’app sul tuo dispositivo. Luoghi, specie, date, note e foto non ci vengono mai inviati e non possiamo vederli. Puoi eliminare ogni posto nell’app, e cancellando i dati dell’app li elimini tutti.",
+    "photo": "Una foto che aggiungi a un posto viene rimpicciolita e salvata senza la posizione e gli altri dati che la fotocamera vi nasconde. Lascia il tuo dispositivo solo se passi a qualcuno un file che include le foto.",
+    "score": "Per mostrare un posto sulla mappa, o la sua previsione di oggi, l’app scarica la mappa della zona circostante, come fa per qualsiasi luogo che guardi. La richiesta non dice che lì hai salvato un posto.",
+    "sharing": "La posizione di un posto lascia il tuo dispositivo solo se la invii tu: quando tocchi Naviga, che apre il luogo in Google Maps, o quando passi a qualcuno un file con i tuoi posti."
+  },
   "photos": {
     "title": "Foto e identificazione delle specie",
     "content": "L'identificazione delle specie da una foto funziona interamente sul tuo dispositivo. Le foto che scatti o selezioni vengono analizzate localmente nel browser e non vengono mai caricate, mai trasmesse a nessun server e mai conservate da questo servizio. Nulla di una foto lascia il tuo dispositivo, comprese le informazioni sulla posizione che la fotocamera vi ha registrato.",
@@ -49,7 +56,7 @@
     "intro": "Per qualsiasi domanda o preoccupazione riguardo questa Informativa sulla Privacy, contatta:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Ultimo aggiornamento: 07.11.2026",
+  "lastUpdated": "Ultimo aggiornamento: 30.12.2026",
   "accounts": {
     "title": "Account Huerta",
     "content": "Accedi a Huerta con il tuo account Google. Google ci comunica il tuo indirizzo email e un numero che identifica il tuo account Google; li conserviamo, insieme alla tua lingua e al tuo fuso orario, perché tu possa accedere da qualsiasi dispositivo e ricevere gli avvisi all’ora giusta. Conserviamo i tuoi orti: i nomi, i piani e la posizione arrotondata a circa 1 km, mai il tuo indirizzo.",

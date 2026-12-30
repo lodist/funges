@@ -14,6 +14,13 @@
     "title": "Standortdaten",
     "content": "Um die Karte auf deinem Standort zu zentrieren und Sammelstellen in der Nähe anzuzeigen, fragt die App nach Zugriff auf den Standort deines Geräts. Dieser Standort wird ausschliesslich auf deinem Gerät verwendet, um die Karte anzuzeigen, und wird niemals an unsere Server übertragen oder dort gespeichert. Du kannst diese Berechtigung jederzeit in den Einstellungen deines Browsers oder Geräts verweigern oder widerrufen, ohne den Zugriff auf den Rest der App zu verlieren."
   },
+  "spots": {
+    "title": "Deine gespeicherten Fundstellen",
+    "content": "Die Fundstellen, die du unter Meine Fundstellen speicherst, liegen nur im Speicher der App auf deinem Gerät. Orte, Arten, Daten, Notizen und Fotos werden nie an uns gesendet und wir können sie nicht sehen. Du kannst jede Fundstelle in der App löschen. Wenn du die Daten der App löschst, sind alle weg.",
+    "photo": "Ein Foto, das du einer Fundstelle hinzufügst, wird verkleinert und ohne den Standort und die anderen Angaben gespeichert, die die Kamera darin versteckt. Es verlässt dein Gerät nur, wenn du eine Datei weitergibst, die die Fotos enthält.",
+    "score": "Um eine Fundstelle auf der Karte oder ihre Prognose für heute zu zeigen, lädt die App die Karte der Umgebung herunter, wie bei jedem Ort, den du dir ansiehst. Aus der Anfrage geht nicht hervor, dass du dort eine Fundstelle gespeichert hast.",
+    "sharing": "Der Ort einer Fundstelle verlässt dein Gerät nur, wenn du ihn selbst verschickst: wenn du auf Navigieren tippst, was den Ort in Google Maps öffnet, oder wenn du eine Datei mit deinen Fundstellen weitergibst."
+  },
   "photos": {
     "title": "Fotos und Identifizierung von Arten",
     "content": "Die Identifizierung von Arten anhand eines Fotos läuft vollständig auf deinem Gerät. Fotos, die du aufnimmst oder auswählst, werden lokal in deinem Browser analysiert und niemals hochgeladen, niemals an einen Server übertragen und von diesem Dienst niemals gespeichert. Nichts von einem Foto verlässt dein Gerät, auch keine Standortangaben, die deine Kamera darin hinterlegt hat.",
@@ -49,7 +56,7 @@
     "intro": "Bei Fragen oder Anliegen zu dieser Datenschutzerklärung wende dich bitte an:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Letzte Aktualisierung am: 07.11.2026",
+  "lastUpdated": "Letzte Aktualisierung am: 30.12.2026",
   "accounts": {
     "title": "Huerta-Konten",
     "content": "Du meldest dich bei Huerta mit deinem Google-Konto an. Google teilt uns deine E-Mail-Adresse und eine Nummer mit, die dein Google-Konto kennzeichnet; wir speichern beides zusammen mit deiner Sprache und Zeitzone, damit du dich auf jedem Gerät anmelden kannst und die Hinweise zur richtigen Zeit bekommst. Wir speichern deine Gärten: ihre Namen, ihre Pläne und ihren Ort, auf etwa 1 km gerundet, nie deine Adresse.",

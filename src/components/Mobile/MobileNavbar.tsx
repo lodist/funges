@@ -83,6 +83,7 @@ export default function MobileNavbar({ hidden }: MobileNavbarProps) {
                 (shouldShowOfflineFeatures &&
                   pathname === `${basePath}offline`) ||
                 isAt(`${basePath}species`) ||
+                pathname === `${basePath}spots` ||
                 pathname === `${basePath}instructions` ||
                 pathname === `${basePath}huerta/instructions` ||
                 pathname === `${basePath}support` ||

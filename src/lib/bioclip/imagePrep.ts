@@ -166,17 +166,8 @@ function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
 }
 
 /**
- * Decode a photo, correcting orientation, and downscale it.
- *
- * `imageOrientation: 'from-image'` applies the EXIF rotation for free. Without
- * it, photos taken in portrait on a phone arrive rotated 90 degrees, and the
- * model would be classifying a sideways mushroom with no indication anything was
- * wrong. That is worth more than it looks: no dependency, one option.
- *
- * The downscale to a 1024px long edge is for memory and latency on a phone, not
- * accuracy — `preprocessToTensor` resizes to 224 anyway. Doing it here keeps a
- * 12-megapixel capture from being held as full-size RGBA (~48MB) alongside a
- * ~280MB model.
+ * Decode a photo and draw it upright on a canvas, its long edge no longer than
+ * `maxLongEdge`.
  *
  * Throws `BlankImageError` when the decode yielded no signal. That is not
  * defensive padding: an Android phone produced species rows with 6/5/3%
@@ -184,7 +175,7 @@ function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
  * asked to classify pixels nobody had ever seen. Showing toxicity candidates for
  * an image the app failed to read is the worst failure this feature has.
  */
-export async function prepareImage(file: Blob): Promise<PreparedImage> {
+export async function drawPhoto(file: Blob, maxLongEdge: number) {
   const decoded = await decodePhoto(file);
   const sourceWidth = decoded.image.width;
   const sourceHeight = decoded.image.height;
@@ -192,7 +183,7 @@ export async function prepareImage(file: Blob): Promise<PreparedImage> {
   try {
     const scale = Math.min(
       1,
-      MAX_LONG_EDGE / Math.max(sourceWidth, sourceHeight)
+      maxLongEdge / Math.max(sourceWidth, sourceHeight)
     );
     const width = Math.max(1, Math.round(sourceWidth * scale));
     const height = Math.max(1, Math.round(sourceHeight * scale));
@@ -210,32 +201,47 @@ export async function prepareImage(file: Blob): Promise<PreparedImage> {
     ctx.imageSmoothingQuality = 'high';
     await drawDecodedPhoto(decoded, ctx, width, height);
 
-    const data = ctx.getImageData(0, 0, width, height);
-    const { mean, stddev } = pixelStats(data.data);
+    const { data } = ctx.getImageData(0, 0, width, height);
     const stats: ImageStats = {
       sourceWidth,
       sourceHeight,
       width,
       height,
-      mean,
-      stddev,
+      ...pixelStats(data),
     };
-
-    if (stddev < MIN_PIXEL_STDDEV) throw new BlankImageError(stats);
-
-    // The thumbnail comes from the DOWNSCALED canvas, not the original file.
-    // `URL.createObjectURL(file)` hands the <img> the full-resolution capture,
-    // which a phone browser can decline to render outright — that is why the
-    // thumbnail was missing on Android while desktop was fine. A ~1024px JPEG
-    // always renders, and it also proves the canvas holds what we think it does:
-    // if the tensor is blank, so is the thumbnail.
-    const previewBlob = await canvasToBlob(canvas);
-    return {
-      rgba: { width, height, data: data.data },
-      previewUrl: URL.createObjectURL(previewBlob ?? file),
-      stats,
-    };
+    if (stats.stddev < MIN_PIXEL_STDDEV) throw new BlankImageError(stats);
+    return { canvas, data, stats };
   } finally {
     if (decoded.kind === 'bitmap') decoded.image.close();
   }
+}
+
+/**
+ * Decode a photo, correcting orientation, and downscale it.
+ *
+ * `imageOrientation: 'from-image'` applies the EXIF rotation for free. Without
+ * it, photos taken in portrait on a phone arrive rotated 90 degrees, and the
+ * model would be classifying a sideways mushroom with no indication anything was
+ * wrong. That is worth more than it looks: no dependency, one option.
+ *
+ * The downscale to a 1024px long edge is for memory and latency on a phone, not
+ * accuracy — `preprocessToTensor` resizes to 224 anyway. Doing it here keeps a
+ * 12-megapixel capture from being held as full-size RGBA (~48MB) alongside a
+ * ~280MB model.
+ */
+export async function prepareImage(file: Blob): Promise<PreparedImage> {
+  const { canvas, data, stats } = await drawPhoto(file, MAX_LONG_EDGE);
+
+  // The thumbnail comes from the DOWNSCALED canvas, not the original file.
+  // `URL.createObjectURL(file)` hands the <img> the full-resolution capture,
+  // which a phone browser can decline to render outright — that is why the
+  // thumbnail was missing on Android while desktop was fine. A ~1024px JPEG
+  // always renders, and it also proves the canvas holds what we think it does:
+  // if the tensor is blank, so is the thumbnail.
+  const previewBlob = await canvasToBlob(canvas);
+  return {
+    rgba: { width: stats.width, height: stats.height, data },
+    previewUrl: URL.createObjectURL(previewBlob ?? file),
+    stats,
+  };
 }

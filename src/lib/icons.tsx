@@ -35,6 +35,8 @@ import {
   Download as LucideDownload,
   Droplets as LucideDroplets,
   ExternalLink as LucideExternalLink,
+  Eye as LucideEye,
+  EyeOff as LucideEyeOff,
   Filter as LucideFilter,
   FlaskConical as LucideFlaskConical,
   Flower2 as LucideFlower2,
@@ -45,6 +47,7 @@ import {
   Heart as LucideHeart,
   HelpCircle as LucideHelpCircle,
   ImageIcon as LucideImageIcon,
+  ImagePlus as LucideImagePlus,
   Info as LucideInfo,
   LayoutGrid as LucideLayoutGrid,
   Leaf as LucideLeaf,
@@ -57,6 +60,7 @@ import {
   Map as LucideMap,
   Maximize2 as LucideMaximize2,
   MapPin as LucideMapPin,
+  MapPinOff as LucideMapPinOff,
   MapPinned as LucideMapPinned,
   Hand as LucideHand,
   Minus as LucideMinus,
@@ -71,6 +75,7 @@ import {
   Palette as LucidePalette,
   PanelLeftIcon as LucidePanelLeftIcon,
   Pause as LucidePause,
+  Pencil as LucidePencil,
   Play as LucidePlay,
   Plus as LucidePlus,
   QrCode as LucideQrCode,
@@ -99,6 +104,7 @@ import {
   Thermometer as LucideThermometer,
   Trash2 as LucideTrash2,
   Undo2 as LucideUndo2,
+  Upload as LucideUpload,
   User as LucideUser,
   Users as LucideUsers,
   Volume2 as LucideVolume2,
@@ -111,6 +117,8 @@ import {
   ZoomOut as LucideZoomOut,
   SlidersHorizontal as LucideSlidersHorizontal,
   createLucideIcon,
+  TrendingDown as LucideTrendingDown,
+  TrendingUp as LucideTrendingUp,
 } from 'lucide-react';
 
 /**
@@ -180,6 +188,8 @@ export const Database = decorativeByDefault(LucideDatabase);
 export const Download = decorativeByDefault(LucideDownload);
 export const Droplets = decorativeByDefault(LucideDroplets);
 export const ExternalLink = decorativeByDefault(LucideExternalLink);
+export const Eye = decorativeByDefault(LucideEye);
+export const EyeOff = decorativeByDefault(LucideEyeOff);
 export const Filter = decorativeByDefault(LucideFilter);
 export const FlaskConical = decorativeByDefault(LucideFlaskConical);
 export const Flower2 = decorativeByDefault(LucideFlower2);
@@ -190,6 +200,7 @@ export const Grape = decorativeByDefault(LucideGrape);
 export const Heart = decorativeByDefault(LucideHeart);
 export const HelpCircle = decorativeByDefault(LucideHelpCircle);
 export const ImageIcon = decorativeByDefault(LucideImageIcon);
+export const ImagePlus = decorativeByDefault(LucideImagePlus);
 export const Info = decorativeByDefault(LucideInfo);
 export const LayoutGrid = decorativeByDefault(LucideLayoutGrid);
 export const Leaf = decorativeByDefault(LucideLeaf);
@@ -202,6 +213,7 @@ export const Mail = decorativeByDefault(LucideMail);
 export const Map = decorativeByDefault(LucideMap);
 export const Maximize2 = decorativeByDefault(LucideMaximize2);
 export const MapPin = decorativeByDefault(LucideMapPin);
+export const MapPinOff = decorativeByDefault(LucideMapPinOff);
 export const MapPinned = decorativeByDefault(LucideMapPinned);
 export const Hand = decorativeByDefault(LucideHand);
 export const Minus = decorativeByDefault(LucideMinus);
@@ -218,6 +230,7 @@ export const Navigation = decorativeByDefault(LucideNavigation);
 export const Palette = decorativeByDefault(LucidePalette);
 export const PanelLeftIcon = decorativeByDefault(LucidePanelLeftIcon);
 export const Pause = decorativeByDefault(LucidePause);
+export const Pencil = decorativeByDefault(LucidePencil);
 export const Play = decorativeByDefault(LucidePlay);
 export const Plus = decorativeByDefault(LucidePlus);
 export const QrCode = decorativeByDefault(LucideQrCode);
@@ -245,7 +258,10 @@ export const Sunset = decorativeByDefault(LucideSunset);
 export const Target = decorativeByDefault(LucideTarget);
 export const Thermometer = decorativeByDefault(LucideThermometer);
 export const Trash2 = decorativeByDefault(LucideTrash2);
+export const TrendingDown = decorativeByDefault(LucideTrendingDown);
+export const TrendingUp = decorativeByDefault(LucideTrendingUp);
 export const Undo2 = decorativeByDefault(LucideUndo2);
+export const Upload = decorativeByDefault(LucideUpload);
 export const User = decorativeByDefault(LucideUser);
 export const Users = decorativeByDefault(LucideUsers);
 export const Volume2 = decorativeByDefault(LucideVolume2);

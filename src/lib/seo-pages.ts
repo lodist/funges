@@ -456,6 +456,13 @@ export const APP_PAGES: AppPage[] = [
     description: 'common:common.appDescription',
     noindex: true,
   },
+  // Each visitor's own places: empty for a search engine.
+  {
+    path: '/spots/',
+    title: 'spots:title',
+    description: 'spots:description',
+    noindex: true,
+  },
   {
     path: '/offline/',
     title: 'offline:title',

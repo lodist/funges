@@ -12,6 +12,8 @@ interface ZoomableImageProps {
   /** The thumbnail's frame: size, shape, background. */
   className?: string;
   imgClassName?: string;
+  /** The enlarged picture's size, for one that is not square. */
+  zoomedClassName?: string;
   /** Overlays drawn on the thumbnail, such as a tint. */
   children?: ReactNode;
 }
@@ -26,6 +28,7 @@ export function ZoomableImage({
   alt = '',
   className,
   imgClassName,
+  zoomedClassName,
   children,
 }: ZoomableImageProps) {
   const { t } = useTranslation('common');
@@ -99,7 +102,10 @@ export function ZoomableImage({
               src={src}
               alt=''
               data-state={state}
-              className='data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:zoom-in-90 data-[state=closed]:zoom-out-90 data-[state=closed]:fill-mode-forwards size-[min(100cqw,100cqh,36rem)] rounded-card object-contain elevation-floating transition-none duration-base ease-standard'
+              className={cn(
+                'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:zoom-in-90 data-[state=closed]:zoom-out-90 data-[state=closed]:fill-mode-forwards size-[min(100cqw,100cqh,36rem)] rounded-card object-contain elevation-floating transition-none duration-base ease-standard',
+                zoomedClassName
+              )}
             />
           </div>,
           document.body

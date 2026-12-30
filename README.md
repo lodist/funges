@@ -13,6 +13,10 @@ Live at [www.fung.es](https://www.fung.es) and on
   US, Australia and New Zealand. Tap a place to see what is worth looking for
   there.
 - **Worth Foraging Now**: the species in season near you today.
+- **My spots**: the places where you found something, marked by GPS or on the
+  map, with the species, the date, a note, a photo and today's
+  score. Kept only on the device,
+  with a file to back them up.
 - **Species**: 59 species (28 mushrooms, 12 plants, 12 berries, 4 flowers,
   3 nuts) with season, habitat, identification and safety notes.
 - **Recipes**: 44 recipes built on wild ingredients, with a route past the

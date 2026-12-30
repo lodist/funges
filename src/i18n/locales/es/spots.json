@@ -1,0 +1,78 @@
+{
+  "title": "Mis sitios",
+  "description": "Los lugares donde encontraste algo, cada uno con la previsión de hoy. Guardados solo en tu dispositivo.",
+  "lead": "Solo tú ves estos lugares. Se quedan en este dispositivo y nunca se nos envían.",
+  "saveHere": "Guardar dónde estoy",
+  "openMap": "Abrir el mapa",
+  "showAll": "Todos mis sitios",
+  "pins": {
+    "hide": "Ocultar mis sitios",
+    "show": "Mostrar mis sitios",
+    "kinds": "Qué mostrar",
+    "mushroom": "Setas",
+    "plant": "Plantas",
+    "berry": "Bayas y frutos secos",
+    "unknown": "Sin clasificar",
+    "flower": "Flores"
+  },
+  "hint": {
+    "touch": "Para otro lugar, mantén pulsado el mapa.",
+    "mouse": "Para otro lugar, haz clic derecho en el mapa."
+  },
+  "empty": {
+    "title": "Aún no tienes sitios",
+    "text": "Guarda el lugar donde estás ahora. Para cualquier otro, abre el mapa y mantén pulsado ese punto, o haz clic derecho con el ratón."
+  },
+  "form": {
+    "new": "Guardar un sitio",
+    "edit": "Editar el sitio",
+    "locating": "Buscando tu posición…",
+    "accuracy": "Precisión de unos {{metres}} m",
+    "noPosition": "No hemos podido encontrar tu posición. Permite a Funges acceder a la ubicación o marca el lugar en el mapa.",
+    "species": "¿Qué crece aquí?",
+    "unknownHint": "¿Aún no lo sabes? Añádelo más tarde.",
+    "addSpecies": "Añadir una especie",
+    "changeSpecies": "Cambiar",
+    "found": "Fecha del hallazgo",
+    "note": "Nota",
+    "notePlaceholder": "Bajo el roble grande, a la izquierda del camino",
+    "photo": "Foto",
+    "photoFailed": "No se puede leer esta foto. Prueba con otra.",
+    "save": "Guardar",
+    "notSaved": "Tu navegador no ha podido guardar el cambio. Libera espacio en el dispositivo o sal de la navegación privada e inténtalo de nuevo.",
+    "delete": "Eliminar el sitio",
+    "deleteText": "¿Eliminar este sitio para siempre? No se puede recuperar."
+  },
+  "picker": {
+    "search": "Especie o nombre propio",
+    "unknown": "Aún no lo sé",
+    "here": "En esta región",
+    "elsewhere": "Otras especies",
+    "own": "Añadir «{{name}}»",
+    "ownNote": "Tus propios nombres son solo una nota y no tienen previsión."
+  },
+  "card": {
+    "unknown": "Especie aún desconocida",
+    "found": "Encontrada el {{date}}",
+    "today": "hoy",
+    "showOnMap": "Ver en el mapa"
+  },
+  "scoreNote": "La puntuación es la previsión de hoy para la zona más cercana del mapa, a 5 km como mucho. No comprueba el sitio en sí.",
+  "scoreNoteOffline": "Estás sin conexión. La puntuación viene de la última previsión guardada en este dispositivo, para la zona más cercana a 5 km como mucho.",
+  "backup": {
+    "title": "Guarda una copia",
+    "text": "Tus sitios solo existen en este dispositivo. Si borras los datos del navegador o pierdes el dispositivo, desaparecen. Guárdalos en un archivo de vez en cuando.",
+    "safari": "Safari puede borrar tus sitios si no abres Funges durante una semana. Para evitarlo, añade Funges a tu pantalla de inicio. Allí empieza vacío, así que lleva tus sitios en un archivo.",
+    "withPhotos": "Incluir las fotos. El archivo ocupa mucho más.",
+    "save": "Guardar en un archivo",
+    "ready": "El archivo está listo. Toca «Guardar en un archivo» otra vez para compartirlo.",
+    "failed": "No se pudo guardar el archivo. Si tienes muchas fotos, prueba sin ellas.",
+    "photosMissing_one": "{{count}} foto no se pudo leer y no está en el archivo.",
+    "photosMissing_other": "{{count}} fotos no se pudieron leer y no están en el archivo.",
+    "load": "Cargar desde un archivo",
+    "loaded_one": "{{count}} sitio cargado.",
+    "loaded_other": "{{count}} sitios cargados.",
+    "nothingNew": "Todos los sitios de este archivo ya están aquí.",
+    "badFile": "En este archivo no hay sitios de Funges."
+  }
+}

@@ -95,3 +95,45 @@ test('photo ID opens offline, still cross-origin isolated', async ({
   ).toBeVisible();
   expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
 });
+
+test('my spots can be saved and seen without a connection', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 46.2, longitude: 9, accuracy: 8 });
+  await page.addInitScript(() =>
+    localStorage.setItem('onboardingDismissed', 'true')
+  );
+  await page.goto('/spots');
+  await waitForServiceWorker(page);
+  await context.setOffline(true);
+  await page.reload();
+
+  await page.getByRole('button', { name: 'Save where I am' }).click();
+  await page.getByLabel('Note').fill('Beech wood');
+  await page
+    .getByTestId('spot-gallery')
+    .setInputFiles('e2e/fixtures/photo-with-position.jpg');
+  await expect(
+    page.getByRole('button', { name: 'Remove this photo' })
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Save spot' }).click();
+  // The form closes once the spot and its photo are kept.
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.reload();
+  await expect(
+    page.getByRole('button', { name: 'Enlarge image' })
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Edit' }).click();
+  await expect(page.getByLabel('Note')).toHaveValue('Beech wood');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  // Google Maps needs a connection.
+  await expect(page.getByRole('link', { name: 'Navigate' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Show on map' }).click();
+  await expect(page.locator('.my-spot-marker')).toBeVisible({
+    timeout: 20_000,
+  });
+});

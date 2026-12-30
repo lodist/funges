@@ -17,7 +17,7 @@
     "prepareTitle": "Zanim wyruszysz",
     "prepare": "Póki jesteś online, otwórz Mapy offline i pobierz swój region. Pakiet zawiera mapę bazową oraz prognozy i jest ważny przez 7 dni. Poczekaj, aż zostanie oznaczony jako pobrany, a jeśli jego ważność minęła, zaktualizuj go przed wyjściem. Zainstaluj aplikację, a ponowne uruchomienie offline będzie najbardziej niezawodne.",
     "availableTitle": "Co pozostaje dostępne",
-    "available": "Pobrana mapa bazowa, prognozy, wybór gatunku, suwak prognozy, szczegóły stref, wszystkie style mapy i przycisk lokalizacji pozostają dostępne. GPS nie potrzebuje danych mobilnych, choć może działać wolniej i nadal wymaga zgody na dostęp do lokalizacji.",
+    "available": "Pobrana mapa bazowa, prognozy, wybór gatunku, suwak prognozy, szczegóły stref, wszystkie style mapy i przycisk lokalizacji pozostają dostępne. GPS nie potrzebuje danych mobilnych, choć może działać wolniej i nadal wymaga zgody na dostęp do lokalizacji. Moje miejsca też działają, nawet bez pobranej mapy.",
     "unavailableTitle": "Co wymaga połączenia",
     "unavailable": "Rozpoznawanie ze zdjęcia pozostaje dostępne po jednorazowym pobraniu modelu. Trasa po składniki, nawigacja w Mapach Google i dane obszaru są w trybie offline ukryte, bo wymagają połączenia z internetem."
   },
@@ -26,7 +26,15 @@
     "recipes": "Pokazuje pobliskie przepisy i trasy do miejsc ze składnikami",
     "location": "Wyśrodkowuje mapę na twojej lokalizacji",
     "theme": "Wybierz motyw mapy: Jasny, Ciemny, Biały, Dark Matter lub Topograficzny",
+    "spots": "Przytrzymaj palec na mapie lub kliknij ją prawym przyciskiem myszy, aby zapisać własne miejsca. Widzisz je tylko ty",
     "numbers": "Pokazuje ocenę liczbową"
+  },
+  "spots": {
+    "title": "Moje miejsca",
+    "save": "„Zapisz, gdzie jestem” używa twojej pozycji. Aby zapisać inne miejsce, przytrzymaj palec na mapie albo kliknij ją prawym przyciskiem myszy. Gatunek możesz dodać później.",
+    "list": "Swoje miejsca znajdziesz na mapie i na liście Moje miejsca, która zaczyna się od najlepszej prognozy na dziś. Na telefonie lista jest w Ustawieniach.",
+    "offline": "Wszystko działa bez połączenia. Aby zobaczyć też prognozę, przed wyjściem pobierz swój region w sekcji Mapy offline.",
+    "backup": "Twoje miejsca istnieją tylko na twoim urządzeniu, więc co jakiś czas zapisz je do pliku."
   },
   "mapInteraction": {
     "title": "Kliknij strefę, aby zobaczyć gatunki i procentową szansę na ich znalezienie:",

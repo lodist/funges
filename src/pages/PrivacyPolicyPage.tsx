@@ -54,6 +54,19 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
+          {/* My spots: places too, and they stay on the device as well. */}
+          <section className='bg-card rounded-lg p-6 shadow-sm'>
+            <h2 className='text-xl font-semibold text-foreground dark:text-white mb-4'>
+              {t('spots.title')}
+            </h2>
+            <div className='space-y-4 text-foreground leading-relaxed'>
+              <p>{t('spots.content')}</p>
+              <p>{t('spots.photo')}</p>
+              <p>{t('spots.score')}</p>
+              <p>{t('spots.sharing')}</p>
+            </div>
+          </section>
+
           {/* Photos and species identification.
               Placed straight after Location Data because both concern data that
               stays on the device, and because a reader looking for "what happens

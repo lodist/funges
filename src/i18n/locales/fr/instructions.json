@@ -17,7 +17,7 @@
     "prepareTitle": "Avant de partir",
     "prepare": "En ligne, ouvrez Cartes hors ligne et téléchargez votre région. Le forfait comprend le fond de carte et les prévisions et reste valable 7 jours. Attendez qu’il soit indiqué comme téléchargé et mettez-le à jour avant de partir s’il a expiré. Installez l’application pour un redémarrage hors ligne fiable.",
     "availableTitle": "Ce qui reste disponible",
-    "available": "Le fond de carte téléchargé, les prévisions, le sélecteur d’espèces, le curseur de prévision, les détails des zones, tous les styles et la localisation restent disponibles. Le GPS n’utilise pas les données mobiles, mais peut être plus lent et nécessite l’autorisation de localisation.",
+    "available": "Le fond de carte téléchargé, les prévisions, le sélecteur d’espèces, le curseur de prévision, les détails des zones, tous les styles et la localisation restent disponibles. Le GPS n’utilise pas les données mobiles, mais peut être plus lent et nécessite l’autorisation de localisation. Mes coins fonctionne aussi, même sans carte téléchargée.",
     "unavailableTitle": "Ce qui nécessite une connexion",
     "unavailable": "L’identification photo reste disponible après le téléchargement unique du modèle. Route vers un plat, la navigation Google Maps et les données régionales sont masquées hors ligne car elles nécessitent une connexion Internet."
   },
@@ -26,7 +26,15 @@
     "recipes": "Affiche les recettes proches et des trajets vers les etapes ingredients",
     "location": "Centre la carte sur la position de l'utilisateur",
     "theme": "Choisissez un thème de carte : Clair, Sombre, Blanc, Dark Matter ou Topographique",
+    "spots": "Appuyez longuement sur la carte, ou faites un clic droit, pour enregistrer vos propres coins. Vous seul les voyez",
     "numbers": "Affiche la note numérique"
+  },
+  "spots": {
+    "title": "Mes coins",
+    "save": "« Enregistrer ma position » utilise votre position. Pour tout autre endroit, appuyez longuement sur la carte ou faites un clic droit avec la souris. Vous pourrez ajouter l’espèce plus tard.",
+    "list": "Vos coins sont sur la carte et dans la liste Mes coins, qui commence par la meilleure prévision du jour. Sur téléphone, la liste se trouve dans les Paramètres.",
+    "offline": "Tout fonctionne sans connexion. Pour voir aussi la prévision, téléchargez votre région dans Cartes hors ligne avant de partir.",
+    "backup": "Vos coins n’existent que sur votre appareil, alors enregistrez-les de temps en temps dans un fichier."
   },
   "mapInteraction": {
     "title": "Cliquez sur une zone pour voir les espèces et leur pourcentage de découverte :",

@@ -1,0 +1,82 @@
+{
+  "title": "Moje miejsca",
+  "description": "Miejsca, w których coś udało ci się znaleźć, każde z prognozą na dziś. Zapisane tylko na twoim urządzeniu.",
+  "lead": "Tylko ty widzisz te miejsca. Zostają na tym urządzeniu i nigdy nie są do nas wysyłane.",
+  "saveHere": "Zapisz, gdzie jestem",
+  "openMap": "Otwórz mapę",
+  "showAll": "Wszystkie moje miejsca",
+  "pins": {
+    "hide": "Ukryj moje miejsca",
+    "show": "Pokaż moje miejsca",
+    "kinds": "Co pokazywać",
+    "mushroom": "Grzyby",
+    "plant": "Rośliny",
+    "berry": "Owoce i orzechy",
+    "unknown": "Nieokreślone",
+    "flower": "Kwiaty"
+  },
+  "hint": {
+    "touch": "Aby zapisać inne miejsce, przytrzymaj palec na mapie.",
+    "mouse": "Aby zapisać inne miejsce, kliknij mapę prawym przyciskiem myszy."
+  },
+  "empty": {
+    "title": "Nie ma jeszcze żadnych miejsc",
+    "text": "Zapisz miejsce, w którym teraz jesteś. Aby zapisać inne, otwórz mapę i przytrzymaj na nim palec albo kliknij je prawym przyciskiem myszy."
+  },
+  "form": {
+    "new": "Zapisz miejsce",
+    "edit": "Edytuj miejsce",
+    "locating": "Szukam twojej pozycji…",
+    "accuracy": "Z dokładnością do około {{metres}} m",
+    "noPosition": "Nie udało nam się ustalić twojej pozycji. Zezwól Funges na dostęp do lokalizacji albo zaznacz miejsce na mapie.",
+    "species": "Co tu rośnie?",
+    "unknownHint": "Jeszcze nie wiesz? Dodaj później.",
+    "addSpecies": "Dodaj gatunek",
+    "changeSpecies": "Zmień",
+    "found": "Data znalezienia",
+    "note": "Notatka",
+    "notePlaceholder": "Pod dużym dębem, na lewo od ścieżki",
+    "photo": "Zdjęcie",
+    "photoFailed": "Nie można odczytać tego zdjęcia. Spróbuj z innym.",
+    "save": "Zapisz",
+    "notSaved": "Przeglądarka nie mogła zapisać tej zmiany. Zwolnij miejsce na urządzeniu lub wyjdź z trybu prywatnego i spróbuj ponownie.",
+    "delete": "Usuń miejsce",
+    "deleteText": "Usunąć to miejsce na zawsze? Nie da się go odzyskać."
+  },
+  "picker": {
+    "search": "Gatunek lub własna nazwa",
+    "unknown": "Jeszcze nie wiem",
+    "here": "W tym regionie",
+    "elsewhere": "Inne gatunki",
+    "own": "Dodaj „{{name}}”",
+    "ownNote": "Własne nazwy to tylko notatka i nie mają prognozy."
+  },
+  "card": {
+    "unknown": "Gatunek jeszcze nieznany",
+    "found": "Znaleziono {{date}}",
+    "today": "dziś",
+    "showOnMap": "Pokaż na mapie"
+  },
+  "scoreNote": "Wynik to dzisiejsza prognoza dla najbliższego obszaru na mapie, oddalonego najwyżej o 5 km. Nie sprawdza samego miejsca.",
+  "scoreNoteOffline": "Jesteś offline. Wynik pochodzi z ostatniej prognozy zapisanej na tym urządzeniu, dla najbliższego obszaru oddalonego najwyżej o 5 km.",
+  "backup": {
+    "title": "Zachowaj kopię",
+    "text": "Twoje miejsca istnieją tylko na tym urządzeniu. Jeśli wyczyścisz dane przeglądarki albo zgubisz urządzenie, znikną. Co jakiś czas zapisz je do pliku.",
+    "safari": "Safari może usunąć twoje miejsca, jeśli przez tydzień nie otworzysz Funges. Aby tego uniknąć, dodaj Funges do ekranu początkowego. Tam zaczyna pusty, więc przenieś swoje miejsca w pliku.",
+    "withPhotos": "Dołącz zdjęcia. Plik będzie znacznie większy.",
+    "save": "Zapisz do pliku",
+    "ready": "Plik jest gotowy. Dotknij „Zapisz do pliku” jeszcze raz, aby go przekazać.",
+    "failed": "Nie udało się zapisać pliku. Jeśli masz dużo zdjęć, spróbuj bez nich.",
+    "photosMissing_one": "{{count}} zdjęcia nie udało się odczytać i nie ma go w pliku.",
+    "photosMissing_few": "{{count}} zdjęć nie udało się odczytać i nie ma ich w pliku.",
+    "photosMissing_many": "{{count}} zdjęć nie udało się odczytać i nie ma ich w pliku.",
+    "photosMissing_other": "{{count}} zdjęć nie udało się odczytać i nie ma ich w pliku.",
+    "load": "Wczytaj z pliku",
+    "loaded_one": "Wczytano {{count}} miejsce.",
+    "loaded_few": "Wczytano {{count}} miejsca.",
+    "loaded_many": "Wczytano {{count}} miejsc.",
+    "loaded_other": "Wczytano {{count}} miejsca.",
+    "nothingNew": "Wszystkie miejsca z tego pliku już tu są.",
+    "badFile": "W tym pliku nie ma miejsc z Funges."
+  }
+}

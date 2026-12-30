@@ -237,6 +237,10 @@ The Data page's season atlas paints _when_ a mushroom fruits, not a score, so it
 
 The map's Habitat view paints _where_ a species can grow, as fine spikes whose height and colour both carry the same value. There is no ground and no shadow on it: a spike fades out at its foot and the basemap shows between them. Up close the spikes become separate columns, each in one even shade with a thin edge to its neighbour, and they are enlarged unsmoothed so they never go out of focus. On the light themes the colours are the score ramp, taken on to near-black at the tips so the spikes have depth. On the dark themes the ramp's burgundy would sink into the map, so they run from ember to gold: the one place gold appears. The app paints the tiles itself, from stored heights: `HABITAT_RAMP` (`src/lib/habitat-painter.ts`) colours both the spikes and the legend. These colours appear nowhere else.
 
+### Pins of My spots
+
+`--spot-pin`, the logo's red, 18 × 24px, with a light dot, a coloured rim and a thin dark line outside the rim (`src/components/MapSpots.tsx`), the same on all five map themes. Green vanished into the woodland, a light pin into the pale maps, orange into the habitat ramp, and blue reads as "you are here". The rim says what grows there and holds the pin on the red end of the ramp: gold for mushrooms (`--spot-mushroom`), green for plants, light blue for flowers (`--spot-flower`, the charts' hue 245), violet for berries and nuts, grey for unclassified. The violet (hue 305) is outside the palette and stays on these rims. The pin button's menu hides all pins or any of the five kinds, and its swatches are the legend.
+
 ### Status
 
 - **Success** and **Info** (`--status-success`, `--status-info`) both resolve to `--primary-text`. They are not their own hues. The `#4cba73` and `#3b82f6` they used to hold were a fifth green family and a blue measuring 3.61:1 as text.
@@ -246,7 +250,7 @@ The map's Habitat view paints _where_ a species can grow, as fine spikes whose h
 
 **The Two-Family Rule.** Hue 150 for everything chromatic, hue 90 for everything neutral. The map score ramp is the only other hue family in the product, and safety warnings are its only appearance off the map.
 
-Two angles are sanctioned outside it, both narrow and both named: hue 28 for `--destructive`, and hues 55 / 245 for the `--chart-*` measurement family, where warm-versus-cool is the reading itself. `src/index.css` may hold six chromatic angles and no more — `28, 55, 90, 150, 245` plus nothing; a seventh fails `src/test/palette.test.ts`, and that failure means colour has scattered again rather than that the test is stale.
+Two angles are sanctioned outside it, both narrow and both named: hue 28 for `--destructive`, and hues 55 / 245 for the `--chart-*` measurement family, where warm-versus-cool is the reading itself. Hue 305, the violet of a berry's pin (Pins of My spots), is a third, for `--spot-berry` only. `src/index.css` may hold seven chromatic angles and no more — `28, 55, 90, 150, 245` plus nothing; a seventh fails `src/test/palette.test.ts`, and that failure means colour has scattered again rather than that the test is stale.
 
 **The One Hue Rule.** Severity is depth, not hue — with two exceptions, both narrow. `--destructive` is hue 28, the fly agaric's red, and no other token may use it. Warning chrome borrows literal stops from the map score ramp rather than inventing an amber. Charts are the third, and they are hue-coded on purpose — a temperature axis is a quantity, not a category. Everything else is hue 150 over hue 90: no blue for info, no separate green for success, no hue-coded species categories. `src/test/palette.test.ts` enforces all of it, including that a coloured token can't slip in as a hex literal.
 
@@ -890,6 +894,16 @@ Every pick with a lethal or toxic look-alike names it in the Identify page's per
 **Recipes** splits into Ready to cook now (a wild ingredient, or a sibling that cooks like it, scores today) and Later in the year, ordered by when the ingredient returns. The best recipe takes the band as a split hero. Type chips replace the filter dialog.
 
 The meter and the compact look-alike tag are `SpeciesSignals` (Storybook: Molecules/Species signals), so a score and a warning look the same on all three pages.
+
+### My spots (scoped extension)
+
+`src/pages/SpotsPage.tsx` opens on the visitor's own land: the dark basemap in the brand's greens (`GREENS` in `src/components/SpotsMap.tsx`), where the water is the band itself, so the land rises out of the words beside it. Each spot stands on it as its photo in a 44px ring; spots closer than 34px share one place and a count. The panel stays low (256px beside the words, a 128px map below them on a phone), so the first cards show without scrolling. The map takes no gestures, so a thumb scrolls past it: a press leads to the spot's card, or opens up a shared place. With no spots, or no map on the device, the season's photograph stands there.
+
+- **A card is a plate.** Up to three to a row, small enough to compare. The photo runs to the edges at 16:9 with the name on it, over `--happy-900` rising to 75% behind the text. The visitor's own photo comes first, then the species', then the relief around the spot (`SpotTerrain`), so no card shows an empty tile.
+- **On a phone and in the map's dialog a card is a low row.** A 104px photo, then name, date, the conditions, the season bar, and the actions as icons. The note shows only in the form.
+- **It says when to go.** The conditions meter with today and the forecast's last day once the score reaches 1, as on the map. `SeasonBar` (shared with the species sheet) sits under it at every size and says the rest: no line repeats in words which month the season returns.
+- **No card has a hole.** Where a neighbour has more to say, the photo takes the spare height.
+- **Map and list answer each other.** The card under the mouse lights its photo on the map (`--happy-500` ring).
 
 ### Identify (scoped extension)
 

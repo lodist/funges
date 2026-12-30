@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { ToxicSeverity } from '@/data/toxic-species';
 import { AlertTriangle } from '@/lib/icons';
+import { monthsLabel, seasonMonthSet, type Season } from '@/lib/seasons';
 import { cn } from '@/lib/utils';
 import { getConfidence } from '@/lib/worth-foraging-now';
 
@@ -20,7 +21,7 @@ export function ConditionsMeter({
   tone = 'paper',
   compact = false,
 }: ConditionsMeterProps) {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
   const band = tone === 'band';
   const filled = Math.round(score);
   const label = t(`worthForagingNow.conditions.${getConfidence(score)}`);
@@ -70,9 +71,56 @@ export function ConditionsMeter({
           {label}
           {' · '}
         </span>
-        <span className='tabular-nums'>{score}</span>
+        <span className='tabular-nums'>
+          {score.toLocaleString(i18n.language)}
+        </span>
       </span>
     </span>
+  );
+}
+
+/** The year in twelve steps, the months in season filled and this one outlined.
+ *  The bar is drawn for the eye; the months are said in words. */
+export function SeasonBar({
+  seasons,
+  south,
+}: {
+  seasons: Season[];
+  south: boolean;
+}) {
+  // A namespace that exists: without one the hook waits, and unmounts the map.
+  const { i18n } = useTranslation('common');
+  const inSeason = seasonMonthSet(seasons, south);
+  const thisMonth = new Date().getMonth();
+  const letter = new Intl.DateTimeFormat(i18n.language, { month: 'narrow' });
+  return (
+    <>
+      <ol aria-hidden='true' className='grid grid-cols-12 gap-1'>
+        {Array.from({ length: 12 }, (_, month) => (
+          <li key={month} className='flex flex-col items-center gap-1.5'>
+            <span
+              className={cn(
+                'h-2 w-full rounded-full',
+                inSeason.has(month) ? 'bg-primary-text' : 'bg-muted',
+                month === thisMonth &&
+                  'outline-2 outline-offset-2 outline-foreground'
+              )}
+            />
+            <span
+              className={cn(
+                'text-xs',
+                month === thisMonth
+                  ? 'font-semibold text-foreground'
+                  : 'text-muted-foreground'
+              )}
+            >
+              {letter.format(new Date(2026, month, 1))}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className='sr-only'>{monthsLabel(seasons, i18n.language, south)}</p>
+    </>
   );
 }
 

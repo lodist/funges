@@ -47,13 +47,18 @@ describe('palette hues', () => {
   // used only by the [data-space='huerta'] blocks. It sits 12° from the danger
   // red, so in Huerta a delete must not lean on hue alone.
   //
-  // Six angles is where this stops being a rule. If a seventh appears, colour
+  // Hue 305 is the fourth: the violet rim of a berry's pin on the map (My
+  // spots), asked for by the owner. Four kinds of find have to be told apart at
+  // 3px over any map theme. It is used only by --spot-berry; a flower's rim,
+  // --spot-flower, borrows the charts' 245.
+  //
+  // Seven angles is where this stops being a rule. If an eighth appears, colour
   // has scattered and this test should fail.
   it('uses only the brand, neutral, danger and measurement hues', () => {
     const hues = [
       ...new Set(oklchValues.filter(v => v.chroma > 0).map(v => v.hue)),
     ].sort((a, b) => a - b);
-    expect(hues).toEqual([28, 40, 55, 90, 150, 245]);
+    expect(hues).toEqual([28, 40, 55, 90, 150, 245, 305]);
   });
 
   it('keeps every colour inside the sRGB gamut', () => {

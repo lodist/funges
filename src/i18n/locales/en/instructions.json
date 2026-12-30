@@ -17,7 +17,7 @@
     "prepareTitle": "Before you leave",
     "prepare": "While online, open Offline Maps and download your region. The package includes the basemap and forecasts and remains valid for 7 days. Wait until it shows as downloaded and update it before leaving if it has expired. Install the app for the most reliable offline restart.",
     "availableTitle": "What remains available",
-    "available": "The downloaded basemap, forecasts, species selector, forecast slider, zone details, every map style and Locate Me remain available. GPS does not require mobile data, although it may be slower and still needs location permission.",
+    "available": "The downloaded basemap, forecasts, species selector, forecast slider, zone details, every map style and Locate Me remain available. GPS does not require mobile data, although it may be slower and still needs location permission. My spots works too, even without a downloaded map.",
     "unavailableTitle": "What needs a connection",
     "unavailable": "Photo ID remains available after its one-time model download. Route to Dish, Google Maps navigation and Area Data are hidden while offline because they require an internet connection."
   },
@@ -26,7 +26,15 @@
     "recipes": "Shows nearby recipes and routes to ingredient stops",
     "location": "Centres the Map on the User's Location",
     "theme": "Pick a map theme: Light, Dark, White, Dark Matter or Topographic",
+    "spots": "Press and hold the map, or right-click it, to save your own spots. Only you can see them",
     "numbers": "Displays Numeric Rating"
+  },
+  "spots": {
+    "title": "My spots",
+    "save": "“Save where I am” takes your position. For any other place, press and hold the map, or right-click it with a mouse. You can add the species later.",
+    "list": "Your spots are on the map and in the My spots list, with today's best forecast first. On a phone, the list is in Settings.",
+    "offline": "Everything works without a connection. To see the forecast too, download your region in Offline Maps before you leave.",
+    "backup": "Your spots exist only on your device, so save them to a file now and then."
   },
   "mapInteraction": {
     "title": "Click on a zone to see species and their finding percentage:",

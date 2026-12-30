@@ -1,3 +1,4 @@
+import { SPOT_KINDS, type SpotKind } from '@/lib/spot-kinds';
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type {
@@ -88,6 +89,8 @@ export interface MapState {
   mapStyleIndex: number; // index into MAP_STYLES (set via setMapStyleIndex)
   numbersLayersVisible: boolean;
   hillshadeVisible: boolean; // terrain relief shading under the score fills
+  spotsVisible: boolean; // the pins of My spots
+  spotKindsHidden: SpotKind[]; // the kinds left out while they show
   activeDay: number; // 0 = today; 1..6 = forecast
   // The view the user asked for. What is on the map is habitatShown(): a species
   // or region without a habitat map shows its forecast, and the choice waits.
@@ -126,6 +129,8 @@ export interface MapState {
   setMapStyleIndex: (index: number) => void;
   toggleNumbersLayersVisibility: () => void;
   toggleHillshade: () => void;
+  setSpotsVisible: (spotsVisible: boolean) => void;
+  setSpotKindVisible: (kind: SpotKind, visible: boolean) => void;
   setActiveDay: (day: number) => void;
   setMapView: (view: MapView) => void;
 
@@ -151,6 +156,8 @@ const DARK_STYLE_INDEXES = new Set([1, 3]); // drives dark UI chrome
 const MAP_CENTER_KEY = 'mapCenter';
 const MAP_ZOOM_KEY = 'mapZoom';
 const HILLSHADE_KEY = 'hillshadeVisible';
+const SPOTS_KEY = 'spotsVisible';
+const SPOT_KINDS_KEY = 'spotKindsHidden';
 const MAP_VIEW_KEY = 'mapView';
 export const HILLSHADE_LAYER_ID = 'hillshade';
 const INITIAL_CENTER: [number, number] = [7.3359, 47.7508];
@@ -353,6 +360,10 @@ export const useMapStore = create<MapState>()(
       // re-enable by restoring the button and this localStorage read.
       numbersLayersVisible: false,
       hillshadeVisible: localStorage.getItem(HILLSHADE_KEY) !== 'false',
+      spotsVisible: localStorage.getItem(SPOTS_KEY) !== 'false',
+      spotKindsHidden: SPOT_KINDS.filter(kind =>
+        localStorage.getItem(SPOT_KINDS_KEY)?.split(',').includes(kind)
+      ),
       activeDay: 0,
       mapView:
         localStorage.getItem(MAP_VIEW_KEY) === 'habitat'
@@ -449,6 +460,17 @@ export const useMapStore = create<MapState>()(
         localStorage.setItem(HILLSHADE_KEY, String(next));
         set({ hillshadeVisible: next });
         setTimeout(() => get().updateVisibleLayers(), 0);
+      },
+      setSpotsVisible: spotsVisible => {
+        localStorage.setItem(SPOTS_KEY, String(spotsVisible));
+        set({ spotsVisible });
+      },
+      setSpotKindVisible: (kind, visible) => {
+        const spotKindsHidden = SPOT_KINDS.filter(other =>
+          other === kind ? !visible : get().spotKindsHidden.includes(other)
+        );
+        localStorage.setItem(SPOT_KINDS_KEY, spotKindsHidden.join(','));
+        set({ spotKindsHidden });
       },
       setActiveDay: (day: number) => {
         set({ activeDay: day });

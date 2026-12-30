@@ -1,0 +1,78 @@
+{
+  "title": "Mes coins",
+  "description": "Les endroits où vous avez trouvé quelque chose, avec la prévision du jour pour chacun. Conservés uniquement sur votre appareil.",
+  "lead": "Vous seul voyez ces endroits. Ils restent sur cet appareil et ne nous sont jamais envoyés.",
+  "saveHere": "Enregistrer ma position",
+  "openMap": "Ouvrir la carte",
+  "showAll": "Tous mes coins",
+  "pins": {
+    "hide": "Masquer mes coins",
+    "show": "Afficher mes coins",
+    "kinds": "Ce qui s’affiche",
+    "mushroom": "Champignons",
+    "plant": "Plantes",
+    "berry": "Baies et noix",
+    "unknown": "Non classés",
+    "flower": "Fleurs"
+  },
+  "hint": {
+    "touch": "Pour un autre endroit, appuyez longuement sur la carte.",
+    "mouse": "Pour un autre endroit, faites un clic droit sur la carte."
+  },
+  "empty": {
+    "title": "Aucun coin pour l’instant",
+    "text": "Enregistrez l’endroit où vous êtes. Pour un autre endroit, ouvrez la carte et appuyez longuement dessus, ou faites un clic droit avec la souris."
+  },
+  "form": {
+    "new": "Enregistrer un coin",
+    "edit": "Modifier ce coin",
+    "locating": "Recherche de votre position…",
+    "accuracy": "Précis à environ {{metres}} m",
+    "noPosition": "Nous n’avons pas trouvé votre position. Autorisez Funges à y accéder, ou marquez l’endroit sur la carte.",
+    "species": "Qu’est-ce qui pousse ici ?",
+    "unknownHint": "Pas encore sûr ? Ajoutez-le plus tard.",
+    "addSpecies": "Ajouter une espèce",
+    "changeSpecies": "Changer",
+    "found": "Date de la trouvaille",
+    "note": "Note",
+    "notePlaceholder": "Sous le grand chêne, à gauche du chemin",
+    "photo": "Photo",
+    "photoFailed": "Cette photo est illisible. Essayez-en une autre.",
+    "save": "Enregistrer",
+    "notSaved": "Votre navigateur n’a pas pu garder cette modification. Libérez de l’espace sur l’appareil ou quittez la navigation privée, puis réessayez.",
+    "delete": "Supprimer ce coin",
+    "deleteText": "Supprimer ce coin définitivement ? Vous ne pourrez pas le récupérer."
+  },
+  "picker": {
+    "search": "Espèce ou nom de votre choix",
+    "unknown": "Je ne sais pas encore",
+    "here": "Dans cette région",
+    "elsewhere": "Autres espèces",
+    "own": "Ajouter « {{name}} »",
+    "ownNote": "Vos propres noms sont une simple note et n’ont pas de prévision."
+  },
+  "card": {
+    "unknown": "Espèce encore inconnue",
+    "found": "Trouvé le {{date}}",
+    "today": "aujourd’hui",
+    "showOnMap": "Voir sur la carte"
+  },
+  "scoreNote": "La note est la prévision du jour pour la zone la plus proche sur la carte, à 5 km au plus. Elle ne vérifie pas le coin lui-même.",
+  "scoreNoteOffline": "Vous êtes hors ligne. La note vient de la dernière prévision gardée sur cet appareil, pour la zone la plus proche, à 5 km au plus.",
+  "backup": {
+    "title": "Gardez une copie",
+    "text": "Vos coins n’existent que sur cet appareil. Si vous effacez les données du navigateur ou perdez l’appareil, ils disparaissent. Enregistrez-les de temps en temps dans un fichier.",
+    "safari": "Safari peut supprimer vos coins si vous n’ouvrez pas Funges pendant une semaine. Pour l’éviter, ajoutez Funges à l’écran d’accueil. L’app y démarre vide, alors emportez vos coins dans un fichier.",
+    "withPhotos": "Inclure les photos. Le fichier devient bien plus lourd.",
+    "save": "Enregistrer dans un fichier",
+    "ready": "Le fichier est prêt. Touchez encore une fois « Enregistrer dans un fichier » pour le transmettre.",
+    "failed": "Le fichier n’a pas pu être enregistré. Si vous avez beaucoup de photos, essayez sans elles.",
+    "photosMissing_one": "{{count}} photo est illisible et manque dans le fichier.",
+    "photosMissing_other": "{{count}} photos sont illisibles et manquent dans le fichier.",
+    "load": "Charger un fichier",
+    "loaded_one": "{{count}} coin chargé.",
+    "loaded_other": "{{count}} coins chargés.",
+    "nothingNew": "Tous les coins de ce fichier sont déjà ici.",
+    "badFile": "Ce fichier ne contient aucun coin Funges."
+  }
+}

@@ -17,7 +17,7 @@
     "prepareTitle": "Antes de salir",
     "prepare": "Mientras tengas conexión, abre Mapas sin conexión y descarga tu región. El paquete incluye el mapa base y las previsiones y es válido durante 7 días. Espera hasta que aparezca como descargado y actualízalo antes de salir si ha caducado. Instala la aplicación para que pueda reiniciarse sin conexión de forma fiable.",
     "availableTitle": "Qué permanece disponible",
-    "available": "El mapa base descargado, las previsiones, el selector de especies, el control de previsión, los detalles de zonas, todos los estilos y la ubicación permanecen disponibles. El GPS no necesita datos móviles, aunque puede ser más lento y requiere permiso de ubicación.",
+    "available": "El mapa base descargado, las previsiones, el selector de especies, el control de previsión, los detalles de zonas, todos los estilos y la ubicación permanecen disponibles. El GPS no necesita datos móviles, aunque puede ser más lento y requiere permiso de ubicación. Mis sitios también funciona, incluso sin un mapa descargado.",
     "unavailableTitle": "Qué necesita conexión",
     "unavailable": "La identificación por foto sigue disponible tras descargar el modelo una vez. Ruta al plato, la navegación de Google Maps y los datos del área se ocultan sin conexión porque necesitan acceso a Internet."
   },
@@ -26,7 +26,15 @@
     "recipes": "Muestra recetas cercanas y rutas a las paradas de ingredientes",
     "location": "Centra el mapa en la ubicación del usuario",
     "theme": "Elige un tema de mapa: Claro, Oscuro, Blanco, Dark Matter o Topográfico",
+    "spots": "Mantén pulsado el mapa, o haz clic derecho, para guardar tus propios sitios. Solo tú los ves",
     "numbers": "Muestra la calificación numérica"
+  },
+  "spots": {
+    "title": "Mis sitios",
+    "save": "«Guardar dónde estoy» toma tu posición. Para cualquier otro lugar, mantén pulsado el mapa o haz clic derecho con el ratón. La especie puedes añadirla más tarde.",
+    "list": "Tus sitios están en el mapa y en la lista Mis sitios, que empieza por la mejor previsión de hoy. En el móvil, la lista está en Configuración.",
+    "offline": "Todo funciona sin conexión. Para ver también la previsión, descarga tu región en Mapas sin conexión antes de salir.",
+    "backup": "Tus sitios solo existen en tu dispositivo, así que guárdalos en un archivo de vez en cuando."
   },
   "mapInteraction": {
     "title": "Haz clic en una zona para ver las especies y su porcentaje de hallazgo:",

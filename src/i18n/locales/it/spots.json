@@ -1,0 +1,78 @@
+{
+  "title": "I miei posti",
+  "description": "I luoghi dove hai trovato qualcosa, ognuno con la previsione di oggi. Conservati solo sul tuo dispositivo.",
+  "lead": "Solo tu vedi questi luoghi. Restano su questo dispositivo e non ci vengono mai inviati.",
+  "saveHere": "Salva dove mi trovo",
+  "openMap": "Apri la mappa",
+  "showAll": "Tutti i miei posti",
+  "pins": {
+    "hide": "Nascondi i miei posti",
+    "show": "Mostra i miei posti",
+    "kinds": "Cosa mostrare",
+    "mushroom": "Funghi",
+    "plant": "Piante",
+    "berry": "Bacche e noci",
+    "unknown": "Non classificati",
+    "flower": "Fiori"
+  },
+  "hint": {
+    "touch": "Per un altro luogo, tieni premuto sulla mappa.",
+    "mouse": "Per un altro luogo, fai clic destro sulla mappa."
+  },
+  "empty": {
+    "title": "Ancora nessun posto",
+    "text": "Salva il luogo in cui ti trovi. Per un altro luogo, apri la mappa e tieni premuto in quel punto, oppure fai clic destro con il mouse."
+  },
+  "form": {
+    "new": "Salva un posto",
+    "edit": "Modifica il posto",
+    "locating": "Sto cercando la tua posizione…",
+    "accuracy": "Preciso a circa {{metres}} m",
+    "noPosition": "Non siamo riusciti a trovare la tua posizione. Consenti a Funges di accedervi, oppure segna il luogo sulla mappa.",
+    "species": "Cosa cresce qui?",
+    "unknownHint": "Non lo sai ancora? Aggiungilo più tardi.",
+    "addSpecies": "Aggiungi una specie",
+    "changeSpecies": "Cambia",
+    "found": "Data del ritrovamento",
+    "note": "Nota",
+    "notePlaceholder": "Sotto la grande quercia, a sinistra del sentiero",
+    "photo": "Foto",
+    "photoFailed": "Questa foto non si può leggere. Prova con un’altra.",
+    "save": "Salva",
+    "notSaved": "Il browser non è riuscito a conservare la modifica. Libera spazio sul dispositivo o esci dalla navigazione privata, poi riprova.",
+    "delete": "Elimina il posto",
+    "deleteText": "Eliminare questo posto per sempre? Non potrai recuperarlo."
+  },
+  "picker": {
+    "search": "Specie o nome tuo",
+    "unknown": "Non lo so ancora",
+    "here": "In questa regione",
+    "elsewhere": "Altre specie",
+    "own": "Aggiungi “{{name}}”",
+    "ownNote": "I nomi scritti da te sono solo una nota e non hanno una previsione."
+  },
+  "card": {
+    "unknown": "Specie ancora sconosciuta",
+    "found": "Trovato il {{date}}",
+    "today": "oggi",
+    "showOnMap": "Mostra sulla mappa"
+  },
+  "scoreNote": "Il punteggio è la previsione di oggi per l’area più vicina sulla mappa, a 5 km al massimo. Non verifica il posto in sé.",
+  "scoreNoteOffline": "Sei offline. Il punteggio viene dall’ultima previsione salvata su questo dispositivo, per l’area più vicina a 5 km al massimo.",
+  "backup": {
+    "title": "Conserva una copia",
+    "text": "I tuoi posti esistono solo su questo dispositivo. Se cancelli i dati del browser o perdi il dispositivo, spariscono. Salvali ogni tanto in un file.",
+    "safari": "Safari può cancellare i tuoi posti se non apri Funges per una settimana. Per evitarlo, aggiungi Funges alla schermata Home. Lì parte vuoto, quindi porta con te i tuoi posti in un file.",
+    "withPhotos": "Includi le foto. Il file diventa molto più grande.",
+    "save": "Salva in un file",
+    "ready": "Il file è pronto. Tocca ancora una volta “Salva in un file” per condividerlo.",
+    "failed": "Non è stato possibile salvare il file. Se hai molte foto, prova senza.",
+    "photosMissing_one": "{{count}} foto non è leggibile e manca nel file.",
+    "photosMissing_other": "{{count}} foto non sono leggibili e mancano nel file.",
+    "load": "Carica da un file",
+    "loaded_one": "{{count}} posto caricato.",
+    "loaded_other": "{{count}} posti caricati.",
+    "nothingNew": "Tutti i posti di questo file sono già qui.",
+    "badFile": "In questo file non ci sono posti di Funges."
+  }
+}

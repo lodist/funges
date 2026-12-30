@@ -9,6 +9,7 @@ import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
 import SEO from '@/components/SEO';
 import {
   Map,
+  MapPin,
   MapPinned,
   ScanSearch,
   Navigation,
@@ -64,6 +65,7 @@ export default function InstructionsPage() {
     { icon: Palette, text: t('functions.theme') },
     { icon: MapPinned, text: withoutColon(t('mapInteraction.title')) },
     { icon: Globe, text: t('mapInteraction.maps') },
+    { icon: MapPin, text: t('functions.spots') },
   ];
 
   const variables = [
@@ -183,6 +185,27 @@ export default function InstructionsPage() {
                   </div>
                 ))}
               </div>
+            </CardContent>
+          </Card>
+
+          <Card className='mb-8'>
+            <CardHeader>
+              <CardTitle className='flex items-center gap-3 text-2xl'>
+                <MapPinned className='h-6 w-6 text-primary-text' />
+                {t('spots.title')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className='space-y-4 text-foreground'>
+              <p>{t('spots.save')}</p>
+              <p>{t('spots.list')}</p>
+              <p>{t('spots.offline')}</p>
+              <p>{t('spots.backup')}</p>
+              <Button asChild variant='outline'>
+                <Link to='/spots'>
+                  <MapPinned />
+                  {t('spots.title')}
+                </Link>
+              </Button>
             </CardContent>
           </Card>
 

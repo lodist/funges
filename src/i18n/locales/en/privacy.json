@@ -14,6 +14,13 @@
     "title": "Location Data",
     "content": "To center the map on your position and show nearby foraging spots, the app asks for access to your device's location. This location is used only on your device to display the map and is never transmitted to or stored on our servers. You can deny or revoke this permission at any time in your browser or device settings without losing access to the rest of the app."
   },
+  "spots": {
+    "title": "Your saved spots",
+    "content": "The spots you save under My spots are kept only in the app's storage on your device. Their places, species, dates, notes and photos are never sent to us and we cannot see them. You can delete each spot in the app, and clearing the app's data deletes them all.",
+    "photo": "A photo you add to a spot is made smaller and stored without the location and other details the camera hides in it. It leaves your device only if you pass on a file that includes the photos.",
+    "score": "To show a spot on the map, or today's forecast for it, the app downloads the map of the area around it, as it does for any place you look at. The request does not say that you saved a spot there.",
+    "sharing": "A spot's position leaves your device only when you send it yourself: when you tap Navigate, which opens the place in Google Maps, or when you pass on a file with your spots."
+  },
   "photos": {
     "title": "Photos and Species Identification",
     "content": "Species identification from a photo runs entirely on your device. Photos you capture or select are analysed locally in your browser and are never uploaded, never transmitted to any server, and never retained by this service. Nothing about a photo, including any location information stored in it by your camera, leaves your device.",
@@ -49,7 +56,7 @@
     "intro": "For any questions or concerns regarding this Privacy Policy, please contact:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Last updated on: 07.11.2026",
+  "lastUpdated": "Last updated on: 30.12.2026",
   "accounts": {
     "title": "Huerta accounts",
     "content": "You sign in to Huerta with your Google account. Google tells us your email address and a number that identifies your Google account; we keep both, with your language and time zone, so you can sign in on any device and get alerts at the right time. We keep your gardens: their names, their plans and their place rounded to about 1 km, never your address.",

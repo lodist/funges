@@ -38,6 +38,12 @@
   --color-chart-warm: var(--chart-warm);
   --color-chart-brand: var(--chart-brand);
   --color-logo: var(--logo);
+  --color-spot-pin: var(--spot-pin);
+  --color-spot-mushroom: var(--spot-mushroom);
+  --color-spot-plant: var(--spot-plant);
+  --color-spot-flower: var(--spot-flower);
+  --color-spot-berry: var(--spot-berry);
+  --color-spot-unknown: var(--spot-unknown);
   --color-chart-cool: var(--chart-cool);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -340,6 +346,14 @@
   --chart-brand: oklch(0.56 0.147 150);
   /* The logo's red (#b21900) snapped to the danger hue: 6.2:1 on --sidebar. */
   --logo: oklch(0.48 0.19 28);
+  /* The pins of My spots, the same on every map theme, so no dark twin. */
+  --spot-pin: oklch(0.52 0.21 28);
+  /* Their rims, one per kind of find. */
+  --spot-mushroom: oklch(0.85 0.17 90);
+  --spot-plant: oklch(0.76 0.2 150);
+  --spot-flower: oklch(0.8 0.1 245);
+  --spot-berry: oklch(0.7 0.18 305);
+  --spot-unknown: oklch(0.8 0.006 90);
   --chart-cool: oklch(0.46 0.111 245);
 
   /* Sidebar colors */

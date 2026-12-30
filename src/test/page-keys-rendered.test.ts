@@ -35,6 +35,11 @@ const REQUIRED: Array<{
     keys: Object.keys(enPrivacy.photos),
   },
   {
+    page: 'privacy',
+    prefix: 'spots',
+    keys: Object.keys(enPrivacy.spots),
+  },
+  {
     page: 'instructions',
     prefix: 'mission',
     keys: Object.keys(enInstructions.mission),
@@ -43,6 +48,11 @@ const REQUIRED: Array<{
     page: 'instructions',
     prefix: 'identify',
     keys: Object.keys(enInstructions.identify),
+  },
+  {
+    page: 'instructions',
+    prefix: 'spots',
+    keys: Object.keys(enInstructions.spots),
   },
 ];
 

@@ -14,6 +14,13 @@
     "title": "Dane o lokalizacji",
     "content": "Aby wyśrodkować mapę na pozycji Użytkownika i pokazać pobliskie miejsca do zbierania, aplikacja prosi o dostęp do lokalizacji urządzenia. Lokalizacja ta jest wykorzystywana wyłącznie na urządzeniu Użytkownika do wyświetlenia mapy i nigdy nie jest przesyłana na nasze serwery ani na nich przechowywana. Użytkownik może w każdej chwili odmówić zgody na ten dostęp lub ją cofnąć w ustawieniach przeglądarki albo urządzenia, nie tracąc dostępu do reszty aplikacji."
   },
+  "spots": {
+    "title": "Zapisane miejsca",
+    "content": "Miejsca zapisane w sekcji Moje miejsca są przechowywane wyłącznie w pamięci aplikacji na urządzeniu Użytkownika. Ich położenie, gatunki, daty, notatki i zdjęcia nigdy nie są do nas wysyłane i nie mamy do nich wglądu. Użytkownik może usunąć każde miejsce w aplikacji, a wyczyszczenie danych aplikacji usuwa wszystkie.",
+    "photo": "Zdjęcie dodane do miejsca jest zmniejszane i zapisywane bez położenia i innych danych, które ukrywa w nim aparat. Opuszcza urządzenie tylko wtedy, gdy Użytkownik przekaże komuś plik zawierający zdjęcia.",
+    "score": "Aby pokazać miejsce na mapie lub dzisiejszą prognozę dla niego, aplikacja pobiera mapę okolicy, tak jak dla każdego oglądanego miejsca. Zapytanie nie zawiera informacji, że Użytkownik zapisał tam miejsce.",
+    "sharing": "Położenie miejsca opuszcza urządzenie tylko wtedy, gdy Użytkownik sam je wyśle: gdy dotknie przycisku Nawiguj, który otwiera miejsce w Mapach Google, lub gdy przekaże komuś plik ze swoimi miejscami."
+  },
   "photos": {
     "title": "Zdjęcia i rozpoznawanie gatunków",
     "content": "Rozpoznawanie gatunków na podstawie zdjęcia odbywa się w całości na urządzeniu Użytkownika. Zdjęcia zrobione lub wybrane przez Użytkownika są analizowane lokalnie w przeglądarce i nigdy nie są wysyłane, nigdy nie trafiają na żaden serwer i nigdy nie są przechowywane przez tę usługę. Nic, co dotyczy zdjęcia, w tym zapisane w nim przez aparat informacje o lokalizacji, nie opuszcza urządzenia Użytkownika.",
@@ -49,7 +56,7 @@
     "intro": "W przypadku pytań lub wątpliwości dotyczących niniejszej Polityki prywatności prosimy o kontakt:",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Ostatnia aktualizacja: 07.11.2026",
+  "lastUpdated": "Ostatnia aktualizacja: 30.12.2026",
   "accounts": {
     "title": "Konta Huerta",
     "content": "Użytkownik loguje się do konta Huerta za pomocą swojego konta Google. Google przekazuje nam adres e-mail Użytkownika i numer identyfikujący jego konto Google; przechowujemy jedno i drugie wraz z językiem i strefą czasową Użytkownika, aby umożliwić mu logowanie się na dowolnym urządzeniu i otrzymywanie powiadomień o właściwej porze. Przechowujemy też ogrody Użytkownika: ich nazwy, plany i lokalizację zaokrągloną do ok. 1 km, nigdy natomiast jego adresu.",

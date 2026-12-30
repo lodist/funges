@@ -61,7 +61,9 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import FeatureInfoModal from './FeatureInfoModal';
 import MapFallback from './MapFallback';
 import LoadingSquirrel from '@/assets/images/loading_squirrel.gif';
+import { MapCredit } from '@/components/MapCredit';
 import MapDock from '@/components/MapDock';
+import MapSpots from '@/components/MapSpots';
 import {
   bloomFillColor,
   bloomFillOpacity,
@@ -1750,6 +1752,8 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
             )}
           </Button>
 
+          <MapSpots />
+
           {/* Map theme selector (Light/Dark/White/Dark Matter/Topographic) */}
           <MapThemeSelector isOnline={isOnline} onBand />
 
@@ -1793,6 +1797,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
               ref={bottomOverlayRef}
               className='fixed left-4 right-4 bottom-24 z-10 flex flex-col gap-2'
             >
+              <MapCredit className='right-2 bottom-full mb-1' />
               {/* Out of the way while a route is drawn: on a short phone the
                   panel and these cards left the route almost no room, and the
                   fit then slid it under the panel. Hidden, not unmounted, and
@@ -1847,6 +1852,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
               ref={bottomOverlayRef}
               className='absolute bottom-2 left-2 z-10 flex flex-col gap-2 md:w-96'
             >
+              <MapCredit className='bottom-0 left-full ml-2' />
               <MapDock
                 {...dockProps}
                 view={canShowHabitat ? mapView : undefined}
