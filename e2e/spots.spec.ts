@@ -108,6 +108,7 @@ test('hidden pins stay hidden until they are asked for', async ({ page }) => {
   ).toBeVisible();
   await page.getByRole('menuitem', { name: 'Hide my spots' }).click();
   await expect(pins).toHaveCount(0);
+  await expect(page.getByRole('menu')).toHaveCount(0); // it fades out first
   await menu.click();
   await page.getByRole('menuitem', { name: 'My spots', exact: true }).click();
   await page.getByRole('button', { name: 'Show on map' }).first().click();
