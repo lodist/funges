@@ -10,7 +10,6 @@ import { useSpotPhoto } from '@/hooks/use-spot-photo';
 import { useSpotText } from '@/hooks/use-spot-text';
 import { FORECAST_DAYS } from '@/lib/forecast';
 import {
-  CalendarRange,
   Leaf,
   Map,
   Navigation,
@@ -19,12 +18,7 @@ import {
   TrendingDown,
   TrendingUp,
 } from '@/lib/icons';
-import {
-  backInMonth,
-  monthInDate,
-  seasonMonthSet,
-  speciesSeasons,
-} from '@/lib/seasons';
+import { speciesSeasons } from '@/lib/seasons';
 import { speciesPage } from '@/lib/seo-pages';
 import { scoreOf, type SpotForecast } from '@/lib/spot-scores';
 import type { Spot, SpotSpecies } from '@/lib/spots';
@@ -64,8 +58,8 @@ export function SpeciesPicture({
   );
 }
 
-/** Where a spot stands today: the conditions when its species scores, else when
- *  its season comes back. Below 1 the map draws nothing either. */
+/** Where a spot stands today: the conditions when its species scores (below 1
+ *  the map draws nothing either), and the months of its season. */
 function SpotOutlook({
   spot,
   forecast,
@@ -76,7 +70,6 @@ function SpotOutlook({
   online: boolean;
 }) {
   const { t, i18n } = useTranslation('spots');
-  const { t: tSpecies } = useTranslation('species');
   const species = spot.species?.id ? getSpeciesById(spot.species.id) : null;
   if (!species) return null;
 
@@ -85,8 +78,6 @@ function SpotOutlook({
   const south = spot.lat < 0;
   const seasons = speciesSeasons(species.season);
   const now = new Date();
-  const inSeason = seasonMonthSet(seasons, south).has(now.getMonth());
-  const back = backInMonth(seasons, now, south);
   const lastDay = new Date(now);
   lastDay.setDate(now.getDate() + FORECAST_DAYS - 1);
   const number = (value: number) =>
@@ -122,18 +113,9 @@ function SpotOutlook({
             </p>
           ) : null}
         </div>
-      ) : seasons.length > 0 ? (
-        <p className='flex items-center gap-2 text-sm font-medium text-foreground @xl:text-base'>
-          <CalendarRange className='size-4 shrink-0 text-primary-text' />
-          {inSeason || back === null
-            ? tSpecies('groups.now')
-            : t('card.back', { month: monthInDate(back, i18n.language) })}
-        </p>
       ) : null}
       {seasons.length > 0 ? (
-        <div className='hidden @xl:block'>
-          <SeasonBar seasons={seasons} south={south} />
-        </div>
+        <SeasonBar seasons={seasons} south={south} />
       ) : null}
     </div>
   );

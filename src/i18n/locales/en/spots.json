@@ -12,7 +12,8 @@
     "mushroom": "Mushrooms",
     "plant": "Plants",
     "berry": "Berries and nuts",
-    "unknown": "Unclassified"
+    "unknown": "Unclassified",
+    "flower": "Flowers"
   },
   "hint": {
     "touch": "For another place, press and hold the map.",
@@ -54,7 +55,6 @@
     "unknown": "Species not known yet",
     "found": "Found on {{date}}",
     "today": "today",
-    "back": "Back in {{month}}",
     "showOnMap": "Show on map"
   },
   "scoreNote": "The score is today's forecast for the nearest area on the map, up to 5 km away. It doesn't check the spot itself.",

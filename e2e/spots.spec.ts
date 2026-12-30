@@ -100,6 +100,15 @@ test('hidden pins stay hidden until they are asked for', async ({ page }) => {
     page.getByRole('menuitem', { name: 'Show my spots' })
   ).toBeVisible();
   await expect(pins).toHaveCount(0);
+  // Showing them leaves the menu open, for the kinds.
+  await page.getByRole('menuitem', { name: 'Show my spots' }).click();
+  await expect(pins).toHaveCount(2);
+  await expect(
+    page.getByRole('menuitemcheckbox', { name: 'Flowers' })
+  ).toBeVisible();
+  await page.getByRole('menuitem', { name: 'Hide my spots' }).click();
+  await expect(pins).toHaveCount(0);
+  await menu.click();
   await page.getByRole('menuitem', { name: 'My spots', exact: true }).click();
   await page.getByRole('button', { name: 'Show on map' }).first().click();
   await expect(pins).toHaveCount(2, { timeout: 45_000 });

@@ -12,7 +12,8 @@
     "mushroom": "Funghi",
     "plant": "Piante",
     "berry": "Bacche e noci",
-    "unknown": "Non classificati"
+    "unknown": "Non classificati",
+    "flower": "Fiori"
   },
   "hint": {
     "touch": "Per un altro luogo, tieni premuto sulla mappa.",
@@ -54,7 +55,6 @@
     "unknown": "Specie ancora sconosciuta",
     "found": "Trovato il {{date}}",
     "today": "oggi",
-    "back": "Di nuovo da {{month}}",
     "showOnMap": "Mostra sulla mappa"
   },
   "scoreNote": "Il punteggio è la previsione di oggi per l’area più vicina sulla mappa, a 5 km al massimo. Non verifica il posto in sé.",

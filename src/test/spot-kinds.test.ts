@@ -7,8 +7,7 @@ describe('the kind of a spot', () => {
     expect(spotKind({ id: 'boletus' })).toBe('mushroom');
     expect(spotKind({ id: 'nettle' })).toBe('plant');
     for (const { id, category } of SPECIES_DATA)
-      if (category === 'berry' || category === 'nut')
-        expect(spotKind({ id })).toBe('berry');
+      expect(spotKind({ id })).toBe(category === 'nut' ? 'berry' : category);
   });
 
   it('is unknown without a species of the list', () => {
