@@ -156,7 +156,7 @@
           "id": "ru-forecast",
           "kind": "forecast",
           "version": "af6cc474831f81b85487d82b0425b9b4",
-          "sourceUrl": "https://data.fung.es/RU/all/ru_forecast.pmtiles",
+          "sourceUrl": "https://data.fung.es/RU/ru_forecast.pmtiles",
           "sizeBytes": 6517418,
           "etag": "af6cc474831f81b85487d82b0425b9b4"
         }

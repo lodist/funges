@@ -54,7 +54,7 @@ REGIONS = {
     # North Pole LAEA Russia: distances within ~10% from 41° N to the pole, Kaliningrad to Chukotka. Europe's
     # EPSG:3035 is far off past the Urals. No spectacles yet: bloom.py has no normals for Russia (NORMALS_MACRO),
     # so the picker says there is no forecast for them, as it does wherever a spectacle is not drawn.
-    "RU": Region("RU/all", "EPSG:3576", spectacles=False),
+    "RU": Region("RU", "EPSG:3576", spectacles=False),
 }
 
 
