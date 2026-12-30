@@ -16,15 +16,13 @@ funges-lab/species/2026-09-30-cherry-blossom.md. The map follows Prunus serrulat
 ('Kanzan'); FORCING keeps the Yoshino requirement the DC fit gives as well.
 
 Called at the end of each *_MapLayer.py through build_spectacles, which builds
-every spectacle in season from one download of the master: this one, bluebell.py
-and superbloom.py, which share the helpers below. Cherry blossom does nothing
-outside 1 February - 30 June.
+every spectacle in season: this one, bluebell.py and superbloom.py, which share
+the helpers below. Cherry blossom does nothing outside 1 February - 30 June.
 """
 from __future__ import annotations
 
 import inspect
 import json
-import os
 import shutil
 import subprocess
 import tempfile
@@ -33,9 +31,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
 
 import r2
+import score_history
 
 CHILL_BELOW = 17.0  # °C, daily mean
 CHILL_DAYS = 120
@@ -125,8 +123,9 @@ def daily_normals(normals, lat, lon, elev, first, n_days, key="t2m"):
     return monthly[:, month[hi - 1]] * (1 - frac) + monthly[:, month[hi]] * frac
 
 
-def _cells(path, first, n_days, rain_cap=None):
-    """Daily (Tmax + Tmin) / 2 per CELL from the master parquet, one row group at a time.
+def _cells(master, first, n_days, rain_cap=None):
+    """Daily (Tmax + Tmin) / 2 per CELL from the region's days since `first` (score_history), one
+    row group at a time, and the mean height of the points those days were fetched for.
 
     Two passes over a few columns: the first finds the cells, the second sums into a
     cells x days matrix, so a region's winter never sits in pandas at base resolution.
@@ -135,7 +134,7 @@ def _cells(path, first, n_days, rain_cap=None):
     only once measured and up to rain_cap mm, so a glitched point never reaches its
     cell's mean (NaN = nothing measured).
     """
-    pf = pq.ParquetFile(path)
+    groups = [(pf, rg) for pf in score_history.parts(master, first) for rg in range(pf.num_row_groups)]
 
     def keys(df):
         cy = np.rint(df["Latitude"].to_numpy(float) / CELL).astype(np.int64)
@@ -143,17 +142,17 @@ def _cells(path, first, n_days, rain_cap=None):
         return cy * 100_000 + cx  # |cx| < 1800, so the pair packs into one key
 
     found = [np.unique(keys(pf.read_row_group(rg, columns=["Latitude", "Longitude"]).to_pandas()))
-             for rg in range(pf.num_row_groups)]
+             for pf, rg in groups]
     cell_keys = np.unique(np.concatenate(found)) if found else np.array([], np.int64)
     n = len(cell_keys)
     t_sum, t_cnt = np.zeros(n * n_days), np.zeros(n * n_days)
     e_sum, e_cnt = np.zeros(n), np.zeros(n)
     rain = rain_cap is not None
     r_sum, r_cnt = (np.zeros(n * n_days), np.zeros(n * n_days)) if rain else (None, None)
-    if rain and "Rain Measured" not in pf.schema_arrow.names:
+    if rain and "Rain Measured" not in groups[-1][0].schema_arrow.names:
         # Without it nothing counts as measured, and every season would read as normal.
-        raise ValueError(f"{path} has no 'Rain Measured' column")
-    for rg in range(pf.num_row_groups):
+        raise ValueError(f"{master} has no 'Rain Measured' column")
+    for pf, rg in groups:
         df = pf.read_row_group(rg, columns=_COLS + (_RAIN_COLS if rain else [])).to_pandas()
         row = np.searchsorted(cell_keys, keys(df))
         elev = df["Elevation (m)"].to_numpy(float)
@@ -180,15 +179,6 @@ def _cells(path, first, n_days, rain_cap=None):
     if rain:
         return cy, cell_keys - cy * 100_000, elev, obs, measured
     return cy, cell_keys - cy * 100_000, elev, obs
-
-
-def _local_master(path):
-    """A local copy of a remote master (the caller deletes it), or the path itself."""
-    if not str(path).startswith(("http://", "https://")):
-        return str(path), False
-    import r2
-
-    return r2.download_to_temp(path, ".parquet"), True
 
 
 def _fine(cy, cx, props, empty=None):
@@ -376,12 +366,7 @@ def build_peaks(master_path, region_code, r2_prefix, to_pmtiles, upload, *, labe
     if normals is None:
         normals = load_normals(region_code)
 
-    local, downloaded = _local_master(master_path)
-    try:
-        cy, cx, elev, obs = _cells(local, first, n_days)
-    finally:
-        if downloaded:
-            os.unlink(local)
+    cy, cx, elev, obs = _cells(master_path, first, n_days)
     normal = daily_normals(normals, cy * CELL, cx * CELL, elev, first, n_days)
     tmean = np.where(np.isfinite(obs), obs, normal)
     del obs
@@ -438,12 +423,11 @@ def _spectacles():
 
 def build_spectacles(master_path, region_code, r2_prefix, to_pmtiles, upload, *, today=None, spectacles=None,
                      land=None):
-    """Build every spectacle drawn in this region and in season, from one download.
+    """Build every spectacle drawn in this region and in season.
 
-    Each MapLayer script calls this once at its end. The master is downloaded once
-    for all of them, and a spectacle that fails is printed while the others still
-    run. `land` loads the land-cover pieces the region's species layers are drawn on
-    (`raster_val` and geometry) for the builders that take them, once and only if one is
+    Each MapLayer script calls this once at its end. A spectacle that fails is printed
+    while the others still run. `land` loads the land-cover pieces the region's species
+    layers are drawn on (`raster_val` and geometry) for the builders that take them, once and only if one is
     in season. Returns {name: that builder's summary, or None if it failed}.
     """
     import traceback
@@ -454,20 +438,15 @@ def build_spectacles(master_path, region_code, r2_prefix, to_pmtiles, upload, *,
     if not due:
         print(f"Spectacles: none in season on {today}, skipped.")
         return {}
-    local, downloaded = _local_master(master_path)
     out, pieces = {}, None
-    try:
-        for name, build in due:
-            try:
-                extra = {}
-                if land is not None and "land" in inspect.signature(build).parameters:
-                    pieces = land() if pieces is None else pieces
-                    extra = {"land": pieces}
-                out[name] = build(local, region_code, r2_prefix, to_pmtiles, upload, today=today, **extra)
-            except Exception:
-                traceback.print_exc()
-                out[name] = None
-    finally:
-        if downloaded:
-            os.unlink(local)
+    for name, build in due:
+        try:
+            extra = {}
+            if land is not None and "land" in inspect.signature(build).parameters:
+                pieces = land() if pieces is None else pieces
+                extra = {"land": pieces}
+            out[name] = build(master_path, region_code, r2_prefix, to_pmtiles, upload, today=today, **extra)
+        except Exception:
+            traceback.print_exc()
+            out[name] = None
     return out

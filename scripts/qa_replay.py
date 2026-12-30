@@ -50,12 +50,12 @@ import forecast_pipeline as fp  # noqa: E402  first: it loads LightGBM before pa
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-import pyarrow.compute as pc  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
 import requests  # noqa: E402
 from scipy.spatial import cKDTree  # noqa: E402
 
 import qa_gbif_scores as gbif  # noqa: E402
+import score_history  # noqa: E402
 from species_registry import (get_composites, get_empirical_taxon_map, get_range_taxon_map,  # noqa: E402
                               get_species_metadata)
 
@@ -215,10 +215,21 @@ def fill_gaps(inputs):
     return frame[keep].rename_axis(["Location_Id", "Date"]).reset_index()
 
 
+def read_days(master, columns, first, last, places=None):
+    """The master's rows from `first` to `last`, its finished weeks (score_history) included, with those of
+    `columns` it has: all places, or `places`."""
+    filters = [("Date", ">=", first), ("Date", "<=", last)]
+    if places is not None:
+        filters.insert(0, ("Location_Id", "in", places))
+    pieces = [pq.read_table(part, columns=[c for c in columns if c in pq.ParquetFile(part).schema_arrow.names],
+                            filters=filters).to_pandas()
+              for part in [*score_history.weeks(master).values(), master]]
+    return pd.concat([p for p in pieces if len(p)] or pieces[-1:], ignore_index=True)
+
+
 def places(masters, region, day):
-    table = pq.read_table(masters / f"{region}_weather_data.parquet",
-                          columns=["Location_Id", "Latitude", "Longitude"], filters=[("Date", "==", day)])
-    return table.to_pandas().drop_duplicates("Location_Id").assign(region=region).reset_index(drop=True)
+    table = read_days(masters / f"{region}_weather_data.parquet", ["Location_Id", "Latitude", "Longitude"], day, day)
+    return table.drop_duplicates("Location_Id").assign(region=region).reset_index(drop=True)
 
 
 def gbif_taxa(cache, session=None):
@@ -302,11 +313,9 @@ def score_region(region, finds, grid, masters, species, without, days):
     print(f"{region}: {len(finds)} finds at {len(targets)} places, {len(wanted)} with their neighbours", flush=True)
 
     master = masters / f"{region}_weather_data.parquet"
-    names = set(pq.ParquetFile(master).schema_arrow.names)
     stored_columns = columns + [f"{c}_score" for c in composites]
-    history = pq.read_table(master, columns=[c for c in INPUTS + stored_columns if c in names], filters=[
-        ("Location_Id", "in", list(wanted)),
-        ("Date", ">=", days[0] - pd.Timedelta(days=config.lag_days)), ("Date", "<=", days[-1])]).to_pandas()
+    history = read_days(master, INPUTS + stored_columns, days[0] - pd.Timedelta(days=config.lag_days), days[-1],
+                        list(wanted))
     history["Date"] = pd.to_datetime(history["Date"]).dt.normalize()
     history = history.drop_duplicates(["Location_Id", "Date"], keep="last").sort_values(["Location_Id", "Date"])
     stored = history.loc[history.Location_Id.isin(targets) & history.Date.isin(days),
@@ -529,7 +538,7 @@ def main():
 
     other = json.loads((args.against / "metadata.json").read_text(encoding="utf-8")) if args.against else {}
     if not args.start and not other:
-        first = max(pc.min(pq.read_table(args.masters / f"{r}_weather_data.parquet", columns=["Date"])["Date"]).as_py()
+        first = max(score_history.first_day(score_history.parts(args.masters / f"{r}_weather_data.parquet")[0])
                     for r in regions)
         args.start = (pd.Timestamp(first) + pd.Timedelta(days=load_config(regions[0]).lag_days)).date().isoformat()
     start = args.start or other["start"]

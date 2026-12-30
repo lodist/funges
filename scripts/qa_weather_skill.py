@@ -35,14 +35,11 @@ import time
 from datetime import date
 from io import StringIO
 from pathlib import Path
-from urllib.parse import urlparse
 
 import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.compute as pc
-import pyarrow.fs as pafs
-import pyarrow.parquet as pq
 import requests
 from scipy.spatial import cKDTree
 
@@ -51,6 +48,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import forecast_pipeline as fp
+import score_history
 import seasonality as sn
 from qa_season_branch_replay import BRANCH_LAG_COLUMNS, RAW_COLUMNS, load_specs
 from qa_season_scan import chord_to_km, unit_xyz
@@ -200,31 +198,21 @@ def sample_locations(finds: pd.DataFrame, limit: int) -> pd.DataFrame:
     return finds[finds.Location_Id.isin(keep)]
 
 
-def r2_filesystem() -> pafs.S3FileSystem:
-    endpoint = urlparse(fp.get_required_env("R2_ENDPOINT_URL"))
-    return pafs.S3FileSystem(
-        endpoint_override=endpoint.netloc, scheme=endpoint.scheme or "https", region="auto",
-        access_key=fp.get_required_env("R2_ACCESS_KEY_ID"),
-        secret_key=fp.get_required_env("R2_SECRET_ACCESS_KEY"),
-    )
-
-
-def read_weather(s3, region: str, location_ids: set, first, last) -> pd.DataFrame:
+def read_weather(region: str, location_ids: set, first, last) -> pd.DataFrame:
     """Stored weather for these locations, reading only row groups that overlap the dates."""
-    key = fp._r2_key(fp.get_required_env(f"{region}_WEATHER_DATA"))
-    parquet = pq.ParquetFile(s3.open_input_file(f"{fp.get_required_env('R2_BUCKET_NAME')}/{key}"))
     after, before = first - pd.Timedelta(days=1), last + pd.Timedelta(days=1)
     wanted = list(location_ids)
     pieces = []
-    for group in range(parquet.num_row_groups):
-        if not fp._row_group_may_overlap(parquet, group, after=after, before=before):
-            continue
-        table = parquet.read_row_group(group, columns=RAW_COLUMNS + [
-            c for c in fp.FRUITING_LAG_COLUMNS if c in parquet.schema_arrow.names])
-        table = table.filter(pc.and_(fp._arrow_date_mask(table, after=after, before=before),
-                                     pc.is_in(table["Location_Id"], value_set=pa.array(wanted))))
-        if len(table):
-            pieces.append(table.to_pandas())
+    for parquet in score_history.parts(fp.get_required_env(f"{region}_WEATHER_DATA"), first):
+        for group in range(parquet.num_row_groups):
+            if not fp._row_group_may_overlap(parquet, group, after=after, before=before):
+                continue
+            table = parquet.read_row_group(group, columns=RAW_COLUMNS + [
+                c for c in fp.FRUITING_LAG_COLUMNS if c in parquet.schema_arrow.names])
+            table = table.filter(pc.and_(fp._arrow_date_mask(table, after=after, before=before),
+                                         pc.is_in(table["Location_Id"], value_set=pa.array(wanted))))
+            if len(table):
+                pieces.append(table.to_pandas())
     frame = pd.concat(pieces, ignore_index=True)
     frame["Date"] = pd.to_datetime(frame["Date"]).dt.normalize()
     return (frame.drop_duplicates(["Location_Id", "Date"], keep="last")
@@ -394,7 +382,6 @@ def main() -> None:
         finds.to_csv(finds_path, index=False)
     finds = sample_locations(finds, args.max_locations)
 
-    s3 = r2_filesystem()
     first = pd.Timestamp(args.start) + pd.Timedelta(days=min(CONTROL_OFFSETS) - LAG_DAYS)
     last = pd.Timestamp(args.end) + pd.Timedelta(days=max(CONTROL_OFFSETS))
     results, pooled = {}, {}
@@ -407,7 +394,7 @@ def main() -> None:
         ids = sorted(set(here.Location_Id))
         digest = hashlib.blake2b("|".join(ids).encode(), digest_size=6).hexdigest()
         history = cached(cache and cache / f"stored-{region}-{span}-{digest}.parquet",
-                         lambda: read_weather(s3, region, set(ids), first, last))
+                         lambda: read_weather(region, set(ids), first, last))
         if args.weather == "era5":
             points = history.drop_duplicates("Location_Id")[["Location_Id", "Latitude", "Longitude"]]
             era5 = era5_weather(session, points, first, last, cache and cache / f"era5-{region}-{span}.parquet")

@@ -58,6 +58,7 @@ import huerta
 import memory_log
 import process_priority
 import r2
+import score_history
 from range_prior import attach_climate, host_prior, load_host_cover, load_range_priors, range_prior_for_species
 from seasonality import normalize_curve, season_gate_for_species, season_multiplier_for_species, split_curve
 from species_registry import get_composites, get_region_boundaries, get_species_params, settings_region
@@ -464,9 +465,10 @@ def _row_group_may_overlap(parquet_file, row_group, *, after=None, before=None):
 
 def _read_recent_parquet(path, split_date, *, before=None, columns=None):
     """Read only the mutable lag/forecast tail into pandas, pruning frozen row
-    groups by their Date statistics. `before` and `columns` read a narrower window:
-    the lag history, rows before the tail with only the columns read from them."""
-    parquet_file = pq.ParquetFile(path)
+    groups by their Date statistics. `path` may be an open ParquetFile. `before` and `columns`
+    read a narrower window: the lag history, rows before the tail with only the columns read
+    from them."""
+    parquet_file = path if isinstance(path, pq.ParquetFile) else pq.ParquetFile(path)
     if columns is not None:
         columns = [c for c in columns if c in parquet_file.schema_arrow.names]
     pieces = []
@@ -2377,14 +2379,19 @@ def update_parquet_master(config, df, species_params, zone_curves, main_data_pat
     """Replace the mutable tail of a parquet master: the days from today on, which every run scores
     again. Only they enter pandas in full, without the scores they are about to lose. The
     ``lag_days`` before them are read for the lags and the checks, with those columns alone
-    (LAG_HISTORY_COLUMNS), and like the rest of the history streamed through in Arrow batches,
-    ERA5's measured rain put over the days it covers on the way. Their rows were filtered when they
-    were the tail, so streaming them unfiltered writes the same rows (no master had one to filter,
-    17 Oct 2026)."""
-    measured = df.loc[_measured_mask(df), [c for c in MEASURED_ROW if c in df]]
+    (LAG_HISTORY_COLUMNS). The master keeps its last weeks: those rows are streamed through in Arrow
+    batches, ERA5's measured rain put over the days it covers on the way, and the finished weeks
+    before them get files of their own (score_history), which the lags read too. Their rows were
+    filtered when they were the tail, so streaming them unfiltered writes the same rows (no master
+    had one to filter, 17 Oct 2026)."""
     today = _first_forecast_day(df)
     split_date = today - pd.Timedelta(days=config.lag_days)
-    cutoff_date = pd.Timestamp(datetime.now() - timedelta(days=config.cutoff_days))
+    keep_from = score_history.first_kept(today)
+    # Rain for a finished week would come in as new rows without scores.
+    late = _measured_mask(df) & (pd.to_datetime(df["Date"]) < keep_from)
+    if late.any():
+        df = df[~late]
+    measured = df.loc[_measured_mask(df), [c for c in MEASURED_ROW if c in df]]
     exists = remote_file_exists(main_data_path)
     forecast = [df]
     del df   # popped below: only _merge_and_score holds the frames it is given, so it can free them
@@ -2398,21 +2405,26 @@ def update_parquet_master(config, df, species_params, zone_curves, main_data_pat
                 updated_tail = _merge_and_score(
                     config, forecast.pop(), species_params, zone_curves, main_data_path,
                     existing_df=_read_recent_parquet(source_path, today, columns=MASTER_COLUMNS),
-                    lag_history=_read_recent_parquet(source_path, split_date, before=today,
-                                                     columns=LAG_HISTORY_COLUMNS),
-                    existing_exists=True, cutoff_date=cutoff_date,
+                    lag_history=pd.concat(
+                        [_read_recent_parquet(part, split_date, before=today, columns=LAG_HISTORY_COLUMNS)
+                         for part in score_history.parts(main_data_path, split_date, source_path)],
+                        ignore_index=True),
+                    existing_exists=True,
                 )
-                _write_streaming_parquet(
-                    source_path, output_path, updated_tail, today, cutoff_date, measured,
-                )
+                cutoff_date = keep_from - pd.Timedelta(nanoseconds=1)
+                try:
+                    score_history.put_away(main_data_path, source_path, keep_from)
+                except Exception as exc:
+                    print(f"[warn] Score history: {exc!r}; the master keeps every day until a later run stores them",
+                          flush=True)
+                    cutoff_date = pd.Timestamp(0)
+                _write_streaming_parquet(source_path, output_path, updated_tail, today, cutoff_date, measured)
         else:
             updated_tail = _merge_and_score(
                 config, forecast.pop(), species_params, zone_curves, main_data_path,
-                existing_exists=False, cutoff_date=cutoff_date,
+                existing_exists=False,
             )
-            _write_streaming_parquet(
-                None, output_path, updated_tail, split_date, cutoff_date,
-            )
+            _write_streaming_parquet(None, output_path, updated_tail, split_date, keep_from)
         _publish_parquet_file(output_path, main_data_path)
     finally:
         output_path.unlink(missing_ok=True)

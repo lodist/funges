@@ -7,6 +7,7 @@ import pyarrow.parquet as pq
 import pytest
 
 import forecast_pipeline as fp  # backend/ is on sys.path via conftest.py
+import score_history
 import _phase2_fixture as fx
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "forecast_sample.json").read_text(encoding="utf-8"))
@@ -272,7 +273,10 @@ def test_bounded_parquet_update_applies_the_measured_rain(tmp_path, master):
                              fx.zone_curves(), str(path))
 
     out = pd.read_parquet(path)
+    assert out["Date"].min() == score_history.first_kept(fx.TODAY)      # the weeks before have their own files
+    out = pd.concat([part.read().to_pandas() for part in score_history.parts(path)], ignore_index=True)
     out["Date"] = pd.to_datetime(out["Date"])
+    assert not out.duplicated(["Location_Id", "Date"]).any()
     measured = out["Date"] == MEASURED_DAY
     day = out[measured]
     assert len(day) == 6 and (day["TotalPrecipitation_mm"] == 42.0).all() and (day["Rain Hours"] == 5).all()
@@ -285,6 +289,24 @@ def test_bounded_parquet_update_applies_the_measured_rain(tmp_path, master):
     key = ["Location_Id", "Date"]                    # every other day keeps its own rain
     before = history[history["Date"] != MEASURED_DAY].set_index(key)["TotalPrecipitation_mm"]
     assert out.set_index(key)["TotalPrecipitation_mm"].reindex(before.index).equals(before)
+
+
+def test_a_failed_week_leaves_every_day_in_the_master(tmp_path, monkeypatch, capsys):
+    history = fx.history_df()
+    path = tmp_path / "history.parquet"
+    history.to_parquet(path, index=False)
+
+    def update():
+        fp.update_parquet_master(fx.config(), _fetched_with_measured_day(), fx.species_params(),
+                                 fx.zone_curves(), str(path))
+        return pd.to_datetime(pd.read_parquet(path)["Date"])
+
+    with monkeypatch.context() as patch:
+        patch.setattr(score_history, "_week", lambda *args: (_ for _ in ()).throw(OSError("no space")))
+        dates = update()
+    assert dates.min() == pd.to_datetime(history["Date"]).min() and dates.max() > fx.TODAY
+    assert "no space" in capsys.readouterr().out
+    assert update().min() == score_history.first_kept(fx.TODAY)      # the next run stores them
 
 
 def test_prev_elevation_fill_uses_location_max():

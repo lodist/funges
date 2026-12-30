@@ -42,7 +42,6 @@ build_spectacle_ground.py).
 """
 from __future__ import annotations
 
-import os
 from datetime import date
 
 import numpy as np
@@ -207,12 +206,7 @@ def build_foliage(master_path, region_code, r2_prefix, to_pmtiles, upload,
     if normals is None:
         normals = bloom.load_normals(region_code)
 
-    local, downloaded = bloom._local_master(master_path)
-    try:
-        cy, cx, elev, obs = bloom._cells(local, first, n_days)
-    finally:
-        if downloaded:
-            os.unlink(local)
+    cy, cx, elev, obs = bloom._cells(master_path, first, n_days)
     normal = bloom.daily_normals(normals, cy * bloom.CELL, cx * bloom.CELL, elev, first, n_days)
     tmean = np.where(np.isfinite(obs), obs, normal)
     del obs

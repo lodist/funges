@@ -56,6 +56,18 @@ def download(path, dest):
     client().download_file(os.environ["R2_BUCKET_NAME"], key(path), str(dest))
 
 
+def open_file(path):
+    """The object as a file that fetches only the parts read from it (a parquet's columns)."""
+    from pyarrow import fs
+
+    _load_secret()
+    endpoint = urlparse(os.environ["R2_ENDPOINT_URL"])
+    bucket = fs.S3FileSystem(endpoint_override=endpoint.netloc, scheme=endpoint.scheme, region="auto",
+                             access_key=os.environ["R2_ACCESS_KEY_ID"], secret_key=os.environ["R2_SECRET_ACCESS_KEY"],
+                             connect_timeout=10, request_timeout=60)
+    return bucket.open_input_file(f"{os.environ['R2_BUCKET_NAME']}/{key(path)}")
+
+
 def download_to_temp(path, suffix=""):
     """A temporary local copy (the caller deletes it)."""
     fd, name = tempfile.mkstemp(suffix=suffix)

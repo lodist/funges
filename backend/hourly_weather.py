@@ -205,8 +205,8 @@ def roll_past(region_dir, start):
     if days:
         rows = rows[rows["time"] > pd.read_parquet(days[-1], columns=["time"])["time"].max()]
     written = []
-    for day, part in rows.groupby((rows["time"] - HOUR).dt.strftime("%Y-%m-%d")):
-        path = past_dir / f"{day}.parquet"
+    for day, part in rows.groupby((rows["time"] - HOUR).dt.floor("D")):
+        path = past_dir / f"{day:%Y-%m-%d}.parquet"
         if path.exists():
             part = pd.concat([pd.read_parquet(path), part], ignore_index=True)
         _write(part, path)
@@ -258,8 +258,11 @@ def decode(data, with_grid=False):
     gid = eccodes.codes_new_from_message(data)
     try:
         values = eccodes.codes_get_values(gid).astype(np.float32)
-        if eccodes.codes_get(gid, "numberOfMissing"):  # by bitmap or, as NBM may, by packing
-            values[values == eccodes.codes_get(gid, "missingValue")] = np.nan
+        # Missing by bitmap or, as NBM may, by packing. Counting them unpacks an NBM field a second time: only
+        # where a value looks like one (22 s of a US region's night).
+        missing = values == eccodes.codes_get(gid, "missingValue")
+        if missing.any() and eccodes.codes_get(gid, "numberOfMissing"):
+            values[missing] = np.nan
         # ICON's triangular cells have no rows (and list no coordinates: Source.grid).
         if eccodes.codes_is_defined(gid, "alternativeRowScanning") and eccodes.codes_get(gid, "alternativeRowScanning"):
             # NBM's rows alternate direction. ecCodes 2.50 lists every row's coordinates west
