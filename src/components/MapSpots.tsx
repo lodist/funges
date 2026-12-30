@@ -27,12 +27,13 @@ const STILL_PX = 10;
 /** Close enough to see the wood around a spot just saved. */
 const SPOT_ZOOM = 12;
 const MARKER_CLASS = 'my-spot-marker';
-/** The lightest green with a dark rim: the map's own colours take in every hue, and this
- *  stands out from all of them, on every map theme. A finger gets 44px. */
+/** The logo's red in a light rim: no map theme has a red ground, and the rim
+ *  holds it on the red end of the habitat ramp. A finger gets 44px. */
 const PIN_CLASS = `${MARKER_CLASS} focus-ring cursor-pointer rounded-full before:absolute before:-inset-[3px] pointer-coarse:before:-inset-x-[13px] pointer-coarse:before:-inset-y-2.5`;
-const PIN = `<svg aria-hidden="true" width="18" height="24" viewBox="0 0 18 24" class="relative block fill-happy-50 stroke-happy-900 drop-shadow-md">
-  <path stroke-width="1.5" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
-  <circle cx="9" cy="9" r="3" class="fill-happy-900 stroke-none"/>
+const PIN = `<svg aria-hidden="true" width="18" height="24" viewBox="0 0 18 24" class="relative block overflow-visible fill-spot-pin stroke-happy-50 drop-shadow-md">
+  <path class="fill-none stroke-happy-900/60" stroke-width="4" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
+  <path stroke-width="2" d="M9 23C9 23 17 14.3 17 8.8A8 8 0 0 0 1 8.8C1 14.3 9 23 9 23Z"/>
+  <circle cx="9" cy="9" r="3" class="fill-happy-50 stroke-none"/>
 </svg>`;
 
 /** The visitor's own spots on the map: their pins, the button that saves one
@@ -250,7 +251,7 @@ function OpenedSpot({
           event.preventDefault();
           (event.currentTarget as HTMLElement).focus();
         }}
-        className='overflow-hidden outline-none *:data-[slot=dialog-body]:gap-0 *:data-[slot=dialog-body]:p-0'
+        className='overflow-hidden outline-none sm:max-w-md *:data-[slot=dialog-body]:gap-0 *:data-[slot=dialog-body]:p-0'
       >
         <SpotCard
           spot={spot}
@@ -260,7 +261,7 @@ function OpenedSpot({
           onEdit={onEdit}
         />
         {(scoreOf(spot.species?.id, forecast) ?? 0) >= 1 ? (
-          <p className='px-5 pb-5 text-xs text-muted-foreground sm:px-6 sm:pb-6'>
+          <p className='px-4 pb-4 text-xs text-muted-foreground'>
             {t(isOnline ? 'scoreNote' : 'scoreNoteOffline')}
           </p>
         ) : null}

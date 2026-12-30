@@ -26,7 +26,7 @@ const OSM = '© OpenStreetMap';
 /** The closest the map goes: the valley around a spot, not the spot. */
 const CLOSEST = 11;
 /** Closer than this, two photos cover each other and share one place. */
-const APART_PX = 40;
+const APART_PX = 34;
 /** From this width the words lie over the map's left side (the page's
  *  container query, @3xl). */
 const WIDE_PX = 768;
@@ -73,8 +73,8 @@ function fitOptions(container: HTMLElement): maplibregl.FitBoundsOptions {
   return {
     padding:
       width >= WIDE_PX
-        ? { top: 110, right: 80, bottom: 70, left: Math.min(width / 2, 500) }
-        : { top: 84, right: 48, bottom: 44, left: 48 },
+        ? { top: 88, right: 64, bottom: 36, left: Math.min(width / 2, 460) }
+        : { top: 64, right: 40, bottom: 28, left: 40 },
     maxZoom: CLOSEST,
   };
 }
@@ -206,7 +206,7 @@ export default function SpotsMap({
         ref={container}
         className={cn(
           // The land sinks into the band under the words, the photos do not.
-          'size-full opacity-0 transition-opacity duration-slow ease-standard [&_canvas]:mask-t-from-80% @3xl:[&_canvas]:[mask-image:linear-gradient(to_right,rgb(0_0_0/0)_4rem,rgb(0_0_0/0.14)_27rem,rgb(0_0_0)_37rem)]',
+          'size-full opacity-0 transition-opacity duration-slow ease-standard [&_canvas]:mask-t-from-80% @3xl:[&_canvas]:[mask-image:linear-gradient(to_right,rgb(0_0_0/0)_4rem,rgb(0_0_0/0.14)_23rem,rgb(0_0_0)_32rem)]',
           painted && 'opacity-100'
         )}
       />
@@ -304,29 +304,29 @@ function SpotMedallion({
       onClick={onPress}
       aria-label={group.map(spotLabel).join('; ')}
       style={{ animationDelay: `${delay}ms` }}
-      className='focus-ring group animate-in fade-in-0 zoom-in-50 fill-mode-backwards relative mb-2.5 block size-13 rounded-full transition-none duration-slow ease-standard'
+      className='focus-ring group animate-in fade-in-0 zoom-in-50 fill-mode-backwards relative mb-2 block size-11 rounded-full transition-none duration-slow ease-standard'
     >
       <span
         aria-hidden='true'
         className={cn(
-          'absolute -bottom-1.5 left-1/2 size-4 -translate-x-1/2 rotate-45 rounded-xs',
+          'absolute -bottom-1 left-1/2 size-3 -translate-x-1/2 rotate-45 rounded-xs',
           active ? 'bg-happy-500' : 'bg-happy-50 dark:bg-happy-50'
         )}
       />
       <span
         className={cn(
-          'relative grid size-full place-items-center overflow-hidden rounded-full bg-happy-50 dark:bg-happy-50 text-happy-900 ring-3 elevation-floating',
+          'relative grid size-full place-items-center overflow-hidden rounded-full bg-happy-50 dark:bg-happy-50 text-happy-900 ring-2 elevation-floating',
           active ? 'ring-happy-500' : 'ring-happy-50'
         )}
       >
         {image ? (
           <img src={image} alt='' className='size-full object-cover' />
         ) : (
-          <MapPin className='size-6' />
+          <MapPin className='size-5' />
         )}
       </span>
       {group.length > 1 ? (
-        <span className='absolute -top-1.5 -right-1.5 grid h-6 min-w-6 place-items-center rounded-full bg-happy-500 px-1.5 text-xs font-bold text-happy-900 tabular-nums'>
+        <span className='absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-happy-500 px-1 text-xs font-bold text-happy-900 tabular-nums'>
           {group.length}
         </span>
       ) : (

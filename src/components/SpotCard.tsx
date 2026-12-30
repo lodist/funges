@@ -94,7 +94,7 @@ function SpotOutlook({
     value.toLocaleString(i18n.language, { maximumFractionDigits: 1 });
 
   return (
-    <div className='flex flex-col gap-4'>
+    <div className='flex flex-col gap-3'>
       {score !== null && score >= 1 ? (
         <div className='flex items-start justify-between gap-4'>
           <div className='flex min-w-0 flex-col gap-1.5'>
@@ -145,7 +145,6 @@ export function SpotCard({
   forecast,
   online,
   inDialog = false,
-  lead = false,
   onEdit,
   onShow,
 }: {
@@ -155,9 +154,6 @@ export function SpotCard({
   /** The card is all a dialog holds: its name is the dialog's title, and the
    *  corner belongs to the X. */
   inDialog?: boolean;
-  /** The first of the list: photo and text side by side where the list (a
-   *  container) has the room. */
-  lead?: boolean;
   onEdit: () => void;
   /** Left out where the spot is already on screen, on the map. */
   onShow?: () => void;
@@ -173,18 +169,10 @@ export function SpotCard({
   const Title = inDialog ? DialogTitle : 'h2';
 
   return (
-    <article
-      className={cn(
-        'flex h-full flex-col',
-        lead && '@3xl:min-h-104 @3xl:flex-row'
-      )}
-    >
-      <div
-        className={cn(
-          'relative aspect-[4/3] shrink-0 bg-muted',
-          lead && '@2xl:aspect-[2/1] @3xl:aspect-auto @3xl:w-7/12'
-        )}
-      >
+    <article className='flex h-full flex-col'>
+      {/* A card with little to say gives the photo the row's spare height; one
+          card to a wide row (the list is the container) keeps it low. */}
+      <div className='relative aspect-video w-full shrink-0 grow bg-muted @md:aspect-[5/2] @xl:aspect-video'>
         {photo ? (
           <ZoomableImage
             src={photo}
@@ -211,22 +199,19 @@ export function SpotCard({
             onClick={onEdit}
             title={tCommon('common.edit')}
             aria-label={tCommon('common.edit')}
-            className={cn(BAND_BUTTON_CLASS, 'absolute top-4 right-4')}
+            className={cn(
+              BAND_BUTTON_CLASS,
+              // 36px to the eye, 44px to a finger.
+              'absolute top-2.5 right-2.5 size-9 before:absolute before:-inset-1'
+            )}
           >
             <Pencil />
           </Button>
         )}
         {/* The name on the picture: the band's green rises behind it. A press
             beside the name still reaches the photo. */}
-        <div className='pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-happy-900 via-happy-900/75 to-transparent p-5 pt-20 text-happy-50 [--ring:var(--happy-100)] sm:p-6 sm:pt-24'>
-          <Title
-            className={cn(
-              'font-display text-2xl leading-tight font-semibold text-balance break-words hyphens-auto text-happy-50',
-              lead
-                ? '@2xl:text-4xl @4xl:text-5xl @4xl:leading-[1.05]'
-                : '@4xl:text-3xl'
-            )}
-          >
+        <div className='pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-happy-900 via-happy-900/75 to-transparent p-4 pt-14 text-happy-50 [--ring:var(--happy-100)]'>
+          <Title className='font-display text-xl leading-tight font-semibold text-balance break-words hyphens-auto text-happy-50'>
             {listed ? (
               <Link
                 to={speciesPage(listed.id, i18n.language)}
@@ -238,13 +223,13 @@ export function SpotCard({
               speciesLabel(species)
             )}
           </Title>
-          <p className='mt-1 text-sm text-happy-100'>
+          <p className='mt-0.5 text-sm text-happy-100'>
             {t('card.found', { date: dayLabel(spot.found) })}
           </p>
         </div>
       </div>
 
-      <div className='flex min-w-0 flex-1 flex-col gap-5 p-5 sm:p-6'>
+      <div className='flex min-w-0 flex-col gap-3 p-4 pb-2'>
         <SpotOutlook spot={spot} forecast={forecast} online={online} />
         {species ? null : (
           <div className='flex flex-col items-start gap-3'>
@@ -256,26 +241,21 @@ export function SpotCard({
           </div>
         )}
         {spot.note ? (
-          <p
-            className={cn(
-              'font-display text-lg leading-snug break-words whitespace-pre-line text-foreground',
-              lead && '@4xl:text-2xl @4xl:leading-snug'
-            )}
-          >
+          <p className='leading-snug break-words whitespace-pre-line text-foreground'>
             {spot.note}
           </p>
         ) : null}
 
-        <div className='mt-auto flex flex-wrap gap-2'>
+        <div className='-mx-2 flex flex-wrap *:gap-1.5 *:has-[>svg]:px-2'>
           {onShow ? (
-            <Button variant='outline' onClick={onShow}>
+            <Button variant='ghost' onClick={onShow}>
               <Map />
               {t('card.showOnMap')}
             </Button>
           ) : null}
           {/* Opens Google Maps, which needs a connection. */}
           {online ? (
-            <Button variant='outline' asChild>
+            <Button variant='ghost' asChild>
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lon}`}
                 target='_blank'
