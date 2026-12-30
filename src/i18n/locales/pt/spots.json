@@ -4,6 +4,7 @@
   "lead": "Só você vê estes lugares. Eles ficam neste dispositivo e nunca são enviados para nós.",
   "saveHere": "Guardar onde estou",
   "openMap": "Abrir o mapa",
+  "showAll": "Todos os meus lugares",
   "pins": {
     "hide": "Ocultar meus lugares",
     "show": "Mostrar meus lugares"
@@ -48,6 +49,7 @@
     "unknown": "Espécie ainda desconhecida",
     "found": "Encontrado em {{date}}",
     "today": "hoje",
+    "back": "Volta em {{month}}",
     "showOnMap": "Ver no mapa"
   },
   "scoreNote": "A pontuação é a previsão de hoje para a área mais próxima no mapa, a 5 km no máximo. Ela não verifica o lugar em si.",

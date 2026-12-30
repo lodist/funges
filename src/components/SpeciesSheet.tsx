@@ -11,18 +11,13 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ScorecardLine } from '@/components/ForecastScorecard';
-import { ConditionsMeter } from '@/components/SpeciesSignals';
+import { ConditionsMeter, SeasonBar } from '@/components/SpeciesSignals';
 import { getRecipesBySpecies, type Recipe } from '@/data/recipes';
 import type { SpeciesWithTranslations } from '@/data/species';
 import { TOXIC_SPECIES, type ToxicSeverity } from '@/data/toxic-species';
 import { AlertTriangle, ChefHat, MapPin } from '@/lib/icons';
 import { cn, getSpeciesImage } from '@/lib/utils';
-import {
-  monthsLabel,
-  seasonMonthSet,
-  southern,
-  speciesSeasons,
-} from '@/lib/seasons';
+import { southern, speciesSeasons } from '@/lib/seasons';
 import { useMapStore } from '@/store/mapStore';
 
 const SEVERITY_ORDER: ToxicSeverity[] = ['lethal', 'toxic', 'inedible'];
@@ -92,11 +87,6 @@ export function SpeciesBody({
     useMapStore(state => state.forecastRegion),
     species.forecastRegions
   );
-  const inSeason = seasonMonthSet(seasons, south);
-  const thisMonth = new Date().getMonth();
-  const monthLetter = new Intl.DateTimeFormat(i18n.language, {
-    month: 'narrow',
-  });
 
   // A composite (Chanterelles, Boletus) warns of its members' look-alikes.
   const ids = useMemo(
@@ -195,34 +185,7 @@ export function SpeciesBody({
                     .join(', ')}`
                 : null}
             </p>
-            <ol aria-hidden='true' className='grid grid-cols-12 gap-1'>
-              {Array.from({ length: 12 }, (_, month) => (
-                <li key={month} className='flex flex-col items-center gap-1.5'>
-                  <span
-                    className={cn(
-                      'h-2 w-full rounded-full',
-                      inSeason.has(month) ? 'bg-primary-text' : 'bg-muted',
-                      month === thisMonth &&
-                        'ring-2 ring-foreground ring-offset-2 ring-offset-background'
-                    )}
-                  />
-                  <span
-                    className={cn(
-                      'text-xs',
-                      month === thisMonth
-                        ? 'font-semibold text-foreground'
-                        : 'text-muted-foreground'
-                    )}
-                  >
-                    {monthLetter.format(new Date(2026, month, 1))}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            {/* The bar is drawn for the eye; the months are said in words. */}
-            <p className='sr-only'>
-              {monthsLabel(seasons, i18n.language, south)}
-            </p>
+            <SeasonBar seasons={seasons} south={south} />
           </div>
 
           <dl className='grid grid-cols-2 gap-4 text-sm'>

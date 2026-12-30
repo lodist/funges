@@ -4,6 +4,7 @@
   "lead": "Only you can see these places. They stay on this device and are never sent to us.",
   "saveHere": "Save where I am",
   "openMap": "Open the map",
+  "showAll": "All my spots",
   "pins": {
     "hide": "Hide my spots",
     "show": "Show my spots"
@@ -48,6 +49,7 @@
     "unknown": "Species not known yet",
     "found": "Found on {{date}}",
     "today": "today",
+    "back": "Back in {{month}}",
     "showOnMap": "Show on map"
   },
   "scoreNote": "The score is today's forecast for the nearest area on the map, up to 5 km away. It doesn't check the spot itself.",

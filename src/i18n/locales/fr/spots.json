@@ -4,6 +4,7 @@
   "lead": "Vous seul voyez ces endroits. Ils restent sur cet appareil et ne nous sont jamais envoyés.",
   "saveHere": "Enregistrer ma position",
   "openMap": "Ouvrir la carte",
+  "showAll": "Tous mes coins",
   "pins": {
     "hide": "Masquer mes coins",
     "show": "Afficher mes coins"
@@ -48,6 +49,7 @@
     "unknown": "Espèce encore inconnue",
     "found": "Trouvé le {{date}}",
     "today": "aujourd’hui",
+    "back": "De retour en {{month}}",
     "showOnMap": "Voir sur la carte"
   },
   "scoreNote": "La note est la prévision du jour pour la zone la plus proche sur la carte, à 5 km au plus. Elle ne vérifie pas le coin lui-même.",

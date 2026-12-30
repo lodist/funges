@@ -148,6 +148,19 @@ test.describe('with a finger', () => {
   });
 });
 
+test('on the page, a photo on the map leads to its card', async ({ page }) => {
+  await keepTwoSpots(page, 0.02);
+  await page.goto('/spots');
+  // Too close to tell apart from afar; the page's map starts close enough.
+  const south = page.getByRole('button', { name: /^South, / });
+  await expect(south).toBeVisible({ timeout: 45_000 });
+  const card = page.getByRole('listitem').filter({ hasText: 'South' });
+  await card.hover();
+  await south.click();
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+});
+
 test('the list saves to a file and loads from it', async ({
   page,
   context,
