@@ -119,6 +119,8 @@ test('my spots can be saved and seen without a connection', async ({
     page.getByRole('button', { name: 'Remove this photo' })
   ).toBeVisible();
   await page.getByRole('button', { name: 'Save spot' }).click();
+  // The form closes once the spot and its photo are kept.
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.reload();
   await expect(page.getByText('Beech wood')).toBeVisible();
   await expect(
