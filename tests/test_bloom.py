@@ -1,5 +1,4 @@
 import json
-import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -9,7 +8,7 @@ import pandas as pd
 import pytest
 from shapely.geometry import Point, box
 
-from bloom import (CHILL_DAYS, EPOCH, FORCE_BASE, FORCING, LAPSE, _local_master, build_bloom, daily_normals,
+from bloom import (CHILL_DAYS, EPOCH, FORCE_BASE, FORCING, LAPSE, build_bloom, daily_normals,
                    peak_index, season)
 
 
@@ -159,21 +158,6 @@ def test_build_bloom_draws_only_where_a_normal_year_blooms_by_7_june(tmp_path, n
     assert out["drawn"] == drawn
 
 
-def test_local_master_removes_a_broken_download(tmp_path, monkeypatch):
-    import r2
-
-    def dropped(path, dest):
-        with open(dest, "wb") as f:
-            f.write(b"PAR1")
-        raise ConnectionError("dropped")
-
-    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
-    monkeypatch.setattr(r2, "download", dropped)
-    with pytest.raises(ConnectionError):
-        _local_master("https://data.example/master.parquet")
-    assert list(tmp_path.iterdir()) == []
-
-
 def test_build_bloom_skips_out_of_season(tmp_path):
     def fail(*args):
         raise AssertionError("touched out of season")
@@ -182,11 +166,10 @@ def test_build_bloom_skips_out_of_season(tmp_path):
                        today=date(2026, 10, 1)) is None
 
 
-def test_build_spectacles_downloads_once_and_survives_a_failing_spectacle(tmp_path, monkeypatch):
+def test_build_spectacles_survives_a_failing_spectacle():
     import bloom
 
-    downloads, calls = [], []
-    monkeypatch.setattr(bloom, "_local_master", lambda path: (downloads.append(path) or str(tmp_path / "local"), False))
+    calls = []
 
     def ok(path, region, prefix, to_pmtiles, upload, *, today):
         calls.append(("ok", path))
@@ -200,15 +183,13 @@ def test_build_spectacles_downloads_once_and_survives_a_failing_spectacle(tmp_pa
     out = bloom.build_spectacles("https://data.example/m.parquet", "ne", "EU/NE", None, None, today=date(2027, 4, 1),
                                  spectacles=[("a", {"ne"}, always, broken), ("b", {"ne"}, always, ok),
                                              ("c", {"usw"}, always, ok), ("d", {"ne"}, lambda today: False, ok)])
-    assert downloads == ["https://data.example/m.parquet"]  # once, for both spectacles due
-    assert calls == [("broken", str(tmp_path / "local")), ("ok", str(tmp_path / "local"))]
+    assert calls == [("broken", "https://data.example/m.parquet"), ("ok", "https://data.example/m.parquet")]
     assert out == {"a": None, "b": {"drawn": 1}}
 
 
-def test_build_spectacles_loads_the_land_once_and_only_when_needed(tmp_path, monkeypatch):
+def test_build_spectacles_loads_the_land_once_and_only_when_needed():
     import bloom
 
-    monkeypatch.setattr(bloom, "_local_master", lambda path: (str(tmp_path / "local"), False))
     loads, got = [], []
 
     def land():
@@ -231,10 +212,10 @@ def test_build_spectacles_loads_the_land_once_and_only_when_needed(tmp_path, mon
     assert loads == [1] and got == [None, "the land pieces", None, "the land pieces"]
 
 
-def test_build_spectacles_downloads_nothing_when_none_is_due(monkeypatch):
+def test_build_spectacles_reads_nothing_when_none_is_due(monkeypatch):
     import bloom
 
-    monkeypatch.setattr(bloom, "_local_master", lambda path: pytest.fail("downloaded"))
+    monkeypatch.setattr(bloom.score_history, "parts", lambda *args: pytest.fail("read"))
     # Mid-July: cherry blossom is over in the eastern US and fall foliage starts on 1 September.
     assert bloom.build_spectacles("https://data.example/m.parquet", "use", "USA/USE", None, None,
                                   today=date(2027, 7, 15)) == {}

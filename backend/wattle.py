@@ -29,7 +29,6 @@ their typical share, and at least 100 of their records within 50 km; the file al
 """
 from __future__ import annotations
 
-import os
 import warnings
 from datetime import date
 
@@ -155,12 +154,7 @@ def build_wattle(master_path, region_code, r2_prefix, to_pmtiles, upload,
     n_days = (span[1] - first).days + 1
     if normals is None:
         normals = bloom.load_normals(region_code)
-    local, downloaded = bloom._local_master(master_path)
-    try:
-        cy, cx, elev, obs = bloom._cells(local, first, n_days)
-    finally:
-        if downloaded:
-            os.unlink(local)
+    cy, cx, elev, obs = bloom._cells(master_path, first, n_days)
     normal = bloom.daily_normals(normals, cy * bloom.CELL, cx * bloom.CELL, elev, first, n_days)
     tmean = np.where(np.isfinite(obs), obs, normal)
     del obs

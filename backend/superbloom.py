@@ -24,7 +24,6 @@ annuals are recorded.
 """
 from __future__ import annotations
 
-import os
 from datetime import date
 
 import numpy as np
@@ -101,12 +100,7 @@ def build_superbloom(master_path, region_code, r2_prefix, to_pmtiles, upload,
     if ground is None:
         ground = bloom.load_ground("superbloom_ground", region_code)
 
-    local, downloaded = bloom._local_master(master_path)
-    try:
-        cy, cx, elev, obs, rain = bloom._cells(local, first, n_days, rain_cap=RAIN_CAP)
-    finally:
-        if downloaded:
-            os.unlink(local)
+    cy, cx, elev, obs, rain = bloom._cells(master_path, first, n_days, rain_cap=RAIN_CAP)
     lat, lon = cy * bloom.CELL, cx * bloom.CELL
     tmean = np.where(np.isfinite(obs), obs + TEMP_OFFSET, bloom.daily_normals(normals, lat, lon, elev, first, n_days))
     del obs

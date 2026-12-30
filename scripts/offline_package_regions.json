@@ -51,7 +51,7 @@
     "minZoom": 3,
     "maxZoom": 8,
     "forecasts": {
-      "ru-forecast": "https://data.fung.es/RU/all/ru_forecast.pmtiles"
+      "ru-forecast": "https://data.fung.es/RU/ru_forecast.pmtiles"
     }
   }
 ]

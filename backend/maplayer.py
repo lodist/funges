@@ -54,7 +54,7 @@ REGIONS = {
     # North Pole LAEA Russia: distances within ~10% from 41° N to the pole, Kaliningrad to Chukotka. Europe's
     # EPSG:3035 is far off past the Urals. No spectacles yet: bloom.py has no normals for Russia (NORMALS_MACRO),
     # so the picker says there is no forecast for them, as it does wherever a spectacle is not drawn.
-    "RU": Region("RU/all", "EPSG:3576", spectacles=False),
+    "RU": Region("RU", "EPSG:3576", spectacles=False),
 }
 
 
@@ -85,7 +85,7 @@ def local_copy(path, suffix):
 def load_weather(path, today):
     """What the map uses of the region's master: Date, coordinates and the *_score columns, from a week before the
     latest day up to today onwards. Anchoring on the latest past day (not today) keeps a stale file mapping its
-    last week. Read in parts: the master holds every day since April 2026."""
+    last week. Read in parts: the master holds three to four weeks of every place."""
     local, downloaded = local_copy(path, ".parquet")
     try:
         with pq.ParquetFile(local) as master:

@@ -19,12 +19,10 @@ import math
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from typing import Iterator
 
 import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
 import requests
 import mapbox_vector_tile
 import shapely
@@ -32,7 +30,7 @@ import shapely.geometry
 from pmtiles.reader import Reader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
-import r2  # noqa: E402
+import score_history  # noqa: E402
 
 REGION_URLS: dict[str, str] = {
     "NE": "https://data.fung.es/EU/NE/NE_weather_data.parquet",
@@ -40,7 +38,7 @@ REGION_URLS: dict[str, str] = {
     "USE": "https://data.fung.es/USA/USE/USE_weather_data.parquet",
     "USW": "https://data.fung.es/USA/USW/USW_weather_data.parquet",
     "ANZ": "https://data.fung.es/ANZ/ANZ_weather_data.parquet",
-    "RU": "https://data.fung.es/RU/all/RU_weather_data.parquet",
+    "RU": "https://data.fung.es/RU/RU_weather_data.parquet",
 }
 
 REGION_LABELS: dict[str, str] = {
@@ -102,12 +100,6 @@ WEATHER_COLS: dict[str, str] = {
 }
 
 
-def download_parquet(url: str, destination: Path) -> None:
-    """Stream a private master to disk with the R2 credentials."""
-    print(f"Fetching {url} ...", flush=True)
-    r2.download(url, destination)
-
-
 def _safe_float(value: object, decimals: int) -> float | None:
     try:
         f = float(value)  # type: ignore[arg-type]
@@ -155,13 +147,14 @@ def build_zones_geo(zones: dict[str, dict]) -> dict:
 
 
 def _parquet_batches(
-    parquet_path: Path, columns: list[str], batch_size: int
+    parts: list, columns: list[str], batch_size: int
 ) -> Iterator[pd.DataFrame]:
-    parquet = pq.ParquetFile(parquet_path)
-    for batch in parquet.iter_batches(
-        batch_size=batch_size, columns=columns, use_threads=True
-    ):
-        yield batch.to_pandas()
+    for part in parts:
+        for batch in part.iter_batches(
+            batch_size=batch_size, columns=columns, use_threads=True
+        ):
+            # An old week lacks the species added since.
+            yield batch.to_pandas().reindex(columns=columns)
 
 
 def _mean_of(totals: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
@@ -489,29 +482,30 @@ def summarise_zone(
 
 
 def aggregate_region(
-    parquet_path: Path,
+    master: str,
     zones: dict[str, dict],
     batch_size: int = BATCH_SIZE,
     places: PlaceIndex | None = None,
 ) -> tuple[list[dict], list[str], dict[str, dict]]:
-    """Aggregate a parquet with memory bounded by ``batch_size`` rows.
+    """Aggregate a region's last DAYS days (score_history) with memory bounded by
+    ``batch_size`` rows.
 
     Returns (daily rows, zone names, spread per zone). Rows and spread also
     carry ALL_ZONE; zone names do not.
     """
-    parquet = pq.ParquetFile(parquet_path)
-    schema_columns = parquet.schema_arrow.names
+    cutoff = pd.Timestamp(
+        datetime.now(timezone.utc).date() - timedelta(days=DAYS)
+    )
+    parts = score_history.parts(master, cutoff)
+    schema_columns = parts[-1].schema_arrow.names
     score_cols = [c for c in schema_columns if c.endswith("_score")]
     present_weather = [c for c in WEATHER_COLS if c in schema_columns]
     read_columns = ["Date", "Latitude", "Longitude", *present_weather, *score_cols]
 
-    cutoff = pd.Timestamp(
-        datetime.now(timezone.utc).date() - timedelta(days=DAYS)
-    )
     cell_totals: pd.DataFrame | None = None
     score_totals: pd.DataFrame | None = None
 
-    for df in _parquet_batches(parquet_path, read_columns, batch_size):
+    for df in _parquet_batches(parts, read_columns, batch_size):
         df["Date"] = pd.to_datetime(df["Date"])
         df = df[df["Date"] > cutoff]
         if "TotalPrecipitation_mm" in df:
@@ -577,29 +571,23 @@ def main() -> None:
     places = PlaceIndex()
     shapes = load_zone_shapes()
 
-    with TemporaryDirectory(prefix="funges-data-") as temp_dir:
-        temp_path = Path(temp_dir)
-        for region_id, url in REGION_URLS.items():
-            parquet_path = temp_path / f"{region_id}.parquet"
-            download_parquet(url, parquet_path)
-            data, zones, spread = aggregate_region(
-                parquet_path, shapes[region_id], places=places
-            )
-            regions_payload[region_id] = {
-                "label": REGION_LABELS[region_id],
-                "zones": zones,
-                # The page ships its own copy of the shapes. App versions from before
-                # that, still installed on phones, draw these.
-                "zones_geo": build_zones_geo(shapes[region_id]),
-                "data": data,
-                "spread": spread,
-            }
-            print(
-                f"  {region_id}: {len(data)} rows across "
-                f"{len(zones)} regions",
-                flush=True,
-            )
-            parquet_path.unlink()
+    for region_id, url in REGION_URLS.items():
+        print(f"Reading {url} ...", flush=True)
+        data, zones, spread = aggregate_region(url, shapes[region_id], places=places)
+        regions_payload[region_id] = {
+            "label": REGION_LABELS[region_id],
+            "zones": zones,
+            # The page ships its own copy of the shapes. App versions from before
+            # that, still installed on phones, draw these.
+            "zones_geo": build_zones_geo(shapes[region_id]),
+            "data": data,
+            "spread": spread,
+        }
+        print(
+            f"  {region_id}: {len(data)} rows across "
+            f"{len(zones)} regions",
+            flush=True,
+        )
 
     payload = {
         "updated_at": updated_at,

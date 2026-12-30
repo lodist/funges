@@ -54,6 +54,10 @@ The repo is public, so it holds code and nothing the code was fitted or built in
   what they write and update `on_r2.json`: commit that file where you used to
   commit the build. `python backend/r2.py push <name>` does the same by hand,
   and `python backend/r2.py sync` fetches every file at once.
+- **Stored scores** are on R2, per region: `<R>_weather_data.parquet` (the
+  master) holds the last weeks and the forecast, and every finished week before
+  them has a file that never changes, `<R>_weather_data/<its Monday>.parquet`.
+  Read both through `score_history.parts(master, since)`.
 - **Findings** (QA reports, calibration notes, specs and plans) live in the
   private `lodist/funges-lab` repo, cloned next to this one
   (`app_operation/funges-lab`). `scripts/qa_*.py` write there by default.
