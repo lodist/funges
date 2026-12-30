@@ -71,6 +71,7 @@ import {
   Palette as LucidePalette,
   PanelLeftIcon as LucidePanelLeftIcon,
   Pause as LucidePause,
+  Pencil as LucidePencil,
   Play as LucidePlay,
   Plus as LucidePlus,
   QrCode as LucideQrCode,
@@ -99,6 +100,7 @@ import {
   Thermometer as LucideThermometer,
   Trash2 as LucideTrash2,
   Undo2 as LucideUndo2,
+  Upload as LucideUpload,
   User as LucideUser,
   Users as LucideUsers,
   Volume2 as LucideVolume2,
@@ -218,6 +220,7 @@ export const Navigation = decorativeByDefault(LucideNavigation);
 export const Palette = decorativeByDefault(LucidePalette);
 export const PanelLeftIcon = decorativeByDefault(LucidePanelLeftIcon);
 export const Pause = decorativeByDefault(LucidePause);
+export const Pencil = decorativeByDefault(LucidePencil);
 export const Play = decorativeByDefault(LucidePlay);
 export const Plus = decorativeByDefault(LucidePlus);
 export const QrCode = decorativeByDefault(LucideQrCode);
@@ -246,6 +249,7 @@ export const Target = decorativeByDefault(LucideTarget);
 export const Thermometer = decorativeByDefault(LucideThermometer);
 export const Trash2 = decorativeByDefault(LucideTrash2);
 export const Undo2 = decorativeByDefault(LucideUndo2);
+export const Upload = decorativeByDefault(LucideUpload);
 export const User = decorativeByDefault(LucideUser);
 export const Users = decorativeByDefault(LucideUsers);
 export const Volume2 = decorativeByDefault(LucideVolume2);

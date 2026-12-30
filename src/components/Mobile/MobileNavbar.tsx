@@ -78,6 +78,7 @@ export default function MobileNavbar({ hidden }: MobileNavbarProps) {
                 (shouldShowOfflineFeatures &&
                   location.pathname === `${basePath}offline`) ||
                 location.pathname === `${basePath}data` ||
+                location.pathname === `${basePath}spots` ||
                 location.pathname === `${basePath}instructions` ||
                 location.pathname === `${basePath}huerta/instructions` ||
                 location.pathname === `${basePath}support` ||

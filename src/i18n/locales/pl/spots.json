@@ -1,0 +1,68 @@
+{
+  "title": "Moje miejsca",
+  "description": "Miejsca, w których coś udało ci się znaleźć, każde z prognozą na dziś. Zapisane tylko na twoim urządzeniu.",
+  "lead": "Tylko ty widzisz te miejsca. Zostają na tym urządzeniu i nigdy nie są do nas wysyłane.",
+  "saveHere": "Zapisz, gdzie jestem",
+  "openMap": "Otwórz mapę",
+  "hint": {
+    "touch": "Aby zapisać inne miejsce, przytrzymaj palec na mapie.",
+    "mouse": "Aby zapisać inne miejsce, kliknij mapę prawym przyciskiem myszy."
+  },
+  "empty": {
+    "title": "Nie ma jeszcze żadnych miejsc",
+    "text": "Zapisz miejsce, w którym teraz jesteś. Aby zapisać inne, otwórz mapę i przytrzymaj na nim palec albo kliknij je prawym przyciskiem myszy."
+  },
+  "form": {
+    "new": "Zapisz miejsce",
+    "edit": "Edytuj miejsce",
+    "locating": "Szukam twojej pozycji…",
+    "accuracy": "Z dokładnością do około {{metres}} m",
+    "noPosition": "Nie udało nam się ustalić twojej pozycji. Zezwól Funges na dostęp do lokalizacji albo zaznacz miejsce na mapie.",
+    "species": "Co tu rośnie?",
+    "unknownHint": "Jeszcze nie wiesz? Zapisz miejsce teraz, a gatunek dodaj później.",
+    "addSpecies": "Dodaj gatunek",
+    "removeSpecies": "Usuń {{species}}",
+    "name": "Nazwa miejsca",
+    "namePlaceholder": "Buczyna za kapliczką",
+    "note": "Notatka",
+    "notePlaceholder": "Pod dużym dębem, na lewo od ścieżki",
+    "save": "Zapisz",
+    "notSaved": "Przeglądarka nie mogła zapisać tej zmiany. Zwolnij miejsce na urządzeniu lub wyjdź z trybu prywatnego i spróbuj ponownie.",
+    "delete": "Usuń miejsce",
+    "deleteText": "Usunąć to miejsce na zawsze? Nie da się go odzyskać."
+  },
+  "picker": {
+    "search": "Gatunek lub własna nazwa",
+    "here": "W tym regionie",
+    "elsewhere": "Inne gatunki",
+    "own": "Dodaj „{{name}}”",
+    "ownNote": "Własne nazwy to tylko notatka i nie mają prognozy."
+  },
+  "dates": {
+    "add": "Dodaj datę",
+    "day": "Dzień znalezienia",
+    "confirm": "Dodaj",
+    "remove": "Usuń {{date}}"
+  },
+  "card": {
+    "savedOn": "Zapisano {{date}}",
+    "unknown": "Gatunek jeszcze nieznany",
+    "lastFound": "Ostatnio znaleziono {{date}}",
+    "today": "dziś",
+    "showOnMap": "Pokaż na mapie"
+  },
+  "scoreNote": "Wynik to dzisiejsza prognoza dla najbliższego obszaru na mapie, oddalonego najwyżej o 5 km. Nie sprawdza samego miejsca.",
+  "backup": {
+    "title": "Zachowaj kopię",
+    "text": "Twoje miejsca istnieją tylko na tym urządzeniu. Jeśli wyczyścisz dane przeglądarki albo zgubisz urządzenie, znikną. Co jakiś czas zapisz je do pliku.",
+    "safari": "Safari może usunąć twoje miejsca, jeśli przez tydzień nie otworzysz Funges. Aby tego uniknąć, dodaj Funges do ekranu początkowego. Tam zaczyna pusty, więc przenieś swoje miejsca w pliku.",
+    "save": "Zapisz do pliku",
+    "load": "Wczytaj z pliku",
+    "loaded_one": "Wczytano {{count}} miejsce.",
+    "loaded_few": "Wczytano {{count}} miejsca.",
+    "loaded_many": "Wczytano {{count}} miejsc.",
+    "loaded_other": "Wczytano {{count}} miejsca.",
+    "nothingNew": "Wszystkie miejsca z tego pliku już tu są.",
+    "badFile": "W tym pliku nie ma miejsc z Funges."
+  }
+}

@@ -26,6 +26,7 @@
     "recipes": "Shows nearby recipes and routes to ingredient stops",
     "location": "Centres the Map on the User's Location",
     "theme": "Pick a map theme: Light, Dark, White, Dark Matter or Topographic",
+    "spots": "Press and hold the map, or right-click it, to save your own spots. Only you can see them",
     "numbers": "Displays Numeric Rating"
   },
   "mapInteraction": {

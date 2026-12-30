@@ -14,6 +14,12 @@
     "title": "Données de localisation",
     "content": "Pour centrer la carte sur votre position et afficher les lieux de cueillette à proximité, l'application demande l'accès à la localisation de votre appareil. Cette localisation est utilisée uniquement sur votre appareil pour afficher la carte et n'est jamais transmise ni stockée sur nos serveurs. Vous pouvez refuser ou révoquer cette autorisation à tout moment dans les paramètres de votre navigateur ou de votre appareil sans perdre l'accès au reste de l'application."
   },
+  "spots": {
+    "title": "Vos coins enregistrés",
+    "content": "Les coins que vous enregistrez dans Mes coins restent uniquement dans le stockage de l’application, sur votre appareil. Leurs emplacements, espèces, dates et notes ne nous sont jamais envoyés et nous ne pouvons pas les voir. Vous pouvez supprimer chaque coin dans l’application, et effacer les données de l’application les supprime tous.",
+    "score": "Pour afficher un coin sur la carte, ou sa prévision du jour, l’application télécharge la carte des environs, comme pour tout endroit que vous regardez. La requête n’indique pas que vous y avez enregistré un coin.",
+    "sharing": "La position d’un coin ne quitte votre appareil que si vous l’envoyez vous-même : lorsque vous touchez Naviguer, qui ouvre l’endroit dans Google Maps, ou lorsque vous transmettez un fichier contenant vos coins."
+  },
   "photos": {
     "title": "Photos et identification des espèces",
     "content": "L'identification d'une espèce à partir d'une photo fonctionne entièrement sur ton appareil. Les photos que tu prends ou sélectionnes sont analysées localement dans ton navigateur et ne sont jamais téléversées, jamais transmises à un serveur, et jamais conservées par ce service. Rien d'une photo ne quitte ton appareil, y compris les informations de localisation que ton appareil photo y a enregistrées.",
@@ -49,7 +55,7 @@
     "intro": "Pour toute question ou préoccupation concernant cette politique de confidentialité, veuillez contacter :",
     "email": "lorisdistefano@pm.me"
   },
-  "lastUpdated": "Dernière mise à jour : 07.11.2026",
+  "lastUpdated": "Dernière mise à jour : 30.12.2026",
   "accounts": {
     "title": "Comptes Huerta",
     "content": "Vous vous connectez à Huerta avec votre compte Google. Google nous transmet votre adresse e-mail et un numéro qui identifie votre compte Google ; nous les conservons, avec votre langue et votre fuseau horaire, pour que vous puissiez vous connecter sur n’importe quel appareil et recevoir les alertes au bon moment. Nous conservons vos potagers : leurs noms, leurs plans et leur emplacement arrondi à environ 1 km, jamais votre adresse.",

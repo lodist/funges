@@ -1,0 +1,66 @@
+{
+  "title": "Meine Fundstellen",
+  "description": "Die Orte, an denen du etwas gefunden hast, jeweils mit der Prognose für heute. Nur auf deinem Gerät gespeichert.",
+  "lead": "Nur du siehst diese Orte. Sie bleiben auf diesem Gerät und werden nie an uns gesendet.",
+  "saveHere": "Meinen Standort speichern",
+  "openMap": "Karte öffnen",
+  "hint": {
+    "touch": "Für einen anderen Ort halte den Finger auf die Karte.",
+    "mouse": "Für einen anderen Ort klicke mit der rechten Maustaste auf die Karte."
+  },
+  "empty": {
+    "title": "Noch keine Fundstellen",
+    "text": "Speichere den Ort, an dem du gerade stehst. Für jeden anderen Ort öffne die Karte und halte dort den Finger darauf oder klicke mit der rechten Maustaste."
+  },
+  "form": {
+    "new": "Fundstelle speichern",
+    "edit": "Fundstelle bearbeiten",
+    "locating": "Dein Standort wird gesucht…",
+    "accuracy": "Auf etwa {{metres}} m genau",
+    "noPosition": "Wir konnten deinen Standort nicht finden. Erlaube Funges den Zugriff auf den Standort oder markiere den Ort auf der Karte.",
+    "species": "Was wächst hier?",
+    "unknownHint": "Noch nicht sicher? Speichere die Stelle jetzt und ergänze die Art später.",
+    "addSpecies": "Art hinzufügen",
+    "removeSpecies": "{{species}} entfernen",
+    "name": "Name des Ortes",
+    "namePlaceholder": "Buchenwald hinter der Kapelle",
+    "note": "Notiz",
+    "notePlaceholder": "Unter der grossen Eiche, links vom Weg",
+    "save": "Speichern",
+    "notSaved": "Dein Browser konnte die Änderung nicht speichern. Schaffe Platz auf dem Gerät oder verlasse den privaten Modus und versuche es noch einmal.",
+    "delete": "Fundstelle löschen",
+    "deleteText": "Diese Fundstelle endgültig löschen? Sie lässt sich nicht wiederherstellen."
+  },
+  "picker": {
+    "search": "Art oder eigener Name",
+    "here": "In dieser Region",
+    "elsewhere": "Andere Arten",
+    "own": "„{{name}}“ hinzufügen",
+    "ownNote": "Eigene Namen sind nur eine Notiz und bekommen keine Prognose."
+  },
+  "dates": {
+    "add": "Datum hinzufügen",
+    "day": "Tag des Funds",
+    "confirm": "Hinzufügen",
+    "remove": "{{date}} entfernen"
+  },
+  "card": {
+    "savedOn": "Gespeichert am {{date}}",
+    "unknown": "Art noch nicht bekannt",
+    "lastFound": "Zuletzt gefunden am {{date}}",
+    "today": "heute",
+    "showOnMap": "Auf der Karte zeigen"
+  },
+  "scoreNote": "Der Wert ist die Prognose von heute für das nächste Gebiet auf der Karte, höchstens 5 km entfernt. Die Stelle selbst wird nicht geprüft.",
+  "backup": {
+    "title": "Kopie aufbewahren",
+    "text": "Deine Fundstellen gibt es nur auf diesem Gerät. Wenn du die Browserdaten löschst oder das Gerät verlierst, sind sie weg. Speichere sie ab und zu in einer Datei.",
+    "safari": "Safari kann deine Fundstellen löschen, wenn du Funges eine Woche lang nicht öffnest. Füge Funges zum Home-Bildschirm hinzu, um das zu vermeiden. Dort beginnt es leer, nimm deine Fundstellen also in einer Datei mit.",
+    "save": "In Datei speichern",
+    "load": "Aus Datei laden",
+    "loaded_one": "{{count}} Fundstelle geladen.",
+    "loaded_other": "{{count}} Fundstellen geladen.",
+    "nothingNew": "Alle Fundstellen aus dieser Datei sind schon hier.",
+    "badFile": "In dieser Datei sind keine Fundstellen von Funges."
+  }
+}

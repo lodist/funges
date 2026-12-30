@@ -24,6 +24,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RecipesRouteImport } from './routes/recipes'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SpeciesRouteImport } from './routes/species'
+import { Route as SpotsRouteImport } from './routes/spots'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsuseRouteImport } from './routes/termsuse'
 import { Route as TerraRouteImport } from './routes/terra'
@@ -120,6 +121,11 @@ const SettingsRoute = SettingsRouteImport.update({
 const SpeciesRoute = SpeciesRouteImport.update({
   id: '/species',
   path: '/species',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpotsRoute = SpotsRouteImport.update({
+  id: '/spots',
+  path: '/spots',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SupportRoute = SupportRouteImport.update({
@@ -249,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/recipes': typeof RecipesRoute
   '/settings': typeof SettingsRoute
   '/species': typeof SpeciesRoute
+  '/spots': typeof SpotsRoute
   '/support': typeof SupportRoute
   '/termsuse': typeof TermsuseRoute
   '/terra': typeof TerraRoute
@@ -288,6 +295,7 @@ export interface FileRoutesByTo {
   '/recipes': typeof RecipesRoute
   '/settings': typeof SettingsRoute
   '/species': typeof SpeciesRoute
+  '/spots': typeof SpotsRoute
   '/support': typeof SupportRoute
   '/termsuse': typeof TermsuseRoute
   '/terra': typeof TerraRoute
@@ -328,6 +336,7 @@ export interface FileRoutesById {
   '/recipes': typeof RecipesRoute
   '/settings': typeof SettingsRoute
   '/species': typeof SpeciesRoute
+  '/spots': typeof SpotsRoute
   '/support': typeof SupportRoute
   '/termsuse': typeof TermsuseRoute
   '/terra': typeof TerraRoute
@@ -369,6 +378,7 @@ export interface FileRouteTypes {
     | '/recipes'
     | '/settings'
     | '/species'
+    | '/spots'
     | '/support'
     | '/termsuse'
     | '/terra'
@@ -408,6 +418,7 @@ export interface FileRouteTypes {
     | '/recipes'
     | '/settings'
     | '/species'
+    | '/spots'
     | '/support'
     | '/termsuse'
     | '/terra'
@@ -447,6 +458,7 @@ export interface FileRouteTypes {
     | '/recipes'
     | '/settings'
     | '/species'
+    | '/spots'
     | '/support'
     | '/termsuse'
     | '/terra'
@@ -487,6 +499,7 @@ export interface RootRouteChildren {
   RecipesRoute: typeof RecipesRoute
   SettingsRoute: typeof SettingsRoute
   SpeciesRoute: typeof SpeciesRoute
+  SpotsRoute: typeof SpotsRoute
   SupportRoute: typeof SupportRoute
   TermsuseRoute: typeof TermsuseRoute
   TerraRoute: typeof TerraRoute
@@ -616,6 +629,13 @@ declare module '@tanstack/react-router' {
       path: '/species'
       fullPath: '/species'
       preLoaderRoute: typeof SpeciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spots': {
+      id: '/spots'
+      path: '/spots'
+      fullPath: '/spots'
+      preLoaderRoute: typeof SpotsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/support': {
@@ -791,6 +811,7 @@ const rootRouteChildren: RootRouteChildren = {
   RecipesRoute: RecipesRoute,
   SettingsRoute: SettingsRoute,
   SpeciesRoute: SpeciesRoute,
+  SpotsRoute: SpotsRoute,
   SupportRoute: SupportRoute,
   TermsuseRoute: TermsuseRoute,
   TerraRoute: TerraRoute,

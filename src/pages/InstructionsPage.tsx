@@ -9,6 +9,7 @@ import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
 import SEO from '@/components/SEO';
 import {
   Map,
+  MapPin,
   MapPinned,
   ScanSearch,
   Navigation,
@@ -64,6 +65,7 @@ export default function InstructionsPage() {
     { icon: Palette, text: t('functions.theme') },
     { icon: MapPinned, text: withoutColon(t('mapInteraction.title')) },
     { icon: Globe, text: t('mapInteraction.maps') },
+    { icon: MapPin, text: t('functions.spots') },
   ];
 
   const variables = [

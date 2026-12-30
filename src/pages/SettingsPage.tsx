@@ -8,6 +8,7 @@ import SEO from '@/components/SEO';
 import {
   BookOpen,
   Download,
+  MapPinned,
   Heart,
   Info,
   ShieldCheck,
@@ -28,15 +29,21 @@ export default function SettingsPage() {
   const { t: tCommon } = useTranslation('common');
   const { t: tNav } = useTranslation('sidebar');
   const { pathname } = useLocation();
-  // Each space has its own Settings (/settings, /huerta/settings): Data and
-  // the offline maps are Terra's alone, the Huerta account Huerta's.
+  // Each space has its own Settings (/settings, /huerta/settings): My spots,
+  // Data and the offline maps are Terra's alone, the Huerta account Huerta's.
   const huerta = currentSpace(pathname) === 'huerta';
   const links = [
-    // On phones the bottom bar gave Data's slot to Identify, so the hub
-    // carries it; the desktop sidebar still lists it directly.
+    // On phones the bottom bar gave Data's slot to Identify, and has
+    // no room for My spots, so the hub carries both; the desktop sidebar still
+    // lists them directly.
     ...(huerta
       ? []
       : [
+          {
+            url: '/spots',
+            label: tNav('spots'),
+            icon: MapPinned,
+          },
           {
             url: '/data',
             label: tNav('data'),

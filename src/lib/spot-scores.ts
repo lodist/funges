@@ -1,0 +1,214 @@
+/**
+ * Today's forecast at a point, read from the same tiles the map draws. The
+ * tiles stop at zoom 6, so what a request gives away is an area several hundred
+ * kilometres wide, never the point.
+ */
+import { VectorTile } from '@mapbox/vector-tile';
+import { PbfReader } from 'pbf';
+import { PMTiles } from 'pmtiles';
+import { getSpeciesById } from '@/data/species';
+import type { FORECAST_REGIONS } from '@/lib/forecast';
+import { hydrateOfflineSources } from '@/lib/offlineCache';
+import { protocol } from '@/lib/pmtiles-protocol';
+import type { Spot } from '@/lib/spots';
+import { forecastRegionForCoordinate, REGION_BBOX } from '@/store/mapStore';
+
+type Region = (typeof FORECAST_REGIONS)[number];
+
+/** Where each region's forecast lies; the map styles name the same files
+ *  (spot-scores.test.ts holds them together). */
+export const FORECAST_TILES: Record<Region, string> = {
+  ne: 'https://data.fung.es/EU/NE/ne_forecast.pmtiles',
+  se: 'https://data.fung.es/EU/SE/se_forecast.pmtiles',
+  use: 'https://data.fung.es/USA/USE/use_forecast.pmtiles',
+  usw: 'https://data.fung.es/USA/USW/usw_forecast.pmtiles',
+  anz: 'https://data.fung.es/ANZ/anz_forecast.pmtiles',
+  ru: 'https://data.fung.es/RU/all/ru_forecast.pmtiles',
+};
+const ZOOM = 6;
+/** The map draws patches with gaps between them, and most real finds fall in a
+ *  gap, so the nearest patch this close counts (funges-lab,
+ *  qa/spots-nearest-area-2026-12-30). */
+export const NEAREST_KM = 5;
+const EARTH_KM = 40_075;
+
+export interface SpotForecast {
+  region: Region;
+  /** Species id to today's score, 0-10. A species the patch does not name
+   *  scores 0 there. */
+  scores: Record<string, number>;
+}
+
+interface XY {
+  x: number;
+  y: number;
+}
+interface Patch {
+  rings: XY[][];
+  properties: Record<string, unknown>;
+}
+interface Tile {
+  extent: number;
+  patches: Patch[];
+}
+
+/** The spot's tile, and where in it the spot lies (0-1). */
+export function tilePosition(lat: number, lon: number) {
+  const size = 2 ** ZOOM;
+  const sin = Math.sin((lat * Math.PI) / 180);
+  const x = ((lon + 180) / 360) * size;
+  const y = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * size;
+  return {
+    column: Math.floor(x),
+    row: Math.floor(y),
+    x: x - Math.floor(x),
+    y: y - Math.floor(y),
+  };
+}
+
+function toSegment(p: XY, a: XY, b: XY) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const along =
+    ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1);
+  const t = Math.max(0, Math.min(1, along));
+  return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+}
+
+/** From a point to a patch, 0 inside it. */
+export function distanceTo(rings: XY[][], p: XY): number {
+  let inside = false;
+  let nearest = Infinity;
+  for (const ring of rings)
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const a = ring[i];
+      const b = ring[j];
+      if (
+        a.y > p.y !== b.y > p.y &&
+        p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x
+      )
+        inside = !inside;
+      nearest = Math.min(nearest, toSegment(p, a, b));
+    }
+  return inside ? 0 : nearest;
+}
+
+/** Today's scores of a patch: `<id>_score`, without day 6's `_score_d6`. */
+export const todayScores = (properties: Record<string, unknown>) =>
+  Object.fromEntries(
+    Object.entries(properties)
+      .filter(([key]) => key.endsWith('_score'))
+      .map(([key, value]) => [key.slice(0, -'_score'.length), Number(value)])
+  );
+
+const tiles = new Map<string, Promise<Tile | null>>();
+
+function loadTile(region: Region, column: number, row: number, day: string) {
+  const key = `${day}/${region}/${column}/${row}`;
+  let tile = tiles.get(key);
+  if (!tile) {
+    tile = readTile(region, column, row).catch((error: unknown) => {
+      tiles.delete(key); // try again next time
+      throw error;
+    });
+    tiles.set(key, tile);
+  }
+  return tile;
+}
+
+async function readTile(
+  region: Region,
+  column: number,
+  row: number
+): Promise<Tile | null> {
+  const url = FORECAST_TILES[region];
+  // The map's own reader when it has one: a downloaded map package, offline.
+  const source = protocol.get(url) ?? new PMTiles(url);
+  const data = await source.getZxy(ZOOM, column, row);
+  if (!data) return null;
+  const layer = new VectorTile(new PbfReader(new Uint8Array(data.data))).layers[
+    `${region}_forecast`
+  ];
+  if (!layer) return null;
+  return {
+    extent: layer.extent,
+    patches: Array.from({ length: layer.length }, (_, i) => {
+      const feature = layer.feature(i);
+      return {
+        rings: feature.loadGeometry(),
+        properties: feature.properties,
+      };
+    }),
+  };
+}
+
+/** The regions whose map can cover the place, the likeliest first. */
+export function regionsAt(lat: number, lon: number): Region[] {
+  const likely = forecastRegionForCoordinate([lon, lat]).toLowerCase();
+  return (Object.keys(FORECAST_TILES) as Region[])
+    .filter(region => {
+      const [west, south, east, north] = REGION_BBOX[region];
+      return lon >= west && lon <= east && lat >= south && lat <= north;
+    })
+    .sort((a, b) => Number(b === likely) - Number(a === likely));
+}
+
+/** The forecast of the nearest patch within NEAREST_KM; null where the map has
+ *  none. Rejects when the tiles cannot be reached. */
+export async function forecastAt(
+  lat: number,
+  lon: number
+): Promise<SpotForecast | null> {
+  const day = new Date().toLocaleDateString('sv');
+  const { column, row, x, y } = tilePosition(lat, lon);
+  const tileKm = (EARTH_KM * Math.cos((lat * Math.PI) / 180)) / 2 ** ZOOM;
+  let best: SpotForecast | null = null;
+  let bestKm = NEAREST_KM;
+  for (const region of regionsAt(lat, lon)) {
+    const tile = await loadTile(region, column, row, day);
+    if (!tile) continue;
+    const at = { x: x * tile.extent, y: y * tile.extent };
+    for (const patch of tile.patches) {
+      const km = (distanceTo(patch.rings, at) / tile.extent) * tileKm;
+      if (km > bestKm || (best && km === bestKm)) continue;
+      bestKm = km;
+      best = { region, scores: todayScores(patch.properties) };
+    }
+    if (best && bestKm === 0) break;
+  }
+  return best;
+}
+
+/** Every place's forecast by its key. A place whose tiles cannot be reached is
+ *  left out, like one the map does not cover. */
+export async function forecastsAt(
+  places: { id: string; lat: number; lon: number }[]
+): Promise<Map<string, SpotForecast>> {
+  // Offline, the forecasts of the downloaded map packages stand in.
+  await hydrateOfflineSources().catch(() => {});
+  const found = await Promise.all(
+    places.map(async ({ id, lat, lon }) => {
+      const forecast = await forecastAt(lat, lon).catch(() => null);
+      return forecast ? ([[id, forecast]] as const) : [];
+    })
+  );
+  return new Map(found.flat());
+}
+
+/** Today's score of one of the app's species at a spot; null where the app has
+ *  no forecast for it. */
+export function scoreOf(
+  id: string | undefined,
+  forecast: SpotForecast | undefined
+): number | null {
+  if (!id || !forecast) return null;
+  const region = forecast.region.toUpperCase();
+  return getSpeciesById(id)?.forecastRegions?.some(r => r === region)
+    ? (forecast.scores[id] ?? 0)
+    : null;
+}
+
+/** The best score of a spot's species today, -1 without any: what the list is
+ *  sorted by. */
+export const bestScore = (spot: Spot, forecast: SpotForecast | undefined) =>
+  Math.max(-1, ...spot.species.map(({ id }) => scoreOf(id, forecast) ?? -1));
