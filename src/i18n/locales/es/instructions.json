@@ -31,10 +31,10 @@
   },
   "spots": {
     "title": "Mis sitios",
-    "save": "Recuerda dónde encontraste algo. «Guardar dónde estoy» toma tu posición. Para cualquier otro lugar, mantén pulsado el mapa o haz clic derecho con el ratón. Después añade la especie, el día, una nota y, si quieres, una foto. ¿No sabes qué es? Deja la especie en blanco y añádela más tarde.",
-    "list": "Verás tus sitios como marcadores en el mapa y en una lista en Mis sitios, en la barra lateral del ordenador y en Configuración en el móvil. La lista empieza por la mejor previsión de hoy. El borde del marcador te dice qué crece allí: dorado para las setas, verde para las plantas, azul claro para las flores, violeta para las bayas y los frutos secos, y gris para los sitios sin una especie de la lista. Con el botón del marcador que hay en el mapa puedes ocultarlos todos o solo algunos grupos.",
-    "offline": "Mis sitios funciona sin conexión, así que puedes guardar y abrir sitios en pleno bosque. Para ver allí también su previsión, descarga tu región en Mapas sin conexión antes de salir.",
-    "backup": "Solo tú ves tus sitios, porque solo existen en tu dispositivo. Guárdalos en un archivo de vez en cuando. Así no los pierdes si extravías el móvil o borras los datos del navegador. Tú decides si las fotos van en el archivo."
+    "save": "«Guardar dónde estoy» toma tu posición. Para cualquier otro lugar, mantén pulsado el mapa o haz clic derecho con el ratón. La especie puedes añadirla más tarde.",
+    "list": "Tus sitios están en el mapa y en la lista Mis sitios, que empieza por la mejor previsión de hoy. En el móvil, la lista está en Configuración.",
+    "offline": "Todo funciona sin conexión. Para ver también la previsión, descarga tu región en Mapas sin conexión antes de salir.",
+    "backup": "Tus sitios solo existen en tu dispositivo, así que guárdalos en un archivo de vez en cuando."
   },
   "mapInteraction": {
     "title": "Haz clic en una zona para ver las especies y su porcentaje de hallazgo:",
