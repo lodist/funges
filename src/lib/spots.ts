@@ -9,19 +9,17 @@ export interface SpotSpecies {
   id?: string;
   /** Or the visitor's own name for it: a note, never matched to a species. */
   name?: string;
-  /** Days it was found there, YYYY-MM-DD, newest first. */
-  found: string[];
 }
 
 export interface Spot {
   id: string;
   lat: number;
   lon: number;
-  /** '' until named. */
-  name: string;
+  /** What grows there; null while the visitor does not know yet. */
+  species: SpotSpecies | null;
+  /** The day it was found, YYYY-MM-DD. */
+  found: string;
   note: string;
-  /** What grows there; empty while the visitor does not know yet. */
-  species: SpotSpecies[];
   created: number;
   /** When it last changed, ms. */
   updated: number;
@@ -29,7 +27,7 @@ export interface Spot {
 
 export type SpotFields = Pick<
   Spot,
-  'lat' | 'lon' | 'name' | 'note' | 'species'
+  'lat' | 'lon' | 'species' | 'found' | 'note'
 >;
 
 export const NAME_LENGTH = 80;
@@ -55,20 +53,17 @@ const within = (value: unknown, limit: number): value is number =>
 /** About 10 cm: finer than any phone's position. */
 const rounded = (value: number) => Math.round(value * 1e6) / 1e6;
 
-/** Days without repeats, newest first. */
-export const sortedDays = (days: string[]) =>
-  [...new Set(days)].sort().reverse();
+/** A moment's calendar day where the visitor is, YYYY-MM-DD. */
+export const localDay = (time = Date.now()) =>
+  new Date(time).toLocaleDateString('sv');
 
-function toSpecies(value: unknown): SpotSpecies[] {
-  if (!Array.isArray(value)) return [];
-  return value.flatMap((entry): SpotSpecies[] => {
-    const { id, name, found } = (entry ?? {}) as Record<string, unknown>;
-    const days = sortedDays(Array.isArray(found) ? found.filter(isDay) : []);
-    const cleanId = text(id, NAME_LENGTH);
-    const cleanName = text(name, NAME_LENGTH);
-    if (cleanId) return [{ id: cleanId, found: days }];
-    return cleanName ? [{ name: cleanName, found: days }] : [];
-  });
+function toSpecies(value: unknown): SpotSpecies | null {
+  // The first version on staging kept a list: its first species counts.
+  const { id, name } = ([value].flat()[0] ?? {}) as Record<string, unknown>;
+  const cleanId = text(id, NAME_LENGTH);
+  if (cleanId) return { id: cleanId };
+  const cleanName = text(name, NAME_LENGTH);
+  return cleanName ? { name: cleanName } : null;
 }
 
 /** A spot from stored or imported data; null when it has no usable place. */
@@ -77,14 +72,15 @@ export function toSpot(value: unknown): Spot | null {
   const id = text(spot.id, NAME_LENGTH);
   if (!id || !within(spot.lat, 90) || !within(spot.lon, 180)) return null;
   const updated = within(spot.updated, Infinity) ? spot.updated : 0;
+  const created = within(spot.created, Infinity) ? spot.created : updated;
   return {
     id,
     lat: rounded(spot.lat),
     lon: rounded(spot.lon),
-    name: text(spot.name, NAME_LENGTH),
-    note: text(spot.note, NOTE_LENGTH),
     species: toSpecies(spot.species),
-    created: within(spot.created, Infinity) ? spot.created : updated,
+    found: isDay(spot.found) ? spot.found : localDay(created),
+    note: text(spot.note, NOTE_LENGTH),
+    created,
     updated,
   };
 }

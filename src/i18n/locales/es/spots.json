@@ -19,11 +19,10 @@
     "accuracy": "Precisión de unos {{metres}} m",
     "noPosition": "No hemos podido encontrar tu posición. Permite a Funges acceder a la ubicación o marca el lugar en el mapa.",
     "species": "¿Qué crece aquí?",
-    "unknownHint": "¿Aún no lo sabes? Guarda el sitio ahora y añade la especie más tarde.",
+    "unknownHint": "¿Aún no lo sabes? Añádelo más tarde.",
     "addSpecies": "Añadir una especie",
-    "removeSpecies": "Quitar {{species}}",
-    "name": "Nombre del lugar",
-    "namePlaceholder": "Hayedo detrás de la ermita",
+    "changeSpecies": "Cambiar",
+    "found": "Fecha del hallazgo",
     "note": "Nota",
     "notePlaceholder": "Bajo el roble grande, a la izquierda del camino",
     "save": "Guardar",
@@ -33,25 +32,20 @@
   },
   "picker": {
     "search": "Especie o nombre propio",
+    "unknown": "Aún no lo sé",
     "here": "En esta región",
     "elsewhere": "Otras especies",
     "own": "Añadir «{{name}}»",
     "ownNote": "Tus propios nombres son solo una nota y no tienen previsión."
   },
-  "dates": {
-    "add": "Añadir una fecha",
-    "day": "Día en que la encontraste",
-    "confirm": "Añadir",
-    "remove": "Quitar {{date}}"
-  },
   "card": {
-    "savedOn": "Guardado el {{date}}",
     "unknown": "Especie aún desconocida",
-    "lastFound": "Encontrada por última vez el {{date}}",
+    "found": "Encontrada el {{date}}",
     "today": "hoy",
     "showOnMap": "Ver en el mapa"
   },
   "scoreNote": "La puntuación es la previsión de hoy para la zona más cercana del mapa, a 5 km como mucho. No comprueba el sitio en sí.",
+  "scoreNoteOffline": "Estás sin conexión. La puntuación viene de la última previsión guardada en este dispositivo, para la zona más cercana a 5 km como mucho.",
   "backup": {
     "title": "Guarda una copia",
     "text": "Tus sitios solo existen en este dispositivo. Si borras los datos del navegador o pierdes el dispositivo, desaparecen. Guárdalos en un archivo de vez en cuando.",

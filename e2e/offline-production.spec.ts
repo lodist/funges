@@ -111,15 +111,15 @@ test('my spots can be saved and seen without a connection', async ({
   await page.reload();
 
   await page.getByRole('button', { name: 'Save where I am' }).click();
-  await page.getByLabel('Name of the place').fill('Beech wood');
+  await page.getByLabel('Note').fill('Beech wood');
   await page.getByRole('button', { name: 'Save spot' }).click();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Beech wood' })).toBeVisible();
+  await expect(page.getByText('Beech wood')).toBeVisible();
   // Google Maps needs a connection.
   await expect(page.getByRole('link', { name: 'Navigate' })).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Show on map' }).click();
-  await expect(page.getByRole('button', { name: 'Beech wood' })).toBeVisible({
+  await expect(page.locator('.my-spot-marker')).toBeVisible({
     timeout: 20_000,
   });
 });

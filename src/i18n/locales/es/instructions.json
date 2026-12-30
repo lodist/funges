@@ -17,7 +17,7 @@
     "prepareTitle": "Antes de salir",
     "prepare": "Mientras tengas conexión, abre Mapas sin conexión y descarga tu región. El paquete incluye el mapa base y las previsiones y es válido durante 7 días. Espera hasta que aparezca como descargado y actualízalo antes de salir si ha caducado. Instala la aplicación para que pueda reiniciarse sin conexión de forma fiable.",
     "availableTitle": "Qué permanece disponible",
-    "available": "El mapa base descargado, las previsiones, el selector de especies, el control de previsión, los detalles de zonas, todos los estilos y la ubicación permanecen disponibles. El GPS no necesita datos móviles, aunque puede ser más lento y requiere permiso de ubicación.",
+    "available": "El mapa base descargado, las previsiones, el selector de especies, el control de previsión, los detalles de zonas, todos los estilos y la ubicación permanecen disponibles. El GPS no necesita datos móviles, aunque puede ser más lento y requiere permiso de ubicación. Mis sitios también funciona, incluso sin un mapa descargado.",
     "unavailableTitle": "Qué necesita conexión",
     "unavailable": "La identificación por foto sigue disponible tras descargar el modelo una vez. Ruta al plato, la navegación de Google Maps y los datos del área se ocultan sin conexión porque necesitan acceso a Internet."
   },
@@ -28,6 +28,13 @@
     "theme": "Elige un tema de mapa: Claro, Oscuro, Blanco, Dark Matter o Topográfico",
     "spots": "Mantén pulsado el mapa, o haz clic derecho, para guardar tus propios sitios. Solo tú los ves",
     "numbers": "Muestra la calificación numérica"
+  },
+  "spots": {
+    "title": "Mis sitios",
+    "save": "Recuerda dónde encontraste algo. «Guardar dónde estoy» toma tu posición. Para cualquier otro lugar, mantén pulsado el mapa o haz clic derecho con el ratón. Después añade la especie, el día y una nota. ¿No sabes qué es? Deja la especie en blanco y añádela más tarde.",
+    "list": "Verás tus sitios como marcadores en el mapa y en una lista en Mis sitios, en la barra lateral del ordenador y en Configuración en el móvil. La lista empieza por la mejor previsión de hoy.",
+    "offline": "Mis sitios funciona sin conexión, así que puedes guardar y abrir sitios en pleno bosque. Para ver allí también su previsión, descarga tu región en Mapas sin conexión antes de salir.",
+    "backup": "Solo tú ves tus sitios, porque solo existen en tu dispositivo. Guárdalos en un archivo de vez en cuando. Así no los pierdes si extravías el móvil o borras los datos del navegador."
   },
   "mapInteraction": {
     "title": "Haz clic en una zona para ver las especies y su porcentaje de hallazgo:",

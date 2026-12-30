@@ -15,17 +15,19 @@ export function useSpotText() {
   });
   const dayLabel = (day: string) => date.format(Date.parse(day));
 
-  const speciesLabel = ({ id, name }: SpotSpecies) =>
+  const speciesLabel = (species: SpotSpecies | null) => {
+    if (!species) return t('card.unknown');
+    const { id, name = '' } = species;
+    if (!id) return name;
     // An id this version does not know (a file from a newer one) shows as is.
-    id
-      ? getSpeciesById(id)
-        ? tSpecies(`list_of_species.${speciesNameKey(id)}`)
-        : id
-      : (name ?? '');
+    return getSpeciesById(id)
+      ? tSpecies(`list_of_species.${speciesNameKey(id)}`)
+      : id;
+  };
 
-  /** Its name, or what grows there. */
-  const spotLabel = (spot: Spot) =>
-    spot.name || spot.species.map(speciesLabel).join(', ') || t('card.unknown');
+  /** What tells one spot from another: what grows there, and since when. */
+  const spotLabel = ({ species, found }: Spot) =>
+    `${speciesLabel(species)}, ${dayLabel(found)}`;
 
   return { dayLabel, speciesLabel, spotLabel };
 }

@@ -19,11 +19,10 @@
     "accuracy": "Accurate to about {{metres}} m",
     "noPosition": "We couldn't find your position. Allow location access for Funges, or mark the place on the map instead.",
     "species": "What grows here?",
-    "unknownHint": "Not sure yet? Save the spot now and add the species later.",
+    "unknownHint": "Not sure yet? Add it later.",
     "addSpecies": "Add a species",
-    "removeSpecies": "Remove {{species}}",
-    "name": "Name of the place",
-    "namePlaceholder": "Beech wood behind the chapel",
+    "changeSpecies": "Change",
+    "found": "Found on",
     "note": "Note",
     "notePlaceholder": "Under the big oak, left of the path",
     "save": "Save spot",
@@ -33,25 +32,20 @@
   },
   "picker": {
     "search": "Species or your own name",
+    "unknown": "I don't know yet",
     "here": "In this region",
     "elsewhere": "Other species",
     "own": "Add “{{name}}”",
     "ownNote": "Your own names are only a note and get no forecast."
   },
-  "dates": {
-    "add": "Add a date",
-    "day": "Day you found it",
-    "confirm": "Add",
-    "remove": "Remove {{date}}"
-  },
   "card": {
-    "savedOn": "Saved on {{date}}",
     "unknown": "Species not known yet",
-    "lastFound": "Last found on {{date}}",
+    "found": "Found on {{date}}",
     "today": "today",
     "showOnMap": "Show on map"
   },
   "scoreNote": "The score is today's forecast for the nearest area on the map, up to 5 km away. It doesn't check the spot itself.",
+  "scoreNoteOffline": "You're offline. The score comes from the last forecast saved on this device, for the nearest area up to 5 km away.",
   "backup": {
     "title": "Keep a copy",
     "text": "Your spots exist only on this device. If you clear the browser's data or lose the device, they are gone. Save them to a file now and then.",

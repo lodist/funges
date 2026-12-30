@@ -19,11 +19,10 @@
     "accuracy": "Auf etwa {{metres}} m genau",
     "noPosition": "Wir konnten deinen Standort nicht finden. Erlaube Funges den Zugriff auf den Standort oder markiere den Ort auf der Karte.",
     "species": "Was wächst hier?",
-    "unknownHint": "Noch nicht sicher? Speichere die Stelle jetzt und ergänze die Art später.",
+    "unknownHint": "Noch nicht sicher? Ergänze es später.",
     "addSpecies": "Art hinzufügen",
-    "removeSpecies": "{{species}} entfernen",
-    "name": "Name des Ortes",
-    "namePlaceholder": "Buchenwald hinter der Kapelle",
+    "changeSpecies": "Ändern",
+    "found": "Gefunden am",
     "note": "Notiz",
     "notePlaceholder": "Unter der grossen Eiche, links vom Weg",
     "save": "Speichern",
@@ -33,25 +32,20 @@
   },
   "picker": {
     "search": "Art oder eigener Name",
+    "unknown": "Ich weiss es noch nicht",
     "here": "In dieser Region",
     "elsewhere": "Andere Arten",
     "own": "„{{name}}“ hinzufügen",
     "ownNote": "Eigene Namen sind nur eine Notiz und bekommen keine Prognose."
   },
-  "dates": {
-    "add": "Datum hinzufügen",
-    "day": "Tag des Funds",
-    "confirm": "Hinzufügen",
-    "remove": "{{date}} entfernen"
-  },
   "card": {
-    "savedOn": "Gespeichert am {{date}}",
     "unknown": "Art noch nicht bekannt",
-    "lastFound": "Zuletzt gefunden am {{date}}",
+    "found": "Gefunden am {{date}}",
     "today": "heute",
     "showOnMap": "Auf der Karte zeigen"
   },
   "scoreNote": "Der Wert ist die Prognose von heute für das nächste Gebiet auf der Karte, höchstens 5 km entfernt. Die Stelle selbst wird nicht geprüft.",
+  "scoreNoteOffline": "Du bist offline. Der Wert stammt aus der letzten Prognose auf diesem Gerät, für das nächste Gebiet in höchstens 5 km Entfernung.",
   "backup": {
     "title": "Kopie aufbewahren",
     "text": "Deine Fundstellen gibt es nur auf diesem Gerät. Wenn du die Browserdaten löschst oder das Gerät verlierst, sind sie weg. Speichere sie ab und zu in einer Datei.",

@@ -40,15 +40,16 @@ test('a place marked on the map is still there after a reload', async ({
   const { x, y } = await mapMiddle(page);
   await page.mouse.click(x, y, { button: 'right' });
 
-  const form = page.getByRole('dialog', { name: 'Save a spot' });
-  await form.getByRole('button', { name: 'Add a species' }).click();
+  // The species list takes the form's place, and its title.
+  const form = page.getByRole('dialog');
+  await form.getByRole('button', { name: /Add a species/ }).click();
   await form.getByRole('textbox', { name: /own name/ }).fill('edulis');
   await form.getByRole('button', { name: /Boletus edulis/ }).click();
-  await form.getByLabel('Name of the place').fill('Beech wood');
+  await form.getByLabel('Note').fill('Beech wood');
   await form.getByRole('button', { name: 'Save spot' }).click();
   await expect(form).toHaveCount(0);
 
-  const pin = page.getByRole('button', { name: 'Beech wood' });
+  const pin = page.getByRole('button', { name: /^Porcini, / });
   await expect(pin).toBeVisible();
   // A theme change builds a new map.
   await page.getByRole('button', { name: 'Map theme' }).click();
@@ -58,7 +59,9 @@ test('a place marked on the map is still there after a reload', async ({
   await openMap(page);
   await expect(pin).toHaveCount(1);
   await pin.click();
-  await expect(page.getByRole('dialog', { name: 'Beech wood' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Porcini' })).toContainText(
+    'Beech wood'
+  );
   // The area under the pin stays closed.
   await expect(page.getByRole('dialog')).toHaveCount(1);
   expect(errors).toEqual([]);
@@ -103,9 +106,9 @@ test('the list saves to a file and loads from it', async ({
   await context.setGeolocation({ latitude: 46.2, longitude: 9, accuracy: 8 });
   await page.goto('/spots');
   await page.getByRole('button', { name: 'Save where I am' }).click();
-  const form = page.getByRole('dialog', { name: 'Save a spot' });
+  const form = page.getByRole('dialog');
   await expect(form.getByText('46.20000, 9.00000')).toBeVisible();
-  await form.getByRole('button', { name: 'Add a species' }).click();
+  await form.getByRole('button', { name: /Add a species/ }).click();
   await form.getByRole('textbox', { name: /own name/ }).fill('Orange thing');
   await page.keyboard.press('Enter');
   await form.getByRole('button', { name: 'Save spot' }).click();
