@@ -16,7 +16,8 @@
   },
   "spots": {
     "title": "Zapisane miejsca",
-    "content": "Miejsca zapisane w sekcji Moje miejsca są przechowywane wyłącznie w pamięci aplikacji na urządzeniu Użytkownika. Ich położenie, gatunki, daty i notatki nigdy nie są do nas wysyłane i nie mamy do nich wglądu. Użytkownik może usunąć każde miejsce w aplikacji, a wyczyszczenie danych aplikacji usuwa wszystkie.",
+    "content": "Miejsca zapisane w sekcji Moje miejsca są przechowywane wyłącznie w pamięci aplikacji na urządzeniu Użytkownika. Ich położenie, gatunki, daty, notatki i zdjęcia nigdy nie są do nas wysyłane i nie mamy do nich wglądu. Użytkownik może usunąć każde miejsce w aplikacji, a wyczyszczenie danych aplikacji usuwa wszystkie.",
+    "photo": "Zdjęcie dodane do miejsca jest zmniejszane i zapisywane bez położenia i innych danych, które ukrywa w nim aparat. Opuszcza urządzenie tylko wtedy, gdy Użytkownik przekaże komuś plik zawierający zdjęcia.",
     "score": "Aby pokazać miejsce na mapie lub dzisiejszą prognozę dla niego, aplikacja pobiera mapę okolicy, tak jak dla każdego oglądanego miejsca. Zapytanie nie zawiera informacji, że Użytkownik zapisał tam miejsce.",
     "sharing": "Położenie miejsca opuszcza urządzenie tylko wtedy, gdy Użytkownik sam je wyśle: gdy dotknie przycisku Nawiguj, który otwiera miejsce w Mapach Google, lub gdy przekaże komuś plik ze swoimi miejscami."
   },

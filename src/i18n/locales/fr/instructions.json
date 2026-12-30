@@ -31,10 +31,10 @@
   },
   "spots": {
     "title": "Mes coins",
-    "save": "Gardez en mémoire l’endroit où vous avez trouvé quelque chose. « Enregistrer ma position » utilise votre position. Pour tout autre endroit, appuyez longuement sur la carte ou faites un clic droit avec la souris. Ajoutez ensuite l’espèce, le jour et une note. Vous ne savez pas ce que c’est ? Laissez l’espèce vide et ajoutez-la plus tard.",
+    "save": "Gardez en mémoire l’endroit où vous avez trouvé quelque chose. « Enregistrer ma position » utilise votre position. Pour tout autre endroit, appuyez longuement sur la carte ou faites un clic droit avec la souris. Ajoutez ensuite l’espèce, le jour, une note et, si vous le souhaitez, une photo. Vous ne savez pas ce que c’est ? Laissez l’espèce vide et ajoutez-la plus tard.",
     "list": "Vos coins apparaissent comme repères sur la carte et dans une liste sous Mes coins, dans la barre latérale sur ordinateur et dans les Paramètres sur téléphone. La liste commence par la meilleure prévision du jour.",
     "offline": "Mes coins fonctionne sans connexion : vous pouvez enregistrer et ouvrir des coins en pleine forêt. Pour y voir aussi leur prévision, téléchargez votre région dans Cartes hors ligne avant de partir.",
-    "backup": "Vous seul voyez vos coins, car ils n’existent que sur votre appareil. Enregistrez-les de temps en temps dans un fichier. Vous les garderez ainsi même si vous perdez votre téléphone ou effacez les données du navigateur."
+    "backup": "Vous seul voyez vos coins, car ils n’existent que sur votre appareil. Enregistrez-les de temps en temps dans un fichier. Vous les garderez ainsi même si vous perdez votre téléphone ou effacez les données du navigateur. Vous choisissez si les photos vont dans le fichier."
   },
   "mapInteraction": {
     "title": "Cliquez sur une zone pour voir les espèces et leur pourcentage de découverte :",

@@ -2,7 +2,9 @@ import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { DialogTitle } from '@/components/ui/dialog';
+import { ZoomableImage } from '@/components/ZoomableImage';
 import { getSpeciesById } from '@/data/species';
+import { useSpotPhoto } from '@/hooks/use-spot-photo';
 import { useSpotText } from '@/hooks/use-spot-text';
 import { Leaf, Map, Navigation, Pencil } from '@/lib/icons';
 import { getScoreColor } from '@/lib/scoreColor';
@@ -10,6 +12,9 @@ import { speciesPage } from '@/lib/seo-pages';
 import { scoreOf, type SpotForecast } from '@/lib/spot-scores';
 import type { Spot, SpotSpecies } from '@/lib/spots';
 import { cn, getSpeciesImage } from '@/lib/utils';
+
+/** As large as the screen allows, in the shape it was taken. */
+const WHOLE_PHOTO = 'size-auto max-h-[100cqh] max-w-[100cqw]';
 
 /** The photo of a listed species, a leaf for anything else. Decorative: the
  *  name stands beside it. */
@@ -66,16 +71,27 @@ export function SpotCard({
   const { t: tCommon } = useTranslation('common');
   const { dayLabel, speciesLabel } = useSpotText();
   const { species } = spot;
+  const photo = useSpotPhoto(spot.photo);
   const score = scoreOf(species?.id, forecast);
   const Title = inDialog ? DialogTitle : 'h2';
 
   return (
     <>
       <div className='flex items-center gap-4'>
-        <SpeciesPicture
-          species={species}
-          className='size-20 self-start rounded-xl'
-        />
+        {/* In the list their own photo stands in for the species'; on the map
+            it has room of its own below. */}
+        {photo && !inDialog ? (
+          <ZoomableImage
+            src={photo}
+            className='size-20 self-start rounded-xl bg-secondary'
+            zoomedClassName={WHOLE_PHOTO}
+          />
+        ) : (
+          <SpeciesPicture
+            species={species}
+            className='size-20 self-start rounded-xl'
+          />
+        )}
         <div
           className={cn(
             'flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4',
@@ -122,6 +138,13 @@ export function SpotCard({
         </div>
       </div>
 
+      {photo && inDialog ? (
+        <ZoomableImage
+          src={photo}
+          className='aspect-[3/2] w-full rounded-xl bg-secondary'
+          zoomedClassName={WHOLE_PHOTO}
+        />
+      ) : null}
       {spot.note ? (
         <p className='rounded-xl bg-muted px-4 py-3 text-sm break-words whitespace-pre-line text-foreground'>
           {spot.note}

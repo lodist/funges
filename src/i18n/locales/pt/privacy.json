@@ -16,7 +16,8 @@
   },
   "spots": {
     "title": "Os lugares que você guarda",
-    "content": "Os lugares que você guarda em Meus lugares ficam apenas no armazenamento do app, no seu dispositivo. As posições, espécies, datas e notas nunca são enviadas para nós e não podemos vê-las. Você pode excluir cada lugar no app, e apagar os dados do app exclui todos.",
+    "content": "Os lugares que você guarda em Meus lugares ficam apenas no armazenamento do app, no seu dispositivo. As posições, espécies, datas, notas e fotos nunca são enviadas para nós e não podemos vê-las. Você pode excluir cada lugar no app, e apagar os dados do app exclui todos.",
+    "photo": "Uma foto que você adiciona a um lugar é reduzida e guardada sem a localização e os outros dados que a câmera esconde nela. Ela só sai do seu dispositivo se você passar a alguém um arquivo que inclua as fotos.",
     "score": "Para mostrar um lugar no mapa, ou a previsão de hoje para ele, o app baixa o mapa da área em volta, como faz com qualquer lugar que você vê. O pedido não diz que você guardou um lugar ali.",
     "sharing": "A posição de um lugar só sai do seu dispositivo quando você mesmo a envia: ao tocar em Navegar, que abre o lugar no Google Maps, ou ao passar a alguém um arquivo com os seus lugares."
   },

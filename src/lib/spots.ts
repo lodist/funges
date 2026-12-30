@@ -1,8 +1,16 @@
 /**
  * The visitor's own foraging spots. Kept in this browser and nowhere else: no
  * account, nothing sent, so the only copy elsewhere is the file they export.
+ * Their photos are in src/lib/spot-photos.ts.
  */
 import { useSyncExternalStore } from 'react';
+import {
+  photoFromText,
+  photoToText,
+  putPhoto,
+  readPhoto,
+  removePhotos,
+} from '@/lib/spot-photos';
 
 export interface SpotSpecies {
   /** A species of the app's list (its SPECIES_DATA id). */
@@ -20,6 +28,8 @@ export interface Spot {
   /** The day it was found, YYYY-MM-DD. */
   found: string;
   note: string;
+  /** The id of its photo in src/lib/spot-photos.ts. */
+  photo?: string;
   created: number;
   /** When it last changed, ms. */
   updated: number;
@@ -28,7 +38,10 @@ export interface Spot {
 export type SpotFields = Pick<
   Spot,
   'lat' | 'lon' | 'species' | 'found' | 'note'
->;
+> & {
+  /** A new photo, or the id of the one it has. */
+  photo?: Blob | string;
+};
 
 export const NAME_LENGTH = 80;
 export const NOTE_LENGTH = 2000;
@@ -73,6 +86,7 @@ export function toSpot(value: unknown): Spot | null {
   if (!id || !within(spot.lat, 90) || !within(spot.lon, 180)) return null;
   const updated = within(spot.updated, Infinity) ? spot.updated : 0;
   const created = within(spot.created, Infinity) ? spot.created : updated;
+  const photo = text(spot.photo, NAME_LENGTH);
   return {
     id,
     lat: rounded(spot.lat),
@@ -80,6 +94,7 @@ export function toSpot(value: unknown): Spot | null {
     species: toSpecies(spot.species),
     found: isDay(spot.found) ? spot.found : localDay(created),
     note: text(spot.note, NOTE_LENGTH),
+    ...(photo ? { photo } : {}),
     created,
     updated,
   };
@@ -122,34 +137,78 @@ function write(next: Spot[]) {
   changed();
 }
 
-/** Keep a new spot, or the new fields of the one with `id`. Throws
+const keepPhoto = (id: string, photo: Blob) =>
+  putPhoto(id, photo).catch(() => {
+    throw new SpotsNotSavedError();
+  });
+
+/** Keep a new spot, or the new fields of the one with `id`. Rejects with
  *  SpotsNotSavedError when the browser would not keep it. */
-export function saveSpot(fields: SpotFields, id?: string): Spot {
+export async function saveSpot(
+  { photo, ...fields }: SpotFields,
+  id?: string
+): Promise<Spot> {
+  // The photo first: a spot never names one that is not there.
+  let photoId = photo;
+  if (photo instanceof Blob) {
+    photoId = crypto.randomUUID();
+    await keepPhoto(photoId, photo);
+  }
   // The stored list, not the one in memory: another tab may have added to it.
   const all = read();
   const before = all.find(spot => spot.id === id);
   const now = Date.now();
   const spot = toSpot({
     ...fields,
+    photo: photoId,
     id: before?.id ?? crypto.randomUUID(),
     created: before?.created ?? now,
     updated: now,
   });
   if (!spot) throw new RangeError('A spot needs a place on the map');
-  write(before ? all.map(s => (s.id === spot.id ? spot : s)) : [spot, ...all]);
+  try {
+    write(
+      before ? all.map(s => (s.id === spot.id ? spot : s)) : [spot, ...all]
+    );
+  } catch (error) {
+    if (spot.photo && spot.photo !== photo) void removePhotos([spot.photo]);
+    throw error;
+  }
+  if (before?.photo && before.photo !== spot.photo)
+    void removePhotos([before.photo]);
   // Asks the browser not to clear the spots when the device runs low on space.
   void navigator.storage?.persist?.().catch(() => false);
   return spot;
 }
 
-export function removeSpot(id: string) {
-  write(read().filter(spot => spot.id !== id));
+export async function removeSpot(id: string): Promise<void> {
+  const all = read();
+  write(all.filter(spot => spot.id !== id));
+  await removePhotos(
+    all.flatMap(spot => (spot.id === id && spot.photo ? spot.photo : []))
+  );
+}
+
+/** What a backup file holds: the spots, and photos as text by their id. */
+interface SpotsFile {
+  spots: Spot[];
+  photos: Record<string, unknown>;
 }
 
 /** The spots as GeoJSON, which other map apps open too. `title` names a spot
- *  for them; what this app reads back is under `funges`. */
-export const spotsToFile = (all: Spot[], title: (spot: Spot) => string) =>
-  JSON.stringify(
+ *  for them; what this app reads back is under `funges` and `photos`. */
+export async function spotsToFile(
+  all: Spot[],
+  title: (spot: Spot) => string,
+  withPhotos: boolean
+): Promise<string> {
+  const photos: Record<string, string> = {};
+  // One at a time: together they can be a hundred megabytes.
+  for (const { photo } of withPhotos ? all : []) {
+    const blob = photo && (await readPhoto(photo).catch(() => null));
+    if (photo && blob) photos[photo] = await photoToText(blob);
+  }
+  return JSON.stringify(
     {
       type: 'FeatureCollection',
       features: all.map(spot => ({
@@ -157,14 +216,19 @@ export const spotsToFile = (all: Spot[], title: (spot: Spot) => string) =>
         geometry: { type: 'Point', coordinates: [spot.lon, spot.lat] },
         properties: { name: title(spot), description: spot.note, funges: spot },
       })),
+      photos,
     },
     null,
     2
   );
+}
 
-/** The spots of an exported file. Throws when it is not one. */
-export function spotsFromFile(content: string): Spot[] {
-  const file = JSON.parse(content) as { features?: unknown } | null;
+/** What an exported file holds. Throws when it is not one. */
+export function spotsFromFile(content: string): SpotsFile {
+  const file = JSON.parse(content) as {
+    features?: unknown;
+    photos?: SpotsFile['photos'] | null;
+  } | null;
   if (!Array.isArray(file?.features)) throw new Error('Not a spots file');
   const found = file.features.flatMap(
     feature =>
@@ -175,22 +239,50 @@ export function spotsFromFile(content: string): Spot[] {
   );
   if (!found.length && file.features.length)
     throw new Error('Not a spots file');
-  return found;
+  return { spots: found, photos: file.photos ?? {} };
 }
 
-/** Add a file's spots to the ones here. A spot in both keeps its newer copy;
- *  nothing here is removed. Returns how many were added or renewed. */
-export function importSpots(incoming: Spot[]): number {
-  const all = new Map(read().map(spot => [spot.id, spot]));
-  let count = 0;
-  for (const spot of incoming) {
-    const here = all.get(spot.id);
-    if (here && here.updated >= spot.updated) continue;
-    all.set(spot.id, spot);
-    count++;
+/** Add a file's spots to the ones here. A spot in both keeps its newer copy,
+ *  and its photo when the file came without photos; nothing here is removed.
+ *  Returns how many were added or renewed. */
+export async function importSpots({
+  spots: incoming,
+  photos,
+}: SpotsFile): Promise<number> {
+  const here = new Map(read().map(spot => [spot.id, spot]));
+  const renewed: Spot[] = [];
+  const added: string[] = [];
+  const replaced: string[] = [];
+  try {
+    for (const { photo: wanted, ...spot } of incoming) {
+      const own = here.get(spot.id);
+      const sent = wanted ? photoFromText(photos[wanted]) : null;
+      const newer = !own || own.updated < spot.updated;
+      // The same spot, loaded before from a file without its photo.
+      const completes = own?.updated === spot.updated && !own.photo && sent;
+      if (!newer && !completes) continue;
+      let photo = wanted;
+      if (wanted && !(await readPhoto(wanted).catch(() => null))) {
+        if (sent) {
+          await keepPhoto(wanted, sent);
+          added.push(wanted);
+        } else photo = own?.photo;
+      }
+      if (own?.photo && own.photo !== photo) replaced.push(own.photo);
+      renewed.push(photo ? { ...spot, photo } : spot);
+    }
+    if (renewed.length) {
+      // Read again: the photos took their time.
+      const all = new Map(read().map(spot => [spot.id, spot]));
+      renewed.forEach(spot => all.set(spot.id, spot));
+      write([...all.values()].sort((a, b) => b.created - a.created));
+    }
+  } catch (error) {
+    void removePhotos(added);
+    throw error;
   }
-  if (count) write([...all.values()].sort((a, b) => b.created - a.created));
-  return count;
+  void removePhotos(replaced);
+  return renewed.length;
 }
 
 const subscribe = (listener: () => void) => {

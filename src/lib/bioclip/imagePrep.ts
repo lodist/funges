@@ -166,6 +166,41 @@ function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
 }
 
 /**
+ * Decode a photo and draw it upright on a canvas, its long edge no longer than
+ * `maxLongEdge`.
+ */
+export async function drawPhoto(file: Blob, maxLongEdge: number) {
+  const decoded = await decodePhoto(file);
+  const sourceWidth = decoded.image.width;
+  const sourceHeight = decoded.image.height;
+
+  try {
+    const scale = Math.min(
+      1,
+      maxLongEdge / Math.max(sourceWidth, sourceHeight)
+    );
+    const width = Math.max(1, Math.round(sourceWidth * scale));
+    const height = Math.max(1, Math.round(sourceHeight * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) throw new Error('could not get a 2D canvas context');
+
+    // Only used for the pre-224 downscale, where browser resampling is fine.
+    // The accuracy-critical resize to 224 is done in preprocess.ts, which ports
+    // Pillow's algorithm because canvas resampling does NOT match it.
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    await drawDecodedPhoto(decoded, ctx, width, height);
+    return { canvas, ctx, sourceWidth, sourceHeight };
+  } finally {
+    if (decoded.kind === 'bitmap') decoded.image.close();
+  }
+}
+
+/**
  * Decode a photo, correcting orientation, and downscale it.
  *
  * `imageOrientation: 'from-image'` applies the EXIF rotation for free. Without
@@ -185,57 +220,35 @@ function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
  * an image the app failed to read is the worst failure this feature has.
  */
 export async function prepareImage(file: Blob): Promise<PreparedImage> {
-  const decoded = await decodePhoto(file);
-  const sourceWidth = decoded.image.width;
-  const sourceHeight = decoded.image.height;
+  const { canvas, ctx, sourceWidth, sourceHeight } = await drawPhoto(
+    file,
+    MAX_LONG_EDGE
+  );
+  const { width, height } = canvas;
 
-  try {
-    const scale = Math.min(
-      1,
-      MAX_LONG_EDGE / Math.max(sourceWidth, sourceHeight)
-    );
-    const width = Math.max(1, Math.round(sourceWidth * scale));
-    const height = Math.max(1, Math.round(sourceHeight * scale));
+  const data = ctx.getImageData(0, 0, width, height);
+  const { mean, stddev } = pixelStats(data.data);
+  const stats: ImageStats = {
+    sourceWidth,
+    sourceHeight,
+    width,
+    height,
+    mean,
+    stddev,
+  };
 
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) throw new Error('could not get a 2D canvas context');
+  if (stddev < MIN_PIXEL_STDDEV) throw new BlankImageError(stats);
 
-    // Only used for the pre-224 downscale, where browser resampling is fine.
-    // The accuracy-critical resize to 224 is done in preprocess.ts, which ports
-    // Pillow's algorithm because canvas resampling does NOT match it.
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    await drawDecodedPhoto(decoded, ctx, width, height);
-
-    const data = ctx.getImageData(0, 0, width, height);
-    const { mean, stddev } = pixelStats(data.data);
-    const stats: ImageStats = {
-      sourceWidth,
-      sourceHeight,
-      width,
-      height,
-      mean,
-      stddev,
-    };
-
-    if (stddev < MIN_PIXEL_STDDEV) throw new BlankImageError(stats);
-
-    // The thumbnail comes from the DOWNSCALED canvas, not the original file.
-    // `URL.createObjectURL(file)` hands the <img> the full-resolution capture,
-    // which a phone browser can decline to render outright — that is why the
-    // thumbnail was missing on Android while desktop was fine. A ~1024px JPEG
-    // always renders, and it also proves the canvas holds what we think it does:
-    // if the tensor is blank, so is the thumbnail.
-    const previewBlob = await canvasToBlob(canvas);
-    return {
-      rgba: { width, height, data: data.data },
-      previewUrl: URL.createObjectURL(previewBlob ?? file),
-      stats,
-    };
-  } finally {
-    if (decoded.kind === 'bitmap') decoded.image.close();
-  }
+  // The thumbnail comes from the DOWNSCALED canvas, not the original file.
+  // `URL.createObjectURL(file)` hands the <img> the full-resolution capture,
+  // which a phone browser can decline to render outright — that is why the
+  // thumbnail was missing on Android while desktop was fine. A ~1024px JPEG
+  // always renders, and it also proves the canvas holds what we think it does:
+  // if the tensor is blank, so is the thumbnail.
+  const previewBlob = await canvasToBlob(canvas);
+  return {
+    rgba: { width, height, data: data.data },
+    previewUrl: URL.createObjectURL(previewBlob ?? file),
+    stats,
+  };
 }

@@ -31,10 +31,10 @@
   },
   "spots": {
     "title": "Mis sitios",
-    "save": "Recuerda dónde encontraste algo. «Guardar dónde estoy» toma tu posición. Para cualquier otro lugar, mantén pulsado el mapa o haz clic derecho con el ratón. Después añade la especie, el día y una nota. ¿No sabes qué es? Deja la especie en blanco y añádela más tarde.",
+    "save": "Recuerda dónde encontraste algo. «Guardar dónde estoy» toma tu posición. Para cualquier otro lugar, mantén pulsado el mapa o haz clic derecho con el ratón. Después añade la especie, el día, una nota y, si quieres, una foto. ¿No sabes qué es? Deja la especie en blanco y añádela más tarde.",
     "list": "Verás tus sitios como marcadores en el mapa y en una lista en Mis sitios, en la barra lateral del ordenador y en Configuración en el móvil. La lista empieza por la mejor previsión de hoy.",
     "offline": "Mis sitios funciona sin conexión, así que puedes guardar y abrir sitios en pleno bosque. Para ver allí también su previsión, descarga tu región en Mapas sin conexión antes de salir.",
-    "backup": "Solo tú ves tus sitios, porque solo existen en tu dispositivo. Guárdalos en un archivo de vez en cuando. Así no los pierdes si extravías el móvil o borras los datos del navegador."
+    "backup": "Solo tú ves tus sitios, porque solo existen en tu dispositivo. Guárdalos en un archivo de vez en cuando. Así no los pierdes si extravías el móvil o borras los datos del navegador. Tú decides si las fotos van en el archivo."
   },
   "mapInteraction": {
     "title": "Haz clic en una zona para ver las especies y su porcentaje de hallazgo:",
