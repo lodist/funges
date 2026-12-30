@@ -239,7 +239,7 @@ The map's Habitat view paints _where_ a species can grow, as fine spikes whose h
 
 ### Pins of My spots
 
-`--spot-pin`, the logo's red, 18 × 24px, with a `--happy-50` rim and dot and a thin dark line outside the rim (`src/components/MapSpots.tsx`), the same on all five map themes. Green vanished into the woodland, a light pin into the pale maps, orange into the habitat ramp, and blue reads as "you are here". On the red end of the ramp the light rim holds the pin. The visitor can hide them from the pin button's menu.
+`--spot-pin`, the logo's red, 18 × 24px, with a light dot, a coloured rim and a thin dark line outside the rim (`src/components/MapSpots.tsx`), the same on all five map themes. Green vanished into the woodland, a light pin into the pale maps, orange into the habitat ramp, and blue reads as "you are here". The rim says what grows there and holds the pin on the red end of the ramp: gold for mushrooms (`--spot-mushroom`), green for plants, violet for berries and nuts, grey for unclassified. The violet (hue 305) is outside the palette and stays on these rims. The pin button's menu hides all pins or any of the four kinds, and its swatches are the legend.
 
 ### Status
 
@@ -250,7 +250,7 @@ The map's Habitat view paints _where_ a species can grow, as fine spikes whose h
 
 **The Two-Family Rule.** Hue 150 for everything chromatic, hue 90 for everything neutral. The map score ramp is the only other hue family in the product, and safety warnings are its only appearance off the map.
 
-Two angles are sanctioned outside it, both narrow and both named: hue 28 for `--destructive`, and hues 55 / 245 for the `--chart-*` measurement family, where warm-versus-cool is the reading itself. `src/index.css` may hold six chromatic angles and no more — `28, 55, 90, 150, 245` plus nothing; a seventh fails `src/test/palette.test.ts`, and that failure means colour has scattered again rather than that the test is stale.
+Two angles are sanctioned outside it, both narrow and both named: hue 28 for `--destructive`, and hues 55 / 245 for the `--chart-*` measurement family, where warm-versus-cool is the reading itself. Hue 305, the violet of a berry's pin (Pins of My spots), is a third, for `--spot-berry` only. `src/index.css` may hold seven chromatic angles and no more — `28, 55, 90, 150, 245` plus nothing; a seventh fails `src/test/palette.test.ts`, and that failure means colour has scattered again rather than that the test is stale.
 
 **The One Hue Rule.** Severity is depth, not hue — with two exceptions, both narrow. `--destructive` is hue 28, the fly agaric's red, and no other token may use it. Warning chrome borrows literal stops from the map score ramp rather than inventing an amber. Charts are the third, and they are hue-coded on purpose — a temperature axis is a quantity, not a category. Everything else is hue 150 over hue 90: no blue for info, no separate green for success, no hue-coded species categories. `src/test/palette.test.ts` enforces all of it, including that a coloured token can't slip in as a hex literal.
 
@@ -897,9 +897,10 @@ The meter and the compact look-alike tag are `SpeciesSignals` (Storybook: Molecu
 
 ### My spots (scoped extension)
 
-`src/pages/SpotsPage.tsx` opens on the visitor's own land: the dark basemap in the brand's greens (`GREENS` in `src/components/SpotsMap.tsx`), where the water is the band itself, so the land rises out of the words beside it. Each spot stands on it as its photo in a 44px ring; spots closer than 34px share one place and a count. The panel stays low (256px beside the words, a 176px map below them on a phone), so the first cards show without scrolling. The map takes no gestures, so a thumb scrolls past it: a press leads to the spot's card, or opens up a shared place. With no spots, or no map on the device, the season's photograph stands there.
+`src/pages/SpotsPage.tsx` opens on the visitor's own land: the dark basemap in the brand's greens (`GREENS` in `src/components/SpotsMap.tsx`), where the water is the band itself, so the land rises out of the words beside it. Each spot stands on it as its photo in a 44px ring; spots closer than 34px share one place and a count. The panel stays low (256px beside the words, a 128px map below them on a phone), so the first cards show without scrolling. The map takes no gestures, so a thumb scrolls past it: a press leads to the spot's card, or opens up a shared place. With no spots, or no map on the device, the season's photograph stands there.
 
 - **A card is a plate.** Up to three to a row, small enough to compare. The photo runs to the edges at 16:9 with the name on it, over `--happy-900` rising to 75% behind the text. The visitor's own photo comes first, then the species', then the relief around the spot (`SpotTerrain`), so no card shows an empty tile.
+- **On a phone and in the map's dialog a card is a low row.** A 104px photo, then name, date, one line on when to go, and the actions as icons. The note shows only in the form.
 - **It says when to go.** The conditions meter with today and the forecast's last day once the score reaches 1, as on the map; below that the month the season comes back. `SeasonBar` (shared with the species sheet) sits under both.
 - **No card has a hole.** Where a neighbour has more to say, the photo takes the spare height.
 - **Map and list answer each other.** The card under the mouse lights its photo on the map (`--happy-500` ring).

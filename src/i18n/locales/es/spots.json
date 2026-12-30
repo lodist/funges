@@ -7,7 +7,12 @@
   "showAll": "Todos mis sitios",
   "pins": {
     "hide": "Ocultar mis sitios",
-    "show": "Mostrar mis sitios"
+    "show": "Mostrar mis sitios",
+    "kinds": "Qué mostrar",
+    "mushroom": "Setas",
+    "plant": "Plantas",
+    "berry": "Bayas y frutos secos",
+    "unknown": "Sin clasificar"
   },
   "hint": {
     "touch": "Para otro lugar, mantén pulsado el mapa.",

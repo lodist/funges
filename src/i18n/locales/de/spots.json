@@ -7,7 +7,12 @@
   "showAll": "Alle Fundstellen",
   "pins": {
     "hide": "Fundstellen ausblenden",
-    "show": "Fundstellen einblenden"
+    "show": "Fundstellen einblenden",
+    "kinds": "Was angezeigt wird",
+    "mushroom": "Pilze",
+    "plant": "Pflanzen",
+    "berry": "Beeren und Nüsse",
+    "unknown": "Nicht bestimmt"
   },
   "hint": {
     "touch": "Für einen anderen Ort halte den Finger auf die Karte.",

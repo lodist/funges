@@ -7,7 +7,12 @@
   "showAll": "All my spots",
   "pins": {
     "hide": "Hide my spots",
-    "show": "Show my spots"
+    "show": "Show my spots",
+    "kinds": "Kinds to show",
+    "mushroom": "Mushrooms",
+    "plant": "Plants",
+    "berry": "Berries and nuts",
+    "unknown": "Unclassified"
   },
   "hint": {
     "touch": "For another place, press and hold the map.",

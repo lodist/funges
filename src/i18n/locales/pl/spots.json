@@ -7,7 +7,12 @@
   "showAll": "Wszystkie moje miejsca",
   "pins": {
     "hide": "Ukryj moje miejsca",
-    "show": "Pokaż moje miejsca"
+    "show": "Pokaż moje miejsca",
+    "kinds": "Co pokazywać",
+    "mushroom": "Grzyby",
+    "plant": "Rośliny",
+    "berry": "Owoce i orzechy",
+    "unknown": "Nieokreślone"
   },
   "hint": {
     "touch": "Aby zapisać inne miejsce, przytrzymaj palec na mapie.",

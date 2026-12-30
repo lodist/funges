@@ -7,7 +7,12 @@
   "showAll": "Tous mes coins",
   "pins": {
     "hide": "Masquer mes coins",
-    "show": "Afficher mes coins"
+    "show": "Afficher mes coins",
+    "kinds": "Ce qui s’affiche",
+    "mushroom": "Champignons",
+    "plant": "Plantes",
+    "berry": "Baies et noix",
+    "unknown": "Non classés"
   },
   "hint": {
     "touch": "Pour un autre endroit, appuyez longuement sur la carte.",
