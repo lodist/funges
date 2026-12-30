@@ -22,7 +22,7 @@ export const FORECAST_TILES: Record<Region, string> = {
   use: 'https://data.fung.es/USA/USE/use_forecast.pmtiles',
   usw: 'https://data.fung.es/USA/USW/usw_forecast.pmtiles',
   anz: 'https://data.fung.es/ANZ/anz_forecast.pmtiles',
-  ru: 'https://data.fung.es/RU/all/ru_forecast.pmtiles',
+  ru: 'https://data.fung.es/RU/ru_forecast.pmtiles',
 };
 const ZOOM = 6;
 /** The map draws patches with gaps between them, and most real finds fall in a
