@@ -18,6 +18,8 @@ import { GENERATED_REGION_BOUNDARIES } from '@/generated/species-catalog';
 import {
   setForecastFraction,
   forecastNumberField,
+  forecastOpacity,
+  isFadedRegion,
   FORECAST_DAYS,
 } from '@/lib/forecast';
 import type { RegionId } from '@/lib/data';
@@ -706,6 +708,19 @@ export const useMapStore = create<MapState>()(
                       frac
                     ) as ExpressionSpecification
                   );
+                }
+                if (isFadedRegion(region)) {
+                  mapRef.setPaintProperty(
+                    id,
+                    'fill-opacity',
+                    forecastOpacity(
+                      selectedSpecies,
+                      frac
+                    ) as ExpressionSpecification
+                  );
+                  // See-through, the outline each piece gets below zoom 8 would
+                  // show twice where two meet, as a grid over the map.
+                  mapRef.setPaintProperty(id, 'fill-antialias', false);
                 }
                 mapRef.setLayoutProperty(id, 'visibility', 'visible');
                 drawn = true;

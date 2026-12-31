@@ -65,6 +65,38 @@ export function setForecastFraction(
   return copy;
 }
 
+/** Regions whose areas follow the real woods (a land file with a `zoom` column, see
+ *  backend/maplayer.py). The others are still scattered fragments, which lighter
+ *  paint would make vanish. */
+const FADED_REGIONS: ReadonlySet<string> = new Set(['se']);
+export const isFadedRegion = (region: string | null): boolean =>
+  region !== null && FADED_REGIONS.has(region);
+
+// How strong a score is painted, as a share of the strongest: nothing up to 3, so that
+// an area melts into the map where its score runs low instead of ending in a square.
+const FADE: readonly (readonly [score: number, share: number])[] = [
+  [3, 0],
+  [4.5, 0.36],
+  [6, 0.71],
+  [7.5, 1],
+];
+
+/** `fill-opacity` by the score at `frac`: up to 80% zoomed out, and 70% close up, where
+ *  the hills and paths below should show. */
+export function forecastOpacity(species: string, frac: number): unknown[] {
+  const score = forecastValue(species, frac);
+  const upTo = (strongest: number) => [
+    'interpolate',
+    ['linear'],
+    score,
+    ...FADE.flatMap(([at, share]) => [
+      at,
+      Math.round(share * strongest * 100) / 100,
+    ]),
+  ];
+  return ['interpolate', ['linear'], ['zoom'], 7, upTo(0.8), 10, upTo(0.7)];
+}
+
 /** Numbers-layer `text-field` showing the score interpolated to `frac`: empty below 1,
  *  else the floored value. Rebuilt from the canonical template (matches the committed
  *  style), so re-applying each render is idempotent — no reading of the live field. */
