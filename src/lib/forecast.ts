@@ -65,19 +65,6 @@ export function setForecastFraction(
   return copy;
 }
 
-/** Regions whose areas follow the real woods (a land file with a `zoom` column, see
- *  backend/maplayer.py). Russia's are still scattered fragments, which lighter paint
- *  would make vanish. */
-const FADED_REGIONS: ReadonlySet<string> = new Set([
-  'se',
-  'ne',
-  'use',
-  'usw',
-  'anz',
-]);
-export const isFadedRegion = (region: string | null): boolean =>
-  region !== null && FADED_REGIONS.has(region);
-
 // How strong a score is painted, as a share of the strongest: nothing up to 3, so that
 // an area melts into the map where its score runs low instead of ending in a square.
 const FADE: readonly (readonly [score: number, share: number])[] = [

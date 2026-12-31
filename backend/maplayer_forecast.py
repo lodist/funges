@@ -153,14 +153,17 @@ def score_between(triangles, centres, cover, habitats, values, *, beyond=False):
     return _where_it_grows(scores, cover, habitats)
 
 
-def cell_size(zoom):
-    """The square cells of a land file with zooms, in degrees (CELL and FINE in funges-lab's land_shapes.py)."""
-    return {7: 0.04, 8: 0.0375}.get(int(zoom)) or 0.05 * 2.0 ** (6 - int(zoom))
+def cell_size(zoom, wide=1):
+    """The square cells of a land file with zooms, in degrees (`cell` in funges-lab's land_shapes.py). `wide`: how many
+    times wider the region's are; those of zoom 3 are the same everywhere."""
+    size = {7: 0.04, 8: 0.0375}.get(int(zoom)) or 0.05 * 2.0 ** (6 - int(zoom))
+    return size * wide if zoom > 3 else size
 
 
-def cell_middles(points, zoom):
+def cell_middles(points, zoom, wide=1):
     """The middle of the cell each point lies in."""
-    return (np.floor(points / cell_size(zoom)) + 0.5) * cell_size(zoom)
+    size = cell_size(zoom, wide)
+    return (np.floor(points / size) + 0.5) * size
 
 
 def score_around(tree, centres, cover, habitats, values, reach):

@@ -121,6 +121,14 @@ def test_zoomed_pieces_blend_close_up_and_average_far_out(tmp_path):
         assert part["zoom"].tolist() == [8, 8, 8, 6, 3] and part["raster_val"].tolist()[2:4] == [heath, wood]
 
 
+def test_cells_are_twice_as_wide_where_the_region_says_so():
+    from maplayer_forecast import cell_middles
+    at = np.array([[7.55, 45.05]])
+    assert cell_middles(at, 8)[0] == pytest.approx([7.55625, 45.05625])
+    assert cell_middles(at, 8, 2)[0] == pytest.approx([7.5375, 45.0375])
+    assert cell_middles(at, 3, 2)[0] == pytest.approx(cell_middles(at, 3)[0])     # the coarsest are the same
+
+
 def test_a_place_without_a_score_leaves_it_to_its_neighbours():
     from scipy.spatial import Delaunay
     corners = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]])

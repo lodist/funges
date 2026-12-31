@@ -48,6 +48,7 @@ class Region(NamedTuple):
     folder: str             # on R2
     proj: str               # its distances, in metres, find each piece's nearest places
     spectacles: bool = True
+    wide: int = 1           # how many times wider than the others' its cells are in a land file with zooms
 
 
 REGIONS = {
@@ -59,8 +60,9 @@ REGIONS = {
     "ANZ": Region("ANZ", "EPSG:3577"),
     # North Pole LAEA Russia: distances within ~10% from 41° N to the pole, Kaliningrad to Chukotka. Europe's
     # EPSG:3035 is far off past the Urals. No spectacles yet: bloom.py has no normals for Russia (NORMALS_MACRO),
-    # so the picker says there is no forecast for them, as it does wherever a spectacle is not drawn.
-    "RU": Region("RU", "EPSG:3576", spectacles=False),
+    # so the picker says there is no forecast for them, as it does wherever a spectacle is not drawn. Twice as wide
+    # cells: its places lie 13 to 22 km apart, not 10, and at the others' size it had 13 million pieces.
+    "RU": Region("RU", "EPSG:3576", spectacles=False, wide=2),
 }
 
 
@@ -207,7 +209,7 @@ def write_map(geojson, path, places, scores, species, habitats, proj):
     print(f"{drawn:,} of {pieces:,} land pieces on the map (today == forecast)")
 
 
-def write_zoomed_map(geojson, path, places, scores, species, habitats):
+def write_zoomed_map(geojson, path, places, scores, species, habitats, wide=1):
     """write_map for a land file with a `zoom` column: every piece goes to the tiles of its own zoom. Pieces are kept
     down to FAINT: cut off at INTERP_THRESHOLD, a cell just under it left a square hole beside one just over it."""
     points = places[["Longitude", "Latitude"]].to_numpy(float)
@@ -224,11 +226,11 @@ def write_zoomed_map(geojson, path, places, scores, species, habitats):
         values = np.full((scores.shape[1], len(cover), len(habitats)), np.nan)
         for z in np.unique(zoom):
             at = zoom == z
-            cells = cell_middles(middle[at], z)
+            cells = cell_middles(middle[at], z, wide)
             if z >= CLOSE:
                 cells = score_between(between, cells, cover[at], habitats, scores)
             else:
-                cells = score_around(tree, cells, cover[at], habitats, scores, REACH * cell_size(z))
+                cells = score_around(tree, cells, cover[at], habitats, scores, REACH * cell_size(z, wide))
             # A cell on the coast can have its middle off the triangles, or no place of its own.
             own = score_between(between, middle[at], cover[at], habitats, scores, beyond=True)
             values[:, at] = np.where(np.isfinite(cells), cells, own)
@@ -329,7 +331,7 @@ def build_map(code):
             zoomed, habitats = has_zooms(local), [set(v) for v in species.values()]
             with open(geojson, "w", encoding="utf-8") as f:
                 if zoomed:
-                    write_zoomed_map(f, local, places, scores, list(species), habitats)
+                    write_zoomed_map(f, local, places, scores, list(species), habitats, region.wide)
                 else:
                     write_map(f, local, places, scores, list(species), habitats, region.proj)
             # Today's scores and the slider's last day are one tileset: the app draws day 0 from it too.
