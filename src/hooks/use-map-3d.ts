@@ -6,7 +6,11 @@ import {
   type RefObject,
 } from 'react';
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { TERRAIN_SOURCE, TERRAIN_SOURCE_ID } from '@/lib/terrain';
+import {
+  isTooFarFor3D,
+  TERRAIN_SOURCE,
+  TERRAIN_SOURCE_ID,
+} from '@/lib/terrain';
 import { HILLSHADE_LAYER_ID, useMapStore } from '@/store/mapStore';
 
 const PITCH = 60;
@@ -17,7 +21,7 @@ const isCurrent = (map: RefObject<MapLibreMap | null>, instance: MapLibreMap) =>
   map.current === instance;
 
 /** The map tilted, with the land at its real height. Switched off by `enabled`,
- *  it goes flat and stays flat. */
+ *  or zoomed out too far to see a mountain, it goes flat and stays flat. */
 export function useMap3D(
   map: RefObject<MapLibreMap | null>,
   mapLoaded: boolean,
@@ -54,7 +58,13 @@ export function useMap3D(
     // around.
     instance.touchZoomRotate.enableRotation();
     instance.easeTo({ pitch: PITCH, duration: EASE_MS });
+    // Once the fingers are off the map: a move of its own would end theirs.
+    const flattenFarOut = () => {
+      if (isTooFarFor3D(instance.getZoom())) setIs3D(false);
+    };
+    instance.on('moveend', flattenFarOut);
     return () => {
+      instance.off('moveend', flattenFarOut);
       if (!isCurrent(map, instance)) return;
       instance.touchZoomRotate.disableRotation();
       if (relief >= 0) instance.moveLayer(HILLSHADE_LAYER_ID, aboveRelief);

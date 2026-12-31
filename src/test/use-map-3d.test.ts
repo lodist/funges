@@ -9,7 +9,8 @@ function fakeMap() {
   const layers = ['land', 'hillshade', 'water', 'oyster', 'labels'];
   const sources = new Set<string>();
   const ended: Array<() => void> = [];
-  const state = { pitch: 0, bearing: 0, terrain: null as unknown };
+  const listeners = new Set<() => void>();
+  const state = { pitch: 0, bearing: 0, zoom: 10, terrain: null as unknown };
   const place = (id: string, before?: string) =>
     layers.splice(before ? layers.indexOf(before) : layers.length, 0, id);
   const drop = (id: string) => layers.splice(layers.indexOf(id), 1);
@@ -32,6 +33,9 @@ function fakeMap() {
     jumpTo: vi.fn((to: object) => Object.assign(state, to)),
     getPitch: () => state.pitch,
     getBearing: () => state.bearing,
+    getZoom: () => state.zoom,
+    on: (_: string, then: () => void) => listeners.add(then),
+    off: (_: string, then: () => void) => listeners.delete(then),
     once: (_: string, then: () => void) => ended.push(then),
   };
   return {
@@ -39,7 +43,7 @@ function fakeMap() {
     calls: map,
     layers,
     state,
-    settle: () => ended.splice(0).forEach(then => then()),
+    settle: () => [...listeners, ...ended.splice(0)].forEach(then => then()),
   };
 }
 
@@ -79,7 +83,7 @@ describe('useMap3D', () => {
     expect(layers).toEqual(START);
     expect(state.terrain).not.toBeNull(); // the land stays up while it moves
     settle(); // cut short by a finger, still tilted and turned
-    expect(state).toEqual({ pitch: 0, bearing: 0, terrain: null });
+    expect(state).toMatchObject({ pitch: 0, bearing: 0, terrain: null });
   });
 
   it('keeps the land up when 3D comes back before the move ends', () => {
@@ -98,6 +102,23 @@ describe('useMap3D', () => {
     expect(result.current.is3D).toBe(false);
     expect(calls.easeTo).toHaveBeenLastCalledWith(FLAT);
     rerender({ enabled: true, loaded: true });
+    expect(result.current.is3D).toBe(false);
+  });
+
+  it('goes flat once the map is zoomed out past where 3D is on offer', () => {
+    const { result, state, calls, settle } = setup();
+    act(() => result.current.toggle());
+    state.zoom = 6.95; // the raised land itself moves the camera a little
+    act(settle);
+    expect(result.current.is3D).toBe(true);
+    state.zoom = 6.5;
+    act(settle);
+    expect(result.current.is3D).toBe(false);
+    expect(calls.easeTo).toHaveBeenLastCalledWith(FLAT);
+    act(settle);
+    expect(state.terrain).toBeNull();
+    state.zoom = 10; // back in: it is the visitor's to switch on again
+    act(settle);
     expect(result.current.is3D).toBe(false);
   });
 
