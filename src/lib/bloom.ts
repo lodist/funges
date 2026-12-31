@@ -1,5 +1,6 @@
 import type { ExpressionSpecification } from 'maplibre-gl';
 import type { TFunction } from 'i18next';
+import { fadedOpacity, isFadedRegion } from '@/lib/forecast';
 
 /**
  * The spectacle layers (roadmap #272 step 5): cherry blossom, bluebell woods,
@@ -166,22 +167,28 @@ export function bloomFillColor(
     : ramp) as unknown as ExpressionSpecification;
 }
 
+// As the style files draw the scores of a region whose areas are still fragments.
+const FULL_OPACITY = ['interpolate', ['linear'], ['zoom'], 5, 1, 8, 0.85];
+
 /**
  * A spectacle with levels is drawn fainter the weaker its bloom. Tiles carry the
- * level in quarter steps between neighbouring cells, so the opacity fades.
+ * level in quarter steps between neighbouring cells, so the opacity fades. One on
+ * the forecast's land is as light as the forecast there, and its tiles carry a
+ * `strength` below 1 where it runs out.
  */
-export function bloomFillOpacity<T>(
+export function bloomFillOpacity(
   spectacle: Spectacle,
-  fallback: T
-): T | ExpressionSpecification {
-  if (!spectacle.levels) return fallback;
-  const { opacity } = spectacle.levels;
-  return [
-    'interpolate',
-    ['linear'],
-    ['get', 'level'],
-    ...opacity.flatMap((value, level) => [level, value]),
-  ] as unknown as ExpressionSpecification;
+  region: BloomRegion
+): ExpressionSpecification {
+  const levels = spectacle.levels?.opacity.flatMap((value, level) => [
+    level,
+    value,
+  ]);
+  return (levels
+    ? ['interpolate', ['linear'], ['get', 'level'], ...levels]
+    : spectacle.onForecastLand && isFadedRegion(region)
+      ? fadedOpacity(['coalesce', ['get', 'strength'], 1])
+      : FULL_OPACITY) as unknown as ExpressionSpecification;
 }
 
 /** The ramp as a legend, in the order a place goes through it: later -> done. */
@@ -244,6 +251,8 @@ export interface Spectacle {
   peakMonths?: readonly number[];
   /** Its peak months where they differ, as `monthsIn`. */
   peakMonthsIn?: Partial<Record<BloomRegion, readonly number[]>>;
+  /** Drawn on the land pieces of the region's forecast, not on a ground of its own. */
+  onForecastLand?: true;
   /** Days to peak -> colour; [1] is the steady "done" colour. */
   ramp: readonly (readonly [number, string])[];
   statusColor: Record<BloomStatus, string>;
@@ -306,6 +315,7 @@ export const FOLIAGE: Spectacle = {
   emoji: '🍁',
   keys: 'foliage',
   tiles: 'foliage',
+  onForecastLand: true,
   regions: ['use', 'usw', 'ne', 'se', 'anz'],
   // To December: Europe's south (Andalusia, Portugal, Sicily) peaks late in November,
   // in December in a warm year; the US shows its leaves falling. Australia and New
@@ -407,6 +417,7 @@ export const WATTLE: Spectacle = {
   emoji: '💛',
   keys: 'wattle',
   tiles: 'wattle',
+  onForecastLand: true,
   regions: ['anz'],
   months: [5, 6, 7, 8, 9],
   ramp: WATTLE_RAMP,
@@ -421,6 +432,7 @@ export const MIMOSA: Spectacle = {
   emoji: '💛',
   keys: 'mimosa',
   tiles: 'mimosa',
+  onForecastLand: true,
   regions: ['se', 'ne', 'usw'],
   months: [11, 0, 1, 2, 3],
   ramp: WATTLE_RAMP,

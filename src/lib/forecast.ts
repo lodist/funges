@@ -81,21 +81,26 @@ const FADE: readonly (readonly [score: number, share: number])[] = [
   [7.5, 1],
 ];
 
-/** `fill-opacity` by the score at `frac`: up to 80% zoomed out, and 70% close up, where
- *  the hills and paths below should show. */
-export function forecastOpacity(species: string, frac: number): unknown[] {
-  const score = forecastValue(species, frac);
-  const upTo = (strongest: number) => [
+/** `fill-opacity` of an area drawn at `share` (0 to 1) of the strongest: 80% zoomed
+ *  out, and 70% close up, where the hills and paths below should show. */
+export const fadedOpacity = (share: unknown[]): unknown[] => [
+  'interpolate',
+  ['linear'],
+  ['zoom'],
+  7,
+  ['*', 0.8, share],
+  10,
+  ['*', 0.7, share],
+];
+
+/** `fill-opacity` by the score at `frac`. */
+export const forecastOpacity = (species: string, frac: number): unknown[] =>
+  fadedOpacity([
     'interpolate',
     ['linear'],
-    score,
-    ...FADE.flatMap(([at, share]) => [
-      at,
-      Math.round(share * strongest * 100) / 100,
-    ]),
-  ];
-  return ['interpolate', ['linear'], ['zoom'], 7, upTo(0.8), 10, upTo(0.7)];
-}
+    forecastValue(species, frac),
+    ...FADE.flat(),
+  ]);
 
 /** Numbers-layer `text-field` showing the score interpolated to `frac`: empty below 1,
  *  else the floored value. Rebuilt from the canonical template (matches the committed
