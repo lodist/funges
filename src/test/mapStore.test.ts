@@ -354,22 +354,22 @@ describe('updateVisibleLayers with a selection from another region', () => {
   });
 
   it('fades the areas that follow the real woods, and leaves the fragments full', () => {
-    const { visibility, set, map } = fakeMap(['mushroom_se', 'mushroom_ne'], {
-      w: 0,
-      e: 15,
-      s: 42,
-      n: 55,
+    const { visibility, set, map } = fakeMap(['mushroom_ne', 'mushroom_ru'], {
+      w: 20,
+      e: 40,
+      s: 55,
+      n: 62,
     });
     useMapStore.setState({ mapRef: map, selectedSpecies: 'mushroom' });
     useMapStore.getState().updateVisibleLayers();
 
     expect(visibility).toEqual({
-      mushroom_se: 'visible',
       mushroom_ne: 'visible',
+      mushroom_ru: 'visible',
     });
     expect(set).toEqual([
-      'mushroom_se fill-opacity',
-      'mushroom_se fill-antialias',
+      'mushroom_ne fill-opacity',
+      'mushroom_ne fill-antialias',
     ]);
   });
 

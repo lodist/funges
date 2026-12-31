@@ -6,6 +6,7 @@ them. Used by maplayer.py.
 from __future__ import annotations
 import numpy as np
 from scipy.sparse import csr_matrix
+from scipy.spatial import cKDTree
 
 CLOSE = 7               # from this zoom on a land file's cells are smaller than the way between two places
 REACH = 1.0             # cells: how wide the zoomed-out cells look for their mean
@@ -124,16 +125,27 @@ def _where_it_grows(scores, cover, habitats):
     return np.where(grows[:, None], scores, np.nan).swapaxes(0, 1)
 
 
-def score_between(triangles, centres, cover, habitats, values):
+BEYOND = 0.3    # degrees: the land files reach about as far past the last places
+
+
+def score_between(triangles, centres, cover, habitats, values, *, beyond=False):
     """score_pieces for small cells: the score runs in a straight line between the three places around a centre, so
     no big step shows where one triangle meets the next. triangles: scipy's Delaunay of the places, in the degrees of
-    `centres`. A place without a score leaves it to the other two; a piece off the triangles has none."""
+    `centres`. A place without a score leaves it to the other two; a piece off the triangles has none, or with
+    `beyond` that of the nearest places, up to three within BEYOND, by their nearness (on a coast, or towards the
+    next region)."""
     inside = triangles.find_simplex(centres)
     to = triangles.transform[inside]
     near = np.einsum("nij,nj->ni", to[:, :2], centres - to[:, 2])
     weights = np.clip(np.column_stack((near, 1 - near.sum(axis=1))), 0, 1)
-    around = values[triangles.simplices[inside]]
-    has = np.isfinite(around) & (inside >= 0)[:, None, None, None]
+    places = triangles.simplices[inside]
+    off = inside < 0
+    if beyond and off.any():
+        distance, near = cKDTree(triangles.points).query(centres[off], k=3, distance_upper_bound=BEYOND)
+        places[off] = np.where(near < len(values), near, 0)
+        weights[off] = np.where(near < len(values), 1 / (distance + 1e-6), 0)
+    around = values[places]
+    has = np.isfinite(around) & (beyond | ~off)[:, None, None, None]
     w = weights[:, :, None, None] * has
     total = w.sum(axis=1)
     with np.errstate(invalid="ignore", divide="ignore"):

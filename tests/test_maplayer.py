@@ -130,6 +130,15 @@ def test_a_place_without_a_score_leaves_it_to_its_neighbours():
     assert scores[0, 0, 0] == pytest.approx(6.0) and np.isnan(scores[0, 1, 0])
 
 
+def test_a_piece_past_the_last_places_takes_the_nearest_ones_scores():
+    from scipy.spatial import Delaunay
+    corners = np.array([[0.0, 0.0], [0.2, 0.0], [0.0, 0.2]])
+    values = np.array([4.0, 8.0, np.nan]).reshape(3, 1, 1)
+    at = np.array([[0.05, 0.1], [0.1, -0.02], [0.202, 0.0]])
+    scores = maplayer.score_between(Delaunay(corners), at, np.full(3, 311), [{311}], values, beyond=True)
+    assert scores[0, :2, 0] == pytest.approx([6.0, 6.0]) and 7.9 < scores[0, 2, 0] < 8
+
+
 def test_every_region_is_thinned_evenly(monkeypatch, tmp_path):
     # Dropping the densest pieces at low zooms emptied Russia east of 45 E, and regions
     # thinned in different ways would not match at their borders.

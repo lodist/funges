@@ -230,7 +230,7 @@ def write_zoomed_map(geojson, path, places, scores, species, habitats):
             else:
                 cells = score_around(tree, cells, cover[at], habitats, scores, REACH * cell_size(z))
             # A cell on the coast can have its middle off the triangles, or no place of its own.
-            own = score_between(between, middle[at], cover[at], habitats, scores)
+            own = score_between(between, middle[at], cover[at], habitats, scores, beyond=True)
             values[:, at] = np.where(np.isfinite(cells), cells, own)
         today, first, last = values
         today = np.nan_to_num(today)

@@ -166,7 +166,7 @@ def anz_woods(land):
     with it near N. gunnii's records (the beech's first where both hold)."""
     g = anz_ground()
     corner = float(g["lat0"]), float(g["lon0"]), float(g["step"])
-    woods = land.loc[land["raster_val"].isin((*ANZ_LAND, *FAGUS_LAND)), ["raster_val", "geometry"]]
+    woods = land.loc[land["raster_val"].isin((*ANZ_LAND, *FAGUS_LAND))]
     middle = woods.geometry.representative_point()
     lat, lon = middle.y.to_numpy(), middle.x.to_numpy()
     fagus = _at(g["fagus"], *corner, lat, lon) & woods["raster_val"].isin(FAGUS_LAND).to_numpy()
@@ -200,7 +200,9 @@ def build_foliage(master_path, region_code, r2_prefix, to_pmtiles, upload,
         print("Foliage: no land cover handed over, skipped.")
         return None
     if build_mbtiles is None:
-        build_mbtiles = bloom._tippecanoe if macro == "ANZ" else bloom.mesh_tiler(land)
+        # On a land file with zooms the towns take its tiles too: past their last zoom the woods would be gone.
+        as_towns = macro == "ANZ" and not bloom.is_zoomed(land)
+        build_mbtiles = bloom._tippecanoe if as_towns else bloom.mesh_tiler(land)
     first, last = span
     n_days = (last - first).days + 1
     if normals is None:

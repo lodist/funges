@@ -66,9 +66,15 @@ export function setForecastFraction(
 }
 
 /** Regions whose areas follow the real woods (a land file with a `zoom` column, see
- *  backend/maplayer.py). The others are still scattered fragments, which lighter
- *  paint would make vanish. */
-const FADED_REGIONS: ReadonlySet<string> = new Set(['se']);
+ *  backend/maplayer.py). Russia's are still scattered fragments, which lighter paint
+ *  would make vanish. */
+const FADED_REGIONS: ReadonlySet<string> = new Set([
+  'se',
+  'ne',
+  'use',
+  'usw',
+  'anz',
+]);
 export const isFadedRegion = (region: string | null): boolean =>
   region !== null && FADED_REGIONS.has(region);
 

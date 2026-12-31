@@ -1379,7 +1379,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
             layout: { visibility: 'none' },
             paint: {
               'fill-color': bloomFillColor(unixDay(new Date()), spectacle),
-              'fill-opacity': bloomFillOpacity(spectacle, region),
+              'fill-opacity': bloomFillOpacity(spectacle),
               // Off at every zoom: the cells share their edges, and an
               // antialiased edge draws them as a faint grid.
               'fill-antialias': false,

@@ -1,6 +1,6 @@
 import type { ExpressionSpecification } from 'maplibre-gl';
 import type { TFunction } from 'i18next';
-import { fadedOpacity, isFadedRegion } from '@/lib/forecast';
+import { fadedOpacity } from '@/lib/forecast';
 
 /**
  * The spectacle layers (roadmap #272 step 5): cherry blossom, bluebell woods,
@@ -167,18 +167,17 @@ export function bloomFillColor(
     : ramp) as unknown as ExpressionSpecification;
 }
 
-// As the style files draw the scores of a region whose areas are still fragments.
+// As the style files draw the scores.
 const FULL_OPACITY = ['interpolate', ['linear'], ['zoom'], 5, 1, 8, 0.85];
 
 /**
  * A spectacle with levels is drawn fainter the weaker its bloom. Tiles carry the
  * level in quarter steps between neighbouring cells, so the opacity fades. One on
- * the forecast's land is as light as the forecast there, and its tiles carry a
+ * the forecast's land is as light as the forecast, and its tiles carry a
  * `strength` below 1 where it runs out.
  */
 export function bloomFillOpacity(
-  spectacle: Spectacle,
-  region: BloomRegion
+  spectacle: Spectacle
 ): ExpressionSpecification {
   const levels = spectacle.levels?.opacity.flatMap((value, level) => [
     level,
@@ -186,7 +185,7 @@ export function bloomFillOpacity(
   ]);
   return (levels
     ? ['interpolate', ['linear'], ['get', 'level'], ...levels]
-    : spectacle.onForecastLand && isFadedRegion(region)
+    : spectacle.onForecastLand
       ? fadedOpacity(['coalesce', ['get', 'strength'], 1])
       : FULL_OPACITY) as unknown as ExpressionSpecification;
 }

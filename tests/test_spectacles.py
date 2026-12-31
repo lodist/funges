@@ -417,6 +417,19 @@ def test_build_foliage_in_australia_colours_the_planted_trees_and_the_beech(tmp_
                                  today=date(2027, 7, 1)) is None
 
 
+def test_on_woods_with_zooms_australia_keeps_their_zoom_and_shows_the_towns_at_every_zoom(tmp_path, monkeypatch):
+    _anz_ground(tmp_path, monkeypatch, towns=[box(144.46, -37.47, 144.5, -37.45)])
+    today = date(2027, 4, 15)
+    _master(tmp_path / "m.parquet", date(2027, 1, 1), today + timedelta(days=6), {(-37.5, 144.5): 13.0})
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    foliage.build_foliage(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload,
+                          land=[_pieces((144.5, (612, 611))).assign(zoom=8)], build_mbtiles=build_mbtiles,
+                          today=today, normals=_normals(13.0))
+    tree, town = layers[0][0]["features"]
+    assert tree["tippecanoe"] == {"minzoom": 8, "maxzoom": 8} and "tippecanoe" not in town
+    assert tree["properties"]["peak"] == town["properties"]["peak"] == (date(2027, 4, 24) - bloom.EPOCH).days
+
+
 def test_build_foliage_in_australia_reads_the_planted_trees_at_their_own_height(tmp_path, monkeypatch):
     # The cell's base points stand at 500 m, its colour trees at 100 m: 2.6 °C warmer than the
     # cell's 13 °C, 17.4 a day, 1,373 on 4 May instead of 24 April.
