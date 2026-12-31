@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The land's heights as tiles, for the map's 3D view of an area (src/lib/terrain.ts).
+"""The land's heights as tiles, for the map's 3D view (src/lib/terrain.ts).
 
 Same source as the relief shading (build_hillshade_tiles.py): AWS Terrain Tiles, Terrarium
 encoded. Here the heights themselves are kept, rounded to whole metres with the sea at 0, as

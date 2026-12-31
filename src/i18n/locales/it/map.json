@@ -82,15 +82,18 @@
   "getLocation": "Ottieni la Mia Posizione",
   "toggleNumbers": "Attiva/Disattiva Numeri",
   "showOnboarding": "Mostra istruzioni",
+  "tilt": {
+    "to3d": "Guarda la mappa in 3D",
+    "to3dShort": "3D",
+    "to2d": "Torna alla mappa piatta",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Dati aggiornati quotidianamente",
   "featureInfo": {
     "title": "Specie di quest'area",
     "getDirections": "Naviga",
     "location": "Località",
-    "dataNerd": "Vedi dati area",
-    "view3d": "Guarda in 3D",
-    "leave3d": "Torna alla mappa piatta",
-    "flat": "2D"
+    "dataNerd": "Vedi dati area"
   },
   "pickingRules": {
     "title": "Regole per la raccolta dei funghi",

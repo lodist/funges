@@ -82,15 +82,18 @@
   "getLocation": "Obter minha localização",
   "toggleNumbers": "Alternar números",
   "showOnboarding": "Mostrar instruções",
+  "tilt": {
+    "to3d": "Ver o mapa em 3D",
+    "to3dShort": "3D",
+    "to2d": "Voltar ao mapa plano",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Dados atualizados diariamente",
   "featureInfo": {
     "title": "Espécies desta área",
     "getDirections": "Navegar",
     "location": "Localização",
-    "dataNerd": "Ver dados da área",
-    "view3d": "Ver em 3D",
-    "leave3d": "Voltar ao mapa plano",
-    "flat": "2D"
+    "dataNerd": "Ver dados da área"
   },
   "pickingRules": {
     "title": "Regras da apanha de cogumelos",

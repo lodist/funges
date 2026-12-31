@@ -82,15 +82,18 @@
   "getLocation": "Meinen Standort ermitteln",
   "toggleNumbers": "Zahlen ein-/ausblenden",
   "showOnboarding": "Anleitung anzeigen",
+  "tilt": {
+    "to3d": "Karte in 3D ansehen",
+    "to3dShort": "3D",
+    "to2d": "Zurück zur flachen Karte",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Daten werden täglich aktualisiert",
   "featureInfo": {
     "title": "Arten in diesem Gebiet",
     "getDirections": "Navigieren",
     "location": "Standort",
-    "dataNerd": "Gebietsdaten anzeigen",
-    "view3d": "In 3D ansehen",
-    "leave3d": "Zurück zur flachen Karte",
-    "flat": "2D"
+    "dataNerd": "Gebietsdaten anzeigen"
   },
   "pickingRules": {
     "title": "Regeln fürs Pilzesammeln",

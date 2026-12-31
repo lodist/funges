@@ -82,15 +82,18 @@
   "getLocation": "Obtenir ma position",
   "toggleNumbers": "Afficher/masquer les notes",
   "showOnboarding": "Afficher les instructions",
+  "tilt": {
+    "to3d": "Voir la carte en 3D",
+    "to3dShort": "3D",
+    "to2d": "Revenir à la carte à plat",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Données mises à jour quotidiennement",
   "featureInfo": {
     "title": "Espèces de cette zone",
     "getDirections": "Naviguer",
     "location": "Emplacement",
-    "dataNerd": "Voir les données de la zone",
-    "view3d": "Voir en 3D",
-    "leave3d": "Revenir à la carte à plat",
-    "flat": "2D"
+    "dataNerd": "Voir les données de la zone"
   },
   "pickingRules": {
     "title": "Règles de cueillette des champignons",

@@ -17,14 +17,7 @@ import { CATEGORY_FILTERS, SPECIES_DATA, speciesNameKey } from '@/data/species';
 import { CATEGORY_ICONS } from '@/lib/categoryIcons';
 import { CategoryChips } from '@/components/CategoryChips';
 import type { RegionId } from '@/lib/data';
-import {
-  Navigation,
-  BarChart2,
-  Copy,
-  Check,
-  AlertTriangle,
-  Mountain,
-} from '@/lib/icons';
+import { Navigation, BarChart2, Copy, Check, AlertTriangle } from '@/lib/icons';
 import {
   CHERRY_BLOSSOM,
   type Spectacle,
@@ -42,9 +35,6 @@ interface FeatureInfoModalProps {
   onClose: () => void;
   hideDirections?: boolean;
   dataNerdRegion?: RegionId | null;
-  /** Closes the panel and tilts the map onto the area; not given where the
-   *  land is flat or its heights are missing. */
-  onView3D?: () => void;
   /**
    * The slider's day (days since 1970-01-01) when the feature is a spectacle
    * cell (cherry blossom, ...): it carries a `peak` date instead of scores.
@@ -67,7 +57,6 @@ export default function FeatureInfoModal({
   onClose,
   hideDirections,
   dataNerdRegion,
-  onView3D,
   bloomDay,
   spectacle = CHERRY_BLOSSOM,
 }: FeatureInfoModalProps) {
@@ -363,16 +352,6 @@ export default function FeatureInfoModal({
             >
               <Navigation />
               {t('featureInfo.getDirections')}
-            </Button>
-          )}
-          {onView3D && (
-            <Button
-              onClick={onView3D}
-              className='flex-1 has-[>svg]:px-3 sm:flex-none sm:has-[>svg]:px-4'
-              variant='outline'
-            >
-              <Mountain />
-              {t('featureInfo.view3d')}
             </Button>
           )}
           {dataNerdRegion && (
