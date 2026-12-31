@@ -6,6 +6,7 @@ them. Used by maplayer.py.
 from __future__ import annotations
 import numpy as np
 
+CLOSE = 7               # from this zoom on a land file's cells are smaller than the way between two places
 INTERP_THRESHOLD = 4.5  # keep a triangle only if some species peaks >= this on d0 or d6
 
 
@@ -102,6 +103,64 @@ def score_pieces(tree, xy_m, centres, cover, habitats, values, *, sigma_m=10000.
                 scores = _combine(values[idx][..., species], weights)
                 out[np.ix_(range(len(out)), part, species)] = scores.swapaxes(0, 1)
     return out
+
+
+def _where_it_grows(scores, cover, habitats):
+    """Scores (pieces x days x species) as (days x pieces x species), NaN on land that is not the species'."""
+    grows = np.column_stack([np.isin(cover, list(codes)) for codes in habitats])
+    return np.where(grows[:, None], scores, np.nan).swapaxes(0, 1)
+
+
+def score_between(triangles, centres, cover, habitats, values):
+    """score_pieces for small cells: the score runs in a straight line between the three places around a centre, so
+    no big step shows where one triangle meets the next. triangles: scipy's Delaunay of the places, in the degrees of
+    `centres`. A place without a score leaves it to the other two; a piece off the triangles has none."""
+    inside = triangles.find_simplex(centres)
+    to = triangles.transform[inside]
+    near = np.einsum("nij,nj->ni", to[:, :2], centres - to[:, 2])
+    weights = np.clip(np.column_stack((near, 1 - near.sum(axis=1))), 0, 1)
+    around = values[triangles.simplices[inside]]
+    has = np.isfinite(around) & (inside >= 0)[:, None, None, None]
+    w = weights[:, :, None, None] * has
+    total = w.sum(axis=1)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        scores = np.where(total > 0, (np.where(has, around, 0.0) * w).sum(axis=1) / total, np.nan)
+    return _where_it_grows(scores, cover, habitats)
+
+
+def cell_size(zoom):
+    """The square cells of a land file with zooms, in degrees (land_shapes.py): 7 pixels at every zoom up to 7, and
+    no smaller closer in."""
+    return 0.075 * 2.0 ** (6 - min(int(zoom), CLOSE))
+
+
+def _cells(points, zoom):
+    return np.floor(points / cell_size(zoom)).astype(int)
+
+
+def cell_middles(points, zoom):
+    """The middle of the cell each point lies in."""
+    return (_cells(points, zoom) + 0.5) * cell_size(zoom)
+
+
+def cell_means(points, values, zoom):
+    """{cell: the mean of its places' scores (days x species)}. points: the places' longitudes and latitudes."""
+    cells, which = np.unique(_cells(points, zoom), axis=0, return_inverse=True)
+    which = which.ravel()
+    has = np.isfinite(values)
+    total = np.zeros((len(cells), *values.shape[1:]))
+    count = np.zeros_like(total)
+    np.add.at(total, which, np.where(has, values, 0.0))
+    np.add.at(count, which, has)
+    with np.errstate(invalid="ignore"):
+        return dict(zip(map(tuple, cells.tolist()), total / count))
+
+
+def score_cells(means, centres, cover, habitats, zoom):
+    """score_pieces for the square cells: each takes its places' mean."""
+    none = np.full(next(iter(means.values())).shape, np.nan)
+    scores = np.array([means.get(tuple(c), none) for c in _cells(centres, zoom).tolist()])
+    return _where_it_grows(scores, cover, habitats)
 
 
 def _combine(values, weights):

@@ -4,6 +4,9 @@ today and the last forecast day. The six *_MapLayer.py scripts only name their r
 The land pieces (`<REGION>_CLIPPED_GPKG`: the triangles between the places, cut to the wild land) are read a few
 thousand at a time, and the ones on the map go straight to disk, already simplified. Loaded whole, Russia's took
 11.3 GB on 29 Dec 2026, for 189,097 pieces of which 60,099 were drawn.
+
+A land file with a `zoom` column (funges-lab, tools/regions/land_shapes.py) follows the real woods, cut into square
+cells, one set for each zoom from 3 to 8. A piece takes its cell's score, and the tiles go to zoom 8.
 """
 from __future__ import annotations
 
@@ -29,13 +32,15 @@ from pyproj import Transformer
 from scipy.spatial import Delaunay, cKDTree
 
 import r2
-from maplayer_forecast import INTERP_THRESHOLD, interp_props, last_day, score_pieces
+from maplayer_forecast import (CLOSE, INTERP_THRESHOLD, cell_means, cell_middles, interp_props, last_day,
+                               score_between, score_cells, score_pieces)
 from species_registry import get_land_cover_mapping
 
 _ROOT = Path(__file__).resolve().parents[1]
 FORECAST_DAYS = 7
 BATCH = 4000            # land pieces read and scored at a time
 SIMPLIFY = 0.01         # degrees
+FINE = 8                # `zoom` of the finest pieces in a land file that has one, and of its last tiles
 
 
 class Region(NamedTuple):
@@ -136,9 +141,27 @@ def place_triangles(places):
     return shapely.STRtree(triangles[shapely.is_valid(triangles)])
 
 
+def has_zooms(path):
+    return "zoom" in pyogrio.read_info(path)["fields"]
+
+
+def zoomed_pieces(path, where=None):
+    """The pieces of a land file with a `zoom` column, BATCH rows at a time: (land cover, zoom, outlines)."""
+    with pyogrio.open_arrow(path, columns=["raster_val", "zoom"], batch_size=BATCH, use_pyarrow=True,
+                            where=where) as (meta, batches):
+        for batch in batches:
+            wkb = batch.column(meta["geometry_name"] or "wkb_geometry").to_numpy(zero_copy_only=False)
+            yield (batch.column("raster_val").to_numpy(zero_copy_only=False),
+                   batch.column("zoom").to_numpy(zero_copy_only=False), shapely.from_wkb(wkb))
+
+
 def land_pieces(path):
     """The land pieces, BATCH rows at a time: (their land cover, their outlines). The file lists an outline once for
     every land cover it touches; the piece takes the first."""
+    if has_zooms(path):
+        for cover, _, outlines in zoomed_pieces(path, f"zoom = {FINE}"):
+            yield cover, outlines
+        return
     seen = set()
     with pyogrio.open_arrow(path, columns=["raster_val"], batch_size=BATCH, use_pyarrow=True) as (meta, batches):
         for batch in batches:
@@ -188,6 +211,47 @@ def write_map(geojson, path, places, scores, species, habitats, proj):
     print(f"{drawn:,} of {pieces:,} land pieces on the map (today == forecast)")
 
 
+def write_zoomed_map(geojson, path, places, scores, species, habitats):
+    """write_map for a land file with a `zoom` column: every piece goes to the tiles of its own zoom."""
+    points = places[["Longitude", "Latitude"]].to_numpy(float)
+    between, means = Delaunay(points), {}
+    known = list(set().union(*habitats))
+    pieces = drawn = 0
+    geojson.write('{"type": "FeatureCollection", "features": [')
+    for cover, zoom, outlines in zoomed_pieces(path):
+        pieces += len(cover)
+        grows = np.isin(cover, known)
+        cover, zoom, outlines = cover[grows], zoom[grows], outlines[grows]
+        middle = shapely.centroid(outlines)
+        middle = np.column_stack((shapely.get_x(middle), shapely.get_y(middle)))
+        values = np.full((scores.shape[1], len(cover), len(habitats)), np.nan)
+        for z in np.unique(zoom):
+            at = zoom == z
+            if z >= CLOSE:
+                cells = score_between(between, cell_middles(middle[at], z), cover[at], habitats, scores)
+            else:
+                if z not in means:
+                    means[z] = cell_means(points, scores, z)
+                cells = score_cells(means[z], middle[at], cover[at], habitats, z)
+            # A cell on the coast can have its middle off the triangles, or no place of its own.
+            own = score_between(between, middle[at], cover[at], habitats, scores)
+            values[:, at] = np.where(np.isfinite(cells), cells, own)
+        today, first, last = values
+        today = np.nan_to_num(today)
+        last = last_day(today, first, last)
+        high = np.flatnonzero(np.maximum(today, last).max(axis=1, initial=0.0) >= INTERP_THRESHOLD)
+        shapes = shapely.to_geojson(shapely.transform(outlines[high], lambda xy: xy.round(5)))      # to the metre
+        for i, shape in zip(high, shapes):
+            props = interp_props(dict(zip(species, today[i].tolist())), dict(zip(species, last[i].tolist())))
+            z = int(zoom[i])
+            tiles = {"minzoom": 0 if z == 3 else z, "maxzoom": z}
+            geojson.write(f'{"," if drawn else ""}\n{{"type": "Feature", "tippecanoe": {json.dumps(tiles)}, '
+                          f'"properties": {json.dumps(props)}, "geometry": {shape}}}')
+            drawn += 1
+    geojson.write("\n]}")
+    print(f"{drawn:,} of {pieces:,} land pieces on the map (today == forecast)")
+
+
 def land_cover(path):
     """Every land piece with its land cover, for the spectacles drawn on the land (fall foliage colours the woods,
     wattle blooms in the bush). Loaded only when one is in season."""
@@ -200,7 +264,8 @@ def land_cover(path):
     return gpd.GeoDataFrame({"raster_val": cover}, geometry=outlines, crs="EPSG:4326")
 
 
-def tile(geojson, mbtiles, layer):
+def tile(geojson, mbtiles, layer, zoomed=False):
+    """`zoomed`: the pieces come from a land file with a `zoom` column, already drawn for each zoom."""
     exe = shutil.which("tippecanoe")
     if exe is None:
         print("tippecanoe not found. MBTiles generation skipped.")
@@ -209,13 +274,15 @@ def tile(geojson, mbtiles, layer):
     subprocess.run([
         exe,
         "-o", str(mbtiles),
-        "-z6",
+        # The outlines are smoothed already, neighbours together: thinned one by one, gaps show between them.
+        # A few tiles pass the usual 500 kB; leaving pieces out of them would show as holes.
+        *(["-z8", "-d12", "-D10", "--no-line-simplification", "--maximum-tile-bytes=1000000"] if zoomed else
+          # -d9: ~1.2km coord grid at z6, ~half the vertices of -d10 again; drops the smallest slivers
+          ["-z6", "-d9", "--simplification=4"]),
         "--force",
         # The same share of pieces everywhere at zooms 0-5. Dropping the densest emptied Russia
         # east of 45° E, where the places lie twice as far apart.
         "--drop-fraction-as-needed",
-        "--simplification=4",
-        "-d9",  # ~1.2km coord grid at z6: ~half the vertices of -d10 again; drops the smallest slivers
         "-l", layer,
         str(geojson),
     ], check=True)
@@ -259,13 +326,17 @@ def build_map(code):
         geojson, mbtiles, pmtiles = (Path(folder) / f"{name}.{kind}" for kind in ("geojson", "mbtiles", "pmtiles"))
         local, downloaded = local_copy(pieces, ".gpkg")
         try:
+            zoomed, habitats = has_zooms(local), [set(v) for v in species.values()]
             with open(geojson, "w", encoding="utf-8") as f:
-                write_map(f, local, places, scores, list(species), [set(v) for v in species.values()], region.proj)
+                if zoomed:
+                    write_zoomed_map(f, local, places, scores, list(species), habitats)
+                else:
+                    write_map(f, local, places, scores, list(species), habitats, region.proj)
         finally:
             if downloaded:
                 os.unlink(local)
         # Today's scores and the slider's last day are one tileset: the app draws day 0 from it too.
-        tile(geojson, mbtiles, name)
+        tile(geojson, mbtiles, name, zoomed)
         if mbtiles.exists():
             upload(mbtiles, f"{region.folder}/{name}.mbtiles")
             if to_pmtiles(mbtiles, pmtiles):

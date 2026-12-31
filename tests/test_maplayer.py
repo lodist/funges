@@ -89,6 +89,44 @@ def test_land_cover_hands_over_every_piece_once(tmp_path):
     assert land.geometry.iloc[1].equals(b)
 
 
+def _zoomed(path, rows):
+    """A land file with a zoom column (funges-lab, land_shapes.py)."""
+    gpd.GeoDataFrame({"raster_val": [r for r, _, _ in rows], "zoom": np.array([z for _, z, _ in rows], np.int16)},
+                     geometry=[MultiPolygon([g]) for _, _, g in rows], crs="EPSG:4326").to_file(path, driver="GPKG")
+    return str(path)
+
+
+def test_zoomed_pieces_blend_close_up_and_average_far_out(tmp_path):
+    wood, heath = 311, 322
+    lat, lon = np.meshgrid([45.01, 45.04, 45.07], [7.51, 7.54, 7.57], indexing="ij")
+    places = pd.DataFrame({"Latitude": lat.ravel(), "Longitude": lon.ravel()})
+    scores = np.zeros((len(places), 3, 2))
+    scores[..., 0] = ((places["Longitude"] - 7.51) / 0.06 * 8).to_numpy()[:, None]      # 0 in the west, 8 in the east
+    path = _zoomed(tmp_path / "land.gpkg", [
+        (wood, 8, box(7.554, 45.05, 7.556, 45.052)),     # its cell's middle: 77% of the way east
+        (wood, 8, box(7.52, 45.05, 7.522, 45.052)),      # too low there
+        (heath, 8, box(7.554, 45.06, 7.556, 45.062)),    # not the porcini's land
+        (wood, 6, box(7.51, 45.01, 7.52, 45.02)),        # its cell holds every place: 4 on average
+        (wood, 3, box(9.7, 45.0, 9.8, 45.1)),            # no place in its cell or around it
+    ])
+    out = io.StringIO()
+    maplayer.write_zoomed_map(out, path, places, scores + 0.6, SPECIES, [{wood}, {heath}])
+    features = json.loads(out.getvalue())["features"]
+    assert [(f["tippecanoe"], f["properties"]["porcini_score"]) for f in features] == [
+        ({"minzoom": 8, "maxzoom": 8}, 6.8), ({"minzoom": 6, "maxzoom": 6}, 4.6)]
+    # The spectacles draw on the small pieces only.
+    assert maplayer.land_cover(path)["raster_val"].tolist() == [wood, wood, heath]
+
+
+def test_a_place_without_a_score_leaves_it_to_its_neighbours():
+    from scipy.spatial import Delaunay
+    corners = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
+    values = np.array([4.0, 8.0, np.nan]).reshape(3, 1, 1)
+    at = np.array([[0.25, 0.5], [2.0, 2.0]])
+    scores = maplayer.score_between(Delaunay(corners), at, np.array([311, 311]), [{311}], values)
+    assert scores[0, 0, 0] == pytest.approx(6.0) and np.isnan(scores[0, 1, 0])
+
+
 def test_every_region_is_thinned_evenly(monkeypatch, tmp_path):
     # Dropping the densest pieces at low zooms emptied Russia east of 45 E, and regions
     # thinned in different ways would not match at their borders.
@@ -97,6 +135,9 @@ def test_every_region_is_thinned_evenly(monkeypatch, tmp_path):
     monkeypatch.setattr(maplayer.subprocess, "run", lambda command, check: run.append(command))
     maplayer.tile(tmp_path / "a.geojson", tmp_path / "a.mbtiles", "se_forecast")
     assert "--drop-fraction-as-needed" in run[0] and "--drop-densest-as-needed" not in run[0]
+    assert "-z6" in run[0]
+    maplayer.tile(tmp_path / "a.geojson", tmp_path / "a.mbtiles", "se_forecast", zoomed=True)
+    assert "-z8" in run[1] and "--drop-fraction-as-needed" in run[1]
     backend = os.path.join(os.path.dirname(__file__), "..", "backend")
     scripts = [os.path.join(folder, name) for folder, _, names in os.walk(backend)
                for name in names if name.endswith("_MapLayer.py")]
