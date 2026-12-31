@@ -172,28 +172,6 @@ describe('FeatureInfoModal', () => {
     });
   });
 
-  it('offers the 3D view only where it is given', async () => {
-    const user = userEvent.setup();
-    const onView3D = vi.fn();
-    const { rerender } = render(
-      <FeatureInfoModal feature={twoSpeciesFeature} open onClose={vi.fn()} />
-    );
-    expect(
-      screen.queryByRole('button', { name: 'Guarda in 3D' })
-    ).not.toBeInTheDocument();
-
-    rerender(
-      <FeatureInfoModal
-        feature={twoSpeciesFeature}
-        open
-        onClose={vi.fn()}
-        onView3D={onView3D}
-      />
-    );
-    await user.click(screen.getByRole('button', { name: 'Guarda in 3D' }));
-    expect(onView3D).toHaveBeenCalledOnce();
-  });
-
   it('copies the coordinates to the clipboard when the coordinates button is clicked', async () => {
     const user = userEvent.setup();
     render(

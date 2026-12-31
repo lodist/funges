@@ -895,12 +895,12 @@ Every pick with a lethal or toxic look-alike names it in the Identify page's per
 
 The meter and the compact look-alike tag are `SpeciesSignals` (Storybook: Molecules/Species signals), so a score and a warning look the same on all three pages.
 
-### An area in 3D (scoped extension)
+### The map in 3D (scoped extension)
 
-`src/hooks/use-area-3d.ts` tilts the map onto one forecast area, with the land at its real height. The button sits in the area's panel, only where the heights are known and the land rises at least 300 m; on a plain it would be a tilted map and nothing more. The panel closes, and "2D" joins the tool rail as the way back.
+The last button of the map's tool rail tilts the map, with the land at its real height (`src/hooks/use-map-3d.ts`). It is named after the view it leads to, "3D" or "2D", and shows only where the heights are known.
 
 - **The heights are true.** No exaggeration: a hill that looks steep is steep.
-- **The relief's shadows lie over the forecast's colours** here, and under them on the flat map: the shape of the mountain is what the view is for.
+- **The relief's shadows lie over the forecast's colours** here, and under them on the flat map: the shape of the mountains is what the view is for.
 - **One area, one colour.** The score is the area's; nothing in the view may suggest that one side of the hill is better.
 
 ### My spots (scoped extension)

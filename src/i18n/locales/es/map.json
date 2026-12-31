@@ -82,15 +82,18 @@
   "getLocation": "Obtener mi ubicación",
   "toggleNumbers": "Mostrar números",
   "showOnboarding": "Mostrar instrucciones",
+  "tilt": {
+    "to3d": "Ver el mapa en 3D",
+    "to3dShort": "3D",
+    "to2d": "Volver al mapa plano",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Datos actualizados diariamente",
   "featureInfo": {
     "title": "Especies de esta área",
     "getDirections": "Navegar",
     "location": "Ubicación",
-    "dataNerd": "Ver datos del área",
-    "view3d": "Ver en 3D",
-    "leave3d": "Volver al mapa plano",
-    "flat": "2D"
+    "dataNerd": "Ver datos del área"
   },
   "pickingRules": {
     "title": "Normas para coger setas",
