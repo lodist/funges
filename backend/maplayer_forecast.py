@@ -5,8 +5,10 @@ them. Used by maplayer.py.
 """
 from __future__ import annotations
 import numpy as np
+from scipy.sparse import csr_matrix
 
 CLOSE = 7               # from this zoom on a land file's cells are smaller than the way between two places
+REACH = 1.0             # cells: how wide the zoomed-out cells look for their mean
 INTERP_THRESHOLD = 4.5  # keep a triangle only if some species peaks >= this on d0 or d6
 
 
@@ -129,38 +131,30 @@ def score_between(triangles, centres, cover, habitats, values):
 
 
 def cell_size(zoom):
-    """The square cells of a land file with zooms, in degrees (land_shapes.py): 7 pixels at every zoom up to 7, and
-    no smaller closer in."""
-    return 0.075 * 2.0 ** (6 - min(int(zoom), CLOSE))
-
-
-def _cells(points, zoom):
-    return np.floor(points / cell_size(zoom)).astype(int)
+    """The square cells of a land file with zooms, in degrees (CELL and FINE in funges-lab's land_shapes.py)."""
+    return {7: 0.04, 8: 0.0375}.get(int(zoom)) or 0.05 * 2.0 ** (6 - int(zoom))
 
 
 def cell_middles(points, zoom):
     """The middle of the cell each point lies in."""
-    return (_cells(points, zoom) + 0.5) * cell_size(zoom)
+    return (np.floor(points / cell_size(zoom)) + 0.5) * cell_size(zoom)
 
 
-def cell_means(points, values, zoom):
-    """{cell: the mean of its places' scores (days x species)}. points: the places' longitudes and latitudes."""
-    cells, which = np.unique(_cells(points, zoom), axis=0, return_inverse=True)
-    which = which.ravel()
-    has = np.isfinite(values)
-    total = np.zeros((len(cells), *values.shape[1:]))
-    count = np.zeros_like(total)
-    np.add.at(total, which, np.where(has, values, 0.0))
-    np.add.at(count, which, has)
-    with np.errstate(invalid="ignore"):
-        return dict(zip(map(tuple, cells.tolist()), total / count))
-
-
-def score_cells(means, centres, cover, habitats, zoom):
-    """score_pieces for the square cells: each takes its places' mean."""
-    none = np.full(next(iter(means.values())).shape, np.nan)
-    scores = np.array([means.get(tuple(c), none) for c in _cells(centres, zoom).tolist()])
-    return _where_it_grows(scores, cover, habitats)
+def score_around(tree, centres, cover, habitats, values, reach):
+    """score_pieces for the big cells of a zoomed-out map: the mean of the places around a cell, the near ones counting
+    most. A cell's own few places alone left good and poor cells side by side, a patchwork. tree: a cKDTree of the
+    places, in the degrees of `centres`. reach: how fast a place counts less with its distance, in the same."""
+    cells, which = np.unique(centres, axis=0, return_inverse=True)
+    near = tree.query_ball_point(cells, 2.5 * reach)
+    cell = np.repeat(np.arange(len(cells)), [len(n) for n in near])
+    used, place = np.unique(np.concatenate([np.asarray(n, int) for n in near]), return_inverse=True)
+    weights = np.exp(-((tree.data[used[place]] - cells[cell]) ** 2).sum(axis=1) / (2 * reach ** 2))
+    weights = csr_matrix((weights, (cell, place)), shape=(len(cells), len(used)))
+    days = values.shape[1:]
+    around = values[used].reshape(len(used), np.prod(days))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        scores = (weights @ np.nan_to_num(around)) / (weights @ np.isfinite(around).astype(float))
+    return _where_it_grows(scores[which.ravel()].reshape(len(centres), *days), cover, habitats)
 
 
 def _combine(values, weights):

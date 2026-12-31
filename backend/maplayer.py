@@ -32,14 +32,15 @@ from pyproj import Transformer
 from scipy.spatial import Delaunay, cKDTree
 
 import r2
-from maplayer_forecast import (CLOSE, INTERP_THRESHOLD, cell_means, cell_middles, interp_props, last_day,
-                               score_between, score_cells, score_pieces)
+from maplayer_forecast import (CLOSE, INTERP_THRESHOLD, REACH, cell_middles, cell_size, interp_props, last_day,
+                               score_around, score_between, score_pieces)
 from species_registry import get_land_cover_mapping
 
 _ROOT = Path(__file__).resolve().parents[1]
 FORECAST_DAYS = 7
 BATCH = 4000            # land pieces read and scored at a time
 SIMPLIFY = 0.01         # degrees
+FAINT = 3.0             # a land file with zooms keeps a piece from this score on; the app's colour starts there
 FINE = 8                # `zoom` of the finest pieces in a land file that has one, and of its last tiles
 
 
@@ -212,9 +213,10 @@ def write_map(geojson, path, places, scores, species, habitats, proj):
 
 
 def write_zoomed_map(geojson, path, places, scores, species, habitats):
-    """write_map for a land file with a `zoom` column: every piece goes to the tiles of its own zoom."""
+    """write_map for a land file with a `zoom` column: every piece goes to the tiles of its own zoom. Pieces are kept
+    down to FAINT: cut off at INTERP_THRESHOLD, a cell just under it left a square hole beside one just over it."""
     points = places[["Longitude", "Latitude"]].to_numpy(float)
-    between, means = Delaunay(points), {}
+    between, tree = Delaunay(points), cKDTree(points)
     known = list(set().union(*habitats))
     pieces = drawn = 0
     geojson.write('{"type": "FeatureCollection", "features": [')
@@ -227,22 +229,21 @@ def write_zoomed_map(geojson, path, places, scores, species, habitats):
         values = np.full((scores.shape[1], len(cover), len(habitats)), np.nan)
         for z in np.unique(zoom):
             at = zoom == z
+            cells = cell_middles(middle[at], z)
             if z >= CLOSE:
-                cells = score_between(between, cell_middles(middle[at], z), cover[at], habitats, scores)
+                cells = score_between(between, cells, cover[at], habitats, scores)
             else:
-                if z not in means:
-                    means[z] = cell_means(points, scores, z)
-                cells = score_cells(means[z], middle[at], cover[at], habitats, z)
+                cells = score_around(tree, cells, cover[at], habitats, scores, REACH * cell_size(z))
             # A cell on the coast can have its middle off the triangles, or no place of its own.
             own = score_between(between, middle[at], cover[at], habitats, scores)
             values[:, at] = np.where(np.isfinite(cells), cells, own)
         today, first, last = values
         today = np.nan_to_num(today)
         last = last_day(today, first, last)
-        high = np.flatnonzero(np.maximum(today, last).max(axis=1, initial=0.0) >= INTERP_THRESHOLD)
+        high = np.flatnonzero(np.maximum(today, last).max(axis=1, initial=0.0) >= FAINT)
         shapes = shapely.to_geojson(shapely.transform(outlines[high], lambda xy: xy.round(5)))      # to the metre
         for i, shape in zip(high, shapes):
-            props = interp_props(dict(zip(species, today[i].tolist())), dict(zip(species, last[i].tolist())))
+            props = interp_props(dict(zip(species, today[i].tolist())), dict(zip(species, last[i].tolist())), FAINT)
             z = int(zoom[i])
             tiles = {"minzoom": 0 if z == 3 else z, "maxzoom": z}
             geojson.write(f'{"," if drawn else ""}\n{{"type": "Feature", "tippecanoe": {json.dumps(tiles)}, '

@@ -106,14 +106,14 @@ def test_zoomed_pieces_blend_close_up_and_average_far_out(tmp_path):
         (wood, 8, box(7.554, 45.05, 7.556, 45.052)),     # its cell's middle: 77% of the way east
         (wood, 8, box(7.52, 45.05, 7.522, 45.052)),      # too low there
         (heath, 8, box(7.554, 45.06, 7.556, 45.062)),    # not the porcini's land
-        (wood, 6, box(7.51, 45.01, 7.52, 45.02)),        # its cell holds every place: 4 on average
-        (wood, 3, box(9.7, 45.0, 9.8, 45.1)),            # no place in its cell or around it
+        (wood, 6, box(7.51, 45.01, 7.52, 45.02)),        # its cell's middle, 7.525: the west counts more, 3.6
+        (wood, 3, box(9.7, 45.0, 9.8, 45.1)),            # no place near it
     ])
     out = io.StringIO()
     maplayer.write_zoomed_map(out, path, places, scores + 0.6, SPECIES, [{wood}, {heath}])
     features = json.loads(out.getvalue())["features"]
     assert [(f["tippecanoe"], f["properties"]["porcini_score"]) for f in features] == [
-        ({"minzoom": 8, "maxzoom": 8}, 6.8), ({"minzoom": 6, "maxzoom": 6}, 4.6)]
+        ({"minzoom": 8, "maxzoom": 8}, 6.8), ({"minzoom": 6, "maxzoom": 6}, 4.2)]
     # The spectacles draw on the small pieces only.
     assert maplayer.land_cover(path)["raster_val"].tolist() == [wood, wood, heath]
 
