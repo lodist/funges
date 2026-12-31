@@ -87,7 +87,10 @@
     "title": "Specie di quest'area",
     "getDirections": "Naviga",
     "location": "Località",
-    "dataNerd": "Vedi dati area"
+    "dataNerd": "Vedi dati area",
+    "view3d": "Guarda in 3D",
+    "leave3d": "Torna alla mappa piatta",
+    "flat": "2D"
   },
   "pickingRules": {
     "title": "Regole per la raccolta dei funghi",

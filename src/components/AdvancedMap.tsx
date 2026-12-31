@@ -31,6 +31,7 @@ import {
   packageSize,
   type OfflineContinent,
 } from '@/lib/offline-packages';
+import { useArea3D } from '@/hooks/use-area-3d';
 import { usePWA } from '@/hooks/use-pwa';
 import { FORECAST_DAYS, interpolateScores } from '@/lib/forecast';
 import { prefersReducedMotion } from '@/lib/motion';
@@ -143,6 +144,9 @@ const ARRIVE_REGION_ZOOM = 5.5;
 const ARRIVE_MIN_GAP = 2.5;
 const ARRIVE_DURATION_MS = 2200;
 const CAMERA_EASE_MS = 900;
+// Room around an area in the 3D view: under the species selector, beside the
+// tool rail, and above the dock on a phone.
+const AREA_3D_ROOM_PX = { top: 72, left: 40, right: 96, bottom: 40 };
 const ROUTE_PITCH = 45;
 const ROUTE_FIT_MS = 1000;
 const ROUTE_FIT_MAX_ZOOM = 13;
@@ -1645,6 +1649,28 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     });
   }, [mapLoaded, isOnline, cachedPackageList, hasOfflineBasemapAtCenter]);
 
+  const closeFeatureModal = () => {
+    setIsFeatureModalOpen(false);
+    setSelectedFeature(null);
+    setIsModalFromLocateMe(false);
+  };
+
+  const area3D = useArea3D(map, mapLoaded, {
+    geometry: selectedFeature?.geometry ?? null,
+    enabled: isOnline && !isBloom && !isHabitat && !activeRoute,
+    dark: darkLayersVisible,
+    padding: () => {
+      const box = mapContainer.current?.getBoundingClientRect();
+      const dock = bottomOverlayRef.current?.getBoundingClientRect();
+      const covered = box && dock ? box.bottom - dock.top : 0;
+      return {
+        ...AREA_3D_ROOM_PX,
+        // On a wide screen the dock stands in a corner, beside the area.
+        bottom: AREA_3D_ROOM_PX.bottom + (isMobile ? Math.max(0, covered) : 0),
+      };
+    },
+  });
+
   if (mapError) {
     return (
       <MapFallback error={mapError} onRetry={() => window.location.reload()} />
@@ -1789,6 +1815,19 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
           >
             <Info className='h-4 w-4' />
           </Button>
+
+          {area3D.is3D && (
+            <Button
+              variant='ghost'
+              size='icon'
+              className={cn(BAND_ACTIVE_CLASS, 'text-sm font-semibold')}
+              onClick={area3D.leave}
+              title={t('featureInfo.leave3d')}
+              aria-label={t('featureInfo.leave3d')}
+            >
+              {t('featureInfo.flat')}
+            </Button>
+          )}
         </div>
 
         {isMobile ? (
@@ -1905,11 +1944,15 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
       <FeatureInfoModal
         feature={selectedFeature}
         open={isFeatureModalOpen}
-        onClose={() => {
-          setIsFeatureModalOpen(false);
-          setSelectedFeature(null);
-          setIsModalFromLocateMe(false);
-        }}
+        onClose={closeFeatureModal}
+        onView3D={
+          area3D.canShow
+            ? () => {
+                area3D.show();
+                closeFeatureModal();
+              }
+            : undefined
+        }
         hideDirections={isModalFromLocateMe || !isOnline}
         dataNerdRegion={isOnline ? dataNerdRegion : null}
         bloomDay={isBloom ? unixDay(new Date()) + activeDay : undefined}

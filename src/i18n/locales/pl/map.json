@@ -89,7 +89,10 @@
     "title": "Gatunki na tym obszarze",
     "getDirections": "Nawiguj",
     "location": "Lokalizacja",
-    "dataNerd": "Zobacz dane obszaru"
+    "dataNerd": "Zobacz dane obszaru",
+    "view3d": "Zobacz w 3D",
+    "leave3d": "Wróć do płaskiej mapy",
+    "flat": "2D"
   },
   "pickingRules": {
     "title": "Zasady zbierania grzybów",

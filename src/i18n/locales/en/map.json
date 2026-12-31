@@ -87,7 +87,10 @@
     "title": "Species in this area",
     "getDirections": "Navigate",
     "location": "Location",
-    "dataNerd": "View Area Data"
+    "dataNerd": "View Area Data",
+    "view3d": "See it in 3D",
+    "leave3d": "Back to the flat map",
+    "flat": "2D"
   },
   "pickingRules": {
     "title": "Mushroom picking rules",
