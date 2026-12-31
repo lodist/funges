@@ -117,9 +117,9 @@ describe('the forecast at a spot', () => {
   });
 
   it('finds the tile of a place, and the place in it', () => {
-    expect(tilePosition(0, 0)).toEqual({ column: 32, row: 32, x: 0, y: 0 });
-    // Bellinzona: 6/33/22.
-    expect(tilePosition(46.19, 9.02)).toMatchObject({ column: 33, row: 22 });
+    expect(tilePosition(0, 0)).toEqual({ column: 128, row: 128, x: 0, y: 0 });
+    // Bellinzona: 8/134/90.
+    expect(tilePosition(46.19, 9.02)).toMatchObject({ column: 134, row: 90 });
   });
 
   it('measures the distance to a patch, 0 inside, holes left out', () => {

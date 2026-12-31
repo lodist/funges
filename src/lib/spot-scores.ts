@@ -24,10 +24,12 @@ export const FORECAST_TILES: Record<Region, string> = {
   anz: 'https://data.fung.es/ANZ/anz_forecast.pmtiles',
   ru: 'https://data.fung.es/RU/ru_forecast.pmtiles',
 };
-const ZOOM = 6;
-/** The map draws patches with gaps between them, and most real finds fall in a
- *  gap, so the nearest patch this close counts (funges-lab,
- *  qa/spots-nearest-area-2026-12-30). */
+/** The deepest tiles there are, as the map draws them close up; further out the
+ *  scores are averaged. */
+const ZOOM = 8;
+/** Nine in ten real finds lie in a patch (funges-lab,
+ *  qa/forecast-shapes-2026-12-31); for the others, and where the scores are too
+ *  low to draw one, the nearest patch this close counts. */
 export const NEAREST_KM = 5;
 const EARTH_KM = 40_075;
 
