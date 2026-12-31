@@ -208,7 +208,7 @@ describe('bluebell and superbloom', () => {
     expect(op).toBe('case');
     expect(dry).toEqual(['<', ['get', 'level'], 0.5]);
     expect(sand).toBe(SUPERBLOOM.levels?.noneColor);
-    expect(bloomFillOpacity(SUPERBLOOM, 'usw')).toEqual([
+    expect(bloomFillOpacity(SUPERBLOOM)).toEqual([
       'interpolate',
       ['linear'],
       ['get', 'level'],
@@ -228,19 +228,18 @@ describe('bluebell and superbloom', () => {
 
 describe('bloomFillOpacity', () => {
   it("is the forecast's where a spectacle shares its land, less where it runs out", () => {
-    const [, , , , far] = bloomFillOpacity(FOLIAGE, 'se') as unknown[];
+    const [, , , , far] = bloomFillOpacity(FOLIAGE) as unknown[];
     expect(far).toEqual(['*', 0.8, ['coalesce', ['get', 'strength'], 1]]);
   });
 
-  it('is full on a ground of its own, and where the land is still fragments', () => {
+  it('is full on a ground of its own', () => {
     const style = JSON.parse(
       readFileSync('public/funges_style.json', 'utf8')
     ) as { layers: { id: string; paint: Record<string, unknown> }[] };
     const full = style.layers.find(layer => layer.id === 'mushroom_ne')!.paint[
       'fill-opacity'
     ];
-    expect(bloomFillOpacity(BLUEBELL, 'ne')).toEqual(full);
-    expect(bloomFillOpacity(FOLIAGE, 'usw')).toEqual(full);
+    expect(bloomFillOpacity(BLUEBELL)).toEqual(full);
   });
 });
 
