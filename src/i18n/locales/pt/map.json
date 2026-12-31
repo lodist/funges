@@ -87,7 +87,10 @@
     "title": "Espécies desta área",
     "getDirections": "Navegar",
     "location": "Localização",
-    "dataNerd": "Ver dados da área"
+    "dataNerd": "Ver dados da área",
+    "view3d": "Ver em 3D",
+    "leave3d": "Voltar ao mapa plano",
+    "flat": "2D"
   },
   "pickingRules": {
     "title": "Regras da apanha de cogumelos",

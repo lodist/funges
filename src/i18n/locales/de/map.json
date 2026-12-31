@@ -87,7 +87,10 @@
     "title": "Arten in diesem Gebiet",
     "getDirections": "Navigieren",
     "location": "Standort",
-    "dataNerd": "Gebietsdaten anzeigen"
+    "dataNerd": "Gebietsdaten anzeigen",
+    "view3d": "In 3D ansehen",
+    "leave3d": "Zurück zur flachen Karte",
+    "flat": "2D"
   },
   "pickingRules": {
     "title": "Regeln fürs Pilzesammeln",

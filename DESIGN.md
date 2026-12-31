@@ -893,6 +893,14 @@ Every pick with a lethal or toxic look-alike names it in the Identify page's per
 
 The meter and the compact look-alike tag are `SpeciesSignals` (Storybook: Molecules/Species signals), so a score and a warning look the same on all three pages.
 
+### An area in 3D (scoped extension)
+
+`src/hooks/use-area-3d.ts` tilts the map onto one forecast area, with the land at its real height. The button sits in the area's panel, only where the heights are known and the land rises at least 300 m; on a plain it would be a tilted map and nothing more. The panel closes, and "2D" joins the tool rail as the way back.
+
+- **The heights are true.** No exaggeration: a hill that looks steep is steep.
+- **The relief's shadows lie over the forecast's colours** here, and under them on the flat map: the shape of the mountain is what the view is for.
+- **One area, one colour.** The score is the area's; nothing in the view may suggest that one side of the hill is better.
+
 ### My spots (scoped extension)
 
 `src/pages/SpotsPage.tsx` opens on the visitor's own land: the dark basemap in the brand's greens (`GREENS` in `src/components/SpotsMap.tsx`), where the water is the band itself, so the land rises out of the words beside it. Each spot stands on it as its photo in a 44px ring; spots closer than 34px share one place and a count. The panel stays low (256px beside the words, a 128px map below them on a phone), so the first cards show without scrolling. The map takes no gestures, so a thumb scrolls past it: a press leads to the spot's card, or opens up a shared place. With no spots, or no map on the device, the season's photograph stands there.

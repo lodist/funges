@@ -87,7 +87,10 @@
     "title": "Espèces de cette zone",
     "getDirections": "Naviguer",
     "location": "Emplacement",
-    "dataNerd": "Voir les données de la zone"
+    "dataNerd": "Voir les données de la zone",
+    "view3d": "Voir en 3D",
+    "leave3d": "Revenir à la carte à plat",
+    "flat": "2D"
   },
   "pickingRules": {
     "title": "Règles de cueillette des champignons",
