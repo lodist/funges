@@ -32,8 +32,8 @@ from pyproj import Transformer
 from scipy.spatial import Delaunay, cKDTree
 
 import r2
-from maplayer_forecast import (CLOSE, INTERP_THRESHOLD, REACH, cell_middles, cell_size, interp_props, last_day,
-                               score_around, score_between, score_pieces)
+from maplayer_forecast import (CLOSE, INTERP_THRESHOLD, REACH, ZOOMED_TILES, cell_middles, cell_size, interp_props,
+                               last_day, score_around, score_between, score_pieces, tile_zooms)
 from species_registry import get_land_cover_mapping
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -146,10 +146,9 @@ def has_zooms(path):
     return "zoom" in pyogrio.read_info(path)["fields"]
 
 
-def zoomed_pieces(path, where=None):
-    """The pieces of a land file with a `zoom` column, BATCH rows at a time: (land cover, zoom, outlines)."""
-    with pyogrio.open_arrow(path, columns=["raster_val", "zoom"], batch_size=BATCH, use_pyarrow=True,
-                            where=where) as (meta, batches):
+def zoomed_pieces(path, batch=BATCH):
+    """The pieces of a land file with a `zoom` column, `batch` rows at a time: (land cover, zoom, outlines)."""
+    with pyogrio.open_arrow(path, columns=["raster_val", "zoom"], batch_size=batch, use_pyarrow=True) as (meta, batches):
         for batch in batches:
             wkb = batch.column(meta["geometry_name"] or "wkb_geometry").to_numpy(zero_copy_only=False)
             yield (batch.column("raster_val").to_numpy(zero_copy_only=False),
@@ -159,10 +158,6 @@ def zoomed_pieces(path, where=None):
 def land_pieces(path):
     """The land pieces, BATCH rows at a time: (their land cover, their outlines). The file lists an outline once for
     every land cover it touches; the piece takes the first."""
-    if has_zooms(path):
-        for cover, _, outlines in zoomed_pieces(path, f"zoom = {FINE}"):
-            yield cover, outlines
-        return
     seen = set()
     with pyogrio.open_arrow(path, columns=["raster_val"], batch_size=BATCH, use_pyarrow=True) as (meta, batches):
         for batch in batches:
@@ -244,24 +239,30 @@ def write_zoomed_map(geojson, path, places, scores, species, habitats):
         shapes = shapely.to_geojson(shapely.transform(outlines[high], lambda xy: xy.round(5)))      # to the metre
         for i, shape in zip(high, shapes):
             props = interp_props(dict(zip(species, today[i].tolist())), dict(zip(species, last[i].tolist())), FAINT)
-            z = int(zoom[i])
-            tiles = {"minzoom": 0 if z == 3 else z, "maxzoom": z}
-            geojson.write(f'{"," if drawn else ""}\n{{"type": "Feature", "tippecanoe": {json.dumps(tiles)}, '
+            geojson.write(f'{"," if drawn else ""}\n{{"type": "Feature", "tippecanoe": {json.dumps(tile_zooms(zoom[i]))}, '
                           f'"properties": {json.dumps(props)}, "geometry": {shape}}}')
             drawn += 1
     geojson.write("\n]}")
     print(f"{drawn:,} of {pieces:,} land pieces on the map (today == forecast)")
 
 
+class ZoomedLand:
+    """The pieces of a land file with a `zoom` column for the spectacles, a GeoDataFrame at a time, each time anew."""
+
+    def __init__(self, path):
+        self.path = path
+
+    def __iter__(self):
+        for cover, zoom, outlines in zoomed_pieces(self.path, batch=25 * BATCH):
+            yield gpd.GeoDataFrame({"raster_val": cover, "zoom": zoom}, geometry=outlines, crs="EPSG:4326")
+
+
 def land_cover(path):
     """Every land piece with its land cover, for the spectacles drawn on the land (fall foliage colours the woods,
     wattle blooms in the bush). Loaded only when one is in season."""
-    local, downloaded = local_copy(path, ".gpkg")
-    try:
-        cover, outlines = map(np.concatenate, zip(*land_pieces(local)))
-    finally:
-        if downloaded:
-            os.unlink(local)
+    if has_zooms(path):
+        return ZoomedLand(path)
+    cover, outlines = map(np.concatenate, zip(*land_pieces(path)))
     return gpd.GeoDataFrame({"raster_val": cover}, geometry=outlines, crs="EPSG:4326")
 
 
@@ -275,9 +276,7 @@ def tile(geojson, mbtiles, layer, zoomed=False):
     subprocess.run([
         exe,
         "-o", str(mbtiles),
-        # The outlines are smoothed already, neighbours together: thinned one by one, gaps show between them.
-        # A few tiles pass the usual 500 kB; leaving pieces out of them would show as holes.
-        *(["-z8", "-d12", "-D10", "--no-line-simplification", "--maximum-tile-bytes=1000000"] if zoomed else
+        *(ZOOMED_TILES if zoomed else
           # -d9: ~1.2km coord grid at z6, ~half the vertices of -d10 again; drops the smallest slivers
           ["-z6", "-d9", "--simplification=4"]),
         "--force",
@@ -323,33 +322,33 @@ def build_map(code):
     del df
     print(f"Scores loaded: {len(places):,} places, {len(species)} species")
 
-    with tempfile.TemporaryDirectory() as folder:
-        geojson, mbtiles, pmtiles = (Path(folder) / f"{name}.{kind}" for kind in ("geojson", "mbtiles", "pmtiles"))
-        local, downloaded = local_copy(pieces, ".gpkg")
-        try:
+    local, downloaded = local_copy(pieces, ".gpkg")
+    try:
+        with tempfile.TemporaryDirectory() as folder:
+            geojson, mbtiles, pmtiles = (Path(folder) / f"{name}.{kind}" for kind in ("geojson", "mbtiles", "pmtiles"))
             zoomed, habitats = has_zooms(local), [set(v) for v in species.values()]
             with open(geojson, "w", encoding="utf-8") as f:
                 if zoomed:
                     write_zoomed_map(f, local, places, scores, list(species), habitats)
                 else:
                     write_map(f, local, places, scores, list(species), habitats, region.proj)
-        finally:
-            if downloaded:
-                os.unlink(local)
-        # Today's scores and the slider's last day are one tileset: the app draws day 0 from it too.
-        tile(geojson, mbtiles, name, zoomed)
-        if mbtiles.exists():
-            upload(mbtiles, f"{region.folder}/{name}.mbtiles")
-            if to_pmtiles(mbtiles, pmtiles):
-                upload(pmtiles, f"{region.folder}/{name}.pmtiles")
+            # Today's scores and the slider's last day are one tileset: the app draws day 0 from it too.
+            tile(geojson, mbtiles, name, zoomed)
+            if mbtiles.exists():
+                upload(mbtiles, f"{region.folder}/{name}.mbtiles")
+                if to_pmtiles(mbtiles, pmtiles):
+                    upload(pmtiles, f"{region.folder}/{name}.pmtiles")
 
-    # Cherry blossom, wattle, ...: their own tilesets, each only in its season; see bloom.py. The forecast is up by
-    # now, so a failure here is printed and the run carries on.
-    if region.spectacles:
-        try:
-            from bloom import build_spectacles
-            build_spectacles(master, code.lower(), region.folder, to_pmtiles, upload, land=lambda: land_cover(pieces))
-        except Exception:
-            import traceback
-            traceback.print_exc()
+        # Cherry blossom, wattle, ...: their own tilesets, each only in its season; see bloom.py. The forecast is up by
+        # now, so a failure here is printed and the run carries on.
+        if region.spectacles:
+            try:
+                from bloom import build_spectacles
+                build_spectacles(master, code.lower(), region.folder, to_pmtiles, upload, land=lambda: land_cover(local))
+            except Exception:
+                import traceback
+                traceback.print_exc()
+    finally:
+        if downloaded:
+            os.unlink(local)
     print(f"Script ended at {datetime.now()}")

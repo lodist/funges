@@ -135,7 +135,7 @@ def peak_index(tmean, start, base, forcing, below=0.0, days=0):
 
 
 def build_wattle(master_path, region_code, r2_prefix, to_pmtiles, upload,
-                 *, land=None, build_mbtiles=bloom._tippecanoe_mesh, today=None, normals=None):
+                 *, land=None, build_mbtiles=None, today=None, normals=None):
     """Build and upload `<region>_wattle.pmtiles` (Australia/New Zealand) or
     `<region>_mimosa.pmtiles` (the north) on the wattles' bush and woods in `land` (the
     MapLayer script's land-cover pieces, `raster_val` and geometry), each piece carrying the
@@ -166,19 +166,21 @@ def build_wattle(master_path, region_code, r2_prefix, to_pmtiles, upload,
     del normal
     peak = (first - bloom.EPOCH).days + peak_index(tmean, **MODEL[macro])
     drawn = np.isfinite(peak) & grows
-    pieces = land.loc[land["raster_val"].isin(LAND[macro]), ["geometry"]]
-    middle = pieces.geometry.representative_point()
-    pieces = pieces[in_mask(middle.y.to_numpy(), middle.x.to_numpy(), macro)].copy()
-    # Simplified multi-part pieces often cross themselves; buffer(0) mends them, as fall foliage's.
-    # Some of Australia/New Zealand's are invalid before that (a hole outside its shell, where
-    # buffer(0) raises), so they are made valid first.
-    pieces["geometry"] = pieces.geometry.simplify(SIMPLIFY, preserve_topology=True).make_valid().buffer(0)
-    pieces = pieces[~pieces.is_empty]
-    features = []
-    if drawn.any() and len(pieces):
-        features = bloom._sample(cy[drawn], cx[drawn], {"peak": peak[drawn]}, pieces, {"peak": bloom.PEAK_STEP},
-                                 empty=(cy[~drawn], cx[~drawn]))
-    print(f"{tiles.capitalize()} {region_code}: {int(drawn.sum())} of {len(peak)} cells drawn, "
-          f"{len(features)} of {len(pieces)} pieces of bush and woods drawn")
+    share = drawn.astype(float)
+    if bloom.is_zoomed(land):  # their edge fades out along the mask's too: how much of each cell lies in it
+        quarter = bloom.CELL / 4
+        share *= np.mean([in_mask(cy * bloom.CELL + dy, cx * bloom.CELL + dx, macro)
+                          for dy in (-quarter, quarter) for dx in (-quarter, quarter)], axis=0)
+    sample = bloom.sampler(land, cy, cx, {"peak": peak}, share, {"peak": bloom.PEAK_STEP})
+
+    def flowering(part):
+        pieces = part.loc[part["raster_val"].isin(LAND[macro])].drop(columns="raster_val")
+        if "zoom" not in pieces:
+            middle = pieces.geometry.representative_point()
+            pieces = pieces[in_mask(middle.y.to_numpy(), middle.x.to_numpy(), macro)]
+        return sample(bloom.smoothed(pieces, SIMPLIFY))
+
+    features = map(flowering, bloom.parts(land)) if share.any() else []
     return {"cells": len(peak), "drawn": int(drawn.sum()),
-            "pieces": bloom.publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload, build_mbtiles)}
+            "pieces": bloom.publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload,
+                                     build_mbtiles or bloom.mesh_tiler(land))}

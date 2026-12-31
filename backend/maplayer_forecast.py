@@ -44,6 +44,17 @@ def interp_props(today_scores, d6_scores, threshold: float = INTERP_THRESHOLD) -
     return props
 
 
+# tippecanoe for the pieces of a land file with zooms, with tile_zooms on each. The outlines are smoothed already,
+# neighbours together: thinned one by one, gaps show between them. A few tiles pass the usual 500 kB; leaving pieces out
+# of them would show as holes.
+ZOOMED_TILES = ("-z8", "-d12", "-D10", "--no-line-simplification", "--maximum-tile-bytes=1000000")
+
+
+def tile_zooms(zoom):
+    """The zooms tippecanoe draws a piece at: its own, and the coarsest pieces at every zoom further out."""
+    return {"minzoom": 0 if zoom == 3 else int(zoom), "maxzoom": int(zoom)}
+
+
 def _combine_topk(values: np.ndarray, weights: np.ndarray) -> float:
     """One piece's score from the places near it: the median of the nearest 30% where at least 20 have a score,
     otherwise their mean, weighted by nearness."""

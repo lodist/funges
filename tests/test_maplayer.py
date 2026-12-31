@@ -114,8 +114,11 @@ def test_zoomed_pieces_blend_close_up_and_average_far_out(tmp_path):
     features = json.loads(out.getvalue())["features"]
     assert [(f["tippecanoe"], f["properties"]["porcini_score"]) for f in features] == [
         ({"minzoom": 8, "maxzoom": 8}, 6.8), ({"minzoom": 6, "maxzoom": 6}, 4.2)]
-    # The spectacles draw on the small pieces only.
-    assert maplayer.land_cover(path)["raster_val"].tolist() == [wood, wood, heath]
+    # The spectacles read the same pieces, as often as there are spectacles.
+    land = maplayer.land_cover(path)
+    for _ in range(2):
+        [part] = land
+        assert part["zoom"].tolist() == [8, 8, 8, 6, 3] and part["raster_val"].tolist()[2:4] == [heath, wood]
 
 
 def test_a_place_without_a_score_leaves_it_to_its_neighbours():

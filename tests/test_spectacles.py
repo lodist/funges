@@ -6,7 +6,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pytest
-from shapely.geometry import Point, box
+from shapely.geometry import Point, box, shape
 
 import bloom
 import bluebell
@@ -303,6 +303,24 @@ def test_sample_colours_each_piece_by_the_forecast_at_its_middle():
                                         box(20.0, 60.0, 20.1, 60.1)], crs="EPSG:4326")
     out = bloom._sample(np.array([500, 500]), np.array([80, 81]), {"peak": np.array([100.0, 110.0])}, pieces)
     assert list(out.peak) == [100, 110]  # each cell's own value; the piece far from any cell is dropped
+
+
+def test_on_woods_with_zooms_foliage_keeps_the_outlines_and_fades_towards_a_cell_left_out(tmp_path):
+    # Three cells peak on 30 October, but in a normal year the third, far lower, only after 30 November.
+    today = date(2026, 12, 24)
+    _master(tmp_path / "m.parquet", date(2026, 7, 1), today + timedelta(days=6),
+            {(50.0, 8.0): 13.0, (50.0, 8.1): 13.0, (50.0, 8.2): 13.0}, elevation={(50.0, 8.2): -1000.0})
+    wood = lambda lon: box(lon - 0.002, 50.009, lon + 0.002, 50.011)
+    parts = [gpd.GeoDataFrame({"raster_val": [311] * len(at), "zoom": zoom}, geometry=[wood(x) for x in at],
+                              crs="EPSG:4326") for at, zoom in (((8.01, 8.135), (8, 8)), ((8.21, 8.03), (8, 3)))]
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = foliage.build_foliage(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, land=parts,
+                                build_mbtiles=build_mbtiles, today=today, normals=_normals(13.0))
+    whole, edge, far = layers[0][0]["features"]     # the wood at 8.21 is not drawn
+    assert out["pieces"] == 3 and shape(whole["geometry"]) == wood(8.01)
+    assert whole["properties"] == {"peak": (date(2026, 10, 30) - bloom.EPOCH).days}
+    assert edge["properties"]["strength"] == 0.6 and edge["geometry"]["coordinates"][0][0][0] > 8.1
+    assert [f["tippecanoe"] for f in (whole, far)] == [{"minzoom": 8, "maxzoom": 8}, {"minzoom": 0, "maxzoom": 3}]
 
 
 def test_build_foliage_colours_the_woods_only(tmp_path):

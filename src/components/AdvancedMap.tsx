@@ -88,7 +88,6 @@ import {
   hasHabitatMap,
 } from '@/lib/habitat';
 import { habitatProtocol } from '@/lib/habitat-tiles';
-import { DEFAULT_MAP_SPECIES } from '@/data/species';
 import RouteToDishPanel, {
   type RouteSummary,
 } from '@/components/RouteToDishPanel';
@@ -1361,9 +1360,6 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
           typeof layer.source === 'string' &&
           layer.source.startsWith('overlay')
       )?.id;
-    const species = layers.find(
-      layer => layer.id === `${DEFAULT_MAP_SPECIES}_ne` && layer.type === 'fill'
-    ) as maplibregl.FillLayerSpecification | undefined;
     for (const region of spectacle.regions) {
       // Only where it is in season: south of the equator its months differ.
       if (!bloomInSeason(new Date(), spectacle, region)) continue;
@@ -1383,10 +1379,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
             layout: { visibility: 'none' },
             paint: {
               'fill-color': bloomFillColor(unixDay(new Date()), spectacle),
-              'fill-opacity': bloomFillOpacity(
-                spectacle,
-                species?.paint?.['fill-opacity'] ?? 0.85
-              ),
+              'fill-opacity': bloomFillOpacity(spectacle, region),
               // Off at every zoom: the cells share their edges, and an
               // antialiased edge draws them as a faint grid.
               'fill-antialias': false,

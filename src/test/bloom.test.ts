@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   BLOOM_CODE,
@@ -207,7 +208,7 @@ describe('bluebell and superbloom', () => {
     expect(op).toBe('case');
     expect(dry).toEqual(['<', ['get', 'level'], 0.5]);
     expect(sand).toBe(SUPERBLOOM.levels?.noneColor);
-    expect(bloomFillOpacity(SUPERBLOOM, 0.85)).toEqual([
+    expect(bloomFillOpacity(SUPERBLOOM, 'usw')).toEqual([
       'interpolate',
       ['linear'],
       ['get', 'level'],
@@ -220,9 +221,26 @@ describe('bluebell and superbloom', () => {
       3,
       0.9,
     ]);
-    // Without levels, the species layers' opacity and the plain ramp.
-    expect(bloomFillOpacity(BLUEBELL, 0.85)).toBe(0.85);
+    // Without levels the plain ramp.
     expect((bloomFillColor(100, BLUEBELL) as unknown[])[0]).toBe('interpolate');
+  });
+});
+
+describe('bloomFillOpacity', () => {
+  it("is the forecast's where a spectacle shares its land, less where it runs out", () => {
+    const [, , , , far] = bloomFillOpacity(FOLIAGE, 'se') as unknown[];
+    expect(far).toEqual(['*', 0.8, ['coalesce', ['get', 'strength'], 1]]);
+  });
+
+  it('is full on a ground of its own, and where the land is still fragments', () => {
+    const style = JSON.parse(
+      readFileSync('public/funges_style.json', 'utf8')
+    ) as { layers: { id: string; paint: Record<string, unknown> }[] };
+    const full = style.layers.find(layer => layer.id === 'mushroom_ne')!.paint[
+      'fill-opacity'
+    ];
+    expect(bloomFillOpacity(BLUEBELL, 'ne')).toEqual(full);
+    expect(bloomFillOpacity(FOLIAGE, 'usw')).toEqual(full);
   });
 });
 
