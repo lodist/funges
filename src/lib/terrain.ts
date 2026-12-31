@@ -30,3 +30,7 @@ export const hasTerrain = ([lng, lat]: [number, number], zoom: number) =>
   lat >= TERRAIN_AREA[1] &&
   lng <= TERRAIN_AREA[2] &&
   lat <= TERRAIN_AREA[3];
+
+/** Zoomed out past where 3D is on offer, it ends. The margin is for the land
+ *  itself: raised at just that zoom, it moves the camera by a hair. */
+export const isTooFarFor3D = (zoom: number) => zoom < MIN_ZOOM - 0.1;
