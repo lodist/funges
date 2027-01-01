@@ -475,7 +475,6 @@
       "perennial_all": "Todo o ano, todos os anos",
       "spring_flowers_at": "Floresce a partir de {{month}}, na primavera após plantar"
     },
-    "source": "Dados de cultivo: RHS, UC ANR e guias de semeadura das empresas de sementes.",
     "year": "O ano dele em {{place}}",
     "viewOnMap": "Ver no mapa",
     "viewOnCalendar": "Ver no calendário"
@@ -544,8 +543,7 @@
           "name": "Cabeças sem dentes",
           "fix": "Sai uma cabeça redonda sem dentes, normalmente porque o inverno não foi frio que chegue. Essa cabeça come-se na mesma. Para a próxima, plante no outono."
         }
-      ],
-      "source": "Cuidados do alho: RHS. Quantos plantar: extensão da Kansas State. pH: University of Minnesota."
+      ]
     },
     "broad_beans": {
       "about": "As favas são as primeiras vagens do ano, gordas e com grãos grandes e tenros lá dentro. Semeie-as no outono ou do fim do inverno até à primavera. As variedades altas precisam de uma estaca em cada canto da linha, com um cordel à volta. Quando aparecerem as primeiras vagens, corte as pontas das plantas para afastar o pulgão-negro.",
@@ -566,8 +564,7 @@
           "name": "Ratos",
           "fix": "As sementes semeadas ao ar livre no outono e no inverno desaparecem, porque os ratos as desenterram e comem. Em vez disso, semeie em vasos num sítio abrigado e depois passe as plantas para a terra."
         }
-      ],
-      "source": "Cuidados das favas: RHS. pH: extensão da Oregon State University e da University of Connecticut."
+      ]
     },
     "lettuce": {
       "about": "Na alface de folha solta, vai apanhando umas folhas de cada vez durante semanas. As alfaces de repolho cortam-se inteiras quando o coração está firme. A alface cresce depressa com tempo fresco, mas espiga com o calor. Por isso semeie uma linha curta a cada duas ou três semanas, em vez de tudo de uma vez.",
@@ -588,8 +585,7 @@
           "name": "Míldio",
           "fix": "Com tempo fresco e húmido, aparecem manchas amarelas e angulosas por cima das folhas, com uma penugem branca por baixo. Deixe espaço entre as plantas para o ar circular e regue a terra, não as folhas. Tire as folhas atacadas."
         }
-      ],
-      "source": "Cuidados da alface: RHS. Quantas plantar: extensão da University of Missouri e da Kansas State. pH: Washington State University."
+      ]
     },
     "lambs_lettuce": {
       "about": "A alface-de-cordeiro é pequena e aguenta bem o frio. Dá folhas suaves no outono, no inverno e no início da primavera, quando há pouca coisa fresca na horta. Cresce devagar e fica rente ao chão, por isso mantenha o canteiro limpo de ervas. Com a terra quente, a semente não nasce. É por isso que se semeia sobretudo no fim do verão e no início do outono.",
@@ -610,8 +606,7 @@
           "name": "A semente não nasce",
           "fix": "Não nasce nada, porque acima de uns 21 °C a semente fica parada à espera. Volte a semear quando o tempo refrescar. Mantenha a terra húmida até aparecerem as plantinhas."
         }
-      ],
-      "source": "Cuidados da alface-de-cordeiro: RHS e Utah State University. pH e conservação: Utah State University."
+      ]
     },
     "rocket": {
       "about": "As folhas picantes da rúcula ficam prontas quatro a seis semanas depois de semear. A rúcula comum vive só uma época e floresce depressa, por isso semeie um pouco de poucas em poucas semanas. A rúcula selvagem volta todos os anos e vai dando folhas durante o verão e o outono.",
@@ -632,8 +627,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Comem as plantinhas e as plantas novas. Apanhe-os ao anoitecer e proteja as plantinhas com tempo húmido."
         }
-      ],
-      "source": "Cuidados da rúcula: RHS. pH: extensão da University of Delaware e da Oregon State University."
+      ]
     },
     "spinach": {
       "about": "O espinafre pode apanhar-se em folha baby cerca de um mês depois de semear ou já grande ao fim de uns dois meses. Gosta de tempo fresco e espiga com o calor e com os dias compridos do verão. Por isso semeie-o na primavera e no fim do verão. Para o verão, escolha uma variedade resistente ao espigamento, que demora a espigar.",
@@ -654,8 +648,7 @@
           "name": "Lesmas e caracóis",
           "fix": "As lesmas e os caracóis comem as folhas novas e tenras. Apanhe-os ao anoitecer e regue de manhã. Mantenha também as ervas daninhas controladas."
         }
-      ],
-      "source": "Cuidados do espinafre: RHS. Quantas plantar: extensão da University of Missouri e da Kansas State. pH: Washington State University. Congelação: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "peas": {
       "about": "Há ervilhas para descascar. Outras, como a ervilha-torta, comem-se com vagem e tudo. Semeie a partir do início da primavera. Tirando as variedades mais baixinhas, todas trepam com pequenas gavinhas enroladas, por isso ponha-lhes rede ou ramos desde o início.",
@@ -676,8 +669,7 @@
           "name": "Ratos e pássaros",
           "fix": "Os ratos desenterram as sementes e os pombos comem as plantas novas. Semeie em vasos num sítio abrigado e proteja as linhas com rede."
         }
-      ],
-      "source": "Cuidados da ervilha: RHS. Quantas plantar: extensão da Kansas State. pH: University of Minnesota."
+      ]
     },
     "radish": {
       "about": "Na horta, não há raiz mais rápida. O rabanete é estaladiço, picante e fica pronto quatro a seis semanas depois de semear. Para ter sempre, semeie uma linha curta de duas em duas semanas. As sementeiras da primavera e do fim do verão correm melhor, porque o calor do verão faz a planta florir e a raiz ficar muito picante. Cabe bem nos espaços entre legumes mais lentos.",
@@ -698,8 +690,7 @@
           "name": "Raízes rachadas ou lenhosas",
           "fix": "As raízes racham quando a rega é irregular e ficam lenhosas quando ficam velhas. Regue com regularidade e apanhe-as com uns 2,5 cm de largura. Os rabanetes rachados comem-se na mesma."
         }
-      ],
-      "source": "Cuidados do rabanete: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: University of Connecticut e University of Maryland. Conservação: University of Missouri."
+      ]
     },
     "carrot": {
       "about": "A cenoura precisa de terra solta e sem pedras. Pedras, torrões e estrume fresco fazem a raiz dividir-se em várias pernas. Semeie rala, diretamente no sítio onde as cenouras vão ficar. As plantinhas são pequenas e lentas ao início, por isso mantenha a linha limpa de ervas.",
@@ -720,8 +711,7 @@
           "name": "Raízes rachadas",
           "fix": "As raízes racham ao comprido quando chove muito ou se rega muito depois de um período seco. Nas secas longas, regue a fundo e com regularidade."
         }
-      ],
-      "source": "Cuidados da cenoura: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: University of Connecticut e University of Maryland. Tamanho do vaso: University of Illinois. Conservação: University of Missouri."
+      ]
     },
     "parsnip": {
       "about": "A pastinaga fica na terra da primavera até ao inverno. Depois da geada fica mais doce. Compre semente nova todos os anos, porque a semente velha nasce mal. Mesmo a nova leva duas a quatro semanas a aparecer. Ao sol, as folhas podem fazer bolhas na pele, por isso use luvas e mangas compridas quando mondar.",
@@ -742,8 +732,7 @@
           "name": "Falhas na fila",
           "fix": "As falhas na fila vêm de semente velha ou de terra fria e encharcada. Use semente nova e espere que a terra aqueça. Ponha algumas sementes em cada sítio e deixe ficar a mais forte."
         }
-      ],
-      "source": "Cuidados da pastinaga: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: University of Connecticut e University of Maryland. Conservação: University of Missouri."
+      ]
     },
     "beetroot": {
       "about": "A beterraba dá raízes doces e folhas novas para saladas. Cada semente é na verdade um pequeno cacho que dá várias plantinhas. Arranque cedo as que estão a mais ou deixe-as crescer juntas em pequenos grupos, para ter beterrabas mini. Semeie um pouco a cada poucas semanas, da primavera até meio do verão. As raízes das sementeiras de verão são as que se guardam.",
@@ -764,8 +753,7 @@
           "name": "Míldio",
           "fix": "Com tempo húmido, aparecem manchas amarelo-claras nas folhas, com bolor cinzento-arroxeado por baixo. Tire as folhas afetadas e deixe espaço entre as plantas para o ar circular. Regue a terra e não as folhas."
         }
-      ],
-      "source": "Cuidados da beterraba: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: University of Connecticut e University of Maryland. Conservação: University of Missouri."
+      ]
     },
     "turnip": {
       "about": "O nabo dá raízes redondas e folhas novas e tenras, as nabiças. Os nabos temporãos ficam prontos em cerca de seis semanas. Na primavera, semeie pouco de cada vez e muitas vezes. Volte a semear no fim do verão para ter nabos no outono e no inverno. Precisam de humidade constante. Em terra seca, as raízes ficam pequenas e lenhosas e as plantas florescem cedo.",
@@ -786,8 +774,7 @@
           "name": "Lesmas",
           "fix": "As plantinhas são comidas durante a noite e veem-se rastos de baba. Proteja as plantas novas, sobretudo com tempo húmido."
         }
-      ],
-      "source": "Cuidados do nabo: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: University of Connecticut e University of Maryland."
+      ]
     },
     "chard": {
       "about": "A acelga tem folhas grandes em talos grossos brancos, vermelhos ou amarelos. Apanha-se do verão até chegarem os frios e outra vez na primavera. Uma só sementeira dá durante meses. Também espiga mais tarde do que o espinafre. Por isso é das hortaliças de folha mais fáceis.",
@@ -808,8 +795,7 @@
           "name": "Míldio",
           "fix": "Com tempo húmido e plantas muito juntas, aparecem manchas claras com uma penugem cinzenta por baixo. Deixe bom espaço entre as plantas e tire as folhas afetadas."
         }
-      ],
-      "source": "Cuidados da acelga: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: Washington State University. Congelação: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "chicory": {
       "about": "Estas saladas de folha amarga são todas da mesma família. O radicchio forma uma cabeça vermelha e apertada. A chicória pão-de-açúcar faz um coração verde e alto. A escarola e a endívia frisada fazem um tufo solto de folhas. Tape-as da luz e ficam mais suaves. Semeadas no início do verão, dão folhas do fim do verão até ao outono. Se as semear ao ar livre cedo demais na primavera, tendem a espigar e florir.",
@@ -830,8 +816,7 @@
           "name": "Coração podre",
           "fix": "As folhas de dentro apodrecem quando o coração fica molhado debaixo da cobertura. Tape só plantas secas e poucas de cada vez. Vá vê-las muitas vezes."
         }
-      ],
-      "source": "Cuidados do radicchio e da escarola: RHS. Quantas plantar: extensão da University of Missouri. pH: University of Arkansas."
+      ]
     },
     "kale": {
       "about": "A couve-frisada vai dando folhas do outono até ao fim do inverno. Com a geada, as folhas ficam mais doces. É a mais rústica e a menos esquisita de todas as couves. Se a proteger das lagartas e dos pombos, cada planta dá muitas colheitas.",
@@ -852,8 +837,7 @@
           "name": "Pombos",
           "fix": "No inverno, os pombos rasgam as folhas até ficarem só os talos e as nervuras. Cubra as plantas com uma rede assente em arcos ou canas, sem tocar nas folhas."
         }
-      ],
-      "source": "Cuidados da couve-frisada: RHS. Quantas plantar: extensão da University of Missouri e da Kansas State. pH: Washington State University. Congelação: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "cabbage": {
       "about": "Há variedades de primavera, de verão, de outono e de inverno, por isso pode cortar repolho quase todo o ano. Gosta de terra firme e rica. Proteja-o das lagartas, dos pombos e da mosca-da-couve. Não o plante onde houve couves de qualquer tipo nos últimos dois anos.",
@@ -874,8 +858,7 @@
           "name": "Hérnia-da-couve",
           "fix": "As plantas ficam pequenas e murcham nos dias quentes, com as raízes inchadas e cheias de nós. Não tem cura e fica anos na terra, por isso corrija a terra ácida com cal e mude a cultura de sítio todos os anos. Crie as plantas em vasos para irem para a terra com raízes fortes ou escolha variedades resistentes."
         }
-      ],
-      "source": "Cuidados e conservação do repolho: RHS. Quantas plantar: extensão da University of Missouri e da Kansas State. pH: Washington State University."
+      ]
     },
     "cauliflower": {
       "about": "Cada planta faz uma só cabeça branca, no meio. A couve-flor é a mais esquisita da família das couves. Qualquer coisa que a atrase, como a terra seca, o chão solto ou uma plantação tardia, dá cabeças pequenas que se formam cedo demais. Por isso mantenha-a sempre a crescer, sem paragens. Em vaso, cultive uma variedade mini.",
@@ -896,8 +879,7 @@
           "name": "Lagarta-da-couve",
           "fix": "Do início do verão ao outono, aparecem buracos nas folhas e lagartas verdes. Cubra as plantas com rede anti-insetos fina desde o dia em que as planta. Tire os grupinhos de ovos amarelos que encontrar debaixo das folhas."
         }
-      ],
-      "source": "Cuidados e conservação da couve-flor: RHS. Quantas plantar: extensão da University of Missouri e da Kansas State. pH: University of Minnesota."
+      ]
     },
     "broccoli": {
       "about": "O que se come nos brócolos é uma cabeça de botões de flor verdes. Depois de cortar a cabeça principal, os rebentos laterais vão saindo durante semanas. Colha antes de os botões abrirem em flores amarelas, o que acontece depressa com calor. Os brócolos de rebentos são um tipo mais rijo, que passa o inverno e dá colheita na primavera.",
@@ -918,8 +900,7 @@
           "name": "Pombos",
           "fix": "Os pombos rasgam as folhas até ficarem só os talos e as nervuras. Cubra as plantas com uma rede assente em arcos ou canas, sem tocar nas folhas."
         }
-      ],
-      "source": "Cuidados e conservação dos brócolos: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: Washington State University. Tamanho do vaso: Texas A&M AgriLife."
+      ]
     },
     "brussels_sprouts": {
       "about": "As couves-de-bruxelas crescem ao longo do caule alto e apanham-se no outono e no inverno. Depois da geada ficam mais doces. As plantas ficam muito tempo no chão e precisam de terra firme. Calque a terra antes de plantar e aperte bem cada planta, senão as couvinhas ficam soltas.",
@@ -940,8 +921,7 @@
           "name": "Hérnia-da-couve",
           "fix": "As plantas ficam pequenas e murcham nos dias quentes, com as raízes inchadas e cheias de nós. Não tem cura e fica anos na terra, por isso corrija a terra ácida com cal até chegar a um pH de pelo menos 6,5. Mude estas culturas de canteiro todos os anos e crie as plantas em vasos, para irem para a terra com raízes fortes."
         }
-      ],
-      "source": "Cuidados e conservação da couve-de-bruxelas: RHS. Quantas plantar: extensão da Kansas State. pH: University of Georgia. Congelação: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "kohlrabi": {
       "about": "O que se come na couve-rábano é o caule engrossado, uma bola estaladiça logo acima da terra. Sabe a uma couve suave e doce. Cresce depressa, por isso semeie uma linha curta a cada poucas semanas, da primavera ao fim do verão, em vez de tudo de uma vez. Apanhe-a nova, porque uma bola que cresce demais fica lenhosa.",
@@ -962,8 +942,7 @@
           "name": "Bolas lenhosas",
           "fix": "Depois de tempo quente e seco ou de uma colheita tardia, a polpa fica dura e cheia de fios. Regue nos períodos secos e apanhe antes de a bola passar o tamanho de uma bola de ténis."
         }
-      ],
-      "source": "Cuidados da couve-rábano: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: University of Connecticut e University of Maryland. Conservação: University of Missouri."
+      ]
     },
     "onion_sets": {
       "about": "Os bolbinhos são cebolas pequenas criadas no ano anterior. Plantam-se e engordam até ficarem cebolas de tamanho normal. É a maneira mais fácil de cultivar cebolas. Enterre cada um com a ponta de fora e calque a terra, para os pássaros não os arrancarem.",
@@ -984,8 +963,7 @@
           "name": "Mosca-da-cebola",
           "fix": "As plantas novas amarelam, murcham e morrem, enquanto larvas lhes comem as raízes e o bolbo. Arranque e destrua as plantas afetadas. Cubra a cultura com rede anti-insetos fina."
         }
-      ],
-      "source": "Cuidados da cebola: RHS. Quantas plantar: extensão da Kansas State. pH: University of Connecticut."
+      ]
     },
     "onion": {
       "about": "A cebola de semente guarda-se durante o inverno. Sai mais barata do que os bolbinhos, as cebolinhas que se plantam em vez de semear. Há mais variedades à escolha. Também tem menos tendência para espigar, isto é, para florir cedo demais. Semeie no início da primavera, em casa ou diretamente na linha. Desbaste as plantinhas em duas vezes, para cada cebola ter espaço.",
@@ -1006,8 +984,7 @@
           "name": "Ervas daninhas",
           "fix": "As plantinhas da cebola são finas e crescem devagar, por isso as ervas abafam-nas depressa. Arranque as ervas à mão muitas vezes enquanto as cebolas são pequenas."
         }
-      ],
-      "source": "Cuidados da cebola: RHS. Quantas plantar: extensão da Kansas State. pH: University of Connecticut."
+      ]
     },
     "leek": {
       "about": "O alho-francês pode arrancar-se do fim do verão e durante todo o inverno. Semeie-o em alfobre ou em vasos. Quando as plantas tiverem a grossura de um lápis, passe-as para covas fundas feitas com um plantador, que é um pau pontiagudo para plantar. Encha cada cova de água. Plantado fundo, dá um caule branco comprido.",
@@ -1028,8 +1005,7 @@
           "name": "Traça-do-alho-francês",
           "fix": "As lagartas abrem galerias nas folhas e deixam manchas brancas, como papel. Corte as folhas estragadas. A mesma rede fina não deixa entrar a traça."
         }
-      ],
-      "source": "Cuidados do alho-francês: RHS. pH: University of Connecticut."
+      ]
     },
     "celery": {
       "about": "O mais fácil é o aipo autobranqueador, que tem os talos claros sem ser preciso tapá-los. Plante-o em bloco e não em fila, para as plantas fazerem sombra aos talos umas das outras. O aipo precisa de calor e de rega regular. Se as plantas novas passarem muito tempo abaixo de 10 °C, podem espigar e ir para semente. Por isso, só as passe para a terra quando as noites se mantiverem amenas.",
@@ -1050,8 +1026,7 @@
           "name": "Lesmas e caracóis",
           "fix": "As lesmas adoram o aipo e comem tanto as plantas novas como os talos. Proteja as plantas, sobretudo com tempo húmido."
         }
-      ],
-      "source": "Cuidados do aipo: RHS. pH: University of Connecticut e University of Maryland."
+      ]
     },
     "fennel": {
       "about": "O funcho de Florença faz, na base das folhas, um bolbo grosso com sabor a anis. O grande problema é espigar, ou seja, florir em vez de fazer bolbo. Para o evitar, semeie no início do verão em vez de na primavera. Escolha também uma variedade resistente ao espigamento. Semeie em alvéolos, uns tabuleiros pequenos com as células separadas, para não mexer nas raízes. Quando a base começar a engrossar, chegue-lhe terra à volta para ficar branca e doce.",
@@ -1068,8 +1043,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Comem as plantinhas acabadas de nascer e as plantas novas. Com tempo húmido, proteja as plantas. Monde à mão à volta delas, porque as ervas dão esconderijo às lesmas."
         }
-      ],
-      "source": "Cuidados do funcho: RHS. pH: Utah State University e University of Arkansas."
+      ]
     },
     "potato": {
       "about": "As batatas temporãs ficam prontas no início do verão. As batatas de conservação arrancam-se no outono e guardam-se o inverno todo. Enquanto as plantas crescem, chegue-lhes terra aos caules de poucas em poucas semanas. Isso protege os rebentos da geada e mantém as batatas às escuras, para não ficarem verdes.",
@@ -1090,8 +1064,7 @@
           "name": "Batatas verdes",
           "fix": "As batatas que apanham luz ficam verdes e são venenosas. Mantenha-as bem cobertas de terra e guarde-as no escuro. Deite fora as batatas verdes."
         }
-      ],
-      "source": "Cuidados da batata: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: University of Georgia. Tamanho do vaso: Cornell Cooperative Extension. Conservação: University of Missouri."
+      ]
     },
     "asparagus": {
       "about": "O espargo volta todos os anos. Um bom canteiro dá espargos todas as primaveras durante 20 anos ou mais. Plante as garras, os tufos de raízes novas, num canteiro sem ervas onde possam ficar para sempre. Nos dois primeiros anos não corte nenhum espargo, para as raízes ganharem força.",
@@ -1112,8 +1085,7 @@
           "name": "Podridão das raízes",
           "fix": "Em terra pesada e encharcada, as plantas amarelecem e vão morrendo aqui e ali. Em terra pesada, cultive o espargo num canteiro elevado. Nunca plante garras novas onde já houve espargos."
         }
-      ],
-      "source": "Cuidados do espargo: RHS. Quantas plantar: extensão da University of Missouri e da Kansas State. pH: Cornell e University of Maryland."
+      ]
     },
     "rhubarb": {
       "about": "O ruibarbo volta ano após ano. Os talos têm um sabor ácido e apanham-se da primavera ao início do verão. Só se comem os talos. As folhas têm ácido oxálico e nunca se podem comer. Uma touceira dura muitos anos. Mais ou menos de cinco em cinco anos, arranque-a, corte-a em alguns pedaços e volte a plantá-los, para ela se manter forte.",
@@ -1134,8 +1106,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Comem os rebentos novos na primavera. Vá ver as plantas depois de escurecer e apanhe-os."
         }
-      ],
-      "source": "Cuidados do ruibarbo: RHS. Quantas plantar: extensão da University of Missouri. pH: Cornell e University of Maryland."
+      ]
     },
     "artichoke": {
       "about": "Na alcachofra, come-se o botão da flor antes de abrir. Os botões nascem numa planta grande, de folhas prateadas, que volta todos os anos. Dê-lhe espaço, sol e uma terra que escoe depressa. Os invernos frios e húmidos matam-na mais vezes do que a geada sozinha. No primeiro verão, corte as hastes das flores para a planta se instalar.",
@@ -1156,8 +1127,7 @@
           "name": "Morre no inverno",
           "fix": "Em invernos frios e húmidos, as plantas apodrecem ou morrem, sobretudo as novas. No fim do outono, corte os caules e cubra a base da planta com uma camada grossa de palha ou folhas. Tire a cobertura na primavera."
         }
-      ],
-      "source": "Cuidados da alcachofra: RHS e extensão da Utah State. pH: Cornell. Conservação: Utah State."
+      ]
     },
     "tomato": {
       "about": "Do pleno verão até à primeira geada, os tomates vão amadurecendo. Ate as variedades altas a uma cana e deixe-as num só caule, tirando-lhes os ladrões. As variedades de porte baixo ficam compactas e dão-se bem em vaso.",
@@ -1178,8 +1148,7 @@
           "name": "Frutos rachados",
           "fix": "Os frutos a amadurecer racham quando chove muito ou se rega muito depois de um período seco. Mantenha a terra húmida por igual e coma depressa os frutos rachados."
         }
-      ],
-      "source": "Cuidados do tomate: RHS. Quantas plantar: extensão da University of Missouri e da Kansas State. pH: University of Georgia. Conservação: University of Arizona."
+      ]
     },
     "pepper": {
       "about": "Pode comer os pimentos verdes ou deixá-los na planta até ficarem vermelhos, amarelos ou cor de laranja. Precisam de um verão longo e quente. Onde os verões são frescos, dão-se melhor em estufa ou num sítio soalheiro e abrigado. Ate cada planta a uma cana, porque os caules são quebradiços e partem com o peso dos frutos.",
@@ -1200,8 +1169,7 @@
           "name": "Queda das flores",
           "fix": "Os botões e as flores caem sem dar fruto quando a terra seca, com muito calor ou em noites frias. Mantenha a terra húmida por igual. Nos dias quentes, abra a estufa e faça-lhe sombra."
         }
-      ],
-      "source": "Cuidados do pimento: RHS. Quantas plantar: extensão da Kansas State e da Virginia Tech. pH: Virginia Tech. Conservação: Kansas State e University of Missouri."
+      ]
     },
     "chilli": {
       "about": "As malaguetas usam-se frescas, secas ou em conserva. Precisam de calor o verão todo, por isso cultive-as numa estufa, num parapeito ao sol ou num canto quente e abrigado lá fora. Uma planta em vaso pode vir para dentro de casa antes do frio. No inverno, deixe-a num sítio claro e quente. Regue-a só um pouco.",
@@ -1222,8 +1190,7 @@
           "name": "Calor a mais",
           "fix": "Acima de uns 30 °C as flores caem e vingam poucos frutos. Abra a estufa para arejar e faça-lhe sombra. Molhe o chão todos os dias."
         }
-      ],
-      "source": "Cuidados e conservação da malagueta: RHS. pH: Virginia Tech (pimentos)."
+      ]
     },
     "aubergine": {
       "about": "As beringelas podem ser roxas, brancas ou às riscas. Precisam de mais calor do que o tomate e de uns cinco meses desde a sementeira até à colheita. Num verão fresco, cultive-as em estufa ou no sítio mais soalheiro e abrigado que tiver. Corte a ponta quando a planta tiver uns 30 cm, para ramificar mais. Nas variedades de fruto grande, deixe cinco ou seis frutos.",
@@ -1244,8 +1211,7 @@
           "name": "Pulgões e mosca-branca",
           "fix": "Pequenos insetos chupam a seiva por baixo das folhas, que ficam pegajosas e pálidas. Veja muitas vezes o lado de baixo das folhas e lave os grupos pequenos. Na estufa, as armadilhas amarelas com cola apanham a mosca-branca."
         }
-      ],
-      "source": "Cuidados da beringela: RHS. Quantas plantar: extensão da Kansas State e da Virginia Tech. pH: Virginia Tech. Conservação: Kansas State e University of Missouri."
+      ]
     },
     "cucumber": {
       "about": "Começa a apanhar pepinos a meio do verão. A maioria das variedades trepa, por isso conduza-as por uma cana, uma rede ou uma treliça. Assim poupa espaço e os frutos ficam limpos. As variedades de estufa costumam dar só flores femininas, por isso tire as flores masculinas que aparecerem. As de ar livre precisam das flores masculinas para a polinização.",
@@ -1266,8 +1232,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Comem as plantas novas, sobretudo com tempo húmido. Proteja as plantas depois de as pôr na terra e vá vê-las ao anoitecer. Conduzidas para cima, as plantas mantêm os frutos fora do alcance delas."
         }
-      ],
-      "source": "Cuidados do pepino: RHS. Quantas plantar: Virginia Tech. pH: Cornell Cooperative Extension. Conservação: Kansas State e University of Missouri."
+      ]
     },
     "courgette": {
       "about": "As curgetes apanham-se pequenas durante todo o verão. As flores também se comem. Uma só planta alastra muito e dá muitos frutos. Apanhe com frequência. Uma curgete esquecida uns dias fica enorme, quase uma abóbora, e atrasa a planta.",
@@ -1288,8 +1253,7 @@
           "name": "Frutos que apodrecem ou não vingam",
           "fix": "No início de um verão fresco, poucos insetos levam o pólen e os frutos pequenos apodrecem a partir da ponta. Passa quando o tempo aquece. Também pode polinizá-los à mão com uma flor masculina."
         }
-      ],
-      "source": "Cuidados da curgete: RHS. Quantas plantar: Virginia Tech. pH: Virginia Tech. Conservação: Kansas State e University of Missouri."
+      ]
     },
     "pumpkin": {
       "about": "As abóboras amadurecem no outono e guardam-se pelo inverno dentro. As ramas alastram muito, por isso dê-lhes bastante espaço. Para ter abóboras grandes, deixe duas ou três em cada planta. Para uma abóbora gigante, deixe só uma.",
@@ -1310,8 +1274,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Comem as plantas novas e as flores. Proteja as plantas depois de as pôr na terra, sobretudo com tempo húmido."
         }
-      ],
-      "source": "Cuidados e conservação da abóbora: RHS. Maturação: University of Minnesota. Quantas plantar: Kansas State e Virginia Tech. pH: Virginia Tech."
+      ]
     },
     "winter_squash": {
       "about": "A abóbora-manteiga, a abóbora-bolota e a hokkaido são todas abóboras-de-inverno. Têm a casca dura e guardam-se durante o inverno. As variedades rasteiras alastram muito. As mais pequenas podem subir por um suporte firme. Deixe o fruto na planta até estar bem maduro, porque uma abóbora verde não se guarda.",
@@ -1332,8 +1295,7 @@
           "name": "Frutos que não vingam",
           "fix": "Com tempo fresco há poucos insetos nas flores e os frutos pequenos murcham ou apodrecem. Para polinizar à mão, passe o pólen de uma flor masculina para dentro de uma flor feminina. A flor feminina reconhece-se pelo pequeno fruto que tem por trás."
         }
-      ],
-      "source": "Cuidados da abóbora: RHS. Maturação e conservação: University of Minnesota e RHS. Quantas plantar: Kansas State e Virginia Tech. pH: Virginia Tech."
+      ]
     },
     "green_beans": {
       "about": "Apanhe o feijão-verde novo, enquanto as vagens estão tenras. As variedades anãs chegam a uns 45 cm e dão-se bem em vaso. As de trepar precisam de canas altas, mas dão vagens durante mais tempo. A geada mata-as e a terra fria e encharcada apodrece-as, por isso só semeie quando a terra estiver quente.",
@@ -1354,8 +1316,7 @@
           "name": "Queda das flores",
           "fix": "Com tempo quente, seco ou ventoso, as flores caem sem dar vagens. Mantenha a terra húmida, sobretudo enquanto as plantas estão em flor."
         }
-      ],
-      "source": "Cuidados do feijão-verde: RHS e Virginia Tech. Quantas plantar: extensão da Kansas State e da Texas A&M. pH: Virginia Tech e Penn State."
+      ]
     },
     "sweetcorn": {
       "about": "Plante o milho doce em bloco, com várias filas curtas, em vez de uma fila comprida. O pólen é levado pelo vento e só em bloco é que as maçarocas ficam bem cheias. Mantenha as variedades extradoces longe de outro milho doce, senão os grãos ficam farinhentos.",
@@ -1376,8 +1337,7 @@
           "name": "Carvão",
           "fix": "Crescem nas maçarocas e nos caules grandes inchaços branco-acinzentados, que depois rebentam num pó preto. Corte-os antes de rebentarem e deite-os fora. No ano seguinte, cultive o milho noutro sítio."
         }
-      ],
-      "source": "Cuidados do milho doce: RHS. Quantas plantar: extensão da Kansas State e da University of Missouri. pH: University of Connecticut e University of Maryland. Conservação: University of Missouri."
+      ]
     },
     "strawberry": {
       "about": "Os morangueiros voltam todos os anos. As variedades de verão dão morangos no início do verão. As remontantes dão fruto do verão até ao outono. Um canteiro produz bem durante três ou quatro anos. Depois, replante noutro sítio para evitar doenças do solo. Use estolhos enraizados, as plantinhas novas que as plantas velhas lançam.",
@@ -1398,8 +1358,7 @@
           "name": "Gorgulho",
           "fix": "Em vaso, as plantas murcham e tombam porque umas larvas brancas, curvadas em C, estão a comer as raízes. No fim do verão, regue o substrato com um tratamento biológico. É feito de vermes minúsculos, os nemátodes."
         }
-      ],
-      "source": "Cuidados dos morangos: RHS. Tamanho do vaso: Iowa State University. pH: Cornell Cooperative Extension. Conservação: Kansas State e University of Missouri."
+      ]
     },
     "melon": {
       "about": "O melão amadurece no fim do verão e precisa de calor a sério. Onde os verões são frescos, cultive-o em estufa, túnel ou estufim. Para os frutos chegarem a amadurecer, deixe até quatro por planta ao ar livre e quatro a seis em estufa. Tire os outros quando tiverem uns 2,5 cm de largura.",
@@ -1420,8 +1379,7 @@
           "name": "Aranhiço-vermelho",
           "fix": "Com ar seco na estufa, as folhas ganham um pontilhado fino e claro e umas teias finas. Com calor, molhe o chão da estufa e borrife as plantas."
         }
-      ],
-      "source": "Cuidados do melão: RHS. Maturação: University of Minnesota. Quantas plantar: Virginia Tech e Kansas State. pH: Virginia Tech. Conservação: Kansas State e University of Missouri."
+      ]
     },
     "watermelon": {
       "about": "A melancia precisa de um verão longo e quente. Numa zona fresca, escolha uma variedade pequena e temporã e cultive-a numa estufa ou num túnel. Ao contrário dos outros melões, não amadurece depois de colhida. Por isso, tem de ver se está madura enquanto o fruto ainda está na planta.",
@@ -1442,8 +1400,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Comem as plantas novas. Depois de as plantar, proteja-as, sobretudo com tempo húmido."
         }
-      ],
-      "source": "Cuidados da melancia: RHS. Maturação e conservação: University of Minnesota. Quantas plantar: Virginia Tech e Kansas State. pH: University of Maryland."
+      ]
     },
     "basil": {
       "about": "O manjericão vive só um verão e não aguenta o frio. As folhas perfumadas duram do início do verão até às primeiras noites frias. Se lhe tirar as pontas dos rebentos, a planta fica compacta e cheia de folhas. Dá-se bem num vaso, num sítio quente, soalheiro e abrigado do vento.",
@@ -1464,8 +1421,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Podem comer uma planta nova numa só noite. Cultive o manjericão em vaso, vá vê-lo depois de escurecer e apanhe-os."
         }
-      ],
-      "source": "Cuidados do manjericão: RHS. pH: extensão da Clemson e da University of Connecticut."
+      ]
     },
     "parsley": {
       "about": "Frisada ou lisa, a salsa vive dois anos, mas só se cultiva durante um. No segundo ano floresce e as folhas pioram, por isso semeie de novo todos os anos. A semente é lenta. Ao ar livre pode demorar até seis semanas a nascer, por isso marque a linha e mantenha-a húmida.",
@@ -1486,8 +1442,7 @@
           "name": "Demora a nascer",
           "fix": "Durante semanas não aparece nada e muita gente acaba por cavar a linha por engano. Ponha a semente de molho uma noite antes de semear. Mantenha a terra húmida e espere até seis semanas."
         }
-      ],
-      "source": "Cuidados da salsa: RHS. pH: Cornell e University of Maryland."
+      ]
     },
     "coriander": {
       "about": "O coentro dá folhas depressa e as sementes vêm mais tarde. Com calor ou com a terra seca, as plantas espigam e florescem logo. Por isso, a partir da primavera, semeie um bocadinho mais ou menos todos os meses, em vez de uma sementeira grande. Dá-se bem em vaso.",
@@ -1508,8 +1463,7 @@
           "name": "Pulgões",
           "fix": "Pequenos insetos verdes ou pretos juntam-se nas pontas e enfraquecem a planta. Tire-os com os dedos ou lave-os com água. Deixe as joaninhas em paz, porque os comem."
         }
-      ],
-      "source": "Cuidados do coentro: RHS. pH: University of Connecticut. Tamanho do vaso: extensão da Oregon State."
+      ]
     },
     "dill": {
       "about": "O endro dá folhas finas como penas e, mais tarde, sementes. Tem uma raiz principal comprida e não gosta nada de ser mudado. Por isso, semeie-o logo no sítio onde vai crescer. Semeie um pouco de cada vez, de poucas em poucas semanas, de meados da primavera até ao pleno verão. Tal como o coentro, espiga com calor e secura, ou seja, floresce cedo demais.",
@@ -1530,8 +1484,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Com tempo húmido, comem as plantinhas tenras. Vá ver depois de escurecer e apanhe-os."
         }
-      ],
-      "source": "Cuidados do endro: RHS. pH: University of Connecticut."
+      ]
     },
     "chervil": {
       "about": "O cerefólio é uma erva pequena e delicada, com um leve sabor a anis. Gosta de tempo fresco e de meia-sombra. Ao sol forte floresce cedo demais, por isso dá-se melhor na primavera e no outono. Semeie um pouco de poucas em poucas semanas para ter sempre folhas.",
@@ -1548,8 +1501,7 @@
           "name": "Pulgões",
           "fix": "Juntam-se pequenos insetos verdes nas folhas e nos rebentos tenros. Tire-os com os dedos ou com água e deixe as joaninhas comer o resto."
         }
-      ],
-      "source": "Cuidados do cerefólio: RHS. pH: University of Connecticut."
+      ]
     },
     "chives": {
       "about": "As folhas do cebolinho têm um sabor suave a cebola. As flores roxas também se comem. O tufo volta todas as primaveras. A cada três ou quatro anos, arranque-o, separe-o em tufos mais pequenos e volte a plantá-los, para se manter forte.",
@@ -1566,8 +1518,7 @@
           "name": "Pulgões",
           "fix": "Pequenos pulgões verdes juntam-se nas folhas e nas hastes das flores. Tire-os com os dedos ou com um jato de água."
         }
-      ],
-      "source": "Cuidados do cebolinho: RHS. pH: University of Minnesota."
+      ]
     },
     "thyme": {
       "about": "O tomilho está verde o ano todo, por isso pode apanhá-lo fresco em qualquer altura ou secá-lo. É um pequeno arbusto que precisa de sol e de uma terra onde a água escorra depressa. No inverno, a terra encharcada mata-o mais vezes do que o frio. Ao fim de alguns anos, as plantas ficam lenhosas. Substitua-as por plantas novas feitas de estaca.",
@@ -1588,8 +1539,7 @@
           "name": "Escaravelho-do-alecrim",
           "fix": "Do fim do verão à primavera, uns pequenos escaravelhos com riscas verdes e roxas metalizadas comem as folhas. As suas larvas cinzentas também. Apanhe-os à mão ou sacuda a planta por cima de uma folha de papel."
         }
-      ],
-      "source": "Cuidados do tomilho: RHS. pH: laboratório de solos da University of Connecticut."
+      ]
     },
     "rosemary": {
       "about": "Pode apanhar alecrim o ano todo, porque é um arbusto que não perde as folhas em nenhuma estação. Dê-lhe sol pleno e uma terra que escoe depressa. A terra pesada e encharcada mata-o mais depressa do que o frio. Em zonas frias, plante-o encostado a uma parede soalheira ou num vaso que possa levar para um sítio abrigado.",
@@ -1610,8 +1560,7 @@
           "name": "Cigarrinha-espumosa",
           "fix": "No fim da primavera aparecem bolinhas de espuma branca nos rebentos. Cada uma esconde um pequeno inseto que chupa a seiva. Faz poucos estragos, por isso limpe-a ou tire-a com água."
         }
-      ],
-      "source": "Cuidados do alecrim: RHS. pH: extensão da Texas A&M AgriLife."
+      ]
     },
     "oregano": {
       "about": "Os orégãos usam-se frescos ou secos. Com o tempo vão alastrando e voltam todos os anos. No inverno, a maior parte da rama seca. Na primavera nascem rebentos novos. Têm mais sabor ao sol pleno e em terra pobre que escoe depressa. O melhor é apanhá-los mesmo antes de as flores abrirem.",
@@ -1632,8 +1581,7 @@
           "name": "Traça-da-hortelã",
           "fix": "No verão, umas lagartas pequenas comem as folhas e prendem-nas umas às outras com seda. Normalmente o estrago é pequeno. Se lhe fizer confusão, tire as lagartas à mão."
         }
-      ],
-      "source": "Cuidados dos orégãos: RHS. pH: laboratório de solos da University of Connecticut (manjerona) e extensão da NC State."
+      ]
     },
     "sage": {
       "about": "A sálvia é um arbusto que mantém as folhas macias, verde-acinzentadas, o ano todo, por isso pode apanhá-la em qualquer altura. Precisa de sol e de uma terra que nunca fique encharcada. Ao fim de seis ou sete anos, as plantas ficam lenhosas e desengonçadas. Nessa altura, substitua-as por plantas novas feitas de estaca.",
@@ -1654,8 +1602,7 @@
           "name": "Planta lenhosa e desengonçada",
           "fix": "As plantas velhas fazem caules compridos e despidos, com poucas folhas. Apare-as ligeiramente todas as primaveras. De poucos em poucos anos, faça estacas dos rebentos novos e tenros no fim da primavera para substituir a planta."
         }
-      ],
-      "source": "Cuidados da sálvia: RHS. pH: UC Master Gardeners, University of California."
+      ]
     },
     "mint": {
       "about": "A hortelã cresce depressa, dura muitos anos e serve para chás, bebidas e cozinhados. As raízes correm depressa debaixo da terra e tomam conta do canteiro. Por isso, cultive-a num vaso. Ou plante-a num vaso sem fundo enterrado na terra, com a borda de fora. No inverno seca e na primavera volta a rebentar.",
@@ -1676,8 +1623,7 @@
           "name": "Escaravelho-da-hortelã",
           "fix": "No verão, uns escaravelhos pequenos, azul-esverdeados e brilhantes, e as suas larvas fazem buracos nas folhas. Apanhe-os à mão. A planta costuma voltar a rebentar."
         }
-      ],
-      "source": "Cuidados da hortelã: RHS. pH: NSW Department of Primary Industries. Adubação em vaso: University of Arizona."
+      ]
     },
     "tulip": {
       "about": "As tulipas dão flores grandes e de cores vivas de meados ao fim da primavera. Plante os bolbos no fim do outono, numa terra que escoe bem e não fique húmida. Os bolbos plantados tarde apanham menos vezes o fogo-da-tulipa, uma doença causada por um fungo. Muitas tulipas só florescem bem no primeiro ano. Nos sítios mais importantes do jardim, ponha bolbos novos todos os anos.",
@@ -1698,8 +1644,7 @@
           "name": "Poucas ou nenhumas flores",
           "fix": "A partir do segundo ano, dão folhas mas nenhuma flor, ou só flores pequenas. Plante os bolbos a uma profundidade de pelo menos três vezes a altura deles e adube os vasos enquanto tiverem folhas. Substitua os bolbos cansados por bolbos novos."
         }
-      ],
-      "source": "Cuidados da tulipa: RHS. pH: laboratório de solos da University of Connecticut. Tamanho do vaso: Purdue University."
+      ]
     },
     "daffodil": {
       "about": "Os narcisos, amarelos e brancos, florescem do fim do inverno a meados da primavera. Ao sol ou à meia-sombra, voltam durante muitos anos e vão formando tufos aos poucos. A única coisa a não esquecer: depois da floração, deixe as folhas secar sozinhas, porque são elas que alimentam as flores do ano seguinte.",
@@ -1720,8 +1665,7 @@
           "name": "Bolbos podres",
           "fix": "Os bolbos amolecem e apodrecem a partir de baixo, em terra encharcada ou quando estão guardados. Plante só bolbos firmes, numa terra que escoe bem. Deite fora os que estiverem moles."
         }
-      ],
-      "source": "Cuidados do narciso: RHS. pH: laboratório de solos da University of Connecticut. Tamanho do vaso: Purdue University."
+      ]
     },
     "crocus": {
       "about": "Os crocos nascem de cormos, que são como pequenos bolbos, e florescem no fim do inverno e no início da primavera. Estão entre os primeiros alimentos do ano para as abelhas. Voltam todos os anos e alastram em manchas largas nos canteiros e na relva baixa. Depois da floração, deixe as folhas secar. Num relvado, só corte a relva quando elas já tiverem secado.",
@@ -1741,8 +1685,7 @@
           "name": "Poucas flores",
           "fix": "Cada ano há menos flores. Muitas vezes as folhas foram cortadas antes de secarem ou o sítio ficou com sombra a mais. Não mexa nas folhas e, quando secarem nesse ano, mude os tufos para um sítio mais soalheiro."
         }
-      ],
-      "source": "Cuidados do croco: RHS. pH: laboratório de solos da University of Connecticut. Tamanho do vaso: Purdue University."
+      ]
     },
     "sunflower": {
       "about": "O girassol dá grandes flores de verão e ainda sementes para si ou para os pássaros. As variedades altas precisam de uma cana forte ou de uma parede onde as atar. As anãs ficam baixas e dão-se bem em vaso. Proteja as plantinhas das lesmas até estarem fortes.",
@@ -1763,8 +1706,7 @@
           "name": "Plantas tombadas",
           "fix": "Os caules altos inclinam-se ou partem com o vento ou depois da chuva. Ate-os cedo a uma cana forte ou cultive-os encostados a uma parede ou a uma vedação."
         }
-      ],
-      "source": "Cuidados do girassol: RHS. pH: University of Minnesota."
+      ]
     },
     "marigold": {
       "about": "Os tagetes franceses e os africanos dão flores de um laranja e de um amarelo bem vivos. Florescem do início do verão até à primeira geada. Ficam bem em canteiros, em vasos e nos espaços entre os legumes. São fáceis de cultivar, mas as lesmas adoram as plantas novas. Se tirar as flores murchas, continuam a aparecer flores novas.",
@@ -1785,8 +1727,7 @@
           "name": "Aranhiço-vermelho",
           "fix": "Com tempo quente e seco, as folhas ficam pálidas e pintalgadas, com teias finas, sobretudo em estufas e vasos. Mantenha as plantas regadas. Borrife ou molhe com a mangueira o lado de baixo das folhas."
         }
-      ],
-      "source": "Cuidados dos tagetes: RHS. pH: laboratório de solos da University of Connecticut."
+      ]
     },
     "calendula": {
       "about": "Do início do verão até ao outono, a calêndula dá flores cor de laranja e amarelas. Só vive um ano, mas aguenta o frio. As pétalas comem-se e dão cor às saladas e ao arroz. Cresce em quase todo o tipo de terra e deixa cair semente que nasce por todo o lado. Semeada no outono, passa o inverno e floresce cedo no ano seguinte.",
@@ -1807,8 +1748,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Com tempo húmido, comem as plantinhas numa só noite. Proteja as plantas novas à noite até estarem bem crescidas."
         }
-      ],
-      "source": "Cuidados da calêndula: RHS. pH: Utah State University."
+      ]
     },
     "nasturtium": {
       "about": "A capuchinha espalha-se pelo chão ou trepa. Comem-se tanto as flores de cores vivas como as folhas, que têm um sabor picante. Dá-se melhor em terra pobre que escoe bem. Em terra rica dá muita folha e pouca flor. É fácil de semear, até para as crianças.",
@@ -1829,8 +1769,7 @@
           "name": "Muita folha, pouca flor",
           "fix": "As folhas grandes e viçosas escondem poucas flores, por causa da terra rica ou do adubo. Deixe de adubar. No ano seguinte, semeie-a num sítio mais pobre e soalheiro."
         }
-      ],
-      "source": "Cuidados da capuchinha: RHS e University of Maryland."
+      ]
     },
     "zinnia": {
       "about": "As zínias dão flores de corte em cores fortes, do pleno verão até à primeira geada. Quanto mais cortar, mais florescem. Adoram calor e sol e sofrem com tempo frio e húmido. Não gostam que lhes mexam nas raízes, por isso semeie-as no sítio onde vão florir ou em vasos pequenos.",
@@ -1851,8 +1790,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Comem as plantinhas numa só noite. Proteja-as à noite ou crie-as em vasos pequenos. Plante-as na terra quando já estiverem fortes."
         }
-      ],
-      "source": "Cuidados da zínia: RHS. pH: University of Florida IFAS."
+      ]
     },
     "cosmos": {
       "about": "O cosmos é uma planta alta e leve que só dura uma estação. Tem folhas finas como penas e flores parecidas com margaridas, do pleno verão até à primeira geada. São boas para cortar. Floresce melhor em terra pobre ou normal. Em terra rica, as plantas ficam altas e cheias de folhas, mas com poucas flores. As variedades anãs dão-se bem em vaso.",
@@ -1873,8 +1811,7 @@
           "name": "Plantas que tombam",
           "fix": "Com vento e chuva, as plantas altas tombam. Corte-lhes a ponta quando tiverem uns 30 cm, para ficarem mais ramificadas. Segure-as com canas ou com ramos."
         }
-      ],
-      "source": "Cuidados do cosmos: RHS. pH: laboratório de solos da University of Connecticut."
+      ]
     },
     "sweet_pea": {
       "about": "A ervilha-de-cheiro trepa e dá flores perfumadas para cortar a partir do início do verão. Dê-lhe canas, rede ou uma vedação para trepar. Quando tiver uns 10 cm, corte-lhe a ponta e a planta fica mais ramalhuda. A grande regra: continue sempre a cortar flores, porque quando se formam vagens a planta deixa de florir. As vagens parecem ervilhas da horta, mas são venenosas.",
@@ -1895,8 +1832,7 @@
           "name": "Queda dos botões",
           "fix": "Depois de noites frias ou com as raízes secas, os botões amarelecem e caem antes de abrir. Mantenha a terra húmida. Normalmente passa quando o tempo estabiliza."
         }
-      ],
-      "source": "Cuidados da ervilha-de-cheiro: RHS. pH: University of Missouri. Oídio: Oregon State University."
+      ]
     },
     "lavender": {
       "about": "A lavanda é um pequeno arbusto que está verde o ano todo. As abelhas adoram as suas flores perfumadas de verão, que também secam bem. Precisa de sol pleno e de terra pobre que escoe depressa. Dá-se bem em terra calcária. A única coisa a não esquecer: apare-a todos os anos depois da floração, senão fica desengonçada e lenhosa.",
@@ -1917,8 +1853,7 @@
           "name": "Escaravelho-do-alecrim",
           "fix": "Do fim do verão à primavera, uns pequenos escaravelhos com riscas verdes e roxas metalizadas comem as folhas e as flores. As suas larvas cinzentas também. Apanhe-os à mão ou sacuda a planta por cima de uma folha de papel."
         }
-      ],
-      "source": "Cuidados da lavanda: RHS. pH: UC IPM (University of California) e extensão da UMass."
+      ]
     },
     "field_beans": {
       "about": "A fava forrageira é um adubo verde, ou seja, uma cultura que se semeia para depois enterrar na terra. Semeada no outono, cobre a terra nua durante o inverno. Onde o inverno é demasiado frio para ela, semeie-a na primavera. As raízes abrem os solos pesados. Como todos os feijões e favas, também junta azoto à terra. Enterre-a antes da cultura seguinte.",
@@ -1934,8 +1869,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Abrigam-se no meio das plantas cerradas e depois passam para a cultura seguinte. Depois de enterrar as favas, proteja as plantas novas e procure lesmas nas noites húmidas."
         }
-      ],
-      "source": "Adubos verdes: RHS. pH: extensão da Oregon State University."
+      ]
     },
     "winter_rye": {
       "about": "O centeio é o adubo verde que melhor aguenta o frio. É uma cultura que se semeia para depois enterrar na terra. Semeado do fim do verão ao outono, continua a crescer durante o inverno. Segura o solo e abafa as ervas daninhas. As raízes, muito densas, também melhoram a terra. Enterre-o quando chegar a primavera.",
@@ -1951,8 +1885,7 @@
           "name": "Cortado tarde",
           "fix": "Se o deixar demasiado tempo, o centeio fica alto e duro. Depois de cortado volta a rebentar e pode semear-se sozinho. Corte-o antes de chegar a uns 30 cm."
         }
-      ],
-      "source": "Cuidados do centeio: RHS e SARE. pH: University of Vermont."
+      ]
     },
     "crimson_clover": {
       "about": "O trevo-encarnado é um adubo verde, uma cultura que se semeia para bem da terra. Junta azoto e cobre o chão de folhas e de flores vermelhas que as abelhas visitam. Semeie-o da primavera ao fim do verão. Se o semear umas seis a oito semanas antes da primeira geada, passa o inverno e continua a crescer na primavera.",
@@ -1968,8 +1901,7 @@
           "name": "Lesmas e caracóis",
           "fix": "Escondem-se no meio das folhas cerradas e depois passam para a cultura seguinte. Depois de o cortar, proteja as plantas novas e procure lesmas nas noites húmidas."
         }
-      ],
-      "source": "Cuidados do trevo-encarnado: RHS e SARE. pH: SAREP da University of California."
+      ]
     },
     "phacelia": {
       "about": "A facélia é um adubo verde rápido, com folhas finas como penas e flores azuis que as abelhas adoram. Cultiva-se para bem da terra e depois enterra-se. Cobre o solo nu, segura os nutrientes que sobram e, quando é enterrada, junta matéria orgânica. Não é parente de nenhuma das hortícolas habituais, por isso pode entrar em qualquer ponto da rotação de culturas.",
@@ -1985,8 +1917,7 @@
           "name": "Comichão na pele",
           "fix": "Os caules e as folhas têm pelos ásperos que podem dar comichão ou vermelhidão na pele a algumas pessoas. Use luvas e mangas compridas quando a cortar e enterrar."
         }
-      ],
-      "source": "A facélia como adubo verde: RHS. pH: USDA NRCS e Ministério da Agricultura da Colúmbia Britânica."
+      ]
     },
     "white_mustard": {
       "about": "Em terra nua, a mostarda-branca cobre o solo em poucas semanas. É um adubo verde rápido, uma cultura que se semeia para depois enterrar. Abafa as ervas daninhas e junta matéria orgânica quando é enterrada. Semeie-a da primavera ao fim do verão, nos intervalos entre culturas. É da família das couves, por isso não a cultive onde há problemas de hérnia da couve, uma doença das raízes das couves. Na rotação dos canteiros, conte-a como uma couve.",
@@ -2002,8 +1933,7 @@
           "name": "Ir para semente",
           "fix": "Com calor, floresce em poucas semanas e as sementes nascem depois como ervas daninhas. No verão, vigie-a muitas vezes e corte-a logo às primeiras flores."
         }
-      ],
-      "source": "Adubo verde: RHS. pH: University of Connecticut."
+      ]
     }
   },
   "map": {

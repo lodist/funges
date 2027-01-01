@@ -475,7 +475,6 @@
       "perennial_all": "Toute l'année, chaque année",
       "spring_flowers_at": "Fleurit dès {{month}}, au printemps après la plantation"
     },
-    "source": "Données de culture : RHS, UC ANR et guides de semis des semenciers.",
     "year": "Son année autour de {{place}}",
     "viewOnMap": "Voir sur la carte",
     "viewOnCalendar": "Voir dans le calendrier"
@@ -544,8 +543,7 @@
           "name": "Têtes sans caïeux",
           "fix": "Vous obtenez une seule boule ronde au lieu de caïeux, le plus souvent parce que l'hiver n'a pas été assez froid. Elle se mange quand même. La prochaine fois, plantez en automne."
         }
-      ],
-      "source": "Culture de l'ail : RHS. Combien en planter : service d'extension de Kansas State. pH : université du Minnesota."
+      ]
     },
     "broad_beans": {
       "about": "Les fèves ouvrent la saison des légumes à écosser. Leurs grains sont gros et tendres, bien au chaud dans des gousses dodues. Semez-les en automne, ou de la fin de l'hiver au printemps. Les variétés hautes ont besoin d'un piquet à chaque coin du rang, avec une ficelle tendue tout autour. Quand les premières gousses se forment, pincez le bout des tiges pour éloigner les pucerons noirs.",
@@ -566,8 +564,7 @@
           "name": "Souris",
           "fix": "Les graines semées dehors en automne et en hiver disparaissent, parce que les souris les déterrent pour les manger. Semez plutôt en godets à l'abri, puis mettez les plants en place."
         }
-      ],
-      "source": "Culture de la fève : RHS. pH : services d'extension d'Oregon State University et de l'université du Connecticut."
+      ]
     },
     "lettuce": {
       "about": "Avec les laitues à couper, vous cueillez quelques feuilles à la fois pendant des semaines. Les laitues pommées se coupent entières quand la pomme est ferme. La laitue pousse vite quand il fait frais, mais elle monte en graines à la chaleur. Alors semez un petit rang toutes les deux ou trois semaines, plutôt que tout d'un coup.",
@@ -588,8 +585,7 @@
           "name": "Mildiou",
           "fix": "Par temps frais et humide, des taches jaunes anguleuses apparaissent sur le dessus des feuilles, avec un duvet blanc en dessous. Espacez les plants pour que l'air circule et arrosez la terre, pas les feuilles. Enlevez les feuilles atteintes."
         }
-      ],
-      "source": "Culture de la laitue : RHS. Combien en planter : services d'extension des universités du Missouri et de Kansas State. pH : Washington State University."
+      ]
     },
     "lambs_lettuce": {
       "about": "La mâche est une petite salade qui ne craint pas le froid. Elle donne des feuilles douces en automne, en hiver et au début du printemps, quand il n'y a presque rien d'autre de frais. Elle pousse lentement et reste basse, alors désherbez bien la planche. La graine ne lève pas dans une terre chaude. C'est pour ça qu'on la sème surtout à la fin de l'été et au début de l'automne.",
@@ -610,8 +606,7 @@
           "name": "Graines qui ne lèvent pas",
           "fix": "Rien ne sort, parce qu'au-dessus de 21 °C environ la graine se met en attente. Ressemez quand il fait plus frais. Gardez la terre humide jusqu'à la levée."
         }
-      ],
-      "source": "Culture de la mâche : RHS et Utah State University. pH et conservation : Utah State University."
+      ]
     },
     "rocket": {
       "about": "Les feuilles poivrées de la roquette sont prêtes quatre à six semaines après le semis. La roquette cultivée ne vit qu'une saison et fleurit vite, alors semez-en un peu à quelques semaines d'intervalle. La roquette sauvage revient chaque année et donne des feuilles tout l'été et tout l'automne.",
@@ -632,8 +627,7 @@
           "name": "Limaces et escargots",
           "fix": "Limaces et escargots mangent les semis et les jeunes plants. Ramassez-les à la tombée de la nuit et protégez les semis par temps humide."
         }
-      ],
-      "source": "Culture de la roquette : RHS. pH : services d'extension de l'université du Delaware et d'Oregon State University."
+      ]
     },
     "spinach": {
       "about": "Vous pouvez cueillir l'épinard en jeunes pousses un mois environ après le semis, ou en grandes feuilles au bout de deux mois à peu près. Il aime la fraîcheur et monte en graines avec la chaleur et les longues journées d'été. Semez-le donc au printemps et à la fin de l'été. Pour l'été, choisissez une variété lente à monter en graines.",
@@ -654,8 +648,7 @@
           "name": "Limaces et escargots",
           "fix": "Limaces et escargots dévorent les jeunes feuilles tendres. Ramassez-les à la tombée de la nuit et arrosez le matin. Désherbez aussi régulièrement."
         }
-      ],
-      "source": "Culture de l'épinard : RHS. Combien en planter : services d'extension des universités du Missouri et de Kansas State. pH : Washington State University. Congélation : National Center for Home Food Preservation (université de Géorgie)."
+      ]
     },
     "peas": {
       "about": "Certains pois se mangent écossés. D'autres, les mangetout et les pois gourmands, se mangent avec la cosse. Semez dès le début du printemps. À part les plus petites variétés, ils grimpent tous grâce à leurs petites vrilles, alors donnez-leur dès le départ un filet ou des rames.",
@@ -676,8 +669,7 @@
           "name": "Souris et oiseaux",
           "fix": "Les souris déterrent les graines et les pigeons mangent les jeunes plants. Semez en godets à l'abri et protégez les rangs avec un filet."
         }
-      ],
-      "source": "Culture du pois : RHS. Combien en planter : service d'extension de Kansas State. pH : université du Minnesota."
+      ]
     },
     "radish": {
       "about": "Aucun légume-racine n'est plus rapide. Les radis sont croquants, piquants et prêts quatre à six semaines après le semis. Semez un petit rang toutes les deux semaines pour en avoir sans arrêt. Les semis de printemps et de fin d'été réussissent le mieux, car la chaleur de l'été fait fleurir les plants et rend les radis très piquants. Ils se glissent facilement entre des légumes plus lents.",
@@ -698,8 +690,7 @@
           "name": "Racines éclatées ou fibreuses",
           "fix": "Les radis éclatent quand l'arrosage est irrégulier et deviennent fibreux en vieillissant. Arrosez régulièrement et récoltez-les vers 2,5 cm de diamètre. Les radis éclatés restent bons à manger."
         }
-      ],
-      "source": "Culture du radis : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : universités du Connecticut et du Maryland. Conservation : université du Missouri."
+      ]
     },
     "carrot": {
       "about": "La carotte veut une terre meuble et sans cailloux. Les cailloux, les mottes et le fumier frais font fourcher les racines, qui se divisent en plusieurs jambes. Semez clair, directement à l'endroit où les carottes vont pousser. Les jeunes pousses sont petites et lentes au début, alors gardez le rang bien désherbé.",
@@ -720,8 +711,7 @@
           "name": "Racines éclatées",
           "fix": "Les racines se fendent sur la longueur quand une grosse pluie ou un gros arrosage arrive après une période sèche. Pendant les longues périodes sèches, arrosez en profondeur et régulièrement."
         }
-      ],
-      "source": "Culture de la carotte : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : universités du Connecticut et du Maryland. Taille du pot : université de l'Illinois. Conservation : université du Missouri."
+      ]
     },
     "parsnip": {
       "about": "Le panais reste en terre du printemps jusqu'en hiver, et il est plus sucré après les gelées. Achetez des graines neuves chaque année, car les vieilles lèvent mal. Même les neuves mettent deux à quatre semaines à sortir. Au soleil, ses feuilles peuvent faire des cloques sur la peau, alors mettez des gants et des manches longues pour désherber.",
@@ -742,8 +732,7 @@
           "name": "Manques dans le rang",
           "fix": "Les trous dans le rang viennent de vieilles graines ou d'une terre froide et mouillée. Utilisez des graines neuves et attendez que la terre se réchauffe. Semez quelques graines par poquet et gardez le plant le plus vigoureux."
         }
-      ],
-      "source": "Culture du panais : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : universités du Connecticut et du Maryland. Conservation : université du Missouri."
+      ]
     },
     "beetroot": {
       "about": "La betterave donne des racines sucrées, et de jeunes feuilles pour la salade. Chaque graine est en fait un petit paquet de graines, qui donne plusieurs plantules. Arrachez tôt celles qui sont en trop, ou laissez-les pousser en petite touffe pour avoir des mini-betteraves. Semez-en un peu à quelques semaines d'intervalle, du printemps au milieu de l'été. Ce sont les racines des semis d'été qui se gardent.",
@@ -764,8 +753,7 @@
           "name": "Mildiou",
           "fix": "Par temps humide, des taches jaune pâle apparaissent sur les feuilles, avec une moisissure gris violacé en dessous. Enlevez les feuilles atteintes et laissez de l'espace entre les plants pour que l'air passe. Arrosez la terre, pas les feuilles."
         }
-      ],
-      "source": "Culture de la betterave : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : universités du Connecticut et du Maryland. Conservation : université du Missouri."
+      ]
     },
     "turnip": {
       "about": "Le navet donne des racines rondes et de jeunes feuilles bien tendres. Les variétés précoces sont prêtes en six semaines environ. Au printemps, semez-en un peu à la fois, mais souvent. Ressemez ensuite à la fin de l'été pour avoir des navets en automne et en hiver. Il a besoin d'une humidité régulière. Dans une terre sèche, les racines restent petites et ligneuses, et la plante fleurit trop tôt.",
@@ -786,8 +774,7 @@
           "name": "Limaces",
           "fix": "Les semis disparaissent en une nuit et on voit des traces de bave. Protégez les jeunes plants, surtout par temps humide."
         }
-      ],
-      "source": "Culture du navet : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : universités du Connecticut et du Maryland."
+      ]
     },
     "chard": {
       "about": "La blette a de grandes feuilles sur des côtes épaisses, blanches, rouges ou jaunes. Vous la cueillez de l'été jusqu'à ce que le froid l'arrête, puis de nouveau au printemps. Un seul semis produit pendant des mois. Elle monte aussi en graines moins vite que l'épinard, et c'est ce qui en fait l'un des légumes-feuilles les plus faciles.",
@@ -808,8 +795,7 @@
           "name": "Mildiou",
           "fix": "Sur des plants trop serrés, par temps humide, des taches pâles apparaissent avec un duvet gris en dessous. Espacez bien les plants et enlevez les feuilles atteintes."
         }
-      ],
-      "source": "Culture de la blette : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : Washington State University. Congélation : National Center for Home Food Preservation (université de Géorgie)."
+      ]
     },
     "chicory": {
       "about": "Ces salades amères sont toutes de la même famille. Le radicchio forme une pomme rouge bien serrée et le pain de sucre un grand cœur vert. La frisée et la scarole font une touffe de feuilles plus lâche. On la couvre pour la priver de lumière, et elle devient plus douce. Semées au début de l'été, elles donnent des feuilles de la fin de l'été jusqu'à l'automne. Si on les sème dehors trop tôt au printemps, elles ont tendance à monter en graines.",
@@ -830,8 +816,7 @@
           "name": "Pourriture du cœur",
           "fix": "Les feuilles du cœur pourrissent quand il est mouillé sous la couverture. Ne couvrez que des plants secs, et seulement quelques-uns à la fois. Vérifiez-les souvent."
         }
-      ],
-      "source": "Culture de la chicorée et du radicchio : RHS. Combien en planter : service d'extension de l'université du Missouri. pH : université de l'Arkansas."
+      ]
     },
     "kale": {
       "about": "De l'automne et tout au long de l'hiver, le chou kale donne des feuilles sans arrêt, et le gel les rend plus douces. C'est le plus rustique et le moins capricieux des choux. Protégez-le des chenilles et des pigeons, et chaque plant vous donnera de nombreuses cueillettes.",
@@ -852,8 +837,7 @@
           "name": "Pigeons",
           "fix": "En hiver, les pigeons déchiquettent les feuilles jusqu'à ne laisser que les côtes et les nervures. Couvrez les plants d'un filet tendu sur des arceaux ou des tuteurs, sans qu'il touche les feuilles."
         }
-      ],
-      "source": "Culture du chou kale : RHS. Combien en planter : services d'extension des universités du Missouri et de Kansas State. pH : Washington State University. Congélation : National Center for Home Food Preservation (université de Géorgie)."
+      ]
     },
     "cabbage": {
       "about": "Il existe des choux de printemps, d'été, d'automne et d'hiver, donc vous pouvez en couper presque toute l'année. Le chou aime une terre ferme et riche. Protégez-le des chenilles, des pigeons et de la mouche du chou. Ne le plantez pas là où un légume de la famille des choux a poussé ces deux dernières années.",
@@ -874,8 +858,7 @@
           "name": "Hernie du chou",
           "fix": "Les plants restent petits et flétrissent aux heures chaudes, et leurs racines sont gonflées et noueuses. Il n'y a pas de remède et la maladie reste des années dans le sol, alors chaulez les sols acides et changez la culture de place chaque année. Élevez les plants en godets pour qu'ils partent avec de bonnes racines, ou choisissez des variétés résistantes."
         }
-      ],
-      "source": "Culture et conservation du chou : RHS. Combien en planter : services d'extension des universités du Missouri et de Kansas State. pH : Washington State University."
+      ]
     },
     "cauliflower": {
       "about": "Chaque plant forme une seule tête blanche au centre, qu'on appelle la pomme. Le chou-fleur est le plus capricieux des choux. Tout ce qui freine sa croissance, comme une terre sèche, un sol pas assez ferme ou une plantation tardive, donne de petites pommes qui se forment trop tôt. Faites-le donc pousser sans à-coups. En pot, choisissez une variété mini.",
@@ -896,8 +879,7 @@
           "name": "Chenilles du chou",
           "fix": "Du début de l'été à l'automne, vous trouvez des trous dans les feuilles et des chenilles vertes. Couvrez les plants d'un filet anti-insectes fin dès le jour de la plantation. Enlevez les petits tas d'œufs jaunes que vous trouvez sous les feuilles."
         }
-      ],
-      "source": "Culture et conservation du chou-fleur : RHS. Combien en planter : services d'extension des universités du Missouri et de Kansas State. pH : université du Minnesota."
+      ]
     },
     "broccoli": {
       "about": "Ce que vous mangez, c'est une tête de boutons floraux verts. Une fois la tête principale coupée, des pousses latérales continuent de venir pendant des semaines. Récoltez avant que les boutons s'ouvrent en fleurs jaunes, ce qui va vite quand il fait chaud. Le brocoli à jets est un type plus rustique qui passe l'hiver et produit au printemps.",
@@ -918,8 +900,7 @@
           "name": "Pigeons",
           "fix": "Les pigeons déchiquettent les feuilles jusqu'à ne laisser que les côtes et les nervures. Couvrez les plants d'un filet tendu sur des arceaux ou des tuteurs, sans qu'il touche les feuilles."
         }
-      ],
-      "source": "Culture et conservation du brocoli : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : Washington State University. Taille du pot : Texas A&M AgriLife."
+      ]
     },
     "brussels_sprouts": {
       "about": "Les choux de Bruxelles poussent le long de la haute tige, et vous les cueillez tout l'automne et tout l'hiver. Ils sont plus doux après les gelées. Les plants restent longtemps en terre et ont besoin d'un sol ferme. Tassez la terre avant de planter, puis appuyez fort autour de chaque plant, sinon les choux restent lâches.",
@@ -940,8 +921,7 @@
           "name": "Hernie du chou",
           "fix": "Les plants restent petits et flétrissent aux heures chaudes, et leurs racines sont gonflées et noueuses. Il n'y a pas de remède et la maladie reste des années dans le sol, alors chaulez les sols acides jusqu'à un pH d'au moins 6,5. Changez les choux de planche chaque année et élevez les plants en godets, pour qu'ils partent avec de bonnes racines."
         }
-      ],
-      "source": "Culture et conservation des choux de Bruxelles : RHS. Combien en planter : service d'extension de Kansas State. pH : université de Géorgie. Congélation : National Center for Home Food Preservation (université de Géorgie)."
+      ]
     },
     "kohlrabi": {
       "about": "Ce que vous mangez, c'est une tige renflée qui forme une boule croquante juste au-dessus du sol. Elle a le goût d'un chou doux et sucré. Le chou-rave pousse vite, alors semez un petit rang à quelques semaines d'intervalle, du printemps à la fin de l'été, plutôt que tout d'un coup. Récoltez-le jeune, car une boule qu'on laisse grossir devient fibreuse.",
@@ -962,8 +942,7 @@
           "name": "Boules fibreuses",
           "fix": "La chair devient dure et filandreuse après un temps chaud et sec, ou quand vous récoltez trop tard. Arrosez par temps sec et récoltez avant que la boule dépasse la taille d'une balle de tennis."
         }
-      ],
-      "source": "Culture du chou-rave : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : universités du Connecticut et du Maryland. Conservation : université du Missouri."
+      ]
     },
     "onion_sets": {
       "about": "Les bulbilles sont de petits oignons cultivés l'année d'avant. Vous les plantez, et elles deviennent de vrais oignons. C'est la façon la plus simple de cultiver des oignons. Enfoncez chaque bulbille en laissant juste dépasser la pointe, et tassez la terre pour que les oiseaux ne l'arrachent pas.",
@@ -984,8 +963,7 @@
           "name": "Mouche de l'oignon",
           "fix": "Les jeunes plants jaunissent, flétrissent et meurent, pendant que des asticots mangent les racines et le bulbe. Arrachez les plants atteints et détruisez-les. Couvrez la culture d'un filet anti-insectes fin."
         }
-      ],
-      "source": "Culture de l'oignon : RHS. Combien en planter : service d'extension de Kansas State. pH : université du Connecticut."
+      ]
     },
     "onion": {
       "about": "Les oignons de semis se gardent tout l'hiver. Ils coûtent moins cher que les bulbilles, ces petits bulbes qu'on plante à la place, et il en existe plus de variétés. Ils montent aussi moins facilement en graines. Semez au début du printemps, à l'intérieur ou directement en place. Éclaircissez les semis en deux fois, pour que chaque bulbe ait de la place.",
@@ -1006,8 +984,7 @@
           "name": "Mauvaises herbes",
           "fix": "Les semis d'oignon sont fins et poussent lentement, alors les mauvaises herbes les étouffent vite. Désherbez souvent à la main tant qu'ils sont petits."
         }
-      ],
-      "source": "Culture de l'oignon : RHS. Combien en planter : service d'extension de Kansas State. pH : université du Connecticut."
+      ]
     },
     "leek": {
       "about": "Vous pouvez arracher des poireaux de la fin de l'été et tout au long de l'hiver. Semez-les en pépinière ou en godets. Quand les jeunes plants sont à peu près gros comme un crayon, repiquez-les dans des trous profonds faits au plantoir. Remplissez chaque trou d'eau. En plantant profond, vous obtenez un long fût blanc.",
@@ -1028,8 +1005,7 @@
           "name": "Teigne du poireau",
           "fix": "Des chenilles creusent des galeries dans les feuilles et laissent des plages blanches comme du papier. Coupez les feuilles abîmées. Le même filet fin empêche le papillon d'entrer."
         }
-      ],
-      "source": "Culture du poireau : RHS. pH : université du Connecticut."
+      ]
     },
     "celery": {
       "about": "Le plus facile, c'est le céleri autoblanchissant, dont les côtes restent pâles sans qu'on ait à les couvrir. Plantez-le en carré plutôt qu'en rang, pour que les plants se fassent de l'ombre sur les côtes. Le céleri a besoin de chaleur et d'un arrosage régulier. De jeunes plants restés longtemps sous 10 °C peuvent fleurir et monter en graines. Ne les plantez donc dehors qu'une fois que les nuits restent douces.",
@@ -1050,8 +1026,7 @@
           "name": "Limaces et escargots",
           "fix": "Les limaces adorent le céleri et mangent les jeunes plants comme les côtes. Protégez vos plants, surtout par temps humide."
         }
-      ],
-      "source": "Culture du céleri : RHS. pH : universités du Connecticut et du Maryland."
+      ]
     },
     "fennel": {
       "about": "Le fenouil de Florence forme un bulbe renflé au goût d'anis, à la base de ses feuilles. Le principal souci, c'est la montée en graines, quand il fleurit au lieu de faire un bulbe. Pour l'éviter, semez-le au début de l'été plutôt qu'au printemps et choisissez une variété résistante à la montée. Semez-le en plaque alvéolée, une petite plaque à cases séparées, pour ne pas déranger les racines. Quand la base commence à grossir, buttez-la pour qu'elle reste blanche et douce.",
@@ -1068,8 +1043,7 @@
           "name": "Limaces et escargots",
           "fix": "Ils mangent les semis et les jeunes plants. Protégez les plants par temps humide. Désherbez à la main autour d'eux, car les mauvaises herbes servent de cachette aux limaces."
         }
-      ],
-      "source": "Culture du fenouil : RHS. pH : Utah State University et université de l'Arkansas."
+      ]
     },
     "potato": {
       "about": "Les pommes de terre primeurs se récoltent au début de l'été. Les pommes de terre de conservation sortent de terre à l'automne et se gardent tout l'hiver. Pendant la pousse, buttez les plants à quelques semaines d'intervalle, en ramenant de la terre autour des tiges. Cela protège les pousses du gel, et les pommes de terre restent dans le noir, donc elles ne verdissent pas.",
@@ -1090,8 +1064,7 @@
           "name": "Pommes de terre vertes",
           "fix": "Les pommes de terre exposées à la lumière verdissent et deviennent toxiques. Buttez bien pour qu'elles restent couvertes de terre, et stockez-les dans le noir. Jetez les pommes de terre vertes."
         }
-      ],
-      "source": "Culture de la pomme de terre : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : université de Géorgie. Taille du pot : Cornell Cooperative Extension. Conservation : université du Missouri."
+      ]
     },
     "asparagus": {
       "about": "L'asperge revient chaque année. Une bonne aspergeraie donne des asperges tous les printemps pendant 20 ans ou plus. Plantez les griffes, les jeunes touffes de racines, dans une planche sans mauvaises herbes où elles resteront pour de bon. Ne coupez aucune asperge les deux premières années, pour que les racines prennent des forces.",
@@ -1112,8 +1085,7 @@
           "name": "Pourriture des racines",
           "fix": "En terre lourde et mouillée, les plants jaunissent et dépérissent par endroits. Si votre terre est lourde, cultivez l'asperge en planche surélevée. Ne replantez jamais de griffes là où il y a déjà eu des asperges."
         }
-      ],
-      "source": "Culture de l'asperge : RHS. Combien en planter : services d'extension des universités du Missouri et de Kansas State. pH : Cornell et université du Maryland."
+      ]
     },
     "rhubarb": {
       "about": "La rhubarbe revient année après année, et on cueille ses tiges acidulées du printemps au début de l'été. Ne mangez que les tiges. Les feuilles contiennent de l'acide oxalique et il ne faut jamais les manger. Une touffe produit pendant de nombreuses années. Tous les cinq ans environ, arrachez-la, coupez-la en quelques morceaux et replantez-les pour qu'elle reste vigoureuse.",
@@ -1134,8 +1106,7 @@
           "name": "Limaces et escargots",
           "fix": "Ils mangent les jeunes pousses au printemps. Allez voir les plantes à la nuit tombée et ramassez-les."
         }
-      ],
-      "source": "Culture de la rhubarbe : RHS. Combien en planter : service d'extension de l'université du Missouri. pH : Cornell et université du Maryland."
+      ]
     },
     "artichoke": {
       "about": "Ce qu'on mange dans l'artichaut, c'est le bouton de fleur, avant qu'il s'ouvre. Les boutons poussent sur une grande plante au feuillage argenté qui revient chaque année. Donnez-lui de la place, du soleil et une terre qui s'égoutte vite. Les hivers froids et humides la tuent plus souvent que le gel tout seul. Le premier été, coupez les tiges à fleurs pour que la plante s'installe.",
@@ -1156,8 +1127,7 @@
           "name": "Pertes en hiver",
           "fix": "Les plantes pourrissent ou meurent pendant les hivers froids et humides, surtout les jeunes. À la fin de l'automne, rabattez les tiges et couvrez le pied d'une épaisse couche de paille ou de feuilles. Retirez la protection au printemps."
         }
-      ],
-      "source": "Culture de l'artichaut : RHS et service d'extension de Utah State. pH : Cornell. Conservation : Utah State."
+      ]
     },
     "tomato": {
       "about": "Du plein été jusqu'aux premières gelées, les tomates n'arrêtent pas de mûrir. Attachez les variétés hautes à un tuteur et gardez-les sur une seule tige en pinçant les gourmands. Les variétés buissonnantes restent compactes et vont bien en pot.",
@@ -1178,8 +1148,7 @@
           "name": "Fruits éclatés",
           "fix": "Les fruits qui mûrissent se fendent quand une grosse pluie ou un gros arrosage arrive après une période sèche. Gardez la terre humide de façon régulière et mangez vite les fruits éclatés."
         }
-      ],
-      "source": "Culture de la tomate : RHS. Combien en planter : services d'extension des universités du Missouri et de Kansas State. pH : université de Géorgie. Conservation : université de l'Arizona."
+      ]
     },
     "pepper": {
       "about": "Vous pouvez manger les poivrons verts, ou les laisser virer au rouge, au jaune ou à l'orange. Ils ont besoin d'un été long et chaud. Là où les étés sont frais, ils réussissent mieux en serre ou dans un coin ensoleillé et abrité. Attachez chaque pied à un tuteur, car les tiges sont cassantes et se brisent quand elles sont chargées de fruits.",
@@ -1200,8 +1169,7 @@
           "name": "Chute des fleurs",
           "fix": "Les boutons et les fleurs tombent sans donner de fruits quand la terre se dessèche, par forte chaleur ou quand les nuits sont froides. Gardez la terre humide de façon régulière. Les jours chauds, ouvrez la serre et ombrez-la."
         }
-      ],
-      "source": "Culture du poivron : RHS. Combien en planter : services d'extension de Kansas State et de Virginia Tech. pH : Virginia Tech. Conservation : Kansas State et université du Missouri."
+      ]
     },
     "chilli": {
       "about": "Le piment s'utilise frais, séché ou au vinaigre. Il a besoin de chaleur tout l'été. Cultivez-le donc en serre, sur un rebord de fenêtre ensoleillé ou dehors dans un coin chaud et abrité. En pot, vous pouvez le rentrer avant le froid. L'hiver, gardez-le dans un endroit lumineux et chaud. Arrosez-le alors très peu.",
@@ -1222,8 +1190,7 @@
           "name": "Trop de chaleur",
           "fix": "Au-dessus de 30 °C environ, les fleurs tombent et peu de fruits se forment. Ouvrez la serre pour l'aérer et ombrez-la. Mouillez le sol tous les jours."
         }
-      ],
-      "source": "Culture et conservation du piment : RHS. pH : Virginia Tech (poivrons)."
+      ]
     },
     "aubergine": {
       "about": "Les aubergines peuvent être violettes, blanches ou striées. Elles demandent plus de chaleur que les tomates, et environ cinq mois entre le semis et la récolte. Quand l'été est frais, cultivez-les en serre ou dans le coin le plus ensoleillé et le plus abrité du jardin. Pincez la tête vers 30 cm pour que la plante se ramifie. Sur les variétés à gros fruits, gardez cinq ou six fruits par pied.",
@@ -1244,8 +1211,7 @@
           "name": "Pucerons et mouches blanches",
           "fix": "De petits insectes sucent la sève sous les feuilles, qui deviennent collantes et pâles. Regardez souvent le revers des feuilles et lavez les petites colonies. En serre, des pièges jaunes collants attrapent les mouches blanches."
         }
-      ],
-      "source": "Culture de l'aubergine : RHS. Combien en planter : services d'extension de Kansas State et de Virginia Tech. pH : Virginia Tech. Conservation : Kansas State et université du Missouri."
+      ]
     },
     "cucumber": {
       "about": "Les premiers concombres se cueillent au milieu de l'été. La plupart des variétés grimpent, alors palissez-les sur un tuteur, un filet ou un treillage. Vous gagnez ainsi de la place et les fruits restent propres. Les variétés de serre ne font en général que des fleurs femelles, donc enlevez les fleurs mâles qui apparaissent. Les variétés de plein air, elles, ont besoin de leurs fleurs mâles pour être pollinisées.",
@@ -1266,8 +1232,7 @@
           "name": "Limaces et escargots",
           "fix": "Les jeunes plants se font dévorer, surtout par temps humide. Protégez-les après la plantation et allez les voir à la tombée du jour. Si vous palissez les plants vers le haut, les fruits restent hors de portée."
         }
-      ],
-      "source": "Culture du concombre : RHS. Combien en planter : Virginia Tech. pH : université Cornell. Conservation : Kansas State et université du Missouri."
+      ]
     },
     "courgette": {
       "about": "Les courgettes se cueillent petites, tout l'été, et leurs fleurs se mangent aussi. Un seul pied s'étale largement et donne beaucoup de fruits. Cueillez souvent. Une courgette oubliée quelques jours devient une grosse courge et ralentit la plante.",
@@ -1288,8 +1253,7 @@
           "name": "Fruits qui pourrissent ou ne nouent pas",
           "fix": "Quand le début de l'été est frais, peu d'insectes transportent le pollen et les petits fruits pourrissent par le bout. Ça passe quand il fait plus chaud. Vous pouvez aussi les polliniser à la main avec une fleur mâle."
         }
-      ],
-      "source": "Culture de la courgette : RHS. Combien en planter : Virginia Tech. pH : Virginia Tech. Conservation : Kansas State et université du Missouri."
+      ]
     },
     "pumpkin": {
       "about": "Les potirons mûrissent à l'automne et se gardent une bonne partie de l'hiver. Les tiges courent très loin, alors donnez-leur beaucoup de place. Pour de gros potirons, gardez-en deux ou trois par pied. Pour un potiron géant, n'en gardez qu'un.",
@@ -1310,8 +1274,7 @@
           "name": "Limaces et escargots",
           "fix": "Les jeunes plants et les fleurs se font dévorer. Protégez les plants après la plantation, surtout par temps humide."
         }
-      ],
-      "source": "Culture et conservation du potiron : RHS. Maturité : université du Minnesota. Combien en planter : Kansas State et Virginia Tech. pH : Virginia Tech."
+      ]
     },
     "winter_squash": {
       "about": "La butternut, la courge poivrée et le potimarron sont tous des courges d'hiver. Elles ont la peau dure et se gardent tout l'hiver. Les variétés coureuses s'étalent très loin. Les plus petites peuvent grimper sur un support solide. Laissez les fruits sur le pied jusqu'à ce qu'ils soient bien mûrs, car une courge pas mûre ne se garde pas.",
@@ -1332,8 +1295,7 @@
           "name": "Petits fruits qui avortent",
           "fix": "Par temps frais, peu d'insectes visitent les fleurs, alors les petits fruits se flétrissent ou pourrissent. Pour polliniser à la main, déposez le pollen d'une fleur mâle dans une fleur femelle. Vous reconnaissez la femelle au petit fruit qu'elle porte derrière la fleur."
         }
-      ],
-      "source": "Culture des courges : RHS. Maturité et conservation : université du Minnesota et RHS. Combien en planter : Kansas State et Virginia Tech. pH : Virginia Tech."
+      ]
     },
     "green_beans": {
       "about": "Les haricots verts se cueillent jeunes, quand les gousses sont encore tendres. Les haricots nains montent à environ 45 cm et vont bien en pot. Les haricots à rames ont besoin de grandes rames, mais ils produisent plus longtemps. Le gel les tue et ils pourrissent dans une terre froide et mouillée, alors ne semez que quand la terre s'est réchauffée.",
@@ -1354,8 +1316,7 @@
           "name": "Chute des fleurs",
           "fix": "Par temps chaud, sec ou venteux, les fleurs tombent sans donner de gousses. Gardez la terre humide, surtout pendant la floraison."
         }
-      ],
-      "source": "Culture du haricot : RHS et Virginia Tech. Combien en planter : services d'extension de Kansas State et Texas A&M. pH : Virginia Tech et Penn State."
+      ]
     },
     "sweetcorn": {
       "about": "Plantez le maïs doux en carré, sur plusieurs rangs courts, plutôt qu'en un seul long rang. C'est le vent qui transporte le pollen, et seul un carré donne des épis bien remplis. Tenez les variétés supersucrées à l'écart des autres maïs doux, sinon les grains deviennent farineux.",
@@ -1376,8 +1337,7 @@
           "name": "Charbon du maïs",
           "fix": "De grosses boursouflures gris-blanc poussent sur les épis et les tiges, puis éclatent en poudre noire. Coupez-les avant qu'elles éclatent et jetez-les. L'année suivante, cultivez le maïs ailleurs."
         }
-      ],
-      "source": "Culture du maïs doux : RHS. Combien en planter : services d'extension de Kansas State et de l'université du Missouri. pH : universités du Connecticut et du Maryland. Conservation : université du Missouri."
+      ]
     },
     "strawberry": {
       "about": "Les fraisiers reviennent chaque année. Les variétés non remontantes donnent leurs fraises au début de l'été. Les remontantes produisent de l'été jusqu'à l'automne. Une planche donne une bonne récolte pendant trois ou quatre ans. Ensuite, replantez ailleurs pour éviter les maladies du sol. Prenez des stolons enracinés, les jeunes plants que les vieux pieds envoient autour d'eux.",
@@ -1398,8 +1358,7 @@
           "name": "Otiorhynque",
           "fix": "En pot, les plants flétrissent et s'effondrent parce que des larves blanches, recourbées en C, mangent les racines. À la fin de l'été, arrosez le terreau avec un traitement biologique. Il contient de minuscules vers appelés nématodes."
         }
-      ],
-      "source": "Culture des fraises : RHS. Taille du pot : université d'État de l'Iowa. pH : université Cornell. Conservation : Kansas State et université du Missouri."
+      ]
     },
     "melon": {
       "about": "Les melons mûrissent à la fin de l'été et ont besoin de vraie chaleur. Là où les étés sont frais, cultivez-les en serre, sous tunnel ou sous châssis. Pour que les fruits arrivent à maturité, gardez-en jusqu'à quatre par pied en plein air, et quatre à six sous abri. Enlevez les autres quand ils font environ 2,5 cm.",
@@ -1420,8 +1379,7 @@
           "name": "Araignée rouge",
           "fix": "Sous abri, quand l'air est sec, les feuilles se couvrent de petits points clairs et de fines toiles. Par temps chaud, mouillez le sol de la serre et bassinez les plants."
         }
-      ],
-      "source": "Culture du melon : RHS. Maturité : université du Minnesota. Combien en planter : Virginia Tech et Kansas State. pH : Virginia Tech. Conservation : Kansas State et université du Missouri."
+      ]
     },
     "watermelon": {
       "about": "La pastèque a besoin d'un été long et chaud. Dans une région fraîche, choisissez une petite variété précoce et cultivez-la sous abri. Contrairement aux autres melons, elle ne mûrit plus une fois cueillie. Il faut donc juger si elle est mûre pendant qu'elle est encore sur le pied.",
@@ -1442,8 +1400,7 @@
           "name": "Limaces et escargots",
           "fix": "Ils mangent les jeunes plants. Protégez-les une fois mis en place, surtout par temps humide."
         }
-      ],
-      "source": "Culture de la pastèque : RHS. Maturité et conservation : université du Minnesota. Combien en planter : Virginia Tech et Kansas State. pH : université du Maryland."
+      ]
     },
     "basil": {
       "about": "Le basilic ne vit qu'un été et ne supporte pas le froid. Ses feuilles parfumées se cueillent du début de l'été jusqu'aux premières nuits froides. Pincez le bout des tiges, et la plante reste touffue et bien feuillue. Il pousse bien en pot, dans un coin chaud, ensoleillé et à l'abri du vent.",
@@ -1464,8 +1421,7 @@
           "name": "Limaces et escargots",
           "fix": "Limaces et escargots peuvent dévorer un jeune plant en une nuit. Cultivez le basilic en pot, puis allez voir à la nuit tombée et ramassez-les."
         }
-      ],
-      "source": "Culture du basilic : RHS. pH : services d'extension de Clemson et de l'université du Connecticut."
+      ]
     },
     "parsley": {
       "about": "Frisé ou plat, le persil vit deux ans, mais vous ne le gardez qu'un an. La deuxième année, il fleurit et ses feuilles sont moins bonnes, alors semez-en chaque année. Les graines sont lentes. En pleine terre, elles peuvent mettre jusqu'à six semaines à lever, donc marquez le rang et gardez-le humide.",
@@ -1486,8 +1442,7 @@
           "name": "Levée lente",
           "fix": "Rien ne sort pendant des semaines, et on rebêche souvent le rang par erreur. Faites tremper les graines une nuit avant de semer. Gardez la terre humide et patientez jusqu'à six semaines."
         }
-      ],
-      "source": "Culture du persil : RHS. pH : Cornell et université du Maryland."
+      ]
     },
     "coriander": {
       "about": "Les feuilles de coriandre sont vite prêtes, et les graines viennent plus tard. Quand il fait chaud ou que la terre est sèche, les plants montent vite en fleurs. Alors semez-en un peu tous les mois environ dès le printemps, plutôt que tout d'un coup. Elle pousse bien en pot.",
@@ -1508,8 +1463,7 @@
           "name": "Pucerons",
           "fix": "De petits insectes verts ou noirs s'entassent au bout des tiges et affaiblissent la plante. Enlevez-les avec les doigts ou à l'eau. Laissez faire les coccinelles, qui les mangent."
         }
-      ],
-      "source": "Culture de la coriandre : RHS. pH : université du Connecticut. Taille du pot : service d'extension de l'Oregon State."
+      ]
     },
     "dill": {
       "about": "L'aneth donne des feuilles fines comme des plumes, puis des graines. Il a une seule longue racine et déteste être déplacé. Semez-le donc en place, un peu à la fois et à quelques semaines d'intervalle, du milieu du printemps au plein été. Comme la coriandre, il monte en graines par temps chaud et sec, c'est-à-dire qu'il fleurit trop tôt.",
@@ -1530,8 +1484,7 @@
           "name": "Limaces et escargots",
           "fix": "Par temps humide, ils mangent les semis tendres. Allez voir à la nuit tombée et ramassez-les."
         }
-      ],
-      "source": "Culture de l'aneth : RHS. pH : université du Connecticut."
+      ]
     },
     "chervil": {
       "about": "Le cerfeuil est une petite herbe délicate, au léger goût d'anis. Il aime la fraîcheur et la mi-ombre. En plein soleil, il fleurit trop tôt, alors c'est au printemps et à l'automne qu'il réussit le mieux. Semez-en un peu à quelques semaines d'intervalle pour en avoir sans interruption.",
@@ -1548,8 +1501,7 @@
           "name": "Pucerons",
           "fix": "De petits insectes verts se regroupent sur les feuilles et les pousses tendres. Enlevez-les avec les doigts ou à l'eau et laissez les coccinelles manger le reste."
         }
-      ],
-      "source": "Culture du cerfeuil : RHS. pH : université du Connecticut."
+      ]
     },
     "chives": {
       "about": "La ciboulette a des feuilles au goût doux d'oignon, et ses fleurs violettes se mangent aussi. La touffe repart chaque printemps. Tous les trois ou quatre ans, arrachez-la, séparez-la en petites touffes et replantez-les pour qu'elle reste vigoureuse.",
@@ -1566,8 +1518,7 @@
           "name": "Pucerons",
           "fix": "De petits pucerons verts se regroupent sur les feuilles et les tiges des fleurs. Enlevez-les avec les doigts ou avec un jet d'eau."
         }
-      ],
-      "source": "Culture de la ciboulette : RHS. pH : université du Minnesota."
+      ]
     },
     "thyme": {
       "about": "Le thym reste vert toute l'année, alors vous pouvez le cueillir frais en toute saison ou le faire sécher. C'est un petit arbrisseau qui demande du soleil et une terre où l'eau s'écoule vite. Une terre mouillée en hiver le tue plus souvent que le froid. Au bout de quelques années, les pieds deviennent ligneux. Remplacez-les par de nouveaux plants obtenus par bouture.",
@@ -1588,8 +1539,7 @@
           "name": "Chrysomèle du romarin",
           "fix": "De petits coléoptères rayés de vert et de violet métallique mangent les feuilles de la fin de l'été au printemps. Leurs larves grises les mangent aussi. Ramassez-les à la main ou secouez la plante au-dessus d'une feuille de papier."
         }
-      ],
-      "source": "Culture du thym : RHS. pH : laboratoire d'analyse des sols de l'université du Connecticut."
+      ]
     },
     "rosemary": {
       "about": "Vous pouvez cueillir le romarin toute l'année, car cet arbuste garde ses feuilles en toute saison. Plantez-le en plein soleil, dans une terre qui s'égoutte vite. Une terre lourde et mouillée le tue plus vite que le froid. Dans les régions froides, mettez-le contre un mur ensoleillé ou dans un pot que vous pourrez mettre à l'abri.",
@@ -1610,8 +1560,7 @@
           "name": "Crachat de coucou",
           "fix": "Des amas d'écume blanche apparaissent sur les pousses à la fin du printemps. Chacun cache un petit insecte qui suce la sève. L'insecte fait peu de dégâts, alors essuyez l'écume ou rincez-la à l'eau."
         }
-      ],
-      "source": "Culture du romarin : RHS. pH : Texas A&M AgriLife Extension."
+      ]
     },
     "oregano": {
       "about": "L'origan s'utilise frais ou séché. Il s'étale avec le temps et revient chaque année. En hiver, presque tout le feuillage disparaît, et de nouvelles pousses sortent au printemps. Il a le plus de goût en plein soleil, dans une terre pauvre qui s'égoutte vite. Le meilleur moment pour le cueillir, c'est juste avant l'ouverture des fleurs.",
@@ -1632,8 +1581,7 @@
           "name": "Pyrale de la menthe",
           "fix": "En été, de petites chenilles mangent les feuilles et les relient avec des fils de soie. Les dégâts sont en général légers. Si ça vous gêne, retirez les chenilles à la main."
         }
-      ],
-      "source": "Culture de l'origan : RHS. pH : laboratoire d'analyse des sols de l'université du Connecticut (marjolaine) et NC State Extension."
+      ]
     },
     "sage": {
       "about": "La sauge est un arbuste qui garde toute l'année ses feuilles douces, d'un vert grisé. Vous pouvez donc la cueillir en toute saison. Elle demande du soleil et une terre qui ne reste jamais détrempée. Au bout de six ou sept ans, les pieds deviennent ligneux et dégarnis. Remplacez-les alors par de nouveaux plants obtenus par bouture.",
@@ -1654,8 +1602,7 @@
           "name": "Pied ligneux et dégarni",
           "fix": "Les vieux pieds font de longues tiges nues avec peu de feuilles. Taillez-les légèrement chaque printemps. Après quelques années, remplacez le pied par des boutures prises sur les jeunes pousses tendres à la fin du printemps."
         }
-      ],
-      "source": "Culture de la sauge : RHS. pH : UC Master Gardeners, université de Californie."
+      ]
     },
     "mint": {
       "about": "La menthe pousse vite, vit des années et sert pour les tisanes, les boissons et la cuisine. Ses racines courent vite sous terre et envahissent la planche. Cultivez-la donc en pot, ou enterrez un pot sans fond en laissant le bord dépasser du sol. Elle disparaît en hiver et repart au printemps.",
@@ -1676,8 +1623,7 @@
           "name": "Chrysomèle de la menthe",
           "fix": "En été, de petits coléoptères bleu-vert brillants et leurs larves font des trous dans les feuilles. Ramassez-les. La plante repart en général."
         }
-      ],
-      "source": "Culture de la menthe : RHS. pH : ministère des Industries primaires de Nouvelle-Galles du Sud. Engrais en pot : université de l'Arizona."
+      ]
     },
     "tulip": {
       "about": "Les tulipes donnent de grandes fleurs éclatantes du milieu à la fin du printemps. Plantez les bulbes tard à l'automne, dans une terre bien drainée qui ne reste pas humide. Plantés tard, les bulbes attrapent moins souvent le feu de la tulipe, une maladie causée par un champignon. Beaucoup de tulipes ne fleurissent bien que la première année. Aux endroits qui comptent le plus, plantez des bulbes neufs chaque année.",
@@ -1698,8 +1644,7 @@
           "name": "Peu ou pas de fleurs",
           "fix": "À partir de la deuxième année, vous avez des feuilles mais pas de fleurs, ou seulement de petites. Plantez les bulbes à une profondeur d'au moins trois fois leur hauteur et nourrissez les pots tant que les feuilles sont là. Remplacez les bulbes fatigués par des neufs."
         }
-      ],
-      "source": "Culture de la tulipe : RHS. pH : laboratoire d'analyse des sols de l'université du Connecticut. Taille du pot : université Purdue."
+      ]
     },
     "daffodil": {
       "about": "Les narcisses jaunes et blancs fleurissent de la fin de l'hiver au milieu du printemps. Au soleil ou à mi-ombre, ils reviennent pendant de nombreuses années et forment peu à peu des touffes. Une seule chose à retenir : laissez les feuilles faner toutes seules après la floraison, car elles nourrissent les fleurs de l'année suivante.",
@@ -1720,8 +1665,7 @@
           "name": "Bulbes qui pourrissent",
           "fix": "Les bulbes ramollissent et pourrissent par la base, dans une terre humide ou pendant le stockage. Ne plantez que des bulbes fermes, dans une terre bien drainée. Jetez ceux qui sont mous."
         }
-      ],
-      "source": "Culture du narcisse : RHS. pH : laboratoire d'analyse des sols de l'université du Connecticut. Taille du pot : université Purdue."
+      ]
     },
     "crocus": {
       "about": "Les crocus poussent à partir de cormes, qui ressemblent à de petits bulbes, et fleurissent à la fin de l'hiver et au début du printemps. Pour les abeilles, c'est l'un des premiers repas de l'année. Ils reviennent chaque année et s'étendent en larges tapis dans les massifs et le gazon court. Laissez les feuilles faner après la floraison. Dans une pelouse, ne tondez pas avant.",
@@ -1741,8 +1685,7 @@
           "name": "Peu de fleurs",
           "fix": "Vous avez de moins en moins de fleurs chaque année. Souvent, les feuilles ont été tondues ou coupées avant de faner, ou l'endroit est devenu trop ombragé. Laissez les feuilles tranquilles et déplacez les touffes vers un endroit plus ensoleillé une fois qu'elles ont fané pour l'année."
         }
-      ],
-      "source": "Culture du crocus : RHS. pH : laboratoire d'analyse des sols de l'université du Connecticut. Taille du pot : université Purdue."
+      ]
     },
     "sunflower": {
       "about": "Les tournesols donnent de grandes fleurs d'été, et des graines pour vous ou pour les oiseaux. Les variétés hautes ont besoin d'un tuteur solide ou d'un mur où les attacher. Les variétés naines restent basses et vont bien en pot. Protégez les jeunes plants des limaces jusqu'à ce qu'ils soient robustes.",
@@ -1763,8 +1706,7 @@
           "name": "Tiges couchées",
           "fix": "Les grandes tiges penchent ou cassent avec le vent ou après la pluie. Attachez-les tôt à un tuteur solide, ou cultivez-les contre un mur ou une clôture."
         }
-      ],
-      "source": "Culture du tournesol : RHS. pH : université du Minnesota."
+      ]
     },
     "marigold": {
       "about": "Les œillets d'Inde et les roses d'Inde fleurissent en orange vif et en jaune, du début de l'été jusqu'aux premières gelées. Ils vont bien en massif, en pot et entre les légumes. Ils sont faciles à cultiver, mais les limaces adorent les jeunes plants. Enlevez les fleurs fanées, et il en revient sans arrêt.",
@@ -1785,8 +1727,7 @@
           "name": "Araignée rouge",
           "fix": "Par temps chaud et sec, les feuilles pâlissent et se couvrent de petits points, avec de fines toiles, surtout en serre et en pot. Arrosez bien les plants. Brumisez ou passez au jet le revers des feuilles."
         }
-      ],
-      "source": "Culture de l'œillet d'Inde : RHS. pH : laboratoire des sols de l'université du Connecticut."
+      ]
     },
     "calendula": {
       "about": "Du début de l'été jusqu'en automne, le souci donne des fleurs orange et jaunes. Il ne vit qu'un an mais supporte le froid. Ses pétales se mangent et colorent les salades et le riz. Il pousse dans presque toutes les terres et se ressème tout seul tout autour. Semé à l'automne, il passe l'hiver et fleurit tôt l'année suivante.",
@@ -1807,8 +1748,7 @@
           "name": "Limaces et escargots",
           "fix": "Par temps humide, ils mangent les semis en une nuit. Protégez les jeunes plants la nuit jusqu'à ce qu'ils soient bien développés."
         }
-      ],
-      "source": "Culture du souci : RHS. pH : université d'État de l'Utah."
+      ]
     },
     "nasturtium": {
       "about": "La capucine rampe sur le sol ou grimpe. Ses fleurs vives et ses feuilles poivrées se mangent. Elle réussit le mieux en terre pauvre et bien drainée. Une terre riche donne une masse de feuilles et peu de fleurs. Elle est facile à faire pousser à partir de graines, même pour les enfants.",
@@ -1829,8 +1769,7 @@
           "name": "Beaucoup de feuilles, peu de fleurs",
           "fix": "De grosses feuilles luxuriantes cachent quelques rares fleurs, à cause d'une terre riche ou d'engrais. Arrêtez l'engrais. L'année prochaine, semez-la dans un coin plus pauvre et ensoleillé."
         }
-      ],
-      "source": "Culture de la capucine : RHS et université du Maryland."
+      ]
     },
     "zinnia": {
       "about": "Les zinnias sont des fleurs à couper aux couleurs vives, du plein été jusqu'aux premières gelées. Plus vous en coupez, plus ils fleurissent. Ils adorent la chaleur et le soleil, et ils ont du mal par temps froid et humide. Ils n'aiment pas qu'on dérange leurs racines. Semez-les donc là où ils fleuriront, ou dans de petits godets.",
@@ -1851,8 +1790,7 @@
           "name": "Limaces et escargots",
           "fix": "Ils mangent les semis en une nuit. Protégez-les la nuit, ou élevez-les en petits godets et plantez-les quand ils sont bien solides."
         }
-      ],
-      "source": "Culture du zinnia : RHS. pH : université de Floride (IFAS)."
+      ]
     },
     "cosmos": {
       "about": "Le cosmos est une grande plante légère qui ne vit qu'une saison. Il a un feuillage plumeux et des fleurs qui ressemblent à des marguerites, du plein été jusqu'aux premières gelées. Elles sont parfaites pour les bouquets. Il fleurit le mieux en terre pauvre ou ordinaire. Une terre riche donne de grandes plantes pleines de feuilles avec peu de fleurs. Les variétés naines vont bien en pot.",
@@ -1873,8 +1811,7 @@
           "name": "Plantes qui se couchent",
           "fix": "Les grandes plantes se couchent avec le vent et la pluie. Pincez la tête vers 30 cm pour que les plantes deviennent plus touffues. Soutenez-les avec des tuteurs ou des rames."
         }
-      ],
-      "source": "Culture du cosmos : RHS. pH : laboratoire des sols de l'université du Connecticut."
+      ]
     },
     "sweet_pea": {
       "about": "Les pois de senteur grimpent et donnent des fleurs parfumées à couper dès le début de l'été. Donnez-leur des tuteurs, un filet ou un grillage où grimper. Pincez la tête quand ils font environ 10 cm, et les plants deviennent plus touffus. La seule règle : coupez sans arrêt, car dès que des gousses se forment, la floraison s'arrête. Les gousses ressemblent à des petits pois, mais elles sont toxiques.",
@@ -1895,8 +1832,7 @@
           "name": "Chute des boutons",
           "fix": "Après des nuits froides, ou quand les racines sont au sec, les boutons jaunissent et tombent avant de s'ouvrir. Gardez la terre humide. En général, ça s'arrête quand le temps se stabilise."
         }
-      ],
-      "source": "Culture du pois de senteur : RHS. pH : université du Missouri. Oïdium : université d'État de l'Oregon."
+      ]
     },
     "lavender": {
       "about": "La lavande est un petit arbuste qui reste vert toute l'année. Les abeilles adorent ses fleurs parfumées d'été, qui sèchent bien aussi. Elle a besoin de plein soleil et d'une terre pauvre qui s'égoutte vite. Une terre calcaire lui convient. Une seule chose à retenir : taillez-la chaque année après la floraison, sinon elle se dégarnit et devient ligneuse.",
@@ -1917,8 +1853,7 @@
           "name": "Chrysomèle du romarin",
           "fix": "De la fin de l'été au printemps, de petits coléoptères rayés de vert et de violet métallique mangent les feuilles et les fleurs. Leurs larves grises aussi. Ramassez-les à la main ou secouez la plante au-dessus d'une feuille de papier."
         }
-      ],
-      "source": "Culture de la lavande : RHS. pH : UC IPM (université de Californie) et UMass Extension."
+      ]
     },
     "field_beans": {
       "about": "La féverole est un engrais vert, c'est-à-dire une culture qu'on sème pour l'enfouir ensuite dans le sol. Semée à l'automne, elle couvre la terre nue tout l'hiver. Là où l'hiver est trop froid pour elle, semez-la plutôt au printemps. Ses racines ameublissent les terres lourdes et, comme toutes les légumineuses, elle apporte de l'azote. Enfouissez-la avant la culture suivante.",
@@ -1934,8 +1869,7 @@
           "name": "Limaces et escargots",
           "fix": "Ils s'abritent dans ce couvert épais, puis passent à la culture suivante. Après l'enfouissement, protégez les jeunes plants et cherchez les limaces les soirs humides."
         }
-      ],
-      "source": "Engrais verts : RHS. pH : service d'extension d'Oregon State University."
+      ]
     },
     "winter_rye": {
       "about": "Le seigle est l'engrais vert le plus rustique, une culture qu'on sème pour l'enfouir ensuite dans le sol. Semé de la fin de l'été à l'automne, il continue de pousser tout l'hiver. Il retient la terre et étouffe les mauvaises herbes. Ses racines denses améliorent aussi le sol. Enfouissez-le à l'arrivée du printemps.",
@@ -1951,8 +1885,7 @@
           "name": "Coupé trop tard",
           "fix": "Laissé trop longtemps, le seigle devient haut et dur. Il repousse après la coupe et peut se ressemer. Coupez-le avant qu'il dépasse 30 cm environ."
         }
-      ],
-      "source": "Culture du seigle : RHS et SARE. pH : université du Vermont."
+      ]
     },
     "crimson_clover": {
       "about": "Le trèfle incarnat est un engrais vert, une culture qu'on fait pour le sol. Il apporte de l'azote et couvre la terre de feuilles et de fleurs rouges que les abeilles viennent butiner. Semez-le du printemps à la fin de l'été. Semé six à huit semaines environ avant les premières gelées, il passe l'hiver et continue de pousser au printemps.",
@@ -1968,8 +1901,7 @@
           "name": "Limaces et escargots",
           "fix": "Ils se cachent dans le feuillage épais, puis passent à la culture suivante. Après la coupe, protégez les jeunes plants et cherchez les limaces les soirs humides."
         }
-      ],
-      "source": "Culture du trèfle incarnat : RHS et SARE. pH : SAREP de l'université de Californie."
+      ]
     },
     "phacelia": {
       "about": "La phacélie est un engrais vert rapide, au feuillage plumeux et aux fleurs bleues que les abeilles adorent. On la cultive pour le sol, et on l'enfouit ensuite. Elle couvre la terre nue, retient les éléments nutritifs qui restent et apporte de la matière organique une fois enfouie. Elle n'est parente d'aucun légume courant, alors elle trouve sa place partout dans la rotation des cultures.",
@@ -1985,8 +1917,7 @@
           "name": "Démangeaisons",
           "fix": "Les tiges et les feuilles hérissées de poils peuvent faire rougir ou démanger la peau de certaines personnes. Portez des gants et des manches longues pour la couper et l'enfouir."
         }
-      ],
-      "source": "La phacélie en engrais vert : RHS. pH : USDA NRCS et ministère de l'Agriculture de Colombie-Britannique."
+      ]
     },
     "white_mustard": {
       "about": "Sur une terre nue, la moutarde blanche couvre le sol en quelques semaines. C'est un engrais vert rapide, une culture qu'on sème puis qu'on enfouit dans le sol. Elle étouffe les mauvaises herbes et apporte de la matière organique une fois enfouie. Semez-la du printemps à la fin de l'été, entre deux cultures. Elle fait partie de la famille des choux, alors ne la cultivez pas là où la hernie du chou, une maladie des racines des choux, pose problème. Dans la rotation entre les planches, comptez-la comme un chou.",
@@ -2002,8 +1933,7 @@
           "name": "Montée en graines",
           "fix": "Par temps chaud, elle fleurit en quelques semaines, et ses graines lèvent ensuite comme des mauvaises herbes. Surveillez-la souvent en été et coupez-la dès les premières fleurs."
         }
-      ],
-      "source": "Engrais vert : RHS. pH : université du Connecticut."
+      ]
     }
   },
   "map": {

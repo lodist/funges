@@ -156,6 +156,8 @@ function RootComponent() {
             <SidebarInset>
               <main
                 ref={mainRef}
+                // What the router scrolls (App.tsx).
+                data-scroll-restoration-id='page'
                 className={`flex-1 bg-background ${isMobile && isMapPage ? 'overflow-hidden' : 'overflow-y-auto'}`}
               >
                 <div

@@ -79,15 +79,41 @@ export function ConditionsMeter({
   );
 }
 
+/** How widely a species is out in a region, from the share of its areas: what
+ *  stands in for the meter until the reader shares a location. */
+export function SpreadNote({
+  share,
+  tone = 'paper',
+}: {
+  share: number;
+  tone?: 'band' | 'paper';
+}) {
+  const { t } = useTranslation('species');
+  return (
+    <span
+      className={cn(
+        'block text-xs font-medium',
+        tone === 'band' ? 'text-happy-100' : 'text-foreground'
+      )}
+    >
+      {t(share >= 1 / 3 ? 'spread.many' : 'spread.some')}
+    </span>
+  );
+}
+
 /** The year in twelve steps, the months in season filled and this one outlined.
  *  The bar is drawn for the eye; the months are said in words. */
 export function SeasonBar({
   seasons,
   south,
+  tone = 'paper',
 }: {
   seasons: Season[];
   south: boolean;
+  /** `sand` on the data reports' sand, the same in both themes. */
+  tone?: 'paper' | 'sand';
 }) {
+  const sand = tone === 'sand';
   // A namespace that exists: without one the hook waits, and unmounts the map.
   const { i18n } = useTranslation('common');
   const inSeason = seasonMonthSet(seasons, south);
@@ -101,17 +127,28 @@ export function SeasonBar({
             <span
               className={cn(
                 'h-2 w-full rounded-full',
-                inSeason.has(month) ? 'bg-primary-text' : 'bg-muted',
+                sand && 'h-4',
+                inSeason.has(month)
+                  ? sand
+                    ? 'bg-band'
+                    : 'bg-primary-text'
+                  : sand
+                    ? 'bg-band/15'
+                    : 'bg-muted',
+                month === thisMonth && 'outline-2 outline-offset-2',
                 month === thisMonth &&
-                  'outline-2 outline-offset-2 outline-foreground'
+                  (sand ? 'outline-happy-900' : 'outline-foreground')
               )}
             />
             <span
               className={cn(
                 'text-xs',
-                month === thisMonth
-                  ? 'font-semibold text-foreground'
-                  : 'text-muted-foreground'
+                month === thisMonth && 'font-semibold',
+                sand
+                  ? 'text-happy-900'
+                  : month === thisMonth
+                    ? 'text-foreground'
+                    : 'text-muted-foreground'
               )}
             >
               {letter.format(new Date(2026, month, 1))}

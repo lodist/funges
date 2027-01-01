@@ -307,16 +307,16 @@ function speciesPage(
     ),
     lookalikes.length
       ? `<section><h2>${escape(t('species', 'sheet.lookalikes'))}</h2><ul>${lookalikes
-          .map(
-            toxic =>
-              `<li><i>${escape(toxic.scientificName)}</i> · ${escape(
-                t('identify', SEVERITY_LABEL[toxic.severity])
-              )}</li>`
-          )
+          .map(toxic => {
+            const latin = `<i>${escape(toxic.scientificName)}</i>`;
+            const common = t('identify', `toxicity.names.${toxic.id}`);
+            return `<li>${
+              common === toxic.scientificName
+                ? latin
+                : `${escape(common)} (${latin})`
+            } · ${escape(t('identify', SEVERITY_LABEL[toxic.severity]))}</li>`;
+          })
           .join('')}</ul></section>`
-      : '',
-    guide('source')
-      ? `<p>${escape(`${t('species', 'guide.source')}: ${guide('source')}`)}</p>`
       : '',
     `<p>${escape(t('species', 'safetyWarning'))}</p>`,
     atlas ? speciesSeasons(species.id, lang, atlas) : '',
@@ -367,9 +367,6 @@ function cropPage(crop: (typeof CROPS)[number], lang: IndexedLanguage): Page {
           .map(p => `<li>${escape(`${p.name}. ${p.fix}`)}</li>`)
           .join('')}</ul></section>`
       : '',
-    `<p>${escape(
-      `${t('huerta', 'sheet.source')} ${t('huerta', `grow.${crop.id}.source`)}`.trim()
-    )}</p>`,
     `<p>${escape(t('huerta', 'page.signIn'))}</p>`,
     cropLinks(lang),
   ];

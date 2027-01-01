@@ -475,7 +475,6 @@
       "perennial_all": "All year round, every year",
       "spring_flowers_at": "Flowers from {{month}}, the spring after planting"
     },
-    "source": "Growing facts: RHS, UC ANR and seed-company sowing guides.",
     "year": "Its year around {{place}}",
     "viewOnMap": "View on map",
     "viewOnCalendar": "View on calendar"
@@ -544,8 +543,7 @@
           "name": "Bulbs without cloves",
           "fix": "You get one round bulb instead of cloves, usually because the winter wasn't cold enough. The bulb is still good to eat. Plant in autumn next time."
         }
-      ],
-      "source": "Garlic care: RHS. How many to grow: Kansas State extension. pH: University of Minnesota extension."
+      ]
     },
     "broad_beans": {
       "about": "Broad beans are the first beans of the year, big and tender inside fat pods. Sow them in autumn, or from late winter into spring. Tall kinds need a stake at each corner of the row with string run around them. Once the first pods form, pinch off the plant tips to keep blackfly away.",
@@ -566,8 +564,7 @@
           "name": "Mice",
           "fix": "Seeds sown outdoors in autumn and winter vanish because mice dig them up and eat them. Start the seeds in pots under cover instead, then plant them out."
         }
-      ],
-      "source": "Broad bean care: RHS. pH: Oregon State University and University of Connecticut extension."
+      ]
     },
     "lettuce": {
       "about": "With loose-leaf lettuce you pick a few leaves at a time for weeks. Hearting kinds are cut whole once the heart is firm. Lettuce grows fast in cool weather but runs to seed when it's hot. So sow a short row every two to three weeks, not all at once.",
@@ -588,8 +585,7 @@
           "name": "Downy mildew",
           "fix": "In cool, damp weather, angular yellow patches appear on top of the leaves with white fuzz underneath. Space the plants so air can move and water the soil, not the leaves. Pick off the affected leaves."
         }
-      ],
-      "source": "Lettuce care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Washington State University extension."
+      ]
     },
     "lambs_lettuce": {
       "about": "This small salad stands the cold and gives mild leaves in autumn, winter and early spring, when little else is fresh. It grows slowly and stays low, so keep the bed weeded. The seed won't come up in warm soil. That's why most sowing is done in late summer and early autumn.",
@@ -610,8 +606,7 @@
           "name": "Seeds not coming up",
           "fix": "Nothing comes up, because above about 21 °C the seed just rests and waits. Sow again when the weather cools. Keep the soil moist until the seedlings appear."
         }
-      ],
-      "source": "Lamb's lettuce care: RHS and Utah State University extension. pH and keeping: Utah State University extension."
+      ]
     },
     "rocket": {
       "about": "Rocket's peppery leaves are ready four to six weeks after sowing. Salad rocket lives only one season and soon flowers, so sow a little every few weeks. Wild rocket comes back every year and keeps giving leaves through summer and autumn.",
@@ -632,8 +627,7 @@
           "name": "Slugs and snails",
           "fix": "They eat the seedlings and young plants. Pick them off at dusk and protect seedlings in damp weather."
         }
-      ],
-      "source": "Rocket care: RHS. pH: University of Delaware and Oregon State University extension."
+      ]
     },
     "spinach": {
       "about": "You can pick spinach as baby leaves about a month after sowing, or full-size after about two. It likes cool weather and runs to seed in heat and long summer days. So sow it in spring and late summer. For summer, choose a bolt-resistant variety, one that is slow to run to seed.",
@@ -654,8 +648,7 @@
           "name": "Slugs and snails",
           "fix": "Slugs and snails eat the soft young leaves. Pick them off at dusk and water in the morning. Keep the weeds down too."
         }
-      ],
-      "source": "Spinach care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Washington State University extension. Freezing: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "peas": {
       "about": "Some peas are for shelling. Others, mangetout and sugar snaps, are eaten pod and all. Sow from early spring. All but the smallest kinds climb with little curly tendrils, so give them netting or twiggy sticks from the start.",
@@ -676,8 +669,7 @@
           "name": "Mice and birds",
           "fix": "Mice dig up the seeds and pigeons eat the young plants. Start seeds in pots under cover and protect the rows with netting."
         }
-      ],
-      "source": "Pea care: RHS. How many to grow: Kansas State extension. pH: University of Minnesota extension."
+      ]
     },
     "radish": {
       "about": "No root crop is quicker. Radishes are crisp, peppery and ready four to six weeks after sowing. Sow a short row every couple of weeks for a steady supply. Spring and late summer sowings do best, because summer heat makes the plants flower and the roots hot. They fit nicely in the gaps between slower vegetables.",
@@ -698,8 +690,7 @@
           "name": "Split or woody roots",
           "fix": "Roots split when watering is uneven and turn woody when they get old. Water regularly and pick them at about 2.5 cm across. Split roots are still good to eat."
         }
-      ],
-      "source": "Radish care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension."
+      ]
     },
     "carrot": {
       "about": "Carrots need loose soil with no stones. Stones, clods and fresh manure make the roots fork into several legs. Sow the seed thinly, right where the carrots will grow. The seedlings are small and slow at first, so keep the row free of weeds.",
@@ -720,8 +711,7 @@
           "name": "Split roots",
           "fix": "Cracks run along the roots when heavy rain or watering follows a dry spell. In long dry spells, water deeply and regularly."
         }
-      ],
-      "source": "Carrot care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Pot size: University of Illinois extension. Keeping: University of Missouri extension."
+      ]
     },
     "parsnip": {
       "about": "Parsnips stay in the ground from spring into winter and they taste sweeter after frost. Buy fresh seed every year, because old seed comes up poorly. Even fresh seed takes two to four weeks to appear. In sunshine the leaves can blister your skin, so wear gloves and long sleeves when you weed.",
@@ -742,8 +732,7 @@
           "name": "Gaps in the row",
           "fix": "Gaps in the row come from old seed or cold, wet soil. Use fresh seed and wait for the soil to warm up. Sow a few seeds at each spot and keep the strongest."
         }
-      ],
-      "source": "Parsnip care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension."
+      ]
     },
     "beetroot": {
       "about": "Beetroot gives you sweet roots and young leaves for salads. Each seed is really a cluster that comes up as several seedlings. Pull out the extras early, or let them grow on as a small group for baby beets. Sow a little every few weeks from spring to midsummer. The roots from summer sowings are the ones that keep.",
@@ -764,8 +753,7 @@
           "name": "Downy mildew",
           "fix": "In damp weather, pale yellow patches appear on the leaves with grey-purple mould underneath. Pick off the affected leaves and leave room between plants for air. Water the soil, not the leaves."
         }
-      ],
-      "source": "Beetroot care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension."
+      ]
     },
     "turnip": {
       "about": "Turnips give you round roots and tender young leaves. Early kinds are ready in about six weeks. Sow a little and often in spring, then again in late summer for roots in autumn and winter. They need steady moisture. In dry soil the roots stay small and woody and the plants flower early.",
@@ -786,8 +774,7 @@
           "name": "Slugs",
           "fix": "Seedlings are eaten overnight and you see slime trails. Protect young plants, especially in damp weather."
         }
-      ],
-      "source": "Turnip care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension."
+      ]
     },
     "chard": {
       "about": "Chard has big leaves on thick white, red or yellow stalks. You pick it from summer until the cold stops it and again in spring. One sowing keeps giving for months. It is also slower than spinach to run to seed, which makes it one of the easiest leafy crops.",
@@ -808,8 +795,7 @@
           "name": "Downy mildew",
           "fix": "On crowded plants in damp weather, pale patches appear with grey fuzz underneath. Space the plants well and pick off the affected leaves."
         }
-      ],
-      "source": "Chard care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: Washington State University extension. Freezing: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "chicory": {
       "about": "These bitter salad leaves all come from one family. Radicchio forms a tight red head and sugarloaf a tall green heart. Endive and escarole make a loose clump of leaves, which you cover from the light to make them milder. Sown in early summer, they give leaves from late summer into autumn. Sown outdoors too early in spring, they tend to shoot up and flower.",
@@ -830,8 +816,7 @@
           "name": "Rot under the cover",
           "fix": "The inner leaves rot when the heart is wet under the cover. Cover only dry plants and do a few at a time. Check them often."
         }
-      ],
-      "source": "Radicchio and endive care: RHS. How many to grow: University of Missouri extension. pH: University of Arkansas extension."
+      ]
     },
     "kale": {
       "about": "From autumn right through winter, kale keeps giving leaves and frost makes them sweeter. It is the toughest and least fussy member of the cabbage family. Keep caterpillars and pigeons off it and each plant gives you many pickings.",
@@ -852,8 +837,7 @@
           "name": "Pigeons",
           "fix": "In winter, pigeons tear the leaves until only stalks and veins are left. Cover the plants with netting held clear of the leaves on hoops or canes."
         }
-      ],
-      "source": "Kale care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Washington State University extension. Freezing: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "cabbage": {
       "about": "There are spring, summer, autumn and winter varieties, so you can cut cabbage most of the year. It likes firm, rich ground. Protect it from caterpillars, pigeons and root fly. Don't grow it where any of the cabbage family grew in the last two years.",
@@ -874,8 +858,7 @@
           "name": "Club root",
           "fix": "Plants stay small and wilt on warm days, with swollen, knotted roots. It can't be cured and stays in the soil for years, so add lime to acid soil and move the crop each year. Raise plants in pots so they go out with strong roots, or grow resistant varieties."
         }
-      ],
-      "source": "Cabbage care and keeping: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Washington State University extension."
+      ]
     },
     "cauliflower": {
       "about": "Each plant makes one white head, called the curd, in the middle. Cauliflower is the fussiest of the cabbage family. Anything that holds it back, like dry soil, loose ground or late planting, gives small heads that form too early. So keep it growing steadily. In a pot, grow a mini variety.",
@@ -896,8 +879,7 @@
           "name": "Cabbage caterpillars",
           "fix": "From early summer to autumn you find holes in the leaves and green caterpillars. Cover plants with fine insect mesh from the day you plant them. Rub off any clusters of yellow eggs under the leaves."
         }
-      ],
-      "source": "Cauliflower care and keeping: RHS. How many to grow: University of Missouri and Kansas State extension. pH: University of Minnesota extension."
+      ]
     },
     "broccoli": {
       "about": "The part you eat is a head of green flower buds. Once you cut the main head, side shoots keep coming for weeks. Pick before the buds open into yellow flowers, which happens fast in warm weather. Sprouting broccoli is a tougher kind that lasts through winter and gives its crop in spring.",
@@ -918,8 +900,7 @@
           "name": "Pigeons",
           "fix": "Pigeons tear the leaves until only stalks and veins are left. Cover the plants with netting held clear of the leaves on hoops or canes."
         }
-      ],
-      "source": "Broccoli care and keeping: RHS. How many to grow: Kansas State and University of Missouri extension. pH: Washington State University extension. Pot size: Texas A&M AgriLife extension."
+      ]
     },
     "brussels_sprouts": {
       "about": "The sprouts grow up the tall stem and you pick them through autumn and winter. They taste sweetest after frost. The plants stay in the ground a long time and need firm soil. Tread the ground before planting and press each plant in firmly, or the sprouts grow loose.",
@@ -940,8 +921,7 @@
           "name": "Club root",
           "fix": "The plants stay small and wilt on warm days. Their roots are swollen and knotted. There is no cure and it stays in the soil for years, so add lime to acid soil until it reaches at least pH 6.5. Move these crops to a new bed each year and start plants in pots, so they go out with strong roots."
         }
-      ],
-      "source": "Brussels sprouts care and keeping: RHS. How many to grow: Kansas State extension. pH: University of Georgia extension. Freezing: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "kohlrabi": {
       "about": "The part you eat is a swollen stem, a crisp ball just above the soil. It tastes like a mild, sweet cabbage. Kohlrabi grows fast, so sow a short row every few weeks from spring to late summer, not all at once. Pick it young, because a bulb left to grow big turns woody.",
@@ -962,8 +942,7 @@
           "name": "Woody bulbs",
           "fix": "The flesh turns tough and stringy after hot, dry weather or when you pick too late. Water in dry spells and pick before the bulb is bigger than a tennis ball."
         }
-      ],
-      "source": "Kohlrabi care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension."
+      ]
     },
     "onion_sets": {
       "about": "Sets are small onions grown the year before. You plant them and they swell into full-size bulbs. It's the easiest way to grow onions. Push each one in with the tip just showing and firm the soil so birds don't pull them out.",
@@ -984,8 +963,7 @@
           "name": "Onion fly",
           "fix": "Young plants turn yellow, wilt and die while maggots eat the roots and bulb. Dig up and destroy affected plants. Cover the crop with fine insect mesh."
         }
-      ],
-      "source": "Onion care: RHS. How many to grow: Kansas State extension. pH: University of Connecticut extension."
+      ]
     },
     "onion": {
       "about": "Onions from seed keep through winter. They cost less than sets (the small bulbs you plant instead) and come in more varieties. They are also less likely to bolt, or flower too early. Sow in early spring, indoors or in the row. Thin the seedlings in two steps so each bulb has room.",
@@ -1006,8 +984,7 @@
           "name": "Weeds",
           "fix": "Onion seedlings are thin and slow to grow, so weeds soon smother them. Weed by hand often while they are small."
         }
-      ],
-      "source": "Onion care: RHS. How many to grow: Kansas State extension. pH: University of Connecticut extension."
+      ]
     },
     "leek": {
       "about": "You can dig leeks from late summer right through winter. Sow them in a seedbed or in pots. When the young plants are about as thick as a pencil, move them into deep holes made with a dibber, a pointed planting stick. Fill each hole with water. Planting them deep gives you a long white stem.",
@@ -1028,8 +1005,7 @@
           "name": "Leek moth",
           "fix": "Caterpillars tunnel in the leaves and leave white, papery patches. Cut off the damaged leaves. The same fine mesh keeps the moth out."
         }
-      ],
-      "source": "Leek care: RHS. pH: University of Connecticut extension."
+      ]
     },
     "celery": {
       "about": "The easiest kind is self-blanching celery, whose stalks stay pale without being covered. Plant it in a block, not a row, so the plants shade each other's stems. Celery needs warmth and steady water. Young plants left below 10 °C for long can flower and go to seed, so plant out only once the nights stay mild.",
@@ -1050,8 +1026,7 @@
           "name": "Slugs and snails",
           "fix": "Slugs love celery and eat both young plants and stalks. Protect your plants, especially in damp weather."
         }
-      ],
-      "source": "Celery care: RHS. pH: University of Connecticut and University of Maryland extension."
+      ]
     },
     "fennel": {
       "about": "Florence fennel makes a swollen bulb with an aniseed flavour at the base of its leaves. The main problem is bolting, when it flowers instead of making a bulb. To avoid it, sow in early summer rather than spring and choose a variety that resists bolting. Sow in modules, small trays of separate cells, so the roots aren't disturbed. Once the base starts to swell, pile soil up around it to keep it white and sweet.",
@@ -1068,8 +1043,7 @@
           "name": "Slugs and snails",
           "fix": "They eat seedlings and young plants. Protect the plants in damp weather. Weed by hand around them, because weeds give slugs a place to hide."
         }
-      ],
-      "source": "Florence fennel care: RHS. pH: Utah State University and University of Arkansas extension."
+      ]
     },
     "potato": {
       "about": "Early potatoes are ready in early summer. Maincrop potatoes come out of the ground in autumn and keep all winter. While the plants grow, pile soil up around the stems every few weeks. That protects the shoots from frost and keeps the potatoes in the dark, so they don't turn green.",
@@ -1090,8 +1064,7 @@
           "name": "Green potatoes",
           "fix": "Potatoes that get light turn green and are poisonous. Keep them well covered with soil and store them in the dark. Throw green potatoes away."
         }
-      ],
-      "source": "Potato care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Georgia extension. Pot size: Cornell Cooperative Extension. Keeping: University of Missouri extension."
+      ]
     },
     "asparagus": {
       "about": "Asparagus comes back every year. A good bed gives spears every spring for 20 years or more. Plant the crowns, the young root clumps, in a weed-free bed where they can stay for good. Don't cut any spears for the first two years, so the roots can build up strength.",
@@ -1112,8 +1085,7 @@
           "name": "Root rot",
           "fix": "On wet, heavy soil, plants turn yellow and die back in patches. On heavy ground, grow asparagus in a raised bed. Never plant new crowns where asparagus grew before."
         }
-      ],
-      "source": "Asparagus care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Cornell and University of Maryland extension."
+      ]
     },
     "rhubarb": {
       "about": "Rhubarb comes back year after year and you pick its tart stalks from spring to early summer. Only eat the stalks. The leaves contain oxalic acid and must never be eaten. One clump keeps going for many years. Every five years or so, dig it up, cut it into a few pieces and replant them to keep it strong.",
@@ -1134,8 +1106,7 @@
           "name": "Slugs and snails",
           "fix": "They eat the young shoots in spring. Check the plants after dark and pick them off."
         }
-      ],
-      "source": "Rhubarb care: RHS. How many to grow: University of Missouri extension. pH: Cornell and University of Maryland extension."
+      ]
     },
     "artichoke": {
       "about": "With artichokes, you eat the flower buds before they open. They grow on a large plant with silver leaves that comes back every year. Give it space, sun and soil that drains quickly. Cold, wet winters kill it more often than frost on its own. In the first summer, cut off the flower stalks so the plant can settle in.",
@@ -1156,8 +1127,7 @@
           "name": "Dying in winter",
           "fix": "Plants rot or die in cold, wet winters, young ones most of all. In late autumn, cut the stems down and cover the base of the plant with a thick layer of straw or leaves. Take the cover off in spring."
         }
-      ],
-      "source": "Globe artichoke care: RHS and Utah State extension. pH: Cornell extension. Keeping: Utah State extension."
+      ]
     },
     "tomato": {
       "about": "From midsummer until the first frost, tomatoes keep ripening. Tie tall types to a cane and keep them to one stem by pinching off the side shoots. Bush types stay compact and suit pots.",
@@ -1178,8 +1148,7 @@
           "name": "Split fruit",
           "fix": "Ripening fruit cracks when heavy rain or a big watering follows a dry spell. Keep the soil evenly moist and eat split fruit soon."
         }
-      ],
-      "source": "Tomato care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: University of Georgia extension. Keeping: University of Arizona extension."
+      ]
     },
     "pepper": {
       "about": "You can eat sweet peppers green or leave them to turn red, yellow or orange. They need a long, warm summer. Where summers are cool, they do best in a greenhouse or a sunny, sheltered spot. Tie each plant to a cane, because the stems are brittle and snap under a heavy crop.",
@@ -1200,8 +1169,7 @@
           "name": "Flowers dropping",
           "fix": "Buds and flowers fall without making fruit when the soil dries out, in great heat or on cold nights. Keep the soil evenly moist. On hot days, open up a greenhouse and shade it."
         }
-      ],
-      "source": "Pepper care: RHS. How many to grow: Kansas State and Virginia Tech extension. pH: Virginia Tech extension. Keeping: Kansas State and University of Missouri extension."
+      ]
     },
     "chilli": {
       "about": "You can use chillies fresh, dried or pickled. They need warmth all summer, so grow them in a greenhouse, on a sunny windowsill or in a warm, sheltered spot outside. A plant in a pot can come indoors before the cold. Over winter, keep it somewhere bright and warm. Give it only a little water.",
@@ -1222,8 +1190,7 @@
           "name": "Too much heat",
           "fix": "Above about 30 °C the flowers fall and few fruits set. Open up the greenhouse for air and shade it. Wet the floor every day."
         }
-      ],
-      "source": "Chilli care and keeping: RHS. pH: Virginia Tech extension (peppers)."
+      ]
     },
     "aubergine": {
       "about": "Aubergines come in purple, white or striped. They need more heat than tomatoes and about five months from sowing to harvest. In a cool summer, grow them in a greenhouse or your sunniest, most sheltered spot. Pinch off the tip at about 30 cm for a bushier plant. On large-fruited types, keep five or six fruits.",
@@ -1244,8 +1211,7 @@
           "name": "Aphids and whitefly",
           "fix": "Small insects suck sap under the leaves, which turn sticky and pale. Check the undersides often and wash off small groups. In a greenhouse, yellow sticky traps catch whitefly."
         }
-      ],
-      "source": "Aubergine care: RHS. How many to grow: Kansas State and Virginia Tech extension. pH: Virginia Tech extension. Keeping: Kansas State and University of Missouri extension."
+      ]
     },
     "cucumber": {
       "about": "You start picking cucumbers in midsummer. Most varieties climb, so train them up a cane, netting or trellis. That saves room and keeps the fruit clean. Greenhouse types usually make only female flowers, so remove any male flowers that appear. Outdoor types need their male flowers for pollination.",
@@ -1266,8 +1232,7 @@
           "name": "Slugs and snails",
           "fix": "Young plants get eaten, especially in damp weather. Protect them after planting out and check them at dusk. Training plants upwards keeps the fruit out of reach."
         }
-      ],
-      "source": "Cucumber care: RHS. How many to grow: Virginia Tech extension. pH: Cornell Cooperative Extension. Keeping: Kansas State and University of Missouri extension."
+      ]
     },
     "courgette": {
       "about": "You pick courgettes small all summer long and the flowers are good to eat too. One plant spreads wide and gives a lot of fruit. Pick often. A courgette left for a few days grows into a marrow and slows the plant down.",
@@ -1288,8 +1253,7 @@
           "name": "Fruit rotting or not forming",
           "fix": "In a cool early summer, few insects carry pollen and small fruits rot from the tip. It passes as the weather warms. You can also pollinate them by hand with a male flower."
         }
-      ],
-      "source": "Courgette care: RHS. How many to grow: Virginia Tech extension. pH: Virginia Tech extension. Keeping: Kansas State and University of Missouri extension."
+      ]
     },
     "pumpkin": {
       "about": "Pumpkins ripen in autumn and keep well into winter. The plants trail a long way, so give them plenty of space. For big pumpkins, leave two or three on each plant. For one giant, leave only one.",
@@ -1310,8 +1274,7 @@
           "name": "Slugs and snails",
           "fix": "Young plants and flowers get eaten. Protect plants after planting out, especially in damp weather."
         }
-      ],
-      "source": "Pumpkin care and keeping: RHS. Ripeness: University of Minnesota extension. How many to grow: Kansas State and Virginia Tech extension. pH: Virginia Tech extension."
+      ]
     },
     "winter_squash": {
       "about": "Butternut, acorn and onion squash are all winter squashes. They have hard skins and keep through winter. Trailing kinds spread a long way. Smaller ones can be trained up a sturdy support. Leave the fruit on the plant until it is fully ripe, because an unripe squash won't keep.",
@@ -1332,8 +1295,7 @@
           "name": "Small fruits shrivel",
           "fix": "In cool weather few insects visit the flowers, so the small fruits shrivel or rot. To pollinate by hand, brush pollen from a male flower into a female flower. You can tell the female by the small fruit behind it."
         }
-      ],
-      "source": "Squash care: RHS. Ripeness and keeping: University of Minnesota extension and RHS. How many to grow: Kansas State and Virginia Tech extension. pH: Virginia Tech extension."
+      ]
     },
     "green_beans": {
       "about": "Pick green beans young, while the pods are tender. Dwarf types grow to about 45 cm and suit pots. Climbing types need tall canes but keep giving beans for longer. Frost kills them and cold, wet soil rots them, so sow only once the soil is warm.",
@@ -1354,8 +1316,7 @@
           "name": "Flowers dropping",
           "fix": "In hot, dry or windy weather, the flowers fall off without making pods. Keep the soil moist, especially while the plants flower."
         }
-      ],
-      "source": "Bean care: RHS and Virginia Tech extension. How many to grow: Kansas State and Texas A&M extension. pH: Virginia Tech and Penn State extension."
+      ]
     },
     "sweetcorn": {
       "about": "Plant sweetcorn in a block of short rows, not one long row. The wind carries the pollen and only a block gets the cobs well filled. Keep supersweet varieties away from other sweetcorn, or the kernels turn starchy.",
@@ -1376,8 +1337,7 @@
           "name": "Smut",
           "fix": "Large grey-white swellings grow on cobs and stems, then burst into black powder. Cut them off before they burst and throw them away. Grow sweetcorn somewhere else next year."
         }
-      ],
-      "source": "Sweetcorn care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension."
+      ]
     },
     "strawberry": {
       "about": "Strawberry plants come back every year. Summer-fruiting kinds give berries in early summer. Everbearing kinds fruit from summer into autumn. A bed gives a good crop for three or four years. Then replant in a new spot to avoid soil diseases. Use rooted runners, the young plants the old ones send out.",
@@ -1398,8 +1358,7 @@
           "name": "Vine weevil",
           "fix": "In pots, plants wilt and collapse because white, C-shaped grubs are eating the roots. In late summer, water a biological control into the compost. It is made of tiny worms called nematodes."
         }
-      ],
-      "source": "Strawberry care: RHS. Pot size: Iowa State University extension. pH: Cornell Cooperative Extension. Keeping: Kansas State and University of Missouri extension."
+      ]
     },
     "melon": {
       "about": "Melons ripen in late summer and need real heat. Where summers are cool, grow them in a greenhouse, tunnel or cold frame. To make sure the fruits ripen, keep up to four on each plant outdoors and four to six under cover. Remove the rest when they are about 2.5 cm across.",
@@ -1420,8 +1379,7 @@
           "name": "Red spider mite",
           "fix": "In dry air under cover, the leaves get fine pale speckles and thin webbing. In hot weather, wet the greenhouse floor and mist the plants."
         }
-      ],
-      "source": "Melon care: RHS. Ripeness: University of Minnesota extension. How many to grow: Virginia Tech and Kansas State extension. pH: Virginia Tech extension. Keeping: Kansas State and University of Missouri extension."
+      ]
     },
     "watermelon": {
       "about": "Watermelons need a long, hot summer. In a cool area, choose a small, early kind and grow it under cover. Unlike other melons, they don't ripen after picking. So you have to judge ripeness while the fruit is still on the plant.",
@@ -1442,8 +1400,7 @@
           "name": "Slugs and snails",
           "fix": "They eat young plants. Protect them once they are planted out, especially in damp weather."
         }
-      ],
-      "source": "Watermelon care: RHS. Ripeness and keeping: University of Minnesota extension. How many to grow: Virginia Tech and Kansas State extension. pH: University of Maryland extension."
+      ]
     },
     "basil": {
       "about": "Basil lives for one summer and can't stand cold. Its scented leaves last from early summer until the first cold nights. Pinch out the tips of the shoots and the plant stays bushy and leafy. It grows well in a pot in a warm, sunny spot out of the wind.",
@@ -1464,8 +1421,7 @@
           "name": "Slugs and snails",
           "fix": "They can eat young plants overnight. Grow basil in pots, then check after dark and pick them off."
         }
-      ],
-      "source": "Basil care: RHS. pH: Clemson and University of Connecticut extension."
+      ]
     },
     "parsley": {
       "about": "Curly or flat, parsley lives for two years, but you only grow it for one. In its second year it flowers and the leaves get worse, so sow fresh seed every year. The seed is slow. Outdoors it can take up to six weeks to come up, so mark the row and keep it moist.",
@@ -1486,8 +1442,7 @@
           "name": "Slow to come up",
           "fix": "Nothing shows for weeks and people often dig the row over by mistake. Soak the seed overnight before sowing. Keep the soil moist and give it up to six weeks."
         }
-      ],
-      "source": "Parsley care: RHS. pH: Cornell and University of Maryland extension."
+      ]
     },
     "coriander": {
       "about": "Coriander leaves (cilantro) are ready fast and the seeds come later. In heat or dry soil the plants soon shoot up and flower. So sow a small batch every month or so from spring, rather than one big sowing. It grows well in a pot.",
@@ -1508,8 +1463,7 @@
           "name": "Aphids",
           "fix": "Small green or black insects crowd onto the shoot tips and weaken the plant. Rub them off or wash them away. Leave ladybirds alone, as they eat them."
         }
-      ],
-      "source": "Coriander care: RHS. pH: University of Connecticut extension. Pot size: Oregon State extension."
+      ]
     },
     "dill": {
       "about": "Dill gives you feathery leaves and, later on, seeds. It has one long main root and hates being moved. So sow it where it will grow, a little at a time every few weeks from mid-spring to midsummer. Like coriander, it bolts in hot, dry weather, which means it flowers too soon.",
@@ -1530,8 +1484,7 @@
           "name": "Slugs and snails",
           "fix": "In damp weather they eat the tender seedlings. Check after dark and pick them off."
         }
-      ],
-      "source": "Dill care: RHS. pH: University of Connecticut extension."
+      ]
     },
     "chervil": {
       "about": "This small, delicate herb has a mild taste of aniseed. It likes cool weather and light shade. In hot sun it flowers too soon, so it does best in spring and autumn. Sow a little every few weeks for a steady supply.",
@@ -1548,8 +1501,7 @@
           "name": "Aphids",
           "fix": "Small green insects cluster on the soft leaves and shoots. Rub or wash them off and let ladybirds eat the rest."
         }
-      ],
-      "source": "Chervil care: RHS. pH: University of Connecticut extension."
+      ]
     },
     "chives": {
       "about": "The leaves taste mildly of onion and you can eat the purple flowers too. The clump comes back every spring. Every three or four years, dig it up, pull it into smaller clumps and replant them to keep it strong.",
@@ -1566,8 +1518,7 @@
           "name": "Aphids",
           "fix": "Small greenfly cluster on the leaves and flower stalks. Rub them off or wash them off with a jet of water."
         }
-      ],
-      "source": "Chive care: RHS. pH: University of Minnesota extension."
+      ]
     },
     "thyme": {
       "about": "Thyme stays green all year, so you can pick it fresh in any season or dry it. It's a small shrub that needs sun and soil where water drains away fast. Wet ground in winter kills it more often than cold does. After a few years the plants turn woody. Replace them with new plants grown from cuttings.",
@@ -1588,8 +1539,7 @@
           "name": "Rosemary beetle",
           "fix": "Small beetles with metallic green and purple stripes eat the leaves from late summer to spring. Their grey grubs eat them too. Pick them off by hand or shake the plant over a sheet of paper."
         }
-      ],
-      "source": "Thyme care: RHS. pH: University of Connecticut soil testing lab."
+      ]
     },
     "rosemary": {
       "about": "You can pick rosemary all year, as this shrub keeps its leaves in every season. Give it full sun and soil that drains quickly. Wet, heavy ground kills it faster than cold does. In cold areas, grow it against a sunny wall or in a pot you can move to shelter.",
@@ -1610,8 +1560,7 @@
           "name": "Cuckoo spit",
           "fix": "Blobs of white froth appear on the shoots in late spring. Each one hides a small insect that sucks sap. It does little harm, so wipe it off or rinse it away with water."
         }
-      ],
-      "source": "Rosemary care: RHS. pH: Texas A&M AgriLife extension."
+      ]
     },
     "oregano": {
       "about": "You can use oregano fresh or dried. It spreads out over time and comes back every year. Most of the top dies back in winter and new shoots come up in spring. It has the most flavour in full sun and in poor soil that drains quickly. It's best picked just before the flowers open.",
@@ -1632,8 +1581,7 @@
           "name": "Mint moth",
           "fix": "Small caterpillars eat the leaves in summer and spin them together. The damage is usually slight. Pick off the caterpillars if it bothers you."
         }
-      ],
-      "source": "Oregano care: RHS. pH: University of Connecticut soil testing lab (marjoram) and NC State extension."
+      ]
     },
     "sage": {
       "about": "Soft grey-green leaves stay on this shrub all year, so you can pick sage in any season. It needs sun and soil that never stays soggy. After six or seven years the plants get woody and straggly. Then replace them with new plants grown from cuttings.",
@@ -1654,8 +1602,7 @@
           "name": "Woody, straggly plant",
           "fix": "Old plants grow long, bare stems with few leaves. Trim lightly every spring. Every few years, take cuttings from the soft new shoots in late spring to replace the plant."
         }
-      ],
-      "source": "Sage care: RHS. pH: UC Master Gardeners, University of California."
+      ]
     },
     "mint": {
       "about": "This fast grower lasts for years and goes into tea, drinks and cooking. Its roots run fast underground and take over a bed. So grow it in a pot, or sink a pot with no bottom into the ground with the rim above the soil. It dies down in winter and comes back in spring.",
@@ -1676,8 +1623,7 @@
           "name": "Mint beetle",
           "fix": "In summer, small shiny blue-green beetles and their grubs eat holes in the leaves. Pick them off. The plant usually grows back."
         }
-      ],
-      "source": "Mint care: RHS. pH: NSW Department of Primary Industries. Feeding in pots: University of Arizona extension."
+      ]
     },
     "tulip": {
       "about": "Big, bright tulips flower in mid to late spring. Plant the bulbs late in autumn, in soil that drains well and doesn't stay wet. Bulbs planted late get tulip fire, a fungal disease, less often. Many tulips only flower well in their first year. Where it matters most, plant fresh bulbs every year.",
@@ -1698,8 +1644,7 @@
           "name": "Few or no flowers",
           "fix": "From the second year on you get leaves but no flowers, or only small ones. Plant bulbs at least three times their own height deep and feed pots while the leaves are up. Replace tired bulbs with fresh ones."
         }
-      ],
-      "source": "Tulip care: RHS. pH: University of Connecticut soil testing lab. Pot size: Purdue University extension."
+      ]
     },
     "daffodil": {
       "about": "Yellow and white daffodils flower from late winter to mid spring. In sun or light shade, they come back for many years and slowly spread into clumps. The one thing to remember: let the leaves die back on their own after flowering, because they feed next year's flowers.",
@@ -1720,8 +1665,7 @@
           "name": "Rotting bulbs",
           "fix": "Bulbs go soft and rot from the bottom, in wet soil or in storage. Plant only firm bulbs, in soil that drains well. Throw away any that feel soft."
         }
-      ],
-      "source": "Daffodil care: RHS. pH: University of Connecticut soil testing lab. Pot size: Purdue University extension."
+      ]
     },
     "crocus": {
       "about": "Crocuses grow from corms (like small bulbs) and flower in late winter and early spring. They are among the first food of the year for bees. They come back every year and spread into wide patches in borders and short grass. Let the leaves die back after flowering. In a lawn, don't mow until they have.",
@@ -1741,8 +1685,7 @@
           "name": "Few flowers",
           "fix": "You get fewer flowers each year. Often the leaves were mown or cut before they died back, or the spot has become too shady. Leave the leaves alone and move clumps to a sunnier spot once they have died down for the year."
         }
-      ],
-      "source": "Crocus care: RHS. pH: University of Connecticut soil testing lab. Pot size: Purdue University extension."
+      ]
     },
     "sunflower": {
       "about": "Sunflowers give you big summer flowers, plus seed for you or the birds. Tall kinds need a strong cane or a wall to be tied to. Dwarf kinds stay short and do well in pots. Protect the seedlings from slugs until they are sturdy.",
@@ -1763,8 +1706,7 @@
           "name": "Falling over",
           "fix": "Tall stems lean or snap in wind or after rain. Tie them to a strong cane early on, or grow them against a wall or fence."
         }
-      ],
-      "source": "Sunflower care: RHS. pH: University of Minnesota extension."
+      ]
     },
     "marigold": {
       "about": "French and African marigolds flower bright orange and yellow from early summer until the first frost. They suit beds, pots and the gaps between vegetables. They are easy to grow, but slugs love the young plants. Pick off the faded flowers and new ones keep coming.",
@@ -1785,8 +1727,7 @@
           "name": "Red spider mite",
           "fix": "In hot, dry weather the leaves go pale and speckled, with fine webbing, mostly in greenhouses and pots. Keep plants watered. Mist or hose the undersides of the leaves."
         }
-      ],
-      "source": "Marigold care: RHS. pH: University of Connecticut soil testing lab."
+      ]
     },
     "calendula": {
       "about": "From early summer into autumn, calendula gives you orange and yellow flowers. It lives for one year but copes with cold. The petals are edible and add colour to salads and rice. It grows in almost any soil and drops seed that comes up all around. Sown in autumn, it survives the winter and flowers early the next year.",
@@ -1807,8 +1748,7 @@
           "name": "Slugs and snails",
           "fix": "In wet weather they eat seedlings overnight. Protect young plants at night until they are well grown."
         }
-      ],
-      "source": "Calendula care: RHS. pH: Utah State University extension."
+      ]
     },
     "nasturtium": {
       "about": "Nasturtiums trail along the ground or climb. You can eat both the bright flowers and the peppery leaves. They do best in poor soil that drains well. Rich soil gives you a mass of leaves and few flowers. They're easy to grow from seed, even for children.",
@@ -1829,8 +1769,7 @@
           "name": "All leaves, few flowers",
           "fix": "Big, lush leaves hide just a few flowers, because of rich soil or feeding. Stop feeding. Next year, sow them in a poorer, sunny spot."
         }
-      ],
-      "source": "Nasturtium care: RHS and University of Maryland extension."
+      ]
     },
     "zinnia": {
       "about": "These cut flowers come in bold colours from midsummer to the first frost. The more you cut, the more they flower. Zinnias love heat and sun and they struggle in cold, wet weather. They don't like their roots being disturbed, so sow them where they will flower or in small pots.",
@@ -1851,8 +1790,7 @@
           "name": "Slugs and snails",
           "fix": "They eat seedlings overnight. Protect them at night or raise them in small pots, then plant them out once they're sturdy."
         }
-      ],
-      "source": "Zinnia care: RHS. pH: University of Florida IFAS extension."
+      ]
     },
     "cosmos": {
       "about": "This tall, airy plant lives for one season. It has feathery leaves and daisy-like flowers from midsummer to the first frost and they're good for cutting. It flowers best in poor to average soil. Rich soil gives tall, leafy plants with few flowers. Dwarf types suit pots.",
@@ -1873,8 +1811,7 @@
           "name": "Falling over",
           "fix": "Tall plants flop over in wind and rain. Pinch out the tip at about 30 cm so the plants grow bushier. Support them with canes or twiggy sticks."
         }
-      ],
-      "source": "Cosmos care: RHS. pH: University of Connecticut soil testing lab."
+      ]
     },
     "sweet_pea": {
       "about": "Sweet peas climb and give scented flowers to cut from early summer. Give them canes, netting or a fence to climb. Pinch out the tip when they are about 10 cm tall and the plants grow bushier. The one rule: keep picking, because once seed pods form they stop flowering. The pods look like garden peas, but they are poisonous.",
@@ -1895,8 +1832,7 @@
           "name": "Buds falling off",
           "fix": "After cold nights or when the roots are dry, the flower buds turn yellow and fall before they open. Keep the soil moist. It usually stops once the weather settles."
         }
-      ],
-      "source": "Sweet pea care: RHS. pH: University of Missouri extension. Powdery mildew: Oregon State University extension."
+      ]
     },
     "lavender": {
       "about": "Lavender is a small shrub that stays green all year. Bees love its scented summer flowers, which also dry well. It needs full sun and poor soil that drains quickly. Chalky soil suits it. The one thing to remember: trim it every year after flowering, or it gets straggly and woody.",
@@ -1917,8 +1853,7 @@
           "name": "Rosemary beetle",
           "fix": "From late summer to spring, small beetles with metallic green and purple stripes eat the leaves and flowers. Their grey grubs do too. Pick them off by hand or shake the plant over a sheet of paper."
         }
-      ],
-      "source": "Lavender care: RHS. pH: University of California IPM and UMass extension."
+      ]
     },
     "field_beans": {
       "about": "Field beans are a green manure, a crop you grow to dig back into the soil. Sown in autumn, they cover bare ground through winter. Where winters are too cold for them, sow them in spring instead. Their roots open up heavy soil and like all beans they add nitrogen. Dig them in before the next crop.",
@@ -1934,8 +1869,7 @@
           "name": "Slugs and snails",
           "fix": "They shelter in the thick cover and then move on to the next crop. After digging in, protect young plants and check for slugs on damp evenings."
         }
-      ],
-      "source": "Green manure care: RHS. pH: Oregon State University extension."
+      ]
     },
     "winter_rye": {
       "about": "Winter rye is the hardiest green manure, a crop you grow to dig back into the soil. Sown from late summer to autumn, it keeps growing through winter. It holds the soil and smothers weeds. Its thick roots improve the soil too. Dig it in when spring comes.",
@@ -1951,8 +1885,7 @@
           "name": "Cut too late",
           "fix": "Left too long, rye grows tall and tough. It grows back after cutting and can seed itself. Cut it before it reaches about 30 cm."
         }
-      ],
-      "source": "Rye care: RHS and SARE. pH: University of Vermont extension."
+      ]
     },
     "crimson_clover": {
       "about": "Crimson clover is a green manure, a crop you grow for the soil. It adds nitrogen and covers the ground with leaves and red flowers that bees visit. Sow it from spring to late summer. Sown about six to eight weeks before the first frost, it lives through winter and grows on in spring.",
@@ -1968,8 +1901,7 @@
           "name": "Slugs and snails",
           "fix": "They hide in the thick leaves and then move on to the next crop. After cutting, protect young plants and look for slugs on damp evenings."
         }
-      ],
-      "source": "Crimson clover care: RHS and SARE. pH: University of California SAREP."
+      ]
     },
     "phacelia": {
       "about": "This fast green manure has feathery leaves and blue flowers that bees love. You grow it for the soil and dig it in later. It covers bare soil, holds on to leftover nutrients and adds organic matter when dug in. It isn't related to any of the usual vegetables, so it fits anywhere when you rotate crops.",
@@ -1985,8 +1917,7 @@
           "name": "Itchy skin",
           "fix": "The bristly stems and leaves can make some people's skin itch or go red. Wear gloves and long sleeves when you cut it and dig it in."
         }
-      ],
-      "source": "Phacelia as green manure: RHS. pH: USDA NRCS and British Columbia Ministry of Agriculture."
+      ]
     },
     "white_mustard": {
       "about": "On bare ground, white mustard covers the soil in a few weeks. It's a fast green manure, a crop you grow and then dig into the soil. It smothers weeds and adds organic matter when you dig it in. Sow it from spring to late summer in gaps between crops. It belongs to the cabbage family, so don't grow it where clubroot, a root disease of cabbages, is a problem. When you rotate crops between beds, count it as a cabbage.",
@@ -2002,8 +1933,7 @@
           "name": "Going to seed",
           "fix": "In warm weather it flowers within weeks and the seed comes up as weeds. Check it often in summer and cut it down at the first flowers."
         }
-      ],
-      "source": "Green manure: RHS. pH: University of Connecticut extension."
+      ]
     }
   },
   "map": {

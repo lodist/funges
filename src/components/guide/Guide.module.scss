@@ -1,0 +1,589 @@
+// A species' or crop's own page: the data reports' scene, with its photograph
+// where they have a map. Huerta's pages take its terracotta from the tokens.
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.home {
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  // Smaller on a phone: the picker beside it needs the room.
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--foreground);
+  @media (min-width: 40rem) {
+    font-size: 1.875rem;
+  }
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+// Before it, any of them, after it.
+.turn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  a {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: var(--muted);
+    color: var(--foreground);
+    transition: background-color var(--transition-duration-fast)
+      var(--ease-standard);
+    &:hover {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+  }
+  a svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  button {
+    gap: 0.25rem;
+    padding-inline: 0.875rem 0.625rem;
+  }
+  // A long name gives way; the heading below says it whole.
+  button > span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+// The photograph first on a phone, sinking into the green; on a wide screen
+// it holds the right side to the edge, no wider than its 512 pixels bear.
+header.scene {
+  grid-template-areas: 'photo' 'words' 'foot';
+  h1 {
+    --size: clamp(2.5rem, 14cqw, 4rem);
+  }
+  @container (min-width: 46rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46cqw);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'words photo' 'foot foot';
+    h1 {
+      --size: clamp(2.75rem, 8.4cqw, 6rem);
+      --room: calc(54cqw - 4rem);
+    }
+  }
+}
+.plate {
+  position: relative;
+  grid-area: photo;
+  height: min(64cqw, 22rem);
+  margin: 0;
+  overflow: hidden;
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mask: linear-gradient(to top, rgb(0 0 0 / 0), rgb(0 0 0) 5rem);
+  }
+  @container (min-width: 46rem) {
+    height: auto;
+    min-height: clamp(26rem, 46cqw, 34rem);
+    img {
+      mask: linear-gradient(
+        to right,
+        rgb(0 0 0 / 0),
+        rgb(0 0 0 / 0.2) 3rem,
+        rgb(0 0 0 / 0.75) 8rem,
+        rgb(0 0 0) 12rem
+      );
+    }
+  }
+}
+.words {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  grid-area: words;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 0 1.5rem 1.75rem;
+  p {
+    margin: 0;
+  }
+  @container (min-width: 46rem) {
+    justify-content: center;
+    padding: 2.5rem 0 2.5rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
+}
+p.latin {
+  margin-top: 0.625rem;
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--happy-100);
+}
+.about {
+  max-width: 34rem;
+  line-height: 1.55;
+  color: var(--happy-50);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.foot {
+  grid-area: foot;
+}
+
+// What the catalog knows at a glance, beside the days to go.
+.facts {
+  justify-content: center;
+  gap: 2rem;
+  padding-block: 2rem;
+  @container (min-width: 46rem) {
+    padding: 2.75rem clamp(1.75rem, 4cqw, 3.5rem);
+    pointer-events: auto;
+  }
+  dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+  dt {
+    color: var(--muted-foreground);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+// Running text beside its heading, at a length that reads.
+.prose {
+  max-width: 42rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+// Short texts side by side, each under its heading.
+.columns {
+  display: grid;
+  gap: 2rem clamp(1.75rem, 4cqw, 3.5rem);
+  padding: 2.25rem 1.5rem;
+  border-top: 1px solid var(--border);
+  h2 {
+    margin-bottom: 0.875rem;
+    font-size: 1.625rem;
+    color: var(--primary-text);
+  }
+  @container (min-width: 46rem) {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 3rem clamp(1.75rem, 4cqw, 3.5rem);
+  }
+}
+
+// A part after them starts with a line, as after another part.
+.columns + section {
+  border-top: 1px solid var(--border);
+}
+
+// The look-alikes: a line each, folding open. The badge carries the danger,
+// not the whole width.
+.alike {
+  // The first line's name on the heading's line.
+  margin-top: -1rem;
+  details + details {
+    border-top: 1px solid var(--border);
+  }
+  // A phone gives the names the whole line, the badge and the Latin the one
+  // below.
+  summary {
+    display: grid;
+    grid-template:
+      'names fold'
+      'verdict fold' / minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.375rem 0.75rem;
+    min-height: 3.5rem;
+    padding-block: 0.75rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:hover .names {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    @container (min-width: 46rem) {
+      grid-template:
+        'names badge fold'
+        'latin badge fold' / minmax(0, 1fr) auto auto;
+      row-gap: 0;
+    }
+    > svg {
+      grid-area: fold;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--muted-foreground);
+      transition: transform var(--transition-duration-base) var(--ease-standard);
+    }
+  }
+  details[open] summary > svg {
+    transform: rotate(180deg);
+  }
+  // Closed, eight boletes take no more room than three.
+  details:not([open]) {
+    .names {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+    .botanical {
+      flex: 1 1 8rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+.names {
+  grid-area: names;
+  font-weight: 600;
+  line-height: 1.4;
+}
+// Side by side while the Latin has room for a word or two, else one below the
+// other.
+.verdict {
+  grid-area: verdict;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  @container (min-width: 46rem) {
+    display: contents;
+  }
+  [data-slot='badge'] {
+    grid-area: badge;
+  }
+}
+.botanical {
+  grid-area: latin;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.names i,
+.botanical i {
+  white-space: nowrap;
+}
+.told {
+  display: grid;
+  gap: 0.625rem;
+  max-width: 42rem;
+  padding-bottom: 1.5rem;
+  line-height: 1.6;
+  p {
+    margin: 0;
+  }
+}
+
+// The words beside the dishes, whose photographs run to the edge.
+.kitchen {
+  display: grid;
+  border-top: 1px solid var(--border);
+  @container (min-width: 46rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 50cqw);
+  }
+}
+.cooking {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2.25rem 1.5rem;
+  h2 {
+    font-size: clamp(1.75rem, 7.5vw, 1.875rem);
+    color: var(--primary-text);
+  }
+  h3 {
+    margin: 0 0 0.25rem;
+    font-weight: 600;
+  }
+  p {
+    margin: 0;
+  }
+  @container (min-width: 46rem) {
+    padding: 3rem clamp(1.75rem, 4cqw, 3.5rem);
+    h2 {
+      font-size: clamp(1.875rem, 3cqw, 2.5rem);
+    }
+  }
+}
+.dishes {
+  display: grid;
+  grid-auto-rows: minmax(13rem, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  // Two to a line; the first of an odd number takes its own.
+  > :first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+  > :only-child {
+    min-height: 18rem;
+  }
+  a {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  // Half a phone's width: a long title would cover its photograph.
+  @container (max-width: 45.99rem) {
+    > :not(:only-child) a > span {
+      padding-inline: 0.875rem;
+      font-size: 1rem;
+    }
+  }
+  // The words set the height, not the photograph.
+  img {
+    position: absolute;
+    inset: 0;
+  }
+  @container (min-width: 46rem) {
+    min-height: 24rem;
+  }
+}
+
+// Photographs that lead on.
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @container (min-width: 46rem) {
+    grid-template-columns: repeat(var(--mid), minmax(0, 1fr));
+  }
+  @container (min-width: 70rem) {
+    grid-template-columns: repeat(var(--all), minmax(0, 1fr));
+  }
+  // An odd last one takes a phone's whole line.
+  @container (max-width: 45.99rem) {
+    > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      a {
+        aspect-ratio: 2;
+      }
+    }
+  }
+}
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--band);
+  color: var(--happy-50);
+  outline-offset: -4px;
+  --ring: var(--happy-50);
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-duration-slow) var(--ease-standard);
+  }
+  &:hover img {
+    transform: scale(1.04);
+  }
+  > span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 3rem 1rem 0.875rem;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklch, var(--happy-900) 92%, transparent),
+      color-mix(in oklch, var(--happy-900) 70%, transparent) 55%,
+      transparent
+    );
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.15;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.875rem;
+    margin-top: 0.375rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--happy-100);
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+    }
+    svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+}
+.tilesHead {
+  padding: 2.25rem 1.5rem 1.25rem;
+  border-top: 1px solid var(--border);
+  @container (min-width: 46rem) {
+    padding-inline: clamp(1.75rem, 4cqw, 3.5rem);
+  }
+}
+
+// Every page of its kind, folded away. Closed it stays in the page's HTML:
+// it is how search engines get from any one page to all the others.
+.index {
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+    padding: 0.5rem 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    outline-offset: -4px;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &:hover {
+      background: var(--muted);
+    }
+    svg {
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      transition: transform var(--transition-duration-base) var(--ease-standard);
+    }
+  }
+  &[open] summary svg {
+    transform: rotate(180deg);
+  }
+  @container (min-width: 46rem) {
+    summary,
+    .groups {
+      padding-inline: clamp(1.75rem, 4cqw, 3.5rem);
+    }
+  }
+}
+.groups {
+  display: grid;
+  gap: 1.75rem;
+  padding: 0.75rem 1.5rem 2rem;
+  h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    columns: 9.5rem;
+    column-gap: 1.5rem;
+    list-style: none;
+  }
+  li {
+    break-inside: avoid;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: var(--muted-foreground);
+    &:hover,
+    &[aria-current] {
+      color: var(--primary-text);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    &[aria-current] {
+      font-weight: 600;
+    }
+  }
+}
+
+// The sowing row, true to scale: the soil in the band's darker step.
+.row {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  // The long row on a wide screen, the short one on a phone.
+  svg:first-child {
+    display: none;
+  }
+  @container (min-width: 46rem) {
+    svg:first-child {
+      display: block;
+    }
+    svg:last-child {
+      display: none;
+    }
+  }
+}
+.soil {
+  fill: color-mix(in oklch, var(--happy-900) 82%, rgb(0 0 0));
+}
+.surface {
+  stroke: var(--happy-300);
+  stroke-width: 2;
+}
+.seed {
+  fill: var(--happy-100);
+}
+.shoot {
+  fill: none;
+  stroke: var(--happy-300);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.measure {
+  fill: none;
+  stroke: var(--happy-100);
+  stroke-width: 1.5;
+}
+.said {
+  fill: var(--happy-50);
+  font-family: var(--font-display);
+  font-weight: 600;
+}

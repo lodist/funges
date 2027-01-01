@@ -3,6 +3,7 @@ import type { Recipe } from '@/data/recipes';
 import type { SpeciesWithTranslations } from '@/data/species';
 import {
   compassPoint,
+  deriveCurrentScores,
   deriveWorthForagingNowRecommendations,
   inferScoreRegion,
 } from '@/lib/worth-foraging-now';
@@ -379,5 +380,59 @@ describe('worth foraging now recommendations', () => {
 
     expect(result.context.scope).toBe('region');
     expect(result.recommendations[0]?.speciesId).toBe('morel');
+  });
+});
+
+describe('what is out today', () => {
+  // A region of forty areas: nettle in all of them, elderberry in two, morel
+  // in one, however well it scores there.
+  const dataset = {
+    updated_at: null,
+    grid_size_degrees: 0.5,
+    min_score: 4,
+    regions: { NE: [{ speciesId: 'morel', score: 9.5, lat: 60, lng: 10 }] },
+    points: Array.from({ length: 40 }, (_, i) => ({
+      regionId: 'NE' as const,
+      lat: 50 + i / 2,
+      lng: 10,
+      scores: {
+        nettle: 4.5,
+        ...(i < 2 ? { elderberry: 5 } : {}),
+        ...(i === 20 ? { morel: 9.5 } : {}),
+      },
+    })),
+  };
+  const mapCenter: [number, number] = [10, 52];
+
+  it('goes by how widely a species scores in the region, and gives no score', () => {
+    const today = deriveCurrentScores({
+      dataset,
+      mapCenter,
+      userLocation: null,
+    });
+    expect(today.scope).toBe('region');
+    expect(today.out).toEqual({ nettle: 1, elderberry: 0.05 });
+    expect(today.scores).toBeNull();
+  });
+
+  it('gives the best scores near the reader', () => {
+    const today = deriveCurrentScores({
+      dataset,
+      mapCenter,
+      userLocation: [10, 60.1],
+    });
+    expect(today.scope).toBe('radius');
+    expect(today.scores).toEqual({ nettle: 4.5, morel: 9.5 });
+    expect(today.out).toEqual(today.scores);
+  });
+
+  it('gives none where nothing scores near the reader', () => {
+    const today = deriveCurrentScores({
+      dataset,
+      mapCenter,
+      userLocation: [30, 50],
+    });
+    expect(today.scope).toBe('region');
+    expect(today.scores).toBeNull();
   });
 });

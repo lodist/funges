@@ -61,4 +61,124 @@ test.describe('species page', () => {
     const input = page.getByPlaceholder(/search/i);
     await expect(input).toHaveValue('nettle');
   });
+
+  // The plate opens a page, and the way back leads to where the reader was.
+  for (const way of ['Back', 'the link above the page']) {
+    test(`${way} returns to the same plate and filters`, async ({ page }) => {
+      const mushrooms = page.getByRole('button', { name: 'Mushrooms' });
+      const input = page.getByPlaceholder(/search/i);
+      await mushrooms.click();
+      await input.fill('e');
+      const plate = cards(page).last();
+      const href = (await plate.getAttribute('href'))!;
+      await plate.scrollIntoViewIfNeeded();
+      const before = (await plate.boundingBox())!.y;
+
+      await plate.click();
+      const title = page.locator('article h1');
+      await expect(title).toBeInViewport();
+      await expect(page).toHaveURL(new RegExp(`${href}$`));
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+
+      if (way === 'Back') await page.goBack();
+      else {
+        // On through another page first.
+        const name = await title.textContent();
+        await page.locator('a[rel="next"]').click();
+        await expect(title).not.toHaveText(name!);
+        await page.locator('main main a').first().click();
+      }
+      await expect(input).toHaveValue('e');
+      await expect(mushrooms).toHaveAttribute('aria-pressed', 'true');
+      await expect(plate).toHaveAttribute('href', href);
+      await expect
+        .poll(async () => Math.abs((await plate.boundingBox())!.y - before))
+        .toBeLessThan(3);
+    });
+  }
+
+  test('from the menu the list starts afresh', async ({ page }) => {
+    const input = page.getByPlaceholder(/search/i);
+    await input.fill('nettle');
+    await cards(page).first().click();
+    await expect(page.locator('article h1')).toBeVisible();
+    await page.goto('/map');
+    await page.goto('/species');
+    await expect(input).toHaveValue('');
+  });
+});
+
+// Where most readers arrive from a search: each page has to lead on.
+test.describe('a page of its own', () => {
+  test('the deadliest look-alike stands open, the others fold', async ({
+    page,
+  }) => {
+    await page.goto('/species/oyster-mushroom/');
+    const folds = page.locator('article details', {
+      has: page.locator('summary i'),
+    });
+    await expect(folds).toHaveCount(3);
+    await expect(folds.first()).toContainText('Angel wing');
+    await expect(folds.first()).toContainText('Deadly');
+    await expect(folds.first().locator('p').first()).toBeVisible();
+    await expect(folds.last().locator('p').first()).toBeHidden();
+    await folds.last().locator('summary').click();
+    await expect(folds.last().locator('p').first()).toBeVisible();
+  });
+
+  for (const { path, name, next } of [
+    { path: '/species/giant-puffball/', name: 'Giant Puffball', next: 1 },
+    { path: '/huerta/crops/carrot/', name: 'Carrot', next: 1 },
+  ]) {
+    test(`${name} leads on to the others`, async ({ page }) => {
+      await page.goto(path);
+      const title = page.locator('article h1');
+      await expect(title).toHaveText(name);
+
+      // The list of them all is in the page while it is folded.
+      const index = page.locator('article details', { has: page.locator('a') });
+      expect(await index.locator('a').count()).toBeGreaterThan(60);
+      await expect(index.locator('a').first()).toBeHidden();
+      await index.locator('summary').click();
+      await expect(index.locator('a').first()).toBeVisible();
+
+      // The arrows turn to another page and back.
+      await page.locator('a[rel="next"]').click();
+      await expect(title).not.toHaveText(name);
+      await page.locator('a[rel="prev"]').click();
+      await expect(title).toHaveText(name);
+
+      // The picker leads anywhere.
+      await page.locator('main [role="combobox"]').first().click();
+      await page.getByRole('option').nth(next).click();
+      await expect(title).not.toHaveText(name);
+    });
+  }
+
+  test('a page opened from the foot of another starts at its top', async ({
+    page,
+  }) => {
+    await page.goto('/species/giant-puffball/');
+    const title = page.locator('article h1');
+    await expect(title).toHaveText('Giant Puffball');
+    const next = page.locator('article ul a[href^="/species/"]').first();
+    await next.scrollIntoViewIfNeeded();
+    await expect(title).not.toBeInViewport();
+    await next.click();
+    await expect(title).not.toHaveText('Giant Puffball');
+    await expect(title).toBeInViewport();
+    // And Back goes down to where the reader was.
+    await page.goBack();
+    await expect(title).toHaveText('Giant Puffball');
+    await expect(title).not.toBeInViewport();
+  });
+
+  test('a score shows only near the reader', async ({ page }) => {
+    await page.goto('/species/oyster-mushroom/');
+    await expect(page.locator('article h1')).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Use my location' })
+    ).toBeVisible();
+    await expect(page.getByText(/^Today · /)).toHaveCount(0);
+  });
 });

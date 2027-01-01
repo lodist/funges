@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
 import SEO from '@/components/SEO';
 import { CategoryChips } from '@/components/CategoryChips';
 import { ScopeHeader } from '@/components/ScopeHeader';
-import { ConditionsMeter, LookalikeTag } from '@/components/SpeciesSignals';
-import { SpeciesSheet } from '@/components/SpeciesSheet';
+import {
+  ConditionsMeter,
+  LookalikeTag,
+  SpreadNote,
+} from '@/components/SpeciesSignals';
 import { Button } from '@/components/ui/button';
 import {
   Collapsible,
@@ -13,13 +16,13 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 import { Input } from '@/components/ui/input';
-import { useRecipesData } from '@/data/recipes';
 import {
   CATEGORY_FILTERS,
   useSpeciesData,
   type SpeciesWithTranslations,
 } from '@/data/species';
 import { useCurrentScores } from '@/hooks/use-current-scores';
+import { useKeptList } from '@/hooks/use-kept-list';
 import {
   BLOOM_REGION_CODES,
   spectaclesInSeason,
@@ -43,7 +46,7 @@ import {
   type SeasonPlace,
 } from '@/lib/seasons';
 import { BAND_SURFACE_CLASS as BAND } from '@/lib/band-surface';
-import { indexedLanguage, localizedPath } from '@/lib/seo-pages';
+import { indexedLanguage, localizedPath, speciesOfPath } from '@/lib/seo-pages';
 import { cn, getSpeciesImage } from '@/lib/utils';
 import {
   getWorstLookalike,
@@ -59,14 +62,14 @@ const SECTION_ORDER: SeasonPlace[] = ['now', 'next', 'before', 'later'];
 const byName = (a: Species, b: Species) => a.name.localeCompare(b.name);
 
 /**
- * Today's scores decide "now": a species scoring near the reader (or in their
- * region) is in season whatever the calendar says. Everything else falls back
+ * The forecast decides "now": a species out near the reader (or widely enough
+ * in their region) is in season whatever the calendar says. Everything else falls back
  * to its catalog season against today's. A species the region's forecast
  * leaves out grows elsewhere. Only "next" overlaps another group.
  */
 function groupSpecies(
   list: Species[],
-  scores: Record<string, number> | null,
+  out: Record<string, number> | null,
   season: Season,
   regionId: ScoreRegionId | undefined
 ) {
@@ -87,13 +90,13 @@ function groupSpecies(
       continue;
     }
     const place =
-      scores?.[species.id] !== undefined
+      out?.[species.id] !== undefined
         ? 'now'
         : seasonPlace(speciesSeasons(species.season), season);
     groups[place].push(species);
   }
   groups.now.sort(
-    (a, b) => (scores?.[b.id] ?? -1) - (scores?.[a.id] ?? -1) || byName(a, b)
+    (a, b) => (out?.[b.id] ?? -1) - (out?.[a.id] ?? -1) || byName(a, b)
   );
   // "Coming next" is what the next season holds, so it also lists what
   // carries on from today: with only fall-winter species in winter, starting
@@ -112,26 +115,35 @@ function groupSpecies(
   return { groups, elsewhere };
 }
 
+const isSpeciesPath = (path: string) => speciesOfPath(path) !== null;
+
 export default function SpeciesPage() {
   const { t } = useTranslation(['species', 'common']);
   const { t: tMap } = useTranslation('map');
   const speciesData = useSpeciesData();
-  const recipes = useRecipesData();
   const current = useCurrentScores();
   const { q } = Route.useSearch();
-  const [searchQuery, setSearchQuery] = useState(q ?? '');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [openId, setOpenId] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (q !== undefined) setSearchQuery(q);
-  }, [q]);
+  const {
+    filters: { query: searchQuery, category: selectedCategory, elsewhere },
+    filter,
+    list,
+  } = useKeptList('species', isSpeciesPath, {
+    query: q ?? '',
+    category: 'all',
+    elsewhere: false,
+  });
+  // Another ?q= while the list is open.
+  const [asked, setAsked] = useState(q);
+  if (q !== asked) {
+    setAsked(q);
+    if (q !== undefined) filter({ query: q });
+  }
 
   const today = useMemo(() => new Date(), []);
   // Australia/New Zealand reads its seasons half a year on.
   const south = current?.regionId === 'ANZ';
   const season = seasonOf(today, south);
-  const scores = current?.scores ?? null;
+  const out = current?.out ?? null;
 
   const filtered = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -167,12 +179,12 @@ export default function SpeciesPage() {
   // The band counts the whole catalog; the sections show what the search
   // and the type chips leave.
   const overview = useMemo(
-    () => groupSpecies(speciesData, scores, season, current?.regionId),
-    [speciesData, scores, season, current?.regionId]
+    () => groupSpecies(speciesData, out, season, current?.regionId),
+    [speciesData, out, season, current?.regionId]
   );
   const shown = useMemo(
-    () => groupSpecies(filtered, scores, season, current?.regionId),
-    [filtered, scores, season, current?.regionId]
+    () => groupSpecies(filtered, out, season, current?.regionId),
+    [filtered, out, season, current?.regionId]
   );
 
   const categories = [
@@ -189,7 +201,6 @@ export default function SpeciesPage() {
       ? t('common:worthForagingNow.scopeRadius', { radius: 100 })
       : current.regionLabel
     : undefined;
-  const openSpecies = speciesData.find(species => species.id === openId);
 
   const jumpTo = (place: SeasonPlace) => {
     const reduce = window.matchMedia(
@@ -210,7 +221,7 @@ export default function SpeciesPage() {
         description={t('description')}
         canonicalUrl={`${import.meta.env.BASE_URL}species`}
       />
-      <div className='container mx-auto max-w-7xl px-4 py-8'>
+      <div {...list} className='container mx-auto max-w-7xl px-4 py-8'>
         <header className='mb-10 flex flex-col gap-6'>
           <ScopeHeader title={t('title')} scopeLabel={scopeLabel} />
 
@@ -234,14 +245,14 @@ export default function SpeciesPage() {
               <Input
                 placeholder={t('search.placeholder')}
                 value={searchQuery}
-                onChange={event => setSearchQuery(event.target.value)}
+                onChange={event => filter({ query: event.target.value })}
                 className='pl-11'
               />
             </div>
             <CategoryChips
               chips={categories}
               value={selectedCategory}
-              onChange={setSelectedCategory}
+              onChange={category => filter({ category })}
               className='justify-start'
             />
           </div>
@@ -288,9 +299,17 @@ export default function SpeciesPage() {
                     <SpeciesTile
                       species={species}
                       readerRegion={current?.regionId}
-                      score={place === 'now' ? scores?.[species.id] : undefined}
+                      score={
+                        place === 'now'
+                          ? current?.scores?.[species.id]
+                          : undefined
+                      }
+                      share={
+                        place === 'now' && !current?.scores
+                          ? out?.[species.id]
+                          : undefined
+                      }
                       large={place === 'now'}
-                      onOpen={() => setOpenId(species.id)}
                     />
                   </li>
                 ))}
@@ -307,7 +326,11 @@ export default function SpeciesPage() {
         {shown.elsewhere.length > 0 && current ? (
           // Relevance-based disclosure: the reader's region comes first, the
           // rest of the catalog one tap away.
-          <Collapsible className='mb-12'>
+          <Collapsible
+            open={elsewhere}
+            onOpenChange={open => filter({ elsewhere: open })}
+            className='mb-12'
+          >
             <CollapsibleTrigger asChild>
               <Button variant='ghost' className='-ml-4 px-4'>
                 {t('groups.elsewhere')}
@@ -323,7 +346,6 @@ export default function SpeciesPage() {
                     <SpeciesTile
                       species={species}
                       readerRegion={current?.regionId}
-                      onOpen={() => setOpenId(species.id)}
                     />
                   </li>
                 ))}
@@ -341,10 +363,7 @@ export default function SpeciesPage() {
             <p className='text-muted-foreground'>{t('noResultsDescription')}</p>
             <Button
               variant='outline'
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('all');
-              }}
+              onClick={() => filter({ query: '', category: 'all' })}
             >
               {t('search.clear')}
             </Button>
@@ -358,14 +377,6 @@ export default function SpeciesPage() {
           </span>
         </p>
       </div>
-
-      <SpeciesSheet
-        species={openSpecies ?? null}
-        score={openSpecies ? scores?.[openSpecies.id] : undefined}
-        scopeLabel={scopeLabel}
-        recipes={recipes}
-        onClose={() => setOpenId(null)}
-      />
     </>
   );
 }
@@ -469,20 +480,20 @@ function SeasonBand({
   );
 }
 
-/** A species plate: its photo, today's conditions or its months, and its
- *  worst look-alike. Opens the full sheet; it is a link to the species' own
- *  page, so a new tab (or a crawler) gets that page. */
+/** A species plate: its photo, today's conditions near the reader, how widely
+ *  it is out in their region or its months, and its worst look-alike. It leads to the species' own page. */
 function SpeciesTile({
   species,
   score,
+  share,
   large = false,
-  onOpen,
   readerRegion,
 }: {
   species: Species;
   score?: number;
+  /** Of the region's areas; with no location there is no score. */
+  share?: number;
   large?: boolean;
-  onOpen: () => void;
   readerRegion?: string;
 }) {
   const { i18n } = useTranslation('species');
@@ -491,17 +502,11 @@ function SpeciesTile({
   const seasons = speciesSeasons(species.season);
 
   return (
-    <a
-      href={localizedPath(
+    <Link
+      to={localizedPath(
         `/species/${species.id}/`,
         indexedLanguage(i18n.language)
       )}
-      onClick={event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-          return;
-        event.preventDefault();
-        onOpen();
-      }}
       className={TILE_CLASS}
     >
       <TileFace
@@ -512,6 +517,8 @@ function SpeciesTile({
       >
         {score !== undefined ? (
           <ConditionsMeter score={score} compact />
+        ) : share !== undefined ? (
+          <SpreadNote share={share} />
         ) : (
           <span className='text-xs text-muted-foreground'>
             {monthsLabel(
@@ -529,12 +536,12 @@ function SpeciesTile({
           />
         ) : null}
       </TileFace>
-    </a>
+    </Link>
   );
 }
 
 /** A spectacle on now, on a species plate. There is nothing to forage, so no
- *  sheet: it opens the spectacle's map layer. */
+ *  page: it opens the spectacle's map layer. */
 function SpectacleTile({ spectacle }: { spectacle: Spectacle }) {
   const { t, i18n } = useTranslation('map');
   const { months } = spectacle;

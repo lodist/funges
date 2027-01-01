@@ -475,7 +475,6 @@
       "perennial_all": "Das ganze Jahr, jedes Jahr",
       "spring_flowers_at": "Blüht ab {{month}}, im Frühling nach dem Pflanzen"
     },
-    "source": "Anbaudaten: RHS, UC ANR und Aussaatanleitungen der Saatgutfirmen.",
     "year": "Sein Jahr rund um {{place}}",
     "viewOnMap": "Auf der Karte anzeigen",
     "viewOnCalendar": "Im Kalender anzeigen"
@@ -544,8 +543,7 @@
           "name": "Knollen ohne Zehen",
           "fix": "Statt Zehen bekommst du eine runde Knolle, meistens weil der Winter nicht kalt genug war. Essen kannst du sie trotzdem. Steck nächstes Mal im Herbst."
         }
-      ],
-      "source": "Knoblauchpflege: RHS. Wie viele: Kansas State Extension. pH: University of Minnesota Extension."
+      ]
     },
     "broad_beans": {
       "about": "Dicke Bohnen sind die ersten Bohnen im Jahr. Sie sind gross und zart und sitzen in dicken Hülsen. Säe sie im Herbst oder vom Spätwinter bis in den Frühling. Hohe Sorten brauchen an jeder Ecke der Reihe einen Pfahl, um den du eine Schnur spannst. Sobald sich die ersten Hülsen bilden, knipst du die Triebspitzen ab. Das hält die Schwarze Bohnenlaus fern.",
@@ -566,8 +564,7 @@
           "name": "Mäuse",
           "fix": "Bohnen, die du im Herbst oder Winter draussen säst, verschwinden, weil Mäuse sie ausgraben und fressen. Zieh sie lieber geschützt in Töpfen vor und pflanz sie dann aus."
         }
-      ],
-      "source": "Pflege der Dicken Bohne: RHS. pH: Oregon State University und University of Connecticut Extension."
+      ]
     },
     "lettuce": {
       "about": "Bei Pflücksalat erntest du wochenlang immer ein paar Blätter. Kopfsalat schneidest du als Ganzes, sobald der Kopf fest ist. Salat wächst bei kühlem Wetter schnell, schiesst aber bei Hitze in die Blüte. Säe darum alle zwei bis drei Wochen eine kurze Reihe statt alles auf einmal.",
@@ -588,8 +585,7 @@
           "name": "Falscher Mehltau",
           "fix": "Bei kühlem, feuchtem Wetter bekommen die Blätter oben eckige gelbe Flecken und unten einen weissen Flaum. Setz die Pflanzen mit Abstand, damit Luft durchkommt, und giess auf den Boden statt über die Blätter. Zupf befallene Blätter ab."
         }
-      ],
-      "source": "Salatpflege: RHS. Wie viele: University of Missouri und Kansas State Extension. pH: Washington State University Extension."
+      ]
     },
     "lambs_lettuce": {
       "about": "Feldsalat ist klein und verträgt Kälte. Er liefert milde Blätter im Herbst, im Winter und im zeitigen Frühling, wenn sonst kaum etwas Frisches wächst. Er wächst langsam und bleibt niedrig, also halte das Beet unkrautfrei. In warmem Boden keimt die Saat nicht. Darum säst du ihn meistens im Spätsommer und im frühen Herbst.",
@@ -610,8 +606,7 @@
           "name": "Saat keimt nicht",
           "fix": "Es kommt nichts, weil die Samen über etwa 21 °C einfach ruhen und warten. Säe nochmals, wenn es kühler wird. Halte die Erde feucht, bis die Keimlinge da sind."
         }
-      ],
-      "source": "Feldsalatpflege: RHS und Utah State University Extension. pH und Lagern: Utah State University Extension."
+      ]
     },
     "rocket": {
       "about": "Die würzig scharfen Blätter von Rucola sind vier bis sechs Wochen nach der Saat erntereif. Salatrucola lebt nur eine Saison und blüht bald, darum säst du alle paar Wochen ein wenig nach. Wilder Rucola kommt jedes Jahr wieder und liefert den ganzen Sommer und Herbst Blätter.",
@@ -632,8 +627,7 @@
           "name": "Schnecken",
           "fix": "Sie fressen die Sämlinge und jungen Pflanzen. Sammle sie in der Dämmerung ab und schütz die Sämlinge bei feuchtem Wetter."
         }
-      ],
-      "source": "Rucolapflege: RHS. pH: University of Delaware und Oregon State University Extension."
+      ]
     },
     "spinach": {
       "about": "Spinat kannst du etwa einen Monat nach der Saat als Babyblätter ernten, ausgewachsen nach etwa zwei Monaten. Er mag kühles Wetter und schiesst bei Hitze und an langen Sommertagen in die Blüte. Säe ihn darum im Frühling und im Spätsommer. Für den Sommer nimmst du eine schossfeste Sorte, die sich mit dem Blühen Zeit lässt.",
@@ -654,8 +648,7 @@
           "name": "Schnecken",
           "fix": "Schnecken fressen die weichen jungen Blätter. Sammle sie in der Dämmerung ab und giess am Morgen. Halt auch das Unkraut kurz."
         }
-      ],
-      "source": "Spinatpflege: RHS. Wie viele: University of Missouri und Kansas State Extension. pH: Washington State University Extension. Einfrieren: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "peas": {
       "about": "Manche Erbsen palst du aus. Zuckerschoten und Knackerbsen dagegen isst du mitsamt der Hülse. Säen kannst du ab dem zeitigen Frühling. Alle Sorten ausser den kleinsten klettern mit feinen, gekringelten Ranken. Gib ihnen darum von Anfang an ein Netz oder Reisig.",
@@ -676,8 +669,7 @@
           "name": "Mäuse und Vögel",
           "fix": "Mäuse graben die Samen aus und Tauben fressen die jungen Pflanzen. Zieh die Erbsen geschützt in Töpfen vor und schütz die Reihen mit einem Netz."
         }
-      ],
-      "source": "Erbsenpflege: RHS. Wie viele: Kansas State Extension. pH: University of Minnesota Extension."
+      ]
     },
     "radish": {
       "about": "Kein Wurzelgemüse ist schneller. Radieschen sind knackig und würzig scharf und vier bis sechs Wochen nach der Saat erntereif. Säe etwa alle zwei Wochen eine kurze Reihe, dann hast du immer welche. Am besten gelingen sie im Frühling und Spätsommer, denn in der Sommerhitze blühen die Pflanzen und die Knollen werden scharf. Sie passen gut in die Lücken zwischen langsamerem Gemüse.",
@@ -698,8 +690,7 @@
           "name": "Geplatzte oder holzige Knollen",
           "fix": "Ungleichmässiges Giessen lässt die Knollen platzen, und mit dem Alter werden sie holzig. Giess regelmässig und ernte sie bei etwa 2,5 cm Durchmesser. Geplatzte Radieschen kannst du trotzdem essen."
         }
-      ],
-      "source": "Radieschenpflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: University of Connecticut und University of Maryland Extension. Lagern: University of Missouri Extension."
+      ]
     },
     "carrot": {
       "about": "Möhren brauchen lockeren Boden ohne Steine. Bei Steinen, Klumpen und frischem Mist teilen sich die Wurzeln in mehrere Beine. Säe dünn und direkt dorthin, wo die Möhren wachsen sollen. Die Sämlinge sind anfangs klein und langsam, also halt die Reihe frei von Unkraut.",
@@ -720,8 +711,7 @@
           "name": "Geplatzte Möhren",
           "fix": "Die Wurzeln reissen der Länge nach auf, wenn nach einer Trockenzeit starker Regen kommt oder du viel giesst. Giess bei langer Trockenheit gründlich und regelmässig."
         }
-      ],
-      "source": "Möhrenpflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: University of Connecticut und University of Maryland Extension. Topfgrösse: University of Illinois Extension. Lagern: University of Missouri Extension."
+      ]
     },
     "parsnip": {
       "about": "Pastinaken stehen vom Frühling bis in den Winter im Beet. Nach Frost schmecken sie süsser. Kauf jedes Jahr frisches Saatgut, denn altes keimt schlecht. Selbst frisches braucht zwei bis vier Wochen, bis es aufgeht. Bei Sonne kann das Laub auf der Haut Blasen machen. Trag beim Jäten darum Handschuhe und lange Ärmel.",
@@ -742,8 +732,7 @@
           "name": "Lücken in der Reihe",
           "fix": "Lücken in der Reihe kommen von altem Saatgut oder kaltem, nassem Boden. Nimm frisches Saatgut und warte, bis der Boden warm ist. Leg an jede Stelle ein paar Samen und lass den kräftigsten Keimling stehen."
         }
-      ],
-      "source": "Pastinakenpflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: University of Connecticut und University of Maryland Extension. Lagern: University of Missouri Extension."
+      ]
     },
     "beetroot": {
       "about": "Rote Bete gibt dir süsse Knollen und junge Blätter für den Salat. Jedes Samenkorn ist eigentlich ein Knäuel, aus dem mehrere Sämlinge kommen. Zieh die überzähligen früh heraus oder lass sie als kleines Grüppchen für Mini-Knollen weiterwachsen. Säe vom Frühling bis zum Hochsommer alle paar Wochen ein wenig. Lagern kannst du die Knollen aus den Sommersaaten.",
@@ -764,8 +753,7 @@
           "name": "Falscher Mehltau",
           "fix": "Bei feuchtem Wetter bekommen die Blätter hellgelbe Flecken mit grauviolettem Schimmel auf der Unterseite. Zupf befallene Blätter ab und lass Platz zwischen den Pflanzen, damit Luft durchkommt. Giess auf den Boden, nicht über die Blätter."
         }
-      ],
-      "source": "Rote-Bete-Pflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: University of Connecticut und University of Maryland Extension. Lagern: University of Missouri Extension."
+      ]
     },
     "turnip": {
       "about": "Speiserüben liefern runde Rüben und zarte junge Blätter. Frühe Sorten sind nach etwa sechs Wochen erntereif. Säe im Frühling immer wieder ein wenig. Im Spätsommer säst du nochmals, dann hast du Rüben für Herbst und Winter. Sie brauchen gleichmässig Feuchtigkeit. In trockener Erde bleiben die Rüben klein und holzig, und die Pflanzen blühen früh.",
@@ -786,8 +774,7 @@
           "name": "Schnecken",
           "fix": "Über Nacht sind die Keimlinge abgefressen, und du siehst Schleimspuren. Schütze junge Pflanzen, besonders bei feuchtem Wetter."
         }
-      ],
-      "source": "Speiserübenpflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: University of Connecticut und University of Maryland Extension."
+      ]
     },
     "chard": {
       "about": "Mangold hat grosse Blätter auf dicken weissen, roten oder gelben Stielen. Du erntest ihn vom Sommer, bis die Kälte ihn stoppt, und im Frühling noch einmal. Eine einzige Saat liefert monatelang. Er schiesst auch langsamer als Spinat. Darum ist er eines der einfachsten Blattgemüse.",
@@ -808,8 +795,7 @@
           "name": "Falscher Mehltau",
           "fix": "An dicht stehenden Pflanzen erscheinen bei feuchtem Wetter blasse Flecken mit grauem Flaum auf der Unterseite. Setz die Pflanzen mit genug Abstand und zupf befallene Blätter ab."
         }
-      ],
-      "source": "Mangoldpflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: Washington State University Extension. Einfrieren: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "chicory": {
       "about": "Diese bitteren Salate sind alle miteinander verwandt. Radicchio bildet einen festen roten Kopf, Zuckerhut ein hohes grünes Herz. Krause und glatte Endivie wachsen als lockere Blattrosette. Die deckst du ab, damit kein Licht drankommt. So werden sie milder. Wenn du im Frühsommer säst, erntest du vom Spätsommer bis in den Herbst. Säst du sie im Frühling zu früh ins Freie, schiessen sie gern auf und blühen.",
@@ -830,8 +816,7 @@
           "name": "Fäulnis beim Bleichen",
           "fix": "Die inneren Blätter faulen, wenn das Herz unter der Abdeckung nass ist. Deck nur trockene Pflanzen ab und immer nur ein paar auf einmal. Schau oft nach."
         }
-      ],
-      "source": "Pflege von Radicchio und Endivie: RHS. Wie viele: University of Missouri Extension. pH: University of Arkansas Extension."
+      ]
     },
     "kale": {
       "about": "Grünkohl liefert vom Herbst den ganzen Winter hindurch Blätter. Frost macht sie sogar süsser. Er ist das robusteste und anspruchsloseste Mitglied der Kohlfamilie. Halt Raupen und Tauben von ihm fern, dann kannst du jede Pflanze viele Male ernten.",
@@ -852,8 +837,7 @@
           "name": "Tauben",
           "fix": "Im Winter zerreissen Tauben die Blätter, bis nur Stiele und Rippen übrig sind. Deck die Pflanzen mit einem Netz ab, das auf Bögen oder Stäben Abstand zu den Blättern hält."
         }
-      ],
-      "source": "Grünkohlpflege: RHS. Wie viele: University of Missouri und Kansas State Extension. pH: Washington State University Extension. Einfrieren: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "cabbage": {
       "about": "Es gibt Sorten für Frühling, Sommer, Herbst und Winter. So kannst du fast das ganze Jahr Kohl ernten. Er mag festen, nährstoffreichen Boden. Schütz ihn vor Raupen, Tauben und der Kohlfliege. Pflanz ihn nicht dort, wo in den letzten zwei Jahren irgendein Kohlgewächs stand.",
@@ -874,8 +858,7 @@
           "name": "Kohlhernie",
           "fix": "Die Pflanzen bleiben klein und welken an warmen Tagen, die Wurzeln sind geschwollen und knotig. Es gibt kein Mittel und der Erreger bleibt jahrelang im Boden, also kalk sauren Boden und wechsle jedes Jahr das Beet. Zieh die Pflanzen in Töpfen vor, damit sie mit kräftigen Wurzeln ins Beet kommen, oder nimm resistente Sorten."
         }
-      ],
-      "source": "Kohlpflege und Lagern: RHS. Wie viele: University of Missouri und Kansas State Extension. pH: Washington State University Extension."
+      ]
     },
     "cauliflower": {
       "about": "Jede Pflanze bildet in der Mitte einen einzigen weissen Kopf, die sogenannte Blume. Blumenkohl ist das heikelste Mitglied der Kohlfamilie. Alles, was ihn bremst, gibt kleine Köpfe, die sich zu früh bilden, zum Beispiel trockener Boden, lockere Erde oder spätes Pflanzen. Sorg also dafür, dass er gleichmässig wächst. Im Topf ziehst du am besten eine Mini-Sorte.",
@@ -896,8 +879,7 @@
           "name": "Kohlweisslingsraupen",
           "fix": "Vom Frühsommer bis zum Herbst findest du Löcher in den Blättern und grüne Raupen. Deck die Pflanzen ab dem Tag des Setzens mit einem feinen Insektenschutznetz ab. Streif die gelben Eihäufchen unter den Blättern ab."
         }
-      ],
-      "source": "Blumenkohlpflege und Lagern: RHS. Wie viele: University of Missouri und Kansas State Extension. pH: University of Minnesota Extension."
+      ]
     },
     "broccoli": {
       "about": "Was du isst, ist ein Kopf aus grünen Blütenknospen. Hast du den Hauptkopf geschnitten, kommen wochenlang Seitentriebe nach. Ernte, bevor die Knospen zu gelben Blüten aufgehen. Bei warmem Wetter geht das schnell. Sprossenbrokkoli ist eine robustere Art, die den Winter übersteht und im Frühling erntereif wird.",
@@ -918,8 +900,7 @@
           "name": "Tauben",
           "fix": "Tauben zerreissen die Blätter, bis nur Stiele und Rippen übrig sind. Deck die Pflanzen mit einem Netz ab, das auf Bögen oder Stäben Abstand zu den Blättern hält."
         }
-      ],
-      "source": "Brokkolipflege und Lagern: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: Washington State University Extension. Topfgrösse: Texas A&M AgriLife Extension."
+      ]
     },
     "brussels_sprouts": {
       "about": "Die Röschen wachsen am hohen Stängel entlang, und du erntest sie im Herbst und Winter. Nach Frost schmecken sie am süssesten. Die Pflanzen stehen lange im Beet und brauchen festen Boden. Tritt die Erde vor dem Pflanzen fest und drück jede Pflanze gut an. Sonst werden die Röschen locker.",
@@ -940,8 +921,7 @@
           "name": "Kohlhernie",
           "fix": "Die Pflanzen bleiben klein und welken an warmen Tagen, die Wurzeln sind geschwollen und knotig. Es gibt kein Mittel und der Erreger bleibt jahrelang im Boden, also kalk sauren Boden, bis er mindestens pH 6,5 erreicht. Pflanz Kohlgewächse jedes Jahr auf ein neues Beet und zieh die Pflanzen in Töpfen vor, damit sie mit kräftigen Wurzeln ins Beet kommen."
         }
-      ],
-      "source": "Rosenkohlpflege und Lagern: RHS. Wie viele: Kansas State Extension. pH: University of Georgia Extension. Einfrieren: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "kohlrabi": {
       "about": "Was du isst, ist ein verdickter Stängel, eine knackige Kugel knapp über der Erde. Er schmeckt wie ein milder, süsser Kohl. Kohlrabi wächst schnell, also säe vom Frühling bis zum Spätsommer alle paar Wochen eine kurze Reihe statt alles auf einmal. Ernte ihn jung, denn lässt du die Knolle gross werden, wird sie holzig.",
@@ -962,8 +942,7 @@
           "name": "Holzige Knollen",
           "fix": "Nach heissem, trockenem Wetter oder wenn du zu spät erntest, wird das Fleisch zäh und faserig. Giess bei Trockenheit und ernte, bevor die Knolle grösser als ein Tennisball ist."
         }
-      ],
-      "source": "Kohlrabipflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: University of Connecticut und University of Maryland Extension. Lagern: University of Missouri Extension."
+      ]
     },
     "onion_sets": {
       "about": "Steckzwiebeln sind kleine Zwiebeln, die im Vorjahr gezogen wurden. Du steckst sie, und sie wachsen zu richtigen Zwiebeln heran. Einfacher kannst du Zwiebeln nicht anbauen. Drück jede so in die Erde, dass nur die Spitze herausschaut. Drück die Erde fest, damit die Vögel sie nicht herausziehen.",
@@ -984,8 +963,7 @@
           "name": "Zwiebelfliege",
           "fix": "Junge Pflanzen werden gelb, welken und sterben, weil Maden die Wurzeln und die Zwiebel fressen. Grab befallene Pflanzen aus und vernichte sie. Deck die Zwiebeln mit einem feinen Insektenschutznetz ab."
         }
-      ],
-      "source": "Zwiebelpflege: RHS. Wie viele: Kansas State Extension. pH: University of Connecticut Extension."
+      ]
     },
     "onion": {
       "about": "Zwiebeln aus Samen halten sich den Winter über. Sie sind günstiger als Steckzwiebeln, also die kleinen Zwiebelchen, die du sonst steckst. Ausserdem gibt es mehr Sorten. Sie schiessen auch seltener, blühen also seltener zu früh. Säe im zeitigen Frühling, drinnen oder direkt in die Reihe. Dünn die Sämlinge in zwei Schritten aus, damit jede Zwiebel Platz hat.",
@@ -1006,8 +984,7 @@
           "name": "Unkraut",
           "fix": "Zwiebelsämlinge sind dünn und wachsen langsam, darum überwuchert Unkraut sie schnell. Jäte oft von Hand, solange sie klein sind."
         }
-      ],
-      "source": "Zwiebelpflege: RHS. Wie viele: Kansas State Extension. pH: University of Connecticut Extension."
+      ]
     },
     "leek": {
       "about": "Lauch kannst du vom Spätsommer den ganzen Winter hindurch ernten. Säe ihn in ein Saatbeet oder in Töpfe. Wenn die Jungpflanzen etwa bleistiftdick sind, setzt du sie in tiefe Löcher, die du mit einem spitzen Pflanzholz in die Erde stichst. Füll jedes Loch mit Wasser. Weil du sie so tief setzt, bekommst du einen langen weissen Schaft.",
@@ -1028,8 +1005,7 @@
           "name": "Lauchmotte",
           "fix": "Raupen fressen Gänge in die Blätter und hinterlassen weisse, papierartige Stellen. Schneid beschädigte Blätter ab. Dasselbe feine Netz hält auch die Motte fern."
         }
-      ],
-      "source": "Lauchpflege: RHS. pH: University of Connecticut Extension."
+      ]
     },
     "celery": {
       "about": "Am einfachsten ist selbstbleichender Stangensellerie. Seine Stangen bleiben hell, ohne dass du sie abdecken musst. Pflanz ihn im Block statt in einer Reihe, dann beschatten sich die Pflanzen gegenseitig die Stangen. Sellerie braucht Wärme und gleichmässig Wasser. Stehen junge Pflanzen länger unter 10 °C, können sie schiessen und Samen bilden. Pflanz darum erst aus, wenn die Nächte mild bleiben.",
@@ -1050,8 +1026,7 @@
           "name": "Schnecken",
           "fix": "Schnecken lieben Sellerie und fressen junge Pflanzen und auch die Stangen. Schütze deine Pflanzen, besonders bei feuchtem Wetter."
         }
-      ],
-      "source": "Selleriepflege: RHS. pH: University of Connecticut und University of Maryland Extension."
+      ]
     },
     "fennel": {
       "about": "Knollenfenchel bildet unten an den Blättern eine dicke Knolle, die nach Anis schmeckt. Das grösste Problem ist das Schossen. Dann blüht er, statt eine Knolle zu bilden. Säe darum erst im Frühsommer statt im Frühling und nimm eine schossfeste Sorte. Säe in Multitopfplatten mit vielen kleinen Einzelzellen, damit die Wurzeln nicht gestört werden. Sobald die Knolle dicker wird, häufelst du Erde darum herum. So bleibt sie weiss und süss.",
@@ -1068,8 +1043,7 @@
           "name": "Schnecken",
           "fix": "Sie fressen Keimlinge und junge Pflanzen. Schütze die Pflanzen bei feuchtem Wetter. Jäte rund um die Pflanzen von Hand, denn im Unkraut verstecken sich die Schnecken."
         }
-      ],
-      "source": "Fenchelpflege: RHS. pH: Utah State University und University of Arkansas Extension."
+      ]
     },
     "potato": {
       "about": "Frühkartoffeln erntest du im Frühsommer. Lagerkartoffeln kommen im Herbst aus der Erde und halten den ganzen Winter. Häufle die Pflanzen beim Wachsen alle paar Wochen mit Erde an. Das schützt die Triebe vor Frost, und die Knollen bleiben im Dunkeln und werden nicht grün.",
@@ -1090,8 +1064,7 @@
           "name": "Grüne Kartoffeln",
           "fix": "Kartoffeln, die Licht abbekommen, werden grün und sind giftig. Halt sie gut mit Erde bedeckt und lagere sie dunkel. Wirf grüne Kartoffeln weg."
         }
-      ],
-      "source": "Kartoffelpflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: University of Georgia Extension. Topfgrösse: Cornell Cooperative Extension. Lagern: University of Missouri Extension."
+      ]
     },
     "asparagus": {
       "about": "Spargel kommt jedes Jahr wieder. Ein gutes Beet liefert 20 Jahre oder länger jeden Frühling Stangen. Du pflanzt junge Wurzelstöcke, die sogenannten Kronen. Setz sie in ein unkrautfreies Beet, in dem sie für immer bleiben können. Ernte in den ersten zwei Jahren keine Stangen, damit die Wurzeln Kraft aufbauen können.",
@@ -1112,8 +1085,7 @@
           "name": "Wurzelfäule",
           "fix": "Auf nassem, schwerem Boden werden die Pflanzen stellenweise gelb und sterben ab. Auf schwerem Boden pflanzt du Spargel darum im Hochbeet. Setz neue Kronen nie dorthin, wo schon Spargel stand."
         }
-      ],
-      "source": "Spargelpflege: RHS. Wie viele: University of Missouri und Kansas State Extension. pH: Cornell und University of Maryland Extension."
+      ]
     },
     "rhubarb": {
       "about": "Rhabarber kommt Jahr für Jahr wieder. Seine sauren Stängel erntest du vom Frühling bis in den Frühsommer. Iss nur die Stängel. Die Blätter enthalten Oxalsäure und dürfen nie gegessen werden. Ein Stock hält viele Jahre. Etwa alle fünf Jahre gräbst du ihn aus, teilst ihn in ein paar Stücke und pflanzt sie neu. So bleibt er kräftig.",
@@ -1134,8 +1106,7 @@
           "name": "Schnecken",
           "fix": "Im Frühling fressen sie die jungen Triebe. Schau nach Einbruch der Dunkelheit nach und sammle sie ab."
         }
-      ],
-      "source": "Rhabarberpflege: RHS. Wie viele: University of Missouri Extension. pH: Cornell und University of Maryland Extension."
+      ]
     },
     "artichoke": {
       "about": "Bei Artischocken isst du die Blütenknospen, bevor sie aufgehen. Sie wachsen an einer grossen Pflanze mit silbrigen Blättern, die jedes Jahr wiederkommt. Gib ihr Platz, Sonne und einen Boden, in dem das Wasser schnell abläuft. Kalte, nasse Winter bringen sie öfter um als Frost allein. Schneid im ersten Sommer die Blütenstiele ab, damit die Pflanze gut einwachsen kann.",
@@ -1156,8 +1127,7 @@
           "name": "Geht im Winter ein",
           "fix": "In kalten, nassen Wintern faulen die Pflanzen oder gehen ein, besonders junge. Schneid im Spätherbst die Stängel zurück und deck den Fuss der Pflanze dick mit Stroh oder Laub ab. Im Frühling nimmst du die Abdeckung wieder weg."
         }
-      ],
-      "source": "Artischockenpflege: RHS und Utah State Extension. pH: Cornell Extension. Lagern: Utah State Extension."
+      ]
     },
     "tomato": {
       "about": "Tomaten reifen vom Hochsommer bis zum ersten Frost. Hohe Sorten bindest du an einen Stab und lässt nur einen Trieb stehen. Dafür geizt du die Seitentriebe aus. Buschtomaten bleiben kompakt und eignen sich für Töpfe.",
@@ -1178,8 +1148,7 @@
           "name": "Geplatzte Früchte",
           "fix": "Reifende Früchte platzen auf, wenn nach einer Trockenzeit starker Regen kommt oder du viel auf einmal giesst. Halt den Boden gleichmässig feucht und iss geplatzte Früchte bald."
         }
-      ],
-      "source": "Tomatenpflege: RHS. Wie viele: University of Missouri und Kansas State Extension. pH: University of Georgia Extension. Lagern: University of Arizona Extension."
+      ]
     },
     "pepper": {
       "about": "Paprika kannst du grün essen oder ausreifen lassen, bis sie rot, gelb oder orange sind. Sie brauchen einen langen, warmen Sommer. Wo die Sommer kühl sind, gedeihen sie am besten im Gewächshaus oder an einem sonnigen, geschützten Platz. Bind jede Pflanze an einen Stab, denn die Stängel sind brüchig und brechen unter einer schweren Ernte.",
@@ -1200,8 +1169,7 @@
           "name": "Blütenabwurf",
           "fix": "Knospen und Blüten fallen ab, ohne Früchte zu bilden, wenn der Boden austrocknet, bei grosser Hitze oder in kalten Nächten. Halt den Boden gleichmässig feucht. An heissen Tagen lüftest du das Gewächshaus und schattierst es."
         }
-      ],
-      "source": "Paprikapflege: RHS. Wie viele: Kansas State und Virginia Tech Extension. pH: Virginia Tech Extension. Lagern: Kansas State und University of Missouri Extension."
+      ]
     },
     "chilli": {
       "about": "Chilis kannst du frisch, getrocknet oder eingelegt verwenden. Sie brauchen den ganzen Sommer Wärme. Zieh sie darum im Gewächshaus, auf einer sonnigen Fensterbank oder draussen an einem warmen, geschützten Platz. Eine Pflanze im Topf kann vor der Kälte ins Haus. Im Winter stellst du sie hell und warm. Giess sie dann nur wenig.",
@@ -1222,8 +1190,7 @@
           "name": "Zu viel Hitze",
           "fix": "Über etwa 30 °C fallen die Blüten ab, und nur wenige Früchte setzen an. Lüfte das Gewächshaus und schattiere es. Mach den Boden jeden Tag nass."
         }
-      ],
-      "source": "Chilipflege und Lagern: RHS. pH: Virginia Tech Extension (Paprika)."
+      ]
     },
     "aubergine": {
       "about": "Auberginen gibt es violett, weiss oder gestreift. Sie brauchen mehr Wärme als Tomaten und etwa fünf Monate von der Saat bis zur Ernte. In einem kühlen Sommer ziehst du sie im Gewächshaus oder an deinem sonnigsten, geschütztesten Platz. Knips bei etwa 30 cm die Spitze ab, dann wird die Pflanze buschiger. Bei grossfrüchtigen Sorten lässt du fünf oder sechs Früchte hängen.",
@@ -1244,8 +1211,7 @@
           "name": "Blattläuse und Weisse Fliege",
           "fix": "Kleine Insekten saugen unter den Blättern, die dann klebrig und blass werden. Kontrollier die Unterseiten oft und wasch kleine Kolonien ab. Im Gewächshaus fangen Gelbtafeln die Weisse Fliege."
         }
-      ],
-      "source": "Auberginenpflege: RHS. Wie viele: Kansas State und Virginia Tech Extension. pH: Virginia Tech Extension. Lagern: Kansas State und University of Missouri Extension."
+      ]
     },
     "cucumber": {
       "about": "Gurken erntest du ab dem Hochsommer. Die meisten Sorten klettern, also zieh sie an einem Stab, einem Netz oder einem Spalier hoch. Das spart Platz und hält die Früchte sauber. Gewächshausgurken bilden meist nur weibliche Blüten, darum entfernst du männliche, falls welche erscheinen. Freilandgurken brauchen ihre männlichen Blüten für die Bestäubung.",
@@ -1266,8 +1232,7 @@
           "name": "Schnecken",
           "fix": "Junge Pflanzen werden angefressen, besonders bei feuchtem Wetter. Schütz sie nach dem Auspflanzen und schau in der Dämmerung nach. Wenn du die Pflanzen in die Höhe ziehst, hängen die Früchte ausser Reichweite."
         }
-      ],
-      "source": "Gurkenpflege: RHS. Wie viele: Virginia Tech Extension. pH: Cornell Cooperative Extension. Lagern: Kansas State und University of Missouri Extension."
+      ]
     },
     "courgette": {
       "about": "Zucchini pflückst du den ganzen Sommer über klein, und auch die Blüten kannst du essen. Eine einzige Pflanze wird breit und trägt viel. Ernte oft. Eine Zucchini, die ein paar Tage hängen bleibt, wächst zu einer Riesenzucchini heran und bremst die Pflanze.",
@@ -1288,8 +1253,7 @@
           "name": "Früchte faulen oder setzen nicht an",
           "fix": "In einem kühlen Frühsommer tragen wenige Insekten Pollen, und kleine Früchte faulen von der Spitze her. Das gibt sich, wenn es wärmer wird. Du kannst auch selbst mit einer männlichen Blüte bestäuben."
         }
-      ],
-      "source": "Zucchinipflege: RHS. Wie viele: Virginia Tech Extension. pH: Virginia Tech Extension. Lagern: Kansas State und University of Missouri Extension."
+      ]
     },
     "pumpkin": {
       "about": "Kürbisse reifen im Herbst und halten sich bis in den Winter. Die Ranken werden sehr lang, also brauchen sie viel Platz. Für grosse Kürbisse lässt du zwei oder drei pro Pflanze hängen, für einen Riesenkürbis nur einen.",
@@ -1310,8 +1274,7 @@
           "name": "Schnecken",
           "fix": "Sie fressen junge Pflanzen und Blüten. Schütz die Pflanzen nach dem Auspflanzen, besonders bei feuchtem Wetter."
         }
-      ],
-      "source": "Kürbispflege und Lagern: RHS. Reife: University of Minnesota Extension. Wie viele: Kansas State und Virginia Tech Extension. pH: Virginia Tech Extension."
+      ]
     },
     "winter_squash": {
       "about": "Butternut, Eichelkürbis und Hokkaido sind alles Winterkürbisse. Sie haben eine harte Schale und halten über den Winter. Rankende Sorten breiten sich weit aus. Kleinere kannst du an einem stabilen Gerüst hochziehen. Lass die Früchte an der Pflanze, bis sie ganz reif sind, denn unreife Kürbisse halten sich nicht.",
@@ -1332,8 +1295,7 @@
           "name": "Junge Früchte verkümmern",
           "fix": "Bei kühlem Wetter kommen wenig Insekten an die Blüten, und die kleinen Früchte schrumpeln oder faulen. Bestäube dann von Hand und streif Pollen von einer männlichen Blüte in eine weibliche. Die weibliche erkennst du an der kleinen Frucht hinter der Blüte."
         }
-      ],
-      "source": "Kürbispflege: RHS. Reife und Lagern: University of Minnesota Extension und RHS. Wie viele: Kansas State und Virginia Tech Extension. pH: Virginia Tech Extension."
+      ]
     },
     "green_beans": {
       "about": "Grüne Bohnen erntest du jung, solange die Hülsen zart sind. Buschbohnen werden etwa 45 cm hoch und passen in Töpfe. Stangenbohnen brauchen hohe Stangen, tragen dafür aber länger. Frost tötet sie, und in kaltem, nassem Boden faulen sie. Säe also erst, wenn der Boden warm ist.",
@@ -1354,8 +1316,7 @@
           "name": "Blütenabwurf",
           "fix": "Bei heissem, trockenem oder windigem Wetter fallen die Blüten ab, ohne Hülsen anzusetzen. Halt den Boden feucht, besonders während die Pflanzen blühen."
         }
-      ],
-      "source": "Bohnenpflege: RHS und Virginia Tech Extension. Wie viele: Kansas State und Texas A&M Extension. pH: Virginia Tech und Penn State Extension."
+      ]
     },
     "sweetcorn": {
       "about": "Pflanz Zuckermais in einem Block aus kurzen Reihen statt in einer langen Reihe. Der Wind trägt den Pollen, und nur in einem Block werden die Kolben gut gefüllt. Halt Supersweet-Sorten von anderem Zuckermais fern, sonst werden die Körner mehlig.",
@@ -1376,8 +1337,7 @@
           "name": "Beulenbrand",
           "fix": "An Kolben und Stängeln wachsen grosse grauweisse Beulen, die später zu schwarzem Pulver aufplatzen. Schneid sie ab, bevor sie aufplatzen, und wirf sie weg. Pflanz den Mais nächstes Jahr an einem anderen Ort."
         }
-      ],
-      "source": "Zuckermaispflege: RHS. Wie viele: Kansas State und University of Missouri Extension. pH: University of Connecticut und University of Maryland Extension. Lagern: University of Missouri Extension."
+      ]
     },
     "strawberry": {
       "about": "Erdbeerpflanzen kommen jedes Jahr wieder. Einmaltragende Sorten bringen ihre Beeren im Frühsommer. Immertragende Sorten tragen vom Sommer bis in den Herbst. Ein Beet bringt drei bis vier Jahre lang eine gute Ernte. Danach pflanzt du an einer neuen Stelle neu, damit sich keine Bodenkrankheiten einnisten. Nimm dafür bewurzelte Ausläufer. Das sind die jungen Pflanzen, die die alten bilden.",
@@ -1398,8 +1358,7 @@
           "name": "Dickmaulrüssler",
           "fix": "Im Topf welken die Pflanzen und fallen um, weil weisse, gekrümmte Larven die Wurzeln fressen. Giess im Spätsommer Nematoden in die Erde. Diese winzigen Fadenwürmer bekämpfen die Larven auf biologische Art."
         }
-      ],
-      "source": "Erdbeerpflege: RHS. Topfgrösse: Iowa State University Extension. pH: Cornell Cooperative Extension. Lagern: Kansas State und University of Missouri Extension."
+      ]
     },
     "melon": {
       "about": "Melonen reifen im Spätsommer und brauchen richtige Hitze. Wo die Sommer kühl sind, ziehst du sie im Gewächshaus, im Folientunnel oder im Frühbeet. Damit die Früchte sicher reifen, lässt du im Freien bis zu vier pro Pflanze hängen, unter Glas vier bis sechs. Die übrigen entfernst du, wenn sie etwa 2,5 cm gross sind.",
@@ -1420,8 +1379,7 @@
           "name": "Spinnmilben",
           "fix": "Bei trockener Luft unter Glas bekommen die Blätter feine helle Sprenkel und dünne Gespinste. Mach bei Hitze den Boden im Gewächshaus nass und besprüh die Pflanzen."
         }
-      ],
-      "source": "Melonenpflege: RHS. Reife: University of Minnesota Extension. Wie viele: Virginia Tech und Kansas State Extension. pH: Virginia Tech Extension. Lagern: Kansas State und University of Missouri Extension."
+      ]
     },
     "watermelon": {
       "about": "Wassermelonen brauchen einen langen, heissen Sommer. In einer kühlen Gegend nimmst du eine kleine, frühe Sorte und ziehst sie im Gewächshaus oder Folientunnel. Anders als andere Melonen reifen sie nach dem Pflücken nicht nach. Du musst also schon an der Pflanze erkennen, ob sie reif sind.",
@@ -1442,8 +1400,7 @@
           "name": "Schnecken",
           "fix": "Sie fressen junge Pflanzen. Schütze sie nach dem Auspflanzen, besonders bei feuchtem Wetter."
         }
-      ],
-      "source": "Wassermelonenpflege: RHS. Reife und Lagern: University of Minnesota Extension. Wie viele: Virginia Tech und Kansas State Extension. pH: University of Maryland Extension."
+      ]
     },
     "basil": {
       "about": "Basilikum lebt nur einen Sommer lang und verträgt keine Kälte. Seine duftenden Blätter gibt es vom Frühsommer bis zu den ersten kalten Nächten. Knips die Triebspitzen ab, dann bleibt die Pflanze buschig und hat viele Blätter. Im Topf wächst es gut an einem warmen, sonnigen und windgeschützten Platz.",
@@ -1464,8 +1421,7 @@
           "name": "Schnecken",
           "fix": "Sie können junge Pflanzen über Nacht auffressen. Zieh Basilikum im Topf, schau nach Einbruch der Dunkelheit nach und sammle sie ab."
         }
-      ],
-      "source": "Basilikumpflege: RHS. pH: Clemson und University of Connecticut Extension."
+      ]
     },
     "parsley": {
       "about": "Ob kraus oder glatt, Petersilie lebt zwei Jahre, du ziehst sie aber nur für eines. Im zweiten Jahr blüht sie, und die Blätter werden schlechter. Säe darum jedes Jahr neu. Die Samen keimen langsam. Draussen kann es bis zu sechs Wochen dauern, bis sie aufgehen, also markier die Reihe und halt sie feucht.",
@@ -1486,8 +1442,7 @@
           "name": "Langsames Keimen",
           "fix": "Wochenlang ist nichts zu sehen, und oft wird die Reihe aus Versehen umgegraben. Weich die Samen vor der Saat über Nacht ein. Halt den Boden feucht und gib ihnen bis zu sechs Wochen Zeit."
         }
-      ],
-      "source": "Petersilienpflege: RHS. pH: Cornell und University of Maryland Extension."
+      ]
     },
     "coriander": {
       "about": "Koriandergrün ist schnell erntereif, die Samen kommen später. Bei Hitze oder trockenem Boden schiessen die Pflanzen bald in die Höhe und blühen. Säe darum ab dem Frühling etwa jeden Monat eine kleine Portion statt einer grossen Saat. Koriander wächst gut im Topf.",
@@ -1508,8 +1463,7 @@
           "name": "Blattläuse",
           "fix": "Kleine grüne oder schwarze Insekten sitzen dicht an den Triebspitzen und schwächen die Pflanze. Streif sie ab oder spül sie weg. Lass die Marienkäfer in Ruhe, denn sie fressen die Läuse."
         }
-      ],
-      "source": "Korianderpflege: RHS. pH: University of Connecticut Extension. Topfgrösse: Oregon State Extension."
+      ]
     },
     "dill": {
       "about": "Dill liefert fedrige Blätter und später Samen. Er hat eine lange Hauptwurzel und mag es gar nicht, verpflanzt zu werden. Säe ihn darum direkt an seinen Platz, alle paar Wochen ein wenig, von Mitte Frühling bis Mitte Sommer. Wie Koriander schiesst er bei heissem, trockenem Wetter. Das heisst, er blüht zu früh.",
@@ -1530,8 +1484,7 @@
           "name": "Schnecken",
           "fix": "Bei feuchtem Wetter fressen sie die zarten Keimlinge. Schau nach Einbruch der Dunkelheit nach und sammle sie ab."
         }
-      ],
-      "source": "Dillpflege: RHS. pH: University of Connecticut Extension."
+      ]
     },
     "chervil": {
       "about": "Kerbel ist ein kleines, zartes Kraut mit einem milden Anisgeschmack. Er mag kühles Wetter und lichten Schatten. In heisser Sonne blüht er zu früh. Darum gedeiht er im Frühling und Herbst am besten. Säe alle paar Wochen ein wenig, dann hast du immer welchen.",
@@ -1548,8 +1501,7 @@
           "name": "Blattläuse",
           "fix": "Kleine grüne Läuse sitzen dicht an den weichen Blättern und Trieben. Streif sie ab oder spül sie weg. Den Rest überlässt du den Marienkäfern."
         }
-      ],
-      "source": "Kerbelpflege: RHS. pH: University of Connecticut Extension."
+      ]
     },
     "chives": {
       "about": "Schnittlauch schmeckt mild nach Zwiebel, und auch die violetten Blüten kannst du essen. Die Pflanze treibt jeden Frühling wieder aus. Alle drei bis vier Jahre gräbst du sie aus, teilst sie in kleinere Stücke und pflanzt sie wieder ein. So bleibt sie kräftig.",
@@ -1566,8 +1518,7 @@
           "name": "Blattläuse",
           "fix": "Kleine grüne Läuse sitzen dicht an den Halmen und Blütenstielen. Streif sie ab oder spritz sie mit einem Wasserstrahl weg."
         }
-      ],
-      "source": "Schnittlauchpflege: RHS. pH: University of Minnesota Extension."
+      ]
     },
     "thyme": {
       "about": "Thymian bleibt das ganze Jahr grün. Du kannst ihn also jederzeit frisch ernten oder trocknen. Er ist ein kleiner Strauch und braucht Sonne und einen Boden, in dem das Wasser schnell abläuft. Nasse Erde im Winter bringt ihn öfter um als Kälte. Nach ein paar Jahren verholzen die Pflanzen. Ersetz sie dann durch neue aus Stecklingen.",
@@ -1588,8 +1539,7 @@
           "name": "Rosmarinkäfer",
           "fix": "Kleine Käfer mit metallisch grünen und violetten Streifen fressen vom Spätsommer bis zum Frühling an den Blättern. Ihre grauen Larven tun das auch. Sammle sie von Hand ab oder schüttle die Pflanze über einem Blatt Papier."
         }
-      ],
-      "source": "Thymianpflege: RHS. pH: Bodenlabor der University of Connecticut."
+      ]
     },
     "rosemary": {
       "about": "Rosmarin kannst du das ganze Jahr ernten, denn der Strauch behält seine Blätter zu jeder Jahreszeit. Gib ihm volle Sonne und einen Boden, in dem das Wasser schnell abläuft. Nasser, schwerer Boden bringt ihn schneller um als Kälte. In kalten Gegenden pflanzt du ihn an eine sonnige Mauer oder in einen Topf, den du an einen geschützten Ort stellen kannst.",
@@ -1610,8 +1560,7 @@
           "name": "Kuckucksspeichel",
           "fix": "Im späten Frühling sitzen weisse Schaumflocken an den Trieben. In jeder steckt ein kleines Insekt, das Pflanzensaft saugt. Es schadet kaum, also wisch den Schaum ab oder spül ihn mit Wasser weg."
         }
-      ],
-      "source": "Rosmarinpflege: RHS. pH: Texas A&M AgriLife Extension."
+      ]
     },
     "oregano": {
       "about": "Oregano kannst du frisch oder getrocknet verwenden. Er breitet sich mit der Zeit aus und kommt jedes Jahr wieder. Im Winter stirbt das meiste Kraut ab, und im Frühling kommen neue Triebe. Am meisten Aroma hat er in voller Sonne und in magerem Boden, in dem das Wasser schnell abläuft. Am besten erntest du ihn kurz vor der Blüte.",
@@ -1632,8 +1581,7 @@
           "name": "Minzzünsler",
           "fix": "Im Sommer fressen kleine Raupen an den Blättern und spinnen sie zusammen. Der Schaden ist meist gering. Wenn es dich stört, sammelst du die Raupen ab."
         }
-      ],
-      "source": "Oreganopflege: RHS. pH: Bodenlabor der University of Connecticut (Majoran) und NC State Extension."
+      ]
     },
     "sage": {
       "about": "Salbei ist ein Strauch, der seine weichen, graugrünen Blätter das ganze Jahr behält. Du kannst ihn also zu jeder Jahreszeit ernten. Er braucht Sonne und einen Boden, der nie nass bleibt. Nach sechs oder sieben Jahren werden die Pflanzen holzig und sparrig. Dann ersetzt du sie durch neue aus Stecklingen.",
@@ -1654,8 +1602,7 @@
           "name": "Holzig und sparrig",
           "fix": "Alte Pflanzen bilden lange, kahle Stängel mit wenig Blättern. Schneid sie jeden Frühling leicht zurück. Alle paar Jahre schneidest du im späten Frühling Stecklinge von den weichen neuen Trieben und ersetzt damit die Pflanze."
         }
-      ],
-      "source": "Salbeipflege: RHS. pH: UC Master Gardeners, University of California."
+      ]
     },
     "mint": {
       "about": "Minze wächst schnell und hält viele Jahre. Du verwendest sie für Tee, Getränke und zum Kochen. Ihre Wurzeln wandern schnell unter der Erde und überwuchern ein ganzes Beet. Zieh sie darum im Topf oder grab einen Topf ohne Boden ein, mit dem Rand über der Erde. Im Winter zieht sie ein, und im Frühling kommt sie wieder.",
@@ -1676,8 +1623,7 @@
           "name": "Minzblattkäfer",
           "fix": "Im Sommer fressen kleine, glänzend blaugrüne Käfer und ihre Larven Löcher in die Blätter. Sammle sie ab. Die Pflanze treibt meistens wieder nach."
         }
-      ],
-      "source": "Minzpflege: RHS. pH: NSW Department of Primary Industries. Düngen im Topf: University of Arizona Extension."
+      ]
     },
     "tulip": {
       "about": "Tulpen blühen gross und leuchtend im mittleren bis späten Frühling. Setz die Zwiebeln spät im Herbst, in einen durchlässigen Boden, der nicht nass bleibt. Spät gesetzte Zwiebeln bekommen seltener Tulpenfeuer, eine Pilzkrankheit. Viele Tulpen blühen nur im ersten Jahr richtig schön. Wo es dir am wichtigsten ist, setzt du darum jedes Jahr frische Zwiebeln.",
@@ -1698,8 +1644,7 @@
           "name": "Wenige oder keine Blüten",
           "fix": "Ab dem zweiten Jahr kommen Blätter, aber keine oder nur kleine Blüten. Setz die Zwiebeln mindestens dreimal so tief, wie sie hoch sind, und dünge Töpfe, solange die Blätter stehen. Ersetz müde Zwiebeln durch frische."
         }
-      ],
-      "source": "Tulpenpflege: RHS. pH: Bodenlabor der University of Connecticut. Topfgrösse: Purdue University Extension."
+      ]
     },
     "daffodil": {
       "about": "Gelbe und weisse Narzissen blühen vom Spätwinter bis Mitte Frühling. In Sonne oder lichtem Schatten kommen sie viele Jahre wieder und breiten sich langsam zu dichten Gruppen aus. Eins musst du dir merken: Lass die Blätter nach der Blüte von selbst einziehen, denn sie ernähren die Blüten fürs nächste Jahr.",
@@ -1720,8 +1665,7 @@
           "name": "Zwiebelfäule",
           "fix": "Die Zwiebeln werden weich und faulen von unten her, in nasser Erde oder beim Lagern. Setz nur feste Zwiebeln, und zwar in durchlässigen Boden. Wirf alle weg, die sich weich anfühlen."
         }
-      ],
-      "source": "Narzissenpflege: RHS. pH: Bodenlabor der University of Connecticut. Topfgrösse: Purdue University Extension."
+      ]
     },
     "crocus": {
       "about": "Krokusse wachsen aus Knollen, die kleinen Zwiebeln ähneln, und blühen im Spätwinter und zeitigen Frühling. Für die Bienen gehören sie zum ersten Futter im Jahr. Sie kommen jedes Jahr wieder und breiten sich in Beeten und kurzem Rasen zu grossen Teppichen aus. Lass die Blätter nach der Blüte einziehen. Im Rasen mähst du erst danach.",
@@ -1741,8 +1685,7 @@
           "name": "Wenige Blüten",
           "fix": "Jedes Jahr kommen weniger Blüten. Oft wurden die Blätter gemäht oder abgeschnitten, bevor sie eingezogen waren, oder der Platz ist zu schattig geworden. Lass die Blätter in Ruhe und setz die Gruppen an einen sonnigeren Platz um, sobald sie für dieses Jahr eingezogen sind."
         }
-      ],
-      "source": "Krokuspflege: RHS. pH: Bodenlabor der University of Connecticut. Topfgrösse: Purdue University Extension."
+      ]
     },
     "sunflower": {
       "about": "Sonnenblumen geben dir grosse Sommerblüten und dazu Kerne für dich oder die Vögel. Hohe Sorten musst du an einen kräftigen Stab oder an eine Wand binden. Zwergsorten bleiben klein und gedeihen gut im Topf. Schütz die Sämlinge vor Schnecken, bis sie kräftig sind.",
@@ -1763,8 +1706,7 @@
           "name": "Umknicken",
           "fix": "Hohe Stängel neigen sich oder brechen bei Wind oder nach Regen. Bind sie früh an einen kräftigen Stab oder zieh sie an einer Wand oder einem Zaun."
         }
-      ],
-      "source": "Sonnenblumenpflege: RHS. pH: University of Minnesota Extension."
+      ]
     },
     "marigold": {
       "about": "Studentenblumen, ob französische oder afrikanische, blühen vom Frühsommer bis zum ersten Frost leuchtend orange und gelb. Sie passen in Beete, in Töpfe und in die Lücken zwischen dem Gemüse. Sie sind leicht zu ziehen, aber Schnecken lieben die jungen Pflanzen. Zupf das Verblühte ab, dann kommen immer neue Blüten nach.",
@@ -1785,8 +1727,7 @@
           "name": "Spinnmilben",
           "fix": "Bei heissem, trockenem Wetter werden die Blätter blass und gesprenkelt und bekommen feine Gespinste, meist im Gewächshaus und im Topf. Giess die Pflanzen gut. Besprüh die Blattunterseiten oder brause sie ab."
         }
-      ],
-      "source": "Studentenblumenpflege: RHS. pH: Bodenlabor der University of Connecticut."
+      ]
     },
     "calendula": {
       "about": "Die Ringelblume blüht vom Frühsommer bis in den Herbst orange und gelb. Sie lebt nur ein Jahr, verträgt aber Kälte. Die Blütenblätter sind essbar und bringen Farbe in Salate und Reis. Sie wächst in fast jedem Boden und sät sich rundherum selbst aus. Säst du sie im Herbst, übersteht sie den Winter und blüht im nächsten Jahr früh.",
@@ -1807,8 +1748,7 @@
           "name": "Schnecken",
           "fix": "Bei nassem Wetter fressen sie über Nacht die Keimlinge. Schütze junge Pflanzen nachts, bis sie gut gewachsen sind."
         }
-      ],
-      "source": "Ringelblumenpflege: RHS. pH: Utah State University Extension."
+      ]
     },
     "nasturtium": {
       "about": "Kapuzinerkresse kriecht über den Boden oder klettert. Die leuchtenden Blüten und die pfeffrigen Blätter kannst du beide essen. Am besten gedeiht sie in magerem, durchlässigem Boden. In reichem Boden gibt es viele Blätter und wenig Blüten. Sie lässt sich leicht aus Samen ziehen, sogar von Kindern.",
@@ -1829,8 +1769,7 @@
           "name": "Viel Laub, wenig Blüten",
           "fix": "Grosse, üppige Blätter verdecken nur wenige Blüten. Das kommt von reichem Boden oder Dünger. Hör auf zu düngen und säe sie nächstes Jahr an einen magereren, sonnigen Platz."
         }
-      ],
-      "source": "Kapuzinerkressenpflege: RHS und University of Maryland Extension."
+      ]
     },
     "zinnia": {
       "about": "Zinnien sind Schnittblumen in kräftigen Farben und blühen von Mitte Sommer bis zum ersten Frost. Je mehr du schneidest, desto mehr blühen sie. Zinnien lieben Hitze und Sonne. Bei kaltem, nassem Wetter tun sie sich schwer. Sie mögen es nicht, wenn man ihre Wurzeln stört. Säe sie darum direkt an ihren Platz oder in kleine Töpfe.",
@@ -1851,8 +1790,7 @@
           "name": "Schnecken",
           "fix": "Über Nacht fressen sie die Keimlinge. Schütze sie nachts oder zieh sie in kleinen Töpfen vor und pflanz sie aus, wenn sie kräftig sind."
         }
-      ],
-      "source": "Zinnienpflege: RHS. pH: University of Florida IFAS Extension."
+      ]
     },
     "cosmos": {
       "about": "Das Schmuckkörbchen wird hoch und luftig und lebt nur eine Saison. Es hat fedrige Blätter. Von Mitte Sommer bis zum ersten Frost trägt es Blüten wie Margeriten, die sich gut für die Vase eignen. Am besten blüht es in magerem bis normalem Boden. In reichem Boden wird es hoch und blättrig und blüht wenig. Zwergsorten eignen sich für Töpfe.",
@@ -1873,8 +1811,7 @@
           "name": "Umfallen",
           "fix": "Hohe Pflanzen kippen bei Wind und Regen um. Knips bei etwa 30 cm die Spitze aus, dann wachsen sie buschiger. Stütz sie mit Stäben oder Reisig."
         }
-      ],
-      "source": "Schmuckkörbchenpflege: RHS. pH: Bodenlabor der University of Connecticut."
+      ]
     },
     "sweet_pea": {
       "about": "Duftwicken klettern und liefern ab dem Frühsommer duftende Schnittblumen. Gib ihnen Stäbe, ein Netz oder einen Zaun zum Klettern. Knips die Spitze ab, wenn sie etwa 10 cm hoch sind, dann wachsen die Pflanzen buschiger. Es gibt nur eine Regel: Pflück immer weiter, denn sobald sich Samenschoten bilden, hören sie auf zu blühen. Die Schoten sehen aus wie Gartenerbsen, sind aber giftig.",
@@ -1895,8 +1832,7 @@
           "name": "Knospenfall",
           "fix": "Nach kalten Nächten oder bei trockenen Wurzeln werden die Knospen gelb und fallen ab, bevor sie aufgehen. Halt den Boden feucht. Meistens hört es auf, wenn sich das Wetter beruhigt."
         }
-      ],
-      "source": "Duftwickenpflege: RHS. pH: University of Missouri Extension. Mehltau: Oregon State University Extension."
+      ]
     },
     "lavender": {
       "about": "Lavendel ist ein kleiner Strauch, der das ganze Jahr grün bleibt. Bienen lieben seine duftenden Blüten im Sommer. Die Blüten lassen sich auch gut trocknen. Er braucht volle Sonne und einen mageren Boden, in dem das Wasser schnell abläuft. Kalkiger Boden passt ihm. Eins musst du dir merken: Schneid ihn jedes Jahr nach der Blüte zurück, sonst wird er sparrig und holzig.",
@@ -1917,8 +1853,7 @@
           "name": "Rosmarinkäfer",
           "fix": "Vom Spätsommer bis zum Frühling fressen kleine Käfer mit metallisch grünen und violetten Streifen an Blättern und Blüten. Ihre grauen Larven tun das auch. Sammle sie von Hand ab oder schüttle die Pflanze über einem Blatt Papier."
         }
-      ],
-      "source": "Lavendelpflege: RHS. pH: University of California IPM und UMass Extension."
+      ]
     },
     "field_beans": {
       "about": "Ackerbohnen sind eine Gründüngung. Du ziehst sie, um sie später wieder in den Boden einzuarbeiten. Säst du sie im Herbst, bedecken sie den offenen Boden den ganzen Winter. Wo der Winter für sie zu kalt ist, säst du sie stattdessen im Frühling. Ihre Wurzeln lockern schweren Boden, und wie alle Bohnen bringen sie Stickstoff in die Erde. Bevor das nächste Gemüse kommt, arbeitest du sie ein.",
@@ -1934,8 +1869,7 @@
           "name": "Schnecken",
           "fix": "Sie verstecken sich im dichten Bestand und ziehen dann weiter zum nächsten Gemüse. Schütze nach dem Einarbeiten junge Pflanzen und schau an feuchten Abenden nach Schnecken."
         }
-      ],
-      "source": "Gründüngung: RHS. pH: Oregon State University Extension."
+      ]
     },
     "winter_rye": {
       "about": "Winterroggen ist die winterhärteste Gründüngung. Du ziehst ihn, um ihn später wieder in den Boden einzuarbeiten. Du säst ihn vom Spätsommer bis in den Herbst, und er wächst den ganzen Winter weiter. Er hält den Boden fest und unterdrückt Unkraut. Sein dichtes Wurzelwerk verbessert auch den Boden. Im Frühling arbeitest du ihn ein.",
@@ -1951,8 +1885,7 @@
           "name": "Zu spät geschnitten",
           "fix": "Lässt du ihn zu lange stehen, wird der Roggen hoch und zäh. Nach dem Schnitt wächst er nach und kann sich selbst aussäen. Schneid ihn ab, bevor er etwa 30 cm hoch ist."
         }
-      ],
-      "source": "Winterroggen: RHS und SARE. pH: University of Vermont Extension."
+      ]
     },
     "crimson_clover": {
       "about": "Inkarnatklee ist eine Gründüngung. Du ziehst ihn für den Boden. Er bringt Stickstoff und bedeckt den Boden mit Blättern und roten Blüten, die Bienen gern anfliegen. Säe ihn vom Frühling bis in den Spätsommer. Säst du ihn etwa sechs bis acht Wochen vor dem ersten Frost, überwintert er und wächst im Frühling weiter.",
@@ -1968,8 +1901,7 @@
           "name": "Schnecken",
           "fix": "Sie verstecken sich im dichten Laub und ziehen dann weiter zum nächsten Gemüse. Schütze nach dem Schnitt junge Pflanzen und schau an feuchten Abenden nach Schnecken."
         }
-      ],
-      "source": "Inkarnatklee: RHS und SARE. pH: University of California SAREP."
+      ]
     },
     "phacelia": {
       "about": "Phacelia ist eine schnelle Gründüngung mit fedrigen Blättern und blauen Blüten, die Bienen lieben. Du ziehst sie für den Boden und arbeitest sie später ein. Sie bedeckt offenen Boden, hält übrige Nährstoffe fest und bringt beim Einarbeiten Humus. Sie ist mit keinem der üblichen Gemüse verwandt. In der Fruchtfolge passt sie darum überall hin.",
@@ -1985,8 +1917,7 @@
           "name": "Juckende Haut",
           "fix": "Bei manchen Menschen juckt die Haut oder wird rot, wenn sie die borstigen Stängel und Blätter berühren. Trag Handschuhe und lange Ärmel, wenn du sie schneidest und einarbeitest."
         }
-      ],
-      "source": "Phacelia als Gründüngung: RHS. pH: USDA NRCS und Landwirtschaftsministerium von British Columbia."
+      ]
     },
     "white_mustard": {
       "about": "Auf offenem Boden deckt Gelbsenf die Erde in wenigen Wochen zu. Er ist eine schnelle Gründüngung. Du säst ihn und arbeitest ihn dann in den Boden ein. Er unterdrückt Unkraut und bringt beim Einarbeiten Humus. Säe ihn vom Frühling bis in den Spätsommer, wenn ein Beet zwischen zwei Kulturen frei ist. Er gehört zu den Kohlgewächsen. Säe ihn darum nicht dort, wo Kohlhernie ein Problem ist. Das ist eine Wurzelkrankheit der Kohlgewächse. In der Fruchtfolge zählst du ihn wie Kohl.",
@@ -2002,8 +1933,7 @@
           "name": "Versamt sich",
           "fix": "Bei warmem Wetter blüht er schon nach wenigen Wochen, und die Samen gehen als Unkraut auf. Schau im Sommer oft nach und schneid ihn bei den ersten Blüten ab."
         }
-      ],
-      "source": "Gründüngung: RHS. pH: University of Connecticut Extension."
+      ]
     }
   },
   "map": {

@@ -475,7 +475,6 @@
       "perennial_all": "Tutto l'anno, ogni anno",
       "spring_flowers_at": "Fiorisce da {{month}}, la primavera dopo la messa a dimora"
     },
-    "source": "Dati di coltivazione: RHS, UC ANR e guide di semina delle ditte sementiere.",
     "year": "Il suo anno a {{place}}",
     "viewOnMap": "Mostra sulla mappa",
     "viewOnCalendar": "Mostra nel calendario"
@@ -544,8 +543,7 @@
           "name": "Teste senza spicchi",
           "fix": "Al posto degli spicchi viene una testa sola e tonda, di solito perché l'inverno non è stato abbastanza freddo. La testa si mangia lo stesso. La prossima volta pianta in autunno."
         }
-      ],
-      "source": "Cura dell'aglio: RHS. Quanti piantarne: servizio di extension di Kansas State. pH: University of Minnesota."
+      ]
     },
     "broad_beans": {
       "about": "Le fave sono i primi legumi dell'anno, grosse e tenere dentro baccelli gonfi. Seminale in autunno, oppure da fine inverno fino in primavera. Le varietà alte vogliono un paletto a ogni angolo della fila, con uno spago tutto intorno. Quando si formano i primi baccelli, cima le piante. Così tieni lontani gli afidi neri.",
@@ -566,8 +564,7 @@
           "name": "Topi",
           "fix": "I semi messi fuori in autunno e in inverno spariscono, perché i topi li dissotterrano e li mangiano. Semina piuttosto in vasetti al riparo e poi trapianta."
         }
-      ],
-      "source": "Cura delle fave: RHS. pH: Oregon State University e University of Connecticut."
+      ]
     },
     "lettuce": {
       "about": "La lattuga da taglio la raccogli qualche foglia alla volta, per settimane. Quella a cespo si taglia intera quando il cuore è sodo. Col fresco la lattuga cresce in fretta, ma col caldo va a seme. Quindi semina una fila corta ogni due o tre settimane, non tutto in una volta.",
@@ -588,8 +585,7 @@
           "name": "Peronospora",
           "fix": "Col tempo fresco e umido compaiono macchie gialle e angolose sopra le foglie, con una peluria bianca sotto. Distanzia le piante perché circoli l'aria e bagna il terreno, non le foglie. Togli le foglie colpite."
         }
-      ],
-      "source": "Cura della lattuga: RHS. Quante piantarne: servizi di extension della University of Missouri e di Kansas State. pH: Washington State University."
+      ]
     },
     "lambs_lettuce": {
       "about": "La valerianella è un'insalatina che resiste al freddo. Ti dà foglie delicate in autunno, in inverno e a inizio primavera, quando nell'orto c'è poco di fresco. Cresce piano e resta bassa, quindi tieni l'aiuola pulita dalle erbacce. Nel terreno caldo il seme non nasce. Per questo si semina soprattutto a fine estate e a inizio autunno.",
@@ -610,8 +606,7 @@
           "name": "Il seme non nasce",
           "fix": "Non nasce niente, perché sopra i 21 °C circa il seme resta fermo e aspetta. Risemina quando il tempo rinfresca. Tieni il terreno umido finché spuntano le piantine."
         }
-      ],
-      "source": "Cura della valerianella: RHS e Utah State University. pH e conservazione: Utah State University."
+      ]
     },
     "rocket": {
       "about": "Le foglie piccanti della rucola sono pronte da quattro a sei settimane dopo la semina. La rucola coltivata vive una sola stagione e fiorisce presto, quindi seminane un po' ogni due o tre settimane. La rucola selvatica ricresce ogni anno e continua a dare foglie per tutta l'estate e l'autunno.",
@@ -632,8 +627,7 @@
           "name": "Lumache e limacce",
           "fix": "Lumache e limacce mangiano le piantine e le piante giovani. Toglile a mano al tramonto e col tempo umido proteggi le piantine."
         }
-      ],
-      "source": "Cura della rucola: RHS. pH: servizi di extension della University of Delaware e di Oregon State University."
+      ]
     },
     "spinach": {
       "about": "Gli spinaci li puoi raccogliere come foglie baby circa un mese dopo la semina, o grandi dopo circa due mesi. Amano il fresco, e col caldo e le giornate lunghe d'estate vanno a seme. Quindi seminali in primavera e a fine estate. Per l'estate scegli una varietà lenta ad andare a seme.",
@@ -654,8 +648,7 @@
           "name": "Lumache e limacce",
           "fix": "Lumache e limacce mangiano le foglie giovani e tenere. Toglile a mano al tramonto e annaffia al mattino. Tieni anche l'aiuola pulita dalle erbacce."
         }
-      ],
-      "source": "Cura degli spinaci: RHS. Quanti piantarne: servizi di extension della University of Missouri e di Kansas State. pH: Washington State University. Congelamento: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "peas": {
       "about": "Alcuni piselli si sgranano. Altri, come le taccole e i mangiatutto, si mangiano con tutto il baccello. Semina da inizio primavera. Tranne le varietà più basse, tutti si arrampicano con dei piccoli viticci arricciati, quindi dagli fin dall'inizio una rete o delle frasche.",
@@ -676,8 +669,7 @@
           "name": "Topi e uccelli",
           "fix": "I topi dissotterrano i semi e i piccioni mangiano le piantine. Semina in vasetti al riparo e proteggi le file con una rete."
         }
-      ],
-      "source": "Cura dei piselli: RHS. Quanti piantarne: servizio di extension di Kansas State. pH: University of Minnesota."
+      ]
     },
     "radish": {
       "about": "Nessun ortaggio da radice è più veloce. I ravanelli sono croccanti, piccantini e pronti da quattro a sei settimane dopo la semina. Semina una fila corta ogni due settimane circa e ne avrai sempre. Le semine di primavera e di fine estate riescono meglio, perché col caldo estivo le piante fioriscono e le radici diventano troppo piccanti. Stanno bene negli spazi tra gli ortaggi più lenti.",
@@ -698,8 +690,7 @@
           "name": "Radici spaccate o legnose",
           "fix": "Le radici si spaccano se annaffi in modo irregolare e diventano legnose quando invecchiano. Annaffia con regolarità e raccoglile a circa 2,5 cm. I ravanelli spaccati si mangiano lo stesso."
         }
-      ],
-      "source": "Cura del ravanello: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: University of Connecticut e University of Maryland. Conservazione: University of Missouri."
+      ]
     },
     "carrot": {
       "about": "Le carote vogliono un terreno sciolto e senza sassi. Sassi, zolle e letame fresco fanno biforcare le radici in più gambe. Semina rado, direttamente dove le carote cresceranno. All'inizio le piantine sono piccole e lente, quindi tieni la fila pulita dalle erbacce.",
@@ -720,8 +711,7 @@
           "name": "Radici spaccate",
           "fix": "Le radici si spaccano per il lungo quando una pioggia forte o una grande annaffiatura arriva dopo un periodo secco. Nei lunghi periodi secchi annaffia a fondo e con regolarità."
         }
-      ],
-      "source": "Cura della carota: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: University of Connecticut e University of Maryland. Misura del vaso: University of Illinois. Conservazione: University of Missouri."
+      ]
     },
     "parsnip": {
       "about": "La pastinaca resta in terra dalla primavera fino all'inverno. Dopo le gelate diventa più dolce. Compra semi nuovi ogni anno, perché quelli vecchi nascono male. Anche i semi freschi ci mettono da due a quattro settimane a spuntare. Al sole le foglie possono farti venire le vesciche sulla pelle. Quando togli le erbacce, metti guanti e maniche lunghe.",
@@ -742,8 +732,7 @@
           "name": "Vuoti nella fila",
           "fix": "I vuoti nella fila vengono da semi vecchi o da un terreno freddo e bagnato. Usa semi freschi e aspetta che il terreno si scaldi. Metti qualche seme in ogni punto e lascia il più forte."
         }
-      ],
-      "source": "Cura della pastinaca: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: University of Connecticut e University of Maryland. Conservazione: University of Missouri."
+      ]
     },
     "beetroot": {
       "about": "La barbabietola ti dà radici dolci e foglie giovani per l'insalata. Ogni seme in realtà è un gruppetto, e da ognuno nascono più piantine. Togli presto quelle in più, oppure lasciale crescere a gruppetti per avere barbabietole piccole. Seminane un po' alla volta, a distanza di qualche settimana, dalla primavera a piena estate. Le radici che si conservano sono quelle delle semine estive.",
@@ -764,8 +753,7 @@
           "name": "Peronospora",
           "fix": "Col tempo umido compaiono chiazze giallo pallido sulle foglie, con una muffa grigio-violacea sotto. Togli le foglie colpite e lascia spazio tra le piante perché circoli l'aria. Bagna il terreno, non le foglie."
         }
-      ],
-      "source": "Cura della barbabietola: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: University of Connecticut e University of Maryland. Conservazione: University of Missouri."
+      ]
     },
     "turnip": {
       "about": "La rapa ti dà radici tonde e foglie giovani e tenere. Le varietà precoci sono pronte in circa sei settimane. In primavera semina a scalare, poco e spesso. Poi semina di nuovo a fine estate, per avere rape in autunno e in inverno. Vuole un'umidità costante. Nel terreno secco le radici restano piccole e legnose e la pianta va a fiore presto.",
@@ -786,8 +774,7 @@
           "name": "Lumache",
           "fix": "Le piantine spariscono in una notte e trovi tracce di bava. Proteggi le piante giovani, soprattutto quando è umido."
         }
-      ],
-      "source": "Cura della rapa: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: University of Connecticut e University of Maryland."
+      ]
     },
     "chard": {
       "about": "La bietola ha foglie grandi su coste spesse, bianche, rosse o gialle. La raccogli dall'estate finché il freddo non la ferma, e poi di nuovo in primavera. Una sola semina produce per mesi. In più va a seme meno facilmente degli spinaci, e per questo è uno degli ortaggi da foglia più facili.",
@@ -808,8 +795,7 @@
           "name": "Peronospora",
           "fix": "Sulle piante fitte, col tempo umido, compaiono chiazze chiare con una peluria grigia sotto. Distanzia bene le piante e togli le foglie colpite."
         }
-      ],
-      "source": "Cura della bietola: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: Washington State University. Congelamento: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "chicory": {
       "about": "Queste insalate amare sono tutte della stessa famiglia. Il radicchio fa un cespo rosso e compatto, il pan di zucchero un cuore verde e alto. L'indivia riccia e la scarola fanno un cespo aperto, che copri dalla luce per renderlo meno amaro. Seminate a inizio estate, danno foglie da fine estate fino all'autunno. Se le semini all'aperto troppo presto in primavera, tendono ad andare a fiore.",
@@ -830,8 +816,7 @@
           "name": "Marciume sotto la copertura",
           "fix": "Le foglie interne marciscono se il cuore resta bagnato sotto la copertura. Copri solo piante asciutte e poche alla volta. Controllale spesso."
         }
-      ],
-      "source": "Cura di radicchio e indivia: RHS. Quante piantarne: servizio di extension della University of Missouri. pH: University of Arkansas."
+      ]
     },
     "kale": {
       "about": "Il cavolo riccio continua a dare foglie dall'autunno per tutto l'inverno, e il gelo le rende più dolci. È il più rustico e il meno esigente dei cavoli. Tienilo al riparo da bruchi e piccioni e ogni pianta ti darà molti raccolti.",
@@ -852,8 +837,7 @@
           "name": "Piccioni",
           "fix": "D'inverno i piccioni strappano le foglie finché restano solo coste e nervature. Copri le piante con una rete tenuta staccata dalle foglie con archetti o canne."
         }
-      ],
-      "source": "Cura del cavolo riccio: RHS. Quanti piantarne: servizi di extension della University of Missouri e di Kansas State. pH: Washington State University. Congelamento: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "cabbage": {
       "about": "Ci sono varietà di primavera, d'estate, d'autunno e d'inverno, quindi il cavolo lo tagli quasi tutto l'anno. Ama un terreno compatto e ricco. Proteggilo da bruchi, piccioni e mosca del cavolo. Non coltivarlo dove negli ultimi due anni sono cresciuti cavoli o altre piante della stessa famiglia.",
@@ -874,8 +858,7 @@
           "name": "Ernia del cavolo",
           "fix": "Le piante restano piccole e appassiscono nelle ore calde, e le radici sono gonfie e nodose. Non c'è cura e la malattia resta nel terreno per anni, quindi correggi con la calce il terreno acido e cambia posto alla coltura ogni anno. Alleva le piantine in vaso, così vanno nell'orto con radici forti, oppure coltiva varietà resistenti."
         }
-      ],
-      "source": "Cura e conservazione del cavolo: RHS. Quanti piantarne: servizi di extension della University of Missouri e di Kansas State. pH: Washington State University."
+      ]
     },
     "cauliflower": {
       "about": "Ogni pianta fa una sola testa bianca al centro, che si chiama corimbo. Il cavolfiore è il più esigente dei cavoli. Se qualcosa lo frena, come il terreno secco, la terra smossa o un trapianto tardivo, fa teste piccole che si formano troppo presto. Quindi fallo crescere senza interruzioni. In vaso coltiva una varietà mini.",
@@ -896,8 +879,7 @@
           "name": "Bruchi",
           "fix": "Da inizio estate all'autunno trovi buchi nelle foglie e bruchi verdi. Copri le piante con una rete antinsetto fine dal giorno del trapianto. Sotto le foglie togli i gruppetti di uova gialle."
         }
-      ],
-      "source": "Cura e conservazione del cavolfiore: RHS. Quanti piantarne: servizi di extension della University of Missouri e di Kansas State. pH: University of Minnesota."
+      ]
     },
     "broccoli": {
       "about": "Dei broccoli si mangia una testa di boccioli verdi. Dopo che hai tagliato la testa principale, i getti laterali continuano a spuntare per settimane. Raccogli prima che i boccioli si aprano in fiori gialli. Col caldo succede in fretta. Il broccolo a getti è un tipo più rustico, che passa l'inverno e produce in primavera.",
@@ -918,8 +900,7 @@
           "name": "Piccioni",
           "fix": "I piccioni strappano le foglie finché restano solo coste e nervature. Copri le piante con una rete tenuta staccata dalle foglie con archetti o canne."
         }
-      ],
-      "source": "Cura e conservazione dei broccoli: RHS. Quanti piantarne: servizi di extension di Kansas State e della University of Missouri. pH: Washington State University. Misura del vaso: Texas A&M AgriLife."
+      ]
     },
     "brussels_sprouts": {
       "about": "I cavolini crescono lungo il fusto alto e li raccogli in autunno e in inverno. Dopo il gelo sono più dolci. Le piante restano a lungo nell'orto e vogliono un terreno compatto. Prima del trapianto calpesta il terreno e premi bene la terra intorno a ogni pianta, altrimenti i cavolini vengono aperti.",
@@ -940,8 +921,7 @@
           "name": "Ernia del cavolo",
           "fix": "Le piante restano piccole e appassiscono nelle ore calde, e le radici sono gonfie e nodose. Non c'è cura e la malattia resta nel terreno per anni, quindi correggi con la calce il terreno acido fino ad almeno pH 6,5. Ogni anno sposta questi ortaggi in un'aiuola nuova e alleva le piantine in vaso, così vanno nell'orto con radici forti."
         }
-      ],
-      "source": "Cura e conservazione dei cavolini di Bruxelles: RHS. Quanti piantarne: servizio di extension di Kansas State. pH: University of Georgia. Congelamento: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "kohlrabi": {
       "about": "Del cavolo rapa si mangia il fusto ingrossato, una palla croccante appena sopra il terreno. Sa di cavolo, ma delicato e dolce. Cresce in fretta, quindi semina una fila corta ogni due o tre settimane dalla primavera a fine estate, non tutto in una volta. Raccoglilo giovane, perché se lo lasci diventare grosso si fa legnoso.",
@@ -962,8 +942,7 @@
           "name": "Cavolo rapa legnoso",
           "fix": "Dopo un periodo caldo e secco, o se raccogli troppo tardi, la polpa diventa dura e fibrosa. Annaffia nei periodi secchi e raccogli prima che superi la grandezza di una pallina da tennis."
         }
-      ],
-      "source": "Cura del cavolo rapa: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: University of Connecticut e University of Maryland. Conservazione: University of Missouri."
+      ]
     },
     "onion_sets": {
       "about": "I bulbilli sono piccole cipolle coltivate l'anno prima. Li pianti e si ingrossano fino a diventare cipolle intere. È il modo più facile di coltivare le cipolle. Interra ogni bulbillo lasciando fuori appena la punta e premi bene la terra, così gli uccelli non li strappano.",
@@ -984,8 +963,7 @@
           "name": "Mosca della cipolla",
           "fix": "Le piante giovani ingialliscono, appassiscono e muoiono, mentre le larve ne mangiano radici e bulbo. Estirpa e distruggi le piante colpite. Copri la coltura con una rete antinsetto fine."
         }
-      ],
-      "source": "Cura della cipolla: RHS. Quante piantarne: servizio di extension di Kansas State. pH: University of Connecticut."
+      ]
     },
     "onion": {
       "about": "Le cipolle da seme si conservano per tutto l'inverno. Costano meno dei bulbilli, le piccole cipolle che si piantano al loro posto, e se ne trovano più varietà. Vanno anche a seme meno spesso, cioè fioriscono troppo presto più di rado. Semina a inizio primavera, al chiuso o direttamente nella fila. Dirada le piantine in due volte, così ogni cipolla ha il suo spazio.",
@@ -1006,8 +984,7 @@
           "name": "Erbacce",
           "fix": "Le piantine di cipolla sono sottili e crescono piano, quindi le erbacce le soffocano presto. Finché sono piccole, togli spesso le erbacce a mano."
         }
-      ],
-      "source": "Cura della cipolla: RHS. Quante piantarne: servizio di extension di Kansas State. pH: University of Connecticut."
+      ]
     },
     "leek": {
       "about": "I porri li puoi raccogliere da fine estate per tutto l'inverno. Seminali in semenzaio o in vasetti. Quando le piantine sono grosse più o meno come una matita, trapiantale in buche profonde fatte col piantatoio, il bastone appuntito per trapiantare. Riempi ogni buca d'acqua. Piantandoli in profondità ottieni un fusto bianco lungo.",
@@ -1028,8 +1005,7 @@
           "name": "Tignola del porro",
           "fix": "I bruchi scavano gallerie nelle foglie e lasciano chiazze bianche e secche come carta. Taglia le foglie rovinate. La stessa rete fine tiene fuori la tignola."
         }
-      ],
-      "source": "Cura del porro: RHS. pH: University of Connecticut."
+      ]
     },
     "celery": {
       "about": "Il più facile da coltivare è il sedano autoimbiancante, che ha le coste chiare anche senza coprirle. Trapiantalo a blocco e non in fila, così le piante si ombreggiano le coste a vicenda. Il sedano vuole caldo e acqua costante. Se le piantine restano a lungo sotto i 10 °C, possono fiorire e andare a seme. Quindi trapiantalo solo quando le notti restano miti.",
@@ -1050,8 +1026,7 @@
           "name": "Lumache e limacce",
           "fix": "Vanno matte per il sedano e mangiano sia le piantine sia le coste. Proteggi le piante, soprattutto quando è umido."
         }
-      ],
-      "source": "Cura del sedano: RHS. pH: University of Connecticut e University of Maryland."
+      ]
     },
     "fennel": {
       "about": "Il finocchio forma alla base delle foglie un grumolo gonfio che sa di anice. Il guaio più comune è che vada a seme, cioè che fiorisca invece di fare il grumolo. Per evitarlo, seminalo a inizio estate invece che in primavera. Scegli poi una varietà che non va facilmente a seme. Semina in alveoli, cioè vassoi divisi in tante piccole celle, così non disturbi le radici. Quando la base comincia a ingrossarsi, rincalzala con la terra. Così resta bianca e dolce.",
@@ -1068,8 +1043,7 @@
           "name": "Lumache e limacce",
           "fix": "Mangiano le piantine e le piante giovani. Quando è umido proteggi le piante. Togli a mano le erbacce intorno, perché lì le lumache trovano riparo."
         }
-      ],
-      "source": "Cura del finocchio: RHS. pH: Utah State University e University of Arkansas."
+      ]
     },
     "potato": {
       "about": "Le patate novelle sono pronte a inizio estate. Quelle da conservare le raccogli in autunno e durano tutto l'inverno. Mentre le piante crescono, rincalzale ogni due o tre settimane, cioè ammucchia la terra intorno ai fusti. Così proteggi i getti dal gelo, e le patate restano al buio e non diventano verdi.",
@@ -1090,8 +1064,7 @@
           "name": "Patate verdi",
           "fix": "Le patate che prendono luce diventano verdi e sono velenose. Tienile ben coperte di terra e conservale al buio. Butta via le patate verdi."
         }
-      ],
-      "source": "Cura della patata: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: University of Georgia. Misura del vaso: Cornell Cooperative Extension. Conservazione: University of Missouri."
+      ]
     },
     "asparagus": {
       "about": "L'asparago ributta ogni anno. Un'asparagiaia ben fatta ti dà turioni ogni primavera per 20 anni e più. Metti a dimora le zampe, cioè i ciuffi di radici giovani, in un'aiuola pulita dalle erbacce dove possano restare per sempre. Per i primi due anni non tagliare nessun turione, così le radici si rinforzano.",
@@ -1112,8 +1085,7 @@
           "name": "Marciume radicale",
           "fix": "Nel terreno bagnato e pesante le piante ingialliscono e seccano a chiazze. Se la terra è pesante, coltiva l'asparago in un'aiuola rialzata. Non piantare mai zampe nuove dove c'erano già asparagi."
         }
-      ],
-      "source": "Cura dell'asparago: RHS. Quante piantarne: servizi di extension della University of Missouri e di Kansas State. pH: Cornell e University of Maryland."
+      ]
     },
     "rhubarb": {
       "about": "Il rabarbaro torna anno dopo anno. I suoi gambi aciduli si raccolgono dalla primavera all'inizio dell'estate. Si mangiano solo i gambi. Le foglie contengono acido ossalico e non vanno mai mangiate. Un cespo va avanti per molti anni. Più o meno ogni cinque anni tiralo su, taglialo in qualche pezzo e ripianta i pezzi, così resta vigoroso.",
@@ -1134,8 +1106,7 @@
           "name": "Lumache e limacce",
           "fix": "In primavera mangiano i germogli giovani. Controlla le piante col buio e toglile a mano."
         }
-      ],
-      "source": "Cura del rabarbaro: RHS. Quante piantarne: servizio di extension della University of Missouri. pH: Cornell e University of Maryland."
+      ]
     },
     "artichoke": {
       "about": "I carciofi sono i boccioli dei fiori e si mangiano prima che si aprano. Nascono su una pianta grande, con foglie argentate, che ributta ogni anno. Dalle spazio, sole e un terreno dove l'acqua scola via in fretta. La uccidono più spesso gli inverni freddi e umidi che il gelo da solo. Nella prima estate taglia gli steli fiorali, così la pianta attecchisce bene.",
@@ -1156,8 +1127,7 @@
           "name": "Piante che muoiono d'inverno",
           "fix": "Negli inverni freddi e umidi le piante marciscono o muoiono, soprattutto quelle giovani. A fine autunno taglia gli steli e copri la base della pianta con uno strato spesso di paglia o foglie. In primavera togli la copertura."
         }
-      ],
-      "source": "Cura del carciofo: RHS e servizio di extension della Utah State. pH: Cornell. Conservazione: Utah State."
+      ]
     },
     "tomato": {
       "about": "I pomodori continuano a maturare da piena estate fino alla prima gelata. Le varietà alte legale a una canna e tienile a un solo fusto, togliendo le femminelle. Quelle a cespuglio restano compatte e vanno bene in vaso.",
@@ -1178,8 +1148,7 @@
           "name": "Frutti spaccati",
           "fix": "I frutti che stanno maturando si spaccano quando una pioggia forte o una grande annaffiatura arriva dopo un periodo secco. Tieni il terreno sempre ugualmente umido e mangia presto i frutti spaccati."
         }
-      ],
-      "source": "Cura del pomodoro: RHS. Quante piantarne: servizi di extension della University of Missouri e di Kansas State. pH: University of Georgia. Conservazione: University of Arizona."
+      ]
     },
     "pepper": {
       "about": "I peperoni li puoi mangiare verdi, oppure lasciarli diventare rossi, gialli o arancioni. Vogliono un'estate lunga e calda. Dove l'estate è fresca, riescono meglio in serra o in un angolo soleggiato e riparato. Lega ogni pianta a una canna, perché i rami sono fragili e si spezzano sotto un carico pesante.",
@@ -1200,8 +1169,7 @@
           "name": "Cascola dei fiori",
           "fix": "Boccioli e fiori cadono senza fare frutti quando il terreno si asciuga, col gran caldo o con le notti fredde. Tieni il terreno umido in modo costante. Nei giorni caldi apri la serra e ombreggiala."
         }
-      ],
-      "source": "Cura del peperone: RHS. Quante piantarne: servizi di extension di Kansas State e Virginia Tech. pH: Virginia Tech. Conservazione: Kansas State e University of Missouri."
+      ]
     },
     "chilli": {
       "about": "Il peperoncino si usa fresco, secco o sott'aceto. Vuole caldo per tutta l'estate. Coltivalo in serra, su un davanzale al sole o all'aperto in un angolo caldo e riparato. In vaso puoi portarlo in casa prima del freddo. D'inverno tienilo in un posto luminoso e caldo. Annaffialo poco.",
@@ -1222,8 +1190,7 @@
           "name": "Troppo caldo",
           "fix": "Sopra i 30 °C circa i fiori cadono e si formano pochi frutti. Apri la serra per far circolare l'aria e ombreggiala. Bagna il pavimento ogni giorno."
         }
-      ],
-      "source": "Cura e conservazione del peperoncino: RHS. pH: Virginia Tech (peperoni)."
+      ]
     },
     "aubergine": {
       "about": "Le melanzane possono essere viola, bianche o striate. Vogliono più caldo dei pomodori e circa cinque mesi dalla semina al raccolto. Se l'estate è fresca, coltivale in serra o nell'angolo più soleggiato e riparato che hai. Cima la punta a circa 30 cm, così la pianta si fa più folta. Nelle varietà a frutto grosso lascia cinque o sei frutti.",
@@ -1244,8 +1211,7 @@
           "name": "Afidi e mosca bianca",
           "fix": "Piccoli insetti succhiano la linfa sotto le foglie, che diventano appiccicose e pallide. Controlla spesso il rovescio delle foglie e lava via i gruppetti piccoli. In serra le trappole adesive gialle catturano la mosca bianca."
         }
-      ],
-      "source": "Cura della melanzana: RHS. Quante piantarne: servizi di extension di Kansas State e Virginia Tech. pH: Virginia Tech. Conservazione: Kansas State e University of Missouri."
+      ]
     },
     "cucumber": {
       "about": "I cetrioli cominci a raccoglierli in piena estate. Quasi tutte le varietà si arrampicano, quindi guidale su una canna, una rete o un graticcio. Così risparmi spazio e i frutti restano puliti. Le varietà da serra di solito fanno solo fiori femminili, quindi togli i fiori maschili che compaiono. Le varietà da pieno campo invece hanno bisogno dei fiori maschili per l'impollinazione.",
@@ -1266,8 +1232,7 @@
           "name": "Lumache e limacce",
           "fix": "Lumache e limacce mangiano le piante giovani, soprattutto col tempo umido. Proteggi le piante dopo il trapianto e controllale al tramonto. Se le guidi in alto, i frutti restano fuori portata."
         }
-      ],
-      "source": "Cura del cetriolo: RHS. Quante piantarne: Virginia Tech. pH: Cornell Cooperative Extension. Conservazione: Kansas State e University of Missouri."
+      ]
     },
     "courgette": {
       "about": "Le zucchine si raccolgono piccole, per tutta l'estate, e anche i fiori sono buoni da mangiare. Una pianta si allarga molto e dà tanti frutti. Raccogli spesso. Una zucchina lasciata lì qualche giorno diventa enorme e rallenta la pianta.",
@@ -1288,8 +1253,7 @@
           "name": "Zucchine che marciscono o non si formano",
           "fix": "All'inizio di un'estate fresca pochi insetti portano il polline, e le zucchine piccole marciscono dalla punta. Passa quando il tempo si scalda. Puoi anche impollinarle a mano con un fiore maschile."
         }
-      ],
-      "source": "Cura della zucchina: RHS. Quante piantarne: Virginia Tech. pH: Virginia Tech. Conservazione: Kansas State e University of Missouri."
+      ]
     },
     "pumpkin": {
       "about": "Le zucche maturano in autunno e si conservano fin dentro l'inverno. Le piante si allungano molto, quindi dagli tanto spazio. Per zucche grandi lasciane due o tre per pianta. Per una zucca gigante, una sola.",
@@ -1310,8 +1274,7 @@
           "name": "Lumache e limacce",
           "fix": "Lumache e limacce mangiano piante giovani e fiori. Proteggi le piante dopo il trapianto, soprattutto col tempo umido."
         }
-      ],
-      "source": "Cura e conservazione della zucca: RHS. Maturazione: University of Minnesota. Quante piantarne: Kansas State e Virginia Tech. pH: Virginia Tech."
+      ]
     },
     "winter_squash": {
       "about": "La butternut, la zucca ghianda e la Hokkaido sono tutte zucche invernali. Hanno la buccia dura e si conservano per tutto l'inverno. Le varietà striscianti si allargano parecchio. Quelle più piccole puoi farle salire su un sostegno robusto. Lascia la zucca sulla pianta finché è del tutto matura, perché una zucca acerba non si conserva.",
@@ -1332,8 +1295,7 @@
           "name": "Frutticini che avvizziscono",
           "fix": "Col tempo fresco pochi insetti visitano i fiori, così i frutticini avvizziscono o marciscono. Per impollinarli a mano, sfrega il polline di un fiore maschile dentro un fiore femminile. Il fiore femminile lo riconosci dal piccolo frutto che ha dietro."
         }
-      ],
-      "source": "Cura della zucca: RHS. Maturazione e conservazione: University of Minnesota e RHS. Quante piantarne: Kansas State e Virginia Tech. pH: Virginia Tech."
+      ]
     },
     "green_beans": {
       "about": "I fagiolini si raccolgono giovani, quando i baccelli sono teneri. Le varietà nane arrivano a circa 45 cm e vanno bene in vaso. Quelle rampicanti vogliono canne alte, ma producono più a lungo. Il gelo li uccide e nel terreno freddo e bagnato marciscono, quindi semina solo quando il terreno si è scaldato.",
@@ -1354,8 +1316,7 @@
           "name": "Cascola dei fiori",
           "fix": "Col tempo caldo, secco o ventoso i fiori cadono senza fare baccelli. Tieni il terreno umido, soprattutto mentre le piante sono in fiore."
         }
-      ],
-      "source": "Cura dei fagiolini: RHS e Virginia Tech. Quanti piantarne: servizi di extension di Kansas State e Texas A&M. pH: Virginia Tech e Penn State."
+      ]
     },
     "sweetcorn": {
       "about": "Pianta il mais dolce a blocco, in file corte, non in un'unica fila lunga. Il polline lo porta il vento, e solo a blocco le pannocchie si riempiono bene. Tieni le varietà supersweet lontane dall'altro mais dolce, altrimenti i chicchi diventano farinosi.",
@@ -1376,8 +1337,7 @@
           "name": "Carbone del mais",
           "fix": "Su pannocchie e fusti crescono grosse escrescenze grigio-biancastre, che poi scoppiano in una polvere nera. Tagliale prima che scoppino e buttale via. L'anno dopo coltiva il mais da un'altra parte."
         }
-      ],
-      "source": "Cura del mais dolce: RHS. Quante piantarne: servizi di extension di Kansas State e della University of Missouri. pH: University of Connecticut e University of Maryland. Conservazione: University of Missouri."
+      ]
     },
     "strawberry": {
       "about": "Le fragole ributtano ogni anno. Le varietà unifere danno frutti a inizio estate. Le rifiorenti producono dall'estate all'autunno. Un'aiuola dà un buon raccolto per tre o quattro anni. Poi ripianta in un altro posto, così eviti le malattie del terreno. Usa gli stoloni radicati, cioè le piantine nuove che le piante vecchie mandano fuori.",
@@ -1398,8 +1358,7 @@
           "name": "Oziorrinco",
           "fix": "In vaso le piante appassiscono e crollano, perché larve bianche a forma di C mangiano le radici. A fine estate annaffia il terriccio con un prodotto per la lotta biologica, fatto di minuscoli vermi chiamati nematodi."
         }
-      ],
-      "source": "Cura delle fragole: RHS. Misura del vaso: Iowa State University. pH: Cornell Cooperative Extension. Conservazione: Kansas State e University of Missouri."
+      ]
     },
     "melon": {
       "about": "Il melone matura a fine estate e vuole caldo vero. Dove l'estate è fresca, coltivalo in serra, in tunnel o in cassone. Perché i frutti maturino, lasciane al massimo quattro per pianta all'aperto e da quattro a sei al coperto. Togli gli altri quando sono larghi circa 2,5 cm.",
@@ -1420,8 +1379,7 @@
           "name": "Ragnetto rosso",
           "fix": "Al coperto, con l'aria secca, le foglie si riempiono di puntini chiari e di sottili ragnatele. Quando fa caldo bagna il pavimento della serra e nebulizza le piante."
         }
-      ],
-      "source": "Cura del melone: RHS. Maturazione: University of Minnesota. Quante piantarne: Virginia Tech e Kansas State. pH: Virginia Tech. Conservazione: Kansas State e University of Missouri."
+      ]
     },
     "watermelon": {
       "about": "L'anguria vuole un'estate lunga e calda. Nelle zone fresche scegli una varietà piccola e precoce e coltivala al coperto. A differenza del melone, una volta staccata non matura più. Quindi devi capire se è matura quando è ancora sulla pianta.",
@@ -1442,8 +1400,7 @@
           "name": "Lumache e limacce",
           "fix": "Mangiano le piante giovani. Dopo il trapianto proteggile, soprattutto quando è umido."
         }
-      ],
-      "source": "Cura dell'anguria: RHS. Maturazione e conservazione: University of Minnesota. Quante piantarne: Virginia Tech e Kansas State. pH: University of Maryland."
+      ]
     },
     "basil": {
       "about": "Il basilico vive una sola estate e non sopporta il freddo. Le sue foglie profumate durano dall'inizio dell'estate fino alle prime notti fredde. Cima le punte dei rametti e la pianta resta folta e piena di foglie. Cresce bene in vaso, in un posto caldo, soleggiato e riparato dal vento.",
@@ -1464,8 +1421,7 @@
           "name": "Lumache e limacce",
           "fix": "Lumache e limacce possono mangiarsi una piantina giovane in una notte. Coltiva il basilico in vaso, poi controlla quando fa buio e toglile a mano."
         }
-      ],
-      "source": "Cura del basilico: RHS. pH: servizi di extension di Clemson e della University of Connecticut."
+      ]
     },
     "parsley": {
       "about": "Il prezzemolo, riccio o liscio, vive due anni, ma lo coltivi per uno solo. Il secondo anno fiorisce e le foglie peggiorano, quindi semina ogni anno. Il seme è lento. In piena terra può metterci fino a sei settimane a spuntare, quindi segna la fila e tienila umida.",
@@ -1486,8 +1442,7 @@
           "name": "Germinazione lenta",
           "fix": "Per settimane non spunta niente, e spesso la fila viene vangata per sbaglio. Metti i semi a bagno per una notte prima di seminare. Tieni il terreno umido e aspetta fino a sei settimane."
         }
-      ],
-      "source": "Cura del prezzemolo: RHS. pH: Cornell e University of Maryland."
+      ]
     },
     "coriander": {
       "about": "Le foglie di coriandolo sono pronte in fretta, i semi arrivano più tardi. Col caldo o col terreno secco le piante salgono presto a seme e fioriscono. Quindi dalla primavera semina un po' alla volta, circa una volta al mese, invece di fare una sola semina grande. Cresce bene in vaso.",
@@ -1508,8 +1463,7 @@
           "name": "Afidi",
           "fix": "Piccoli insetti verdi o neri si ammassano sulle punte e indeboliscono la pianta. Toglili con le dita o lavali via. Lascia in pace le coccinelle, perché li mangiano."
         }
-      ],
-      "source": "Cura del coriandolo: RHS. pH: University of Connecticut. Misura del vaso: servizio di extension della Oregon State."
+      ]
     },
     "dill": {
       "about": "L'aneto ti dà foglie piumose e, più avanti, i semi. Ha una sola radice lunga e non sopporta di essere spostato. Quindi seminalo direttamente dove crescerà. Semina a scalare, un po' alla volta ogni qualche settimana, da metà primavera a piena estate. Come il coriandolo, col caldo secco va a seme, cioè fiorisce troppo presto.",
@@ -1530,8 +1484,7 @@
           "name": "Lumache e limacce",
           "fix": "Col tempo umido mangiano le piantine tenere. Controlla col buio e toglile a mano."
         }
-      ],
-      "source": "Cura dell'aneto: RHS. pH: University of Connecticut."
+      ]
     },
     "chervil": {
       "about": "Il cerfoglio è un'erba piccola e delicata, con un leggero sapore di anice. Gli piacciono il fresco e la mezz'ombra. In pieno sole fiorisce troppo presto, quindi viene meglio in primavera e in autunno. Per averne sempre, semina a scalare, un po' ogni qualche settimana.",
@@ -1548,8 +1501,7 @@
           "name": "Afidi",
           "fix": "Piccoli insetti verdi si ammassano sulle foglie tenere e sui germogli. Toglili con le dita o con l'acqua e lascia che le coccinelle mangino il resto."
         }
-      ],
-      "source": "Cura del cerfoglio: RHS. pH: University of Connecticut."
+      ]
     },
     "chives": {
       "about": "Le foglie sanno leggermente di cipolla. Anche i fiori viola si mangiano. Il cespo ributta ogni primavera. Ogni tre o quattro anni tiralo su, dividilo in cespi più piccoli e ripiantali, così resta vigoroso.",
@@ -1566,8 +1518,7 @@
           "name": "Afidi",
           "fix": "Piccoli afidi verdi si raggruppano sulle foglie e sugli steli dei fiori. Toglili con le dita o lavali via con un getto d'acqua."
         }
-      ],
-      "source": "Cura dell'erba cipollina: RHS. pH: University of Minnesota."
+      ]
     },
     "thyme": {
       "about": "Il timo resta verde tutto l'anno, quindi puoi coglierlo fresco in ogni stagione oppure farlo seccare. È un piccolo arbusto che vuole sole e un terreno dove l'acqua scola via in fretta. D'inverno lo uccide più spesso il terreno bagnato che il freddo. Dopo qualche anno le piante diventano legnose. Sostituiscile con piante nuove fatte da talea.",
@@ -1588,8 +1539,7 @@
           "name": "Crisomela del rosmarino",
           "fix": "Da fine estate a primavera piccoli coleotteri a strisce verdi e viola metallizzate mangiano le foglie. Le mangiano anche le loro larve grigie. Toglili a mano o scuoti la pianta sopra un foglio di carta."
         }
-      ],
-      "source": "Cura del timo: RHS. pH: laboratorio di analisi del suolo della University of Connecticut."
+      ]
     },
     "rosemary": {
       "about": "Il rosmarino lo raccogli tutto l'anno, perché è un arbusto che tiene le foglie in ogni stagione. Dagli pieno sole e un terreno dove l'acqua scola via in fretta. Lo uccide prima un terreno pesante e bagnato che il freddo. Nelle zone fredde coltivalo contro un muro al sole o in un vaso che puoi spostare al riparo.",
@@ -1610,8 +1560,7 @@
           "name": "Sputacchina",
           "fix": "A fine primavera sui getti compaiono grumi di schiuma bianca. In ognuno si nasconde un piccolo insetto che succhia la linfa. Fa pochi danni, quindi puliscila via o sciacquala con l'acqua."
         }
-      ],
-      "source": "Cura del rosmarino: RHS. pH: Texas A&M AgriLife Extension."
+      ]
     },
     "oregano": {
       "about": "L'origano si usa fresco o secco. Col tempo si allarga e ributta ogni anno. D'inverno secca quasi tutta la parte sopra terra. In primavera spuntano getti nuovi. È più profumato in pieno sole e in un terreno povero dove l'acqua scola via in fretta. Il momento migliore per raccoglierlo è appena prima che si aprano i fiori.",
@@ -1632,8 +1581,7 @@
           "name": "Piralide della menta",
           "fix": "D'estate piccoli bruchi mangiano le foglie e le legano insieme con la seta. Di solito il danno è leggero. Se ti dà fastidio, togli i bruchi a mano."
         }
-      ],
-      "source": "Cura dell'origano: RHS. pH: laboratorio di analisi del suolo della University of Connecticut (maggiorana) e NC State Extension."
+      ]
     },
     "sage": {
       "about": "La salvia è un arbusto che tiene le sue foglie morbide e grigioverdi tutto l'anno, quindi puoi raccoglierla in ogni stagione. Vuole sole e un terreno che non resti mai zuppo. Dopo sei o sette anni le piante diventano legnose e disordinate. A quel punto sostituiscile con piante nuove fatte da talea.",
@@ -1654,8 +1602,7 @@
           "name": "Pianta legnosa e disordinata",
           "fix": "Le piante vecchie fanno fusti lunghi e spogli, con poche foglie. Ogni primavera accorciala un po'. Ogni qualche anno, a fine primavera, fai delle talee dai getti nuovi e teneri per sostituire la pianta."
         }
-      ],
-      "source": "Cura della salvia: RHS. pH: UC Master Gardeners, University of California."
+      ]
     },
     "mint": {
       "about": "La menta cresce in fretta e dura per anni. Si usa per tisane, bevande e in cucina. Le sue radici corrono veloci sottoterra e invadono l'aiuola. Quindi coltivala in vaso. Oppure interra un vaso senza fondo, con il bordo sopra il livello del terreno. D'inverno secca e in primavera ributta.",
@@ -1676,8 +1623,7 @@
           "name": "Crisomela della menta",
           "fix": "D'estate piccoli coleotteri lucidi blu-verdi e le loro larve fanno buchi nelle foglie. Toglili a mano. Di solito la pianta ributta."
         }
-      ],
-      "source": "Cura della menta: RHS. pH: NSW Department of Primary Industries. Concime in vaso: University of Arizona."
+      ]
     },
     "tulip": {
       "about": "I tulipani fanno fiori grandi e vivaci tra metà e fine primavera. Pianta i bulbi a fine autunno, in un terreno che drena bene e non resta bagnato. Se li pianti tardi, i bulbi si ammalano meno spesso di fuoco del tulipano, una malattia dovuta a un fungo. Molti tulipani fioriscono bene solo il primo anno. Nei punti a cui tieni di più, metti bulbi nuovi ogni anno.",
@@ -1698,8 +1644,7 @@
           "name": "Pochi fiori o nessuno",
           "fix": "Dal secondo anno in poi hai foglie ma niente fiori o solo fiori piccoli. Pianta i bulbi a una profondità di almeno tre volte la loro altezza e concima i vasi finché hanno le foglie. Sostituisci i bulbi esauriti con bulbi nuovi."
         }
-      ],
-      "source": "Cura dei tulipani: RHS. pH: laboratorio di analisi del suolo della University of Connecticut. Misura del vaso: Purdue University."
+      ]
     },
     "daffodil": {
       "about": "I narcisi gialli e bianchi fioriscono da fine inverno a metà primavera. Al sole o a mezz'ombra tornano per molti anni e pian piano si allargano in cespi. L'unica cosa da ricordare: dopo la fioritura lascia seccare le foglie da sole, perché nutrono i fiori dell'anno dopo.",
@@ -1720,8 +1665,7 @@
           "name": "Bulbi marci",
           "fix": "I bulbi diventano molli e marciscono dal fondo, nel terreno bagnato o mentre li conservi. Pianta solo bulbi sodi, in un terreno che drena bene. Butta via quelli che senti molli."
         }
-      ],
-      "source": "Cura dei narcisi: RHS. pH: laboratorio di analisi del suolo della University of Connecticut. Misura del vaso: Purdue University."
+      ]
     },
     "crocus": {
       "about": "I crochi nascono da cormi, che sono come piccoli bulbi, e fioriscono a fine inverno e inizio primavera. Sono tra i primi cibi dell'anno per le api. Tornano ogni anno e si allargano in macchie ampie nelle aiuole e nell'erba bassa. Dopo la fioritura lascia seccare le foglie. Nel prato non tagliare l'erba finché non sono secche.",
@@ -1741,8 +1685,7 @@
           "name": "Pochi fiori",
           "fix": "Ogni anno hai meno fiori. Spesso le foglie sono state tosate o tagliate prima di seccare, oppure il posto è diventato troppo ombroso. Lascia stare le foglie e, quando sono seccate per quell'anno, sposta i cespi in un punto più soleggiato."
         }
-      ],
-      "source": "Cura dei crochi: RHS. pH: laboratorio di analisi del suolo della University of Connecticut. Misura del vaso: Purdue University."
+      ]
     },
     "sunflower": {
       "about": "I girasoli ti danno grandi fiori d'estate, e in più semi per te o per gli uccelli. Le varietà alte vanno legate a una canna robusta o a un muro. Quelle nane restano basse e stanno bene in vaso. Proteggi le piantine dalle lumache finché non sono robuste.",
@@ -1763,8 +1706,7 @@
           "name": "Fusti piegati",
           "fix": "Col vento o dopo la pioggia i fusti alti si piegano o si spezzano. Legali presto a una canna robusta, oppure coltivali contro un muro o una recinzione."
         }
-      ],
-      "source": "Cura del girasole: RHS. pH: University of Minnesota."
+      ]
     },
     "marigold": {
       "about": "Le tagete francesi e africane fanno fiori arancioni e gialli accesi dall'inizio dell'estate fino alla prima gelata. Stanno bene in aiuola, in vaso e negli spazi tra gli ortaggi. Sono facili da coltivare, ma le lumache vanno pazze per le piante giovani. Togli i fiori appassiti e ne arriveranno sempre di nuovi.",
@@ -1785,8 +1727,7 @@
           "name": "Ragnetto rosso",
           "fix": "Col caldo secco le foglie diventano pallide e puntinate, con sottili ragnatele, soprattutto in serra e in vaso. Tieni le piante annaffiate. Nebulizza o bagna con la canna il rovescio delle foglie."
         }
-      ],
-      "source": "Cura della tagete: RHS. pH: laboratorio del suolo della University of Connecticut."
+      ]
     },
     "calendula": {
       "about": "La calendula ti dà fiori arancioni e gialli dall'inizio dell'estate all'autunno. Vive un solo anno, ma resiste al freddo. I petali si mangiano e danno colore alle insalate e al riso. Cresce in quasi ogni terreno e lascia cadere semi che nascono tutto intorno. Se la semini in autunno, passa l'inverno e fiorisce presto l'anno dopo.",
@@ -1807,8 +1748,7 @@
           "name": "Lumache e limacce",
           "fix": "Col tempo umido mangiano le piantine in una notte. Proteggi di notte le piante giovani finché non sono ben cresciute."
         }
-      ],
-      "source": "Cura della calendula: RHS. pH: Utah State University."
+      ]
     },
     "nasturtium": {
       "about": "Il nasturzio striscia per terra oppure si arrampica. Si mangiano sia i fiori vivaci sia le foglie piccanti. Viene meglio in un terreno povero che drena bene. In un terreno ricco fa una massa di foglie e pochi fiori. È facile da seminare, anche per i bambini.",
@@ -1829,8 +1769,7 @@
           "name": "Tante foglie, pochi fiori",
           "fix": "Foglie grandi e rigogliose nascondono pochi fiori, per colpa del terreno ricco o del concime. Smetti di concimare. L'anno prossimo seminalo in un punto più povero e soleggiato."
         }
-      ],
-      "source": "Cura del nasturzio: RHS e University of Maryland."
+      ]
     },
     "zinnia": {
       "about": "Le zinnie sono fiori da recidere dai colori decisi, da piena estate fino alla prima gelata. Più ne tagli, più fioriscono. Amano il caldo e il sole. Col tempo freddo e umido stentano. Non sopportano che si tocchino le radici, quindi seminale direttamente dove fioriranno oppure in vasetti.",
@@ -1851,8 +1790,7 @@
           "name": "Lumache e limacce",
           "fix": "Mangiano le piantine in una notte. Proteggile di notte oppure falle crescere in vasetti e trapiantale quando sono robuste."
         }
-      ],
-      "source": "Cura della zinnia: RHS. pH: University of Florida IFAS."
+      ]
     },
     "cosmos": {
       "about": "Il cosmos è una pianta alta e leggera che vive una sola stagione. Ha foglie piumose e da piena estate alla prima gelata fa fiori simili a margherite, adatti al taglio. Fiorisce meglio in un terreno povero o normale. In un terreno ricco le piante crescono alte e piene di foglie, ma con pochi fiori. Le varietà nane vanno bene in vaso.",
@@ -1873,8 +1811,7 @@
           "name": "Piante che si piegano",
           "fix": "Col vento e la pioggia le piante alte si piegano e cadono. Cima la punta a circa 30 cm, così le piante diventano più cespugliose. Sostienile con canne o rametti."
         }
-      ],
-      "source": "Cura del cosmos: RHS. pH: laboratorio del suolo della University of Connecticut."
+      ]
     },
     "sweet_pea": {
       "about": "Il pisello odoroso si arrampica e dall'inizio dell'estate dà fiori profumati da recidere. Dagli canne, una rete o una recinzione su cui salire. Quando è alto circa 10 cm, cima la punta e la pianta si farà più folta. L'unica regola: continua a tagliare, perché quando si formano i baccelli smette di fiorire. I baccelli sembrano quelli dei piselli dell'orto, ma sono velenosi.",
@@ -1895,8 +1832,7 @@
           "name": "Caduta dei boccioli",
           "fix": "Dopo notti fredde, o quando le radici sono asciutte, i boccioli ingialliscono e cadono prima di aprirsi. Tieni il terreno umido. Di solito smette quando il tempo si stabilizza."
         }
-      ],
-      "source": "Cura del pisello odoroso: RHS. pH: University of Missouri. Oidio: Oregon State University."
+      ]
     },
     "lavender": {
       "about": "La lavanda è un piccolo arbusto che resta verde tutto l'anno. D'estate fa fiori profumati che piacciono tantissimo alle api e che si seccano bene. Vuole pieno sole e un terreno povero dove l'acqua scola via in fretta. Il terreno calcareo le va bene. L'unica cosa da ricordare: accorciala ogni anno dopo la fioritura, altrimenti si allunga disordinata e diventa legnosa.",
@@ -1917,8 +1853,7 @@
           "name": "Crisomela del rosmarino",
           "fix": "Da fine estate a primavera piccoli coleotteri a strisce verdi e viola metallizzate mangiano foglie e fiori. Lo fanno anche le loro larve grigie. Toglili a mano o scuoti la pianta sopra un foglio di carta."
         }
-      ],
-      "source": "Cura della lavanda: RHS. pH: UC IPM (University of California) e UMass Extension."
+      ]
     },
     "field_beans": {
       "about": "Il favino è un sovescio, cioè una coltura che semini per poi interrarla. Seminato in autunno, copre il terreno nudo per tutto l'inverno. Dove l'inverno è troppo rigido, seminalo invece in primavera. Le sue radici smuovono i terreni pesanti. Come tutti i legumi, arricchisce il terreno di azoto. Interralo prima della coltura successiva.",
@@ -1934,8 +1869,7 @@
           "name": "Lumache e limacce",
           "fix": "Si riparano nella copertura fitta e poi passano alla coltura successiva. Dopo l'interramento proteggi le piante giovani. Nelle sere umide controlla se ci sono lumache."
         }
-      ],
-      "source": "Sovesci: RHS. pH: Oregon State University."
+      ]
     },
     "winter_rye": {
       "about": "Tra i sovesci, cioè le colture che semini per poi interrarle, la segale è la più resistente al freddo. Seminata da fine estate all'autunno, continua a crescere per tutto l'inverno. Trattiene il terreno e soffoca le erbacce. Anche le sue radici fitte migliorano il terreno. Interrala all'arrivo della primavera.",
@@ -1951,8 +1885,7 @@
           "name": "Tagliata troppo tardi",
           "fix": "Se aspetti troppo, la segale diventa alta e dura. Dopo il taglio ricresce e può riseminarsi da sola. Tagliala prima che superi circa 30 cm."
         }
-      ],
-      "source": "Cura della segale: RHS e SARE. pH: University of Vermont."
+      ]
     },
     "crimson_clover": {
       "about": "Il trifoglio incarnato è un sovescio, cioè una coltura che semini per migliorare il terreno. Arricchisce il terreno di azoto e lo copre di foglie e di fiori rossi visitati dalle api. Seminalo dalla primavera a fine estate. Se lo semini circa sei-otto settimane prima della prima gelata, passa l'inverno e in primavera riprende a crescere.",
@@ -1968,8 +1901,7 @@
           "name": "Lumache e limacce",
           "fix": "Si nascondono tra le foglie fitte e poi passano alla coltura successiva. Dopo il taglio proteggi le piante giovani. Nelle sere umide controlla se ci sono lumache."
         }
-      ],
-      "source": "Cura del trifoglio incarnato: RHS e SARE. pH: SAREP della University of California."
+      ]
     },
     "phacelia": {
       "about": "La facelia è un sovescio che cresce in fretta, con foglie piumose e fiori azzurri che le api adorano. La semini per il terreno e poi la interri. Copre il terreno nudo, trattiene i nutrienti rimasti e porta sostanza organica quando la interri. Non è parente di nessuno degli ortaggi comuni, quindi nella rotazione sta bene ovunque.",
@@ -1985,8 +1917,7 @@
           "name": "Prurito sulla pelle",
           "fix": "Fusti e foglie ispidi possono dare prurito o arrossamenti ad alcune persone. Quando la tagli e la interri, metti guanti e maniche lunghe."
         }
-      ],
-      "source": "La facelia come sovescio: RHS. pH: USDA NRCS e Ministero dell'Agricoltura della British Columbia."
+      ]
     },
     "white_mustard": {
       "about": "Sul terreno nudo la senape bianca copre tutto in poche settimane. È un sovescio veloce, cioè una coltura che semini e poi interri. Soffoca le erbacce e porta sostanza organica quando la interri. Seminala dalla primavera a fine estate, negli spazi liberi tra una coltura e l'altra. È della famiglia dei cavoli, quindi non coltivarla dove hai problemi di ernia del cavolo, una malattia delle radici dei cavoli. Nella rotazione tra le aiuole contala come un cavolo.",
@@ -2002,8 +1933,7 @@
           "name": "Va a seme",
           "fix": "Col caldo fiorisce in poche settimane e i semi rinascono come erbacce. D'estate controllala spesso e tagliala ai primi fiori."
         }
-      ],
-      "source": "Sovescio: RHS. pH: University of Connecticut."
+      ]
     }
   },
   "map": {

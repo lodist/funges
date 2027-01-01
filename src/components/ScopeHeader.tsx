@@ -1,8 +1,6 @@
-import { useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
-import { MapPinned, Navigation } from '@/lib/icons';
-import { useMapStore } from '@/store/mapStore';
+import type { ReactNode } from 'react';
+import { LocateButton } from '@/components/LocateButton';
+import { MapPinned } from '@/lib/icons';
 
 interface ScopeHeaderProps {
   title: string;
@@ -15,26 +13,10 @@ interface ScopeHeaderProps {
 
 /**
  * A page title over the place its scores come from, with "Use my location"
- * until the reader has shared one. The map store only learns a position from
- * the map's locate control, so a visitor who lands on a list page first never
- * got the nearby scores. In Season, Species and Recipes share it, so the
+ * until the reader has shared one. In Season, Species and Recipes share it, so the
  * three headers stay one header.
  */
 export function ScopeHeader({ title, scopeLabel, action }: ScopeHeaderProps) {
-  const { t } = useTranslation('common');
-  const userLocation = useMapStore(state => state.userLocation);
-  const getUserLocation = useMapStore(state => state.getUserLocation);
-  const [locating, setLocating] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  const locate = () => {
-    setLocating(true);
-    setFailed(false);
-    getUserLocation()
-      .catch(() => setFailed(true))
-      .finally(() => setLocating(false));
-  };
-
   return (
     <div className='flex flex-wrap items-end justify-between gap-x-8 gap-y-4'>
       <div className='max-w-3xl min-w-0'>
@@ -48,23 +30,7 @@ export function ScopeHeader({ title, scopeLabel, action }: ScopeHeaderProps) {
           </p>
         ) : null}
       </div>
-      {action !== undefined ? (
-        action
-      ) : !userLocation ? (
-        <div className='flex flex-col items-start gap-1'>
-          <Button variant='outline' onClick={locate} disabled={locating}>
-            <Navigation />
-            {locating
-              ? t('worthForagingNow.locating')
-              : t('worthForagingNow.useLocation')}
-          </Button>
-          {failed ? (
-            <p className='text-sm text-destructive-text'>
-              {t('worthForagingNow.locationFailed')}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+      {action !== undefined ? action : <LocateButton />}
     </div>
   );
 }

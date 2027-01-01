@@ -7,33 +7,34 @@ import {
   type SeasonPlace,
 } from '@/lib/seasons';
 
-/** The wild ingredient that makes a recipe cookable today. `score` is absent
- *  when the day's scores are unavailable and the calendar alone decided. */
+/** The wild ingredient that makes a recipe cookable today. `out` is how much of
+ *  it is out (CurrentScores), absent when the forecast is unavailable and the
+ *  calendar alone decided. */
 export interface ReadyBy {
   speciesId: string;
-  score?: number;
+  out?: number;
 }
 
 /**
  * A recipe is ready when its main wild ingredient, the first one listed and
- * the one the dish is named for, or a sibling that cooks like it, scores
+ * the one the dish is named for, or a sibling that cooks like it, is out
  * today; offline, when its season is today's. Any ingredient used to do: a
  * side green at 10 made an amaranth dish read "Dandelion", and a spring St
  * George's frittata "ready" in October because of its nettles.
  */
 export function readyBy(
   recipe: Recipe,
-  scores: Record<string, number> | null,
+  today: Record<string, number> | null,
   season: Season
 ): ReadyBy | null {
   const [main] = recipe.species;
   if (!main) return null;
   let best: ReadyBy | null = null;
   for (const member of recipeSpeciesFamily(main)) {
-    if (scores) {
-      const score = scores[member];
-      if (score !== undefined && (best?.score ?? -1) < score) {
-        best = { speciesId: member, score };
+    if (today) {
+      const out = today[member];
+      if (out !== undefined && (best?.out ?? -1) < out) {
+        best = { speciesId: member, out };
       }
     } else if (
       !best &&
