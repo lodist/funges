@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { hasTerrain, heightTileUrl, isTooFarFor3D } from '@/lib/terrain';
+import {
+  hasTerrain,
+  heightTileUrl,
+  isTooFarFor3D,
+  SHADOWS,
+} from '@/lib/terrain';
 
 describe('where the map can be seen in 3D', () => {
   it('is every region, from close enough to see mountains rise', () => {
@@ -19,6 +24,13 @@ describe('where the map can be seen in 3D', () => {
     expect(heightTileUrl('heights://6/33/22')).toMatch(
       /\/8_5\.pmtiles\/6\/33\/22$/
     );
+  });
+
+  it('draws shadows only where the relief has no picture of them', () => {
+    expect(SHADOWS.map(({ id, source }) => [id, source.bounds])).toEqual([
+      ['hillshade_anz', [112, -48, 179, -10]],
+      ['hillshade_ru', [45, 41, 180, 82]], // Europe's picture ends at 45 E
+    ]);
   });
 
   it('ends further out, never where it has just begun', () => {

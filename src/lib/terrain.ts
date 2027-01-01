@@ -5,10 +5,11 @@
  */
 import type {
   AddProtocolAction,
+  HillshadeLayerSpecification,
   RasterDEMSourceSpecification,
 } from 'maplibre-gl';
 import { protocol } from '@/lib/pmtiles-protocol';
-import { REGION_BBOX } from '@/store/mapStore';
+import { HILLSHADE_LAYER_ID, REGION_BBOX } from '@/store/mapStore';
 
 const HEIGHTS =
   import.meta.env.VITE_TERRAIN_TILES_URL ||
@@ -36,6 +37,31 @@ export function heightTileUrl(url: string): string {
 /** MapLibre's handler for `heights://`. */
 export const heightsProtocol: AddProtocolAction = (request, abort) =>
   protocol.tilev4({ ...request, url: heightTileUrl(request.url) }, abort);
+
+/** Raised land shows its shape by its shadows. The relief's picture of them only
+ *  covers Europe and the US (scripts/build_hillshade_tiles.py); in the other
+ *  regions the map draws them from the heights. */
+export const SHADOWS = Object.entries({
+  anz: REGION_BBOX.anz,
+  ru: [REGION_BBOX.ne[2], ...REGION_BBOX.ru.slice(1)],
+}).map(([region, bounds]) => ({
+  id: `${HILLSHADE_LAYER_ID}_${region}`,
+  source: {
+    ...TERRAIN_SOURCE,
+    bounds: bounds as RasterDEMSourceSpecification['bounds'],
+  },
+}));
+
+/** As dark as the relief's picture at this opacity. */
+export const shadowPaint = (
+  opacity: number
+): HillshadeLayerSpecification['paint'] => ({
+  'hillshade-method': 'basic',
+  'hillshade-exaggeration': 0.25,
+  'hillshade-illumination-anchor': 'map',
+  'hillshade-shadow-color': `rgba(0, 0, 0, ${opacity})`,
+  'hillshade-highlight-color': 'rgba(0, 0, 0, 0)',
+});
 
 /** Further out even the Alps are flat. */
 const MIN_ZOOM = 7;

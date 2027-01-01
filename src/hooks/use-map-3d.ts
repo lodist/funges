@@ -8,6 +8,8 @@ import {
 import type { Map as MapLibreMap } from 'maplibre-gl';
 import {
   isTooFarFor3D,
+  shadowPaint,
+  SHADOWS,
   TERRAIN_SOURCE,
   TERRAIN_SOURCE_ID,
 } from '@/lib/terrain';
@@ -48,11 +50,25 @@ export function useMap3D(
     const layers = instance.getStyle().layers;
     const relief = layers.findIndex(layer => layer.id === HILLSHADE_LAYER_ID);
     const aboveRelief = layers[relief + 1]?.id;
-    if (relief >= 0)
-      instance.moveLayer(
-        HILLSHADE_LAYER_ID,
-        layers.find(layer => layer.type === 'symbol')?.id
+    const labels = layers.find(layer => layer.type === 'symbol')?.id;
+    if (relief >= 0) instance.moveLayer(HILLSHADE_LAYER_ID, labels);
+    const opacity = instance.getPaintProperty(
+      HILLSHADE_LAYER_ID,
+      'raster-opacity'
+    );
+    for (const { id, source } of SHADOWS) {
+      instance.addSource(id, source);
+      instance.addLayer(
+        {
+          id,
+          type: 'hillshade',
+          source: id,
+          paint: shadowPaint(Number(opacity)),
+        },
+        labels
       );
+    }
+    useMapStore.getState().updateVisibleLayers();
     // The flat map does not turn on a phone; a mountain is there to be walked
     // around.
     instance.touchZoomRotate.enableRotation();
@@ -75,6 +91,10 @@ export function useMap3D(
       if (!isCurrent(map, instance)) return;
       instance.touchZoomRotate.disableRotation();
       if (relief >= 0) instance.moveLayer(HILLSHADE_LAYER_ID, aboveRelief);
+      for (const { id } of SHADOWS) {
+        instance.removeLayer(id);
+        instance.removeSource(id);
+      }
       // The land goes down once the camera looks straight at it, where it makes
       // no difference. A finger on the map ends the move early: then at once, or
       // a phone would be left with a turned map it cannot turn back.
