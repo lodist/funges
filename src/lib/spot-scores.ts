@@ -18,7 +18,7 @@ type Region = (typeof FORECAST_REGIONS)[number];
  *  (spot-scores.test.ts holds them together). */
 export const FORECAST_TILES: Record<Region, string> = {
   ne: 'https://data.fung.es/EU/NE/ne_forecast.pmtiles',
-  se: 'https://data.fung.es/EU/SE/se_forecast_shapes.pmtiles?v=2',
+  se: 'https://data.fung.es/EU/SE/se_forecast_shapes.pmtiles',
   use: 'https://data.fung.es/USA/USE/use_forecast.pmtiles',
   usw: 'https://data.fung.es/USA/USW/usw_forecast.pmtiles',
   anz: 'https://data.fung.es/ANZ/anz_forecast.pmtiles',
