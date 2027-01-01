@@ -1,8 +1,8 @@
 /**
  * How to look after each crop once it is in, in numbers and levels; the crop
  * sheet says them in words, and its texts are under `grow.<id>` in the huerta
- * namespace. From the RHS and university extension guides each crop's
- * `grow.<id>.source` names.
+ * namespace. From the RHS and the university extension guides listed in
+ * content/crops/sources.md.
  */
 
 export interface CropGuide {

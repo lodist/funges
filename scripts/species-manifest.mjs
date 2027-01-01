@@ -1119,7 +1119,15 @@ export async function buildArtifacts(entries, root = process.cwd()) {
     );
     const current = JSON.parse(fs.readFileSync(filename, 'utf8'));
     current.list_of_species = Object.fromEntries(
-      manifests.map(m => [m.catalog.translationKey, m.locales[locale]])
+      manifests.map(m => {
+        // The guide's sources are for whoever edits it; no page shows them.
+        const { guide, ...text } = m.locales[locale];
+        const { source: _source, ...shown } = guide ?? {};
+        return [
+          m.catalog.translationKey,
+          guide ? { ...text, guide: shown } : text,
+        ];
+      })
     );
     artifacts.set(
       path.relative(root, filename),
