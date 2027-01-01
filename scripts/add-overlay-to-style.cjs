@@ -23,22 +23,22 @@ const R2 = 'https://data.fung.es';
 const REGION = {
   'ne-scores': [
     'overlay-ne',
-    `${R2}/EU/NE/ne_forecast_v2.pmtiles`,
+    `${R2}/EU/NE/ne_forecast_adv.pmtiles`,
     'ne_forecast',
   ],
   'se-scores': [
     'overlay-se',
-    `${R2}/EU/SE/se_forecast_v2.pmtiles`,
+    `${R2}/EU/SE/se_forecast_adv.pmtiles`,
     'se_forecast',
   ],
   'use-scores': [
     'overlay-use',
-    `${R2}/USA/USE/use_forecast_v2.pmtiles`,
+    `${R2}/USA/USE/use_forecast_adv.pmtiles`,
     'use_forecast',
   ],
   'usw-scores': [
     'overlay-usw',
-    `${R2}/USA/USW/usw_forecast_v2.pmtiles`,
+    `${R2}/USA/USW/usw_forecast_adv.pmtiles`,
     'usw_forecast',
   ],
 };

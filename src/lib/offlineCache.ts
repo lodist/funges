@@ -216,7 +216,7 @@ async function assertPmtilesFile(
 /** Where the map looks for it. Packages downloaded before the forecast's files
  *  were renamed (1 January 2027) keep working until they expire, a week later. */
 const mapUrl = ({ sourceUrl }: StoredResource) =>
-  sourceUrl.replace('_forecast.pmtiles', '_forecast_v2.pmtiles');
+  sourceUrl.replace('_forecast.pmtiles', '_forecast_adv.pmtiles');
 
 async function registerResource(resource: StoredResource): Promise<void> {
   const file = await readStoredFile(resource);
