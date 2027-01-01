@@ -37,9 +37,10 @@ export default defineConfig({
     }),
     react(),
     VitePWA({
-      // A new version installs in the background and waits for the next page
-      // change (routes/__root.tsx) instead of reloading the page in use.
-      // Registered by src/lib/pwa.ts, which also hands over to it.
+      // A new version installs in the background and waits instead of reloading
+      // the page in use: for the next page change (routes/__root.tsx), or for
+      // the app to be opened. Registered by src/lib/pwa.ts, which also hands
+      // over to it.
       registerType: 'prompt',
       injectRegister: false,
       workbox: {

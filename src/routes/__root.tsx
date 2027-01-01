@@ -15,7 +15,12 @@ import FloatingLanguageSwitcher from '@/components/FloatingLanguageSwitcher';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { recordPath } from '@/lib/nav-history';
 import { crossesIsolationBoundary } from '@/lib/isolation';
-import { activateUpdate, checkForUpdate, isOutdated } from '@/lib/pwa';
+import {
+  activateUpdate,
+  checkForUpdate,
+  isOutdated,
+  loadAgain,
+} from '@/lib/pwa';
 import { currentSpace, rememberPath, renamedPath } from '@/lib/spaces';
 import {
   huertaPageOf,
@@ -53,14 +58,8 @@ export const Route = createRootRoute({
       !crossesIsolationBoundary(DOCUMENT_PATH, location.pathname)
     )
       return;
-    // The router has already pushed the URL. A replace, not a reload: reloads
-    // never get a view transition. With a '#' a same-URL replace would only
-    // scroll, so that case reloads.
-    const href = window.location.href;
-    void activateUpdate().then(() => {
-      if (href.includes('#')) window.location.reload();
-      else window.location.replace(href);
-    });
+    // The router has already pushed the URL.
+    void activateUpdate().then(() => loadAgain());
     return new Promise<never>(() => {}); // this document never renders the route
   },
   component: RootComponent,
