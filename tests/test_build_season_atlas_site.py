@@ -72,3 +72,35 @@ def test_the_site_lists_continents_first_and_only_places(tmp_path):
 def test_species_slugs_come_from_the_english_names():
     registry = {"species": {"st_george": {"name": "St. George's Mushroom"}, "morel": {"name": "Morchella"}}}
     assert site.species_slugs(registry) == {"st_george": "st-georges-mushroom", "morel": "morel"}
+
+
+def test_a_continent_says_whose_rings_it_holds_and_leaves_greenland_out(tmp_path):
+    atlas = _atlas()
+    atlas["regions"].append({"id": "greenland", "name": "Greenland", "kind": "country", "iso": "GL", "continent": "EU",
+                             "place": False, "bbox": [0, 2, 1, 3], "rings": [[[0, 2], [1, 2], [1, 3], [0, 2]]],
+                             "species": {}})
+    site.write_site(atlas, _grid(), tmp_path, {"mushroom": "porcini"})
+    europe = json.loads((tmp_path / "europe.json").read_text())
+    assert europe["parts"] == [["westland", 1], [None, 1]]
+    assert sum(n for _, n in europe["parts"]) == len(europe["land"])
+    assert "parts" not in json.loads((tmp_path / "westland.json").read_text())
+
+
+def test_curves_hold_every_place_and_species_in_percent(tmp_path):
+    site.write_site(_atlas(), _grid(), tmp_path, {"mushroom": "porcini"})
+    curves = json.loads((tmp_path / "curves.json").read_text())
+    assert curves == {"europe": {"mushroom": [900, 0, 0, 0, 0, 0, 0, 0, 0, 100, 50, 0, 0]},
+                      "westland": {"mushroom": [400, 0, 0, 0, 0, 0, 0, 0, 0, 100, 50, 0, 0]}}
+
+
+def test_russias_whole_map_is_a_country_page_not_a_continent(tmp_path):
+    atlas, grids = _atlas(), _grid()
+    grids["RU"] = grids["EU"]
+    atlas["continents"]["RU"] = atlas["continents"]["EU"]
+    atlas["regions"].append({**atlas["regions"][0], "id": "russia", "name": "Russia", "iso": "RU", "continent": "RU"})
+    site.write_site(atlas, grids, tmp_path, {"mushroom": "porcini"})
+    places = json.loads((tmp_path / "index.json").read_text())["places"]
+    assert [p["id"] for p in places] == ["europe", "russia", "westland"]      # once, not also as a part of itself
+    russia = places[1]
+    assert (russia["kind"], russia["iso"], russia["continent"]) == ("country", "RU", "RU")
+    assert json.loads((tmp_path / "russia.json").read_text())["parts"] == [["russia", 1]]

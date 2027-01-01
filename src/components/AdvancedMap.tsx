@@ -9,6 +9,7 @@ import * as maplibregl from 'maplibre-gl';
 import type { GeolocateErrorEvent, GeolocatePositionEvent } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import { onStyleLost } from '@/lib/map-style-lost';
 import { protocol } from '@/lib/pmtiles-protocol';
 import {
   deactivateOfflineSources,
@@ -32,7 +33,7 @@ import {
 } from '@/lib/offline-packages';
 import { useMap3D } from '@/hooks/use-map-3d';
 import { usePWA } from '@/hooks/use-pwa';
-import { hasTerrain } from '@/lib/terrain';
+import { hasTerrain, heightsProtocol } from '@/lib/terrain';
 import {
   FORECAST_DAYS,
   FORECAST_REGIONS,
@@ -117,12 +118,15 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 // added to this same `protocol` singleton — see pmtiles-protocol.ts).
 maplibregl.addProtocol('pmtiles', protocol.tile);
 maplibregl.addProtocol('habitat', habitatProtocol);
+maplibregl.addProtocol('heights', heightsProtocol);
 
 const CONTINENT_BBOX = {
   eu: REGION_BBOX.ne,
   us: REGION_BBOX.use,
+  anz: REGION_BBOX.anz,
+  ru: REGION_BBOX.ru,
 };
-const CONTINENTS: OfflineContinent[] = ['eu', 'us'];
+const CONTINENTS: OfflineContinent[] = ['eu', 'us', 'anz', 'ru'];
 
 const ROUTE_SOURCE_ID = 'route-to-dish-line';
 const ROUTE_LAYER_ID = 'route-to-dish-line-layer';
@@ -248,7 +252,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
   const map = useRef<maplibregl.Map | null>(null);
   const geolocateControl = useRef<maplibregl.GeolocateControl | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
-  // Bumping it rebuilds the map; see rebuildIfStyleLost below.
+  // Bumping it rebuilds the map; see onStyleLost.
   const [mapRebuilds, setMapRebuilds] = useState(0);
   const [mapError, setMapError] = useState<string | null>(null);
   const [viewportBounds, setViewportBounds] = useState<
@@ -559,23 +563,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
   useEffect(() => {
     if (!mapContainer.current || map.current) return;
 
-    // MapLibre restores a lost WebGL context by itself, but reloads the style
-    // only on the next animation frame, and a hidden page gets none. A second
-    // loss before then (Android can kill the GPU process twice while the app
-    // sits in the background) leaves the map with no style: blank white until
-    // a reload. Rebuild it then, as a theme switch does, once it is on screen.
-    // ponytail: reads MapLibre's own `style` field; drop this once a second
-    // loss keeps the style (maplibre-gl 6.9 does not).
-    const rebuildIfStyleLost = () => {
-      if (
-        document.visibilityState === 'visible' &&
-        map.current &&
-        !map.current.style
-      ) {
-        setMapRebuilds(n => n + 1);
-      }
-    };
-    document.addEventListener('visibilitychange', rebuildIfStyleLost);
+    let stopWatching: (() => void) | undefined;
 
     try {
       // Arrive: start above the saved (or default) viewport; the load handler
@@ -825,7 +813,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
         console.warn('MapLibre error (non-fatal):', sourceId ?? '', e);
       });
 
-      map.current.on('webglcontextrestored', rebuildIfStyleLost);
+      stopWatching = onStyleLost(map.current, () => setMapRebuilds(n => n + 1));
 
       // Handle map move
       map.current.on('move', () => {
@@ -850,7 +838,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     }
 
     return () => {
-      document.removeEventListener('visibilitychange', rebuildIfStyleLost);
+      stopWatching?.();
       if (map.current) {
         // map.remove() already tears down every registered control
         // (including geolocate.onRemove()) - don't call removeControl()
@@ -1566,7 +1554,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     foragingSpots.forEach(spot => {
       // Was a red / emerald / violet / amber quartet - a four-hue semantic
       // palette the system rejects, and a second contradictory colouring
-      // of the same categories DataPage already coloured differently.
+      // of the same categories the data page already coloured differently.
       // maplibre writes this into an SVG fill attribute, so it needs the
       // resolved value rather than a var().
       const markerColor = categoryColor(spot.type);

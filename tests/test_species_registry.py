@@ -131,10 +131,24 @@ def test_infer_region_follows_the_generated_boundaries(longitude, latitude, expe
 
 def test_russia_scores_on_north_europes_settings_with_its_own_species():
     russia, north = species_registry.get_species_params("RU"), species_registry.get_species_params("NE")
-    assert russia["pine_bolete"] == north["pine_bolete"]
+    # But for the records factor: hardly anyone records in most of Russia, which says nothing
+    # about what grows there. Where people looked and never found it, North Europe's stands.
+    assert russia["pine_bolete"] == north["pine_bolete"] | {
+        "local_records": [1.0, north["pine_bolete"]["local_records"][1]]}
+    assert all(p["local_records"][0] == 1.0 for p in russia.values() if "local_records" in p)
     assert "liberty_cap" in north and "liberty_cap" not in russia
     assert species_registry.get_composites("RU")["boletus"] == [
         "mushroom", "pine_bolete", "summer_bolete", "bay_bolete"]  # no bronze bolete
+
+
+def test_russia_adds_its_own_settings_to_north_europes(monkeypatch):
+    scoring = {s: {r: {"optimal_pH": 5} for r in ("NE", "SE", "USE", "USW", "ANZ")}
+               for s in species_registry._registry()["species"]}
+    scoring["chestnut"]["RU"] = {"climate_gate": {"winter_tmean": [-9, -5]}}
+    monkeypatch.setattr(species_registry, "_scoring", lambda: scoring)
+    assert species_registry.get_species_params("RU")["chestnut"] == {
+        "optimal_pH": 5, "climate_gate": {"winter_tmean": [-9, -5]}}
+    assert species_registry.get_species_params("NE")["chestnut"] == {"optimal_pH": 5}
 
 
 def test_a_composite_is_drawn_over_its_members_habitat_but_not_scored_itself():

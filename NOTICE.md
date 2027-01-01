@@ -103,7 +103,7 @@ The map's relief shading is pre-rendered from the **AWS Terrain Tiles** open
 dataset (Terrarium encoding), originally assembled by Mapzen, and served from
 the app's own tile host as `basemap/hillshade_z10.pmtiles`
 (`scripts/build_hillshade_tiles.py`). The 3D view reads heights from
-the same dataset, in whole metres, served as `basemap/heights_alps_z10.pmtiles`
+the same dataset, in whole metres, served under `basemap/heights_z10/`
 (`scripts/build_height_tiles.py`). No request reaches Amazon from a user's
 browser.
 
@@ -129,8 +129,13 @@ app's own tile host. Beyond the sources above it is drawn from:
   (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>, WorldCover
   and the ERA5 normals below.
 - Europe: how dry summer and autumn are, from the same **ERA5** monthly normals.
+- Dandelion and plantain, which the model gives no range: where it is too cold, hot or
+  dry for them, from the same **ERA5** normals, and how close towns and fields are, from
+  WorldCover.
 - United States: **U.S. Forest Type Groups** (USDA Forest Service), credited on the
   app's Instructions page.
+- Russia: the **Map of Russian Forest 2009** (IIASA) and the **Copernicus Global Land
+  Service Land Cover 100 m**, credited under "Russia" below, and the **ERA5** normals.
 - Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New
   Zealand Land Cover Database v6.0** (LCDB, Manaaki Whenua – Landcare Research), both
   CC BY 4.0, to tell native forest from planted trees.
@@ -200,6 +205,48 @@ Attribution:
   <https://doi.org/10.24381/cds.f17050d7>
 - Copernicus Climate Change Service (C3S) (2025). ERA5 hourly time-series data on
   single levels from 1940 to present. ECMWF. <https://doi.org/10.24381/1cf1ad76>
+
+## Russia
+
+The forecast in Russia reads the ERA5 normals above and:
+
+- **Map of Russian Forest 2009** (Schepaschenko et al., International Institute for Applied
+  Systems Analysis), CC BY 4.0: <https://doi.org/10.5281/zenodo.6056054>. Funges groups its
+  leading trees and reads its oak as stone birch where no oak grows
+  (`ru_counts` in `backend/tools/build_host_cover.py`).
+- **ESA WorldCover 10 m 2021 v200**, CC BY 4.0: <https://doi.org/10.5281/zenodo.7254221>.
+  © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021)
+  processed by the ESA WorldCover consortium.
+- **Copernicus Global Land Service: Land Cover 100 m, collection 3, epoch 2019**
+  (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>.
+
+## Forecast areas
+
+The shapes the forecast is drawn in are worked out by Funges from:
+
+- Europe: **CORINE Land Cover 2018** (100 m, version 2020_20u1), European Union's Copernicus
+  Land Monitoring Service: <https://doi.org/10.2909/960998c1-1870-4e82-8051-6485205ebbac>. Read
+  from the copy EcoDataCube hosts. Modified by Funges.
+- Europe, Russia, Australia and New Zealand: **ESA WorldCover 10 m 2021 v200**, CC BY 4.0:
+  <https://doi.org/10.5281/zenodo.7254221>. © ESA WorldCover project 2021. Contains modified
+  Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+- United States: **Annual NLCD 2024** (U.S. Geological Survey), credited on the app's
+  Instructions page.
+- Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New Zealand Land
+  Cover Database v6.0** (LCDB, Manaaki Whenua – Landcare Research), both CC BY 4.0.
+
+## Estimated trees in Turkey
+
+The European Tree Genus Map (credited on the app's Instructions page) ends at about 27° E.
+East of it the scoring uses tree shares estimated by Funges
+(`EU_ESTIMATE` in `backend/tools/build_host_cover.py`) from the ERA5 normals above, the AWS
+Terrain Tiles above and:
+
+- **Copernicus Global Land Service: Land Cover 100 m, collection 3, epoch 2019**
+  (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>.
+- **ESA WorldCover 10 m 2021 v200**, CC BY 4.0: <https://doi.org/10.5281/zenodo.7254221>.
+  © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021)
+  processed by the ESA WorldCover consortium.
 
 ## Weather forecasts and forest heights
 

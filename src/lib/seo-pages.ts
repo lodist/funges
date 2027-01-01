@@ -179,6 +179,119 @@ export function speciesOfPath(pathname: string): string | null {
 export const speciesPage = (id: string, language: string): string =>
   speciesPath(id, indexedLanguage(language));
 
+// The season atlas (/data/seasons/california/golden-chanterelle/) is in
+// English, but a country has its pages in its own languages too, in their
+// words: /de/saison/deutschland/steinpilz/. Not every place in every language:
+// thousands of pages nobody looks for would weigh on the ones people do.
+const SEASON_FOLDER = {
+  de: 'saison',
+  fr: 'saison',
+  es: 'temporada',
+  it: 'stagione',
+  pt: 'epoca',
+  pl: 'sezon',
+  ru: 'sezon',
+} as const satisfies Record<Exclude<IndexedLanguage, 'en'>, string>;
+type LocalLanguage = keyof typeof SEASON_FOLDER;
+/** Each country's word in its own languages' paths. */
+const SEASON_PLACES: Record<string, Partial<Record<LocalLanguage, string>>> = {
+  germany: { de: 'deutschland' },
+  austria: { de: 'oesterreich' },
+  switzerland: {
+    de: 'schweiz',
+    fr: 'suisse',
+    it: 'svizzera',
+  },
+  france: { fr: 'france' },
+  belgium: { fr: 'belgique' },
+  luxembourg: {
+    de: 'luxemburg',
+    fr: 'luxembourg',
+  },
+  spain: { es: 'espana' },
+  italy: { it: 'italia' },
+  portugal: { pt: 'portugal' },
+  poland: { pl: 'polska' },
+  russia: { ru: 'rossiya' },
+  belarus: { ru: 'belarus' },
+};
+const isLocal = (lang: IndexedLanguage): lang is LocalLanguage => lang !== 'en';
+
+/** A place's word in a language's own season paths; undefined where the place
+ *  has none in that language. */
+const localPlace = (place: string, language: string): string | undefined => {
+  const lang = indexedLanguage(language);
+  return isLocal(lang) ? SEASON_PLACES[place]?.[lang] : undefined;
+};
+
+/** The languages a place's season pages are written in. */
+export const seasonLanguages = (place: string): IndexedLanguage[] =>
+  INDEXED_LANGUAGES.filter(l => l === 'en' || localPlace(place, l));
+
+/** The places with season pages in a language of their own. */
+export const localPlaces = (language: string): string[] =>
+  Object.keys(SEASON_PLACES).filter(place => localPlace(place, language));
+
+/** A season page's path for an app language: the country's own page in it,
+ *  else the English one, which the app shows in the visitor's language. */
+export function seasonPage(
+  place: string,
+  species: string,
+  language: string
+): string {
+  const lang = indexedLanguage(language);
+  const words = SPECIES_WORDS[species];
+  const local = localPlace(place, lang);
+  return local && words && isLocal(lang)
+    ? `/${lang}/${SEASON_FOLDER[lang]}/${local}/${words[lang]}/`
+    : `/data/seasons/${place}/${words?.en ?? species}/`;
+}
+
+const SEASON_PAGE = /^\/(?:data\/seasons|([^/]+))\/([^/]+)\/([^/]+)\/$/;
+/** The place and species a season page's path is for, in any language; null
+ *  for any other page. The English path may name a species we don't know (the
+ *  page then opens another of the place's). */
+export function seasonOfPath(
+  pathname: string
+): { place: string; species: string | undefined } | null {
+  const lang = pathLanguage(pathname) ?? 'en';
+  const match = SEASON_PAGE.exec(stripLanguage(pathname));
+  if (!match) return null;
+  const [, folder, placeWord, speciesWord] = match;
+  const species = SPECIES_BY_WORD[lang].get(speciesWord);
+  if (!isLocal(lang))
+    return folder === undefined ? { place: placeWord, species } : null;
+  if (folder !== SEASON_FOLDER[lang] || !species) return null;
+  const place = Object.keys(SEASON_PLACES).find(
+    id => SEASON_PLACES[id][lang] === placeWord
+  );
+  return place ? { place, species } : null;
+}
+
+/** The path the menus know a page by: a species' or season page in another
+ *  language sits under the same entry as the English one. */
+export const menuPath = (pathname: string): string =>
+  pathLanguage(pathname) && (seasonOfPath(pathname) || speciesOfPath(pathname))
+    ? localizedPath(pathname, 'en')
+    : pathname;
+
+/** hreflang links for a country's season page; none for a place that has it
+ *  in English only. */
+export function seasonAlternates(
+  place: string,
+  species: string,
+  origin: string
+) {
+  const languages = seasonLanguages(place);
+  if (languages.length < 2) return [];
+  const href = (lang: IndexedLanguage) =>
+    origin + seasonPage(place, species, lang);
+  return [
+    ...languages.map(lang => ({ hreflang: lang as string, href: href(lang) })),
+    { hreflang: 'x-default', href: href('en') },
+  ];
+}
+
 /** A page's path in a language, ending in a slash (GitHub Pages serves folders). */
 export function localizedPath(path: string, lang: IndexedLanguage): string {
   const bare = stripLanguage(path);
@@ -186,6 +299,8 @@ export function localizedPath(path: string, lang: IndexedLanguage): string {
   if (crop) return cropPath(crop, lang);
   const species = speciesOfPath(path);
   if (species) return speciesPath(species, lang);
+  const season = seasonOfPath(path);
+  if (season?.species) return seasonPage(season.place, season.species, lang);
   const huerta = HUERTA_PAGE.get(bare);
   if (huerta) return withSlash(huerta[lang]);
   return lang === 'en' ? bare : `/${lang}${bare}`;
@@ -212,6 +327,9 @@ export interface AppPage {
   path: string;
   title: string;
   description: string;
+  /** The page's heading and opening lines, for a page people search for: its
+   *  HTML then has text before the app draws it. */
+  text?: string[];
   noindex?: boolean;
 }
 export const APP_PAGES: AppPage[] = [
@@ -225,6 +343,14 @@ export const APP_PAGES: AppPage[] = [
     path: '/identify/',
     title: 'identify:page.seoTitle',
     description: 'identify:page.seoDescription',
+    text: [
+      'identify:page.title',
+      'identify:page.lead',
+      'identify:page.seoDescription',
+      'identify:page.onDevice',
+      'identify:page.noUpload',
+      'identify:page.offline',
+    ],
   },
   {
     path: '/recipes/',
@@ -279,17 +405,17 @@ export const APP_PAGES: AppPage[] = [
     description: 'huerta:description',
     noindex: true,
   },
+  // Behind sign-in too, but their sign-in screen says what they do under
+  // this title (HuertaSignIn), for searches like "garden planner".
   {
     path: '/huerta/map/',
     title: 'huerta:map.title',
     description: 'huerta:map.description',
-    noindex: true,
   },
   {
     path: '/huerta/garden-planner/',
     title: 'huerta:planner.seoTitle',
     description: 'huerta:planner.description',
-    noindex: true,
   },
   {
     path: '/huerta/instructions/',
@@ -300,6 +426,16 @@ export const APP_PAGES: AppPage[] = [
     path: '/data/since-you-were-born/',
     title: 'lifetime:seoTitle',
     description: 'lifetime:seoDescription',
+  },
+  {
+    path: '/data/mushroom-year/',
+    title: 'reports:year.seoTitleAll',
+    description: 'reports:year.seoDescription',
+  },
+  {
+    path: '/data/forecast-test/',
+    title: 'reports:test.seoTitle',
+    description: 'reports:test.seoDescription',
   },
   // Opens the atlas's first place and species, whose page is the one to find.
   {

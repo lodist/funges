@@ -4,22 +4,22 @@ import { test, expect } from '@playwright/test';
 const sidebarLink = (page: import('@playwright/test').Page, href: string) =>
   page.locator(`[data-slot="sidebar"] a[href="${href}"]`);
 
-// The map page opens a species-selector dialog that blocks pointer events.
-// The dialog prevents closing via outside clicks, so we force-click the link
-// directly, bypassing the overlay interception.
+// A plain click waits for the loading screen to go; a forced one lands on it.
 const clickSidebarLink = async (
   page: import('@playwright/test').Page,
   href: string
-) => sidebarLink(page, href).click({ force: true });
+) => sidebarLink(page, href).click();
 
 test.describe('app navigation', () => {
   test('loads the home page and shows the app name', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/fung\.es/i);
+    await expect(page).toHaveTitle(/Funges/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
   test('sidebar is visible on desktop', async ({ page }) => {
-    await page.goto('/');
+    // The home page has none: it leads to Terra and Huerta, which do.
+    await page.goto('/species');
     await expect(page.locator('[data-slot="sidebar"]')).toBeVisible();
     // The wordmark is an image inside the home link; its accessible name is
     // the only "Funges" text on the page.
@@ -27,9 +27,6 @@ test.describe('app navigation', () => {
   });
 
   test('navigates to the Species page', async ({ page }) => {
-    // Start from a static page: the recommendations page reflows while its
-    // data loads, which moved the sidebar under a force-click often enough
-    // to make this flaky.
     await page.goto('/instructions');
     await clickSidebarLink(page, '/species');
     await expect(page).toHaveURL(/\/species/);

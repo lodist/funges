@@ -11,6 +11,14 @@
     "us": {
       "name": "Estados Unidos",
       "description": "Mapa base detalhado e previsões de coleta disponíveis offline para os Estados Unidos."
+    },
+    "anz": {
+      "name": "Austrália e Nova Zelândia",
+      "description": "Mapa base detalhado e previsões de coleta disponíveis offline para a Austrália e a Nova Zelândia."
+    },
+    "ru": {
+      "name": "Rússia",
+      "description": "Mapa base detalhado e previsões de coleta disponíveis offline para a Rússia."
     }
   },
   "storage": {

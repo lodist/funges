@@ -10,9 +10,13 @@ test('offline package catalog keeps package cards concise', async ({
   ).toBeVisible();
   await expect(page.getByText('Europe', { exact: true })).toBeVisible();
   await expect(page.getByText('United States', { exact: true })).toBeVisible();
-  // Sizes follow whatever the published packages weigh, so assert both cards
+  await expect(
+    page.getByText('Australia and New Zealand', { exact: true })
+  ).toBeVisible();
+  await expect(page.getByText('Russia', { exact: true })).toBeVisible();
+  // Sizes follow whatever the published packages weigh, so assert all cards
   // render a formatted size instead of pinning today's numbers.
-  await expect(page.getByText(/^\d+(\.\d)? (MB|GB)$/)).toHaveCount(2);
+  await expect(page.getByText(/^\d+(\.\d)? (MB|GB)$/)).toHaveCount(4);
   await expect(
     page.getByText(/each package includes the basemap/i)
   ).toBeVisible();
@@ -76,7 +80,10 @@ test('downloads, validates, activates, and removes a package', async ({
   await page.goto('/offline');
   await page.getByRole('button', { name: 'Download' }).click();
 
-  await expect(page.getByText(/version test-v1/i)).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Ready for offline' })
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open map' })).toBeVisible();
   await page.getByRole('button', { name: 'Remove' }).click();
   await expect(page.getByRole('button', { name: 'Download' })).toBeVisible();
 });

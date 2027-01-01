@@ -17,7 +17,12 @@ import { recordPath } from '@/lib/nav-history';
 import { crossesIsolationBoundary } from '@/lib/isolation';
 import { activateUpdate, checkForUpdate, isOutdated } from '@/lib/pwa';
 import { currentSpace, rememberPath, renamedPath } from '@/lib/spaces';
-import { localizedPath, pathLanguage, stripLanguage } from '@/lib/seo-pages';
+import {
+  huertaPageOf,
+  localizedPath,
+  pathLanguage,
+  stripLanguage,
+} from '@/lib/seo-pages';
 import i18n from '@/i18n';
 
 // Evaluated once per document load: the route this document was served for.
@@ -87,25 +92,19 @@ function RootComponent() {
     return () => i18n.off('languageChanged', moved);
   }, [navigate]);
 
-  // The maps (Terra's and Huerta's garden map) own the viewport (no document scroll).
-  const isMapPage = ['map', 'huerta/map', 'de/huerta/karte'].some(
-    page =>
-      location.pathname.replace(/\/+$/, '') ===
-      `${import.meta.env.BASE_URL}${page}`.replace(/\/+$/, '')
-  );
-  // The front pages (the shared one, Terra's and Huerta's, in English and
-  // German) are the other full-bleed routes: no sidebar, no padding.
-  const isLandingPage = [
-    '',
-    'terra',
-    'huerta',
-    'de',
-    'de/terra',
-    'de/huerta',
-  ].some(
-    page =>
-      location.pathname.replace(/\/+$/, '') ===
-      `${import.meta.env.BASE_URL}${page}`.replace(/\/+$/, '')
+  // The page's path within the site, ending in a slash.
+  const page =
+    `/${location.pathname.slice(import.meta.env.BASE_URL.length)}/`.replace(
+      /\/+$/,
+      '/'
+    );
+  // The maps (Terra's, and Huerta's garden map in every language's words) own
+  // the viewport (no document scroll).
+  const isMapPage = page === '/map/' || huertaPageOf(page) === 'map';
+  // The front pages (the shared one, Terra's and Huerta's, in every language)
+  // are the other full-bleed routes: no sidebar, no padding.
+  const isLandingPage = ['/', '/terra/', '/huerta/'].includes(
+    stripLanguage(page)
   );
   // The game fills the screen: its menu stands in for the sidebar and nav bar.
   const isGamePage =

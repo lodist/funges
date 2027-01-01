@@ -99,6 +99,7 @@ src/routeTree.gen.ts
 # it back line by line, and a long species name wrapped by Prettier would read
 # as label/matrix drift.
 src/data/bioclip-labels.ts
+src/data/bioclip-labels-anz.ts
 
 # Dynamic data files (regenerated and auto-committed on a schedule by
 # .github/workflows/update-data.yml — not meant to be hand-formatted)
@@ -107,6 +108,9 @@ public/data/scores_metadata.json
 public/data/data_nerd.json
 public/data/worth_foraging_now.json
 public/data/huerta_now.json
+
+# The data page's regions (emitted by scripts/build_zone_shapes.py)
+src/data/zone-shapes.json
 
 # Generated offline map artifacts (emitted by scripts/build_offline_packages.py
 # and the sprite build — not meant to be hand-formatted)

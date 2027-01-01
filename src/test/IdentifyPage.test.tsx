@@ -1,9 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@/i18n';
 import IdentifyPage from '@/pages/IdentifyPage';
 import { BioclipSession } from '@/lib/bioclip/session';
 import { getAnyCachedModel } from '@/lib/modelCache';
+import { BIOCLIP_LABELS } from '@/data/bioclip-labels';
+import { BIOCLIP_LABELS_ANZ } from '@/data/bioclip-labels-anz';
+import { useMapStore } from '@/store/mapStore';
 
 /**
  * The photo ID page. The model, the worker and the label matrix are mocked:
@@ -84,6 +87,27 @@ describe('IdentifyPage safety framing', () => {
 
     expect(
       await screen.findByText(/misidentification can be fatal/i)
+    ).toBeInTheDocument();
+  });
+});
+
+describe('IdentifyPage figures', () => {
+  afterEach(() => useMapStore.setState({ forecastRegion: 'NE' }));
+
+  it('counts the reader’s own region', async () => {
+    const { unmount } = render(<IdentifyPage />);
+    expect(await screen.findByText(/in Europe and the US/)).toBeInTheDocument();
+    unmount();
+
+    useMapStore.setState({ forecastRegion: 'ANZ' });
+    render(<IdentifyPage />);
+    expect(
+      await screen.findByText(/in Australia and New Zealand/)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        (BIOCLIP_LABELS.length + BIOCLIP_LABELS_ANZ.length).toLocaleString('en')
+      )
     ).toBeInTheDocument();
   });
 });

@@ -4,7 +4,7 @@ import HuertaPlannerPage from '@/pages/HuertaPlannerPage';
 
 export const Route = createFileRoute('/huerta_/garden-planner')({
   component: () => (
-    <HuertaGate>
+    <HuertaGate page='planner'>
       <HuertaPlannerPage />
     </HuertaGate>
   ),

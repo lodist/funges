@@ -1,7 +1,9 @@
+import { inRussia } from '@/lib/region-outline';
+
 export const OFFLINE_MANIFEST_VERSION = 1;
 
 export type OfflinePackageId = string;
-export type OfflineContinent = 'eu' | 'us';
+export type OfflineContinent = 'eu' | 'us' | 'anz' | 'ru';
 export type OfflineResourceKind = 'basemap' | 'forecast';
 
 export interface OfflinePackageResource {
@@ -87,6 +89,8 @@ export function containsCoordinate(
   longitude: number,
   latitude: number
 ): boolean {
+  // Russia's map is cut to its border: its box also holds Helsinki and Beijing.
+  if (definition.continent === 'ru') return inRussia([longitude, latitude]);
   const [west, south, east, north] = definition.bounds;
   return (
     longitude >= west &&

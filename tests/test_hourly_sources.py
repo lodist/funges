@@ -44,16 +44,29 @@ def test_ecmwf_messages_read_the_3_hourly_gust_as_the_6_hourly_one():
 
 
 def test_icon_eu_url():
-    assert hs.icon_eu_url(INIT, "td_2m", 7) == (
-        "https://opendata.dwd.de/weather/nwp/icon-eu/grib/12/td_2m/"
-        "icon-eu_europe_regular-lat-lon_single-level_2026101512_007_TD_2M.grib2.bz2")
+    assert hs.icon_eu_url(INIT, "TD_2M", 7) == (
+        "https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/p/TD_2M/r/2026-10-15T12%3A00/s/PT007H00M.grib2")
 
 
 def test_icon_eu_lists_every_field_at_every_step_it_has():
     files = hs.ICON_EU.files(None, INIT, 174)
-    assert len(files) == len(hs.ICON_EU_FIELDS) * 93
-    assert files[0] == ("t_2m", hs.icon_eu_url(INIT, "t_2m", 0), None)
-    assert len(hs.ICON_EU.files(None, INIT, 2)) == len(hs.ICON_EU_FIELDS) * 3
+    assert files[0] == ("HSURF", hs.icon_eu_url(INIT, "HSURF", 0), None)    # its ground, once
+    assert files[1] == ("T_2M", hs.icon_eu_url(INIT, "T_2M", 0), None)
+    count = {field: sum(f == field for f, _, _ in files) for field in hs.ICON_EU_FIELDS}
+    # Past 78 h every third hour, but a gust is the strongest of its last hour alone: all of them.
+    assert count.pop("VMAX_10M") == 121 and set(count.values()) == {93}
+    assert len(hs.ICON_EU.files(None, INIT, 2)) == len(hs.ICON_EU_FIELDS) * 3 + 1
+
+
+def test_icon_eu_s_cells_have_their_coordinates_in_files_of_their_own():
+    assert hs.ICON_EU.grid(INIT) == [hs.icon_eu_url(INIT, "CLAT", 0), hs.icon_eu_url(INIT, "CLON", 0)]
+
+
+def test_every_model_s_ground_comes_with_its_temperature_but_nbm_s():
+    for source, field, value in ((hs.ICON_EU, "HSURF", 1216.0), (hs.ECMWF, "z", 1216.0 * hs.G)):
+        kind, names, convert = source.vars["ground_m"]
+        assert (kind, names) == ("fixed", (field,)) and abs(convert(value) - 1216.0) < 1e-6
+    assert "ground_m" not in hs.NBM.vars
 
 
 class _Hosts:
@@ -98,9 +111,9 @@ def test_a_run_is_ready_when_any_ecmwf_host_has_it_and_a_failing_server_means_no
 
 
 def test_icon_eu_soil_temperature_is_its_6_cm_layer():
-    assert hs.icon_eu_url(INIT, "t_so", 3) == (
-        "https://opendata.dwd.de/weather/nwp/icon-eu/grib/12/t_so/"
-        "icon-eu_europe_regular-lat-lon_soil-level_2026101512_003_6_T_SO.grib2.bz2")
+    assert hs.icon_eu_url(INIT, hs.ICON_EU_SOIL, 3) == (
+        "https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/p/T_SO/lvt1/106/lv1/0.06/r/2026-10-15T12%3A00/s/"
+        "PT003H00M.grib2")
 
 
 def test_ecmwf_takes_only_the_top_soil_layer():

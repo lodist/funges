@@ -31,6 +31,8 @@ import { Route as TerraRouteImport } from './routes/terra'
 import { Route as WorthForagingNowRouteImport } from './routes/worth-foraging-now'
 import { Route as LangHuertaRouteImport } from './routes/$lang_.huerta'
 import { Route as LangTerraRouteImport } from './routes/$lang_.terra'
+import { Route as DataForecastTestRouteImport } from './routes/data_.forecast-test'
+import { Route as DataMushroomYearRouteImport } from './routes/data_.mushroom-year'
 import { Route as DataSinceYouWereBornRouteImport } from './routes/data_.since-you-were-born'
 import { Route as HuertaAccountRouteImport } from './routes/huerta_.account'
 import { Route as HuertaCropsRouteImport } from './routes/huerta_.crops'
@@ -45,6 +47,7 @@ import { Route as LangFolderWordRouteImport } from './routes/$lang_.$folder_.$wo
 import { Route as LangHuertaPageRouteImport } from './routes/$lang_.huerta_.$page'
 import { Route as DataSeasonsIndexRouteImport } from './routes/data_.seasons.index'
 import { Route as HuertaCropsIdRouteImport } from './routes/huerta_.crops_.$id'
+import { Route as LangFolderPlaceSpeciesRouteImport } from './routes/$lang_.$folder_.$place.$species'
 import { Route as LangHuertaPageIdRouteImport } from './routes/$lang_.huerta_.$page_.$id'
 import { Route as DataSeasonsPlaceSpeciesRouteImport } from './routes/data_.seasons.$place.$species'
 
@@ -158,6 +161,16 @@ const LangTerraRoute = LangTerraRouteImport.update({
   path: '/$lang/terra',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DataForecastTestRoute = DataForecastTestRouteImport.update({
+  id: '/data_/forecast-test',
+  path: '/data/forecast-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataMushroomYearRoute = DataMushroomYearRouteImport.update({
+  id: '/data_/mushroom-year',
+  path: '/data/mushroom-year',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DataSinceYouWereBornRoute = DataSinceYouWereBornRouteImport.update({
   id: '/data_/since-you-were-born',
   path: '/data/since-you-were-born',
@@ -228,6 +241,11 @@ const HuertaCropsIdRoute = HuertaCropsIdRouteImport.update({
   path: '/huerta/crops/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangFolderPlaceSpeciesRoute = LangFolderPlaceSpeciesRouteImport.update({
+  id: '/$lang_/$folder_/$place/$species',
+  path: '/$lang/$folder/$place/$species',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LangHuertaPageIdRoute = LangHuertaPageIdRouteImport.update({
   id: '/$lang_/huerta_/$page_/$id',
   path: '/$lang/huerta/$page/$id',
@@ -262,6 +280,8 @@ export interface FileRoutesByFullPath {
   '/worth-foraging-now': typeof WorthForagingNowRoute
   '/$lang/huerta': typeof LangHuertaRoute
   '/$lang/terra': typeof LangTerraRoute
+  '/data/forecast-test': typeof DataForecastTestRoute
+  '/data/mushroom-year': typeof DataMushroomYearRoute
   '/data/since-you-were-born': typeof DataSinceYouWereBornRoute
   '/huerta/account': typeof HuertaAccountRoute
   '/huerta/crops': typeof HuertaCropsRoute
@@ -276,6 +296,7 @@ export interface FileRoutesByFullPath {
   '/$lang/huerta/$page': typeof LangHuertaPageRoute
   '/huerta/crops/$id': typeof HuertaCropsIdRoute
   '/data/seasons/': typeof DataSeasonsIndexRoute
+  '/$lang/$folder/$place/$species': typeof LangFolderPlaceSpeciesRoute
   '/$lang/huerta/$page/$id': typeof LangHuertaPageIdRoute
   '/data/seasons/$place/$species': typeof DataSeasonsPlaceSpeciesRoute
 }
@@ -302,6 +323,8 @@ export interface FileRoutesByTo {
   '/worth-foraging-now': typeof WorthForagingNowRoute
   '/$lang/huerta': typeof LangHuertaRoute
   '/$lang/terra': typeof LangTerraRoute
+  '/data/forecast-test': typeof DataForecastTestRoute
+  '/data/mushroom-year': typeof DataMushroomYearRoute
   '/data/since-you-were-born': typeof DataSinceYouWereBornRoute
   '/huerta/account': typeof HuertaAccountRoute
   '/huerta/crops': typeof HuertaCropsRoute
@@ -316,6 +339,7 @@ export interface FileRoutesByTo {
   '/$lang/huerta/$page': typeof LangHuertaPageRoute
   '/huerta/crops/$id': typeof HuertaCropsIdRoute
   '/data/seasons': typeof DataSeasonsIndexRoute
+  '/$lang/$folder/$place/$species': typeof LangFolderPlaceSpeciesRoute
   '/$lang/huerta/$page/$id': typeof LangHuertaPageIdRoute
   '/data/seasons/$place/$species': typeof DataSeasonsPlaceSpeciesRoute
 }
@@ -343,6 +367,8 @@ export interface FileRoutesById {
   '/worth-foraging-now': typeof WorthForagingNowRoute
   '/$lang_/huerta': typeof LangHuertaRoute
   '/$lang_/terra': typeof LangTerraRoute
+  '/data_/forecast-test': typeof DataForecastTestRoute
+  '/data_/mushroom-year': typeof DataMushroomYearRoute
   '/data_/since-you-were-born': typeof DataSinceYouWereBornRoute
   '/huerta_/account': typeof HuertaAccountRoute
   '/huerta_/crops': typeof HuertaCropsRoute
@@ -357,6 +383,7 @@ export interface FileRoutesById {
   '/$lang_/huerta_/$page': typeof LangHuertaPageRoute
   '/huerta_/crops_/$id': typeof HuertaCropsIdRoute
   '/data_/seasons/': typeof DataSeasonsIndexRoute
+  '/$lang_/$folder_/$place/$species': typeof LangFolderPlaceSpeciesRoute
   '/$lang_/huerta_/$page_/$id': typeof LangHuertaPageIdRoute
   '/data_/seasons/$place/$species': typeof DataSeasonsPlaceSpeciesRoute
 }
@@ -385,6 +412,8 @@ export interface FileRouteTypes {
     | '/worth-foraging-now'
     | '/$lang/huerta'
     | '/$lang/terra'
+    | '/data/forecast-test'
+    | '/data/mushroom-year'
     | '/data/since-you-were-born'
     | '/huerta/account'
     | '/huerta/crops'
@@ -399,6 +428,7 @@ export interface FileRouteTypes {
     | '/$lang/huerta/$page'
     | '/huerta/crops/$id'
     | '/data/seasons/'
+    | '/$lang/$folder/$place/$species'
     | '/$lang/huerta/$page/$id'
     | '/data/seasons/$place/$species'
   fileRoutesByTo: FileRoutesByTo
@@ -425,6 +455,8 @@ export interface FileRouteTypes {
     | '/worth-foraging-now'
     | '/$lang/huerta'
     | '/$lang/terra'
+    | '/data/forecast-test'
+    | '/data/mushroom-year'
     | '/data/since-you-were-born'
     | '/huerta/account'
     | '/huerta/crops'
@@ -439,6 +471,7 @@ export interface FileRouteTypes {
     | '/$lang/huerta/$page'
     | '/huerta/crops/$id'
     | '/data/seasons'
+    | '/$lang/$folder/$place/$species'
     | '/$lang/huerta/$page/$id'
     | '/data/seasons/$place/$species'
   id:
@@ -465,6 +498,8 @@ export interface FileRouteTypes {
     | '/worth-foraging-now'
     | '/$lang_/huerta'
     | '/$lang_/terra'
+    | '/data_/forecast-test'
+    | '/data_/mushroom-year'
     | '/data_/since-you-were-born'
     | '/huerta_/account'
     | '/huerta_/crops'
@@ -479,6 +514,7 @@ export interface FileRouteTypes {
     | '/$lang_/huerta_/$page'
     | '/huerta_/crops_/$id'
     | '/data_/seasons/'
+    | '/$lang_/$folder_/$place/$species'
     | '/$lang_/huerta_/$page_/$id'
     | '/data_/seasons/$place/$species'
   fileRoutesById: FileRoutesById
@@ -506,6 +542,8 @@ export interface RootRouteChildren {
   WorthForagingNowRoute: typeof WorthForagingNowRoute
   LangHuertaRoute: typeof LangHuertaRoute
   LangTerraRoute: typeof LangTerraRoute
+  DataForecastTestRoute: typeof DataForecastTestRoute
+  DataMushroomYearRoute: typeof DataMushroomYearRoute
   DataSinceYouWereBornRoute: typeof DataSinceYouWereBornRoute
   HuertaAccountRoute: typeof HuertaAccountRoute
   HuertaCropsRoute: typeof HuertaCropsRoute
@@ -520,6 +558,7 @@ export interface RootRouteChildren {
   LangHuertaPageRoute: typeof LangHuertaPageRoute
   HuertaCropsIdRoute: typeof HuertaCropsIdRoute
   DataSeasonsIndexRoute: typeof DataSeasonsIndexRoute
+  LangFolderPlaceSpeciesRoute: typeof LangFolderPlaceSpeciesRoute
   LangHuertaPageIdRoute: typeof LangHuertaPageIdRoute
   DataSeasonsPlaceSpeciesRoute: typeof DataSeasonsPlaceSpeciesRoute
 }
@@ -680,6 +719,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangTerraRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/data_/forecast-test': {
+      id: '/data_/forecast-test'
+      path: '/data/forecast-test'
+      fullPath: '/data/forecast-test'
+      preLoaderRoute: typeof DataForecastTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data_/mushroom-year': {
+      id: '/data_/mushroom-year'
+      path: '/data/mushroom-year'
+      fullPath: '/data/mushroom-year'
+      preLoaderRoute: typeof DataMushroomYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/data_/since-you-were-born': {
       id: '/data_/since-you-were-born'
       path: '/data/since-you-were-born'
@@ -778,6 +831,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HuertaCropsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang_/$folder_/$place/$species': {
+      id: '/$lang_/$folder_/$place/$species'
+      path: '/$lang/$folder/$place/$species'
+      fullPath: '/$lang/$folder/$place/$species'
+      preLoaderRoute: typeof LangFolderPlaceSpeciesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$lang_/huerta_/$page_/$id': {
       id: '/$lang_/huerta_/$page_/$id'
       path: '/$lang/huerta/$page/$id'
@@ -818,6 +878,8 @@ const rootRouteChildren: RootRouteChildren = {
   WorthForagingNowRoute: WorthForagingNowRoute,
   LangHuertaRoute: LangHuertaRoute,
   LangTerraRoute: LangTerraRoute,
+  DataForecastTestRoute: DataForecastTestRoute,
+  DataMushroomYearRoute: DataMushroomYearRoute,
   DataSinceYouWereBornRoute: DataSinceYouWereBornRoute,
   HuertaAccountRoute: HuertaAccountRoute,
   HuertaCropsRoute: HuertaCropsRoute,
@@ -832,6 +894,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangHuertaPageRoute: LangHuertaPageRoute,
   HuertaCropsIdRoute: HuertaCropsIdRoute,
   DataSeasonsIndexRoute: DataSeasonsIndexRoute,
+  LangFolderPlaceSpeciesRoute: LangFolderPlaceSpeciesRoute,
   LangHuertaPageIdRoute: LangHuertaPageIdRoute,
   DataSeasonsPlaceSpeciesRoute: DataSeasonsPlaceSpeciesRoute,
 }

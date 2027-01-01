@@ -64,17 +64,13 @@ describe('habitat maps', () => {
     expect(hasHabitatMap('kawakawa', 'ANZ')).toBe(true);
     expect(hasHabitatMap('kawakawa', 'SE')).toBe(false);
     expect(hasHabitatMap(null, 'NE')).toBe(false);
-    expect(habitatAreas('mushroom')).toEqual(['EU', 'US', 'ANZ']);
+    expect(habitatAreas('mushroom')).toEqual(['EU', 'US', 'ANZ', 'RU']);
     expect(habitatAreas('truffle_b')).toEqual(['EU']);
-  });
-
-  it('are left out for the species the model has no range for', () => {
-    expect(hasHabitatMap('dandelion', 'NE')).toBe(false);
-    expect(habitatAreas('plantain')).toEqual([]);
+    expect(habitatAreas('dandelion')).toEqual(['EU', 'US', 'ANZ', 'RU']);
   });
 
   it('exist for the species the map opens with, or nobody finds the switch', () => {
-    for (const region of ['NE', 'SE', 'USE', 'USW', 'ANZ'] as const)
+    for (const region of ['NE', 'SE', 'USE', 'USW', 'ANZ', 'RU'] as const)
       expect(hasHabitatMap(DEFAULT_MAP_SPECIES, region)).toBe(true);
   });
 

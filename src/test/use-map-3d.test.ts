@@ -10,7 +10,13 @@ function fakeMap() {
   const sources = new Set<string>();
   const ended: Array<() => void> = [];
   const listeners = new Set<() => void>();
-  const state = { pitch: 0, bearing: 0, zoom: 10, terrain: null as unknown };
+  const state = {
+    pitch: 0,
+    bearing: 0,
+    zoom: 10,
+    moving: false,
+    terrain: null as unknown,
+  };
   const place = (id: string, before?: string) =>
     layers.splice(before ? layers.indexOf(before) : layers.length, 0, id);
   const drop = (id: string) => layers.splice(layers.indexOf(id), 1);
@@ -23,6 +29,10 @@ function fakeMap() {
     }),
     getSource: (id: string) => (sources.has(id) ? {} : undefined),
     addSource: (id: string) => sources.add(id),
+    removeSource: (id: string) => sources.delete(id),
+    addLayer: ({ id }: { id: string }, before?: string) => place(id, before),
+    removeLayer: drop,
+    getPaintProperty: () => 0.7,
     moveLayer: (id: string, before?: string) => {
       drop(id);
       place(id, before);
@@ -34,6 +44,7 @@ function fakeMap() {
     getPitch: () => state.pitch,
     getBearing: () => state.bearing,
     getZoom: () => state.zoom,
+    isMoving: () => state.moving,
     on: (_: string, then: () => void) => listeners.add(then),
     off: (_: string, then: () => void) => listeners.delete(then),
     once: (_: string, then: () => void) => ended.push(then),
@@ -52,13 +63,14 @@ const START = ['land', 'hillshade', 'water', 'oyster', 'labels'];
 function setup() {
   const fake = fakeMap();
   const ref = { current: fake.map as MapLibreMap | null };
-  useMapStore.setState({ mapRef: fake.map });
+  const updateVisibleLayers = vi.fn();
+  useMapStore.setState({ mapRef: fake.map, updateVisibleLayers });
   const view = renderHook(
     (props: { enabled: boolean; loaded: boolean }) =>
       useMap3D(ref, props.loaded, props.enabled),
     { initialProps: { enabled: true, loaded: true } }
   );
-  return { ...fake, ...view, ref };
+  return { ...fake, ...view, ref, updateVisibleLayers };
 }
 
 const TILT = expect.objectContaining({ pitch: 60 });
@@ -66,7 +78,8 @@ const FLAT = expect.objectContaining({ pitch: 0, bearing: 0 });
 
 describe('useMap3D', () => {
   it('raises the land, tilts the map and puts everything back', () => {
-    const { result, state, layers, calls, settle } = setup();
+    const { result, state, layers, calls, settle, updateVisibleLayers } =
+      setup();
     expect(calls.easeTo).not.toHaveBeenCalled();
     act(() => result.current.toggle());
     expect(result.current.is3D).toBe(true);
@@ -74,7 +87,17 @@ describe('useMap3D', () => {
     expect(calls.easeTo).toHaveBeenLastCalledWith(TILT);
     expect(calls.touchZoomRotate.enableRotation).toHaveBeenCalled();
     // The shadows over the forecast, the labels over both.
-    expect(layers).toEqual(['land', 'water', 'oyster', 'hillshade', 'labels']);
+    expect(layers).toEqual([
+      'land',
+      'water',
+      'oyster',
+      'hillshade',
+      'hillshade_anz',
+      'hillshade_ru',
+      'labels',
+    ]);
+    // Shadows switched off in the map's settings stay off.
+    expect(updateVisibleLayers).toHaveBeenCalled();
 
     Object.assign(state, { pitch: 60, bearing: 40 }); // turned by hand
     act(() => result.current.toggle());
@@ -93,6 +116,17 @@ describe('useMap3D', () => {
     act(() => result.current.toggle());
     settle();
     expect(state.terrain).toEqual({ source: 'terrain' });
+  });
+
+  it('lets the map arrive before it tilts', () => {
+    const { result, state, calls, settle } = setup();
+    state.moving = true;
+    act(() => result.current.toggle());
+    expect(calls.easeTo).not.toHaveBeenCalled();
+    state.moving = false;
+    act(settle);
+    expect(state.terrain).toEqual({ source: 'terrain' });
+    expect(calls.easeTo).toHaveBeenLastCalledWith(TILT);
   });
 
   it('goes flat when it is switched off, and stays flat', () => {

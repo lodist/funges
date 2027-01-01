@@ -1,10 +1,10 @@
 {
   "title": "Identificar",
   "page": {
-    "title": "Identificar um achado",
-    "seoTitle": "Identifique cogumelos e plantas por foto",
-    "lead": "Fotografa-o e compara as correspondências mais próximas com os seus sósias perigosos.",
-    "seoDescription": "Identifica cogumelos e plantas silvestres a partir de uma foto, no teu próprio dispositivo. Compara as correspondências mais próximas com os seus sósias tóxicos.",
+    "title": "Identifica um cogumelo ou uma planta por foto",
+    "seoTitle": "Identificar cogumelos por foto (e plantas)",
+    "lead": "Tira uma foto e compara as correspondências mais próximas com os seus sósias perigosos.",
+    "seoDescription": "Identifica grátis cogumelos e plantas por foto e compara as correspondências mais próximas com os seus sósias tóxicos. A tua foto nunca sai do dispositivo.",
     "onDevice": "Funciona neste dispositivo",
     "noUpload": "Nada é enviado",
     "offline": "Funciona offline depois de transferido",
@@ -12,7 +12,8 @@
       "species": "espécies reconhecidas",
       "mushrooms": "dos avistamentos de cogumelos",
       "plants": "dos avistamentos de plantas",
-      "note": "Sobre registos verificados na Europa e nos EUA."
+      "note": "Sobre registos verificados na Europa e nos EUA.",
+      "noteAnz": "Sobre registos verificados na Austrália e na Nova Zelândia."
     }
   },
   "plate": {
@@ -132,7 +133,11 @@
       "coprine": "Contém coprina, que impede o organismo de eliminar o álcool. O álcool bebido nas horas antes da refeição ou até três dias depois provoca rubor, taquicardia, náuseas e vómitos.",
       "ptaquiloside": "Contém ptaquilosídeo, que provoca cancro (o feto-comum é classificado como possível cancerígeno para o ser humano), e uma enzima que destrói a vitamina B1. Cozinhar reduz a toxina, mas não a elimina.",
       "phototoxic": "A seiva queima a pele à luz do sol: bolhas dolorosas e cicatrizes que podem durar anos. Não lhe toque com a pele nua e mantenha-a longe dos olhos.",
-      "atractyloside": "Contém atractilosídeo, que paralisa o fígado e os rins. Já matou pessoas que a confundiram com alcachofra-silvestre ou lhe mastigaram a raiz."
+      "atractyloside": "Contém atractilosídeo, que paralisa o fígado e os rins. Já matou pessoas que a confundiram com alcachofra-silvestre ou lhe mastigaram a raiz.",
+      "karakin": "O caroço cru contém karaquina, um veneno para os nervos. Provoca vómitos e convulsões e pode deixar os braços e as pernas paralisados para sempre. Os sintomas podem começar horas depois.",
+      "tutin": "Contém tutina, que provoca vómitos e depois convulsões violentas. Já matou pessoas na Nova Zelândia e não existe antídoto. O mel feito onde cresce o tutu também já intoxicou pessoas.",
+      "cyanogenic": "As folhas e as sementes libertam cianeto quando são esmagadas ou mastigadas. Uma quantidade pequena causa dor de cabeça, tonturas e vómitos. Uma quantidade grande pode parar a respiração.",
+      "treeNettle": "Os pelos urticantes injetam um veneno que atua nos nervos. Poucas picadas doem durante dias. Atravessar uma mancha densa já causou cãibras, fraqueza e dificuldade em respirar. Um homem morreu por causa disso."
     },
     "checks": {
       "volva": "Desenterre o pé com cuidado, até à base, que fica debaixo da terra. Se a base estiver metida numa espécie de saco ou numa taça inchada, tome isso como um aviso sério.",
@@ -184,7 +189,19 @@
       "thornApple": "Veja as folhas, as flores e o fruto. O estramónio tem folhas grandes de dentes grossos, que cheiram mal. Tem flores grandes, brancas ou violeta, em forma de trombeta. As cápsulas das sementes têm espinhos. As folhas do amaranto são ovais e de margem lisa. As flores dele são espigas densas, sem pétalas.",
       "thistleRosette": "Veja o caule e a flor. A alcachofra-silvestre lança um caule alto e cheio de folhas, com grandes cabeças de flor roxas. Nunca coma uma roseta de cardo sem caule nem uma raiz de cardo. A Chamaeleon gummifer (Atractylis gummifera), que é mortal, floresce rente ao centro da roseta e tem uma raiz grossa com seiva branca e pegajosa.",
       "arumLeaf": "Veja a folha e as nervuras. O jarro tem folhas grandes e brilhantes, em forma de seta, com nervuras em rede e muitas vezes com manchas escuras. Na primavera dá uma espiga de flor dentro de uma espécie de capuz. As folhas da azedinha são mais pequenas e baças, com lóbulos pontiagudos virados para trás. As da violeta têm forma de coração e a margem ondulada. Nunca prove uma folha para confirmar.",
-      "plantainVeins": "Veja as nervuras da folha. As folhas de tanchagem têm cinco a nove nervuras paralelas que saem como fios quando se rasga a folha. São lisas a ligeiramente peludas. As folhas de dedaleira são macias e aveludadas, com nervuras em rede, a margem dentada e um pé alado."
+      "plantainVeins": "Veja as nervuras da folha. As folhas de tanchagem têm cinco a nove nervuras paralelas que saem como fios quando se rasga a folha. São lisas a ligeiramente peludas. As folhas de dedaleira são macias e aveludadas, com nervuras em rede, a margem dentada e um pé alado.",
+      "ghostFungus": "Leve um pedaço fresco para uma divisão completamente escura e espere dez minutos. O cogumelo-fantasma (Omphalotus nidiformis) brilha com um verde ténue e um cogumelo-ostra nunca. Os velhos ou secos podem não brilhar, por isso não ver brilho não prova nada. O cogumelo-fantasma cresce em grandes tufos na base das árvores e o chapéu creme tem manchas castanhas, roxas ou azuladas.",
+      "snowflake": "Veja o caule e as flores e depois esmague uma folha. O alho-triquetro tem um caule com três arestas vivas, uma risca verde em cada pétala e um cheiro forte a alho. A campainha-branca não tem arestas vivas, tem uma pinta verde na ponta de cada pétala e não cheira a alho.",
+      "privet": "Esmague uma folha e veja os frutos. As folhas do lilly pilly cheiram muito e os frutos são brancos, cor-de-rosa ou malva. As folhas do alfeneiro quase não cheiram e as bagas pequenas são preto-azuladas.",
+      "jerusalemCherry": "Veja a baga e o caule. A native raspberry é um conjunto de continhas num caule com picos e as folhas dividem-se em três. A cerejeira-de-jerusalém tem bolas soltas, lisas e brilhantes, cor de laranja ou vermelhas, folhas lisas e estreitas e nenhum pico.",
+      "karaka": "Veja as folhas e os frutos. O kawakawa tem folhas finas em forma de coração, caules com nós e pequenas espigas de frutos cor de laranja. O karaka é uma árvore de folhas ovais, grossas e rijas, com frutos cor de laranja soltos e ovais de 3 a 4 cm.",
+      "tutu": "Veja como estão penduradas as bagas. O tutu tem fios longos e pendentes de bagas pequenas, preto-arroxeadas, e folhas aos pares em caules quadrados. Nunca coma nenhuma parte nem chupe as bagas: as sementes são mortais.",
+      "seaSpurge": "Parta um caule. A eufórbia-das-praias deita uma seiva branca que queima a pele e os olhos e tem folhas estreitas, verde-acinzentadas, ao longo de um caule direito. O espinafre-da-nova-zelândia não tem seiva leitosa. As folhas são largas, carnudas e em forma de ponta de seta.",
+      "cherryLaurel": "Veja as folhas e os frutos. A ameixoeira-cereja tem folhas pequenas e finas, com dentes miúdos, e frutos redondos de 2 a 3 cm. O louro-cerejo tem folha persistente, com folhas grandes, brilhantes e rijas e frutos preto-arroxeados de cerca de 1 cm, alinhados numa espiga.",
+      "treeNettle": "Veja o tamanho e os espinhos, sem tocar. A urtiga-arbórea (Urtica ferox) é um arbusto lenhoso que chega aos 3 m, com longos espinhos brancos em folhas estreitas. A urtiga-comum é uma planta tenra, pela cintura, com pelos curtos e finos.",
+      "hemlockFennel": "Verifique sempre as flores, o caule e as folhas. O funcho tem flores amarelas, folhas finas como fios e nada de roxo no caule. A cicuta tem flores brancas, folhas de segmentos mais largos e um caule liso com manchas roxas. Nunca se fie só no cheiro: os dois crescem muitas vezes lado a lado.",
+      "hemlockWatercress": "Veja as folhas e as flores. As folhas do agrião têm poucos folíolos arredondados e as florinhas brancas formam cachos curtos. A cicuta tem folhas tão recortadas como um feto, flores em forma de guarda-chuva e manchas roxas no caule.",
+      "puhaSpurge": "Veja as folhas e as flores. As duas têm seiva branca, por isso a seiva não lhe diz nada. A serralha tem folhas muito recortadas que abraçam um caule oco e flores amarelas como pequenos dentes-de-leão. A ésula-redonda tem folhas pequenas, lisas e ovais e florinhas verdes, e a seiva dela queima a pele e os olhos."
     },
     "critical": {
       "lepiotaMacrolepiota": "As Lepiota mortais estão entre os sósias mais perigosos do frade, e nos nossos testes foi o erro mais frequente de todos. Um frade verdadeiro é grande, com um anel que se move e um pé com padrão de pele de cobra. Os exemplares pequenos com o pé liso devem ser deixados onde estão, mesmo que pareçam os corretos.",
@@ -195,7 +212,8 @@
       "matsutakeSmithiana": "Entre as correspondências estão tanto um matsutake como a Amanita smithiana. A Amanita smithiana destrói os rins e já foi apanhada por matsutake no noroeste do Pacífico. Cheira-o e tira a base inteira: o matsutake tem um cheiro picante, a canela. A Amanita smithiana não, e a sua base engrossa e depois afina no solo como uma raiz, rodeada de restos brancos de véu.",
       "puffballPair": "Entre as correspondências estão tanto uma bufa-do-diabo como um sósia venenoso. Antes de mais, corta-a ao meio de cima para baixo. Uma bufa-do-diabo é branca e uniforme até ao centro. Um interior negro-violáceo indica um Scleroderma; a silhueta de um chapéu, lâminas e pé indica uma amanita jovem, que pode ser mortal.",
       "rampsPair": "Entre as correspondências estão tanto alho-porro-selvagem como um sósia venenoso. O lírio-do-vale, o veratro-verde e o cólquico têm folhas parecidas e são os três tóxicos. Esmaga uma folha: o alho-porro-selvagem cheira intensamente a cebola ou alho, os sósias não. O lírio-do-vale tem duas folhas enroladas à volta de um único pé; as folhas do veratro são profundamente pregueadas e sobem por um caule robusto.",
-      "fiddleheadBracken": "Entre as correspondências estão tanto rebentos de feto-de-avestruz como feto-comum. O feto-comum provoca cancro e não se come. Os rebentos do feto-de-avestruz são lisos, com escamas castanhas como papel e um sulco profundo em U no caule; o feto-comum é peludo e divide-se em três no topo."
+      "fiddleheadBracken": "Entre as correspondências estão tanto rebentos de feto-de-avestruz como feto-comum. O feto-comum provoca cancro e não se come. Os rebentos do feto-de-avestruz são lisos, com escamas castanhas como papel e um sulco profundo em U no caule; o feto-comum é peludo e divide-se em três no topo.",
+      "hemlockPair": "A cicuta (Conium maculatum) mata e cresce muitas vezes mesmo ao lado do funcho e do agrião. Flores brancas em forma de guarda-chuva ou manchas roxas num caule liso indicam cicuta. Se vir uma destas coisas, deixe a planta. Uma cicuta jovem pode não mostrar nenhuma, por isso deixe qualquer planta de que não tenha a certeza."
     }
   }
 }

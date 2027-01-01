@@ -231,6 +231,74 @@ CATALOG = [
   [
     "Psilocybe cubensis",
     "species"
+  ],
+  [
+    "Allium triquetrum",
+    "species"
+  ],
+  [
+    "Suillus luteus",
+    "species"
+  ],
+  [
+    "Auricularia cornea",
+    "species"
+  ],
+  [
+    "Carpobrotus",
+    "genus"
+  ],
+  [
+    "Syzygium smithii",
+    "species"
+  ],
+  [
+    "Foeniculum vulgare",
+    "species"
+  ],
+  [
+    "Sonchus oleraceus",
+    "species"
+  ],
+  [
+    "Tropaeolum majus",
+    "species"
+  ],
+  [
+    "Nasturtium officinale",
+    "species"
+  ],
+  [
+    "Piper excelsum",
+    "species"
+  ],
+  [
+    "Rubus parvifolius",
+    "species"
+  ],
+  [
+    "Cantharellus concinnus",
+    "species"
+  ],
+  [
+    "Tetragonia tetragonoides",
+    "species"
+  ],
+  [
+    "Hydnum crocidens",
+    "species"
+  ],
+  [
+    "Hericium coralloides",
+    "species"
+  ],
+  [
+    "Prunus cerasifera",
+    "species"
+  ],
+  [
+    "Araucaria bidwillii",
+    "species"
   ]
 ]
 CATALOG_NAMES = {name for name, _rank in CATALOG}

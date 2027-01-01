@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Build empirical seasonality curves from GBIF target-group ratios and upload to R2
+
+A new quarter asks GBIF about 21,600 questions. On 1 January 2027 that held up every region's scoring by 5.5 hours, and
+the questions GBIF refused left holes: the US curves went from 9 climate zones to 5. So the questions go out one at a
+time, NIGHT_MINUTES of them before a night's scoring, the answers are kept in PROGRESS_DIR for the next night, and
+the new curves go up together once every cell has answered. Until then the scoring uses the last ones.
 """
 import argparse
+import hashlib
 import json
 import os
 import time
@@ -17,7 +23,6 @@ from urllib.parse import urlparse
 import boto3
 import numpy as np
 import pandas as pd
-from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import sys
 
@@ -50,8 +55,15 @@ MACROS = {
     "ANZ": {"static_env": "ANZ_STATIC_INFO", "out_env": "ANZ_ZONE_SEASON_CURVES", "regions": ("ANZ",)},
     "RU": {"static_env": "RU_STATIC_INFO", "out_env": "RU_ZONE_SEASON_CURVES", "regions": ("RU",)},
 }
+# Whose zone curves a new quarter rebuilds. Not Russia's: its 899 land cells would make 50,304 GBIF
+# queries of the crawl's 21,536, and every region's scoring waits for it (on 1 Oct 2026 GBIF answered
+# 7,840 in two hours). They are rebuilt by hand: --force --zones RU, or summed from the local
+# season's grids as on 19 Dec 2026 (funges-lab species/2026-12-13-ru-all.md, "Zone curves").
+QUARTERLY = ("EU", "US", "ANZ")
 
 _ROOT = Path(__file__).resolve().parents[2]
+NIGHT_MINUTES = 30      # of the zone crawl before a night's scoring: with it the scores are up before the upload job
+PROGRESS_DIR = _ROOT.parent / "season_curves_progress"      # beside the checkout, which the nightly resets
 
 
 def load_dotenv(dotenv_path):
@@ -116,7 +128,7 @@ def needs_rebuild():
     """Rebuild only when a zone-curve file is missing from R2 or was last built in an earlier
     quarter than today -> refreshes once per quarter, on the first run after the boundary."""
     today_q = _quarter_index(date.today())
-    for macro in MACROS.values():
+    for macro in (MACROS[code] for code in QUARTERLY):
         lm = r2_last_modified(get_required_env(macro["out_env"]))
         if lm is None:
             print(f"[gate] {macro['out_env']} missing in R2 -> building")
@@ -149,7 +161,7 @@ def save_curves(data, dest):
         print(f"  wrote local: {dest}")
 
 
-def _facet_month(taxon_keys, region, years, retries=6):
+def _facet_month(taxon_keys, region, years, retries=10):
     params = [
         ("year", years), ("facet", "month"), ("facetLimit", "12"), ("limit", "0"),
         ("hasCoordinate", "true"),
@@ -172,7 +184,7 @@ def _facet_month(taxon_keys, region, years, retries=6):
                 raise
             if e.code == 429:
                 retry_after = e.headers.get("Retry-After")
-                wait = float(retry_after) if (retry_after and retry_after.isdigit()) else 2.0 * (attempt + 1)
+                wait = max(float(retry_after) if (retry_after and retry_after.isdigit()) else 0, 2.0 * (attempt + 1))
                 time.sleep(wait)
             else:
                 time.sleep(1.5 * (attempt + 1))
@@ -306,39 +318,97 @@ def sampling_boxes():
 def fetch_cell_counts(cell, taxon_map, years):
     """GBIF month-facets for one cell: returns (fungi_counts, {species: counts})."""
     region = {"lat": (cell[0], cell[1]), "lon": (cell[2], cell[3])}
-    fungi_counts, _ = _facet_month([FUNGI_KEY], region, years)
-    sp_counts = {}
-    for sp, keys in taxon_map.items():
-        counts, _ = _facet_month(keys, region, years)
-        sp_counts[sp] = counts
-    return fungi_counts, sp_counts
+    fungi_counts, fungi = _facet_month([FUNGI_KEY], region, years)
+    if not fungi:
+        return fungi_counts, {}
+    return fungi_counts, {sp: _facet_month(keys, region, years)[0] for sp, keys in taxon_map.items()}
 
 
-def build_zone_curves_for_macro(macro, box, years, low, high, min_total, cell_size, workers):
-    """Tile a macro-region, fetch GBIF facets per land cell in parallel, aggregate to zone curves."""
-    lats, lons, zones = load_static_coords(macro["static_env"])
+def progress_file(macro_code, *asked):
+    """Where a macro-region's answers wait. Another quarter, other species or other cells start a new file."""
+    asked = hashlib.sha256(json.dumps(asked).encode()).hexdigest()[:12]
+    return PROGRESS_DIR / f"{macro_code}_{_quarter_index(date.today())}_{asked}.jsonl"
+
+
+def read_progress(path):
+    """{cell: [fungi counts, {species: counts}]}. A cell cut off while writing is asked again."""
+    done = {}
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
+        try:
+            cell, fungi, species = json.loads(line)
+        except ValueError:
+            continue
+        months = lambda counts: {int(m): n for m, n in counts.items()}
+        done[tuple(cell)] = [months(fungi), {sp: months(c) for sp, c in species.items()}]
+    return done
+
+
+def crawl_cells(macro_code, box, years, cell_size, deadline=None):
+    """GBIF's answers for every land cell of a macro-region, one question at a time: [(zone, {species: counts}, fungi
+    counts)]. Cells answered on an earlier night are read from disk. None when `deadline` (time.monotonic) passes first.
+    """
+    lats, lons, zones = load_static_coords(MACROS[macro_code]["static_env"])
     cells = generate_cells(box["lat"], box["lon"], cell_size)
     land = [(c, z) for c in cells for z in [majority_zone_in_cell(c, lats, lons, zones)] if z]
-    print(f"  {len(land)} land cells of {len(cells)} total; fetching with {workers} workers")
+    path = progress_file(macro_code, years, TAXON_MAP, cells)
+    done = read_progress(path)
+    print(f"  {len(land)} land cells of {len(cells)} total, {sum(c in done for c, _ in land)} answered before")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("\n")       # closes a half line
+        for cell, _ in land:
+            if cell in done:
+                continue
+            if deadline is not None and time.monotonic() > deadline:
+                print(f"  {len(done)}/{len(land)} cells answered; the rest on the next night")
+                return None
+            done[cell] = fetch_cell_counts(cell, TAXON_MAP, years)
+            f.write(json.dumps([cell, *done[cell]]) + "\n")
+            f.flush()
+            if len(done) % 25 == 0:
+                print(f"  {len(done)}/{len(land)} cells fetched...")
+    return [(zone, done[cell][1], done[cell][0]) for cell, zone in land]
 
-    cell_results = []
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = {ex.submit(fetch_cell_counts, cell, TAXON_MAP, years): zone for cell, zone in land}
-        done = 0
-        for fut in as_completed(futs):
-            zone = futs[fut]
-            try:
-                fungi_counts, sp_counts = fut.result()
-                cell_results.append((zone, sp_counts, fungi_counts))
-            except Exception as e:
-                print(f"  [warn] cell in zone {zone} failed: {e}; skipping")
-            done += 1
-            if done % 25 == 0:
-                print(f"  {done}/{len(land)} cells fetched...")
-    return build_zone_curves(cell_results, low, high, min_total)
+
+def build(args, deadline=None):
+    """{where it goes: curves} for every file, or None when `deadline` passes before every cell has answered."""
+    dest = lambda name, env: (str(Path(args.out_dir) / f"{name}_season_curves.json") if args.local_only
+                              else get_required_env(env))
+    boxes, files = sampling_boxes(), {}
+
+    # 1) Zone curves (primary signal): per climate zone, one file per macro-region.
+    if args.regions_only:
+        print("[skip] --regions-only: zone curves not rebuilt")
+    for macro_code in () if args.regions_only else args.zones:
+        print(f"[{macro_code}] zone curves...")
+        cells = crawl_cells(macro_code, boxes[macro_code], args.years, args.cell_size, deadline)
+        if cells is None:
+            return None
+        curves = build_zone_curves(cells, args.low, args.high, args.min_total)
+        print(f"[{macro_code}] {sum(map(len, curves.values()))} curve(s) across {len(curves)} zone(s)")
+        files[dest(f"{macro_code}_zone", MACROS[macro_code]["out_env"])] = curves
+
+    # 2) Region curves (fallback layer): one curve set per region.
+    for region, reg in REGIONS.items():
+        box = boxes[region]
+        print(f"[{region}] GBIF box lat {box['lat']} lon {box['lon']}")
+        fungi, fungi_total = _facet_month([FUNGI_KEY], box, args.years)
+        curves = {}
+        for sp, keys in TAXON_MAP.items():
+            time.sleep(0.2)
+            tgt, _ = _facet_month(keys, box, args.years)
+            curve, total = build_curve(tgt, fungi, args.low, args.high, args.min_total)
+            status = "ok" if curve else f"SKIP (only {total} sightings < {args.min_total})"
+            print(f"[{region}] {sp:12s} target={total:6d} fungi={fungi_total:8d}  {status}")
+            if curve:
+                curves[sp] = curve
+        print(f"[{region}] {len(curves)} curve(s)")
+        files[dest(region, reg["env"])] = curves
+    return files
 
 
 def main():
+    """True when the curves were current and nothing was asked."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--years", default=f"{_THIS_YEAR - 6},{_THIS_YEAR}",
                     help="GBIF year range")
@@ -354,11 +424,12 @@ def main():
     ap.add_argument("--min-total", type=int, default=200,
                     help="min target sightings to trust a curve")
     ap.add_argument("--cell-size", type=float, default=2.0, help="zone-curve grid cell size (degrees)")
-    ap.add_argument("--workers", type=int, default=3, help="parallel GBIF fetch workers for zone curves")
     ap.add_argument("--local-only", action="store_true",
                     help="skip R2 upload and write curves to --out-dir instead")
     ap.add_argument("--out-dir", default=".", help="local output dir (for --local-only)")
     ap.add_argument("--force", action="store_true", help="rebuild even if curves are current this quarter")
+    ap.add_argument("--zones", nargs="+", choices=list(MACROS), default=list(QUARTERLY),
+                    help="macro-regions whose zone curves are crawled (default: the quarterly ones)")
     ap.add_argument("--regions-only", action="store_true",
                     help="skip the zone-curve crawl (hundreds of GBIF cell fetches); useful "
                          "for checking a region curve change without a full rebuild")
@@ -369,58 +440,37 @@ def main():
 
     # Self-gate: skip the (expensive) build unless curves are missing or a new quarter has
     # started. --local-only and --force always build. Safe to schedule this daily — it no-ops
-    # except ~once per quarter.
-    if not args.local_only and not args.force and not needs_rebuild():
-        return
-
-    boxes = sampling_boxes()
-
-    # 1) Region curves (fallback layer): one curve set per region.
-    for region, reg in REGIONS.items():
-        box = boxes[region]
-        print(f"[{region}] GBIF box lat {box['lat']} lon {box['lon']}")
-        fungi, fungi_total = _facet_month([FUNGI_KEY], box, args.years)
-        time.sleep(0.2)
-        curves = {}
-        for sp, keys in TAXON_MAP.items():
-            tgt, _ = _facet_month(keys, box, args.years)
-            time.sleep(0.2)
-            curve, total = build_curve(tgt, fungi, args.low, args.high, args.min_total)
-            status = "ok" if curve else f"SKIP (only {total} sightings < {args.min_total})"
-            print(f"[{region}] {sp:12s} target={total:6d} fungi={fungi_total:8d}  {status}")
-            if curve:
-                curves[sp] = curve
-        dest = (str(Path(args.out_dir) / f"{region}_season_curves.json")
-                if args.local_only else get_required_env(reg["env"]))
-        print(f"[{region}] {len(curves)} curve(s):")
+    # except on the first nights of a quarter.
+    night = not args.local_only and not args.force
+    if night and not needs_rebuild():
+        return True
+    try:
+        files = build(args, time.monotonic() + 60 * NIGHT_MINUTES if night else None)
+    except Exception as e:
+        if not night:
+            raise
+        print(f"[warn] season curves: {e}; the scoring keeps the last ones, the next night goes on from here")
+        return False
+    if files is None:
+        return False
+    for dest, curves in reversed(files.items()):     # the zones' last: needs_rebuild() goes by them
         save_curves(curves, dest)
-        print()
-
-    # 2) Zone curves (primary signal): per-climate-zone, one file per macro-region (EU, US).
-    if args.regions_only:
-        print("[skip] --regions-only: zone curves not rebuilt")
-        return
-    for macro_code, macro in MACROS.items():
-        print(f"[{macro_code}] building zone curves...")
-        curves = build_zone_curves_for_macro(
-            macro, boxes[macro_code], args.years, args.low, args.high, args.min_total,
-            args.cell_size, args.workers)
-        n_curves = sum(len(v) for v in curves.values())
-        print(f"[{macro_code}] {n_curves} curve(s) across {len(curves)} zone(s)")
-        dest = (str(Path(args.out_dir) / f"{macro_code}_zone_season_curves.json")
-                if args.local_only else get_required_env(macro["out_env"]))
-        save_curves(curves, dest)
-        print()
+    if not args.local_only and not args.regions_only:
+        for macro_code in args.zones:
+            for path in PROGRESS_DIR.glob(f"{macro_code}_*.jsonl"):
+                path.unlink()
+    return False
 
 
 if __name__ == "__main__":
     from process_priority import normal_priority
     normal_priority()   # not the scheduled task's low CPU, memory and I/O priority
-    main()
+    current = main()
     # ponytail: the scheduler exe only runs this script before scoring, so the range
     # priors (same GBIF source, same quarterly refresh) ride along. Give them their own
     # scheduler step the next time Scoring.exe is rebuilt. Any flag means a manual
-    # season-curve run, which must not publish priors.
-    if len(sys.argv) == 1:
+    # season-curve run, which must not publish priors. They take most of an hour, so they
+    # wait for a night without a crawl.
+    if current and len(sys.argv) == 1:
         import build_range_priors
         build_range_priors.run_safely()

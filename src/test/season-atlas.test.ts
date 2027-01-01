@@ -111,3 +111,40 @@ describe('the season atlas helpers', () => {
     );
   });
 });
+
+describe('the season phrases', () => {
+  // "Saison du cèpe de Bordeaux en Norvège": written out for every mushroom
+  // and place, so no language falls back on "Cèpe de Bordeaux : Norvège".
+  const LANGUAGES = ['en', 'de', 'fr', 'es', 'it', 'pt', 'pl', 'ru'];
+  const texts = (language: string) =>
+    JSON.parse(
+      readFileSync(`src/i18n/locales/${language}/reports.json`, 'utf8')
+    ) as Record<'seasonOf' | 'inPlace' | 'recognise', Record<string, string>>;
+  const english = texts('en');
+
+  it.each(LANGUAGES)('says every one in %s, without a colon', language => {
+    const own = texts(language);
+    for (const part of ['seasonOf', 'inPlace', 'recognise'] as const) {
+      expect(Object.keys(own[part])).toEqual(Object.keys(english[part]));
+      for (const text of Object.values(own[part]))
+        expect(text).toMatch(/^[^:{}]+$/);
+    }
+    expect(Object.keys(own.recognise)).toEqual(Object.keys(own.seasonOf));
+  });
+
+  it('reads as a sentence would say it', () => {
+    const heading = (language: string, species: string, place: string) => {
+      const { seasonOf, inPlace } = texts(language);
+      return `${seasonOf[species]} ${inPlace[place]}`;
+    };
+    expect(heading('en', 'mushroom', 'netherlands')).toBe(
+      'Porcini season in the Netherlands'
+    );
+    expect(heading('fr', 'mushroom', 'norway')).toBe(
+      'Saison du cèpe de Bordeaux en Norvège'
+    );
+    expect(heading('ru', 'chant', 'france')).toBe(
+      'Сезон лисички обыкновенной во Франции'
+    );
+  });
+});

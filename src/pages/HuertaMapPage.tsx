@@ -58,6 +58,7 @@ import {
 } from '@/lib/icons';
 import { ONLINE_MAX_ZOOM } from '@/lib/offline-packages';
 import { basemapStyle } from '@/lib/basemap-style';
+import { onStyleLost } from '@/lib/map-style-lost';
 import { protocol } from '@/lib/pmtiles-protocol';
 import { shownPlace } from '@/lib/place-names';
 import { cn } from '@/lib/utils';
@@ -333,6 +334,8 @@ export default function HuertaMapPage() {
     }
   }, [crop]);
   const mapStyle = useMapStore(state => state.mapStyle);
+  // Bumping it rebuilds the map; see onStyleLost.
+  const [rebuilds, setRebuilds] = useState(0);
   // The dark basemaps take the palette turned round.
   const dark = /dark/.test(mapStyle);
   const hillshadeVisible = useMapStore(state => state.hillshadeVisible);
@@ -371,6 +374,7 @@ export default function HuertaMapPage() {
   useEffect(() => {
     let live = true;
     let m: maplibregl.Map | null = null;
+    let stopWatching: (() => void) | undefined;
     const drawn = wanted.current;
     basemapStyle(mapStyle)
       .then(style => {
@@ -424,18 +428,20 @@ export default function HuertaMapPage() {
               offset: phone.current ? [0, -h / 4] : [CARD_PX / 2, 0],
             });
         });
+        stopWatching = onStyleLost(m, () => setRebuilds(n => n + 1));
         map.current = m;
       })
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
+      stopWatching?.();
       m?.remove();
       map.current = null;
       drawn.clear();
       setReady(false);
       setPicked(null);
     };
-  }, [mapStyle]);
+  }, [mapStyle, rebuilds]);
 
   // Relief shading, switched in the picker as on Terra's map.
   useEffect(() => {

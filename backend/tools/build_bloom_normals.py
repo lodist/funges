@@ -28,7 +28,8 @@ MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", 
 # the native grid, so neighbouring boxes share their edge points exactly.
 MACROS = {"EU": {"lat": (30, 75), "lon": (-30, 50), "params": ("T2M",)},
           "US": {"lat": (20, 50), "lon": (-130, -60), "params": ("T2M", "PRECTOTCORR")},
-          "ANZ": {"lat": (-50, -10), "lon": (110, 180), "params": ("T2M",)}}
+          "ANZ": {"lat": (-50, -10), "lon": (110, 180), "params": ("T2M",)},
+          "RU": {"lat": (40, 85), "lon": (10, 180), "params": ("T2M",)}}   # amaranth's summer gate reads it too
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import r2  # noqa: E402
 

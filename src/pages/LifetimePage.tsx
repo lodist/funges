@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import SEO from '@/components/SEO';
-import { DataTabs } from '@/components/DataTabs';
+import { DataHeader } from '@/components/data/DataHeader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
@@ -123,17 +123,9 @@ export default function LifetimePage() {
   const found = asked !== null && data && town !== null && rows.length > 0;
 
   return (
-    <div className='container mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8'>
+    <div className='container mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 sm:py-8'>
       <SEO title={t('seoTitle')} description={t('seoDescription')} />
-      <div>
-        {/* The page's heading is the story's below; this names the section,
-            in the headings' face like the Data page's own h1. */}
-        <p className='font-display text-3xl leading-tight font-semibold text-balance text-foreground sm:text-4xl'>
-          {t('sidebar:data', { defaultValue: 'Data' })}
-        </p>
-        <p className='mt-3 text-lg text-muted-foreground'>{t('subtitle')}</p>
-      </div>
-      <DataTabs active='lifetime' />
+      <DataHeader active='lifetime' />
 
       <article className={styles.story}>
         {/* The question on the deep green, the year on one road beside it.

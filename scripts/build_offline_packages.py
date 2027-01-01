@@ -15,6 +15,8 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+from refresh_offline_manifest import head
+
 WORLD_SOURCE_URL = (
     "https://data.fung.es/basemap/world_z11_20260619.pmtiles"
 )
@@ -29,6 +31,22 @@ def sha256(path: Path) -> str:
 
 def run(*args: str) -> None:
     subprocess.run(args, check=True)
+
+
+def forecast_resource(resource_id: str, url: str) -> dict:
+    """A forecast the current catalog does not list yet, read from the server. What is
+    downloaded for the map at `url` is its smaller copy (OFFLINE in backend/maplayer.py)."""
+    download = url.replace("_adv.pmtiles", "_offline.pmtiles")
+    size, etag, modified = head(download)
+    return {
+        "id": resource_id,
+        "kind": "forecast",
+        "version": etag or f"{size}-{modified}",
+        "sourceUrl": url,
+        "downloadUrl": download,
+        "sizeBytes": size,
+        **({"etag": etag} if etag else {}),
+    }
 
 
 def main() -> None:
@@ -58,38 +76,56 @@ def main() -> None:
         default=Path("public/offline-packages.json"),
         help="Current catalog used as the source of mutable forecast metadata",
     )
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        metavar="ID",
+        help="Build these packages and keep the others as the catalog has them, "
+        "so nobody downloads an unchanged basemap again",
+    )
     args = parser.parse_args()
 
     definitions = json.loads(args.definitions.read_text(encoding="utf-8"))
     current_manifest = json.loads(
         args.forecast_manifest.read_text(encoding="utf-8")
     )
-    forecasts = {
-        package["continent"]: [
-            resource.copy()
-            for resource in package["resources"]
-            if resource["kind"] == "forecast"
-        ]
-        for package in current_manifest["packages"]
+    current = {package["id"]: package for package in current_manifest["packages"]}
+    known_forecasts = {
+        resource["id"]: resource
+        for package in current.values()
+        for resource in package["resources"]
+        if resource["kind"] == "forecast"
     }
+    ids = {definition["id"] for definition in definitions}
+    if args.only and (unknown := set(args.only) - ids):
+        parser.error(f"unknown package: {', '.join(sorted(unknown))}")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     generated_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     packages = []
 
     for definition in definitions:
+        if args.only and definition["id"] not in args.only:
+            if definition["id"] in current:
+                packages.append(current[definition["id"]])
+            continue
         artifact_name = definition.get("artifactName", definition["id"])
         release_tag = args.version.replace("-", "")
         filename = (
             f"{artifact_name}_z{definition['maxZoom']}_{release_tag}.pmtiles"
         )
         output = args.output_dir / filename
-        bbox = ",".join(str(value) for value in definition["bounds"])
+        # A region with neighbours its box takes in (Russia) is cut to its own outline.
+        area = (
+            f"--region={args.definitions.with_name(definition['outline'])}"
+            if "outline" in definition
+            else "--bbox=" + ",".join(str(value) for value in definition["bounds"])
+        )
         run(
             "pmtiles",
             "extract",
             str(args.world),
             str(output),
-            f"--bbox={bbox}",
+            area,
             f"--maxzoom={definition['maxZoom']}",
             "--overfetch=0",
         )
@@ -108,12 +144,16 @@ def main() -> None:
                 "sizeBytes": output.stat().st_size,
                 "sha256": artifact_sha,
             },
-            *forecasts[definition["continent"]],
+            *(
+                known_forecasts.get(resource_id)
+                or forecast_resource(resource_id, url)
+                for resource_id, url in definition["forecasts"].items()
+            ),
         ]
         package_definition = {
             key: value
             for key, value in definition.items()
-            if key != "artifactName"
+            if key not in ("artifactName", "outline", "forecasts")
         }
         packages.append(
             {

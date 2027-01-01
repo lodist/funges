@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T13:32:34.528847Z",
+  "generatedAt": "2027-01-01T13:32:30.961688Z",
   "packages": [
     {
       "id": "eu",
@@ -91,6 +91,80 @@
           "downloadUrl": "https://data.fung.es/USA/USW/usw_forecast_offline.pmtiles",
           "sizeBytes": 21064104,
           "etag": "267286c28f9f663665b3020977916eeb-3"
+        }
+      ]
+    },
+    {
+      "id": "anz",
+      "continent": "anz",
+      "name": "Australia and New Zealand",
+      "description": "Detailed offline basemap and foraging forecasts for Australia and New Zealand.",
+      "bounds": [
+        112,
+        -48,
+        179,
+        -10
+      ],
+      "minZoom": 3,
+      "maxZoom": 8,
+      "version": "4874760b6b36",
+      "updatedAt": "2027-01-01T13:27:14Z",
+      "published": true,
+      "resources": [
+        {
+          "id": "basemap",
+          "kind": "basemap",
+          "version": "773e65f61d35f05b4f06e36fbde78009f55a94fe9755c8bdd917a99c1bd2ace1",
+          "sourceUrl": "https://data.fung.es/basemap/world_z11_20260619.pmtiles",
+          "downloadUrl": "https://data.fung.es/basemap/australia_new_zealand_z8_20261227.pmtiles",
+          "sizeBytes": 13705398,
+          "sha256": "773e65f61d35f05b4f06e36fbde78009f55a94fe9755c8bdd917a99c1bd2ace1"
+        },
+        {
+          "id": "anz-forecast",
+          "kind": "forecast",
+          "version": "efb0f947e67a3651fc9acf8456716d28-2",
+          "sourceUrl": "https://data.fung.es/ANZ/anz_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/ANZ/anz_forecast_offline.pmtiles",
+          "sizeBytes": 9246803,
+          "etag": "efb0f947e67a3651fc9acf8456716d28-2"
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "continent": "ru",
+      "name": "Russia",
+      "description": "Detailed offline basemap and foraging forecasts for Russia.",
+      "bounds": [
+        19,
+        41,
+        180,
+        82
+      ],
+      "minZoom": 3,
+      "maxZoom": 8,
+      "version": "cc310a02501c",
+      "updatedAt": "2027-01-01T13:32:18Z",
+      "published": true,
+      "resources": [
+        {
+          "id": "basemap",
+          "kind": "basemap",
+          "version": "33c4b6e5c16abf68dd7e9446ef266d068c702645fb3eb0f4af8ab4cc4884d85b",
+          "sourceUrl": "https://data.fung.es/basemap/world_z11_20260619.pmtiles",
+          "downloadUrl": "https://data.fung.es/basemap/russia_z8_20261228.pmtiles",
+          "sizeBytes": 104428456,
+          "sha256": "33c4b6e5c16abf68dd7e9446ef266d068c702645fb3eb0f4af8ab4cc4884d85b"
+        },
+        {
+          "id": "ru-forecast",
+          "kind": "forecast",
+          "version": "ed0f8d9eae43e2316d0a5da32e0807fc-4",
+          "sourceUrl": "https://data.fung.es/RU/ru_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/RU/ru_forecast_offline.pmtiles",
+          "sizeBytes": 31041604,
+          "etag": "ed0f8d9eae43e2316d0a5da32e0807fc-4"
         }
       ]
     }

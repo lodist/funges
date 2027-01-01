@@ -78,7 +78,8 @@ and SE, the USFS Forest Type Groups for USE and USW. Omit it for species that
 do not need hosts (plants, saprotrophs). The score is scaled by how much of the
 ground within ~5 km those hosts cover, reaching full strength at 2%, so
 _B. edulis_ scores nothing in Ozark oak–hickory or Kansas prairie. Ground the
-map does not reach (the EU map stops short of Turkey) is left unrestricted.
+map does not reach is left unrestricted; Turkey, where the EU map stops, has estimated
+tree shares instead (`EU_ESTIMATE` in `backend/tools/build_host_cover.py`).
 Choose hosts from held-out sightings, not only from the literature: forest maps
 record the dominant stand type, so a host that is common but rarely dominant
 (birch under maple–beech in New England) needs its companion class listed too.

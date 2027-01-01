@@ -89,7 +89,9 @@ test('photo ID opens offline, still cross-origin isolated', async ({
   // slash the server redirects to.
   await page.goto('/identify');
   await expect(
-    page.getByRole('heading', { name: 'Identify a find' })
+    page.getByRole('heading', {
+      name: 'Identify a mushroom or plant by picture',
+    })
   ).toBeVisible();
   expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
 });

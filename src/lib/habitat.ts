@@ -15,9 +15,9 @@ export type MapView = 'forecast' | 'habitat';
 // keeps reading the set it was built for, never a mix of old and new.
 // VITE_HABITAT_TILES_URL points a local build at files that are not on R2 yet.
 const FILES =
-  import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/habitat/v2';
+  import.meta.env.VITE_HABITAT_TILES_URL || 'https://data.fung.es/habitat/v4';
 
-export type HabitatArea = 'EU' | 'US' | 'ANZ';
+export type HabitatArea = 'EU' | 'US' | 'ANZ' | 'RU';
 
 /** Each area's forecast regions, folder on the tile host, bounds and data to credit.
  *  A species' heights are on one scale within an area, not across areas. */
@@ -49,11 +49,14 @@ export const HABITAT_AREAS: Record<
     bounds: [113.8, -47.9, 179, -11.8],
     attribution: '© ESA WorldCover project 2021, ABARES, Landcare Research',
   },
+  RU: {
+    regions: ['RU'],
+    folder: 'RU',
+    bounds: [19, 41, 180, 82],
+    attribution:
+      '© ESA WorldCover project 2021, IIASA Russian Forest 2009, Copernicus Global Land Service 2019',
+  },
 };
-
-// The model has no range for these two, because they grow nearly everywhere: a
-// habitat map of them would only show where the land is not farmed.
-const WITHOUT_RANGE: ReadonlySet<string> = new Set(['dandelion', 'plantain']);
 
 /** How far the map zooms in on a habitat: past it the model has nothing finer to
  *  show. */
@@ -80,7 +83,6 @@ export const hasHabitatMap = (
   region: ForecastRegion
 ): species is string =>
   species !== null &&
-  !WITHOUT_RANGE.has(species) &&
   (getSpeciesById(species)?.forecastRegions?.includes(region) ?? false);
 
 /** The areas `species` has a habitat map in. */

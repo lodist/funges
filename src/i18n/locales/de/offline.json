@@ -11,6 +11,14 @@
     "us": {
       "name": "Vereinigte Staaten",
       "description": "Detaillierte Offline-Grundkarte und Sammelprognosen für die Vereinigten Staaten."
+    },
+    "anz": {
+      "name": "Australien und Neuseeland",
+      "description": "Detaillierte Offline-Grundkarte und Sammelprognosen für Australien und Neuseeland."
+    },
+    "ru": {
+      "name": "Russland",
+      "description": "Detaillierte Offline-Grundkarte und Sammelprognosen für Russland."
     }
   },
   "storage": {

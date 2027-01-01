@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-// shadcn Card renders as <div data-slot="card">, not <article>
+// Each species in the list is a link to its page.
 const cards = (page: import('@playwright/test').Page) =>
-  page.locator('[data-slot="card"]');
+  page.locator('main a[href^="/species/"]');
 
 test.describe('species page', () => {
   test.beforeEach(async ({ page }) => {
@@ -25,20 +25,27 @@ test.describe('species page', () => {
     const input = page.getByPlaceholder(/search/i);
     await input.fill('chanterelle');
 
+    // Only chanterelles are left, and they are there.
+    await expect(
+      cards(page).filter({ hasNotText: /chanterelle/i })
+    ).toHaveCount(0);
     await expect(cards(page).first()).toBeVisible();
-    expect(await cards(page).count()).toBeLessThan(5);
 
     // Clearing the search restores the full list
     await input.clear();
-    expect(await cards(page).count()).toBeGreaterThan(5);
+    await expect(cards(page).nth(5)).toBeVisible();
   });
 
   test('filters results by category', async ({ page }) => {
-    await page.getByRole('combobox').click();
-    await page.getByRole('option', { name: /mushrooms/i }).click();
+    const nettle = page.locator('main a[href="/species/nettle/"]');
+    await expect(nettle).toBeVisible();
 
+    const mushrooms = page.getByRole('button', { name: 'Mushrooms' });
+    await mushrooms.click();
+
+    await expect(mushrooms).toHaveAttribute('aria-pressed', 'true');
+    await expect(nettle).toHaveCount(0);
     await expect(cards(page).first()).toBeVisible();
-    await expect(page.getByText(/mushroom/i).first()).toBeVisible();
   });
 
   test('shows a no-results message for an unknown query', async ({ page }) => {
@@ -53,5 +60,46 @@ test.describe('species page', () => {
     await page.goto('/species?q=nettle', { waitUntil: 'domcontentloaded' });
     const input = page.getByPlaceholder(/search/i);
     await expect(input).toHaveValue('nettle');
+  });
+});
+
+// Where most readers arrive from a search: each page has to lead on.
+test.describe('a page of its own', () => {
+  for (const { path, name, next } of [
+    { path: '/species/giant-puffball/', name: 'Giant Puffball', next: 1 },
+    { path: '/huerta/crops/carrot/', name: 'Carrot', next: 1 },
+  ]) {
+    test(`${name} leads on to the others`, async ({ page }) => {
+      await page.goto(path);
+      const title = page.locator('article h1');
+      await expect(title).toHaveText(name);
+
+      // The list of them all is in the page while it is folded.
+      const index = page.locator('article details');
+      expect(await index.locator('a').count()).toBeGreaterThan(60);
+      await expect(index.locator('a').first()).toBeHidden();
+      await index.locator('summary').click();
+      await expect(index.locator('a').first()).toBeVisible();
+
+      // The arrows turn to another page and back.
+      await page.locator('a[rel="next"]').click();
+      await expect(title).not.toHaveText(name);
+      await page.locator('a[rel="prev"]').click();
+      await expect(title).toHaveText(name);
+
+      // The picker leads anywhere.
+      await page.locator('main [role="combobox"]').first().click();
+      await page.getByRole('option').nth(next).click();
+      await expect(title).not.toHaveText(name);
+    });
+  }
+
+  test('a score shows only near the reader', async ({ page }) => {
+    await page.goto('/species/oyster-mushroom/');
+    await expect(page.locator('article h1')).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Use my location' })
+    ).toBeVisible();
+    await expect(page.getByText(/^Today · /)).toHaveCount(0);
   });
 });

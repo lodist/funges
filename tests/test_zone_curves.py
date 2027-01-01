@@ -1,4 +1,8 @@
+from datetime import datetime
+from types import SimpleNamespace
+
 import numpy as np
+import pytest
 
 import build_season_curves as bsc
 
@@ -77,3 +81,84 @@ def test_build_zone_curves_sums_cells_and_gates_on_min_total():
     ratio = out["continental"]["mushroom"]["ratio"]
     assert abs(ratio[8] - 1.0) < 1e-9
     assert ratio[1] == 0.0
+
+
+@pytest.mark.parametrize("built, rebuild", [
+    ({}, False),                                                                   # all this quarter's
+    ({"RU_ZONE_SEASON_CURVES": datetime(2026, 12, 19)}, False),                    # Russia's: by hand
+    ({"RU_ZONE_SEASON_CURVES": None}, False),
+    ({"US_ZONE_SEASON_CURVES": datetime(2026, 12, 31)}, True),
+    ({"ANZ_ZONE_SEASON_CURVES": None}, True)])
+def test_a_new_quarter_rebuilds_every_continent_but_russia(monkeypatch, built, rebuild):
+    monkeypatch.setattr(bsc, "date", SimpleNamespace(today=lambda: datetime(2027, 1, 1).date()))
+    monkeypatch.setattr(bsc, "get_required_env", lambda env: env)
+    monkeypatch.setattr(bsc, "r2_last_modified", lambda env: built.get(env, datetime(2027, 1, 1)))
+    assert bsc.needs_rebuild() is rebuild
+
+
+def test_the_quarterly_crawl_leaves_russia_out_and_a_named_one_takes_it(monkeypatch, tmp_path):
+    crawled = []
+    monkeypatch.setattr(bsc, "sampling_boxes", lambda: {k: {"lat": (0, 1), "lon": (0, 1)}
+                                                        for k in (*bsc.REGIONS, *bsc.MACROS)})
+    monkeypatch.setattr(bsc, "_facet_month", lambda *a: ({m: 0 for m in range(1, 13)}, 0))
+    monkeypatch.setattr(bsc.time, "sleep", lambda s: None)
+    monkeypatch.setattr(bsc, "crawl_cells", lambda macro_code, *a: crawled.append(macro_code) or [])
+    monkeypatch.setattr(bsc, "load_dotenv", lambda path: None)
+    for argv in ([], ["--zones", "RU"]):
+        monkeypatch.setattr("sys.argv", ["x", "--local-only", "--out-dir", str(tmp_path), *argv])
+        bsc.main()
+    assert crawled == ["EU", "US", "ANZ", "RU"]
+
+
+@pytest.fixture
+def gbif(monkeypatch, tmp_path):
+    """Two land cells and one species; `gbif.asked` lists the questions, `gbif.refuse` the cells GBIF won't answer."""
+    state = SimpleNamespace(asked=[], refuse=set(), clock=0.0)
+
+    def answer(keys, box, years):
+        state.asked.append((box["lon"][0], keys[0]))
+        state.clock += 60
+        if box["lon"][0] in state.refuse:
+            raise OSError("429")
+        return {m: 300 for m in range(1, 13)}, 3600
+
+    monkeypatch.setattr(bsc, "_facet_month", answer)
+    monkeypatch.setattr(bsc, "TAXON_MAP", {"mushroom": [7]})
+    monkeypatch.setattr(bsc, "PROGRESS_DIR", tmp_path / "progress")
+    monkeypatch.setattr(bsc, "load_static_coords", lambda env: (
+        np.array([1.0, 1.0]), np.array([1.0, 3.0]), np.array(["alpine", "temperate"])))
+    monkeypatch.setattr(bsc.time, "monotonic", lambda: state.clock)
+    monkeypatch.setattr(bsc.time, "sleep", lambda s: None)
+    return state
+
+
+BOX = {"lat": (0.0, 2.0), "lon": (0.0, 4.0)}
+
+
+def test_the_crawl_goes_on_the_next_night_where_it_stopped(gbif):
+    assert bsc.crawl_cells("US", BOX, "2021,2027", 2.0, deadline=90) is None   # the first cell takes 120 s
+    assert [lon for lon, _ in gbif.asked] == [0.0, 0.0]
+    with open(next(bsc.PROGRESS_DIR.iterdir()), "a", encoding="utf-8") as f:
+        f.write('[[0.0, 2.0, 2.0, 4.0], {"1": 3')                              # cut off while writing
+    cells = bsc.crawl_cells("US", BOX, "2021,2027", 2.0)
+    assert [lon for lon, _ in gbif.asked] == [0.0, 0.0, 2.0, 2.0]              # only what was missing
+    year = {m: 300 for m in range(1, 13)}
+    assert cells == [("alpine", {"mushroom": year}, year), ("temperate", {"mushroom": year}, year)]
+    assert bsc.crawl_cells("US", BOX, "2021,2027", 2.0) == cells and len(gbif.asked) == 4
+
+
+def test_a_refused_cell_publishes_nothing_and_does_not_stop_the_scoring(gbif, monkeypatch):
+    saved = []
+    monkeypatch.setattr(bsc, "save_curves", lambda curves, dest: saved.append(dest))
+    monkeypatch.setattr(bsc, "sampling_boxes", lambda: dict.fromkeys((*bsc.REGIONS, *bsc.MACROS), BOX))
+    monkeypatch.setattr(bsc, "needs_rebuild", lambda: True)
+    monkeypatch.setattr(bsc, "load_dotenv", lambda path: None)
+    monkeypatch.setattr(bsc, "get_required_env", lambda env: env)
+    monkeypatch.setattr("sys.argv", ["x"])
+    gbif.refuse = {2.0}
+    assert bsc.main() is False and saved == []
+    gbif.refuse = set()
+    assert bsc.main() is False                                                 # the priors wait for the next night
+    assert len(saved) == len(bsc.QUARTERLY) + len(bsc.REGIONS)
+    assert saved[-1] == "EU_ZONE_SEASON_CURVES"                                # a broken upload is not taken for a new one
+    assert not list(bsc.PROGRESS_DIR.iterdir())

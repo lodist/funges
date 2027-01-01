@@ -66,8 +66,9 @@ def test_a_macro_with_a_wider_scale_carries_it_in_its_stamp():
     two = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
     three = dict(two, scales_km=(50.0, 150.0, 700.0))
     priors, taxa = {"amaranth": np.ones(brp.grid_shape(two))}, {"amaranth": [6109534]}
-    assert brp.built_from_other_inputs(brp.to_npz(two, priors, taxa), taxa, three)  # built before the 700 km test
-    assert not brp.built_from_other_inputs(brp.to_npz(three, priors, taxa), taxa, three)
+    local = {"amaranth": np.zeros(brp.grid_shape(two), np.uint8)}
+    assert brp.built_from_other_inputs(brp.to_npz(two, priors, taxa, local), taxa, three)  # built before the 700 km test
+    assert not brp.built_from_other_inputs(brp.to_npz(three, priors, taxa, local), taxa, three)
 
 
 def test_regional_absence_does_not_overrule_records_nearby():
@@ -76,6 +77,36 @@ def test_regional_absence_does_not_overrule_records_nearby():
     regional = (np.array([3.0, 20.0]), np.array([100000.0, 1000.0]))
     assert brp.possibility(*regional)[0] < 0.01
     assert brp.range_prior([local[0], regional[0]], [local[1], regional[1]])[0] > 0.9
+
+
+def test_a_country_judges_its_own_find_areas_by_its_own_share():
+    # Left of column 3 the species is logged a hundred times less than on the right, whose
+    # share is the whole area's. Column 0: a real population there. Column 2: nobody found it.
+    target = np.array([[12.0, 30.0, 0.0, 230.0, 230.0]])
+    background = np.array([[75000.0, 12000.0, 25000.0, 15000.0, 15000.0]])
+    raw = target
+    own = brp.own_share_possibility(raw, target, background, 3)
+    before = brp.range_prior([target, target], [background, background])[0]
+    after = brp.range_prior([target, target], [background, background], own)[0]
+    assert before[0] < 0.1 and after[0] > 0.9
+    assert before[2] < 0.01 and after[2] == before[2]  # no records: the whole area's bar stays
+    assert (after >= before).all()
+
+
+def test_a_country_with_a_handful_of_records_has_no_share_of_its_own():
+    target = np.array([[2.0, 0.0, 230.0, 230.0]])
+    background = np.array([[75000.0, 25000.0, 15000.0, 15000.0]])
+    own = brp.own_share_possibility(target, target, background, 2)
+    assert (own[:, :2] == 0).all()
+    assert own[0, 2] > 0.9
+
+
+def test_only_finds_are_counted(monkeypatch):
+    # Surveys also publish what they looked for and did not find.
+    urls = []
+    monkeypatch.setattr(brp, "_get", lambda url: urls.append(url) or b"")
+    brp.count_grid({"lat": (40.0, 50.0), "lon": (0.0, 10.0)}, 2875979, "1990,2025")
+    assert urls and all("occurrenceStatus=PRESENT" in url for url in urls)
 
 
 def test_smoothing_keeps_record_counts():
@@ -91,7 +122,8 @@ def test_published_grid_round_trips_into_scoring():
     macro = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
     grid = np.ones(brp.grid_shape(macro))
     grid[:, :5] = 0.0  # western half: well observed, species absent
-    raw = brp.to_npz(macro, {"amaranth": grid}, {"amaranth": [6109534]})
+    raw = brp.to_npz(macro, {"amaranth": grid}, {"amaranth": [6109534]},
+                     {"amaranth": np.ones(brp.grid_shape(macro), np.uint8)})
     priors = load_range_priors(raw)
     assert not brp.built_from_other_inputs(raw, {"amaranth": [6109534]})
     assert brp.built_from_other_inputs(raw, {"amaranth": [6109534], "sorrel": [2888951]})  # species added
@@ -101,6 +133,24 @@ def test_published_grid_round_trips_into_scoring():
     got = range_prior_for_species(rows, {"range_prior": priors["amaranth"]})
     assert got.tolist() == [0.0, 1.0, 1.0, 1.0]  # outside the grid / no coordinate -> no evidence
     assert range_prior_for_species(rows, {}) == 1.0
+
+
+def test_a_mushroom_away_from_its_records_takes_the_factor_for_its_ground():
+    macro = {"lat": (60.0, 61.0), "lon": (10.0, 12.0)}
+    target, background = np.zeros(brp.grid_shape(macro)), np.zeros(brp.grid_shape(macro))
+    target[5, 10] = 1.0  # one record of it at 60.55 N, 11.05 E
+    background[1, 5] = 1000.0  # 1000 fungi records at 60.15 N, 10.55 E: 10 of it at a 1% share
+    local = brp.local_evidence(target, background, 0.01, brp.lat_centers(macro))
+    assert local[4:7, 8:13].min() == 2 and (local == 2).sum() == 15  # ±1 cell north-south, ±2 east-west at 60 N
+    assert local[1, 5] == 1 and local[9, 0] == 0
+    raw = brp.to_npz(macro, {"sp": np.ones(target.shape)}, {"sp": [1]}, {"sp": local})
+    prior = load_range_priors(raw)["sp"]
+    rows = pd.DataFrame({"Latitude": [60.55, 60.15, 60.95, 70.0], "Longitude": [11.05, 10.55, 10.05, 11.0]})
+    got = range_prior_for_species(rows, {"range_prior": prior, "local_records": [0.8, 0.5]})
+    assert got.tolist() == [1.0, 0.5, 0.8, 1.0]  # near its record, looked and none, too few records, off the grid
+    assert range_prior_for_species(rows, {"range_prior": prior}).tolist() == [1.0] * 4  # no factor fitted
+    stale = {"range_prior": {**prior, "local": None}, "local_records": [0.8, 0.5]}  # priors built before the grid
+    assert range_prior_for_species(rows, stale).tolist() == [1.0] * 4
 
 
 def test_score_is_scaled_by_the_prior():
@@ -165,9 +215,28 @@ def test_russian_oak_is_stone_birch_where_no_oak_grows():
     assert all(bhc.no_oak(*p) for p in birch.values())
 
 
+def test_estimated_trees_fill_only_the_ground_the_map_does_not_reach():
+    import io
+
+    import build_host_cover as bhc
+    from range_prior import COVER_SCALE, host_prior, load_host_cover
+
+    macro = {"lat": (40.0, 40.05), "lon": (26.9, 27.1)}   # four cells, the map ends after the second
+    total = np.array([[5.0, 5.0, 0.0, 0.0]])
+    cover = {"fagus": np.array([[0.5, 0.0, 0.0, 0.0]]), "pinus": np.zeros((1, 4))}
+    raw = io.BytesIO()
+    np.savez(raw, classes=np.array(["pinus", "fagus"]), estimated=np.array([[True, True, True, False]]),
+             cover=np.stack([np.full((1, 4), COVER_SCALE // 4), np.zeros((1, 4))]).astype(np.uint16))
+    out = load_host_cover(bhc.to_npz(macro, cover, total, raw.getvalue()))
+    assert out["mapped"].tolist() == [[True, True, True, False]]
+    assert out["classes"]["pinus"][0].tolist() == [0, 0, COVER_SCALE // 4, 0]   # mapped cells keep their own
+    assert host_prior(out, ["fagus"])["grid"][0].tolist() == [255, 0, 0, 255]   # no estimate: still unknown
+
+
 def test_a_new_method_rebuilds_the_published_priors(monkeypatch):
     macro = {"lat": (40.0, 41.0), "lon": (10.0, 11.0)}
-    raw = brp.to_npz(macro, {"amaranth": np.ones(brp.grid_shape(macro))}, {"amaranth": [6109534]})
+    ones = np.ones(brp.grid_shape(macro))
+    raw = brp.to_npz(macro, {"amaranth": ones}, {"amaranth": [6109534]}, {"amaranth": ones.astype(np.uint8)})
     assert not brp.built_from_other_inputs(raw, {"amaranth": [6109534]})
     monkeypatch.setattr(brp, "METHOD", brp.METHOD + "-next")
     assert brp.built_from_other_inputs(raw, {"amaranth": [6109534]})
@@ -206,6 +275,30 @@ def test_climate_gate_cuts_hot_dry_ground_and_keeps_no_evidence():
     np.testing.assert_allclose(range_prior_for_species(df, {"climate_gate": {"summer_tmean": [20.7, 18.7]},
                                                             "era5_normals": half})[1], 0.5)
     assert range_prior_for_species(df, {"climate_gate": gate}) == 1.0  # no grid: open
+
+
+def test_climate_gate_cuts_frosty_ground():
+    tmean = np.full((12, 2, 2), 15.0)
+    tmean[[11, 0, 1]] = [[8.0, 1.0], [5.0, 8.0]]   # December-February
+    grid = {"lat": np.array([50.0, 49.75]), "lon": np.array([0.0, 0.25]), "tmean": tmean,
+            "rain": np.full((12, 2, 2), 3.0)}
+    df = pd.DataFrame({"Latitude": [50.0, 50.0, 49.75], "Longitude": [0.0, 0.25, 0.0]})
+    out = range_prior_for_species(df, {"climate_gate": {"winter_tmean": [3.0, 7.0]}, "era5_normals": grid})
+    np.testing.assert_allclose(out, [1.0, 0.0, 0.5])
+
+
+def test_a_warm_valley_keeps_its_summer_in_a_cold_cell():
+    # One cell around 2,000 m: a valley town at 600 m, a pasture at 2,000 m, and a place whose altitude is unknown.
+    tmean = np.full((12, 1, 1), 9.0)
+    grid = {"lat": np.array([47.0, 46.75]), "lon": np.array([9.5, 9.75]), "tmean": tmean, "rain": np.full((12, 1, 1), 3.0)}
+    grid = {**grid, **{name: np.tile(grid[name], (1, 2, 2)) for name in ("tmean", "rain")}}
+    normals = {"lat": np.array([46.9, 46.9, 47.4, 47.4]), "lon": np.array([9.4, 10.0, 9.4, 10.0]),
+               "elev": np.full(4, 2000.0), "t2m": np.tile(np.where(np.isin(np.arange(12), [5, 6, 7]), 9.0, 0.0), (4, 1))}
+    df = pd.DataFrame({"Latitude": [46.9] * 3, "Longitude": [9.5] * 3, "Elevation (m)": [600.0, 2000.0, np.nan]})
+    params = {"climate_gate": {"local_summer_tmean": [14.0, 17.0]}, "era5_normals": grid, "local_normals": normals}
+    np.testing.assert_allclose(range_prior_for_species(df, params), [1.0, 0.0, 0.0])
+    del params["local_normals"]
+    np.testing.assert_allclose(range_prior_for_species(df, params), [1.0, 1.0, 1.0])  # file not loaded: open
 
 
 def test_climate_gate_reads_the_southern_summer(monkeypatch):

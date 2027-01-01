@@ -1,7 +1,8 @@
 """The season atlas: each place's curve from the season grid, weighted where the species is found."""
+import json
 import numpy as np
 import pytest
-from shapely.geometry import box
+from shapely.geometry import box, mapping
 
 import build_season_atlas as sa
 
@@ -104,3 +105,28 @@ def test_slugs():
     assert sa.slug("Bosnia and Herzegovina") == "bosnia-and-herzegovina"
     assert sa.slug("Côte d’Ivoire") == "cote-divoire"
     assert sa.slug("St. George's Mushroom") == "st-georges-mushroom"
+
+
+def test_only_replaces_one_grid_and_keeps_the_others_as_shipped():
+    def atlas(code, name):
+        return {"solid_records": 150, "grids": {code: name}, "continents": {code: name},
+                "regions": [{"id": name, "continent": code}]}
+    shipped = sa.with_only(atlas("EU", "italy"), atlas("RU", "old-russia"))
+    both = sa.with_only(shipped, atlas("RU", "russia"))
+    assert [r["id"] for r in both["regions"]] == ["italy", "russia"]
+    assert both["grids"] == {"EU": "italy", "RU": "russia"} and both["continents"]["EU"] == "italy"
+
+
+def test_russia_is_its_own_grids_place_without_crimea(tmp_path):
+    def feature(box_, **properties):
+        return {"properties": properties, "geometry": mapping(box(*box_))}
+    (tmp_path / "ne_50m_admin_0_countries.geojson").write_text(json.dumps({"features": [
+        feature((30, 44, 60, 60), NAME_EN="Russia", ISO_A2_EH="RU")]}))
+    (tmp_path / "ne_50m_admin_1_states_provinces.geojson").write_text(json.dumps({"features": [
+        feature((36, 50, 48, 60), adm0_a3="RUS", iso_3166_2="RU-MOS", name="Moskva"),
+        feature((48, 50, 60, 60), adm0_a3="RUS", iso_3166_2="RU-TA", name="Tatarstan"),
+        feature((33, 44, 36, 46), adm0_a3="RUS", iso_3166_2="UA-43", name="Crimea")]}))
+    russia = [r for r in sa.load_regions(tmp_path) if r["continent"] == "RU"]
+    assert [(r["id"], r["kind"], r["iso"]) for r in russia] == [("russia", "country", "RU")]
+    assert russia[0]["geom"].geom_type == "Polygon"      # its regions merged, no seam left
+    assert not russia[0]["geom"].intersects(box(33, 44, 35.9, 46)) and russia[0]["geom"].contains(box(37, 51, 59, 59))

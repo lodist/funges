@@ -27,7 +27,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d, uniform_filter1d
 from scipy.special import gammaincc
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -48,7 +48,8 @@ KM_PER_DEG = 111.32
 MACROS = {
     "EU": {"lat": (34.0, 71.5), "lon": (-25.0, 42.5), "env": "EU_RANGE_PRIORS", "regions": ("NE", "SE")},
     "US": {"lat": (24.0, 49.5), "lon": (-125.5, -67.0), "env": "US_RANGE_PRIORS", "regions": ("USE", "USW")},
-    "ANZ": {"lat": (-48.0, -10.0), "lon": (114.0, 179.0), "env": "ANZ_RANGE_PRIORS", "regions": ("ANZ",)},
+    "ANZ": {"lat": (-48.0, -10.0), "lon": (114.0, 179.0), "env": "ANZ_RANGE_PRIORS", "regions": ("ANZ",),
+            "split_lon": 160.0},  # the Tasman Sea: Australia west of it, New Zealand east
     # Russia, Kaliningrad to the antimeridian; the box takes in the neighbours' finds along its borders too.
     # Its east is recorded so thinly that 150 km rarely holds enough looking to rule anything out
     # (hazel, elder and sloes read as possible at Khabarovsk and Yakutsk), so a third test over
@@ -86,8 +87,21 @@ CASUAL_DATASETS = (
 # score cannot penalise a false rescue (a planted tree photographed in 2026 is a
 # "real sighting"), so of the two the stricter one is used.
 RESCUE_SHARE = 0.1
+# Where a macro region is split (`split_lon`), a side with at least this many records of a
+# species also judges its own find areas by its own typical share: Christchurch logs so much
+# B. edulis that it set the bar for both countries, and the records near Melbourne read as
+# "does not grow here". Only near records: a country's low share says nothing about its cities
+# where nobody has found it.
+OWN_SHARE_RECORDS = 20
+# The local evidence scoring reads (range_prior.local_records_values): a record of the
+# species within this many km (a box; the adhoc tiles place records to ~0.2°, so less
+# would be noise), else whether its kingdom's records there would have held LOOKED_RECORDS
+# of it at its typical share (no record after that much looking: it likely does not grow
+# there; e^-3 = 5%). Each species' factor for the two is fitted by tools/fit_local_records.py.
+RECORDED_KM = 10.0
+LOOKED_RECORDS = 3.0
 # Stamped into the published files, so a change of method rebuilds them on the next run.
-METHOD = "possibility-2scale+casual-rescue-v1"
+METHOD = "possibility-2scale+casual-rescue-v1+local-10km+own-country-share+present-only"
 
 
 # --- GBIF vector tiles -----------------------------------------------------
@@ -246,6 +260,8 @@ def count_grid(macro, taxon_key, years, workers=4, datasets=()):
         # Human observations only, as in the season curves: specimens carry
         # herbarium-campaign bias and are not the population the app serves.
         ("basisOfRecord", "HUMAN_OBSERVATION"), ("year", years), ("mode", "GEO_CENTROID"),
+        # Finds only: some surveys also publish every species they looked for and did not find.
+        ("occurrenceStatus", "PRESENT"),
     ] + [("datasetKey", d) for d in datasets])
     grid = np.zeros(grid_shape(macro))
     tiles = tiles_for(macro)
@@ -272,6 +288,24 @@ def smooth_counts(grid, lats, sigma_km=SIGMA_KM, step=STEP):
         # gaussian_filter1d averages; the kernel mass turns that back into a count.
         out[r] = gaussian_filter1d(out[r], sx, mode="constant") * (2 * math.pi * sy * sx)
     return out
+
+
+def near_counts(grid, lats, km=RECORDED_KM):
+    """Records within ±km of each cell (a box; its width in cells grows with latitude)."""
+    rows = 2 * round(km / (KM_PER_DEG * STEP)) + 1
+    out = uniform_filter1d(grid.astype(float), rows, axis=0, mode="constant") * rows
+    for r, lat in enumerate(lats):
+        cols = 2 * round(km / (KM_PER_DEG * STEP * max(math.cos(math.radians(lat)), 0.2))) + 1
+        out[r] = uniform_filter1d(out[r], cols, mode="constant") * cols
+    return out
+
+
+def local_evidence(target, background, typical, lats):
+    """uint8 per cell from raw counts: 2 = the species has a record within RECORDED_KM;
+    1 = it has none, though its kingdom's records there would have held LOOKED_RECORDS of
+    it at `typical` share; 0 = none, and too few records to tell."""
+    looked = near_counts(background, lats) * typical >= LOOKED_RECORDS
+    return np.select([near_counts(target, lats) >= 0.5, looked], [2, 1], 0).astype(np.uint8)
 
 
 def possibility(target, background):
@@ -311,18 +345,33 @@ def casual_presence(target, background):
     return np.where(target > 0, gammaincc(np.maximum(target, 1e-12), background * RESCUE_SHARE * typical), 0.0)
 
 
-def range_prior(targets, backgrounds):
+def own_share_possibility(raw, target, background, split_column):
+    """possibility() with each side of `split_column` held to its own typical share; 0 on a
+    side with fewer than OWN_SHARE_RECORDS records, which has no share to speak of."""
+    out = np.zeros_like(target)
+    for side in (np.s_[:, :split_column], np.s_[:, split_column:]):
+        if raw[side].sum() < OWN_SHARE_RECORDS:
+            continue
+        own = possibility(target[side], background[side])
+        if own is not None:
+            out[side] = own
+    return out
+
+
+def range_prior(targets, backgrounds, own_local=None):
     """Prior in [0, 1] from smoothed counts at each scale, local first (SCALES_KM or a macro's own).
 
     The wider tests rule out ground with no records anywhere near it. They may not
     overrule records nearby, or they would average a mountain population away with
-    the lowlands around it; the blend keeps that hand-over free of edges.
+    the lowlands around it; the blend keeps that hand-over free of edges. `own_local`
+    (own_share_possibility) can lift the local test, so it too only counts near records.
     """
     local, *wider = (possibility(t, b) for t, b in zip(targets, backgrounds))
     if local is None or any(w is None for w in wider):
         return None
+    lifted = local if own_local is None else np.maximum(local, own_local)
     nearby = np.clip(targets[0], 0, 1)
-    return nearby * local + (1 - nearby) * np.minimum(local, np.minimum.reduce(wider))
+    return nearby * lifted + (1 - nearby) * np.minimum(local, np.minimum.reduce(wider))
 
 
 def kingdom_key(taxon_key):
@@ -330,14 +379,15 @@ def kingdom_key(taxon_key):
 
 
 def build_macro(macro, taxon_map, years, workers=4):
-    """{species: prior grid} for one macro region; species without evidence are left out."""
+    """({species: prior grid}, {species: local_evidence grid}) for one macro region; species
+    without evidence are left out."""
     lats = lat_centers(macro)
     scales = macro.get("scales_km", SCALES_KM)
-    backgrounds, casual_backgrounds, priors = {}, {}, {}
+    raw_backgrounds, backgrounds, casual_backgrounds, priors, local = {}, {}, {}, {}, {}
     for species, keys in taxon_map.items():
         kingdom = kingdom_key(keys[0])
         if kingdom not in backgrounds:
-            raw_bg = count_grid(macro, kingdom, years, workers)
+            raw_bg = raw_backgrounds[kingdom] = count_grid(macro, kingdom, years, workers)
             backgrounds[kingdom] = [smooth_counts(raw_bg, lats, s) for s in scales]
             casual_backgrounds[kingdom] = smooth_counts(
                 count_grid(macro, kingdom, years, workers, CASUAL_DATASETS), lats)
@@ -347,17 +397,24 @@ def build_macro(macro, taxon_map, years, workers=4):
         if not raw.sum():
             print(f"  [warn] {species}: no GBIF records -- check rangePrior.taxonKeys; no prior")
             continue
-        prior = range_prior([smooth_counts(raw, lats, s) for s in scales], backgrounds[kingdom])
+        targets = [smooth_counts(raw, lats, s) for s in scales]
+        own_local = None
+        if "split_lon" in macro:
+            column = round((macro["split_lon"] - macro["lon"][0]) / STEP)
+            own_local = own_share_possibility(raw, targets[0], backgrounds[kingdom][0], column)
+        prior = range_prior(targets, backgrounds[kingdom], own_local)
         if prior is None:
             print(f"  {species:22s} {int(raw.sum()):7d} records  SKIP (no cell with a record)")
             continue
         casual = smooth_counts(sum(count_grid(macro, k, years, workers, CASUAL_DATASETS) for k in keys), lats)
         presence = casual_presence(casual, casual_backgrounds[kingdom])
         priors[species] = np.maximum(prior, presence)
+        local[species] = local_evidence(raw, raw_backgrounds[kingdom],
+                                        typical_share(targets[0], backgrounds[kingdom][0]), lats)
         print(f"  {species:22s} {int(raw.sum()):7d} records  "
               f"land cells >0.5: {np.mean(priors[species] > 0.5):.0%}  "
               f"lifted by casual records: {np.mean(presence - prior > 0.1):.1%}")
-    return priors
+    return priors, local
 
 
 def method_of(macro):
@@ -365,13 +422,14 @@ def method_of(macro):
     return METHOD + "".join(f"+{km:g}km" for km in macro.get("scales_km", SCALES_KM)[len(SCALES_KM):])
 
 
-def to_npz(macro, priors, taxa):
+def to_npz(macro, priors, taxa, local):
     buf = io.BytesIO()
     species = sorted(priors)
     np.savez_compressed(
         buf, lat0=macro["lat"][0], lon0=macro["lon"][0], step=STEP,
         species=np.array(species), taxa=json.dumps(taxa, sort_keys=True), method=method_of(macro),
         priors=np.stack([np.rint(priors[s] * 255).astype(np.uint8) for s in species]),
+        local=np.stack([local[s] for s in species]),
     )
     return buf.getvalue()
 
@@ -449,10 +507,10 @@ def run(years=None, local_only=False, out_dir=".", force=False, workers=4):
     for code, macro in MACROS.items():
         taxa = macro_taxa(macro)
         print(f"[{code}] building range priors for {len(taxa)} species ({years})...")
-        priors = build_macro(macro, taxa, years, workers)
+        priors, local = build_macro(macro, taxa, years, workers)
         dest = (str(Path(out_dir) / f"{code}_range_priors.npz") if local_only
                 else curves.get_required_env(macro["env"]))
-        save(to_npz(macro, priors, taxa), dest)
+        save(to_npz(macro, priors, taxa, local), dest)
 
 
 def run_safely():

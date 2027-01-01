@@ -1,0 +1,62 @@
+// The season atlas: what stands on its scene beside the shared parts.
+.stage {
+  overflow: hidden;
+}
+.map {
+  position: absolute;
+  inset: 0;
+}
+// The month the map shows, beside the button that moves it; on a phone above.
+.strip {
+  flex-wrap: wrap;
+  @container (min-width: 46rem) {
+    flex-wrap: nowrap;
+  }
+}
+.month {
+  flex: 0 0 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--happy-50);
+  @container (min-width: 46rem) {
+    // Room for the longest month, so the strip never shifts.
+    flex: 0 0 14.5rem;
+    order: 1;
+    line-height: 3rem;
+    ~ * {
+      order: 2;
+    }
+    ~ button {
+      order: 0;
+    }
+  }
+}
+.key {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--happy-100);
+  > span {
+    flex: none;
+    width: 1.75rem;
+    height: 0.875rem;
+    border: 2px solid var(--happy-50);
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--happy-600) 30%, var(--band));
+  }
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}

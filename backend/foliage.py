@@ -42,7 +42,6 @@ build_spectacle_ground.py).
 """
 from __future__ import annotations
 
-import os
 from datetime import date
 
 import numpy as np
@@ -167,7 +166,7 @@ def anz_woods(land):
     with it near N. gunnii's records (the beech's first where both hold)."""
     g = anz_ground()
     corner = float(g["lat0"]), float(g["lon0"]), float(g["step"])
-    woods = land.loc[land["raster_val"].isin((*ANZ_LAND, *FAGUS_LAND)), ["raster_val", "geometry"]]
+    woods = land.loc[land["raster_val"].isin((*ANZ_LAND, *FAGUS_LAND))]
     middle = woods.geometry.representative_point()
     lat, lon = middle.y.to_numpy(), middle.x.to_numpy()
     fagus = _at(g["fagus"], *corner, lat, lon) & woods["raster_val"].isin(FAGUS_LAND).to_numpy()
@@ -193,8 +192,6 @@ def build_foliage(master_path, region_code, r2_prefix, to_pmtiles, upload,
     small summary, or None out of season or without land."""
     today = today or date.today()
     macro = bloom.NORMALS_MACRO[region_code]
-    if build_mbtiles is None:
-        build_mbtiles = bloom._tippecanoe if macro == "ANZ" else bloom._tippecanoe_mesh
     span = (season_south if region_code in SOUTH else season)(today)
     if span is None:
         print(f"Foliage: out of season on {today}, skipped.")
@@ -202,17 +199,16 @@ def build_foliage(master_path, region_code, r2_prefix, to_pmtiles, upload,
     if land is None:
         print("Foliage: no land cover handed over, skipped.")
         return None
+    if build_mbtiles is None:
+        # On a land file with zooms the towns take its tiles too: past their last zoom the woods would be gone.
+        as_towns = macro == "ANZ" and not bloom.is_zoomed(land)
+        build_mbtiles = bloom._tippecanoe if as_towns else bloom.mesh_tiler(land)
     first, last = span
     n_days = (last - first).days + 1
     if normals is None:
         normals = bloom.load_normals(region_code)
 
-    local, downloaded = bloom._local_master(master_path)
-    try:
-        cy, cx, elev, obs = bloom._cells(local, first, n_days)
-    finally:
-        if downloaded:
-            os.unlink(local)
+    cy, cx, elev, obs = bloom._cells(master_path, first, n_days)
     normal = bloom.daily_normals(normals, cy * bloom.CELL, cx * bloom.CELL, elev, first, n_days)
     tmean = np.where(np.isfinite(obs), obs, normal)
     del obs
@@ -233,17 +229,17 @@ def build_foliage(master_path, region_code, r2_prefix, to_pmtiles, upload,
     day0 = (first - bloom.EPOCH).days
     peak = day0 + peak_index(tmean, requirement)
     drawn = np.isfinite(peak) & grows
-    props = {"peak": peak[drawn], "elev": np.nan_to_num(elev[drawn])}
+    props = {"peak": peak, "elev": np.nan_to_num(elev)}
     if macro == "ANZ":
-        woods = anz_woods(land)
-        props["fagus_peak"] = (day0 + fagus_peak)[drawn]
-    else:
-        classes = (*EU_LAND, LARCH_LAND) if macro == "EU" else LAND
-        woods = land.loc[land["raster_val"].isin(classes), ["raster_val", "geometry"]]
-    features = []
-    if drawn.any():
-        steps = {"peak": bloom.PEAK_STEP, "fagus_peak": bloom.PEAK_STEP}
-        features = bloom._sample(cy[drawn], cx[drawn], props, woods, steps, empty=(cy[~drawn], cx[~drawn]))
+        props["fagus_peak"] = day0 + fagus_peak
+    steps = {"peak": bloom.PEAK_STEP, "fagus_peak": bloom.PEAK_STEP}
+
+    def coloured(part):
+        if macro == "ANZ":
+            woods = anz_woods(part)
+        else:
+            woods = part.loc[part["raster_val"].isin((*EU_LAND, LARCH_LAND) if macro == "EU" else LAND)]
+        features = sample(woods)
         if macro == "EU":
             middle = features.geometry.representative_point()
             conifer = features["raster_val"].to_numpy() == LARCH_LAND
@@ -253,19 +249,18 @@ def build_foliage(master_path, region_code, r2_prefix, to_pmtiles, upload,
             features["peak"] = np.where(features["fagus"], features["fagus_peak"], features["peak"])
             features = features[np.isfinite(features["peak"])]
         features = features.drop(columns=["raster_val", "elev", "fagus", "fagus_peak"], errors="ignore")
-        # Simplified multi-part pieces often cross themselves; buffer(0) mends them, where
-        # dropping them, as the forecast does, lost three in four woods. Some of Australia/New
-        # Zealand's are invalid before that (a hole outside its shell, where buffer(0) raises),
-        # so they are made valid first, as wattle's.
-        features["geometry"] = features.geometry.simplify(SIMPLIFY, preserve_topology=True).make_valid().buffer(0)
-        features = features[~features.is_empty]
-    print(f"Foliage {region_code}: {int(drawn.sum())} of {len(peak)} cells drawn, "
-          f"{len(features)} of {len(woods)} wood pieces coloured")
+        return bloom.smoothed(features, SIMPLIFY)
+
+    features = []
+    if drawn.any():
+        sample = bloom.sampler(land, cy, cx, props, drawn, steps)
+        features = map(coloured, bloom.parts(land))
     if macro == "ANZ" and drawn.any():
         ground = bloom.load_ground("foliage_towns", region_code)
         towns = bloom._bands(cy[drawn], cx[drawn], {"peak": peak[drawn]}, ground, {"peak": bloom.PEAK_STEP},
                              empty=(cy[~drawn], cx[~drawn]))
         print(f"Foliage {region_code}: {len(towns)} town bands")
-        features = pd.concat([features, towns], ignore_index=True)
+        features = [*features, towns]
     pieces = bloom.publish(features, region_code, "foliage", r2_prefix, to_pmtiles, upload, build_mbtiles)
+    print(f"Foliage {region_code}: {int(drawn.sum())} of {len(peak)} cells drawn, {pieces} pieces coloured")
     return {"cells": len(peak), "drawn": int(drawn.sum()), "pieces": pieces}

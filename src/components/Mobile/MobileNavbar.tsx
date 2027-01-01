@@ -8,6 +8,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useIsAppleMobile } from '@/hooks/use-apple-mobile';
 import { NAV_SURFACE_CLASS, NAV_SURFACE_CLASS_LIQUID } from '@/lib/nav-surface';
 import { navItems } from '@/lib/nav-items';
+import { menuPath } from '@/lib/seo-pages';
 import { cn } from '@/lib/utils';
 import { shouldShowOfflineFeatures } from '@/lib/feature-flags';
 
@@ -72,22 +73,26 @@ export default function MobileNavbar({ hidden }: MobileNavbarProps) {
           </li>
         )}
         {navItems(currentSpace(location.pathname), i18n.language).map(item => {
+          const pathname = menuPath(location.pathname);
+          // The entry's own page, or one below it (a data report).
+          const isAt = (url: string) =>
+            pathname === url || pathname.startsWith(`${url}/`);
           const isActive =
             item.icon === SettingsIcon
-              ? location.pathname.startsWith(item.url) ||
+              ? isAt(item.url) ||
                 (shouldShowOfflineFeatures &&
-                  location.pathname === `${basePath}offline`) ||
-                location.pathname === `${basePath}data` ||
-                location.pathname === `${basePath}spots` ||
-                location.pathname === `${basePath}instructions` ||
-                location.pathname === `${basePath}huerta/instructions` ||
-                location.pathname === `${basePath}support` ||
-                location.pathname === `${basePath}impressum` ||
-                location.pathname === `${basePath}privacy-policy` ||
-                location.pathname === `${basePath}termsuse`
+                  pathname === `${basePath}offline`) ||
+                isAt(`${basePath}species`) ||
+                pathname === `${basePath}spots` ||
+                pathname === `${basePath}instructions` ||
+                pathname === `${basePath}huerta/instructions` ||
+                pathname === `${basePath}support` ||
+                pathname === `${basePath}impressum` ||
+                pathname === `${basePath}privacy-policy` ||
+                pathname === `${basePath}termsuse`
               : item.url === IDENTIFY_PATH
                 ? isIsolatedPath(location.pathname)
-                : location.pathname === item.url;
+                : isAt(item.url);
           const Icon = item.icon;
           return (
             <li key={item.url} className='flex-1'>

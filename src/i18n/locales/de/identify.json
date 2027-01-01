@@ -1,10 +1,10 @@
 {
   "title": "Identifizieren",
   "page": {
-    "title": "Fund bestimmen",
-    "seoTitle": "Pilze und Pflanzen per Foto bestimmen",
-    "lead": "Fotografiere ihn und vergleiche die nächsten Treffer mit ihren gefährlichen Doppelgängern.",
-    "seoDescription": "Wilde Pilze und Pflanzen per Foto bestimmen, direkt auf deinem Gerät. Vergleiche die nächsten Treffer mit ihren giftigen Doppelgängern.",
+    "title": "Pilz oder Pflanze per Foto bestimmen",
+    "seoTitle": "Pilze bestimmen per Foto (auch Pflanzen)",
+    "lead": "Mach ein Foto und vergleiche die nächsten Treffer mit ihren gefährlichen Doppelgängern.",
+    "seoDescription": "Pilze und Pflanzen kostenlos per Foto bestimmen: Vergleiche die nächsten Treffer mit ihren giftigen Doppelgängern. Dein Foto verlässt nie dein Gerät.",
     "onDevice": "Läuft auf diesem Gerät",
     "noUpload": "Nichts wird hochgeladen",
     "offline": "Nach dem Download auch offline",
@@ -12,7 +12,8 @@
       "species": "erkannte Arten",
       "mushrooms": "der Pilzfunde",
       "plants": "der Pflanzenfunde",
-      "note": "Gemessen an bestätigten Beobachtungen in Europa und den USA."
+      "note": "Gemessen an bestätigten Beobachtungen in Europa und den USA.",
+      "noteAnz": "Gemessen an bestätigten Beobachtungen in Australien und Neuseeland."
     }
   },
   "plate": {
@@ -132,7 +133,11 @@
       "coprine": "Enthält Coprin, das den Abbau von Alkohol blockiert. Alkohol in den Stunden vor der Mahlzeit oder bis zu drei Tage danach verursacht Hitzewallungen, Herzrasen, Übelkeit und Erbrechen.",
       "ptaquiloside": "Enthält Ptaquilosid, das Krebs auslöst (Adlerfarn gilt als möglicherweise krebserregend für den Menschen), und ein Enzym, das Vitamin B1 zerstört. Kochen verringert das Gift, beseitigt es aber nicht.",
       "phototoxic": "Sein Saft verbrennt die Haut im Sonnenlicht: schmerzhafte Blasen und Narben, die jahrelang bleiben können. Fass ihn nie mit blosser Haut an und halte ihn von den Augen fern.",
-      "atractyloside": "Enthält Atractylosid, das Leber und Nieren versagen lässt. Es hat Menschen getötet, die sie für Wilde Artischocke hielten oder ihre Wurzel kauten."
+      "atractyloside": "Enthält Atractylosid, das Leber und Nieren versagen lässt. Es hat Menschen getötet, die sie für Wilde Artischocke hielten oder ihre Wurzel kauten.",
+      "karakin": "Der rohe Kern enthält Karakin, ein Nervengift. Es löst Erbrechen und Krämpfe aus und kann Arme und Beine dauerhaft lähmen. Die Beschwerden können erst Stunden später beginnen.",
+      "tutin": "Enthält Tutin, das Erbrechen und danach heftige Krampfanfälle auslöst. In Neuseeland sind Menschen daran gestorben, und es gibt kein Gegenmittel. Auch Honig aus Gegenden mit Tutu hat Menschen vergiftet.",
+      "cyanogenic": "Blätter und Samen setzen beim Zerreiben oder Kauen Blausäure frei. Schon wenig davon verursacht Kopfschmerzen, Schwindel und Erbrechen. Grössere Mengen können die Atmung lähmen.",
+      "treeNettle": "Die Brennhaare spritzen ein Gift ein, das auf die Nerven wirkt. Schon wenige Stiche schmerzen tagelang. Wer durch dichte Bestände lief, bekam Krämpfe, Schwäche und Atemnot. Ein Mann ist daran gestorben."
     },
     "checks": {
       "volva": "Grab den Stielfuss ganz aus, bis unter die Erde. Steckt er in einer häutigen Scheide oder einem aufgeblasenen Becher, ist das ein ernstes Warnzeichen.",
@@ -184,7 +189,19 @@
       "thornApple": "Achte auf Blätter, Blüten und Früchte. Der Stechapfel hat grosse, grob gezähnte Blätter, die unangenehm riechen, grosse weisse oder violette Trichterblüten und stachelige Samenkapseln. Amarantblätter sind glattrandig und oval, und seine Blüten sind dichte Ähren ohne Blütenblätter.",
       "thistleRosette": "Achte auf Stängel und Blüte. Die Wilde Artischocke bildet einen hohen, beblätterten Stängel mit grossen violetten Blütenköpfen. Iss nie eine Distelrosette ohne Stängel und nie eine Distelwurzel. Die tödliche Chamaeleon gummifer (Atractylis gummifera) blüht flach in der Mitte ihrer Rosette und hat eine dicke Wurzel mit klebrigem weissem Milchsaft.",
       "arumLeaf": "Achte auf das Blatt und seine Nerven. Der Aronstab hat grosse, glänzende, pfeilförmige Blätter mit netzartigen Nerven, oft dunkel gefleckt, und im Frühling einen Blütenkolben unter einer Haube. Sauerampferblätter sind kleiner und matt, mit spitzen, nach hinten zeigenden Zipfeln. Veilchenblätter sind herzförmig mit gewelltem Rand. Probier nie ein Blatt, um es zu prüfen.",
-      "plantainVeins": "Schau dir die Blattnerven an. Wegerichblätter haben fünf bis neun parallele Nerven, die sich beim Zerreissen wie Fäden herausziehen. Die Blätter sind glatt bis leicht behaart. Fingerhutblätter sind weich und flaumig, mit netzartigen Nerven, gezähntem Rand und einem geflügelten Stiel."
+      "plantainVeins": "Schau dir die Blattnerven an. Wegerichblätter haben fünf bis neun parallele Nerven, die sich beim Zerreissen wie Fäden herausziehen. Die Blätter sind glatt bis leicht behaart. Fingerhutblätter sind weich und flaumig, mit netzartigen Nerven, gezähntem Rand und einem geflügelten Stiel.",
+      "ghostFungus": "Nimm ein frisches Stück in einen völlig dunklen Raum und warte zehn Minuten. Der Geisterpilz (Omphalotus nidiformis) leuchtet schwach grün, ein Austernpilz nie. Alte oder trockene Exemplare leuchten oft nicht, fehlendes Leuchten beweist also nichts. Der Geisterpilz wächst in grossen Büscheln am Fuss von Bäumen, und sein cremefarbener Hut hat braune, violette oder bläuliche Flecken.",
+      "snowflake": "Schau dir Stängel und Blüten an und zerreib dann ein Blatt. Der Glöckchen-Lauch hat einen Stängel mit drei scharfen Kanten, einen grünen Streifen auf jedem Blütenblatt und riecht stark nach Knoblauch. Die Knotenblume hat keine scharfen Kanten, einen grünen Punkt an der Spitze jedes Blütenblatts und riecht nicht nach Knoblauch.",
+      "privet": "Zerreib ein Blatt und schau dir die Früchte an. Die Blätter der Lilly Pilly riechen stark, und ihre Früchte sind weiss, rosa oder hellviolett. Ligusterblätter riechen kaum, und die kleinen Beeren sind blauschwarz.",
+      "jerusalemCherry": "Schau dir Beere und Stängel an. Die Native Raspberry ist ein Häufchen winziger Perlen an einem stacheligen Stängel, und ihre Blätter sind dreigeteilt. Das Korallenbäumchen trägt einzelne glatte, glänzende Kugeln in Orange oder Rot und hat glatte, schmale Blätter ohne Stacheln.",
+      "karaka": "Schau dir Blätter und Früchte an. Kawakawa hat dünne, herzförmige Blätter, gegliederte Stängel und kleine orange Fruchtkolben. Karaka ist ein Baum mit dicken, ledrigen, ovalen Blättern und einzelnen ovalen, orangen Früchten von 3 bis 4 cm Länge.",
+      "tutu": "Schau, wie die Beeren hängen. Tutu hat lange, überhängende Schnüre kleiner, violettschwarzer Beeren und paarweise Blätter an vierkantigen Stängeln. Iss nie etwas davon und lutsch auch die Beeren nicht: Die Samen sind tödlich.",
+      "seaSpurge": "Brich einen Stängel ab. Die Strand-Wolfsmilch blutet weissen Milchsaft, der Haut und Augen verätzt, und hat schmale, graugrüne Blätter den ganzen geraden Stängel hinauf. Neuseeländer Spinat hat keinen Milchsaft. Seine Blätter sind breit, fleischig und pfeilförmig.",
+      "cherryLaurel": "Schau dir Blätter und Früchte an. Die Kirschpflaume hat kleine, dünne, fein gezähnte Blätter und runde Früchte von 2 bis 3 cm. Der Kirschlorbeer ist immergrün, mit grossen, glänzenden, ledrigen Blättern und violettschwarzen Früchten von etwa 1 cm, die aufgereiht an einer Traube sitzen.",
+      "treeNettle": "Achte auf Grösse und Stacheln, und fass sie nicht an. Die Baumnessel (Urtica ferox) ist ein verholzter Strauch bis 3 m Höhe mit langen weissen Stacheln an schmalen Blättern. Die Brennnessel ist eine weiche, etwa hüfthohe Pflanze mit kurzen, feinen Haaren.",
+      "hemlockFennel": "Prüfe jedes Mal Blüten, Stängel und Blätter. Fenchel hat gelbe Blüten, fadenfeine Blätter und kein Violett am Stängel. Der Gefleckte Schierling hat weisse Blüten, breitere Blattabschnitte und einen glatten Stängel mit violetten Flecken. Verlass dich nie nur auf den Geruch: Beide wachsen oft nebeneinander.",
+      "hemlockWatercress": "Schau dir Blätter und Blüten an. Die Blätter der Brunnenkresse bestehen aus wenigen rundlichen Blättchen, und ihre kleinen weissen Blüten stehen in kurzen Büscheln. Der Gefleckte Schierling hat Blätter so fein zerteilt wie Farn, schirmförmige Blütenstände und violette Flecken am Stängel.",
+      "puhaSpurge": "Schau dir Blätter und Blüten an. Beide haben weissen Milchsaft, er sagt dir also nichts. Die Gänsedistel hat tief eingeschnittene Blätter, die einen hohlen Stängel umfassen, und gelbe Blüten wie kleiner Löwenzahn. Die Garten-Wolfsmilch hat kleine, glatte, ovale Blätter und winzige grüne Blüten, und ihr Saft verätzt Haut und Augen."
     },
     "critical": {
       "lepiotaMacrolepiota": "Tödliche Schirmlinge der Gattung Lepiota gehören zu den gefährlichsten Doppelgängern des Parasolpilzes, und das war in unseren Tests der häufigste Fehler überhaupt. Ein echter Parasol ist gross, hat einen verschiebbaren Ring und einen schlangenhautartig genatterten Stiel. Kleine Exemplare mit glattem Stiel solltest du stehen lassen, auch wenn sie richtig aussehen.",
@@ -195,7 +212,8 @@
       "matsutakeSmithiana": "Unter den Treffern sind sowohl ein Matsutake als auch Amanita smithiana. Amanita smithiana zerstört die Nieren und wurde im pazifischen Nordwesten der USA für Matsutake gehalten. Riech daran und grab die ganze Stielbasis aus: Matsutake duftet würzig nach Zimt. Amanita smithiana nicht, und ihre Basis ist verdickt und läuft dann wurzelartig in den Boden aus, umgeben von weissen Hüllresten.",
       "puffballPair": "Unter den Treffern sind sowohl ein Riesenbovist als auch ein giftiger Doppelgänger. Schneide ihn zuerst von oben nach unten durch. Ein Bovist ist innen durchgehend rein weiss und gleichmässig. Ein violettschwarzes Inneres bedeutet einen Kartoffelbovist; die Umrisse von Hut, Lamellen und Stiel bedeuten einen jungen Wulstling wie den Knollenblätterpilz, der tödlich sein kann.",
       "rampsPair": "Unter den Treffern sind sowohl Ramp-Lauch als auch ein giftiger Doppelgänger. Maiglöckchen, Grüner Germer und Herbstzeitlose haben ähnliche Blätter und sind alle drei giftig. Zerreib ein Blatt: Ramp-Lauch riecht stark nach Zwiebel oder Knoblauch, die Doppelgänger nicht. Das Maiglöckchen hat zwei Blätter, die einen einzigen Stiel umhüllen; Germerblätter sind tief gefaltet und sitzen an einem kräftigen Stängel.",
-      "fiddleheadBracken": "Unter den Treffern sind sowohl Straussenfarn-Triebe als auch Adlerfarn. Adlerfarn löst Krebs aus und ist kein essbarer Farntrieb. Straussenfarn-Triebe sind glatt, mit braunen, papierartigen Schuppen und einer tiefen U-förmigen Rinne im Stiel; Adlerfarn ist behaart und verzweigt sich an der Spitze dreiteilig."
+      "fiddleheadBracken": "Unter den Treffern sind sowohl Straussenfarn-Triebe als auch Adlerfarn. Adlerfarn löst Krebs aus und ist kein essbarer Farntrieb. Straussenfarn-Triebe sind glatt, mit braunen, papierartigen Schuppen und einer tiefen U-förmigen Rinne im Stiel; Adlerfarn ist behaart und verzweigt sich an der Spitze dreiteilig.",
+      "hemlockPair": "Der Gefleckte Schierling (Conium maculatum) ist tödlich und wächst oft direkt neben Fenchel und Brunnenkresse. Weisse, schirmförmige Blütenstände oder violette Flecken auf einem glatten Stängel bedeuten Schierling. Siehst du eines davon, lass die Pflanze stehen. Junger Schierling zeigt manchmal keines von beiden, lass also jede Pflanze stehen, bei der du unsicher bist."
     }
   }
 }

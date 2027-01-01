@@ -1,10 +1,10 @@
 {
   "title": "Identify",
   "page": {
-    "title": "Identify a find",
-    "seoTitle": "Identify mushrooms and plants from a photo",
-    "lead": "Photograph it, then compare the closest matches with their dangerous look-alikes.",
-    "seoDescription": "Identify wild mushrooms and plants from a photo, on your own device. Compare the closest matches with their toxic look-alikes.",
+    "title": "Identify a mushroom or plant by picture",
+    "seoTitle": "Mushroom identifier by picture (plants too)",
+    "lead": "Take a picture, then compare the closest matches with their dangerous look-alikes.",
+    "seoDescription": "Free mushroom and plant identifier: take a picture and compare the closest matches with their toxic look-alikes. Your photo never leaves your device.",
     "onDevice": "Runs on this device",
     "noUpload": "Nothing is uploaded",
     "offline": "Works offline once downloaded",
@@ -12,7 +12,8 @@
       "species": "species recognized",
       "mushrooms": "of mushroom sightings",
       "plants": "of plant sightings",
-      "note": "Across verified records in Europe and the US."
+      "note": "Across verified records in Europe and the US.",
+      "noteAnz": "Across verified records in Australia and New Zealand."
     }
   },
   "plate": {
@@ -132,7 +133,11 @@
       "coprine": "Contains coprine, which stops the body breaking down alcohol. Alcohol drunk in the hours before the meal or up to three days after it causes flushing, a racing heart, nausea and vomiting.",
       "ptaquiloside": "Contains ptaquiloside, which causes cancer (bracken is rated possibly carcinogenic to humans). It also contains an enzyme that destroys vitamin B1. Cooking lowers the toxin but does not remove it.",
       "phototoxic": "Its sap burns skin in sunlight: painful blisters and scars that can last for years. Do not touch it with bare skin and keep it away from the eyes.",
-      "atractyloside": "Contains atractyloside, which shuts down the liver and kidneys. It has killed people who mistook it for wild artichoke or chewed its root."
+      "atractyloside": "Contains atractyloside, which shuts down the liver and kidneys. It has killed people who mistook it for wild artichoke or chewed its root.",
+      "karakin": "The raw kernel contains karakin, a nerve poison. It causes vomiting and convulsions and can leave the limbs paralysed for good. Symptoms can start hours later.",
+      "tutin": "Contains tutin, which causes vomiting and then violent seizures. It has killed people in New Zealand and there is no antidote. Honey made where tutu grows has poisoned people too.",
+      "cyanogenic": "The leaves and seeds release cyanide when crushed or chewed. A small amount causes headache, dizziness and vomiting. A large amount can stop the breathing.",
+      "treeNettle": "Its stinging hairs inject a poison that acts on the nerves. A few stings hurt for days. Walking through a thick patch has caused cramps, weakness and trouble breathing, and one man died of it."
     },
     "checks": {
       "volva": "Dig out the very base of the stem, below ground. If it sits in a sac-like bag or a swollen cup, take that as a serious warning.",
@@ -184,7 +189,19 @@
       "thornApple": "Look at the leaves, flowers and fruit. Thorn apple has big, coarsely toothed leaves that smell unpleasant, large white or violet trumpet flowers and spiny seed pods. Amaranth leaves are smooth-edged ovals and its flowers are dense spikes with no petals.",
       "thistleRosette": "Look at the stem and the flower. Wild artichoke grows a tall, leafy stem with big purple flower heads. Never eat a thistle rosette without a stem, or a thistle root. The deadly Chamaeleon gummifer (Atractylis gummifera) flowers flat in the middle of its rosette and has a thick root with sticky white sap.",
       "arumLeaf": "Look at the leaf and its veins. Lords-and-ladies has large, shiny, arrow-shaped leaves with a net of veins (often with dark spots) and a hooded flower spike in spring. Sorrel leaves are smaller and matt, with sharp lobes pointing backwards. Violet leaves are heart-shaped with wavy edges. Never taste a leaf to check.",
-      "plantainVeins": "Look at the leaf veins. Plantain leaves have five to nine parallel veins that pull out like strings when you tear the leaf. The leaves are smooth to slightly hairy. Foxglove leaves are soft and downy, with a net of veins, toothed edges and a winged stalk."
+      "plantainVeins": "Look at the leaf veins. Plantain leaves have five to nine parallel veins that pull out like strings when you tear the leaf. The leaves are smooth to slightly hairy. Foxglove leaves are soft and downy, with a net of veins, toothed edges and a winged stalk.",
+      "ghostFungus": "Take a fresh piece into a completely dark room and wait ten minutes. The ghost fungus glows a faint green and an oyster mushroom never does. Old or dry ones may not glow, so no glow proves nothing. The ghost fungus grows in big clumps at the foot of trees and its cream cap has brown, purple or bluish patches.",
+      "snowflake": "Look at the stem and the flowers, then crush a leaf. Three-cornered garlic has a stem with three sharp edges, a green stripe down each petal and a strong smell of garlic. Snowflake has no sharp edges, a green spot at the tip of each petal and no garlic smell.",
+      "privet": "Crush a leaf and look at the fruit. Lilly pilly leaves smell strong and its fruit is white, pink or mauve. Privet leaves have no strong smell and its small berries are blue-black.",
+      "jerusalemCherry": "Look at the berry and the stem. A native raspberry is a cluster of tiny beads on a prickly stem and its leaves are divided into three. Jerusalem cherry has a single smooth, shiny ball, orange or red, with smooth narrow leaves and no prickles.",
+      "karaka": "Look at the leaves and the fruit. Kawakawa has thin, heart-shaped leaves, jointed stems and small orange fruit spikes. Karaka is a tree with thick, leathery, oval leaves and single oval orange fruits 3 to 4 cm long.",
+      "tutu": "Look at how the berries hang. Tutu has long, drooping strings of small purple-black berries and pairs of leaves on square stems. Never eat any part of it and don't suck the berries: the seeds are deadly.",
+      "seaSpurge": "Break a stem. Sea spurge bleeds white sap that burns skin and eyes and has narrow grey-green leaves all the way up a straight stem. Warrigal greens have no milky sap. Their leaves are broad, fleshy and shaped like an arrowhead.",
+      "cherryLaurel": "Look at the leaves and the fruit. Cherry plum has small, thin, finely toothed leaves and round fruit 2 to 3 cm across. Cherry laurel is evergreen, with big, glossy, leathery leaves and purple-black fruit about 1 cm across, lined up along a spike.",
+      "treeNettle": "Look at the size and the spines, and don't touch. The tree nettle is a woody shrub up to 3 m tall with long white spines on narrow leaves. Common nettle is a soft plant about waist-high with short, fine hairs.",
+      "hemlockFennel": "Check the flowers, the stem and the leaves every time. Fennel has yellow flowers, leaves as fine as thread and no purple on the stem. Hemlock has white flowers, wider leaf segments and a smooth stem with purple blotches. Never go by smell alone: the two often grow side by side.",
+      "hemlockWatercress": "Look at the leaves and the flowers. Watercress leaves are made of a few rounded leaflets and its small white flowers sit in short clusters. Hemlock has leaves cut as finely as a fern, umbrella-shaped flower heads and purple blotches on the stem.",
+      "puhaSpurge": "Look at the leaves and the flowers. Both have white sap, so sap tells you nothing. Sow thistle has deeply cut leaves that clasp a hollow stem and yellow flowers like small dandelions. Petty spurge has small, smooth, oval leaves and tiny green flowers, and its sap burns skin and eyes."
     },
     "critical": {
       "lepiotaMacrolepiota": "Deadly Lepiota species are among the most dangerous look-alikes for the Parasol mushroom and this was the single most frequent mistake in our testing. A true Parasol is large, with a movable ring and a snakeskin-patterned stem. Small specimens with a plain stem should be left alone even if they look right.",
@@ -195,7 +212,8 @@
       "matsutakeSmithiana": "Both a matsutake and Amanita smithiana are among the matches. Amanita smithiana destroys the kidneys and has been picked for matsutake in the Pacific Northwest. Smell it and dig out the whole base: a matsutake smells spicy, like cinnamon. Amanita smithiana does not. Its base swells and then tapers into the soil like a root, ringed with white scraps of veil.",
       "puffballPair": "Both a giant puffball and a poisonous look-alike are among the matches. Cut it in half from top to bottom before anything else. A puffball is pure white and even all the way through. A purple-black interior means an earthball; the outline of a cap, gills and stem means a young Amanita, which can be deadly.",
       "rampsPair": "Both ramps and a poisonous look-alike are among the matches. Lily of the valley, false hellebore and autumn crocus have similar leaves. All three are toxic. Crush a leaf: ramps smell strongly of onion or garlic, the look-alikes do not. Lily of the valley has two leaves wrapped around one stalk; false hellebore leaves are deeply pleated and climb a stout stem.",
-      "fiddleheadBracken": "Both ostrich fern fiddleheads and bracken are among the matches. Bracken causes cancer and is not a fiddlehead to eat. Ostrich fern fiddleheads are smooth, with brown papery scales and a deep U-shaped groove inside the stem; bracken is fuzzy and branches in three at the top."
+      "fiddleheadBracken": "Both ostrich fern fiddleheads and bracken are among the matches. Bracken causes cancer and is not a fiddlehead to eat. Ostrich fern fiddleheads are smooth, with brown papery scales and a deep U-shaped groove inside the stem; bracken is fuzzy and branches in three at the top.",
+      "hemlockPair": "Hemlock (Conium maculatum) kills, and it often grows right beside fennel and watercress. White flowers in the shape of an umbrella or purple blotches on a smooth stem mean hemlock. If you see either, leave the plant. A young hemlock may show neither, so leave any plant you are not sure of."
     }
   }
 }

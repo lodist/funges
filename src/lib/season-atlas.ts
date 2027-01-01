@@ -20,7 +20,7 @@ export interface AtlasPlaceSummary {
   kind: 'continent' | 'country' | 'state';
   name: string;
   iso: string | null;
-  continent: 'EU' | 'US' | 'ANZ';
+  continent: 'EU' | 'US' | 'ANZ' | 'RU';
   species: string[];
 }
 
@@ -29,6 +29,7 @@ const CONTINENT_KEYS = {
   EU: 'europe',
   US: 'unitedStates',
   ANZ: 'regions.ANZ',
+  RU: 'regions.RU',
 } as const;
 
 export interface AtlasIndex {
@@ -43,6 +44,8 @@ export interface AtlasPlace extends Omit<AtlasPlaceSummary, 'species'> {
   frame: [number, number];
   /** outline rings, [lon, lat] points */
   land: [number, number][][];
+  /** A continent's `land` by place, in its order: [place id, ring count]. */
+  parts?: [string | null, number][];
   species: Record<string, AtlasCurve>;
 }
 
@@ -72,7 +75,11 @@ export function placeLabel(
     try {
       regionNames.set(
         language,
-        new Intl.DisplayNames([language], { type: 'region' })
+        // Plain `pt` names countries as Brazil does (Polônia); the app's
+        // Portuguese is Portugal's.
+        new Intl.DisplayNames([language === 'pt' ? 'pt-PT' : language], {
+          type: 'region',
+        })
       );
     } catch {
       regionNames.set(language, null);
@@ -110,7 +117,67 @@ export function seasonSentences(
         last: span(windows[windows.length - 1]),
       })
     );
-  return lines;
+  // A short month brings its own full stop ("июль–сент."): not a second one.
+  return lines.map(line => line.replace(/\.\.$/, '.'));
+}
+
+/** A curve's main season(s) in a few characters: "Jul–Oct", "May–Jun, Sep–Oct". */
+export function curveMonths(
+  curve: number[],
+  language: string,
+  say: Say
+): string {
+  const windows = seasonWindows(curve, IN_SEASON);
+  if (windows.length === 1 && windows[0][0] === 0 && windows[0][1] === 11)
+    return say('atlas.allYearShort');
+  return windows
+    .map(([a, b]) =>
+      a === b ? shortMonth(a, language) : monthRange([a, b], language)
+    )
+    .join(', ');
+}
+const shortMonth = (month: number, language: string) =>
+  new Intl.DateTimeFormat(language, { month: 'short' }).format(
+    new Date(2026, month, 15)
+  );
+
+/** An atlas page's title in search and on the tab: its heading, then the
+ *  answer people came for. */
+export const atlasTitle = (
+  heading: string,
+  curve: number[],
+  language: string,
+  say: Say
+): string =>
+  say('atlas.seoTitle', {
+    title: heading,
+    months: curveMonths(curve, language, say),
+    month: shortMonth(curve.indexOf(Math.max(...curve)), language),
+  });
+
+/** The places to name for a species on its own page: those in `first`, then on
+ *  each continent the ones with most finds. None where it is hardly ever seen. */
+export function bestPlaces(
+  places: AtlasPlaceSummary[],
+  curveOf: (place: string) => AtlasCurve | undefined,
+  first: string[],
+  perContinent = 6
+): { place: AtlasPlaceSummary; entry: AtlasCurve }[] {
+  const known = places
+    .map(place => ({ place, entry: curveOf(place.id) }))
+    .filter(
+      (p): p is { place: AtlasPlaceSummary; entry: AtlasCurve } =>
+        (p.entry?.records ?? 0) >= RARE_RECORDS
+    )
+    .sort((a, b) => b.entry.records - a.entry.records);
+  const own = known.filter(p => first.includes(p.place.id));
+  const count: Record<string, number> = {};
+  const rest = known.filter(p => {
+    if (own.includes(p)) return false;
+    count[p.place.continent] = (count[p.place.continent] ?? 0) + 1;
+    return count[p.place.continent] <= perContinent;
+  });
+  return [...own, ...rest];
 }
 
 /** How many local finds a curve rests on, in words. */

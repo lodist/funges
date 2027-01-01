@@ -10,7 +10,7 @@ export const Route = createFileRoute('/huerta_/map')({
     crop: z.optional(z.string()),
   }),
   component: () => (
-    <HuertaGate>
+    <HuertaGate page='map'>
       <HuertaMapPage />
     </HuertaGate>
   ),

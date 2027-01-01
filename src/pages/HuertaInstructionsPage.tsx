@@ -79,6 +79,8 @@ const KEY_DATASETS = [
 // (public/huerta/guide/planner-<lang>.webp), all cut to the same 1001 × 1120
 // frame; the words differ in length, so each has its own spots.
 const SHOT = { width: 1001, height: 1120 };
+// The settings wrap onto more lines in Russian.
+const SHOT_HEIGHTS: Record<string, number> = { ru: 1250 };
 const GARDEN_PARTS = [
   'size',
   'auto',
@@ -227,6 +229,48 @@ const SPOTS: Record<string, Spots> = {
     [960, 815],
     [728, 879],
     [741, 1023],
+  ],
+  pl: [
+    [30, 26],
+    [477, 20],
+    [653, 20],
+    [895, 217],
+    [353, 301],
+    [144, 398],
+    [525, 398],
+    [525, 444],
+    [421, 592],
+    [310, 824],
+    [70, 895],
+    [887, 393],
+    [855, 569],
+    [983, 634],
+    [982, 691],
+    [670, 815],
+    [969, 815],
+    [727, 879],
+    [740, 1023],
+  ],
+  ru: [
+    [30, 26],
+    [443, 20],
+    [661, 20],
+    [259, 273],
+    [358, 357],
+    [144, 454],
+    [522, 454],
+    [525, 500],
+    [421, 648],
+    [299, 880],
+    [82, 951],
+    [897, 449],
+    [847, 625],
+    [983, 690],
+    [982, 747],
+    [670, 891],
+    [837, 943],
+    [773, 1007],
+    [736, 1151],
   ],
 };
 const NUMBER =
@@ -422,7 +466,7 @@ export default function HuertaInstructionsPage() {
                     src={`${import.meta.env.BASE_URL}huerta/guide/planner-${shot}.webp`}
                     alt={t('huerta.garden.picture.alt')}
                     width={SHOT.width}
-                    height={SHOT.height}
+                    height={SHOT_HEIGHTS[shot] ?? SHOT.height}
                     loading='lazy'
                     className='block h-auto w-full rounded-lg border border-border'
                   />
@@ -436,7 +480,7 @@ export default function HuertaInstructionsPage() {
                       )}
                       style={{
                         left: `${(x / SHOT.width) * 100}%`,
-                        top: `${(y / SHOT.height) * 100}%`,
+                        top: `${(y / (SHOT_HEIGHTS[shot] ?? SHOT.height)) * 100}%`,
                       }}
                     >
                       {i + 1}

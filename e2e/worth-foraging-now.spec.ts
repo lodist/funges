@@ -64,26 +64,31 @@ test.describe('worth foraging now page', () => {
     await page.goto('/worth-foraging-now');
     // Wait for loading to disappear
     await expect(page.getByText(/loading/i)).not.toBeVisible({ timeout: 5000 });
-    // At least one recommendation card should be present
-    await expect(
-      page.getByText(/why this is worth your time/i).first()
-    ).toBeVisible();
+    // The three species of the mock data, best first
+    const picks = page.getByRole('heading', {
+      level: 2,
+      name: /^(Morel|Nettle|Golden Chanterelle)$/,
+    });
+    await expect(picks).toHaveText(['Morel', 'Nettle', 'Golden Chanterelle']);
   });
 
   test('shows the focus selector and allows switching', async ({ page }) => {
     await page.goto('/worth-foraging-now');
     await expect(page.getByText(/loading/i)).not.toBeVisible({ timeout: 5000 });
 
-    const select = page.getByRole('combobox');
-    await expect(select).toBeVisible();
+    const nettle = page.getByRole('heading', { name: 'Nettle', level: 2 });
+    await expect(nettle).toBeVisible();
 
-    // Switch to Mushrooms focus
-    await select.click();
-    await page.getByRole('option', { name: /mushrooms/i }).click();
+    const mushrooms = page
+      .getByRole('group', { name: 'Focus' })
+      .getByRole('button', { name: 'Mushrooms' });
+    await mushrooms.click();
 
-    // The page should still show recommendations (not crash)
+    // Mushrooms only: the nettle goes, the morel stays
+    await expect(mushrooms).toHaveAttribute('aria-pressed', 'true');
+    await expect(nettle).toHaveCount(0);
     await expect(
-      page.getByRole('heading', { name: /worth foraging now/i })
+      page.getByRole('heading', { name: 'Morel', level: 2 })
     ).toBeVisible();
   });
 

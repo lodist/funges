@@ -1,10 +1,10 @@
 {
   "title": "Identifica",
   "page": {
-    "title": "Identifica un ritrovamento",
-    "seoTitle": "Riconosci funghi e piante da una foto",
-    "lead": "Fotografalo, poi confronta le corrispondenze più vicine con i loro sosia pericolosi.",
-    "seoDescription": "Identifica funghi e piante selvatiche da una foto, sul tuo dispositivo. Confronta le corrispondenze più vicine con i loro sosia tossici.",
+    "title": "Riconosci un fungo o una pianta da una foto",
+    "seoTitle": "Riconoscere i funghi da una foto (e le piante)",
+    "lead": "Scatta una foto, poi confronta le corrispondenze più vicine con i loro sosia pericolosi.",
+    "seoDescription": "Riconosci gratis funghi e piante da una foto e confronta le corrispondenze più vicine con i loro sosia tossici. La foto non lascia mai il tuo dispositivo.",
     "onDevice": "Funziona su questo dispositivo",
     "noUpload": "Non viene caricato nulla",
     "offline": "Funziona offline dopo il download",
@@ -12,7 +12,8 @@
       "species": "specie riconosciute",
       "mushrooms": "degli avvistamenti di funghi",
       "plants": "degli avvistamenti di piante",
-      "note": "Sulle segnalazioni verificate in Europa e negli USA."
+      "note": "Sulle segnalazioni verificate in Europa e negli USA.",
+      "noteAnz": "Sulle segnalazioni verificate in Australia e Nuova Zelanda."
     }
   },
   "plate": {
@@ -132,7 +133,11 @@
       "coprine": "Contiene coprina, che impedisce all'organismo di smaltire l'alcol. L'alcol bevuto nelle ore prima del pasto o fino a tre giorni dopo provoca vampate, battito accelerato, nausea e vomito.",
       "ptaquiloside": "Contiene ptachiloside, che provoca il cancro (la felce aquilina è classificata come possibile cancerogeno per l'uomo), e un enzima che distrugge la vitamina B1. La cottura riduce la tossina ma non la elimina.",
       "phototoxic": "La sua linfa brucia la pelle alla luce del sole: vesciche dolorose e cicatrici che possono durare anni. Non toccarla mai a pelle nuda e tienila lontana dagli occhi.",
-      "atractyloside": "Contiene atractiloside, che blocca fegato e reni. Ha ucciso persone che l'avevano scambiata per carciofo selvatico o ne avevano masticato la radice."
+      "atractyloside": "Contiene atractiloside, che blocca fegato e reni. Ha ucciso persone che l'avevano scambiata per carciofo selvatico o ne avevano masticato la radice.",
+      "karakin": "Il nocciolo crudo contiene karakina, un veleno per i nervi. Provoca vomito e convulsioni e può lasciare braccia e gambe paralizzate per sempre. I sintomi possono comparire dopo ore.",
+      "tutin": "Contiene tutina, che provoca vomito e poi convulsioni violente. In Nuova Zelanda ha ucciso delle persone e non esiste antidoto. Anche il miele prodotto dove cresce il tutu ha avvelenato delle persone.",
+      "cyanogenic": "Le foglie e i semi liberano cianuro quando li schiacci o li mastichi. Una piccola quantità provoca mal di testa, capogiri e vomito. Una quantità grande può bloccare il respiro.",
+      "treeNettle": "I suoi peli urticanti iniettano un veleno che agisce sui nervi. Poche punture fanno male per giorni. Attraversare una macchia fitta ha causato crampi, debolezza e difficoltà a respirare. Un uomo ne è morto."
     },
     "checks": {
       "volva": "Tira fuori il fungo intero, compresa la base del gambo che sta sotto terra. Se la base sta dentro una specie di sacco o in una coppa rigonfia, è un serio campanello d'allarme.",
@@ -184,7 +189,19 @@
       "thornApple": "Guarda le foglie, i fiori e i frutti. Lo stramonio ha foglie grandi a denti grossi, con un odore sgradevole. Ha grandi fiori a tromba bianchi o viola e capsule spinose. L'amaranto ha foglie ovali con il bordo liscio e i fiori sono spighe fitte senza petali.",
       "thistleRosette": "Guarda il fusto e il fiore. Il carciofo selvatico fa un fusto alto e pieno di foglie, con grandi capolini viola. Non mangiare mai una rosetta di cardo senza fusto, né la radice di un cardo. La masticogna, Chamaeleon gummifer (Atractylis gummifera), è mortale. Fiorisce piatta al centro della rosetta e ha una radice grossa con un lattice bianco e appiccicoso.",
       "arumLeaf": "Guarda la foglia e le sue venature. Il gigaro ha foglie grandi e lucide a forma di freccia, con le venature a rete e spesso macchie scure. In primavera fa una spiga di fiori avvolta in un cappuccio. Le foglie di acetosa sono più piccole e opache, con lobi appuntiti rivolti all'indietro. Le foglie di viola sono a cuore, con il bordo ondulato. Non assaggiare mai una foglia per controllare.",
-      "plantainVeins": "Guarda le venature della foglia. La piantaggine ha da cinque a nove venature parallele che escono come fili quando strappi la foglia. Le foglie sono lisce o appena pelose. Le foglie di digitale sono morbide e vellutate, con le venature a rete, il bordo dentato e il picciolo alato."
+      "plantainVeins": "Guarda le venature della foglia. La piantaggine ha da cinque a nove venature parallele che escono come fili quando strappi la foglia. Le foglie sono lisce o appena pelose. Le foglie di digitale sono morbide e vellutate, con le venature a rete, il bordo dentato e il picciolo alato.",
+      "ghostFungus": "Porta un pezzo fresco in una stanza completamente buia e aspetta dieci minuti. Il fungo fantasma (Omphalotus nidiformis) emette una debole luce verde, un pleurotus mai. Quelli vecchi o secchi possono non brillare, quindi se non brilla non prova nulla. Il fungo fantasma cresce in grossi cespi ai piedi degli alberi e il suo cappello crema ha macchie marroni, viola o bluastre.",
+      "snowflake": "Guarda il fusto e i fiori, poi stropiccia una foglia. L'aglio triquetro ha un fusto con tre spigoli netti, una riga verde su ogni petalo e un forte odore di aglio. Il campanellino estivo non ha spigoli netti, ha una macchia verde sulla punta di ogni petalo e non sa di aglio.",
+      "privet": "Stropiccia una foglia e guarda i frutti. Le foglie del lilly pilly hanno un odore forte e i suoi frutti sono bianchi, rosa o malva. Le foglie del ligustro non sanno quasi di nulla e le sue piccole bacche sono nero-bluastre.",
+      "jerusalemCherry": "Guarda la bacca e il fusto. La native raspberry è un grappolo di perline su un fusto spinoso e le sue foglie sono divise in tre. La ciliegia di Gerusalemme è una sola pallina liscia e lucida, arancione o rossa, con foglie lisce e strette e senza spine.",
+      "karaka": "Guarda le foglie e i frutti. Il kawakawa ha foglie sottili a forma di cuore, fusti con nodi e piccole spighe di frutti arancioni. Il karaka è un albero con foglie ovali, spesse e coriacee e singoli frutti arancioni ovali lunghi 3–4 cm.",
+      "tutu": "Guarda come pendono le bacche. Il tutu ha lunghi fili pendenti di piccole bacche nero-violacee e foglie a coppie su fusti quadrati. Non mangiarne mai nessuna parte e non succhiare le bacche: i semi sono mortali.",
+      "seaSpurge": "Spezza un fusto. L'euforbia marittima perde un lattice bianco che brucia la pelle e gli occhi e ha foglie strette e grigioverdi lungo tutto il fusto dritto. Lo spinacio della Nuova Zelanda non ha lattice. Le sue foglie sono larghe, carnose e a punta di freccia.",
+      "cherryLaurel": "Guarda le foglie e i frutti. Il mirabolano ha foglie piccole e sottili, con denti fini, e frutti rotondi di 2–3 cm. Il lauroceraso è sempreverde, con foglie grandi, lucide e coriacee e frutti nero-violacei di circa 1 cm, in fila lungo una spiga.",
+      "treeNettle": "Guarda le dimensioni e gli aculei e non toccarla. L'ortica arborea (Urtica ferox) è un arbusto legnoso alto fino a 3 m, con lunghi aculei bianchi su foglie strette. L'ortica comune è una pianta tenera, alta fino alla vita, con peli corti e sottili.",
+      "hemlockFennel": "Controlla ogni volta i fiori, il fusto e le foglie. Il finocchietto ha fiori gialli, foglie sottili come fili e niente viola sul fusto. La cicuta ha fiori bianchi, foglie con segmenti più larghi e un fusto liscio con macchie viola. Non fidarti mai solo dell'odore: spesso crescono fianco a fianco.",
+      "hemlockWatercress": "Guarda le foglie e i fiori. Le foglie del crescione hanno poche foglioline tondeggianti e i suoi fiorellini bianchi stanno in grappoli corti. La cicuta ha foglie frastagliate come una felce, fiori a ombrello e macchie viola sul fusto.",
+      "puhaSpurge": "Guarda le foglie e i fiori. Entrambe hanno il lattice bianco, quindi quello non ti dice nulla. Il grespino ha foglie molto incise che abbracciano un fusto cavo e fiori gialli come piccoli denti di leone. L'euforbia minore ha foglie piccole, lisce e ovali e minuscoli fiori verdi, e il suo lattice brucia la pelle e gli occhi."
     },
     "critical": {
       "lepiotaMacrolepiota": "Le Lepiota mortali sono tra i sosia più pericolosi della mazza di tamburo, e nei nostri test è stato l'errore più frequente in assoluto. Una vera mazza di tamburo è grande, con un anello scorrevole e un gambo con disegno a pelle di serpente. Gli esemplari piccoli con il gambo liscio vanno lasciati dove sono, anche se sembrano quelli giusti.",
@@ -195,7 +212,8 @@
       "matsutakeSmithiana": "Tra le corrispondenze ci sono sia un matsutake sia l'Amanita smithiana. L'Amanita smithiana distrugge i reni ed è stata raccolta al posto del matsutake nel Nord-Ovest del Pacifico. Annusalo ed estrai tutta la base: il matsutake ha un profumo speziato di cannella. L'Amanita smithiana no, e la sua base si ingrossa e poi si assottiglia nel terreno come una radice, cinta da brandelli bianchi di velo.",
       "puffballPair": "Tra le corrispondenze ci sono sia una vescia gigante sia un sosia velenoso. Prima di tutto tagliala a metà dall'alto in basso. Una vescia è bianca e uniforme fino al centro. Un interno nero-violaceo indica uno Scleroderma; la sagoma di cappello, lamelle e gambo indica una giovane amanita, che può essere mortale.",
       "rampsPair": "Tra le corrispondenze ci sono sia l'aglio selvatico americano sia un sosia velenoso. Mughetto, veratro verde e colchico hanno foglie simili e sono tutti e tre tossici. Schiaccia una foglia: l'aglio selvatico americano sa fortemente di cipolla o aglio, i sosia no. Il mughetto ha due foglie avvolte attorno a un unico stelo; le foglie del veratro sono profondamente pieghettate e salgono lungo un fusto robusto.",
-      "fiddleheadBracken": "Tra le corrispondenze ci sono sia i germogli della felce penna di struzzo sia la felce aquilina. La felce aquilina provoca il cancro e non va mangiata. I germogli della felce penna di struzzo sono lisci, con squame brune cartacee e una profonda scanalatura a U nel fusto; la felce aquilina è pelosa e in cima si divide in tre."
+      "fiddleheadBracken": "Tra le corrispondenze ci sono sia i germogli della felce penna di struzzo sia la felce aquilina. La felce aquilina provoca il cancro e non va mangiata. I germogli della felce penna di struzzo sono lisci, con squame brune cartacee e una profonda scanalatura a U nel fusto; la felce aquilina è pelosa e in cima si divide in tre.",
+      "hemlockPair": "La cicuta (Conium maculatum) uccide e spesso cresce proprio accanto al finocchietto e al crescione. Fiori bianchi a ombrello o macchie viola su un fusto liscio indicano la cicuta. Se vedi uno di questi segni, lascia la pianta. Una cicuta giovane può non mostrarne nessuno, quindi lascia ogni pianta di cui non sei sicuro."
     }
   }
 }
