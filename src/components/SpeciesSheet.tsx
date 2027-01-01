@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -12,20 +11,13 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ScorecardLine } from '@/components/ForecastScorecard';
 import { ConditionsMeter, SeasonBar } from '@/components/SpeciesSignals';
-import { getRecipesBySpecies, type Recipe } from '@/data/recipes';
+import { SpeciesParts } from '@/components/guide/SpeciesParts';
+import type { Recipe } from '@/data/recipes';
 import type { SpeciesWithTranslations } from '@/data/species';
-import type { ToxicSeverity } from '@/data/toxic-species';
-import { lookalikesOf } from '@/lib/lookalikes';
-import { AlertTriangle, ChefHat, MapPin } from '@/lib/icons';
-import { cn, getSpeciesImage } from '@/lib/utils';
+import { AlertTriangle, MapPin } from '@/lib/icons';
+import { getSpeciesImage } from '@/lib/utils';
 import { southern, speciesSeasons } from '@/lib/seasons';
 import { useMapStore } from '@/store/mapStore';
-
-const SEVERITY_LABEL: Record<ToxicSeverity, string> = {
-  lethal: 'identify:results.lethalLabel',
-  toxic: 'identify:results.toxicLabel',
-  inedible: 'identify:results.inedibleLabel',
-};
 
 interface SpeciesSheetProps {
   species: SpeciesWithTranslations | null;
@@ -59,28 +51,17 @@ export function SpeciesSheet({
   );
 }
 
-/** The sheet's content: inside the dialog, or as the page /species/$id. */
-export function SpeciesBody({
+/** The sheet's content. The species' own page (SpeciesDetailPage) opens on a
+ *  scene instead and shares `SpeciesParts`. */
+function SpeciesBody({
   species,
   score,
   scopeLabel,
   recipes,
-  asPage = false,
 }: Omit<SpeciesSheetProps, 'species' | 'onClose'> & {
   species: SpeciesWithTranslations;
-  /** A page of its own instead of the dialog (Radix's title parts need one). */
-  asPage?: boolean;
 }) {
-  const { t, i18n } = useTranslation(['species', 'common', 'identify']);
-  const Shell = asPage ? 'article' : DialogContent;
-  const Title = asPage ? 'h1' : DialogTitle;
-  const Latin = asPage ? 'p' : DialogDescription;
-  // The full sheet under list_of_species.<key>.guide, where it is written.
-  const key = species.translationKey;
-  const guide = (part: string) =>
-    i18n.exists(`species:list_of_species.${key}.guide.${part}`)
-      ? t(`list_of_species.${key}.guide.${part}`)
-      : null;
+  const { t } = useTranslation(['species', 'common']);
   const seasons = speciesSeasons(species.season);
   // Southern months where the reader is in Australia/New Zealand, or the species only is.
   const south = southern(
@@ -88,40 +69,15 @@ export function SpeciesBody({
     species.forecastRegions
   );
 
-  // A composite (Chanterelles, Boletus) warns of its members' look-alikes.
-  const ids = useMemo(
-    () => [species.id, ...(species.compositeOf ?? [])],
-    [species.id, species.compositeOf]
-  );
-  const lookalikes = useMemo(() => lookalikesOf(species), [species]);
-  // Several look-alikes share a check; say each one once.
-  const checks = [
-    ...new Set(
-      lookalikes.flatMap(
-        toxic => toxic.checksFor?.[species.id] ?? toxic.checkKeys
-      )
-    ),
-  ];
-  const criticalNotes = [
-    ...new Set(
-      lookalikes.flatMap(toxic =>
-        (toxic.criticalConfusions ?? [])
-          .filter(confusion => ids.includes(confusion.catalogId))
-          .map(confusion => confusion.noteKey)
-      )
-    ),
-  ];
-  const dishes = getRecipesBySpecies(species.id, recipes);
   const regions = (species.forecastRegions ?? []).map(region =>
     t(`common:worthForagingNow.regions.${region}`)
   );
   const image = getSpeciesImage(species.id);
 
   return (
-    <Shell className={asPage ? 'flex flex-col gap-6' : 'sm:max-w-3xl'}>
+    <DialogContent className='sm:max-w-3xl'>
       <div className='grid gap-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'>
         {image ? (
-          // The species itself, on its own page too: named for image search.
           <img
             src={image}
             alt={`${species.name} (${species.scientificName})`}
@@ -131,15 +87,13 @@ export function SpeciesBody({
         <div className='flex min-w-0 flex-col gap-5'>
           {/* The close button floats over the top right; the header keeps
               clear of it. */}
-          <DialogHeader
-            className={cn('gap-1 text-left sm:text-left', !asPage && 'pr-12')}
-          >
-            <Title className='text-3xl leading-tight font-semibold hyphens-auto break-words'>
+          <DialogHeader className='gap-1 pr-12 text-left sm:text-left'>
+            <DialogTitle className='text-3xl leading-tight font-semibold hyphens-auto break-words'>
               {species.name}
-            </Title>
-            <Latin className='text-base text-muted-foreground italic'>
+            </DialogTitle>
+            <DialogDescription className='text-base text-muted-foreground italic'>
               {species.scientificName}
-            </Latin>
+            </DialogDescription>
           </DialogHeader>
 
           {species.psychoactive ? (
@@ -203,94 +157,7 @@ export function SpeciesBody({
 
       <p className='leading-relaxed text-foreground'>{species.description}</p>
 
-      <GuidePart title={t('guide.identify')} text={guide('identify')} />
-      {guide('habitat') ? (
-        <GuidePart title={t('guide.habitat')} text={guide('habitat')} />
-      ) : (
-        <GuidePart title={t('howTo')} text={species.howTo} />
-      )}
-      <GuidePart title={t('guide.season')} text={guide('season')} />
-
-      {lookalikes.length > 0 ? (
-        <section className='flex flex-col gap-3 rounded-lg bg-status-warning-background p-4 text-status-warning-text ring-2 ring-status-warning-border/60'>
-          <h2 className='flex items-center gap-2 text-base font-semibold'>
-            <AlertTriangle className='size-4 shrink-0' />
-            {t('sheet.lookalikes')}
-          </h2>
-          {criticalNotes.map(noteKey => (
-            <p key={noteKey} className='text-sm font-medium leading-relaxed'>
-              {t(`identify:${noteKey}`)}
-            </p>
-          ))}
-          <ul className='flex flex-col gap-1 text-sm'>
-            {lookalikes.map(toxic => (
-              <li key={toxic.id}>
-                <i>{toxic.scientificName}</i>
-                {' · '}
-                <span className='font-semibold'>
-                  {t(SEVERITY_LABEL[toxic.severity])}
-                </span>
-              </li>
-            ))}
-          </ul>
-          {checks.length > 0 ? (
-            <div className='flex flex-col gap-1'>
-              <h3 className='text-sm font-semibold'>{t('sheet.tellApart')}</h3>
-              <ul className='list-disc space-y-1 pl-5 text-sm leading-relaxed'>
-                {checks.map(checkKey => (
-                  <li key={checkKey}>{t(`identify:${checkKey}`)}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </section>
-      ) : null}
-
-      <GuidePart title={t('guide.picking')} text={guide('picking')} />
-      <GuidePart
-        title={t(species.psychoactive ? 'guide.medicine' : 'guide.kitchen')}
-        text={guide('kitchen')}
-      />
-      <GuidePart title={t('guide.keeps')} text={guide('keeps')} />
-
-      {dishes.length > 0 ? (
-        <section className='flex flex-col gap-3'>
-          <h2 className='flex items-center gap-2 text-base font-semibold text-foreground'>
-            <ChefHat className='size-4 shrink-0 text-primary-text' />
-            {t('common:worthForagingNow.kitchenPayoff')}
-          </h2>
-          <ul className='flex flex-wrap gap-2'>
-            {dishes.map(dish => (
-              <li key={dish.id} className='min-w-0 max-w-full'>
-                <Link
-                  to='/recipes'
-                  search={{ q: dish.title }}
-                  className='focus-ring flex min-h-12 items-center gap-3 rounded-full bg-muted py-1 pr-4 pl-1 text-sm font-medium text-foreground transition-colors hover:bg-happy-50 dark:hover:bg-accent/50'
-                >
-                  {dish.image ? (
-                    <img
-                      src={dish.image}
-                      alt=''
-                      loading='lazy'
-                      decoding='async'
-                      className='size-10 shrink-0 rounded-full object-cover'
-                    />
-                  ) : null}
-                  <span className='line-clamp-2 leading-tight'>
-                    {dish.title}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {guide('source') ? (
-        <p className='text-xs leading-relaxed text-muted-foreground'>
-          {t('guide.source')}: {guide('source')}
-        </p>
-      ) : null}
+      <SpeciesParts species={species} recipes={recipes} />
 
       <div className='flex flex-wrap gap-3'>
         <Button asChild>
@@ -300,19 +167,6 @@ export function SpeciesBody({
           </Link>
         </Button>
       </div>
-    </Shell>
-  );
-}
-
-function GuidePart({ title, text }: { title: string; text: string | null }) {
-  if (!text) return null;
-  return (
-    <section className='flex flex-col gap-2'>
-      <h2 className='text-base font-semibold text-foreground'>{title}</h2>
-      {/* A line break in the text starts a new line (one thought per line). */}
-      <p className='whitespace-pre-line leading-relaxed text-foreground'>
-        {text}
-      </p>
-    </section>
+    </DialogContent>
   );
 }

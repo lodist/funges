@@ -938,6 +938,16 @@ There are five Data reports: Right now, Season atlas, Mushroom year, Forecast te
 - **Only what moves re-renders.** The day changes many times a second, so text and lists that don't depend on it are `memo` components beside the map. The atlas holds 60 frames a second because of it.
 - **No score is drawn over time.** The reports show weather, seasons and how the forecast did; a line of past scores would read as a promise.
 
+### Species and crop pages (scoped extension)
+
+`src/pages/SpeciesDetailPage.tsx` and `src/pages/CropPage.tsx` are where most readers arrive from a search, knowing nothing else of the app. They take the data reports' build (`Report.module.scss`) with a photograph where the reports have a map; what is theirs is in `src/components/guide/`. Huerta's terracotta comes from the same tokens. The dialogs (`SpeciesSheet`, `CropSheet`) keep their own opening and share the content (`SpeciesParts`, `CropParts`): `GuidePart` lays a part out for where it stands.
+
+- **The photo never spreads over the whole width.** The files are 512px squares, so it holds the right 46% and sinks into the band.
+- **A region's score is not shown.** It is the region's one best spot: on 1 Jan 2027 golden chanterelle read 5.1 for North Europe with 2% of its areas scoring. The meter shows only within 100 km of the reader; before that the page offers "Use my location". "In season now" ranks by how many areas a species is strong in, for the same reason.
+- **The look-alikes follow "How to recognise it"**, at full width in the notice's colours.
+- **A crop's row is drawn to scale** (`SowingRow`): depth and spacing share one scale, with a shorter row for a phone. None for scattered seed.
+- **Every page leads on**: the one before, a picker and the one after at the top; photographs, two blocks and the folded list of all pages at the foot. The list stays in the HTML while closed, for search engines.
+
 ## Do's and Don'ts
 
 ### Do:

@@ -33,6 +33,7 @@ import { CalendarRange, Check, Clock, MapPin } from '@/lib/icons';
 import { shownPlace } from '@/lib/place-names';
 import { cn } from '@/lib/utils';
 import { MonthCell } from '@/components/MonthCell';
+import { GuidePart, GuideSource } from '@/components/guide/GuidePart';
 
 interface CropSheetProps {
   crop: Crop | null;
@@ -71,30 +72,19 @@ export function CropSheet({
   );
 }
 
-/** The sheet's content: in the dialog for a garden, or as the crop's public
- *  page (CropPage), which has no place (no advice): then it says how to grow
- *  the crop and nothing about this week or a garden. */
-export function CropBody({
+/** The sheet's content. The crop's public page (CropPage) opens on a scene
+ *  instead and shares `CropParts`. */
+function CropBody({
   crop,
   advice,
   year,
   plan,
   image,
-  asPage = false,
-}: Omit<CropSheetProps, 'crop' | 'onClose' | 'advice'> & {
-  crop: Crop;
-  advice?: PlaceAdvice;
-  /** A page of its own instead of the dialog (Radix's title parts need one). */
-  asPage?: boolean;
-}) {
+}: Omit<CropSheetProps, 'crop' | 'onClose'> & { crop: Crop }) {
   const { t, i18n } = useTranslation('huerta');
-  const Shell = asPage ? 'article' : DialogContent;
-  const Title = asPage ? 'h1' : DialogTitle;
-  const Latin = asPage ? 'p' : DialogDescription;
   const [need, setNeed] = useState<CropNeeds | undefined>();
   useEffect(() => {
-    // The public page asks nothing of the account's API.
-    if (!huertaApiConfigured || !advice) return;
+    if (!huertaApiConfigured) return;
     let live = true;
     fetchNeeds()
       .then(needs => live && setNeed(needs[crop.id]))
@@ -102,19 +92,17 @@ export function CropBody({
     return () => {
       live = false;
     };
-  }, [crop.id, advice]);
+  }, [crop.id]);
 
-  const status = advice?.crops[crop.id];
-  const reasons = advice
-    ? cropReasons(advice.crops[crop.id], advice, need)
-    : [];
+  const status = advice.crops[crop.id];
+  const reasons = cropReasons(status, advice, need);
   const label =
     status === 'now' ? t(`sheet.${crop.how}Now`) : t(`status.${status}`);
   const months = year?.crops[crop.id];
   const guide = GUIDES[crop.id];
 
   return (
-    <Shell className={asPage ? 'flex flex-col gap-6' : 'sm:max-w-3xl'}>
+    <DialogContent className='sm:max-w-3xl'>
       <div className='grid gap-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'>
         <img
           src={image(crop)}
@@ -124,86 +112,70 @@ export function CropBody({
         <div className='flex min-w-0 flex-col gap-5'>
           {/* The close button floats over the top right; the header keeps
               clear of it. */}
-          <DialogHeader
-            className={cn('gap-1 text-left sm:text-left', !asPage && 'pr-12')}
-          >
-            <Title className='text-3xl leading-tight font-semibold hyphens-auto break-words'>
+          <DialogHeader className='gap-1 pr-12 text-left sm:text-left'>
+            <DialogTitle className='text-3xl leading-tight font-semibold hyphens-auto break-words'>
               {t(`crops.${crop.id}`)}
-            </Title>
-            <Latin className='text-base text-muted-foreground italic'>
+            </DialogTitle>
+            <DialogDescription className='text-base text-muted-foreground italic'>
               {crop.scientific}
-            </Latin>
+            </DialogDescription>
           </DialogHeader>
           {guide ? (
             <p className='text-foreground'>{t(`grow.${crop.id}.about`)}</p>
           ) : null}
-          {advice ? (
-            <>
-              <Badge
-                variant={status === 'now' ? 'default' : 'secondary'}
-                className='self-start'
-              >
-                {label}
-              </Badge>
-              <section className='flex flex-col gap-2'>
-                <p className='type-micro text-muted-foreground'>
-                  {t('sheet.week', { place: shownPlace(advice) })}
-                </p>
-                <ul className='flex flex-col gap-2'>
-                  {reasons.map(reason => {
-                    const Icon = reason.ok ? Check : Clock;
-                    return (
-                      <li
-                        key={reason.key}
-                        className='flex gap-2 text-foreground'
-                      >
-                        <Icon
-                          className={cn(
-                            'mt-0.5 size-4 shrink-0',
-                            reason.ok
-                              ? 'text-primary-text'
-                              : 'text-muted-foreground'
-                          )}
-                        />
-                        <span>
-                          {t(
-                            `sheet.why.${reason.key}`,
-                            reason.key === 'frostLater'
-                              ? {
-                                  night: weekday(
-                                    String(reason.values?.night),
-                                    i18n.language
-                                  ),
-                                }
-                              : reason.values
-                          )}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            </>
-          ) : null}
+          <>
+            <Badge
+              variant={status === 'now' ? 'default' : 'secondary'}
+              className='self-start'
+            >
+              {label}
+            </Badge>
+            <section className='flex flex-col gap-2'>
+              <p className='type-micro text-muted-foreground'>
+                {t('sheet.week', { place: shownPlace(advice) })}
+              </p>
+              <ul className='flex flex-col gap-2'>
+                {reasons.map(reason => {
+                  const Icon = reason.ok ? Check : Clock;
+                  return (
+                    <li key={reason.key} className='flex gap-2 text-foreground'>
+                      <Icon
+                        className={cn(
+                          'mt-0.5 size-4 shrink-0',
+                          reason.ok
+                            ? 'text-primary-text'
+                            : 'text-muted-foreground'
+                        )}
+                      />
+                      <span>
+                        {t(
+                          `sheet.why.${reason.key}`,
+                          reason.key === 'frostLater'
+                            ? {
+                                night: weekday(
+                                  String(reason.values?.night),
+                                  i18n.language
+                                ),
+                              }
+                            : reason.values
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          </>
         </div>
       </div>
-      {months && advice ? (
-        <YearStrip year={months} place={shownPlace(advice)} />
-      ) : null}
-      <Facts crop={crop} need={need} harvest={months?.harvest} />
-      <Weather
+      {months ? <YearStrip year={months} place={shownPlace(advice)} /> : null}
+      <CropParts
         crop={crop}
         need={need}
+        harvest={months?.harvest}
         hardy={year?.hardy?.[crop.id]}
         soil={plan ? gardenSoil(plan.garden, year?.soil).acidity : null}
       />
-      {guide ? <Care crop={crop} guide={guide} /> : null}
-      <Neighbours crop={crop} />
-      {guide ? <Harvest crop={crop} /> : null}
-      <p className='text-xs text-muted-foreground'>
-        {t('sheet.source')}
-        {guide ? ` ${t(`grow.${crop.id}.source`)}` : null}
-      </p>
 
       {/* As Terra's species sheet ends: the crop on the map, and its row in
           the calendar. */}
@@ -227,17 +199,39 @@ export function CropBody({
           </Link>
         </Button>
       </div>
-    </Shell>
+    </DialogContent>
   );
 }
 
-/** A part of the sheet under its heading. */
-function Part({ title, children }: { title: string; children: ReactNode }) {
+/** How to grow it, under the crop's opening: on its sheet, and on its public
+ *  page, which knows no place and no garden. */
+export function CropParts({
+  crop,
+  need,
+  harvest,
+  hardy,
+  soil = null,
+}: {
+  crop: Crop;
+  need?: CropNeeds;
+  harvest?: number;
+  hardy?: number | null;
+  soil?: Acidity | null;
+}) {
+  const { t } = useTranslation('huerta');
+  const guide = GUIDES[crop.id];
   return (
-    <section className='flex flex-col gap-3'>
-      <h2 className='text-base font-semibold text-foreground'>{title}</h2>
-      {children}
-    </section>
+    <>
+      <Facts crop={crop} need={need} harvest={harvest} />
+      <Weather crop={crop} need={need} hardy={hardy} soil={soil} />
+      {guide ? <Care crop={crop} guide={guide} /> : null}
+      <Neighbours crop={crop} />
+      {guide ? <Harvest crop={crop} /> : null}
+      <GuideSource>
+        {t('sheet.source')}
+        {guide ? ` ${t(`grow.${crop.id}.source`)}` : null}
+      </GuideSource>
+    </>
   );
 }
 
@@ -420,10 +414,7 @@ function Facts({
       : []),
   ];
   return (
-    <section className='flex flex-col gap-3'>
-      <h2 className='text-base font-semibold text-foreground'>
-        {t(`sheet.how.${crop.how}`)}
-      </h2>
+    <GuidePart title={t(`sheet.how.${crop.how}`)}>
       <dl className='grid grid-cols-2 gap-4 text-sm sm:grid-cols-3'>
         {facts.map(fact => (
           <div key={fact.key}>
@@ -434,7 +425,7 @@ function Facts({
           </div>
         ))}
       </dl>
-    </section>
+    </GuidePart>
   );
 }
 
@@ -509,9 +500,9 @@ function Weather({
     });
   if (rows.length === 0) return null;
   return (
-    <Part title={t('grow.weather')}>
+    <GuidePart title={t('grow.weather')}>
       <Rows rows={rows} />
-    </Part>
+    </GuidePart>
   );
 }
 
@@ -519,7 +510,7 @@ function Weather({
 function Care({ crop, guide }: { crop: Crop; guide: CropGuide }) {
   const { t } = useTranslation('huerta');
   return (
-    <Part title={t('grow.care')}>
+    <GuidePart title={t('grow.care')}>
       <Rows
         rows={[
           {
@@ -542,7 +533,7 @@ function Care({ crop, guide }: { crop: Crop; guide: CropGuide }) {
           },
         ]}
       />
-    </Part>
+    </GuidePart>
   );
 }
 
@@ -581,7 +572,7 @@ function Neighbours({ crop }: { crop: Crop }) {
         ];
   };
   return (
-    <Part title={t('planner.neighbours')}>
+    <GuidePart title={t('planner.neighbours')}>
       <Rows
         rows={[
           ...group(false),
@@ -593,7 +584,7 @@ function Neighbours({ crop }: { crop: Crop }) {
           },
         ]}
       />
-    </Part>
+    </GuidePart>
   );
 }
 
@@ -606,13 +597,13 @@ function Harvest({ crop }: { crop: Crop }) {
   }) as { name: string; fix: string }[];
   return (
     <>
-      <Part title={t(`grow.harvest.${crop.kind}`)}>
+      <GuidePart title={t(`grow.harvest.${crop.kind}`)}>
         <p className='text-sm text-foreground'>
           {t(`grow.${crop.id}.harvest`)}
           {i18n.exists(keeps) ? ` ${t(keeps)}` : null}
         </p>
-      </Part>
-      <Part title={t('grow.problems')}>
+      </GuidePart>
+      <GuidePart title={t('grow.problems')}>
         <ul className='flex flex-col gap-2 text-sm text-foreground'>
           {problems.map((p, i) => {
             const photo = problemPhoto(crop.id, PROBLEMS[crop.id]?.[i]);
@@ -645,7 +636,7 @@ function Harvest({ crop }: { crop: Crop }) {
             );
           })}
         </ul>
-      </Part>
+      </GuidePart>
     </>
   );
 }

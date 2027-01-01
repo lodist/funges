@@ -84,10 +84,14 @@ export function ConditionsMeter({
 export function SeasonBar({
   seasons,
   south,
+  tone = 'paper',
 }: {
   seasons: Season[];
   south: boolean;
+  /** `sand` on the data reports' sand, the same in both themes. */
+  tone?: 'paper' | 'sand';
 }) {
+  const sand = tone === 'sand';
   // A namespace that exists: without one the hook waits, and unmounts the map.
   const { i18n } = useTranslation('common');
   const inSeason = seasonMonthSet(seasons, south);
@@ -101,17 +105,28 @@ export function SeasonBar({
             <span
               className={cn(
                 'h-2 w-full rounded-full',
-                inSeason.has(month) ? 'bg-primary-text' : 'bg-muted',
+                sand && 'h-4',
+                inSeason.has(month)
+                  ? sand
+                    ? 'bg-band'
+                    : 'bg-primary-text'
+                  : sand
+                    ? 'bg-band/15'
+                    : 'bg-muted',
+                month === thisMonth && 'outline-2 outline-offset-2',
                 month === thisMonth &&
-                  'outline-2 outline-offset-2 outline-foreground'
+                  (sand ? 'outline-happy-900' : 'outline-foreground')
               )}
             />
             <span
               className={cn(
                 'text-xs',
-                month === thisMonth
-                  ? 'font-semibold text-foreground'
-                  : 'text-muted-foreground'
+                month === thisMonth && 'font-semibold',
+                sand
+                  ? 'text-happy-900'
+                  : month === thisMonth
+                    ? 'text-foreground'
+                    : 'text-muted-foreground'
               )}
             >
               {letter.format(new Date(2026, month, 1))}
