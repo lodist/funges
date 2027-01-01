@@ -183,14 +183,15 @@ def _cells(master, first, n_days, rain_cap=None):
     return cy, cell_keys - cy * 100_000, elev, obs
 
 
-def _fine(cy, cx, props, empty=None):
+def _fine(cy, cx, props, empty=None, reach=0):
     """The cells' `props` (name -> a number per cell) interpolated bilinearly to FINE x
     FINE sub-cells: (south, west, {name: grid}), grids with row 0 south and NaN off the
     drawn area. Small holes in the lattice are filled from their neighbours; past the
     region's edge the drawn area ends halfway to the next cell, its corners cut. It ends
     so too next to `empty`, the (cy, cx) of cells left out on purpose (outside the
-    spectacle's climate, or no peak this year), which are never filled."""
-    from scipy.ndimage import binary_closing, distance_transform_edt, map_coordinates
+    spectacle's climate, or no peak this year), which are never filled. `reach`: how many
+    cells past the region's edge take the values of the nearest."""
+    from scipy.ndimage import binary_closing, binary_dilation, distance_transform_edt, map_coordinates
 
     cy, cx = np.asarray(cy), np.asarray(cx)
     pad = GAP + 1
@@ -203,6 +204,8 @@ def _fine(cy, cx, props, empty=None):
     have = np.zeros(shape, bool)
     have[cy - y0, cx - x0] = True
     filled = binary_closing(have, np.ones((3, 3), bool), iterations=GAP)
+    if reach:
+        filled = binary_dilation(filled, np.ones((3, 3), bool), iterations=reach)
     if empty is not None:
         ey, ex = np.asarray(empty[0], np.int64) - y0, np.asarray(empty[1], np.int64) - x0
         on = (ey >= 0) & (ey < shape[0]) & (ex >= 0) & (ex < shape[1])
@@ -306,7 +309,9 @@ def sampler(land, cy, cx, props, drawn, steps=None):
 
     steps = {**dict.fromkeys(props, 1), **(steps or {}), "strength": 0.1}
     known = np.all([np.isfinite(v) for v in props.values()], axis=0)
-    south, west, close = _fine(cy[known], cx[known], {k: v[known] for k, v in {**props, "strength": drawn}.items()})
+    # One cell further out than bands go: on a headland past the last place the land is there to end it.
+    south, west, close = _fine(cy[known], cx[known], {k: v[known] for k, v in {**props, "strength": drawn}.items()},
+                               reach=1)
     step, inside = CELL / FINE, np.isfinite(close["strength"])
     grids = {}
 

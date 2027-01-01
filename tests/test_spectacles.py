@@ -160,15 +160,16 @@ def test_heather_with_zooms_is_drawn_by_the_region_whose_heath_it_is(tmp_path, m
     _half_mask(monkeypatch, tmp_path)
     today = date(2027, 8, 1)
     _master(tmp_path / "m.parquet", date(2027, 1, 1), today + timedelta(days=6), {(49.5, 8.0): 12.0})
-    heaths = gpd.GeoDataFrame({"region": ["ne", "se"], "zoom": [8, 8]}, crs="EPSG:4326",
-                              geometry=[box(7.99, 49.49, 8.0, 49.5), box(8.0, 49.5, 8.01, 49.51)])
+    # The last lies on a headland, past the cell of the outermost place but next to it.
+    heaths = gpd.GeoDataFrame({"region": ["ne", "se", "se"], "zoom": 8}, crs="EPSG:4326", geometry=[
+        box(7.99, 49.49, 8.0, 49.5), box(8.0, 49.5, 8.01, 49.51), box(8.09, 49.5, 8.1, 49.51)])
     monkeypatch.setattr(bloom, "load_ground", lambda stem, region: heaths)
     uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
     heather.build_heather(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, build_mbtiles=build_mbtiles,
                           today=today, normals=_normals(12.0))
-    [feature] = layers[0][0]["features"]
-    assert shape(feature["geometry"]) == heaths.geometry[1]
-    assert feature["properties"] == {"peak": (date(2027, 8, 19) - bloom.EPOCH).days}
+    features = layers[0][0]["features"]
+    assert [shape(f["geometry"]) for f in features] == list(heaths.geometry[1:])
+    assert [f["properties"] for f in features] == [{"peak": (date(2027, 8, 19) - bloom.EPOCH).days}] * 2
 
 
 # --- superbloom -------------------------------------------------------------------
