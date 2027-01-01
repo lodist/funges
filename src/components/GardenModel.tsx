@@ -1835,7 +1835,7 @@ export function GardenModel({
               <RotateCcw className='size-4' />
             </ModelControl>
           ) : null}
-          <Needle
+          <Compass
             d={
               plan
                 ? [-Math.sin(bearing), -Math.cos(bearing)]
@@ -2001,28 +2001,25 @@ function ModelControl({
   );
 }
 
-/** The north needle, as on a compass: its red half points where north lies
- *  on the drawing, and an N stands past its tip. */
-function Needle({ d }: { d: [number, number] }) {
-  const len = Math.hypot(d[0], d[1]) || 1;
-  const ux = d[0] / len,
-    uy = d[1] / len;
-  const half = (sign: number) =>
-    `${sign * ux * 11},${sign * uy * 11} ${-uy * 3.4},${ux * 3.4} ${uy * 3.4},${-ux * 3.4}`;
+/** A compass: the N stands still in the middle of a drop, whose tip goes round
+ *  to where north lies on the drawing. Nothing comes near the box's edge. */
+function Compass({ d: [dx, dy] }: { d: [number, number] }) {
   return (
     <svg
-      viewBox='-19 -19 38 38'
+      viewBox='-20 -20 40 40'
       className='size-8 sm:size-10'
       aria-hidden='true'
     >
-      <polygon points={half(1)} fill='#c0391b' />
-      <polygon points={half(-1)} fill='#a39890' />
-      <circle r={1.7} fill='#fff' />
+      <path
+        d='M0 -14.5 6.9 -5A8.5 8.5 0 1 1 -6.9 -5Z'
+        transform={`rotate(${(Math.atan2(dx, -dy) * 180) / Math.PI})`}
+        className='fill-primary-text'
+      />
       <text
-        x={ux * 15.5}
-        y={uy * 15.5 + 3.6}
+        y={3.7}
         textAnchor='middle'
-        style={{ font: '800 10px var(--font-sans)', fill: '#c0391b' }}
+        className='fill-card'
+        style={{ font: '700 10.5px var(--font-sans)' }}
       >
         N
       </text>
