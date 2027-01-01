@@ -7,8 +7,8 @@ import {
 import { useMapStore } from '@/store/mapStore';
 
 /**
- * Today's score for every species, near the reader when the map knows where
- * they are and across the map's region otherwise. `null` until it loads, and
+ * What is out today, with its scores near the reader when the map knows where
+ * they are, and across the map's region otherwise. `null` until it loads, and
  * after a failed load: the catalog pages then fall back to the calendar alone.
  */
 export function useCurrentScores(): CurrentScores | null {

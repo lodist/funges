@@ -5,7 +5,7 @@ import SEO from '@/components/SEO';
 import { RecipeModalWrapper } from '@/components';
 import { CategoryChips } from '@/components/CategoryChips';
 import { ScopeHeader } from '@/components/ScopeHeader';
-import { ConditionsMeter } from '@/components/SpeciesSignals';
+import { ConditionsMeter, SpreadNote } from '@/components/SpeciesSignals';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useRecipesData, type Recipe } from '@/data/recipes';
@@ -37,7 +37,9 @@ export default function RecipesPage() {
   }, [q]);
 
   const season = seasonOf(new Date(), current?.regionId === 'ANZ');
-  const scores = current?.scores ?? null;
+  const out = current?.out ?? null;
+  // A score only near the reader; a region says how widely it is out.
+  const near = Boolean(current?.scores);
 
   const filtered = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -60,13 +62,13 @@ export default function RecipesPage() {
     const ready: { recipe: Recipe; by: ReadyBy }[] = [];
     const later: Recipe[] = [];
     for (const recipe of filtered) {
-      const by = readyBy(recipe, scores, season);
+      const by = readyBy(recipe, out, season);
       if (by) ready.push({ recipe, by });
       else later.push(recipe);
     }
     ready.sort(
       (a, b) =>
-        (b.by.score ?? 0) - (a.by.score ?? 0) ||
+        (b.by.out ?? 0) - (a.by.out ?? 0) ||
         a.recipe.title.localeCompare(b.recipe.title)
     );
     later.sort(
@@ -75,7 +77,7 @@ export default function RecipesPage() {
         a.title.localeCompare(b.title)
     );
     return { ready, later };
-  }, [filtered, scores, season]);
+  }, [filtered, out, season]);
 
   const categories = [
     { value: 'all', label: t('species:allTypes'), icon: CATEGORY_ICONS.all },
@@ -133,6 +135,7 @@ export default function RecipesPage() {
             <RecipeHero
               recipe={lead.recipe}
               by={lead.by}
+              near={near}
               onOpen={() => setSelectedRecipe(lead.recipe)}
             />
             {rest.length > 0 ? (
@@ -143,6 +146,7 @@ export default function RecipesPage() {
                       recipe={recipe}
                       readerRegion={current?.regionId}
                       by={by}
+                      near={near}
                       onOpen={() => setSelectedRecipe(recipe)}
                     />
                   </li>
@@ -213,10 +217,12 @@ export default function RecipesPage() {
 function RecipeHero({
   recipe,
   by,
+  near,
   onOpen,
 }: {
   recipe: Recipe;
   by: ReadyBy;
+  near: boolean;
   onOpen: () => void;
 }) {
   const { t } = useTranslation(['recipes', 'species']);
@@ -257,7 +263,7 @@ function RecipeHero({
           </p>
         </div>
 
-        <ReadySpecies by={by} tone='band' />
+        <ReadySpecies by={by} near={near} tone='band' />
 
         <div>
           <p className='type-micro text-happy-100'>{t('ingredients')}</p>
@@ -294,12 +300,14 @@ function RecipeHero({
 function RecipeCard({
   recipe,
   by,
+  near = false,
   compact = false,
   onOpen,
   readerRegion,
 }: {
   recipe: Recipe;
   by?: ReadyBy;
+  near?: boolean;
   compact?: boolean;
   onOpen: () => void;
   readerRegion?: string;
@@ -348,7 +356,7 @@ function RecipeCard({
         </span>
         <span className='mt-auto'>
           {by ? (
-            <ReadySpecies by={by} />
+            <ReadySpecies by={by} near={near} />
           ) : nextUp ? (
             <SpeciesLine speciesId={nextUp}>
               <span className='block text-xs text-muted-foreground'>
@@ -369,19 +377,25 @@ function RecipeCard({
   );
 }
 
-/** The ingredient that is in season, with today's conditions when known. */
+/** The ingredient that is out, with today's conditions near the reader, or how
+ *  widely it is out in their region. */
 function ReadySpecies({
   by,
+  near,
   tone = 'paper',
 }: {
   by: ReadyBy;
+  /** `by.out` is a score, not a share of the region. */
+  near: boolean;
   tone?: 'band' | 'paper';
 }) {
   return (
     <SpeciesLine speciesId={by.speciesId} tone={tone}>
-      {by.score !== undefined ? (
-        <ConditionsMeter score={by.score} tone={tone} compact />
-      ) : null}
+      {by.out === undefined ? null : near ? (
+        <ConditionsMeter score={by.out} tone={tone} compact />
+      ) : (
+        <SpreadNote share={by.out} tone={tone} />
+      )}
     </SpeciesLine>
   );
 }

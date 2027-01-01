@@ -89,6 +89,10 @@
     "summaryCalendar_many": "{{count}} видов в сезоне",
     "summaryCalendar_other": "{{count}} вида в сезоне"
   },
+  "spread": {
+    "many": "Во многих местах",
+    "some": "Местами"
+  },
   "sheet": {
     "today": "Сегодня · {{place}}",
     "notToday": "Сегодня не сезон",

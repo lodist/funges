@@ -89,6 +89,10 @@
     "summaryCalendar_many": "{{count}} gatunków w sezonie",
     "summaryCalendar_other": "{{count}} gatunku w sezonie"
   },
+  "spread": {
+    "many": "W wielu miejscach",
+    "some": "Miejscami"
+  },
   "sheet": {
     "today": "Dziś · {{place}}",
     "notToday": "Dziś poza sezonem",

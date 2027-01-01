@@ -2527,6 +2527,12 @@ function SectionPanel({
           <dl className='grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm'>
             <dt className='text-muted-foreground'>{t('planner.howMany')}</dt>
             <dd className='text-foreground'>{count(s)}</dd>
+            <dt className='text-muted-foreground'>{t('sheet.facts.depth')}</dt>
+            <dd className='text-foreground'>
+              {crop.depth === null
+                ? t('sheet.depthPot')
+                : t('sheet.depthCm', { value: crop.depth })}
+            </dd>
             <dt className='text-muted-foreground'>{t('planner.spacing')}</dt>
             <dd className='text-foreground'>
               {!f

@@ -12,7 +12,7 @@ describe('a recipe is ready by its main ingredient', () => {
         { amaranth: 8.2, dandelion: 10 },
         'fall'
       )
-    ).toEqual({ speciesId: 'amaranth', score: 8.2 });
+    ).toEqual({ speciesId: 'amaranth', out: 8.2 });
   });
 
   it('is not ready when only a side ingredient is in season', () => {
@@ -24,7 +24,7 @@ describe('a recipe is ready by its main ingredient', () => {
   it('counts a sibling that cooks like the main ingredient', () => {
     expect(readyBy(recipe(['chant']), { winter_chant: 9.3 }, 'fall')).toEqual({
       speciesId: 'winter_chant',
-      score: 9.3,
+      out: 9.3,
     });
   });
 
