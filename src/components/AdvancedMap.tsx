@@ -33,7 +33,7 @@ import {
 } from '@/lib/offline-packages';
 import { useMap3D } from '@/hooks/use-map-3d';
 import { usePWA } from '@/hooks/use-pwa';
-import { hasTerrain } from '@/lib/terrain';
+import { hasTerrain, heightsProtocol } from '@/lib/terrain';
 import {
   FORECAST_DAYS,
   FORECAST_REGIONS,
@@ -118,6 +118,7 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 // added to this same `protocol` singleton — see pmtiles-protocol.ts).
 maplibregl.addProtocol('pmtiles', protocol.tile);
 maplibregl.addProtocol('habitat', habitatProtocol);
+maplibregl.addProtocol('heights', heightsProtocol);
 
 const CONTINENT_BBOX = {
   eu: REGION_BBOX.ne,

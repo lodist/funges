@@ -1,24 +1,41 @@
 /**
- * The land's heights, for the map's 3D view. The file is built by
- * scripts/build_height_tiles.py and only covers the Alps so far.
+ * The land's heights, for the map's 3D view, built for every region by
+ * scripts/build_height_tiles.py: one file per map tile of zoom 4, as Cloudflare
+ * keeps no file over 512 MB.
  */
-import type { RasterDEMSourceSpecification } from 'maplibre-gl';
+import type {
+  AddProtocolAction,
+  RasterDEMSourceSpecification,
+} from 'maplibre-gl';
+import { protocol } from '@/lib/pmtiles-protocol';
+import { REGION_BBOX } from '@/store/mapStore';
 
-const TERRAIN_TILES =
+const HEIGHTS =
   import.meta.env.VITE_TERRAIN_TILES_URL ||
-  'https://data.fung.es/basemap/heights_alps_z10.pmtiles';
+  'https://data.fung.es/basemap/heights_z10';
+const FILE_ZOOM = 4;
 
 export const TERRAIN_SOURCE_ID = 'terrain';
 export const TERRAIN_SOURCE: RasterDEMSourceSpecification = {
   type: 'raster-dem',
-  url: `pmtiles://${TERRAIN_TILES}`,
+  tiles: ['heights://{z}/{x}/{y}'],
+  minzoom: 6,
+  maxzoom: 10,
   encoding: 'terrarium',
   tileSize: 256,
 };
 
-/** West, south, east, north: where the map can be seen in 3D. Half a degree and
- *  more inside the file's own box, past which the land drops to the sea. */
-const TERRAIN_AREA = [5.2, 43.6, 16.2, 48.3];
+/** The `pmtiles://` address of a `heights://<z>/<x>/<y>` tile, in the file it lies in. */
+export function heightTileUrl(url: string): string {
+  const [z, x, y] = url.replace('heights://', '').split('/').map(Number);
+  const fileX = x >> (z - FILE_ZOOM);
+  const fileY = y >> (z - FILE_ZOOM);
+  return `pmtiles://${HEIGHTS}/${fileX}_${fileY}.pmtiles/${z}/${x}/${y}`;
+}
+
+/** MapLibre's handler for `heights://`. */
+export const heightsProtocol: AddProtocolAction = (request, abort) =>
+  protocol.tilev4({ ...request, url: heightTileUrl(request.url) }, abort);
 
 /** Further out even the Alps are flat. */
 const MIN_ZOOM = 7;
@@ -26,10 +43,10 @@ const MIN_ZOOM = 7;
 /** Whether the map has heights to show where it looks. */
 export const hasTerrain = ([lng, lat]: [number, number], zoom: number) =>
   zoom >= MIN_ZOOM &&
-  lng >= TERRAIN_AREA[0] &&
-  lat >= TERRAIN_AREA[1] &&
-  lng <= TERRAIN_AREA[2] &&
-  lat <= TERRAIN_AREA[3];
+  Object.values(REGION_BBOX).some(
+    ([west, south, east, north]) =>
+      lng >= west && lat >= south && lng <= east && lat <= north
+  );
 
 /** Zoomed out past where 3D is on offer, it ends. The margin is for the land
  *  itself: raised at just that zoom, it moves the camera by a hair. */
