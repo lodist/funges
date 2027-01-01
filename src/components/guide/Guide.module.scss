@@ -210,10 +210,13 @@ p.latin {
   details + details {
     border-top: 1px solid var(--border);
   }
-  // A phone gives the names the whole line, and the badge the one below.
+  // A phone gives the names the whole line, the badge and the Latin the one
+  // below.
   summary {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template:
+      'names fold'
+      'verdict fold' / minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.375rem 0.75rem;
     min-height: 3.5rem;
@@ -224,15 +227,18 @@ p.latin {
     &::-webkit-details-marker {
       display: none;
     }
-    &:hover .latins {
+    &:hover .names {
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
     @container (min-width: 46rem) {
-      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template:
+        'names badge fold'
+        'latin badge fold' / minmax(0, 1fr) auto auto;
+      row-gap: 0;
     }
     > svg {
-      grid-area: 1 / -2 / -1 / -1;
+      grid-area: fold;
       width: 1.25rem;
       height: 1.25rem;
       color: var(--muted-foreground);
@@ -242,13 +248,52 @@ p.latin {
   details[open] summary > svg {
     transform: rotate(180deg);
   }
+  // Closed, eight boletes take no more room than three.
+  details:not([open]) {
+    .names {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+    .botanical {
+      flex: 1 1 8rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
 }
-.latins {
+.names {
+  grid-area: names;
   font-weight: 600;
   line-height: 1.4;
-  i {
-    white-space: nowrap;
+}
+// Side by side while the Latin has room for a word or two, else one below the
+// other.
+.verdict {
+  grid-area: verdict;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  @container (min-width: 46rem) {
+    display: contents;
   }
+  [data-slot='badge'] {
+    grid-area: badge;
+  }
+}
+.botanical {
+  grid-area: latin;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.names i,
+.botanical i {
+  white-space: nowrap;
 }
 .told {
   display: grid;

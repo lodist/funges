@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { SPECIES_DATA } from '@/data/species';
 import { TOXIC_SPECIES } from '@/data/toxic-species';
-import { lookalikeGroups, lookalikesOf, shortNames } from '@/lib/lookalikes';
+import {
+  lineNames,
+  lookalikeGroups,
+  lookalikesOf,
+  shortNames,
+} from '@/lib/lookalikes';
 
 const files = import.meta.glob<Record<string, unknown>>(
   '../i18n/locales/*/identify.json',
@@ -65,5 +70,47 @@ describe('look-alikes on a species page', () => {
     const en = files['../i18n/locales/en/identify.json'];
     for (const key of keys)
       expect(text(en, key!)).not.toContain('among the matches');
+  });
+
+  it('calls each by a name in every language, and by no Latin but its own', () => {
+    const onPages = TOXIC_SPECIES.filter(
+      toxic => toxic.confusedWithSpeciesIds.length > 0
+    );
+    const latin = new Set(TOXIC_SPECIES.map(toxic => toxic.scientificName));
+    for (const [path, file] of Object.entries(files))
+      for (const { id, scientificName } of onPages) {
+        const name = text(file, `toxicity.names.${id}`);
+        expect(name, `${path} ${id}`).toBeTypeOf('string');
+        if (name !== scientificName)
+          expect(latin.has(name as string), `${path} ${id}`).toBe(false);
+      }
+  });
+
+  it('says a shared name once, and keeps the Latin where there is no name', () => {
+    const line = (lang: string, id: string, n: number) =>
+      lineNames(
+        lookalikeGroups(SPECIES_DATA.find(s => s.id === id)!)[n].species,
+        toxic =>
+          text(
+            files[`../i18n/locales/${lang}/identify.json`],
+            `toxicity.names.${toxic.id}`
+          ) as string
+      );
+    expect(line('en', 'oyster-mushroom', 1)).toEqual({
+      common: ["Jack-o'-lantern", 'Ghost fungus'],
+      unnamed: [],
+      latin: [
+        'Omphalotus olearius',
+        'O. illudens',
+        'O. olivascens',
+        'O. subilludens',
+        'O. nidiformis',
+      ],
+    });
+    expect(line('de', 'ramps', 0)).toEqual({
+      common: ['Herbstzeitlose', 'Maiglöckchen', 'Grüner Germer'],
+      unnamed: ['Melanthium parviflorum'],
+      latin: ['Colchicum autumnale', 'Convallaria majalis', 'Veratrum viride'],
+    });
   });
 });

@@ -118,6 +118,7 @@ test.describe('a page of its own', () => {
       has: page.locator('summary i'),
     });
     await expect(folds).toHaveCount(3);
+    await expect(folds.first()).toContainText('Angel wing');
     await expect(folds.first()).toContainText('Deadly');
     await expect(folds.first().locator('p').first()).toBeVisible();
     await expect(folds.last().locator('p').first()).toBeHidden();
