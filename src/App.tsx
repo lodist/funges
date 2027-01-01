@@ -33,6 +33,13 @@ const router = createRouter({
   // handle the data fetching on the client instead.
   defaultPreloadStaleTime: 0,
   basepath: import.meta.env.BASE_URL || '/',
+  // A link keeps its address as written: the site's own pages end in a slash,
+  // and without it a new tab or a search engine is redirected first.
+  trailingSlash: 'preserve',
+  // Pages scroll inside the root <main>, not in the window: a new one opens
+  // at its top, and Back returns to where it was left.
+  scrollRestoration: true,
+  scrollToTopSelectors: ['[data-scroll-restoration-id="page"]'],
   defaultNotFoundComponent: NotFound,
 });
 

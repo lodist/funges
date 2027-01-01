@@ -16,7 +16,6 @@ import { ScorecardLine } from '@/components/ForecastScorecard';
 import guide from '@/components/guide/Guide.module.scss';
 import { GuideFoot } from '@/components/guide/GuideFoot';
 import { GuideScene, GuideTop } from '@/components/guide/GuideScene';
-import { OnPage } from '@/components/guide/on-page';
 import { SpeciesParts } from '@/components/guide/SpeciesParts';
 import { LocateButton } from '@/components/LocateButton';
 import SEO from '@/components/SEO';
@@ -210,9 +209,7 @@ function SpeciesGuide({
             region={region}
           />
 
-          <OnPage value={true}>
-            <SpeciesParts species={species} recipes={recipes} />
-          </OnPage>
+          <SpeciesParts species={species} recipes={recipes} />
 
           <GuideFoot
             title={t('groups.now')}
