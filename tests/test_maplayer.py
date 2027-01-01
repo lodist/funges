@@ -121,6 +121,33 @@ def test_zoomed_pieces_blend_close_up_and_average_far_out(tmp_path):
         assert part["zoom"].tolist() == [8, 8, 8, 6, 3] and part["raster_val"].tolist()[2:4] == [heath, wood]
 
 
+def test_a_land_file_with_zooms_makes_a_map_of_its_own_name(tmp_path, monkeypatch):
+    # The app draws the new pieces lighter, and My spots reads zoom 8: an old map must never lie under the new name.
+    master = tmp_path / "m.parquet"
+    today = pd.Timestamp.now().normalize()
+    pd.DataFrame([{**_day(0, lat, lon, 8.0), "Date": today + pd.Timedelta(days=d)} for d in range(7)
+                  for lat in (45.0, 45.05, 45.1) for lon in (7.0, 7.05, 7.1)]).to_parquet(master)
+    piece = box(7.04, 45.04, 7.05, 45.05)
+    monkeypatch.setenv("ANZ_WEATHER_DATA", str(master))
+    monkeypatch.setattr(maplayer, "get_land_cover_mapping", lambda code: {"porcini": [611], "morel": [611]})
+    monkeypatch.setitem(maplayer.REGIONS, "ANZ", maplayer.Region("ANZ", "EPSG:3577", spectacles=False))
+    monkeypatch.setattr(maplayer, "tile", lambda geojson, mbtiles, *_: mbtiles.write_bytes(b"x"))
+    monkeypatch.setattr(maplayer, "to_pmtiles", lambda mbtiles, pmtiles: bool(pmtiles.write_bytes(b"x")))
+    monkeypatch.setattr(maplayer, "offline_copy", lambda pmtiles, out: out.write_bytes(b"x"))
+    up = []
+    monkeypatch.setattr(maplayer, "upload", lambda path, key: up.append(key))
+    monkeypatch.setenv("ANZ_CLIPPED_GPKG", _zoomed(tmp_path / "new.gpkg", [(611, 8, piece)]))
+    maplayer.build_map("ANZ")
+    assert up == ["ANZ/anz_forecast_v2.pmtiles", "ANZ/anz_forecast_offline.pmtiles"]
+    # Without the smaller copy the map is up all the same.
+    monkeypatch.setattr(maplayer, "offline_copy", lambda *_: 1 / 0)
+    maplayer.build_map("ANZ")
+    assert up[2:] == ["ANZ/anz_forecast_v2.pmtiles"]
+    monkeypatch.setenv("ANZ_CLIPPED_GPKG", _land(tmp_path / "old.gpkg", [(611, piece)]))
+    maplayer.build_map("ANZ")
+    assert up[3:] == ["ANZ/anz_forecast.pmtiles"]
+
+
 def test_cells_are_twice_as_wide_where_the_region_says_so():
     from maplayer_forecast import cell_middles
     at = np.array([[7.55, 45.05]])

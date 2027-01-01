@@ -6,7 +6,8 @@ thousand at a time, and the ones on the map go straight to disk, already simplif
 11.3 GB on 29 Dec 2026, for 189,097 pieces of which 60,099 were drawn.
 
 A land file with a `zoom` column (funges-lab, tools/regions/land_shapes.py) follows the real woods, cut into square
-cells, one set for each zoom from 3 to 8. A piece takes its cell's score, and the tiles go to zoom 8.
+cells, one set for each zoom from 3 to 8. A piece takes its cell's score, and the tiles go to zoom 8. Its map has a
+name of its own, `<region>_forecast_v2`: the app draws it lighter than the old pieces, and reads zoom 8.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import traceback
 from datetime import datetime
 from pathlib import Path
 from typing import NamedTuple
@@ -42,6 +44,7 @@ BATCH = 4000            # land pieces read and scored at a time
 SIMPLIFY = 0.01         # degrees
 FAINT = 3.0             # a land file with zooms keeps a piece from this score on; the app's colour starts there
 FINE = 8                # `zoom` of the finest pieces in a land file that has one, and of its last tiles
+OFFLINE = 7             # the last zoom in the file for the app's offline packages: a third of the whole map's size
 
 
 class Region(NamedTuple):
@@ -299,6 +302,11 @@ def to_pmtiles(mbtiles, pmtiles):
     return True
 
 
+def offline_copy(pmtiles, out):
+    """The map without its last zoom, for the app's offline packages."""
+    subprocess.run([shutil.which("pmtiles"), "extract", str(pmtiles), str(out), f"--maxzoom={OFFLINE}"], check=True)
+
+
 def upload(path, key):
     r2.client().put_object(Bucket=required_env("R2_BUCKET_NAME"), Key=key, Body=Path(path).read_bytes(),
                            ContentType="application/octet-stream")
@@ -336,10 +344,16 @@ def build_map(code):
                     write_map(f, local, places, scores, list(species), habitats, region.proj)
             # Today's scores and the slider's last day are one tileset: the app draws day 0 from it too.
             tile(geojson, mbtiles, name, zoomed)
-            if mbtiles.exists():
-                upload(mbtiles, f"{region.folder}/{name}.mbtiles")
-                if to_pmtiles(mbtiles, pmtiles):
-                    upload(pmtiles, f"{region.folder}/{name}.pmtiles")
+            if mbtiles.exists() and to_pmtiles(mbtiles, pmtiles):
+                upload(pmtiles, f"{region.folder}/{name}{'_v2' if zoomed else ''}.pmtiles")
+                if zoomed:
+                    # The map is up: without this one, the offline packages keep yesterday's.
+                    try:
+                        offline = Path(folder) / f"{name}_offline.pmtiles"
+                        offline_copy(pmtiles, offline)
+                        upload(offline, f"{region.folder}/{name}_offline.pmtiles")
+                    except Exception:
+                        traceback.print_exc()
 
         # Cherry blossom, wattle, ...: their own tilesets, each only in its season; see bloom.py. The forecast is up by
         # now, so a failure here is printed and the run carries on.
@@ -348,7 +362,6 @@ def build_map(code):
                 from bloom import build_spectacles
                 build_spectacles(master, code.lower(), region.folder, to_pmtiles, upload, land=lambda: land_cover(local))
             except Exception:
-                import traceback
                 traceback.print_exc()
     finally:
         if downloaded:
