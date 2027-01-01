@@ -14,8 +14,7 @@ const SEVERITY_LABEL: Record<ToxicSeverity, string> = {
   inedible: 'identify:results.inedibleLabel',
 };
 
-/** What the catalog has written about a species, under its opening: on its
- *  sheet, and on its own page (GuidePart lays each out for where it is). */
+/** What the catalog has written about a species, under its page's opening. */
 export function SpeciesParts({
   species,
   recipes,
@@ -24,7 +23,7 @@ export function SpeciesParts({
   recipes: Recipe[];
 }) {
   const { t, i18n } = useTranslation(['species', 'common', 'identify']);
-  // The full sheet under list_of_species.<key>.guide, where it is written.
+  // The full text under list_of_species.<key>.guide, where it is written.
   const key = species.translationKey;
   const guide = (part: string) =>
     i18n.exists(`species:list_of_species.${key}.guide.${part}`)

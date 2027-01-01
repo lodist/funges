@@ -884,12 +884,7 @@ Every pick with a lethal or toxic look-alike names it in the Identify page's per
 
 `src/pages/SpeciesPage.tsx` and `src/pages/RecipesPage.tsx` lead with today, like Worth Foraging Now. All three share two pieces. `ScopeHeader` is the title over the place the scores come from, with "Use my location" until the reader shares one; no page shows an update time. `BAND_SURFACE_CLASS` in `src/lib/band-surface.ts` is the deep-green band, so the three cannot drift, the same way `NAV_SURFACE_CLASS` holds the nav. `useCurrentScores` gives each page the day's score per species: within 100 km once a location is known, otherwise for the region. Without it, a page falls back to the calendar alone.
 
-**Species** opens on a season line on the band: the season just ended, today's season with a dot at today, the next season and the one after. The bars sit first so they read as one line however the labels wrap. Each segment jumps to its section: In season now (scoring today, or in season by the calendar), Coming next (everything the next season holds, including what carries on from today), Just ended and Later in the year. Species the region's forecast leaves out wait behind a disclosure. A plate opens `SpeciesSheet`, a dialog with:
-
-- today's conditions and a 12-month season bar
-- habitat and regions, and how to find it
-- every toxic look-alike, with the critical note and the checks deduplicated
-- recipes, and a link to the map
+**Species** opens on a season line on the band: the season just ended, today's season with a dot at today, the next season and the one after. The bars sit first so they read as one line however the labels wrap. Each segment jumps to its section: In season now (scoring today, or in season by the calendar), Coming next (everything the next season holds, including what carries on from today), Just ended and Later in the year. Species the region's forecast leaves out wait behind a disclosure. A plate leads to the species' own page (below). Coming back, by Back or by the link above the page, the list is as it was left: the same search and type, the same plate at the same height (`useKeptList`; Huerta's crop list does the same).
 
 **Recipes** splits into Ready to cook now (a wild ingredient, or a sibling that cooks like it, scores today) and Later in the year, ordered by when the ingredient returns. The best recipe takes the band as a split hero. Type chips replace the filter dialog.
 
@@ -909,7 +904,7 @@ The last button of the map's tool rail tilts the map, with the land at its real 
 
 - **A card is a plate.** Up to three to a row, small enough to compare. The photo runs to the edges at 16:9 with the name on it, over `--happy-900` rising to 75% behind the text. The visitor's own photo comes first, then the species', then the relief around the spot (`SpotTerrain`), so no card shows an empty tile.
 - **On a phone and in the map's dialog a card is a low row.** A 104px photo, then name, date, the conditions, the season bar, and the actions as icons. The note shows only in the form.
-- **It says when to go.** The conditions meter with today and the forecast's last day once the score reaches 1, as on the map. `SeasonBar` (shared with the species sheet) sits under it at every size and says the rest: no line repeats in words which month the season returns.
+- **It says when to go.** The conditions meter with today and the forecast's last day once the score reaches 1, as on the map. `SeasonBar` (shared with the species pages) sits under it at every size and says the rest: no line repeats in words which month the season returns.
 - **No card has a hole.** Where a neighbour has more to say, the photo takes the spare height.
 - **Map and list answer each other.** The card under the mouse lights its photo on the map (`--happy-500` ring).
 
@@ -940,12 +935,13 @@ There are five Data reports: Right now, Season atlas, Mushroom year, Forecast te
 
 ### Species and crop pages (scoped extension)
 
-`src/pages/SpeciesDetailPage.tsx` and `src/pages/CropPage.tsx` are where most readers arrive from a search, knowing nothing else of the app. They take the data reports' build (`Report.module.scss`) with a photograph where the reports have a map; what is theirs is in `src/components/guide/`. Huerta's terracotta comes from the same tokens. The dialogs (`SpeciesSheet`, `CropSheet`) keep their own opening and share the content (`SpeciesParts`, `CropParts`): `GuidePart` lays a part out for where it stands.
+`src/pages/SpeciesDetailPage.tsx` and `src/pages/CropPage.tsx` are where most readers arrive from a search, knowing nothing else of the app. They take the data reports' build (`Report.module.scss`) with a photograph where the reports have a map; what is theirs is in `src/components/guide/`. Huerta's terracotta comes from the same tokens. The lists' plates lead here too: there is no dialog with a second version of the same facts.
 
 - **The photo never spreads over the whole width.** The files are 512px squares, so it holds the right 46% and sinks into the band.
 - **A region's score is not shown.** It is the region's one best spot: on 1 Jan 2027 golden chanterelle read 5.1 for North Europe with 2% of its areas scoring. The meter shows only within 100 km of the reader; before that the page offers "Use my location". "In season now" ranks by how many areas a species is strong in, for the same reason.
 - **The look-alikes follow "How to recognise it"**, at full width in the notice's colours.
 - **A crop's row is drawn to scale** (`SowingRow`): depth and spacing share one scale, with a shorter row for a phone. None for scattered seed.
+- **A gardener sees their own garden on it.** Signed in with a place, the crop's scene says whether it goes in this week there and why (`CropWeek`), its year follows as a strip of months, and the frost, harvest and soil lines speak of that place. Everyone else reads the same page without them, and no sample stands in.
 - **Every page leads on**: the one before, a picker and the one after at the top; photographs, two blocks and the folded list of all pages at the foot. The list stays in the HTML while closed, for search engines.
 
 ## Do's and Don'ts

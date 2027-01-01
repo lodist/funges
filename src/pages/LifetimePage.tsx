@@ -224,6 +224,8 @@ function LifetimeForm({
         lon: chosen.lon,
         year: born,
       },
+      // The answer comes in where the form stands.
+      resetScroll: false,
     });
   };
 

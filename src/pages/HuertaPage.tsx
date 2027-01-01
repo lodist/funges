@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { CategoryChips } from '@/components/CategoryChips';
-import { CropSheet } from '@/components/CropSheet';
 import { HuertaWeek } from '@/components/HuertaWeek';
 import { PlacePicker } from '@/components/PlacePicker';
 import { ScopeHeader } from '@/components/ScopeHeader';
@@ -32,7 +32,13 @@ import {
 import { MapPinned, Search } from '@/lib/icons';
 import { chooseGarden, gardenLabel, useGardens } from '@/lib/gardens';
 import { nextMonth, useHuertaYear } from '@/hooks/use-huerta-year';
-import { indexedLanguage, localizedPath, pathLanguage } from '@/lib/seo-pages';
+import { useKeptList } from '@/hooks/use-kept-list';
+import {
+  cropOfPath,
+  indexedLanguage,
+  localizedPath,
+  pathLanguage,
+} from '@/lib/seo-pages';
 import { shownPlace } from '@/lib/place-names';
 import { cn } from '@/lib/utils';
 
@@ -153,12 +159,21 @@ type View = 'all' | 'sow' | 'plant' | 'harvest';
 const ALL = 'all';
 const ONLY = 'huerta-season-garden';
 
+const isCropPath = (path: string) => cropOfPath(path) !== null;
+
 function Advice({ advice }: { advice: PlaceAdvice }) {
   const { t, i18n } = useTranslation('huerta');
   const year = useHuertaYear();
-  const [view, setView] = useState<View>('all');
-  const [kind, setKind] = useState<string>('all');
-  const [query, setQuery] = useState('');
+  const {
+    filters: { view, kind, query, allOver },
+    filter,
+    list: kept,
+  } = useKeptList('crops', isCropPath, {
+    view: 'all' as View,
+    kind: 'all' as string,
+    query: '',
+    allOver: false,
+  });
   const { gardens, current } = useGardens();
   // The garden filter: only that garden's crops. Choosing another garden
   // starts the page afresh at its place (HuertaGate), so the choice is kept
@@ -195,7 +210,6 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
     else if (value === current?.id) setOnly(true);
     else chooseGarden(value);
   };
-  const [open, setOpen] = useState<Crop | null>(null);
   const pick = (statuses: CropStatus[]) =>
     cropsWith(advice, statuses).filter(shown);
   const now = pick(STATUS_GROUPS.now);
@@ -234,7 +248,7 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
   const nothing =
     q !== '' && (list ?? [...now, ...waiting, ...over]).length === 0;
   return (
-    <>
+    <div {...kept}>
       <HuertaWeek advice={advice} />
 
       <div className='relative mt-6 lg:w-72'>
@@ -244,7 +258,7 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
           placeholder={t('find.placeholder')}
           aria-label={t('find.placeholder')}
           value={query}
-          onChange={event => setQuery(event.target.value)}
+          onChange={event => filter({ query: event.target.value })}
           className='pl-11'
         />
       </div>
@@ -258,7 +272,7 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
           ),
         }))}
         value={view}
-        onChange={value => setView(value as View)}
+        onChange={value => filter({ view: value as View })}
         className='mt-4 justify-start'
       />
       <CategoryChips
@@ -268,7 +282,7 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
           icon: image(`kinds/${value}`),
         }))}
         value={kind}
-        onChange={setKind}
+        onChange={value => filter({ kind: value })}
         className='mt-3 justify-start'
       />
       {/* A garden's own crops, at its place; all crops by default. */}
@@ -296,11 +310,7 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
           <p className='text-muted-foreground'>{t('find.noneHelp')}</p>
           <Button
             variant='outline'
-            onClick={() => {
-              setQuery('');
-              setKind('all');
-              setView('all');
-            }}
+            onClick={() => filter({ query: '', kind: 'all', view: 'all' })}
           >
             {t('find.clear')}
           </Button>
@@ -314,7 +324,6 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
           {list.length > 0 ? (
             <CropGrid
               crops={list}
-              onOpen={setOpen}
               note={view === 'harvest' ? crop => until(crop.id) : undefined}
               how={view !== 'harvest'}
             />
@@ -326,7 +335,7 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
         <section className='mt-10'>
           <SectionTitle title={t('now.title')} count={now.length} />
           {now.length > 0 ? (
-            <CropGrid crops={now} onOpen={setOpen} />
+            <CropGrid crops={now} />
           ) : (
             <p className='text-muted-foreground'>{t('now.none')}</p>
           )}
@@ -338,7 +347,6 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
           <SectionTitle title={t('waiting.title')} count={waiting.length} />
           <CropGrid
             crops={waiting}
-            onOpen={setOpen}
             note={crop => t(`status.${advice.crops[crop.id]}`)}
           />
         </section>
@@ -348,21 +356,12 @@ function Advice({ advice }: { advice: PlaceAdvice }) {
         <TooLate
           crops={over}
           advice={advice}
-          onOpen={setOpen}
           year={year}
-          open={q !== ''}
+          all={allOver || q !== ''}
+          onAll={() => filter({ allOver: true })}
         />
       ) : null}
-
-      <CropSheet
-        crop={open}
-        advice={advice}
-        year={year}
-        plan={current?.plan}
-        image={crop => image(`crops/${crop.id}`)}
-        onClose={() => setOpen(null)}
-      />
-    </>
+    </div>
   );
 }
 
@@ -378,20 +377,17 @@ function SectionTitle({ title, count }: { title: string; count: number }) {
   );
 }
 
-/** The Species page's plate: a link to the crop's own page that, on a plain
- *  click, opens its sheet here instead. */
+/** The Species page's plate: it leads to the crop's own page. */
 const TILE_CLASS =
   'focus-ring flex h-full w-full flex-col overflow-hidden rounded-card bg-card text-left elevation-raised elevation-interactive';
 
 function CropGrid({
   crops,
-  onOpen,
   note,
   out = false,
   how = true,
 }: {
   crops: Crop[];
-  onOpen: (crop: Crop) => void;
   /** A line under the crop's name: why it waits, or why it is out. */
   note?: (crop: Crop) => string | undefined;
   /** Its season is over here: the photo is greyed. */
@@ -406,22 +402,11 @@ function CropGrid({
         const line = note?.(crop);
         return (
           <li key={crop.id}>
-            <a
-              href={localizedPath(
+            <Link
+              to={localizedPath(
                 `/huerta/crops/${crop.id}/`,
                 indexedLanguage(i18n.language)
               )}
-              onClick={event => {
-                if (
-                  event.metaKey ||
-                  event.ctrlKey ||
-                  event.shiftKey ||
-                  event.altKey
-                )
-                  return;
-                event.preventDefault();
-                onOpen(crop);
-              }}
               className={TILE_CLASS}
             >
               <img
@@ -454,7 +439,7 @@ function CropGrid({
                   </Badge>
                 )}
               </span>
-            </a>
+            </Link>
           </li>
         );
       })}
@@ -469,16 +454,16 @@ const OVER_SHOWN = 6;
 function TooLate({
   crops,
   advice,
-  onOpen,
   year,
-  open = false,
+  all,
+  onAll,
 }: {
   crops: Crop[];
   advice: PlaceAdvice;
-  onOpen: (crop: Crop) => void;
   year: ReturnType<typeof useHuertaYear>;
-  /** All of them, not one row (a search's finds). */
-  open?: boolean;
+  /** All of them, not one row ("Show all", or a search's finds). */
+  all: boolean;
+  onAll: () => void;
 }) {
   const { t, i18n } = useTranslation('huerta');
   // When its time comes back here, from the place's year.
@@ -493,14 +478,11 @@ function TooLate({
           }).format(new Date(2026, m, 1)),
         });
   };
-  const [more, setMore] = useState(false);
-  const all = open || more;
   return (
     <section className='mt-10'>
       <SectionTitle title={t('over.title')} count={crops.length} />
       <CropGrid
         crops={all ? crops : crops.slice(0, OVER_SHOWN)}
-        onOpen={onOpen}
         out
         note={crop =>
           advice.crops[crop.id] === 'not_here'
@@ -509,11 +491,7 @@ function TooLate({
         }
       />
       {!all && crops.length > OVER_SHOWN ? (
-        <Button
-          variant='outline'
-          className='mt-4'
-          onClick={() => setMore(true)}
-        >
+        <Button variant='outline' className='mt-4' onClick={onAll}>
           {t('over.show', { count: crops.length })}
         </Button>
       ) : null}
