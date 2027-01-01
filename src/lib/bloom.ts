@@ -250,7 +250,7 @@ export interface Spectacle {
   peakMonths?: readonly number[];
   /** Its peak months where they differ, as `monthsIn`. */
   peakMonthsIn?: Partial<Record<BloomRegion, readonly number[]>>;
-  /** Drawn on the land pieces of the region's forecast, not on a ground of its own. */
+  /** Drawn on the land pieces of the region's forecast, or on ones cut like them. */
   onForecastLand?: true;
   /** Days to peak -> colour; [1] is the steady "done" colour. */
   ramp: readonly (readonly [number, string])[];
@@ -288,6 +288,7 @@ export const BLUEBELL: Spectacle = {
   emoji: '🪻',
   keys: 'bluebell',
   tiles: 'bluebell',
+  onForecastLand: true,
   regions: ['ne', 'se'],
   months: [2, 3, 4, 5],
   ramp: peakRamp(
@@ -346,6 +347,7 @@ export const HEATHER: Spectacle = {
   emoji: '💜',
   keys: 'heather',
   tiles: 'heather',
+  onForecastLand: true,
   regions: ['ne', 'se'],
   months: [6, 7, 8],
   ramp: peakRamp(
