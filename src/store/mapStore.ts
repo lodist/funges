@@ -569,7 +569,7 @@ export const useMapStore = create<MapState>()(
           // offline package), so offline the layer is hidden outright rather
           // than rendering whatever few tiles are still in memory as patchy
           // terrain. Same source of truth as usePWA's isOnline.
-          if (id === HILLSHADE_LAYER_ID) {
+          if (id.startsWith(HILLSHADE_LAYER_ID)) {
             mapRef.setLayoutProperty(
               id,
               'visibility',
