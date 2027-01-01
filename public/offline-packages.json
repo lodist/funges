@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:23:13.406179Z",
+  "generatedAt": "2027-01-01T14:03:13.782731Z",
   "packages": [
     {
       "id": "eu",
@@ -15,8 +15,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "ff527f6634dd",
-      "updatedAt": "2027-01-01T02:33:34Z",
+      "version": "368fde9e6f56",
+      "updatedAt": "2027-01-01T13:04:55Z",
       "published": true,
       "resources": [
         {
@@ -31,18 +31,18 @@
         {
           "id": "ne-forecast",
           "kind": "forecast",
-          "version": "ab11a69fd86948ffee025a126f438bf7",
+          "version": "994fe053151a5139ccb10cc312bb5ee5",
           "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
-          "sizeBytes": 6828025,
-          "etag": "ab11a69fd86948ffee025a126f438bf7"
+          "sizeBytes": 6825480,
+          "etag": "994fe053151a5139ccb10cc312bb5ee5"
         },
         {
           "id": "se-forecast",
           "kind": "forecast",
-          "version": "6a941a846094ec2ae1d7a5e529d26ba6",
+          "version": "66e1a5298cce28ae1e4007be23822cc7",
           "sourceUrl": "https://data.fung.es/EU/SE/se_forecast.pmtiles",
-          "sizeBytes": 9461524,
-          "etag": "6a941a846094ec2ae1d7a5e529d26ba6"
+          "sizeBytes": 9455182,
+          "etag": "66e1a5298cce28ae1e4007be23822cc7"
         }
       ]
     },
@@ -59,8 +59,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "ca288693c548",
-      "updatedAt": "2027-01-01T02:38:34Z",
+      "version": "9e8d9d11346d",
+      "updatedAt": "2027-01-01T13:14:30Z",
       "published": true,
       "resources": [
         {
@@ -75,18 +75,18 @@
         {
           "id": "use-forecast",
           "kind": "forecast",
-          "version": "b96dd3a17c8a23ace57ed36167d8ea5c",
+          "version": "5ae93e7e330223ecb471b2c00985a37e",
           "sourceUrl": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
-          "sizeBytes": 5501646,
-          "etag": "b96dd3a17c8a23ace57ed36167d8ea5c"
+          "sizeBytes": 5612236,
+          "etag": "5ae93e7e330223ecb471b2c00985a37e"
         },
         {
           "id": "usw-forecast",
           "kind": "forecast",
-          "version": "8f6d262cb87f54bf85c6f8ad6616546a",
+          "version": "cd49e59ac5806f96724d9f8e3ebfda5c",
           "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
-          "sizeBytes": 4940739,
-          "etag": "8f6d262cb87f54bf85c6f8ad6616546a"
+          "sizeBytes": 5022076,
+          "etag": "cd49e59ac5806f96724d9f8e3ebfda5c"
         }
       ]
     },
@@ -103,8 +103,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "4b33e3bd00f7",
-      "updatedAt": "2027-01-01T02:41:13Z",
+      "version": "649906f34a3a",
+      "updatedAt": "2027-01-01T13:17:51Z",
       "published": true,
       "resources": [
         {
@@ -119,10 +119,10 @@
         {
           "id": "anz-forecast",
           "kind": "forecast",
-          "version": "dbcd191c200a06a8988cd673f872a8a3",
+          "version": "1be14a303f46e2ab6fa57a11ae6ad6ae",
           "sourceUrl": "https://data.fung.es/ANZ/anz_forecast.pmtiles",
-          "sizeBytes": 5953335,
-          "etag": "dbcd191c200a06a8988cd673f872a8a3"
+          "sizeBytes": 6025315,
+          "etag": "1be14a303f46e2ab6fa57a11ae6ad6ae"
         }
       ]
     },
@@ -139,8 +139,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "73df3143ef57",
-      "updatedAt": "2027-01-01T02:44:16Z",
+      "version": "61d3a4de00ce",
+      "updatedAt": "2027-01-01T13:21:32Z",
       "published": true,
       "resources": [
         {
@@ -155,10 +155,10 @@
         {
           "id": "ru-forecast",
           "kind": "forecast",
-          "version": "10931d4974484adb0435000b6b6c6765",
+          "version": "89d055225051cccf41bd05616cb93cad",
           "sourceUrl": "https://data.fung.es/RU/ru_forecast.pmtiles",
-          "sizeBytes": 6296227,
-          "etag": "10931d4974484adb0435000b6b6c6765"
+          "sizeBytes": 6246158,
+          "etag": "89d055225051cccf41bd05616cb93cad"
         }
       ]
     }
