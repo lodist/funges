@@ -10,9 +10,10 @@ about 12 °C·days (1.5 days) earlier. Fitted on NASA POWER temperatures, the so
 of the normals: funges-lab/species/2026-10-10-bluebell.md, from
 backend/tools/calibrate_bluebell.py.
 
-The cells are drawn on bluebell woods (backend/generated/bluebell_woods_EU.parquet,
-built offline): the broadleaf and mixed woods the
-species layers are drawn on, within the bluebell's native range.
+Drawn on the broadleaf and mixed woods of the forecast's land, handed over by the
+MapLayer script, within the bluebell's native range (backend/generated/
+bluebell_mask_EU.npz, built offline). Where that land has no zooms yet, on woods cut
+beforehand (bluebell_woods_EU.parquet).
 """
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ FORCING = 169.0  # °C·days above BASE
 # 1% of the range, all of it above 600 m.
 LATEST_NORMAL_PEAK = (5, 31)  # month, day
 REGIONS = frozenset({"ne", "se"})
+WOODS = (311, 313)  # CORINE broadleaf and mixed forest
 
 
 def season(today):
@@ -48,12 +50,13 @@ def peak_index(tmean, forcing=FORCING):
 
 
 def build_bluebell(master_path, region_code, r2_prefix, to_pmtiles, upload,
-                   *, build_mbtiles=bloom._tippecanoe, today=None, normals=None, ground=None):
+                   *, land=None, build_mbtiles=None, today=None, normals=None, ground=None):
     """Build and upload `<region>_bluebell.pmtiles`, on bluebell woods."""
     today = today or date.today()
     if ground is None and season(today) is not None:
-        ground = bloom.load_ground("bluebell_woods", region_code)
+        ground = (bloom.pieces_of(land, WOODS) if land is not None and bloom.is_zoomed(land)
+                  else bloom.load_ground("bluebell_woods", region_code))
     return bloom.build_peaks(master_path, region_code, r2_prefix, to_pmtiles, upload, label="Bluebell",
                              tiles="bluebell", season=season, peak_index=lambda t, _: peak_index(t),
-                             latest_normal_peak=LATEST_NORMAL_PEAK, ground=ground, build_mbtiles=build_mbtiles,
-                             today=today, normals=normals)
+                             latest_normal_peak=LATEST_NORMAL_PEAK, ground=ground, mask="bluebell_mask_EU",
+                             build_mbtiles=build_mbtiles, today=today, normals=normals)

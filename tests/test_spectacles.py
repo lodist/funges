@@ -88,6 +88,36 @@ def test_build_bluebell_end_to_end(tmp_path):
     assert feature["properties"] == {"peak": (date(2027, 4, 22) - bloom.EPOCH).days}
 
 
+def _half_mask(monkeypatch, tmp_path):
+    """A plant's range that ends at 8.15 E."""
+    path = tmp_path / "mask.npz"
+    np.savez_compressed(path, lat0=49.0, lon0=7.15, step=1.0, mask=np.array([[True, False]]))
+    asked = []
+    monkeypatch.setattr(bloom.r2, "generated", lambda p: asked.append(p.name) or path)
+    return asked
+
+
+def test_on_land_with_zooms_bluebells_fill_the_forecasts_woods_and_fade_at_the_edge_of_their_range(
+        tmp_path, monkeypatch):
+    asked = _half_mask(monkeypatch, tmp_path)
+    today = date(2027, 4, 10)
+    _master(tmp_path / "m.parquet", date(2026, 11, 1), today + timedelta(days=6),
+            {(49.5, lon): 10.0 for lon in (7.9, 8.0, 8.1, 8.2, 8.3)})
+    wood = lambda lon: box(lon - 0.002, 49.499, lon + 0.002, 49.501)
+    at = [7.95, 7.97, 8.15, 8.25]
+    parts = [gpd.GeoDataFrame({"raster_val": [311, 312, 313, 313], "zoom": 8}, geometry=[wood(x) for x in at],
+                              crs="EPSG:4326")]
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = bluebell.build_bluebell(tmp_path / "m.parquet", "ne", "EU/NE", to_pmtiles, upload, land=parts,
+                                  build_mbtiles=build_mbtiles, today=today, normals=_normals(10.0))
+    # Not the coniferous wood, nor the one outside the range; the one at its edge is fainter.
+    inside, edge = layers[0][0]["features"]
+    assert asked == ["bluebell_mask_EU.npz"] * len(asked) and out == {"cells": 5, "drawn": 5, "bands": 2}
+    assert inside["properties"] == {"peak": (date(2027, 4, 22) - bloom.EPOCH).days}
+    assert shape(inside["geometry"]) == wood(7.95) and 0 < edge["properties"]["strength"] < 1
+    assert inside["tippecanoe"] == {"minzoom": 8, "maxzoom": 8}
+
+
 def test_build_bluebell_skips_out_of_season(tmp_path):
     def fail(*args):
         raise AssertionError("touched out of season")
@@ -124,6 +154,21 @@ def test_build_heather_end_to_end(tmp_path):
     # Observed and normal temperatures alike: the normal date, 19 August.
     [feature] = layers[0][0]["features"]
     assert feature["properties"]["peak"] == (date(2027, 8, 19) - bloom.EPOCH).days
+
+
+def test_heather_with_zooms_is_drawn_by_the_region_whose_heath_it_is(tmp_path, monkeypatch):
+    _half_mask(monkeypatch, tmp_path)
+    today = date(2027, 8, 1)
+    _master(tmp_path / "m.parquet", date(2027, 1, 1), today + timedelta(days=6), {(49.5, 8.0): 12.0})
+    heaths = gpd.GeoDataFrame({"region": ["ne", "se"], "zoom": [8, 8]}, crs="EPSG:4326",
+                              geometry=[box(7.99, 49.49, 8.0, 49.5), box(8.0, 49.5, 8.01, 49.51)])
+    monkeypatch.setattr(bloom, "load_ground", lambda stem, region: heaths)
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    heather.build_heather(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, build_mbtiles=build_mbtiles,
+                          today=today, normals=_normals(12.0))
+    [feature] = layers[0][0]["features"]
+    assert shape(feature["geometry"]) == heaths.geometry[1]
+    assert feature["properties"] == {"peak": (date(2027, 8, 19) - bloom.EPOCH).days}
 
 
 # --- superbloom -------------------------------------------------------------------

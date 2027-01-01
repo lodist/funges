@@ -337,6 +337,30 @@ def sampler(land, cy, cx, props, drawn, steps=None):
     return sample
 
 
+def in_mask(stem, lat, lon):
+    """Whether each point lies in a cell of the grid in backend/generated/<stem>.npz, such as a plant's range."""
+    m = np.load(r2.generated(_BACKEND / "generated" / f"{stem}.npz"))
+    lat0, lon0, step, grid = float(m["lat0"]), float(m["lon0"]), float(m["step"]), m["mask"].astype(bool)
+    i = np.floor((np.asarray(lat, float) - lat0) / step).astype(int)
+    j = np.floor((np.asarray(lon, float) - lon0) / step).astype(int)
+    inside = (i >= 0) & (i < grid.shape[0]) & (j >= 0) & (j < grid.shape[1])
+    out = np.zeros(len(i), bool)
+    out[inside] = grid[i[inside], j[inside]]
+    return out
+
+
+def share_inside(inside, cy, cx):
+    """How much of each cell lies `inside` (a function of lat and lon), from the middles of its quarters."""
+    quarter = CELL / 4
+    return np.mean([inside(cy * CELL + dy, cx * CELL + dx) for dy in (-quarter, quarter) for dx in (-quarter, quarter)],
+                   axis=0)
+
+
+def pieces_of(land, classes):
+    """The pieces of a land file with zooms whose land cover is one of `classes`, part by part."""
+    return (part.loc[part["raster_val"].isin(classes)].drop(columns="raster_val") for part in land)
+
+
 def _tippecanoe(geojson, mbtiles, layer, options=("-z10", "--detect-shared-borders")):
     """Town-sized shapes keep their outline to zoom 10. The forecast's settings (z6,
     -d9, simplification 4) are tuned for the species mesh and shave a town to a shard.
@@ -440,15 +464,16 @@ def publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload, build_m
 
 
 def build_peaks(master_path, region_code, r2_prefix, to_pmtiles, upload, *, label, tiles, season, peak_index,
-                latest_normal_peak, ground, build_mbtiles=_tippecanoe, today=None, normals=None):
+                latest_normal_peak, ground, mask=None, build_mbtiles=None, today=None, normals=None):
     """Build and upload `<region>_<tiles>.pmtiles` for a spectacle timed by temperature
     alone: `peak_index(tmean, normal)` over its `season`, on observed days then normals
     (`tmean`) and on normals alone (`normal`, for a model that moves a normal date).
 
     to_pmtiles(mbtiles, pmtiles) -> bool and upload(path, key) are the calling
     MapLayer script's own helpers. A cell is drawn on `ground` only, and only where
-    a normal year peaks by `latest_normal_peak` (month, day). Returns a small
-    summary, or None out of season.
+    a normal year peaks by `latest_normal_peak` (month, day). On pieces with zooms (one
+    GeoDataFrame after the other) it is drawn as the forecast is, and fades out along
+    the edge of `mask` (in_mask's stem). Returns a small summary, or None out of season.
     """
     today = today or date.today()
     span = season(today)
@@ -475,10 +500,15 @@ def build_peaks(master_path, region_code, r2_prefix, to_pmtiles, upload, *, labe
           f"({int(np.isnan(peak).sum())} without a peak, "
           f"{int((np.isfinite(peak) & ~grows).sum())} outside its climate)")
     features = []
-    if drawn.any():
+    if is_zoomed(ground):
+        share = drawn * (share_inside(lambda lat, lon: in_mask(mask, lat, lon), cy, cx) if mask else 1.0)
+        if share.any():
+            features = map(sampler(ground, cy, cx, {"peak": peak}, share, {"peak": PEAK_STEP}), ground)
+    elif drawn.any():
         features = _bands(cy[drawn], cx[drawn], {"peak": peak[drawn]}, ground, {"peak": PEAK_STEP},
                           empty=(cy[~drawn], cx[~drawn]))
-    bands = publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload, build_mbtiles)
+    bands = publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload,
+                    build_mbtiles or (_tippecanoe_zoomed if is_zoomed(ground) else _tippecanoe))
     return {"cells": len(peak), "drawn": int(drawn.sum()), "bands": bands}
 
 

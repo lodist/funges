@@ -5,6 +5,7 @@ import {
   BLOOM_IDLE,
   BLOOM_RAMP,
   BLUEBELL,
+  CHERRY_BLOSSOM,
   FOLIAGE,
   HEATHER,
   MIMOSA,
@@ -239,7 +240,7 @@ describe('bloomFillOpacity', () => {
     const full = style.layers.find(layer => layer.id === 'mushroom_ne')!.paint[
       'fill-opacity'
     ];
-    expect(bloomFillOpacity(BLUEBELL)).toEqual(full);
+    expect(bloomFillOpacity(CHERRY_BLOSSOM)).toEqual(full);
   });
 });
 

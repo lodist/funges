@@ -78,14 +78,7 @@ def season_north(today):
 
 def in_mask(lat, lon, macro):
     """Whether each point lies in a cell where the wattles are recorded en masse."""
-    m = np.load(r2.generated(bloom._BACKEND / "generated" / f"wattle_mask_{macro}.npz"))
-    lat0, lon0, step, grid = float(m["lat0"]), float(m["lon0"]), float(m["step"]), m["mask"].astype(bool)
-    i = np.floor((np.asarray(lat, float) - lat0) / step).astype(int)
-    j = np.floor((np.asarray(lon, float) - lon0) / step).astype(int)
-    inside = (i >= 0) & (i < grid.shape[0]) & (j >= 0) & (j < grid.shape[1])
-    out = np.zeros(len(i), bool)
-    out[inside] = grid[i[inside], j[inside]]
-    return out
+    return bloom.in_mask(f"wattle_mask_{macro}", lat, lon)
 
 
 def recorded(macro):
@@ -168,9 +161,7 @@ def build_wattle(master_path, region_code, r2_prefix, to_pmtiles, upload,
     drawn = np.isfinite(peak) & grows
     share = drawn.astype(float)
     if bloom.is_zoomed(land):  # their edge fades out along the mask's too: how much of each cell lies in it
-        quarter = bloom.CELL / 4
-        share *= np.mean([in_mask(cy * bloom.CELL + dy, cx * bloom.CELL + dx, macro)
-                          for dy in (-quarter, quarter) for dx in (-quarter, quarter)], axis=0)
+        share *= bloom.share_inside(lambda lat, lon: in_mask(lat, lon, macro), cy, cx)
     sample = bloom.sampler(land, cy, cx, {"peak": peak}, share, {"peak": bloom.PEAK_STEP})
 
     def flowering(part):
