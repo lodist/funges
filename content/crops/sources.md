@@ -1,0 +1,75 @@
+# Where the crop texts come from
+
+The crop pages do not show this. It is for whoever checks or changes a text. A species' sources are in its manifest, `content/species/<id>/species.json`, under `guide.source`.
+
+Growing facts: RHS, UC ANR and seed-company sowing guides.
+
+- **Asparagus**: Asparagus care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Cornell and University of Maryland extension.
+- **Aubergine**: Aubergine care: RHS. How many to grow: Kansas State and Virginia Tech extension. pH: Virginia Tech extension. Keeping: Kansas State and University of Missouri extension.
+- **Basil**: Basil care: RHS. pH: Clemson and University of Connecticut extension.
+- **Beetroot**: Beetroot care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension.
+- **Broad beans**: Broad bean care: RHS. pH: Oregon State University and University of Connecticut extension.
+- **Broccoli**: Broccoli care and keeping: RHS. How many to grow: Kansas State and University of Missouri extension. pH: Washington State University extension. Pot size: Texas A&M AgriLife extension.
+- **Brussels sprouts**: Brussels sprouts care and keeping: RHS. How many to grow: Kansas State extension. pH: University of Georgia extension. Freezing: National Center for Home Food Preservation (University of Georgia).
+- **Cabbage**: Cabbage care and keeping: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Washington State University extension.
+- **Calendula**: Calendula care: RHS. pH: Utah State University extension.
+- **Carrot**: Carrot care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Pot size: University of Illinois extension. Keeping: University of Missouri extension.
+- **Cauliflower**: Cauliflower care and keeping: RHS. How many to grow: University of Missouri and Kansas State extension. pH: University of Minnesota extension.
+- **Celery**: Celery care: RHS. pH: University of Connecticut and University of Maryland extension.
+- **Chard**: Chard care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: Washington State University extension. Freezing: National Center for Home Food Preservation (University of Georgia).
+- **Chervil**: Chervil care: RHS. pH: University of Connecticut extension.
+- **Chilli**: Chilli care and keeping: RHS. pH: Virginia Tech extension (peppers).
+- **Chives**: Chive care: RHS. pH: University of Minnesota extension.
+- **Coriander**: Coriander care: RHS. pH: University of Connecticut extension. Pot size: Oregon State extension.
+- **Cosmos**: Cosmos care: RHS. pH: University of Connecticut soil testing lab.
+- **Courgette**: Courgette care: RHS. How many to grow: Virginia Tech extension. pH: Virginia Tech extension. Keeping: Kansas State and University of Missouri extension.
+- **Crimson clover**: Crimson clover care: RHS and SARE. pH: University of California SAREP.
+- **Crocus**: Crocus care: RHS. pH: University of Connecticut soil testing lab. Pot size: Purdue University extension.
+- **Cucumber**: Cucumber care: RHS. How many to grow: Virginia Tech extension. pH: Cornell Cooperative Extension. Keeping: Kansas State and University of Missouri extension.
+- **Daffodils**: Daffodil care: RHS. pH: University of Connecticut soil testing lab. Pot size: Purdue University extension.
+- **Dill**: Dill care: RHS. pH: University of Connecticut extension.
+- **Field beans**: Green manure care: RHS. pH: Oregon State University extension.
+- **Florence fennel**: Florence fennel care: RHS. pH: Utah State University and University of Arkansas extension.
+- **Garlic**: Garlic care: RHS. How many to grow: Kansas State extension. pH: University of Minnesota extension.
+- **Globe artichoke**: Globe artichoke care: RHS and Utah State extension. pH: Cornell extension. Keeping: Utah State extension.
+- **Green beans**: Bean care: RHS and Virginia Tech extension. How many to grow: Kansas State and Texas A&M extension. pH: Virginia Tech and Penn State extension.
+- **Kale**: Kale care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Washington State University extension. Freezing: National Center for Home Food Preservation (University of Georgia).
+- **Kohlrabi**: Kohlrabi care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension.
+- **Lamb's lettuce**: Lamb's lettuce care: RHS and Utah State University extension. pH and keeping: Utah State University extension.
+- **Lavender**: Lavender care: RHS. pH: University of California IPM and UMass extension.
+- **Leek**: Leek care: RHS. pH: University of Connecticut extension.
+- **Lettuce**: Lettuce care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Washington State University extension.
+- **Marigold**: Marigold care: RHS. pH: University of Connecticut soil testing lab.
+- **Melon**: Melon care: RHS. Ripeness: University of Minnesota extension. How many to grow: Virginia Tech and Kansas State extension. pH: Virginia Tech extension. Keeping: Kansas State and University of Missouri extension.
+- **Mint**: Mint care: RHS. pH: NSW Department of Primary Industries. Feeding in pots: University of Arizona extension.
+- **Nasturtium**: Nasturtium care: RHS and University of Maryland extension.
+- **Onion from seed**: Onion care: RHS. How many to grow: Kansas State extension. pH: University of Connecticut extension.
+- **Onion sets**: Onion care: RHS. How many to grow: Kansas State extension. pH: University of Connecticut extension.
+- **Oregano**: Oregano care: RHS. pH: University of Connecticut soil testing lab (marjoram) and NC State extension.
+- **Parsley**: Parsley care: RHS. pH: Cornell and University of Maryland extension.
+- **Parsnip**: Parsnip care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension.
+- **Peas**: Pea care: RHS. How many to grow: Kansas State extension. pH: University of Minnesota extension.
+- **Pepper**: Pepper care: RHS. How many to grow: Kansas State and Virginia Tech extension. pH: Virginia Tech extension. Keeping: Kansas State and University of Missouri extension.
+- **Phacelia**: Phacelia as green manure: RHS. pH: USDA NRCS and British Columbia Ministry of Agriculture.
+- **Potato**: Potato care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Georgia extension. Pot size: Cornell Cooperative Extension. Keeping: University of Missouri extension.
+- **Pumpkin**: Pumpkin care and keeping: RHS. Ripeness: University of Minnesota extension. How many to grow: Kansas State and Virginia Tech extension. pH: Virginia Tech extension.
+- **Radicchio and endive**: Radicchio and endive care: RHS. How many to grow: University of Missouri extension. pH: University of Arkansas extension.
+- **Radish**: Radish care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension.
+- **Rhubarb**: Rhubarb care: RHS. How many to grow: University of Missouri extension. pH: Cornell and University of Maryland extension.
+- **Rocket**: Rocket care: RHS. pH: University of Delaware and Oregon State University extension.
+- **Rosemary**: Rosemary care: RHS. pH: Texas A&M AgriLife extension.
+- **Sage**: Sage care: RHS. pH: UC Master Gardeners, University of California.
+- **Spinach**: Spinach care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: Washington State University extension. Freezing: National Center for Home Food Preservation (University of Georgia).
+- **Strawberries**: Strawberry care: RHS. Pot size: Iowa State University extension. pH: Cornell Cooperative Extension. Keeping: Kansas State and University of Missouri extension.
+- **Sunflower**: Sunflower care: RHS. pH: University of Minnesota extension.
+- **Sweet pea**: Sweet pea care: RHS. pH: University of Missouri extension. Powdery mildew: Oregon State University extension.
+- **Sweetcorn**: Sweetcorn care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension. Keeping: University of Missouri extension.
+- **Thyme**: Thyme care: RHS. pH: University of Connecticut soil testing lab.
+- **Tomato**: Tomato care: RHS. How many to grow: University of Missouri and Kansas State extension. pH: University of Georgia extension. Keeping: University of Arizona extension.
+- **Tulips**: Tulip care: RHS. pH: University of Connecticut soil testing lab. Pot size: Purdue University extension.
+- **Turnip**: Turnip care: RHS. How many to grow: Kansas State and University of Missouri extension. pH: University of Connecticut and University of Maryland extension.
+- **Watermelon**: Watermelon care: RHS. Ripeness and keeping: University of Minnesota extension. How many to grow: Virginia Tech and Kansas State extension. pH: University of Maryland extension.
+- **White mustard**: Green manure: RHS. pH: University of Connecticut extension.
+- **Winter rye**: Rye care: RHS and SARE. pH: University of Vermont extension.
+- **Winter squash**: Squash care: RHS. Ripeness and keeping: University of Minnesota extension and RHS. How many to grow: Kansas State and Virginia Tech extension. pH: Virginia Tech extension.
+- **Zinnia**: Zinnia care: RHS. pH: University of Florida IFAS extension.
