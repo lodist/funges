@@ -4,7 +4,11 @@ import { Link } from '@tanstack/react-router';
 import SEO from '@/components/SEO';
 import { CategoryChips } from '@/components/CategoryChips';
 import { ScopeHeader } from '@/components/ScopeHeader';
-import { ConditionsMeter, LookalikeTag } from '@/components/SpeciesSignals';
+import {
+  ConditionsMeter,
+  LookalikeTag,
+  SpreadNote,
+} from '@/components/SpeciesSignals';
 import { Button } from '@/components/ui/button';
 import {
   Collapsible,
@@ -58,14 +62,14 @@ const SECTION_ORDER: SeasonPlace[] = ['now', 'next', 'before', 'later'];
 const byName = (a: Species, b: Species) => a.name.localeCompare(b.name);
 
 /**
- * Today's scores decide "now": a species scoring near the reader (or in their
- * region) is in season whatever the calendar says. Everything else falls back
+ * The forecast decides "now": a species out near the reader (or widely enough
+ * in their region) is in season whatever the calendar says. Everything else falls back
  * to its catalog season against today's. A species the region's forecast
  * leaves out grows elsewhere. Only "next" overlaps another group.
  */
 function groupSpecies(
   list: Species[],
-  scores: Record<string, number> | null,
+  out: Record<string, number> | null,
   season: Season,
   regionId: ScoreRegionId | undefined
 ) {
@@ -86,13 +90,13 @@ function groupSpecies(
       continue;
     }
     const place =
-      scores?.[species.id] !== undefined
+      out?.[species.id] !== undefined
         ? 'now'
         : seasonPlace(speciesSeasons(species.season), season);
     groups[place].push(species);
   }
   groups.now.sort(
-    (a, b) => (scores?.[b.id] ?? -1) - (scores?.[a.id] ?? -1) || byName(a, b)
+    (a, b) => (out?.[b.id] ?? -1) - (out?.[a.id] ?? -1) || byName(a, b)
   );
   // "Coming next" is what the next season holds, so it also lists what
   // carries on from today: with only fall-winter species in winter, starting
@@ -139,7 +143,7 @@ export default function SpeciesPage() {
   // Australia/New Zealand reads its seasons half a year on.
   const south = current?.regionId === 'ANZ';
   const season = seasonOf(today, south);
-  const scores = current?.scores ?? null;
+  const out = current?.out ?? null;
 
   const filtered = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -175,12 +179,12 @@ export default function SpeciesPage() {
   // The band counts the whole catalog; the sections show what the search
   // and the type chips leave.
   const overview = useMemo(
-    () => groupSpecies(speciesData, scores, season, current?.regionId),
-    [speciesData, scores, season, current?.regionId]
+    () => groupSpecies(speciesData, out, season, current?.regionId),
+    [speciesData, out, season, current?.regionId]
   );
   const shown = useMemo(
-    () => groupSpecies(filtered, scores, season, current?.regionId),
-    [filtered, scores, season, current?.regionId]
+    () => groupSpecies(filtered, out, season, current?.regionId),
+    [filtered, out, season, current?.regionId]
   );
 
   const categories = [
@@ -295,7 +299,16 @@ export default function SpeciesPage() {
                     <SpeciesTile
                       species={species}
                       readerRegion={current?.regionId}
-                      score={place === 'now' ? scores?.[species.id] : undefined}
+                      score={
+                        place === 'now'
+                          ? current?.scores?.[species.id]
+                          : undefined
+                      }
+                      share={
+                        place === 'now' && !current?.scores
+                          ? out?.[species.id]
+                          : undefined
+                      }
                       large={place === 'now'}
                     />
                   </li>
@@ -467,16 +480,19 @@ function SeasonBand({
   );
 }
 
-/** A species plate: its photo, today's conditions or its months, and its
- *  worst look-alike. It leads to the species' own page. */
+/** A species plate: its photo, today's conditions near the reader, how widely
+ *  it is out in their region or its months, and its worst look-alike. It leads to the species' own page. */
 function SpeciesTile({
   species,
   score,
+  share,
   large = false,
   readerRegion,
 }: {
   species: Species;
   score?: number;
+  /** Of the region's areas; with no location there is no score. */
+  share?: number;
   large?: boolean;
   readerRegion?: string;
 }) {
@@ -501,6 +517,8 @@ function SpeciesTile({
       >
         {score !== undefined ? (
           <ConditionsMeter score={score} compact />
+        ) : share !== undefined ? (
+          <SpreadNote share={share} />
         ) : (
           <span className='text-xs text-muted-foreground'>
             {monthsLabel(

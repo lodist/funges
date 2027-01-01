@@ -79,6 +79,28 @@ export function ConditionsMeter({
   );
 }
 
+/** How widely a species is out in a region, from the share of its areas: what
+ *  stands in for the meter until the reader shares a location. */
+export function SpreadNote({
+  share,
+  tone = 'paper',
+}: {
+  share: number;
+  tone?: 'band' | 'paper';
+}) {
+  const { t } = useTranslation('species');
+  return (
+    <span
+      className={cn(
+        'block text-xs font-medium',
+        tone === 'band' ? 'text-happy-100' : 'text-foreground'
+      )}
+    >
+      {t(share >= 1 / 3 ? 'spread.many' : 'spread.some')}
+    </span>
+  );
+}
+
 /** The year in twelve steps, the months in season filled and this one outlined.
  *  The bar is drawn for the eye; the months are said in words. */
 export function SeasonBar({

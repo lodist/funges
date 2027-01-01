@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/tanstack-react';
 
-import { ConditionsMeter, LookalikeTag } from '@/components/SpeciesSignals';
+import {
+  ConditionsMeter,
+  LookalikeTag,
+  SpreadNote,
+} from '@/components/SpeciesSignals';
 import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
 
 /**
@@ -15,6 +19,9 @@ import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
  * `--primary-text` on paper, `--happy-500` on the deep-green band. The
  * conditions word and the number sit beside it; `compact` keeps the number
  * and moves the word to screen readers.
+ *
+ * **A region gets words, not a score.** Without a location `SpreadNote` says
+ * how widely a species is out there; a region's best score is one spot.
  *
  * **The tag names the look-alike.** A severity alone gives the reader nothing
  * to check, so the scientific name always follows it, and it wraps rather
@@ -83,6 +90,8 @@ export const Matrix: Story = {
           <ConditionsMeter key={score} score={score} />
         ))}
         <ConditionsMeter score={9.4} compact />
+        <SpreadNote share={0.6} />
+        <SpreadNote share={0.1} />
       </div>
       <div
         className={`${BAND_SURFACE_CLASS} flex flex-col gap-3 rounded-card p-6`}

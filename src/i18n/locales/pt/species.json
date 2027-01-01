@@ -1173,6 +1173,10 @@
     "summaryCalendar_one": "{{count}} espécie da estação",
     "summaryCalendar_other": "{{count}} espécies da estação"
   },
+  "spread": {
+    "many": "Em muitas zonas",
+    "some": "Em algumas zonas"
+  },
   "sheet": {
     "today": "Hoje · {{place}}",
     "notToday": "Fora de estação hoje",

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import report from '@/components/data/Report.module.scss';
@@ -45,7 +44,6 @@ import {
   type IndexedLanguage,
 } from '@/lib/seo-pages';
 import { cn, getSpeciesImage } from '@/lib/utils';
-import { fetchStrongestSpeciesToday } from '@/lib/worth-foraging-now';
 import { useMapStore } from '@/store/mapStore';
 
 /** Photographs at the foot of the page. */
@@ -98,43 +96,30 @@ function SpeciesGuide({
     entries: entries.filter(entry => entry.category === value),
   })).filter(group => group.entries.length > 0);
 
-  // Only what was read near the reader: a region's score is its one best spot,
-  // and a mushroom out in one corner of Europe is not out in Europe.
-  const near = current?.scope === 'radius' ? current.scores : null;
+  const near = current?.scores;
   const region = current?.regionId;
-  const { data: strong } = useQuery({
-    queryKey: ['strongest-species', region],
-    queryFn: () => fetchStrongestSpeciesToday([region!]),
-    enabled: Boolean(region),
-    staleTime: Infinity,
-  });
+  const out = current?.out;
   const south = southern(
     useMapStore(state => state.forecastRegion),
     species.forecastRegions
   );
-  // Out with it today, its own kind first: near the reader, or else in most
-  // places of the region; the calendar's, without a forecast.
+  // Out with it today, its own kind first; the calendar's, without a forecast.
   const tiles = useMemo(() => {
-    const rank: Record<string, number> | null =
-      near ??
-      (strong
-        ? Object.fromEntries(strong.map(s => [s.speciesId, s.areas]))
-        : null);
     const now = seasonOf(new Date(), south);
     return all
       .filter(
         s =>
           s.id !== species.id &&
           !s.compositeOf?.length &&
-          (rank
-            ? rank[s.id] !== undefined
+          (out
+            ? out[s.id] !== undefined
             : speciesSeasons(s.season).includes(now))
       )
       .sort(
         (a, b) =>
           Number(b.category === species.category) -
             Number(a.category === species.category) ||
-          (rank?.[b.id] ?? 0) - (rank?.[a.id] ?? 0)
+          (out?.[b.id] ?? 0) - (out?.[a.id] ?? 0)
       )
       .slice(0, TILES)
       .map(s => ({
@@ -143,7 +128,7 @@ function SpeciesGuide({
         href: localizedPath(`/species/${s.id}/`, lang),
         photo: getSpeciesImage(s.id),
       }));
-  }, [all, species, near, strong, south, lang]);
+  }, [all, species, out, south, lang]);
 
   return (
     <>

@@ -508,14 +508,22 @@ export interface CurrentScores {
   regionId: ScoreRegionId;
   regionLabel: string;
   referenceDate: string | null;
-  /** Today's best score per species id within the scope; absent = not scoring. */
-  scores: Record<string, number>;
+  /** What is out today within the scope, more of it the higher: by score near
+   *  the reader, across a region by the share of its areas. Absent = not out. */
+  out: Record<string, number>;
+  /** Today's best score per species id near the reader; null for a region,
+   *  whose best score is one spot and says nothing about the rest of it. */
+  scores: Record<string, number> | null;
 }
 
+/** A species is out in a region from one area in twenty: below that a single
+ *  warm corner put porcini "in season" across North Europe in January. */
+const OUT_SHARE = 0.05;
+
 /**
- * Every species' score today: the best point within 100 km of the reader when
- * a position is known and anything scores there, otherwise the best in the
- * map's region. The catalog pages read this; the picks above rank from it.
+ * What is out today: the best point within 100 km of the reader when a
+ * position is known and anything scores there, otherwise how widely each
+ * species scores in the map's region. The catalog pages read this.
  */
 export function deriveCurrentScores({
   dataset,
@@ -548,19 +556,25 @@ export function deriveCurrentScores({
       });
     });
     if (Object.keys(scores).length > 0) {
-      return { ...base, scope: 'radius', scores };
+      return { ...base, scope: 'radius', out: scores, scores };
     }
   }
 
+  // Of the region's areas (half a degree square) where anything scores.
+  const areas = dataset.points.filter(point => point.regionId === regionId);
+  const counts: Record<string, number> = {};
+  for (const point of areas)
+    for (const speciesId of Object.keys(point.scores))
+      counts[speciesId] = (counts[speciesId] ?? 0) + 1;
   return {
     ...base,
     scope: 'region',
-    scores: Object.fromEntries(
-      (dataset.regions[regionId] ?? []).map(entry => [
-        entry.speciesId,
-        formatScore(entry.score),
-      ])
+    out: Object.fromEntries(
+      Object.entries(counts)
+        .map(([speciesId, count]) => [speciesId, count / areas.length] as const)
+        .filter(([, share]) => share >= OUT_SHARE)
     ),
+    scores: null,
   };
 }
 

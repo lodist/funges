@@ -1173,6 +1173,10 @@
     "summaryCalendar_one": "{{count}} species in season",
     "summaryCalendar_other": "{{count}} species in season"
   },
+  "spread": {
+    "many": "In many places",
+    "some": "In some places"
+  },
   "sheet": {
     "today": "Today · {{place}}",
     "notToday": "Not in season today",

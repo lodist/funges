@@ -1173,6 +1173,10 @@
     "summaryCalendar_one": "{{count}} espèce de saison",
     "summaryCalendar_other": "{{count}} espèces de saison"
   },
+  "spread": {
+    "many": "En de nombreux endroits",
+    "some": "Par endroits"
+  },
   "sheet": {
     "today": "Aujourd'hui · {{place}}",
     "notToday": "Pas de saison aujourd'hui",
