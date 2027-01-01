@@ -307,12 +307,15 @@ function speciesPage(
     ),
     lookalikes.length
       ? `<section><h2>${escape(t('species', 'sheet.lookalikes'))}</h2><ul>${lookalikes
-          .map(
-            toxic =>
-              `<li><i>${escape(toxic.scientificName)}</i> · ${escape(
-                t('identify', SEVERITY_LABEL[toxic.severity])
-              )}</li>`
-          )
+          .map(toxic => {
+            const latin = `<i>${escape(toxic.scientificName)}</i>`;
+            const common = t('identify', `toxicity.names.${toxic.id}`);
+            return `<li>${
+              common === toxic.scientificName
+                ? latin
+                : `${escape(common)} (${latin})`
+            } · ${escape(t('identify', SEVERITY_LABEL[toxic.severity]))}</li>`;
+          })
           .join('')}</ul></section>`
       : '',
     `<p>${escape(t('species', 'safetyWarning'))}</p>`,

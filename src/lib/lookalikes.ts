@@ -99,6 +99,23 @@ export const shortNames = (species: ToxicSpecies[]): string[] =>
       : toxic.scientificName
   );
 
+/** What a line calls them: each common name once (seven earthballs are one),
+ *  the Latin of those a language has no name for, and the Latin of the others. */
+export function lineNames(
+  species: ToxicSpecies[],
+  /** identify.json `toxicity.names.*`, the Latin one where there is no other. */
+  nameOf: (toxic: ToxicSpecies) => string
+): { common: string[]; unnamed: string[]; latin: string[] } {
+  const hasName = (toxic: ToxicSpecies) =>
+    nameOf(toxic) !== toxic.scientificName;
+  const named = species.filter(hasName);
+  return {
+    common: [...new Set(named.map(nameOf))],
+    unnamed: shortNames(species.filter(toxic => !hasName(toxic))),
+    latin: shortNames(named),
+  };
+}
+
 /** What search engines show in full. */
 const DESCRIPTION_MAX = 160;
 
