@@ -45,27 +45,27 @@
     },
     "overlay-ne": {
       "type": "vector",
-      "url": "pmtiles://https://data.fung.es/EU/NE/ne_forecast_v2.pmtiles"
+      "url": "pmtiles://https://data.fung.es/EU/NE/ne_forecast_adv.pmtiles"
     },
     "overlay-se": {
       "type": "vector",
-      "url": "pmtiles://https://data.fung.es/EU/SE/se_forecast_v2.pmtiles"
+      "url": "pmtiles://https://data.fung.es/EU/SE/se_forecast_adv.pmtiles"
     },
     "overlay-use": {
       "type": "vector",
-      "url": "pmtiles://https://data.fung.es/USA/USE/use_forecast_v2.pmtiles"
+      "url": "pmtiles://https://data.fung.es/USA/USE/use_forecast_adv.pmtiles"
     },
     "overlay-usw": {
       "type": "vector",
-      "url": "pmtiles://https://data.fung.es/USA/USW/usw_forecast_v2.pmtiles"
+      "url": "pmtiles://https://data.fung.es/USA/USW/usw_forecast_adv.pmtiles"
     },
     "overlay-anz": {
       "type": "vector",
-      "url": "pmtiles://https://data.fung.es/ANZ/anz_forecast_v2.pmtiles"
+      "url": "pmtiles://https://data.fung.es/ANZ/anz_forecast_adv.pmtiles"
     },
     "overlay-ru": {
       "type": "vector",
-      "url": "pmtiles://https://data.fung.es/RU/ru_forecast_v2.pmtiles"
+      "url": "pmtiles://https://data.fung.es/RU/ru_forecast_adv.pmtiles"
     },
     "hillshade": {
       "type": "raster",

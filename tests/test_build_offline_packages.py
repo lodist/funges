@@ -47,7 +47,7 @@ def test_only_adds_a_region_and_keeps_the_others(catalog):
     basemap, forecast = anz["resources"]
     assert basemap["downloadUrl"].endswith("/basemap/australia_new_zealand_z8_20261227.pmtiles")
     assert (forecast["id"], forecast["sizeBytes"], forecast["etag"]) == ("anz-forecast", 42, "tag")
-    assert forecast["sourceUrl"].endswith("/ANZ/anz_forecast_v2.pmtiles")
+    assert forecast["sourceUrl"].endswith("/ANZ/anz_forecast_adv.pmtiles")
     assert forecast["downloadUrl"].endswith("/ANZ/anz_forecast_offline.pmtiles")
 
 

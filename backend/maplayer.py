@@ -7,7 +7,7 @@ thousand at a time, and the ones on the map go straight to disk, already simplif
 
 A land file with a `zoom` column (funges-lab, tools/regions/land_shapes.py) follows the real woods, cut into square
 cells, one set for each zoom from 3 to 8. A piece takes its cell's score, and the tiles go to zoom 8. Its map has a
-name of its own, `<region>_forecast_v2`: the app draws it lighter than the old pieces, and reads zoom 8.
+name of its own, `<region>_forecast_adv`: the app draws it lighter than the old pieces, and reads zoom 8.
 """
 from __future__ import annotations
 
@@ -345,7 +345,7 @@ def build_map(code):
             # Today's scores and the slider's last day are one tileset: the app draws day 0 from it too.
             tile(geojson, mbtiles, name, zoomed)
             if mbtiles.exists() and to_pmtiles(mbtiles, pmtiles):
-                upload(pmtiles, f"{region.folder}/{name}{'_v2' if zoomed else ''}.pmtiles")
+                upload(pmtiles, f"{region.folder}/{name}{'_adv' if zoomed else ''}.pmtiles")
                 if zoomed:
                     # The map is up: without this one, the offline packages keep yesterday's.
                     try:

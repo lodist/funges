@@ -138,11 +138,11 @@ def test_a_land_file_with_zooms_makes_a_map_of_its_own_name(tmp_path, monkeypatc
     monkeypatch.setattr(maplayer, "upload", lambda path, key: up.append(key))
     monkeypatch.setenv("ANZ_CLIPPED_GPKG", _zoomed(tmp_path / "new.gpkg", [(611, 8, piece)]))
     maplayer.build_map("ANZ")
-    assert up == ["ANZ/anz_forecast_v2.pmtiles", "ANZ/anz_forecast_offline.pmtiles"]
+    assert up == ["ANZ/anz_forecast_adv.pmtiles", "ANZ/anz_forecast_offline.pmtiles"]
     # Without the smaller copy the map is up all the same.
     monkeypatch.setattr(maplayer, "offline_copy", lambda *_: 1 / 0)
     maplayer.build_map("ANZ")
-    assert up[2:] == ["ANZ/anz_forecast_v2.pmtiles"]
+    assert up[2:] == ["ANZ/anz_forecast_adv.pmtiles"]
     monkeypatch.setenv("ANZ_CLIPPED_GPKG", _land(tmp_path / "old.gpkg", [(611, piece)]))
     maplayer.build_map("ANZ")
     assert up[3:] == ["ANZ/anz_forecast.pmtiles"]

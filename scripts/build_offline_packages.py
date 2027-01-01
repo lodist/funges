@@ -36,7 +36,7 @@ def run(*args: str) -> None:
 def forecast_resource(resource_id: str, url: str) -> dict:
     """A forecast the current catalog does not list yet, read from the server. What is
     downloaded for the map at `url` is its smaller copy (OFFLINE in backend/maplayer.py)."""
-    download = url.replace("_v2.pmtiles", "_offline.pmtiles")
+    download = url.replace("_adv.pmtiles", "_offline.pmtiles")
     size, etag, modified = head(download)
     return {
         "id": resource_id,
