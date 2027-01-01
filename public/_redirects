@@ -1,3 +1,5 @@
+# Staging only: the season atlas is built by the live site's deploy.
+/season-atlas/* https://www.fung.es/season-atlas/:splat 200
 # Netlify (staging): every route is the app; real files are served first.
 # GitHub Pages, which serves www.fung.es, ignores this file.
 /*    /index.html    200
