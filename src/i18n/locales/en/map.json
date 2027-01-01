@@ -82,6 +82,12 @@
   "getLocation": "Get My Location",
   "toggleNumbers": "Toggle Numbers",
   "showOnboarding": "Show onboarding",
+  "tilt": {
+    "to3d": "See the map in 3D",
+    "to3dShort": "3D",
+    "to2d": "Back to the flat map",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Data refreshed daily",
   "featureInfo": {
     "title": "Species in this area",

@@ -31,7 +31,9 @@ import {
   packageSize,
   type OfflineContinent,
 } from '@/lib/offline-packages';
+import { useMap3D } from '@/hooks/use-map-3d';
 import { usePWA } from '@/hooks/use-pwa';
+import { hasTerrain } from '@/lib/terrain';
 import { FORECAST_DAYS, interpolateScores } from '@/lib/forecast';
 import { prefersReducedMotion } from '@/lib/motion';
 import { isLandingPath, navHistory } from '@/lib/nav-history';
@@ -1638,6 +1640,9 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     });
   }, [mapLoaded, isOnline, cachedPackageList, hasOfflineBasemapAtCenter]);
 
+  const canShow3D = isOnline && !isHabitat && !activeRoute;
+  const { is3D, toggle: toggle3D } = useMap3D(map, mapLoaded, canShow3D);
+
   if (mapError) {
     return (
       <MapFallback error={mapError} onRetry={() => window.location.reload()} />
@@ -1782,6 +1787,24 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
           >
             <Info className='h-4 w-4' />
           </Button>
+
+          {/* Named after the view it leads to. Where the heights end it goes, but
+              never while the map is tilted. */}
+          {(is3D || (canShow3D && hasTerrain(center, zoom))) && (
+            <Button
+              variant='ghost'
+              size='icon'
+              className={cn(
+                is3D ? BAND_ACTIVE_CLASS : BAND_GHOST_CLASS,
+                'text-sm font-semibold'
+              )}
+              onClick={toggle3D}
+              title={t(is3D ? 'tilt.to2d' : 'tilt.to3d')}
+              aria-label={t(is3D ? 'tilt.to2d' : 'tilt.to3d')}
+            >
+              {t(is3D ? 'tilt.to2dShort' : 'tilt.to3dShort')}
+            </Button>
+          )}
         </div>
 
         {isMobile ? (

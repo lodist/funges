@@ -84,6 +84,12 @@
   "getLocation": "Определить моё местоположение",
   "toggleNumbers": "Показать или скрыть числа",
   "showOnboarding": "Показать подсказки",
+  "tilt": {
+    "to3d": "Посмотреть карту в 3D",
+    "to3dShort": "3D",
+    "to2d": "Вернуться к плоской карте",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Данные обновляются ежедневно",
   "featureInfo": {
     "title": "Виды в этом районе",

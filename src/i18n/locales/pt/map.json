@@ -82,6 +82,12 @@
   "getLocation": "Obter minha localização",
   "toggleNumbers": "Alternar números",
   "showOnboarding": "Mostrar instruções",
+  "tilt": {
+    "to3d": "Ver o mapa em 3D",
+    "to3dShort": "3D",
+    "to2d": "Voltar ao mapa plano",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Dados atualizados diariamente",
   "featureInfo": {
     "title": "Espécies desta área",
