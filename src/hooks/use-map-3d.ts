@@ -43,7 +43,6 @@ export function useMap3D(
     if (useMapStore.getState().mapRef !== instance) return;
     if (!instance.getSource(TERRAIN_SOURCE_ID))
       instance.addSource(TERRAIN_SOURCE_ID, TERRAIN_SOURCE);
-    instance.setTerrain({ source: TERRAIN_SOURCE_ID });
     // The relief's shadows go over the forecast's colours, which hid the shape
     // of the mountains under them.
     const layers = instance.getStyle().layers;
@@ -57,13 +56,21 @@ export function useMap3D(
     // The flat map does not turn on a phone; a mountain is there to be walked
     // around.
     instance.touchZoomRotate.enableRotation();
-    instance.easeTo({ pitch: PITCH, duration: EASE_MS });
+    const raise = () => {
+      instance.setTerrain({ source: TERRAIN_SOURCE_ID });
+      instance.easeTo({ pitch: PITCH, duration: EASE_MS });
+    };
+    // Tilting would end a flight halfway, such as the one to where the map opens.
+    if (instance.isMoving() && !instance.getPitch())
+      instance.once('moveend', raise);
+    else raise();
     // Once the fingers are off the map: a move of its own would end theirs.
     const flattenFarOut = () => {
       if (isTooFarFor3D(instance.getZoom())) setIs3D(false);
     };
     instance.on('moveend', flattenFarOut);
     return () => {
+      instance.off('moveend', raise);
       instance.off('moveend', flattenFarOut);
       if (!isCurrent(map, instance)) return;
       instance.touchZoomRotate.disableRotation();

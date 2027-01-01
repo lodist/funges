@@ -10,7 +10,13 @@ function fakeMap() {
   const sources = new Set<string>();
   const ended: Array<() => void> = [];
   const listeners = new Set<() => void>();
-  const state = { pitch: 0, bearing: 0, zoom: 10, terrain: null as unknown };
+  const state = {
+    pitch: 0,
+    bearing: 0,
+    zoom: 10,
+    moving: false,
+    terrain: null as unknown,
+  };
   const place = (id: string, before?: string) =>
     layers.splice(before ? layers.indexOf(before) : layers.length, 0, id);
   const drop = (id: string) => layers.splice(layers.indexOf(id), 1);
@@ -34,6 +40,7 @@ function fakeMap() {
     getPitch: () => state.pitch,
     getBearing: () => state.bearing,
     getZoom: () => state.zoom,
+    isMoving: () => state.moving,
     on: (_: string, then: () => void) => listeners.add(then),
     off: (_: string, then: () => void) => listeners.delete(then),
     once: (_: string, then: () => void) => ended.push(then),
@@ -93,6 +100,17 @@ describe('useMap3D', () => {
     act(() => result.current.toggle());
     settle();
     expect(state.terrain).toEqual({ source: 'terrain' });
+  });
+
+  it('lets the map arrive before it tilts', () => {
+    const { result, state, calls, settle } = setup();
+    state.moving = true;
+    act(() => result.current.toggle());
+    expect(calls.easeTo).not.toHaveBeenCalled();
+    state.moving = false;
+    act(settle);
+    expect(state.terrain).toEqual({ source: 'terrain' });
+    expect(calls.easeTo).toHaveBeenLastCalledWith(TILT);
   });
 
   it('goes flat when it is switched off, and stays flat', () => {
