@@ -33,7 +33,11 @@ import {
 import { useMap3D } from '@/hooks/use-map-3d';
 import { usePWA } from '@/hooks/use-pwa';
 import { hasTerrain } from '@/lib/terrain';
-import { FORECAST_DAYS, interpolateScores } from '@/lib/forecast';
+import {
+  FORECAST_DAYS,
+  FORECAST_REGIONS,
+  interpolateScores,
+} from '@/lib/forecast';
 import { prefersReducedMotion } from '@/lib/motion';
 import { isLandingPath, navHistory } from '@/lib/nav-history';
 import { Card } from '@/components/ui/card';
@@ -485,21 +489,22 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
       }
 
       // Europe and the US replace the same canonical basemap URL. Reload only
-      // that vector source so MapLibre drops its old PMTiles header/tile cache;
+      // that vector source and the forecast's, whose downloaded files end a zoom
+      // earlier, so MapLibre drops their old PMTiles headers/tile caches;
       // recreating the entire map here causes camera jumps during panning.
       if (renderedBasemapKey.current !== nextBasemapKey) {
-        const basemapSource = map.current?.getSource(
-          'aws'
-        ) as maplibregl.VectorTileSource | null;
-        const serialized = basemapSource?.serialize();
-        if (
-          basemapSource &&
-          serialized &&
-          'url' in serialized &&
-          serialized.url
-        ) {
+        const reload = (id: string) => {
+          const source = map.current?.getSource(id) as
+            maplibregl.VectorTileSource | undefined;
+          const serialized = source?.serialize();
+          if (!source || !serialized || !('url' in serialized)) return false;
+          if (!serialized.url) return false;
+          source.setUrl(serialized.url);
+          return true;
+        };
+        if (reload('aws')) {
           renderedBasemapKey.current = nextBasemapKey;
-          basemapSource.setUrl(serialized.url);
+          FORECAST_REGIONS.forEach(region => reload(`overlay-${region}`));
           return;
         }
         if (!map.current) renderedBasemapKey.current = nextBasemapKey;
@@ -1802,8 +1807,9 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
           </Button>
 
           {/* Named after the view it leads to. Where the heights end it goes, but
-              never while the map is tilted. */}
-          {(is3D || (canShow3D && hasTerrain(center, zoom))) && (
+              never while the map is tilted. Before the map has loaded, a tilt
+              would cut short its way to where it opens. */}
+          {(is3D || (mapLoaded && canShow3D && hasTerrain(center, zoom))) && (
             <Button
               variant='ghost'
               size='icon'

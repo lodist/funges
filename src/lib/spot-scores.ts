@@ -1,6 +1,6 @@
 /**
  * Today's forecast at a point, read from the same tiles the map draws. The
- * tiles stop at zoom 6, so what a request gives away is an area several hundred
+ * tiles stop at zoom 8, so what a request gives away is an area about a hundred
  * kilometres wide, never the point.
  */
 import { VectorTile } from '@mapbox/vector-tile';
@@ -17,15 +17,15 @@ type Region = (typeof FORECAST_REGIONS)[number];
 /** Where each region's forecast lies; the map styles name the same files
  *  (spot-scores.test.ts holds them together). */
 export const FORECAST_TILES: Record<Region, string> = {
-  ne: 'https://data.fung.es/EU/NE/ne_forecast.pmtiles',
-  se: 'https://data.fung.es/EU/SE/se_forecast.pmtiles',
-  use: 'https://data.fung.es/USA/USE/use_forecast.pmtiles',
-  usw: 'https://data.fung.es/USA/USW/usw_forecast.pmtiles',
-  anz: 'https://data.fung.es/ANZ/anz_forecast.pmtiles',
-  ru: 'https://data.fung.es/RU/ru_forecast.pmtiles',
+  ne: 'https://data.fung.es/EU/NE/ne_forecast_v2.pmtiles',
+  se: 'https://data.fung.es/EU/SE/se_forecast_v2.pmtiles',
+  use: 'https://data.fung.es/USA/USE/use_forecast_v2.pmtiles',
+  usw: 'https://data.fung.es/USA/USW/usw_forecast_v2.pmtiles',
+  anz: 'https://data.fung.es/ANZ/anz_forecast_v2.pmtiles',
+  ru: 'https://data.fung.es/RU/ru_forecast_v2.pmtiles',
 };
 /** The deepest tiles there are, as the map draws them close up; further out the
- *  scores are averaged. */
+ *  scores are averaged. A downloaded package stops one zoom earlier. */
 const ZOOM = 8;
 /** Nine in ten real finds lie in a patch (funges-lab,
  *  qa/forecast-shapes-2026-12-31); for the others, and where the scores are too
@@ -51,6 +51,7 @@ interface Patch {
   properties: Record<string, unknown>;
 }
 interface Tile {
+  zoom: number;
   extent: number;
   patches: Patch[];
 }
@@ -110,14 +111,15 @@ export const patchScores = (
 
 const tiles = new Map<string, Promise<Tile | null>>();
 
-function loadTile(region: Region, column: number, row: number, day: string) {
+function loadTile(region: Region, lat: number, lon: number, day: string) {
+  const { column, row } = tilePosition(lat, lon);
   const online = `${day}/${region}/${column}/${row}`;
   // Offline, what was read online still counts; back online, what came from a
   // download does not: it can be days old.
   const key = navigator.onLine ? online : `${online}/offline`;
   let tile = tiles.get(online) ?? tiles.get(key);
   if (!tile) {
-    tile = readTile(region, column, row).catch((error: unknown) => {
+    tile = readTile(region, lat, lon).catch((error: unknown) => {
       tiles.delete(key); // try again next time
       throw error;
     });
@@ -128,21 +130,24 @@ function loadTile(region: Region, column: number, row: number, day: string) {
 
 async function readTile(
   region: Region,
-  column: number,
-  row: number
+  lat: number,
+  lon: number
 ): Promise<Tile | null> {
   const url = FORECAST_TILES[region];
   // The map's own reader when it has one: offline, a downloaded map package.
   const known = protocol.get(url);
   const outdated = navigator.onLine && known?.source instanceof FileSource;
   const source = known && !outdated ? known : new PMTiles(url);
-  const data = await source.getZxy(ZOOM, column, row);
+  const zoom = Math.min(ZOOM, (await source.getHeader()).maxZoom);
+  const { column, row } = tilePosition(lat, lon, zoom);
+  const data = await source.getZxy(zoom, column, row);
   if (!data) return null;
   const layer = new VectorTile(new PbfReader(new Uint8Array(data.data))).layers[
     `${region}_forecast`
   ];
   if (!layer) return null;
   return {
+    zoom,
     extent: layer.extent,
     patches: Array.from({ length: layer.length }, (_, i) => {
       const feature = layer.feature(i);
@@ -173,21 +178,22 @@ export async function forecastAt(
   lon: number
 ): Promise<SpotForecast | null> {
   const day = new Date().toLocaleDateString('sv');
-  const { column, row, x, y } = tilePosition(lat, lon);
-  const tileKm = (EARTH_KM * Math.cos((lat * Math.PI) / 180)) / 2 ** ZOOM;
   let best: SpotForecast | null = null;
   let bestKm = NEAREST_KM;
   let unreached: unknown;
   for (const region of regionsAt(lat, lon)) {
     // Regions overlap, and offline only some of them are on the device.
-    const tile = await loadTile(region, column, row, day).catch(
+    const tile = await loadTile(region, lat, lon, day).catch(
       (error: unknown) => {
         unreached = error;
         return null;
       }
     );
     if (!tile) continue;
+    const { x, y } = tilePosition(lat, lon, tile.zoom);
     const at = { x: x * tile.extent, y: y * tile.extent };
+    const tileKm =
+      (EARTH_KM * Math.cos((lat * Math.PI) / 180)) / 2 ** tile.zoom;
     for (const patch of tile.patches) {
       const km = (distanceTo(patch.rings, at) / tile.extent) * tileKm;
       if (km > bestKm || (best && km === bestKm)) continue;

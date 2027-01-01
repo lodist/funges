@@ -13,12 +13,12 @@ from pathlib import Path
 import requests
 
 FORECAST_TILES = [
-    "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
-    "https://data.fung.es/EU/SE/se_forecast.pmtiles",
-    "https://data.fung.es/USA/USE/use_forecast.pmtiles",
-    "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
-    "https://data.fung.es/ANZ/anz_forecast.pmtiles",
-    "https://data.fung.es/RU/ru_forecast.pmtiles",
+    "https://data.fung.es/EU/NE/ne_forecast_v2.pmtiles",
+    "https://data.fung.es/EU/SE/se_forecast_v2.pmtiles",
+    "https://data.fung.es/USA/USE/use_forecast_v2.pmtiles",
+    "https://data.fung.es/USA/USW/usw_forecast_v2.pmtiles",
+    "https://data.fung.es/ANZ/anz_forecast_v2.pmtiles",
+    "https://data.fung.es/RU/ru_forecast_v2.pmtiles",
 ]
 JSON_PATH = Path("public/data/scores_metadata.json")
 

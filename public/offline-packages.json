@@ -32,7 +32,8 @@
           "id": "ne-forecast",
           "kind": "forecast",
           "version": "513ce70050d16c7f894a8cd57eafe064",
-          "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
+          "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/EU/NE/ne_forecast_offline.pmtiles",
           "sizeBytes": 7666662,
           "etag": "513ce70050d16c7f894a8cd57eafe064"
         },
@@ -40,7 +41,8 @@
           "id": "se-forecast",
           "kind": "forecast",
           "version": "50c28ec60d7d095a52dfcc89e3fdeca5",
-          "sourceUrl": "https://data.fung.es/EU/SE/se_forecast.pmtiles",
+          "sourceUrl": "https://data.fung.es/EU/SE/se_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/EU/SE/se_forecast_offline.pmtiles",
           "sizeBytes": 10646843,
           "etag": "50c28ec60d7d095a52dfcc89e3fdeca5"
         }
@@ -76,7 +78,8 @@
           "id": "use-forecast",
           "kind": "forecast",
           "version": "d205b6c72eac0fe033b19fd85776a3fd",
-          "sourceUrl": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
+          "sourceUrl": "https://data.fung.es/USA/USE/use_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/USA/USE/use_forecast_offline.pmtiles",
           "sizeBytes": 6018964,
           "etag": "d205b6c72eac0fe033b19fd85776a3fd"
         },
@@ -84,7 +87,8 @@
           "id": "usw-forecast",
           "kind": "forecast",
           "version": "0ef5b26963b7e93e2d2df890de43c88a",
-          "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
+          "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/USA/USW/usw_forecast_offline.pmtiles",
           "sizeBytes": 6835625,
           "etag": "0ef5b26963b7e93e2d2df890de43c88a"
         }
