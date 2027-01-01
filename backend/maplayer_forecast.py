@@ -47,8 +47,8 @@ def interp_props(today_scores, d6_scores, threshold: float = INTERP_THRESHOLD) -
 
 # tippecanoe for the pieces of a land file with zooms, with tile_zooms on each. The outlines are smoothed already,
 # neighbours together: thinned one by one, gaps show between them. A few tiles pass the usual 500 kB; leaving pieces out
-# of them would show as holes.
-ZOOMED_TILES = ("-z8", "-d12", "-D10", "--no-line-simplification", "--maximum-tile-bytes=1000000")
+# of them would show as holes. The heaviest, southern Europe at zoom 6 in the middle of October, has 990 kB.
+ZOOMED_TILES = ("-z8", "-d12", "-D10", "--no-line-simplification", "--maximum-tile-bytes=1500000")
 
 
 def tile_zooms(zoom):
