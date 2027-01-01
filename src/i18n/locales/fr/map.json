@@ -82,6 +82,12 @@
   "getLocation": "Obtenir ma position",
   "toggleNumbers": "Afficher/masquer les notes",
   "showOnboarding": "Afficher les instructions",
+  "tilt": {
+    "to3d": "Voir la carte en 3D",
+    "to3dShort": "3D",
+    "to2d": "Revenir à la carte à plat",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Données mises à jour quotidiennement",
   "featureInfo": {
     "title": "Espèces de cette zone",

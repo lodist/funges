@@ -84,6 +84,12 @@
   "getLocation": "Ustal moją lokalizację",
   "toggleNumbers": "Pokaż/ukryj liczby",
   "showOnboarding": "Pokaż wprowadzenie",
+  "tilt": {
+    "to3d": "Zobacz mapę w 3D",
+    "to3dShort": "3D",
+    "to2d": "Wróć do płaskiej mapy",
+    "to2dShort": "2D"
+  },
   "dataFreshnessTooltip": "Dane aktualizowane codziennie",
   "featureInfo": {
     "title": "Gatunki na tym obszarze",

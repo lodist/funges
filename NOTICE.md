@@ -102,7 +102,9 @@ visible when an offline regional basemap is active.
 The map's relief shading is pre-rendered from the **AWS Terrain Tiles** open
 dataset (Terrarium encoding), originally assembled by Mapzen, and served from
 the app's own tile host as `basemap/hillshade_z10.pmtiles`
-(`scripts/build_hillshade_tiles.py`). No request reaches Amazon from a user's
+(`scripts/build_hillshade_tiles.py`). The 3D view reads heights from
+the same dataset, in whole metres, served as `basemap/heights_alps_z10.pmtiles`
+(`scripts/build_height_tiles.py`). No request reaches Amazon from a user's
 browser.
 
 - Source tiles: <https://registry.opendata.aws/terrain-tiles/>
