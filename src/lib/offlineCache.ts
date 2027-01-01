@@ -213,9 +213,14 @@ async function assertPmtilesFile(
   }
 }
 
+/** Where the map looks for it. Packages downloaded before the forecast's files
+ *  were renamed (1 January 2027) keep working until they expire, a week later. */
+const mapUrl = ({ sourceUrl }: StoredResource) =>
+  sourceUrl.replace('_forecast.pmtiles', '_forecast_adv.pmtiles');
+
 async function registerResource(resource: StoredResource): Promise<void> {
   const file = await readStoredFile(resource);
-  const sourceFile = new File([file], resource.sourceUrl, {
+  const sourceFile = new File([file], mapUrl(resource), {
     type: 'application/octet-stream',
   });
   protocol.add(new PMTiles(new FileSource(sourceFile)));
@@ -388,7 +393,7 @@ async function releaseReplacedResources(
     tx.onabort = () => reject(tx.error);
     tx.onerror = () => reject(tx.error);
   });
-  resources.forEach(resource => protocol.tiles.delete(resource.sourceUrl));
+  resources.forEach(resource => protocol.tiles.delete(mapUrl(resource)));
   await Promise.all(resources.map(removeOpfsResource));
 }
 
@@ -420,7 +425,7 @@ export async function hydrateOfflineSources(): Promise<void> {
 
 export async function deactivateOfflineSources(): Promise<void> {
   const resources = await getStoredResources();
-  resources.forEach(resource => protocol.tiles.delete(resource.sourceUrl));
+  resources.forEach(resource => protocol.tiles.delete(mapUrl(resource)));
 }
 
 export async function activateBasemapForCoordinate(
@@ -616,6 +621,6 @@ export async function removeOfflinePackage(
     tx.onabort = () => reject(tx.error);
     tx.onerror = () => reject(tx.error);
   });
-  resources.forEach(resource => protocol.tiles.delete(resource.sourceUrl));
+  resources.forEach(resource => protocol.tiles.delete(mapUrl(resource)));
   await Promise.all(resources.map(removeOpfsResource));
 }

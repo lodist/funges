@@ -4,6 +4,10 @@ today and the last forecast day. The six *_MapLayer.py scripts only name their r
 The land pieces (`<REGION>_CLIPPED_GPKG`: the triangles between the places, cut to the wild land) are read a few
 thousand at a time, and the ones on the map go straight to disk, already simplified. Loaded whole, Russia's took
 11.3 GB on 29 Dec 2026, for 189,097 pieces of which 60,099 were drawn.
+
+A land file with a `zoom` column (funges-lab, tools/regions/land_shapes.py) follows the real woods, cut into square
+cells, one set for each zoom from 3 to 8. A piece takes its cell's score, and the tiles go to zoom 8. Its map has a
+name of its own, `<region>_forecast_adv`: the app draws it lighter than the old pieces, and reads zoom 8.
 """
 from __future__ import annotations
 
@@ -13,6 +17,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import traceback
 from datetime import datetime
 from pathlib import Path
 from typing import NamedTuple
@@ -29,19 +34,24 @@ from pyproj import Transformer
 from scipy.spatial import Delaunay, cKDTree
 
 import r2
-from maplayer_forecast import INTERP_THRESHOLD, interp_props, last_day, score_pieces
+from maplayer_forecast import (CLOSE, INTERP_THRESHOLD, REACH, ZOOMED_TILES, cell_middles, cell_size, interp_props,
+                               last_day, score_around, score_between, score_pieces, tile_zooms)
 from species_registry import get_land_cover_mapping
 
 _ROOT = Path(__file__).resolve().parents[1]
 FORECAST_DAYS = 7
 BATCH = 4000            # land pieces read and scored at a time
 SIMPLIFY = 0.01         # degrees
+FAINT = 3.0             # a land file with zooms keeps a piece from this score on; the app's colour starts there
+FINE = 8                # `zoom` of the finest pieces in a land file that has one, and of its last tiles
+OFFLINE = 7             # the last zoom in the file for the app's offline packages: a third of the whole map's size
 
 
 class Region(NamedTuple):
     folder: str             # on R2
     proj: str               # its distances, in metres, find each piece's nearest places
     spectacles: bool = True
+    wide: int = 1           # how many times wider than the others' its cells are in a land file with zooms
 
 
 REGIONS = {
@@ -53,8 +63,9 @@ REGIONS = {
     "ANZ": Region("ANZ", "EPSG:3577"),
     # North Pole LAEA Russia: distances within ~10% from 41° N to the pole, Kaliningrad to Chukotka. Europe's
     # EPSG:3035 is far off past the Urals. No spectacles yet: bloom.py has no normals for Russia (NORMALS_MACRO),
-    # so the picker says there is no forecast for them, as it does wherever a spectacle is not drawn.
-    "RU": Region("RU", "EPSG:3576", spectacles=False),
+    # so the picker says there is no forecast for them, as it does wherever a spectacle is not drawn. Twice as wide
+    # cells: its places lie 13 to 22 km apart, not 10, and at the others' size it had 13 million pieces.
+    "RU": Region("RU", "EPSG:3576", spectacles=False, wide=2),
 }
 
 
@@ -136,6 +147,19 @@ def place_triangles(places):
     return shapely.STRtree(triangles[shapely.is_valid(triangles)])
 
 
+def has_zooms(path):
+    return "zoom" in pyogrio.read_info(path)["fields"]
+
+
+def zoomed_pieces(path, batch=BATCH):
+    """The pieces of a land file with a `zoom` column, `batch` rows at a time: (land cover, zoom, outlines)."""
+    with pyogrio.open_arrow(path, columns=["raster_val", "zoom"], batch_size=batch, use_pyarrow=True) as (meta, batches):
+        for batch in batches:
+            wkb = batch.column(meta["geometry_name"] or "wkb_geometry").to_numpy(zero_copy_only=False)
+            yield (batch.column("raster_val").to_numpy(zero_copy_only=False),
+                   batch.column("zoom").to_numpy(zero_copy_only=False), shapely.from_wkb(wkb))
+
+
 def land_pieces(path):
     """The land pieces, BATCH rows at a time: (their land cover, their outlines). The file lists an outline once for
     every land cover it touches; the piece takes the first."""
@@ -188,19 +212,67 @@ def write_map(geojson, path, places, scores, species, habitats, proj):
     print(f"{drawn:,} of {pieces:,} land pieces on the map (today == forecast)")
 
 
+def write_zoomed_map(geojson, path, places, scores, species, habitats, wide=1):
+    """write_map for a land file with a `zoom` column: every piece goes to the tiles of its own zoom. Pieces are kept
+    down to FAINT: cut off at INTERP_THRESHOLD, a cell just under it left a square hole beside one just over it."""
+    points = places[["Longitude", "Latitude"]].to_numpy(float)
+    between, tree = Delaunay(points), cKDTree(points)
+    known = list(set().union(*habitats))
+    pieces = drawn = 0
+    geojson.write('{"type": "FeatureCollection", "features": [')
+    for cover, zoom, outlines in zoomed_pieces(path):
+        pieces += len(cover)
+        grows = np.isin(cover, known)
+        cover, zoom, outlines = cover[grows], zoom[grows], outlines[grows]
+        middle = shapely.centroid(outlines)
+        middle = np.column_stack((shapely.get_x(middle), shapely.get_y(middle)))
+        values = np.full((scores.shape[1], len(cover), len(habitats)), np.nan)
+        for z in np.unique(zoom):
+            at = zoom == z
+            cells = cell_middles(middle[at], z, wide)
+            if z >= CLOSE:
+                cells = score_between(between, cells, cover[at], habitats, scores)
+            else:
+                cells = score_around(tree, cells, cover[at], habitats, scores, REACH * cell_size(z, wide))
+            # A cell on the coast can have its middle off the triangles, or no place of its own.
+            own = score_between(between, middle[at], cover[at], habitats, scores, beyond=True)
+            values[:, at] = np.where(np.isfinite(cells), cells, own)
+        today, first, last = values
+        today = np.nan_to_num(today)
+        last = last_day(today, first, last)
+        high = np.flatnonzero(np.maximum(today, last).max(axis=1, initial=0.0) >= FAINT)
+        shapes = shapely.to_geojson(shapely.transform(outlines[high], lambda xy: xy.round(5)))      # to the metre
+        for i, shape in zip(high, shapes):
+            props = interp_props(dict(zip(species, today[i].tolist())), dict(zip(species, last[i].tolist())), FAINT)
+            geojson.write(f'{"," if drawn else ""}\n{{"type": "Feature", "tippecanoe": {json.dumps(tile_zooms(zoom[i]))}, '
+                          f'"properties": {json.dumps(props)}, "geometry": {shape}}}')
+            drawn += 1
+    geojson.write("\n]}")
+    print(f"{drawn:,} of {pieces:,} land pieces on the map (today == forecast)")
+
+
+class ZoomedLand:
+    """The pieces of a land file with a `zoom` column for the spectacles, a GeoDataFrame at a time, each time anew."""
+
+    def __init__(self, path):
+        self.path = path
+
+    def __iter__(self):
+        for cover, zoom, outlines in zoomed_pieces(self.path, batch=25 * BATCH):
+            yield gpd.GeoDataFrame({"raster_val": cover, "zoom": zoom}, geometry=outlines, crs="EPSG:4326")
+
+
 def land_cover(path):
     """Every land piece with its land cover, for the spectacles drawn on the land (fall foliage colours the woods,
     wattle blooms in the bush). Loaded only when one is in season."""
-    local, downloaded = local_copy(path, ".gpkg")
-    try:
-        cover, outlines = map(np.concatenate, zip(*land_pieces(local)))
-    finally:
-        if downloaded:
-            os.unlink(local)
+    if has_zooms(path):
+        return ZoomedLand(path)
+    cover, outlines = map(np.concatenate, zip(*land_pieces(path)))
     return gpd.GeoDataFrame({"raster_val": cover}, geometry=outlines, crs="EPSG:4326")
 
 
-def tile(geojson, mbtiles, layer):
+def tile(geojson, mbtiles, layer, zoomed=False):
+    """`zoomed`: the pieces come from a land file with a `zoom` column, already drawn for each zoom."""
     exe = shutil.which("tippecanoe")
     if exe is None:
         print("tippecanoe not found. MBTiles generation skipped.")
@@ -209,13 +281,13 @@ def tile(geojson, mbtiles, layer):
     subprocess.run([
         exe,
         "-o", str(mbtiles),
-        "-z6",
+        *(ZOOMED_TILES if zoomed else
+          # -d9: ~1.2km coord grid at z6, ~half the vertices of -d10 again; drops the smallest slivers
+          ["-z6", "-d9", "--simplification=4"]),
         "--force",
         # The same share of pieces everywhere at zooms 0-5. Dropping the densest emptied Russia
         # east of 45° E, where the places lie twice as far apart.
         "--drop-fraction-as-needed",
-        "--simplification=4",
-        "-d9",  # ~1.2km coord grid at z6: ~half the vertices of -d10 again; drops the smallest slivers
         "-l", layer,
         str(geojson),
     ], check=True)
@@ -228,6 +300,11 @@ def to_pmtiles(mbtiles, pmtiles):
         return False
     subprocess.run([exe, "convert", str(mbtiles), str(pmtiles)], check=True)
     return True
+
+
+def offline_copy(pmtiles, out):
+    """The map without its last zoom, for the app's offline packages."""
+    subprocess.run([shutil.which("pmtiles"), "extract", str(pmtiles), str(out), f"--maxzoom={OFFLINE}"], check=True)
 
 
 def upload(path, key):
@@ -255,29 +332,38 @@ def build_map(code):
     del df
     print(f"Scores loaded: {len(places):,} places, {len(species)} species")
 
-    with tempfile.TemporaryDirectory() as folder:
-        geojson, mbtiles, pmtiles = (Path(folder) / f"{name}.{kind}" for kind in ("geojson", "mbtiles", "pmtiles"))
-        local, downloaded = local_copy(pieces, ".gpkg")
-        try:
+    local, downloaded = local_copy(pieces, ".gpkg")
+    try:
+        with tempfile.TemporaryDirectory() as folder:
+            geojson, mbtiles, pmtiles = (Path(folder) / f"{name}.{kind}" for kind in ("geojson", "mbtiles", "pmtiles"))
+            zoomed, habitats = has_zooms(local), [set(v) for v in species.values()]
             with open(geojson, "w", encoding="utf-8") as f:
-                write_map(f, local, places, scores, list(species), [set(v) for v in species.values()], region.proj)
-        finally:
-            if downloaded:
-                os.unlink(local)
-        # Today's scores and the slider's last day are one tileset: the app draws day 0 from it too.
-        tile(geojson, mbtiles, name)
-        if mbtiles.exists():
-            upload(mbtiles, f"{region.folder}/{name}.mbtiles")
-            if to_pmtiles(mbtiles, pmtiles):
-                upload(pmtiles, f"{region.folder}/{name}.pmtiles")
+                if zoomed:
+                    write_zoomed_map(f, local, places, scores, list(species), habitats, region.wide)
+                else:
+                    write_map(f, local, places, scores, list(species), habitats, region.proj)
+            # Today's scores and the slider's last day are one tileset: the app draws day 0 from it too.
+            tile(geojson, mbtiles, name, zoomed)
+            if mbtiles.exists() and to_pmtiles(mbtiles, pmtiles):
+                upload(pmtiles, f"{region.folder}/{name}{'_adv' if zoomed else ''}.pmtiles")
+                if zoomed:
+                    # The map is up: without this one, the offline packages keep yesterday's.
+                    try:
+                        offline = Path(folder) / f"{name}_offline.pmtiles"
+                        offline_copy(pmtiles, offline)
+                        upload(offline, f"{region.folder}/{name}_offline.pmtiles")
+                    except Exception:
+                        traceback.print_exc()
 
-    # Cherry blossom, wattle, ...: their own tilesets, each only in its season; see bloom.py. The forecast is up by
-    # now, so a failure here is printed and the run carries on.
-    if region.spectacles:
-        try:
-            from bloom import build_spectacles
-            build_spectacles(master, code.lower(), region.folder, to_pmtiles, upload, land=lambda: land_cover(pieces))
-        except Exception:
-            import traceback
-            traceback.print_exc()
+        # Cherry blossom, wattle, ...: their own tilesets, each only in its season; see bloom.py. The forecast is up by
+        # now, so a failure here is printed and the run carries on.
+        if region.spectacles:
+            try:
+                from bloom import build_spectacles
+                build_spectacles(master, code.lower(), region.folder, to_pmtiles, upload, land=lambda: land_cover(local))
+            except Exception:
+                traceback.print_exc()
+    finally:
+        if downloaded:
+            os.unlink(local)
     print(f"Script ended at {datetime.now()}")

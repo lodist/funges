@@ -220,6 +220,21 @@ The forecast in Russia reads the ERA5 normals above and:
 - **Copernicus Global Land Service: Land Cover 100 m, collection 3, epoch 2019**
   (Buchhorn et al. 2020), CC BY 4.0: <https://doi.org/10.5281/zenodo.3939050>.
 
+## Forecast areas
+
+The shapes the forecast is drawn in are worked out by Funges from:
+
+- Europe: **CORINE Land Cover 2018** (100 m, version 2020_20u1), European Union's Copernicus
+  Land Monitoring Service: <https://doi.org/10.2909/960998c1-1870-4e82-8051-6485205ebbac>. Read
+  from the copy EcoDataCube hosts. Modified by Funges.
+- Europe, Russia, Australia and New Zealand: **ESA WorldCover 10 m 2021 v200**, CC BY 4.0:
+  <https://doi.org/10.5281/zenodo.7254221>. © ESA WorldCover project 2021. Contains modified
+  Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+- United States: **Annual NLCD 2024** (U.S. Geological Survey), credited on the app's
+  Instructions page.
+- Australia and New Zealand: **Forests of Australia 2023** (ABARES) and the **New Zealand Land
+  Cover Database v6.0** (LCDB, Manaaki Whenua – Landcare Research), both CC BY 4.0.
+
 ## Estimated trees in Turkey
 
 The European Tree Genus Map (credited on the app's Instructions page) ends at about 27° E.

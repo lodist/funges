@@ -21,16 +21,24 @@ if (!livePath) {
 const R2 = 'https://data.fung.es';
 // current source-layer in live style -> [new source id, new pmtiles url, new source-layer]
 const REGION = {
-  'ne-scores': ['overlay-ne', `${R2}/EU/NE/ne_forecast.pmtiles`, 'ne_forecast'],
-  'se-scores': ['overlay-se', `${R2}/EU/SE/se_forecast.pmtiles`, 'se_forecast'],
+  'ne-scores': [
+    'overlay-ne',
+    `${R2}/EU/NE/ne_forecast_adv.pmtiles`,
+    'ne_forecast',
+  ],
+  'se-scores': [
+    'overlay-se',
+    `${R2}/EU/SE/se_forecast_adv.pmtiles`,
+    'se_forecast',
+  ],
   'use-scores': [
     'overlay-use',
-    `${R2}/USA/USE/use_forecast.pmtiles`,
+    `${R2}/USA/USE/use_forecast_adv.pmtiles`,
     'use_forecast',
   ],
   'usw-scores': [
     'overlay-usw',
-    `${R2}/USA/USW/usw_forecast.pmtiles`,
+    `${R2}/USA/USW/usw_forecast_adv.pmtiles`,
     'usw_forecast',
   ],
 };

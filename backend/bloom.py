@@ -31,9 +31,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import shapely
 
 import r2
 import score_history
+from maplayer_forecast import CLOSE, ZOOMED_TILES, cell_size, tile_zooms
 
 CHILL_BELOW = 17.0  # °C, daily mean
 CHILL_DAYS = 120
@@ -181,14 +183,15 @@ def _cells(master, first, n_days, rain_cap=None):
     return cy, cell_keys - cy * 100_000, elev, obs
 
 
-def _fine(cy, cx, props, empty=None):
+def _fine(cy, cx, props, empty=None, reach=0):
     """The cells' `props` (name -> a number per cell) interpolated bilinearly to FINE x
     FINE sub-cells: (south, west, {name: grid}), grids with row 0 south and NaN off the
     drawn area. Small holes in the lattice are filled from their neighbours; past the
     region's edge the drawn area ends halfway to the next cell, its corners cut. It ends
     so too next to `empty`, the (cy, cx) of cells left out on purpose (outside the
-    spectacle's climate, or no peak this year), which are never filled."""
-    from scipy.ndimage import binary_closing, distance_transform_edt, map_coordinates
+    spectacle's climate, or no peak this year), which are never filled. `reach`: how many
+    cells past the region's edge take the values of the nearest."""
+    from scipy.ndimage import binary_closing, binary_dilation, distance_transform_edt, map_coordinates
 
     cy, cx = np.asarray(cy), np.asarray(cx)
     pad = GAP + 1
@@ -201,6 +204,8 @@ def _fine(cy, cx, props, empty=None):
     have = np.zeros(shape, bool)
     have[cy - y0, cx - x0] = True
     filled = binary_closing(have, np.ones((3, 3), bool), iterations=GAP)
+    if reach:
+        filled = binary_dilation(filled, np.ones((3, 3), bool), iterations=reach)
     if empty is not None:
         ey, ex = np.asarray(empty[0], np.int64) - y0, np.asarray(empty[1], np.int64) - x0
         on = (ey >= 0) & (ey < shape[0]) & (ex >= 0) & (ex < shape[1])
@@ -229,7 +234,6 @@ def _bands(cy, cx, props, ground, steps=None, empty=None):
     out on purpose, which _fine does not fill.
     """
     import geopandas as gpd
-    import shapely
 
     cy, cx = np.asarray(cy), np.asarray(cx)
     squares = shapely.box((cx - 0.5) * CELL, (cy - 0.5) * CELL, (cx + 0.5) * CELL, (cy + 0.5) * CELL)
@@ -290,6 +294,78 @@ def _sample(cy, cx, props, pieces, steps=None, empty=None):
     return gpd.GeoDataFrame({**own, **values}, geometry=pieces.geometry.values[ok], crs="EPSG:4326")
 
 
+def sampler(land, cy, cx, props, drawn, steps=None):
+    """A function that gives pieces of `land` the cells' `props` at their middle and drops those off the drawn area.
+    `drawn`: how much of each cell is, 0 to 1. On a land file with zooms the pieces also get a `strength`, from none in
+    the middle of a cell left out to full (no `strength` at all) in the middle of one drawn, so that the edge fades out
+    where cells drawn or not would end in 10 km squares. Zoomed out, a piece takes the mean around it, as wide as the
+    forecast's (score_around)."""
+    cy, cx, drawn = np.asarray(cy), np.asarray(cx), np.asarray(drawn, float)
+    if not is_zoomed(land):
+        on = drawn > 0
+        return lambda pieces: _sample(cy[on], cx[on], {k: v[on] for k, v in props.items()}, pieces, steps,
+                                      empty=(cy[~on], cx[~on]))
+    from scipy.ndimage import gaussian_filter
+
+    steps = {**dict.fromkeys(props, 1), **(steps or {}), "strength": 0.1}
+    known = np.all([np.isfinite(v) for v in props.values()], axis=0)
+    # One cell further out than bands go: on a headland past the last place the land is there to end it.
+    south, west, close = _fine(cy[known], cx[known], {k: v[known] for k, v in {**props, "strength": drawn}.items()},
+                               reach=1)
+    step, inside = CELL / FINE, np.isfinite(close["strength"])
+    grids = {}
+
+    def grids_at(zoom):
+        if zoom >= CLOSE:
+            return close
+        if zoom not in grids:
+            around = lambda grid: gaussian_filter(grid, cell_size(zoom) / step, mode="constant")
+            with np.errstate(invalid="ignore", divide="ignore"):
+                weight = around(inside.astype(float))
+                grids[zoom] = {k: np.where(inside, around(np.where(inside, v, 0.0)) / weight, np.nan)
+                               for k, v in close.items()}
+        return grids[zoom]
+
+    def sample(pieces):
+        middle = pieces.geometry.representative_point()
+        i = np.floor((middle.y.to_numpy() - south) / step).astype(np.int64)
+        j = np.floor((middle.x.to_numpy() - west) / step).astype(np.int64)
+        on = (i >= 0) & (i < inside.shape[0]) & (j >= 0) & (j < inside.shape[1])
+        values, zoom = {k: np.full(len(pieces), np.nan) for k in close}, pieces["zoom"].to_numpy()
+        for z in np.unique(zoom[on]):
+            at = on & (zoom == z)
+            for k, grid in grids_at(int(z)).items():
+                values[k][at] = np.rint(grid[i[at], j[at]] / steps[k]) * steps[k]
+        out = pieces.assign(**values)[values["strength"] > 0]
+        return out.assign(strength=out["strength"].round(1).where(out["strength"] < 0.95))
+
+    return sample
+
+
+def in_mask(stem, lat, lon):
+    """Whether each point lies in a cell of the grid in backend/generated/<stem>.npz, such as a plant's range."""
+    m = np.load(r2.generated(_BACKEND / "generated" / f"{stem}.npz"))
+    lat0, lon0, step, grid = float(m["lat0"]), float(m["lon0"]), float(m["step"]), m["mask"].astype(bool)
+    i = np.floor((np.asarray(lat, float) - lat0) / step).astype(int)
+    j = np.floor((np.asarray(lon, float) - lon0) / step).astype(int)
+    inside = (i >= 0) & (i < grid.shape[0]) & (j >= 0) & (j < grid.shape[1])
+    out = np.zeros(len(i), bool)
+    out[inside] = grid[i[inside], j[inside]]
+    return out
+
+
+def share_inside(inside, cy, cx):
+    """How much of each cell lies `inside` (a function of lat and lon), from the middles of its quarters."""
+    quarter = CELL / 4
+    return np.mean([inside(cy * CELL + dy, cx * CELL + dx) for dy in (-quarter, quarter) for dx in (-quarter, quarter)],
+                   axis=0)
+
+
+def pieces_of(land, classes):
+    """The pieces of a land file with zooms whose land cover is one of `classes`, part by part."""
+    return (part.loc[part["raster_val"].isin(classes)].drop(columns="raster_val") for part in land)
+
+
 def _tippecanoe(geojson, mbtiles, layer, options=("-z10", "--detect-shared-borders")):
     """Town-sized shapes keep their outline to zoom 10. The forecast's settings (z6,
     -d9, simplification 4) are tuned for the species mesh and shave a town to a shard.
@@ -309,6 +385,38 @@ def _tippecanoe_mesh(geojson, mbtiles, layer):
     _tippecanoe(geojson, mbtiles, layer, ("-z6", "--simplification=4", "-d9"))
 
 
+def _tippecanoe_zoomed(geojson, mbtiles, layer):
+    """Pieces of a land file with a `zoom` column, tiled as the species forecast's are."""
+    _tippecanoe(geojson, mbtiles, layer, ZOOMED_TILES)
+
+
+def is_zoomed(land):
+    """Whether `land` is a land file with a `zoom` column (maplayer.ZoomedLand), which comes in parts: whole, southern
+    Europe's 1.9 million pieces took 4 GB."""
+    return not isinstance(land, pd.DataFrame)
+
+
+def parts(land):
+    """`land` one GeoDataFrame after the other."""
+    return land if is_zoomed(land) else [land]
+
+
+def mesh_tiler(land):
+    """How a spectacle on the pieces of `land` is tiled: as the species forecast on the same pieces."""
+    return _tippecanoe_zoomed if is_zoomed(land) else _tippecanoe_mesh
+
+
+def smoothed(pieces, tolerance):
+    """The outlines of `pieces` thinned as the species forecast's are; those of a land file with zooms already are.
+    Simplified multi-part pieces often cross themselves; buffer(0) mends them, where dropping them, as the forecast
+    does, lost three in four woods. Some of Australia/New Zealand's are invalid before that (a hole outside its shell,
+    where buffer(0) raises), so they are made valid first."""
+    if "zoom" in pieces:
+        return pieces
+    thin = pieces.geometry.simplify(tolerance, preserve_topology=True).make_valid().buffer(0)
+    return pieces.set_geometry(thin)[~thin.is_empty]
+
+
 def load_normals(region_code):
     return dict(np.load(r2.generated(_BACKEND / "generated" / f"bloom_normals_{NORMALS_MACRO[region_code]}.npz")))
 
@@ -324,37 +432,53 @@ def load_ground(stem, region_code):
     return gpd.read_file(r2.generated(path.with_suffix(".geojson")))
 
 
+def _as_geojson(features):
+    """Each feature as GeoJSON text; the pieces of a land file with zooms for the tiles of their own zoom."""
+    if "zoom" not in features:
+        yield from map(json.dumps, features.iterfeatures())
+        return
+    own = features.drop(columns=["zoom", features.geometry.name])
+    shapes = shapely.to_geojson(shapely.transform(features.geometry.values, lambda xy: xy.round(5)))    # to the metre
+    for zoom, shape, *values in zip(features["zoom"], shapes, *(own[c].tolist() for c in own)):
+        props = {k: v for k, v in zip(own, values) if v == v}
+        yield (f'{{"type": "Feature", "tippecanoe": {json.dumps(tile_zooms(zoom))}, '
+               f'"properties": {json.dumps(props)}, "geometry": {shape}}}')
+
+
 def publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload, build_mbtiles=_tippecanoe):
-    """Tile `features` as `<region>_<tiles>.pmtiles` (layer `<region>_<tiles>`) and
-    upload it next to the forecast's. Returns the number of features."""
-    if not len(features):
-        return 0
+    """Tile `features` (a GeoDataFrame, or several one after the other) as `<region>_<tiles>.pmtiles` (layer
+    `<region>_<tiles>`) and upload it next to the forecast's. Returns the number of features."""
     name = f"{region_code}_{tiles}"
     with tempfile.TemporaryDirectory() as tmpdir:
         geojson, mbtiles, pmtiles = (Path(tmpdir) / f"{name}.{ext}" for ext in ("geojson", "mbtiles", "pmtiles"))
         # Streamed feature by feature, as the forecast is: a ground of pieces runs to 100,000s.
+        count = 0
         with open(geojson, "w", encoding="utf-8") as f:
             f.write('{"type": "FeatureCollection", "features": [')
-            for i, feature in enumerate(features.iterfeatures()):
-                f.write(", " if i else "")
-                json.dump(feature, f)
+            for part in [features] if isinstance(features, pd.DataFrame) else features:
+                for feature in _as_geojson(part):
+                    f.write((", " if count else "") + feature)
+                    count += 1
             f.write("]}")
+        if not count:
+            return 0
         build_mbtiles(geojson, mbtiles, name)
         if Path(mbtiles).exists() and to_pmtiles(mbtiles, pmtiles):
             upload(pmtiles, f"{r2_prefix}/{name}.pmtiles")
-    return len(features)
+    return count
 
 
 def build_peaks(master_path, region_code, r2_prefix, to_pmtiles, upload, *, label, tiles, season, peak_index,
-                latest_normal_peak, ground, build_mbtiles=_tippecanoe, today=None, normals=None):
+                latest_normal_peak, ground, mask=None, build_mbtiles=None, today=None, normals=None):
     """Build and upload `<region>_<tiles>.pmtiles` for a spectacle timed by temperature
     alone: `peak_index(tmean, normal)` over its `season`, on observed days then normals
     (`tmean`) and on normals alone (`normal`, for a model that moves a normal date).
 
     to_pmtiles(mbtiles, pmtiles) -> bool and upload(path, key) are the calling
     MapLayer script's own helpers. A cell is drawn on `ground` only, and only where
-    a normal year peaks by `latest_normal_peak` (month, day). Returns a small
-    summary, or None out of season.
+    a normal year peaks by `latest_normal_peak` (month, day). On pieces with zooms (one
+    GeoDataFrame after the other) it is drawn as the forecast is, and fades out along
+    the edge of `mask` (in_mask's stem). Returns a small summary, or None out of season.
     """
     today = today or date.today()
     span = season(today)
@@ -381,10 +505,15 @@ def build_peaks(master_path, region_code, r2_prefix, to_pmtiles, upload, *, labe
           f"({int(np.isnan(peak).sum())} without a peak, "
           f"{int((np.isfinite(peak) & ~grows).sum())} outside its climate)")
     features = []
-    if drawn.any():
+    if is_zoomed(ground):
+        share = drawn * (share_inside(lambda lat, lon: in_mask(mask, lat, lon), cy, cx) if mask else 1.0)
+        if share.any():
+            features = map(sampler(ground, cy, cx, {"peak": peak}, share, {"peak": PEAK_STEP}), ground)
+    elif drawn.any():
         features = _bands(cy[drawn], cx[drawn], {"peak": peak[drawn]}, ground, {"peak": PEAK_STEP},
                           empty=(cy[~drawn], cx[~drawn]))
-    bands = publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload, build_mbtiles)
+    bands = publish(features, region_code, tiles, r2_prefix, to_pmtiles, upload,
+                    build_mbtiles or (_tippecanoe_zoomed if is_zoomed(ground) else _tippecanoe))
     return {"cells": len(peak), "drawn": int(drawn.sum()), "bands": bands}
 
 

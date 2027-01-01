@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T14:03:13.782731Z",
+  "generatedAt": "2027-01-01T13:32:30.961688Z",
   "packages": [
     {
       "id": "eu",
@@ -15,8 +15,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "368fde9e6f56",
-      "updatedAt": "2027-01-01T13:04:55Z",
+      "version": "6d94aa458d4a",
+      "updatedAt": "2027-01-01T13:16:06Z",
       "published": true,
       "resources": [
         {
@@ -31,18 +31,20 @@
         {
           "id": "ne-forecast",
           "kind": "forecast",
-          "version": "994fe053151a5139ccb10cc312bb5ee5",
-          "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
-          "sizeBytes": 6825480,
-          "etag": "994fe053151a5139ccb10cc312bb5ee5"
+          "version": "53f03cbfa8fb39adfcd38dc9f85f5425-3",
+          "sourceUrl": "https://data.fung.es/EU/NE/ne_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/EU/NE/ne_forecast_offline.pmtiles",
+          "sizeBytes": 23740060,
+          "etag": "53f03cbfa8fb39adfcd38dc9f85f5425-3"
         },
         {
           "id": "se-forecast",
           "kind": "forecast",
-          "version": "66e1a5298cce28ae1e4007be23822cc7",
-          "sourceUrl": "https://data.fung.es/EU/SE/se_forecast.pmtiles",
-          "sizeBytes": 9455182,
-          "etag": "66e1a5298cce28ae1e4007be23822cc7"
+          "version": "17e498c7f5e4e8018b26bfc9c9ffbbe7-6",
+          "sourceUrl": "https://data.fung.es/EU/SE/se_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/EU/SE/se_forecast_offline.pmtiles",
+          "sizeBytes": 45659779,
+          "etag": "17e498c7f5e4e8018b26bfc9c9ffbbe7-6"
         }
       ]
     },
@@ -59,8 +61,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "9e8d9d11346d",
-      "updatedAt": "2027-01-01T13:14:30Z",
+      "version": "bc5a0a80913f",
+      "updatedAt": "2027-01-01T13:24:50Z",
       "published": true,
       "resources": [
         {
@@ -75,18 +77,20 @@
         {
           "id": "use-forecast",
           "kind": "forecast",
-          "version": "5ae93e7e330223ecb471b2c00985a37e",
-          "sourceUrl": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
-          "sizeBytes": 5612236,
-          "etag": "5ae93e7e330223ecb471b2c00985a37e"
+          "version": "524b75f22ee6b252e6368138676a62b8-3",
+          "sourceUrl": "https://data.fung.es/USA/USE/use_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/USA/USE/use_forecast_offline.pmtiles",
+          "sizeBytes": 17967574,
+          "etag": "524b75f22ee6b252e6368138676a62b8-3"
         },
         {
           "id": "usw-forecast",
           "kind": "forecast",
-          "version": "cd49e59ac5806f96724d9f8e3ebfda5c",
-          "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast.pmtiles",
-          "sizeBytes": 5022076,
-          "etag": "cd49e59ac5806f96724d9f8e3ebfda5c"
+          "version": "267286c28f9f663665b3020977916eeb-3",
+          "sourceUrl": "https://data.fung.es/USA/USW/usw_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/USA/USW/usw_forecast_offline.pmtiles",
+          "sizeBytes": 21064104,
+          "etag": "267286c28f9f663665b3020977916eeb-3"
         }
       ]
     },
@@ -103,8 +107,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "649906f34a3a",
-      "updatedAt": "2027-01-01T13:17:51Z",
+      "version": "4874760b6b36",
+      "updatedAt": "2027-01-01T13:27:14Z",
       "published": true,
       "resources": [
         {
@@ -119,10 +123,11 @@
         {
           "id": "anz-forecast",
           "kind": "forecast",
-          "version": "1be14a303f46e2ab6fa57a11ae6ad6ae",
-          "sourceUrl": "https://data.fung.es/ANZ/anz_forecast.pmtiles",
-          "sizeBytes": 6025315,
-          "etag": "1be14a303f46e2ab6fa57a11ae6ad6ae"
+          "version": "efb0f947e67a3651fc9acf8456716d28-2",
+          "sourceUrl": "https://data.fung.es/ANZ/anz_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/ANZ/anz_forecast_offline.pmtiles",
+          "sizeBytes": 9246803,
+          "etag": "efb0f947e67a3651fc9acf8456716d28-2"
         }
       ]
     },
@@ -139,8 +144,8 @@
       ],
       "minZoom": 3,
       "maxZoom": 8,
-      "version": "61d3a4de00ce",
-      "updatedAt": "2027-01-01T13:21:32Z",
+      "version": "cc310a02501c",
+      "updatedAt": "2027-01-01T13:32:18Z",
       "published": true,
       "resources": [
         {
@@ -155,10 +160,11 @@
         {
           "id": "ru-forecast",
           "kind": "forecast",
-          "version": "89d055225051cccf41bd05616cb93cad",
-          "sourceUrl": "https://data.fung.es/RU/ru_forecast.pmtiles",
-          "sizeBytes": 6246158,
-          "etag": "89d055225051cccf41bd05616cb93cad"
+          "version": "ed0f8d9eae43e2316d0a5da32e0807fc-4",
+          "sourceUrl": "https://data.fung.es/RU/ru_forecast_adv.pmtiles",
+          "downloadUrl": "https://data.fung.es/RU/ru_forecast_offline.pmtiles",
+          "sizeBytes": 31041604,
+          "etag": "ed0f8d9eae43e2316d0a5da32e0807fc-4"
         }
       ]
     }

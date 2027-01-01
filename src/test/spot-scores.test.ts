@@ -40,6 +40,7 @@ vi.mock('pmtiles', async original => ({
   ...(await original<typeof import('pmtiles')>()),
   PMTiles: class {
     constructor(private url: string) {}
+    getHeader = async () => ({ maxZoom: 8 });
     getZxy = () => net.read(this.url);
   },
 }));
@@ -57,11 +58,13 @@ const tile = (region: string, mushroom_score: number) => ({
 });
 const connection = (onLine: boolean) =>
   vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(onLine);
-/** A downloaded package's forecast of a region. */
+/** A downloaded package's forecast of a region: no tiles at the last zoom. */
 const download = (region: 'se' | 'ne', score: number) =>
   protocol.tiles.set(FORECAST_TILES[region], {
     source: new FileSource(new File([], FORECAST_TILES[region])),
-    getZxy: async () => tile(region, score),
+    getHeader: async () => ({ maxZoom: 7 }),
+    getZxy: async (zoom: number) =>
+      zoom === 7 ? tile(region, score) : undefined,
   } as unknown as PMTiles);
 
 const square = [
@@ -117,9 +120,9 @@ describe('the forecast at a spot', () => {
   });
 
   it('finds the tile of a place, and the place in it', () => {
-    expect(tilePosition(0, 0)).toEqual({ column: 32, row: 32, x: 0, y: 0 });
-    // Bellinzona: 6/33/22.
-    expect(tilePosition(46.19, 9.02)).toMatchObject({ column: 33, row: 22 });
+    expect(tilePosition(0, 0)).toEqual({ column: 128, row: 128, x: 0, y: 0 });
+    // Bellinzona: 8/134/90.
+    expect(tilePosition(46.19, 9.02)).toMatchObject({ column: 134, row: 90 });
   });
 
   it('measures the distance to a patch, 0 inside, holes left out', () => {

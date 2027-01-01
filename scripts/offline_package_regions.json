@@ -9,8 +9,8 @@
     "minZoom": 3,
     "maxZoom": 8,
     "forecasts": {
-      "ne-forecast": "https://data.fung.es/EU/NE/ne_forecast.pmtiles",
-      "se-forecast": "https://data.fung.es/EU/SE/se_forecast.pmtiles"
+      "ne-forecast": "https://data.fung.es/EU/NE/ne_forecast_adv.pmtiles",
+      "se-forecast": "https://data.fung.es/EU/SE/se_forecast_adv.pmtiles"
     }
   },
   {
@@ -23,8 +23,8 @@
     "minZoom": 3,
     "maxZoom": 8,
     "forecasts": {
-      "use-forecast": "https://data.fung.es/USA/USE/use_forecast.pmtiles",
-      "usw-forecast": "https://data.fung.es/USA/USW/usw_forecast.pmtiles"
+      "use-forecast": "https://data.fung.es/USA/USE/use_forecast_adv.pmtiles",
+      "usw-forecast": "https://data.fung.es/USA/USW/usw_forecast_adv.pmtiles"
     }
   },
   {
@@ -37,7 +37,7 @@
     "minZoom": 3,
     "maxZoom": 8,
     "forecasts": {
-      "anz-forecast": "https://data.fung.es/ANZ/anz_forecast.pmtiles"
+      "anz-forecast": "https://data.fung.es/ANZ/anz_forecast_adv.pmtiles"
     }
   },
   {
@@ -51,7 +51,7 @@
     "minZoom": 3,
     "maxZoom": 8,
     "forecasts": {
-      "ru-forecast": "https://data.fung.es/RU/ru_forecast.pmtiles"
+      "ru-forecast": "https://data.fung.es/RU/ru_forecast_adv.pmtiles"
     }
   }
 ]

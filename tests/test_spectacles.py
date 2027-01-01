@@ -6,7 +6,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pytest
-from shapely.geometry import Point, box
+from shapely.geometry import Point, box, shape
 
 import bloom
 import bluebell
@@ -88,6 +88,36 @@ def test_build_bluebell_end_to_end(tmp_path):
     assert feature["properties"] == {"peak": (date(2027, 4, 22) - bloom.EPOCH).days}
 
 
+def _half_mask(monkeypatch, tmp_path):
+    """A plant's range that ends at 8.15 E."""
+    path = tmp_path / "mask.npz"
+    np.savez_compressed(path, lat0=49.0, lon0=7.15, step=1.0, mask=np.array([[True, False]]))
+    asked = []
+    monkeypatch.setattr(bloom.r2, "generated", lambda p: asked.append(p.name) or path)
+    return asked
+
+
+def test_on_land_with_zooms_bluebells_fill_the_forecasts_woods_and_fade_at_the_edge_of_their_range(
+        tmp_path, monkeypatch):
+    asked = _half_mask(monkeypatch, tmp_path)
+    today = date(2027, 4, 10)
+    _master(tmp_path / "m.parquet", date(2026, 11, 1), today + timedelta(days=6),
+            {(49.5, lon): 10.0 for lon in (7.9, 8.0, 8.1, 8.2, 8.3)})
+    wood = lambda lon: box(lon - 0.002, 49.499, lon + 0.002, 49.501)
+    at = [7.95, 7.97, 8.15, 8.25]
+    parts = [gpd.GeoDataFrame({"raster_val": [311, 312, 313, 313], "zoom": 8}, geometry=[wood(x) for x in at],
+                              crs="EPSG:4326")]
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = bluebell.build_bluebell(tmp_path / "m.parquet", "ne", "EU/NE", to_pmtiles, upload, land=parts,
+                                  build_mbtiles=build_mbtiles, today=today, normals=_normals(10.0))
+    # Not the coniferous wood, nor the one outside the range; the one at its edge is fainter.
+    inside, edge = layers[0][0]["features"]
+    assert asked == ["bluebell_mask_EU.npz"] * len(asked) and out == {"cells": 5, "drawn": 5, "bands": 2}
+    assert inside["properties"] == {"peak": (date(2027, 4, 22) - bloom.EPOCH).days}
+    assert shape(inside["geometry"]) == wood(7.95) and 0 < edge["properties"]["strength"] < 1
+    assert inside["tippecanoe"] == {"minzoom": 8, "maxzoom": 8}
+
+
 def test_build_bluebell_skips_out_of_season(tmp_path):
     def fail(*args):
         raise AssertionError("touched out of season")
@@ -124,6 +154,22 @@ def test_build_heather_end_to_end(tmp_path):
     # Observed and normal temperatures alike: the normal date, 19 August.
     [feature] = layers[0][0]["features"]
     assert feature["properties"]["peak"] == (date(2027, 8, 19) - bloom.EPOCH).days
+
+
+def test_heather_with_zooms_is_drawn_by_the_region_whose_heath_it_is(tmp_path, monkeypatch):
+    _half_mask(monkeypatch, tmp_path)
+    today = date(2027, 8, 1)
+    _master(tmp_path / "m.parquet", date(2027, 1, 1), today + timedelta(days=6), {(49.5, 8.0): 12.0})
+    # The last lies on a headland, past the cell of the outermost place but next to it.
+    heaths = gpd.GeoDataFrame({"region": ["ne", "se", "se"], "zoom": 8}, crs="EPSG:4326", geometry=[
+        box(7.99, 49.49, 8.0, 49.5), box(8.0, 49.5, 8.01, 49.51), box(8.09, 49.5, 8.1, 49.51)])
+    monkeypatch.setattr(bloom, "load_ground", lambda stem, region: heaths)
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    heather.build_heather(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, build_mbtiles=build_mbtiles,
+                          today=today, normals=_normals(12.0))
+    features = layers[0][0]["features"]
+    assert [shape(f["geometry"]) for f in features] == list(heaths.geometry[1:])
+    assert [f["properties"] for f in features] == [{"peak": (date(2027, 8, 19) - bloom.EPOCH).days}] * 2
 
 
 # --- superbloom -------------------------------------------------------------------
@@ -305,6 +351,24 @@ def test_sample_colours_each_piece_by_the_forecast_at_its_middle():
     assert list(out.peak) == [100, 110]  # each cell's own value; the piece far from any cell is dropped
 
 
+def test_on_woods_with_zooms_foliage_keeps_the_outlines_and_fades_towards_a_cell_left_out(tmp_path):
+    # Three cells peak on 30 October, but in a normal year the third, far lower, only after 30 November.
+    today = date(2026, 12, 24)
+    _master(tmp_path / "m.parquet", date(2026, 7, 1), today + timedelta(days=6),
+            {(50.0, 8.0): 13.0, (50.0, 8.1): 13.0, (50.0, 8.2): 13.0}, elevation={(50.0, 8.2): -1000.0})
+    wood = lambda lon: box(lon - 0.002, 50.009, lon + 0.002, 50.011)
+    parts = [gpd.GeoDataFrame({"raster_val": [311] * len(at), "zoom": zoom}, geometry=[wood(x) for x in at],
+                              crs="EPSG:4326") for at, zoom in (((8.01, 8.135), (8, 8)), ((8.21, 8.03), (8, 3)))]
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    out = foliage.build_foliage(tmp_path / "m.parquet", "se", "EU/SE", to_pmtiles, upload, land=parts,
+                                build_mbtiles=build_mbtiles, today=today, normals=_normals(13.0))
+    whole, edge, far = layers[0][0]["features"]     # the wood at 8.21 is not drawn
+    assert out["pieces"] == 3 and shape(whole["geometry"]) == wood(8.01)
+    assert whole["properties"] == {"peak": (date(2026, 10, 30) - bloom.EPOCH).days}
+    assert edge["properties"]["strength"] == 0.6 and edge["geometry"]["coordinates"][0][0][0] > 8.1
+    assert [f["tippecanoe"] for f in (whole, far)] == [{"minzoom": 8, "maxzoom": 8}, {"minzoom": 0, "maxzoom": 3}]
+
+
 def test_build_foliage_colours_the_woods_only(tmp_path):
     today = date(2026, 10, 1)
     _master(tmp_path / "m.parquet", date(2026, 7, 1), today + timedelta(days=6),
@@ -397,6 +461,19 @@ def test_build_foliage_in_australia_colours_the_planted_trees_and_the_beech(tmp_
     assert out == {"cells": 3, "drawn": 3, "pieces": 5}
     assert foliage.build_foliage(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload, land=land,
                                  today=date(2027, 7, 1)) is None
+
+
+def test_on_woods_with_zooms_australia_keeps_their_zoom_and_shows_the_towns_at_every_zoom(tmp_path, monkeypatch):
+    _anz_ground(tmp_path, monkeypatch, towns=[box(144.46, -37.47, 144.5, -37.45)])
+    today = date(2027, 4, 15)
+    _master(tmp_path / "m.parquet", date(2027, 1, 1), today + timedelta(days=6), {(-37.5, 144.5): 13.0})
+    uploads, layers, build_mbtiles, to_pmtiles, upload = _capture()
+    foliage.build_foliage(tmp_path / "m.parquet", "anz", "ANZ", to_pmtiles, upload,
+                          land=[_pieces((144.5, (612, 611))).assign(zoom=8)], build_mbtiles=build_mbtiles,
+                          today=today, normals=_normals(13.0))
+    tree, town = layers[0][0]["features"]
+    assert tree["tippecanoe"] == {"minzoom": 8, "maxzoom": 8} and "tippecanoe" not in town
+    assert tree["properties"]["peak"] == town["properties"]["peak"] == (date(2027, 4, 24) - bloom.EPOCH).days
 
 
 def test_build_foliage_in_australia_reads_the_planted_trees_at_their_own_height(tmp_path, monkeypatch):

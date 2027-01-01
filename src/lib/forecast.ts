@@ -65,6 +65,36 @@ export function setForecastFraction(
   return copy;
 }
 
+// How strong a score is painted, as a share of the strongest: nothing up to 3, so that
+// an area melts into the map where its score runs low instead of ending in a square.
+const FADE: readonly (readonly [score: number, share: number])[] = [
+  [3, 0],
+  [4.5, 0.36],
+  [6, 0.71],
+  [7.5, 1],
+];
+
+/** `fill-opacity` of an area drawn at `share` (0 to 1) of the strongest: 80% zoomed
+ *  out, and 70% close up, where the hills and paths below should show. */
+export const fadedOpacity = (share: unknown[]): unknown[] => [
+  'interpolate',
+  ['linear'],
+  ['zoom'],
+  7,
+  ['*', 0.8, share],
+  10,
+  ['*', 0.7, share],
+];
+
+/** `fill-opacity` by the score at `frac`. */
+export const forecastOpacity = (species: string, frac: number): unknown[] =>
+  fadedOpacity([
+    'interpolate',
+    ['linear'],
+    forecastValue(species, frac),
+    ...FADE.flat(),
+  ]);
+
 /** Numbers-layer `text-field` showing the score interpolated to `frac`: empty below 1,
  *  else the floored value. Rebuilt from the canonical template (matches the committed
  *  style), so re-applying each render is idempotent — no reading of the live field. */

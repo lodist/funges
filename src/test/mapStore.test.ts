@@ -306,26 +306,28 @@ describe('getUserLocation', () => {
 describe('updateVisibleLayers with a selection from another region', () => {
   const US_WEST_VIEW = { w: -124, e: -110, s: 35, n: 48 };
 
-  function fakeMap(layerIds: string[]) {
+  function fakeMap(layerIds: string[], view = US_WEST_VIEW) {
     const visibility: Record<string, string> = {};
+    const set: string[] = [];
     const paint: Record<string, unknown> = {};
     const map = {
       getStyle: () => ({ layers: layerIds.map(id => ({ id })) }),
       getBounds: () => ({
-        getWest: () => US_WEST_VIEW.w,
-        getEast: () => US_WEST_VIEW.e,
-        getSouth: () => US_WEST_VIEW.s,
-        getNorth: () => US_WEST_VIEW.n,
+        getWest: () => view.w,
+        getEast: () => view.e,
+        getSouth: () => view.s,
+        getNorth: () => view.n,
       }),
       setLayoutProperty: (id: string, _key: string, value: string) => {
         visibility[id] = value;
       },
       getPaintProperty: () => undefined,
-      setPaintProperty: (id: string, _key: string, value: unknown) => {
+      setPaintProperty: (id: string, key: string, value: unknown) => {
         paint[id] = value;
+        set.push(`${id} ${key}`);
       },
     };
-    return { visibility, paint, map: map as unknown as MapLibreMap };
+    return { visibility, paint, set, map: map as unknown as MapLibreMap };
   }
 
   function run(selectedSpecies: string, layerIds: string[]) {
@@ -349,6 +351,28 @@ describe('updateVisibleLayers with a selection from another region', () => {
     expect(visibility.smooth_chant_use).toBe('visible');
     expect(visibility.pacific_chant_usw).toBe('none');
     expect(useMapStore.getState().selectedSpeciesOnMap).toBe(true);
+  });
+
+  it('fades the areas by their score, without outlines', () => {
+    const { visibility, set, map } = fakeMap(['mushroom_ne', 'mushroom_ru'], {
+      w: 20,
+      e: 40,
+      s: 55,
+      n: 62,
+    });
+    useMapStore.setState({ mapRef: map, selectedSpecies: 'mushroom' });
+    useMapStore.getState().updateVisibleLayers();
+
+    expect(visibility).toEqual({
+      mushroom_ne: 'visible',
+      mushroom_ru: 'visible',
+    });
+    expect(set).toEqual([
+      'mushroom_ne fill-opacity',
+      'mushroom_ne fill-antialias',
+      'mushroom_ru fill-opacity',
+      'mushroom_ru fill-antialias',
+    ]);
   });
 
   it('draws the cherry blossom layer, coloured for the slider day', () => {

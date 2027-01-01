@@ -3,6 +3,7 @@ import {
   FORECAST_DAYS,
   FORECAST_REGIONS,
   forecastDayLabel,
+  forecastOpacity,
   setForecastFraction,
   interpolateScores,
 } from '@/lib/forecast';
@@ -51,6 +52,19 @@ describe('forecast lib', () => {
     ]);
     expect(out.slice(3)).toEqual([0, '#fff', 10, '#800020']); // ramp preserved
     expect(expr[2]).toEqual(['get', 'mushroom_score']); // input not mutated
+  });
+
+  it('paints a low score not at all and a high one strongest, less so close up', () => {
+    // By the slider day's score, as the colour.
+    const [, , score] = setForecastFraction(['', '', ''], 'mushroom', 0.5);
+    const share = [
+      ...['interpolate', ['linear'], score],
+      ...[3, 0, 4.5, 0.36, 6, 0.71, 7.5, 1],
+    ];
+    expect(forecastOpacity('mushroom', 0.5)).toEqual([
+      ...['interpolate', ['linear'], ['zoom']],
+      ...[7, ['*', 0.8, share], 10, ['*', 0.7, share]],
+    ]);
   });
 
   it('interpolates feature scores to a fraction and folds away _d6', () => {

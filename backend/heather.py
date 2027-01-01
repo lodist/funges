@@ -11,7 +11,8 @@ Fitted on iNaturalist records and the German weather service's first-flowering s
 funges-lab/species/2026-10-11-heather.md, from backend/tools/calibrate_heather.py. Drawn on
 moors and heaths (backend/generated/heather_moors_EU.parquet, built
 offline): CORINE's moors and heathland, and in Britain
-and Ireland its blanket bog, inside Calluna's range.
+and Ireland its blanket bog, cut as the forecast's land is, inside Calluna's range
+(heather_mask_EU.npz).
 """
 from __future__ import annotations
 
@@ -50,12 +51,14 @@ def peak_index(tmean, normal, start=START, base=BASE, d0=NORMAL_PEAK, k=K):
 
 
 def build_heather(master_path, region_code, r2_prefix, to_pmtiles, upload,
-                  *, build_mbtiles=bloom._tippecanoe, today=None, normals=None, ground=None):
+                  *, build_mbtiles=None, today=None, normals=None, ground=None):
     """Build and upload `<region>_heather.pmtiles`, on moors and heaths."""
     today = today or date.today()
     if ground is None and season(today) is not None:
         ground = bloom.load_ground("heather_moors", region_code)
+        if "zoom" in ground:
+            ground = [ground[ground["region"] == region_code].drop(columns="region")]
     return bloom.build_peaks(master_path, region_code, r2_prefix, to_pmtiles, upload, label="Heather",
                              tiles="heather", season=season, peak_index=peak_index,
-                             latest_normal_peak=LATEST_NORMAL_PEAK, ground=ground, build_mbtiles=build_mbtiles,
-                             today=today, normals=normals)
+                             latest_normal_peak=LATEST_NORMAL_PEAK, ground=ground, mask="heather_mask_EU",
+                             build_mbtiles=build_mbtiles, today=today, normals=normals)
