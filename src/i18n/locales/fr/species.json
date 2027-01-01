@@ -69,8 +69,7 @@
         "season": "En Europe centrale et du Nord, elles sortent de fin juin à octobre, après des pluies chaudes et abondantes. Dans le sud de l'Europe, la saison commence plus tard et dure plus longtemps, jusqu'en hiver dans les chênaies méditerranéennes.\nDans l'est des États-Unis, elles poussent en été après des pluies chaudes, tandis que dans l'Ouest, elles suivent les pluies d'automne et continuent jusqu'en hiver en Californie.",
         "picking": "Coupez-les ou tournez-les à la base, brossez la terre sur place et laissez grandir les petites.\nEn Allemagne, elles bénéficient d'une protection particulière, et vous ne pouvez en cueillir que de petites quantités pour votre consommation personnelle. Les cantons suisses, les régions italiennes, certaines zones de France et d'Espagne et les terres publiques américaines fixent leurs propres limites ou exigent un permis, alors renseignez-vous sur les règles locales.",
         "kitchen": "Une fois sûr de votre cueillette, brossez les girolles au lieu de les laver, car elles se gorgent d'eau.\nNe les mangez jamais crues. Faites-les bien cuire, d'abord à sec dans la poêle jusqu'à ce que leur eau se soit évaporée, puis au beurre.\nLeur goût est doux, fruité et légèrement poivré, et elles restent fermes sous la dent. Elles vont bien avec les œufs, la crème, les pommes de terre, les pâtes et le poulet.",
-        "keeps": "Elles se gardent quelques jours au réfrigérateur, dans du papier et non dans du plastique. Séchées, elles deviennent coriaces, alors pour les garder plus longtemps, faites-les revenir au beurre et congelez-les.",
-        "source": "Identification et habitat : First Nature (Royaume-Uni) et MushroomExpert.com. Espèces nord-américaines et sosies : University of Florida IFAS Extension. Protection : ordonnance fédérale allemande sur la protection des espèces. Saison : données GBIF."
+        "keeps": "Elles se gardent quelques jours au réfrigérateur, dans du papier et non dans du plastique. Séchées, elles deviennent coriaces, alors pour les garder plus longtemps, faites-les revenir au beurre et congelez-les."
       }
     },
     "mushroom": {
@@ -83,8 +82,7 @@
         "season": "La pleine saison va d'août à octobre. En montagne, il commence dès juin, et dans le sud, il dure jusqu'en novembre. Sur la côte pacifique des États-Unis, il vient avec les pluies d'automne.\nUne poussée arrive en général environ deux semaines après une grosse pluie qui suit une période chaude et sèche.",
         "picking": "Dégagez-le en le tournant ou coupez-le à la base, et laissez les tout jeunes, ainsi que les vieux ou les véreux.\nL'Allemagne n'autorise que de petites quantités pour votre consommation personnelle, la plupart des régions italiennes exigent un permis, et aux États-Unis, chaque forêt nationale fixe ses propres règles.",
         "kitchen": "Assurez-vous d'abord de l'avoir identifié avec certitude. Brossez-le, puis coupez-le en deux dans la longueur pour repérer les vers. Poêlez-le, ou mettez-le dans un risotto, des pâtes ou une soupe.\nFaites-le bien cuire à cœur : tout le monde ne le digère pas cru, et les vieux exemplaires ou ceux qui ont été mal conservés dérangent l'estomac.",
-        "keeps": "Gardez-le au frais un jour ou deux, dans du papier plutôt que dans du plastique. Coupé en tranches fines, il sèche très bien, et il se congèle bien aussi.",
-        "source": "Identification et habitat : Regione Piemonte, First Nature et MushroomExpert. Saison : données GBIF. Règles : BArtSchV (Allemagne) et US Forest Service. Cuisine : Regione Piemonte et VIDAL."
+        "keeps": "Gardez-le au frais un jour ou deux, dans du papier plutôt que dans du plastique. Coupé en tranches fines, il sèche très bien, et il se congèle bien aussi."
       }
     },
     "morel": {
@@ -97,8 +95,7 @@
         "season": "Les morilles sortent de mars à mai, plus tôt dans les plaines du sud de l'Europe, plus tard au nord et en montagne, où elles vont jusqu'en juin. Elles suivent les grosses pluies de printemps, une fois que le sol s'est réchauffé. Dans les montagnes de l'ouest des États-Unis, elles suivent la fonte des neiges.",
         "picking": "Coupez le pied au ras du sol avec un couteau et transportez les morilles dans un panier ou un sac en filet.\nEn Allemagne, toutes les morilles sont protégées et vous ne pouvez en prendre que de petites quantités pour votre consommation personnelle. Ailleurs, beaucoup de régions et de forêts nationales américaines fixent des limites ou demandent un permis : renseignez-vous sur les règles locales.",
         "kitchen": "Une fois les morilles identifiées avec certitude, faites-les bien cuire : crues ou pas assez cuites, elles sont toxiques, y compris séchées. L'ANSES, l'agence française de sécurité sanitaire, recommande 20 à 30 minutes à la poêle pour les champignons sauvages.\nDe gros repas de morilles ont provoqué des vertiges et des tremblements, même quand elles étaient cuites, alors mangez-en des portions modérées. Elles vont bien avec le beurre, la crème, les asperges et le poulet.",
-        "keeps": "Elles se gardent deux jours au réfrigérateur, dans un sac en papier, et sèchent très bien. Faites tremper les morilles séchées, puis filtrez l'eau de trempage dans la sauce, et faites-les cuire aussi longtemps que des fraîches.",
-        "source": "Identification et habitat : Missouri Department of Conservation et First Nature. Toxicité et cuisson : ANSES et Lagrange et Vernoux (Toxins, 2020). Règles : ordonnance fédérale allemande sur la protection des espèces (BArtSchV) et US Forest Service. Saison : observations GBIF."
+        "keeps": "Elles se gardent deux jours au réfrigérateur, dans un sac en papier, et sèchent très bien. Faites tremper les morilles séchées, puis filtrez l'eau de trempage dans la sauce, et faites-les cuire aussi longtemps que des fraîches."
       }
     },
     "blackberry": {
@@ -111,8 +108,7 @@
         "season": "Dans le sud de l'Europe et aux États-Unis, les mûres arrivent dès juillet, et plus au nord à partir de fin juillet ou d'août. Il y en a ensuite jusqu'aux premières gelées, en septembre et en octobre.\nSur un même roncier, on voit souvent à la fois des fleurs, des fruits verts et des fruits mûrs.",
         "picking": "Ne cueillez que les mûres bien noires qui se détachent d'une légère traction, laissez les rouges et laissez-en aussi pour les animaux sauvages. Évitez les bords de routes passantes et les lisières traitées au désherbant.\nEn Europe centrale, il faut penser au ténia du renard. L'office bavarois de la santé (LGL) indique que la consommation de baies sauvages n'est pas un facteur de risque démontré, mais il conseille tout de même de bien les laver. Seule une cuisson au-delà de 60 °C tue ses œufs, ce que la congélation à la maison ne fait pas.",
         "kitchen": "Une fois sûr de la plante, vous pouvez manger les mûres crues ou cuites, au four dans des crumbles et des tartes avec des pommes, ou en faire de la confiture, de la gelée, du sirop et du vinaigre.\nRincez-les juste avant de les utiliser et vérifiez qu'il n'y a pas d'insectes. D'un roncier à l'autre, leur goût va du sucré à l'acidulé.",
-        "keeps": "Non lavées et étalées dans une boîte plate, elles se gardent un ou deux jours au réfrigérateur.\nPour les congeler, étalez-les sur un plateau, puis mettez-les en sachet une fois qu'elles sont dures. Congelées, elles se prêtent bien à la cuisson.",
-        "source": "Identification, habitat et usages : Woodland Trust. Ténia du renard : Office bavarois de la santé et de la sécurité alimentaire (LGL)."
+        "keeps": "Non lavées et étalées dans une boîte plate, elles se gardent un ou deux jours au réfrigérateur.\nPour les congeler, étalez-les sur un plateau, puis mettez-les en sachet une fois qu'elles sont dures. Congelées, elles se prêtent bien à la cuisson."
       }
     },
     "elderberry": {
@@ -125,8 +121,7 @@
         "season": "Les baies mûrissent au début de l'automne, dès la fin août dans les plaines chaudes, et tout au long de septembre jusqu'en octobre plus au nord et en montagne. Les fleurs blanc crème arrivent plus tôt, dès la fin mai.",
         "picking": "Coupez des grappes entières aux ciseaux quand toutes les baies sont noir violacé, et laissez celles qui portent encore des baies vertes ou rouges. Évitez les bords de routes passantes, et laissez-en beaucoup sur chaque arbuste pour les oiseaux.",
         "kitchen": "Les baies de sureau doivent être cuites. Les baies crues ou pas mûres, les queues, les feuilles et les graines contiennent des composés qui libèrent du cyanure pendant la digestion et peuvent provoquer nausées, vomissements et crampes d'estomac. Une cuisson complète détruit ces composés.\nUne fois les baies identifiées avec certitude, égrappez-les avec une fourchette, en jetant les baies vertes et le moindre bout de queue. Faites-les ensuite mijoter pour en faire du sirop, de la gelée, du jus, de la soupe ou une garniture de tarte.\nLeur goût est profond, terreux et acidulé, et il s'accorde bien avec la pomme, la poire, la cannelle et le citron. N'utilisez jamais les baies du sureau rouge en cuisine.",
-        "keeps": "Les grappes fraîches se gardent un ou deux jours au réfrigérateur. Si vous les congelez entières, il suffira ensuite de les secouer pour que les baies se détachent facilement des queues.\nCongelées ou séchées, les baies doivent quand même être cuites avant d'être mangées.",
-        "source": "Identification et habitat : Woodland Trust. Toxicité, cuisson et conservation : service d'extension de l'Oregon State University."
+        "keeps": "Les grappes fraîches se gardent un ou deux jours au réfrigérateur. Si vous les congelez entières, il suffira ensuite de les secouer pour que les baies se détachent facilement des queues.\nCongelées ou séchées, les baies doivent quand même être cuites avant d'être mangées."
       }
     },
     "nettle": {
@@ -139,8 +134,7 @@
         "season": "Les jeunes pousses apparaissent dès février dans les régions douces et dès mars plus au nord, et on peut les cueillir jusqu'à la floraison, vers juin. Les massifs coupés ou fauchés repartent avec de nouvelles pousses, ce qui vous offre une seconde cueillette en fin d'été et en automne.",
         "picking": "Mettez des gants et coupez aux ciseaux les quelques paires de feuilles du sommet, en laissant les racines. Évitez les bords de route, les bordures de champs traitées et les chemins où l'on promène les chiens.\nLes massifs d'orties nourrissent aussi les chenilles de nombreux papillons.",
         "kitchen": "Faites toujours cuire ou blanchir les orties avant de les manger : la chaleur leur ôte leur pouvoir urticant, et un bon séchage aussi. Plongez les sommités lavées quelques minutes dans l'eau bouillante salée, puis utilisez-les comme des épinards, en soupe, en risotto, en omelette ou en pesto. Elles ont le goût des épinards, en un peu plus terreux.",
-        "keeps": "Blanchies, essorées et congelées en portions, elles se gardent des mois. Pour la tisane, faites sécher les feuilles à l'ombre, dans un endroit aéré.",
-        "source": "Identification, habitat et cuisine : NC State Extension et Woodland Trust. Saison : Woodland Trust et données GBIF."
+        "keeps": "Blanchies, essorées et congelées en portions, elles se gardent des mois. Pour la tisane, faites sécher les feuilles à l'ombre, dans un endroit aéré."
       }
     },
     "dandelion": {
@@ -153,8 +147,7 @@
         "season": "La grande floraison arrive au début du printemps, surtout en avril et en mai, et plus tôt dans le sud, plus doux. Ensuite, des fleurs apparaissent çà et là jusqu'à l'automne.\nC'est au début du printemps, avant l'apparition des premiers boutons, que les feuilles sont le moins amères.",
         "picking": "Coupez les jeunes feuilles à la base. Cueillez les fleurs par une journée ensoleillée, quand elles sont bien ouvertes, et laissez-en beaucoup pour les premières abeilles.\nÉvitez les pelouses traitées au désherbant, les bords de route et les endroits où l'on promène les chiens. Ne déterrez les racines qu'avec l'accord du propriétaire, par exemple dans votre propre jardin.",
         "kitchen": "Une fois sûr de la plante, mangez les jeunes feuilles crues en salade. Elles ont une amertume agréable, comme dans la salade de pissenlit aux lardons. Les feuilles plus âgées, faites-les bouillir environ 10 minutes pour leur ôter un peu d'amertume, puis faites-les revenir à l'ail et à l'huile.\nLes fleurs se mangent cuites, en beignets ou mijotées avec du sucre et du citron jusqu'à obtenir un sirop épais.\nLes racines nettoyées peuvent être torréfiées pour remplacer le café, mais en grande quantité, elles sont laxatives. Le lait de la plante peut irriter la peau, et les personnes allergiques aux astéracées peuvent réagir, alors goûtez-en d'abord un peu.",
-        "keeps": "Les feuilles se gardent quelques jours au réfrigérateur dans un sac. Utilisez les fleurs dès la cueillette, car elles se referment vite, et conservez les racines torréfiées dans un bocal hermétique.",
-        "source": "Identification : BSBI et service d'extension de NC State. Cueillette et cuisine : services d'extension des universités du Wisconsin-Madison et de Colorado State. Sécurité : National Center for Complementary and Integrative Health (États-Unis)."
+        "keeps": "Les feuilles se gardent quelques jours au réfrigérateur dans un sac. Utilisez les fleurs dès la cueillette, car elles se referment vite, et conservez les racines torréfiées dans un bocal hermétique."
       }
     },
     "hazelnut": {
@@ -167,8 +160,7 @@
         "season": "Les noisettes se récoltent de fin août à octobre. Elles sont prêtes quand l'enveloppe brunit et qu'elles tombent, ou se détachent si on secoue légèrement la branche. Les écureuils, les geais et les muscardins passent souvent avant vous.",
         "picking": "Ramassez les noisettes tombées ou secouez doucement les branches, et laissez-en beaucoup aux animaux. Écartez celles qui ont un petit trou rond, signe qu'une larve de balanin a mangé l'amande, ainsi que celles qui sont légères.\nÉvitez les bords de routes passantes et les bordures de champs traitées.",
         "kitchen": "Une fois l'arbuste identifié avec certitude, mangez-les crues, ou faites-les griller jusqu'à ce que la peau se fendille, puis frottez-les dans un torchon rêche pour l'enlever. Elles vont dans les gâteaux, le praliné, le pesto et les salades.\nLa noisette est une cause fréquente d'allergie aux fruits à coque.",
-        "keeps": "Faites-les sécher dans leur coque, dans un endroit aéré, jusqu'à ce que l'amande soit couleur crème jusqu'au cœur, puis rangez-les au frais et au sec. Sèches, elles se gardent jusqu'à un an au réfrigérateur.",
-        "source": "Identification et habitat : Woodland Trust et Minnesota Department of Natural Resources. Séchage et conservation : université d'État de l'Oregon (OSU Extension)."
+        "keeps": "Faites-les sécher dans leur coque, dans un endroit aéré, jusqu'à ce que l'amande soit couleur crème jusqu'au cœur, puis rangez-les au frais et au sec. Sèches, elles se gardent jusqu'à un an au réfrigérateur."
       }
     },
     "garlic": {
@@ -181,8 +173,7 @@
         "season": "Les feuilles sortent dès février dans les endroits doux, en mars et en avril ailleurs, et elles sont meilleures avant l'ouverture des fleurs.\nIl fleurit d'avril à juin, plus tard en montagne, et au début de l'été, les feuilles ont déjà disparu.",
         "picking": "Cueillez feuille par feuille, jamais par poignées, pour ne pas mettre dans votre panier une plante qui lui ressemble et pousse dans le même tapis. Laissez les bulbes en terre.\nEn Grande-Bretagne, il est interdit d'arracher des plantes sauvages sans l'accord du propriétaire, et l'Allemagne n'autorise qu'une petite quantité pour votre usage personnel. Beaucoup de réserves naturelles interdisent la cueillette, alors renseignez-vous sur les règles locales.",
         "kitchen": "Une fois sûr que c'est bien de l'ail des ours, utilisez les feuilles crues ou ajoutez-les en fin de cuisson, dans le pesto, les soupes, le risotto ou le beurre, ou avec des œufs. Les fleurs, elles, vont dans les salades.\nLavez chaque feuille sous l'eau courante. En Europe centrale, les autorités le recommandent à cause du ténia du renard, dont les œufs résistent à la congélation, mais pas à la cuisson.",
-        "keeps": "Enveloppées dans un linge humide, les feuilles se gardent deux ou trois jours au réfrigérateur.\nHachées ou en pesto, elles se congèlent bien. Tout ce qui est conservé dans l'huile doit rester au réfrigérateur et être consommé en quelques jours.",
-        "source": "Identification et sosies : Agence autrichienne pour la santé et la sécurité alimentaire (AGES), Institut fédéral allemand d'évaluation des risques (BfR) et Woodland Trust. Saison : Woodland Trust et données GBIF."
+        "keeps": "Enveloppées dans un linge humide, les feuilles se gardent deux ou trois jours au réfrigérateur.\nHachées ou en pesto, elles se congèlent bien. Tout ce qui est conservé dans l'huile doit rester au réfrigérateur et être consommé en quelques jours."
       }
     },
     "chickenOfTheWoods": {
@@ -195,8 +186,7 @@
         "season": "Il sort de la fin du printemps à l'automne, surtout en été, quelques jours après une pluie chaude, mais dans l'ouest des États-Unis, il vient principalement en automne. Le même arbre en donne souvent plusieurs années de suite.",
         "picking": "Coupez au couteau les bords tendres des jeunes consoles, en laissant la base dure et les vieilles consoles crayeuses.\nNe le cueillez jamais sur un if, qui est très toxique, ni sur des arbres au bord des routes passantes. Là où la cueillette des champignons demande un permis ou est limitée par jour, renseignez-vous sur les règles locales.",
         "kitchen": "Quand vous êtes certain de ce que c'est, faites-le cuire à cœur, car cru ou pas assez cuit, il dérange l'estomac. Même bien cuit, il ne réussit pas à tout le monde et peut provoquer nausées, vertiges et vomissements, alors goûtez-en d'abord une petite quantité.\nCoupez-le en tranches et faites-le poêler ou braiser. Sa chair ferme, qu'on compare souvent au poulet, va bien avec le citron, l'ail et les herbes.",
-        "keeps": "Il se garde quelques jours au réfrigérateur dans un sac en papier, et il se congèle bien, cru ou cuit.",
-        "source": "Identification et arbres hôtes : Woodland Trust, First Nature et MushroomExpert.com. Espèces de l'ouest des États-Unis : Bay Area Mycological Society. Réactions : université de Floride (IFAS Extension)."
+        "keeps": "Il se garde quelques jours au réfrigérateur dans un sac en papier, et il se congèle bien, cru ou cuit."
       }
     },
     "oysterMushroom": {
@@ -209,8 +199,7 @@
         "season": "C'est un champignon de fin d'automne et d'hiver : une vague de froid ou les premières gelées après la pluie le font sortir. Dans le sud de l'Europe, il continue jusqu'en janvier ou février, et dans l'est des États-Unis, il pousse d'octobre à début avril.",
         "picking": "Coupez la touffe à la base avec un couteau. Prenez les chapeaux jeunes et fermes, et laissez les vieux ou ceux qui sont criblés par les coléoptères. Certains endroits exigent un permis pour cueillir des champignons ou fixent des limites par jour, alors renseignez-vous sur les règles locales.",
         "kitchen": "Avant de le cuisiner, soyez certain de votre identification. Faites-le bien cuire et ne le mangez pas cru.\nRetirez la base dure, déchirez les chapeaux en lanières et faites-les sauter à feu vif jusqu'à ce que les bords soient croustillants. Son goût est doux et légèrement sucré, et il va bien avec l'ail, le beurre, la sauce soja et les œufs.",
-        "keeps": "Il s'abîme vite : gardez-le quelques jours au réfrigérateur dans un sac en papier, ou faites-le cuire et congelez-le.",
-        "source": "Identification et saison : First Nature et MushroomExpert.com. Pleurocybella porrigens : Beaty Biodiversity Museum, université de la Colombie-Britannique."
+        "keeps": "Il s'abîme vite : gardez-le quelques jours au réfrigérateur dans un sac en papier, ou faites-le cuire et congelez-le."
       }
     },
     "shiitake": {
@@ -223,8 +212,7 @@
         "season": "Les bûches gardées en plein air produisent au printemps et en automne, par poussées qui arrivent quelques jours après une bonne pluie, quand le temps est doux. Les cultivateurs provoquent aussi une poussée en faisant tremper une bûche dans l'eau froide.",
         "picking": "Récoltez les chapeaux tant que leur marge est encore enroulée, en les tournant ou en coupant le pied au ras de la bûche. Ne cueillez que sur vos propres bûches ou sur celles où l'on vous en a donné la permission.",
         "kitchen": "Assurez-vous de l'identification, puis faites-le cuire à cœur. Cru ou peu cuit, le shiitaké peut provoquer une dermatite au shiitaké, une éruption qui démange, en stries comme des coups de fouet, environ un jour plus tard.\nLes pieds sont trop durs pour être mangés, mais ils parfument les bouillons. Faites sauter ou mijoter les chapeaux avec de la sauce soja, du gingembre et de l'ail. Leur goût est profond et savoureux.",
-        "keeps": "Il se garde quelques jours au réfrigérateur, dans un sac en papier. Il sèche très bien : faites tremper les chapeaux secs avant de les utiliser et gardez l'eau de trempage comme bouillon.",
-        "source": "Origine et répartition : Naturalis Biodiversity Center. Culture sur bûches : Cornell Cooperative Extension. Dermatite au shiitaké : DermNet."
+        "keeps": "Il se garde quelques jours au réfrigérateur, dans un sac en papier. Il sèche très bien : faites tremper les chapeaux secs avant de les utiliser et gardez l'eau de trempage comme bouillon."
       }
     },
     "raspberry": {
@@ -237,8 +225,7 @@
         "season": "Les framboises mûrissent en été. Dans le sud de l'Europe et en plaine, elles commencent en juin, alors qu'au nord et en montagne elles mûrissent en juillet et en août. En altitude, elles durent parfois jusqu'en septembre.",
         "picking": "Cueillez les framboises bien rouges, qui se détachent de leur cœur sans qu'il faille tirer, et mettez-les dans un récipient plat, car elles s'écrasent facilement.\nEn Europe centrale, l'office bavarois de la santé (LGL) indique qu'il n'est pas démontré que manger des baies sauvages soit un facteur de risque pour le ténia du renard, mais il conseille tout de même de bien les laver. Seule une cuisson au-dessus de 60 °C tue les œufs du ténia, et le congélateur de la maison n'y suffit pas.",
         "kitchen": "Une fois l'identification certaine, mangez-les crues ou faites-en de la confiture, du sirop, des gâteaux et des desserts. Les framboises sauvages sont plus petites et plus parfumées que celles du jardin.\nRincez-les rapidement juste avant de les utiliser, et vérifiez qu'elles n'abritent pas les petites larves blanches du byture, le ver des framboises.",
-        "keeps": "Les framboises sont très fragiles. Mangez-les le jour même, ou gardez-les un jour ou deux au réfrigérateur sans les laver.\nPour les congeler, étalez-les d'abord sur un plateau, puis mettez-les en sachets. Congelées, elles conviennent aux coulis et à la pâtisserie.",
-        "source": "Identification et habitat : Woodland Trust. Ténia du renard : Office bavarois de la santé et de la sécurité alimentaire (LGL)."
+        "keeps": "Les framboises sont très fragiles. Mangez-les le jour même, ou gardez-les un jour ou deux au réfrigérateur sans les laver.\nPour les congeler, étalez-les d'abord sur un plateau, puis mettez-les en sachets. Congelées, elles conviennent aux coulis et à la pâtisserie."
       }
     },
     "blueberry": {
@@ -251,8 +238,7 @@
         "season": "En plaine, les baies mûrissent dès juillet, tandis qu'en montagne et dans le nord, la saison se poursuit en août et jusqu'en septembre. Une gelée tardive pendant la floraison peut réduire la récolte.",
         "picking": "Cueillez à la main, car les peignes à myrtilles arrachent les feuilles et abîment les plants. Certains endroits les interdisent ou limitent la quantité par jour, comme les Vosges en France et la Toscane en Italie, alors renseignez-vous sur les règles locales.\nEn Europe centrale, l'office bavarois de la santé (LGL) indique que la consommation de baies sauvages n'est pas un facteur de risque démontré pour le ténia du renard, mais il conseille tout de même de bien les laver. Seule une cuisson au-delà de 60 °C tue ses œufs, ce que la congélation à la maison ne fait pas.",
         "kitchen": "Quand vous êtes sûr de la plante, mangez-les crues ou mettez-les dans des tartes, des crêpes, de la confiture et de la compote. Elles sont sucrées et acidulées, et elles tachent les doigts, les dents et les vêtements.\nRincez-les rapidement juste avant de les utiliser, en retirant les feuilles et les baies vertes.",
-        "keeps": "Non lavées et étalées, elles se gardent quelques jours au réfrigérateur. Vous pouvez les congeler sur un plateau avant de les mettre en sachet, et elles sèchent bien aussi.",
-        "source": "Identification et habitat : Woodland Trust ; sosies toxiques : Yle (radiotélévision publique finlandaise). Règles de cueillette : préfecture des Vosges et Région Toscane. Ténia du renard : Office bavarois de la santé et de la sécurité alimentaire (LGL)."
+        "keeps": "Non lavées et étalées, elles se gardent quelques jours au réfrigérateur. Vous pouvez les congeler sur un plateau avant de les mettre en sachet, et elles sèchent bien aussi."
       }
     },
     "strawberry": {
@@ -265,8 +251,7 @@
         "season": "Il fleurit dès avril. Les fraises mûrissent dès la fin mai dans le sud de l'Europe et à partir de juin ailleurs, et la plante continue d'en donner tout l'été, jusqu'en août en montagne et dans le nord.",
         "picking": "Ne cueillez que les fraises bien rouges, en pinçant la queue, et n'arrachez jamais les plants. En Angleterre, la fraise des bois est classée quasi menacée, alors cueillez-la avec modération là-bas.\nEn Europe centrale, l'office bavarois de la santé (LGL) indique qu'il n'est pas démontré que manger des baies sauvages soit un facteur de risque pour le ténia du renard, mais il conseille tout de même de bien les laver. Seule une cuisson au-dessus de 60 °C tue les œufs du ténia, et le congélateur de la maison n'y suffit pas.",
         "kitchen": "Une fois la plante identifiée avec certitude, mangez les fraises crues et sans attendre, en les rinçant rapidement juste avant. Leur goût est plus intense que celui des fraises du jardin, mais il varie d'une plante à l'autre, et une poignée suffit à parfumer une crème, un yaourt ou une tarte.",
-        "keeps": "Dans un panier au chaud, elles s'abîment vite, alors gardez-les au frais et mangez-les le jour même. Vous pouvez les congeler, mais elles ramollissent en décongelant.",
-        "source": "Identification et habitat : Woodland Trust et Botanical Society of Britain and Ireland (BSBI). Ténia du renard : Office bavarois de la santé et de la sécurité alimentaire (LGL)."
+        "keeps": "Dans un panier au chaud, elles s'abîment vite, alors gardez-les au frais et mangez-les le jour même. Vous pouvez les congeler, mais elles ramollissent en décongelant."
       }
     },
     "wildMint": {
@@ -279,8 +264,7 @@
         "season": "Les pousses sortent au printemps et sont le plus tendres avant la floraison. La plupart des menthes fleurissent du plein été jusqu'à l'automne, et dans le sud de l'Europe, elles démarrent plus tôt.",
         "picking": "Pincez les premières paires de feuilles juste au-dessus d'un nœud et laissez les racines. Cueillez tige par tige, pas par poignées.\nL'œnanthe safranée et la ciguë vireuse, toutes deux mortelles, poussent dans les mêmes lieux humides. Évitez l'eau en aval des fermes ou des rejets d'eaux usées.",
         "kitchen": "Une fois la plante identifiée avec certitude, faites des tisanes avec les feuilles. Elles vont aussi dans les salades, les sauces au yaourt et les plats de petits pois, de pommes de terre et d'agneau.\nLa menthe des ruisseaux, des fossés ou des prairies humides pâturées peut porter la douve du foie, comme le cresson sauvage. Utilisez-la seulement en tisane chaude ou dans des plats cuits.\nLa menthe pouliot contient de la pulégone, qui abîme le foie. En Espagne et au Portugal, on en boit traditionnellement une tisane légère, mais n'utilisez jamais son huile essentielle et ne buvez jamais cette tisane forte ni souvent. N'en donnez jamais aux bébés, aux enfants, aux femmes enceintes ou qui allaitent, ni aux personnes atteintes d'une maladie du foie.",
-        "keeps": "Suspendus dans un endroit sombre et aéré, les bouquets sèchent bien pour la tisane. Les feuilles hachées se congèlent dans des bacs à glaçons.",
-        "source": "Identification et habitat : Botanical Society of Britain and Ireland, The Wildlife Trusts et Native Plant Trust (Go Botany). Menthe pouliot : Agence européenne des médicaments et National Capital Poison Center. Douve du foie : Organisation panaméricaine de la santé. Saison : données GBIF."
+        "keeps": "Suspendus dans un endroit sombre et aéré, les bouquets sèchent bien pour la tisane. Les feuilles hachées se congèlent dans des bacs à glaçons."
       }
     },
     "chickweed": {
@@ -293,8 +277,7 @@
         "season": "Il pousse le mieux par temps frais et humide, c'est-à-dire au printemps et à l'automne dans le nord. Dans les régions douces comme le sud de l'Europe et le sud des États-Unis, il pousse de l'automne au printemps.\nEn été, la chaleur et la sécheresse le font disparaître jusqu'aux pluies d'automne.",
         "picking": "Coupez ou pincez le haut feuillu des tiges sur quelques centimètres, et la plante repoussera. Ne cueillez que là où aucun désherbant n'a été pulvérisé, et tenez-vous loin des routes et des coins fréquentés par les chiens et les chats.",
         "kitchen": "Une fois sûr de la plante, vous pouvez manger les feuilles, les tiges et les fleurs, crues ou à peine cuites. Leur goût est doux et frais, un peu comme celui des petits pois nouveaux.\nLavez-les bien, puis ajoutez-les aux salades, aux sandwichs et au pesto, ou mettez-les dans les soupes en fin de cuisson.",
-        "keeps": "Le mouron des oiseaux flétrit vite, alors gardez-le au réfrigérateur dans un sac et mangez-le dans un jour ou deux.",
-        "source": "Identification : UC Statewide IPM Program et Woodland Trust. Mouron rouge : ministère de l'Agriculture de l'Ontario. Saison : Woodland Trust et données GBIF."
+        "keeps": "Le mouron des oiseaux flétrit vite, alors gardez-le au réfrigérateur dans un sac et mangez-le dans un jour ou deux."
       }
     },
     "plantain": {
@@ -307,8 +290,7 @@
         "season": "De nouvelles feuilles apparaissent du début du printemps à l'automne, et elles sont le plus tendres au printemps et après la tonte. Les épis montent dès le début de l'été, et les graines mûrissent jusqu'en automne.",
         "picking": "Cueillez les jeunes feuilles au centre de la rosette, quelques-unes par plante, et laissez la racine en terre. Évitez les bords de route et les chemins où passent les chiens, ainsi que les pelouses ou les talus qui ont pu être traités au désherbant.",
         "kitchen": "Une fois certain que c'est bien du plantain, vous pouvez mettre les jeunes feuilles crues en salade. Les plus vieilles sont dures et filandreuses : blanchissez-les ou faites-les cuire comme des épinards, puis retirez les fils. Le goût est doux, herbacé et légèrement amer.\nD'après NC State Extension, de très grandes quantités peuvent faire baisser la tension, alors mangez-le comme un légume vert parmi d'autres.",
-        "keeps": "Les feuilles fanent vite : gardez-les un jour ou deux dans un sac au réfrigérateur, ou faites-les sécher à l'ombre pour la tisane.",
-        "source": "Identification, habitat et saison : NC State Extension, Michigan State University Extension et UC IPM. Confusion avec la digitale : FDA américaine (1997). Cuisine : NC State Extension."
+        "keeps": "Les feuilles fanent vite : gardez-les un jour ou deux dans un sac au réfrigérateur, ou faites-les sécher à l'ombre pour la tisane."
       }
     },
     "walnut": {
@@ -321,8 +303,7 @@
         "season": "Les noix arrivent en septembre et octobre, quand le brou se fend et qu'elles tombent.\nLes noix vertes, pour les conserves au vinaigre ou la liqueur, se cueillent fin juin ou début juillet, quand une brochette les traverse encore de part en part.",
         "picking": "Ramassez les noix tombées tous les jours ou tous les deux jours, avant que les moisissures et les insectes ne les abîment. Portez des gants, car le brou tache la peau en brun pendant des jours, et retirez-le sans tarder.\nLa plupart des noyers appartiennent à quelqu'un, alors demandez d'abord.",
         "kitchen": "Une fois sûr de l'arbre, mangez les noix fraîches en retirant leur peau amère, ou faites-les sécher pour le pain, les gâteaux, les salades et les sauces. Jetez les cerneaux moisis, ratatinés ou rances.\nLa noix est une cause fréquente d'allergie aux fruits à coque.",
-        "keeps": "Faites-les sécher dans leur coque, dans un endroit aéré et ombragé, jusqu'à ce que la cloison entre les deux moitiés casse net. Sèches, elles se gardent jusqu'à un an au réfrigérateur.",
-        "source": "Identification et aire de répartition : Woodland Trust. Récolte et conservation : universités d'État de l'Oregon et du Kansas (services d'extension)."
+        "keeps": "Faites-les sécher dans leur coque, dans un endroit aéré et ombragé, jusqu'à ce que la cloison entre les deux moitiés casse net. Sèches, elles se gardent jusqu'à un an au réfrigérateur."
       }
     },
     "chestnut": {
@@ -335,8 +316,7 @@
         "season": "Les châtaignes tombent de fin septembre à début novembre, surtout en octobre, et plus tôt en plaine qu'en montagne.",
         "picking": "Passez tous les deux ou trois jours et ramassez les châtaignes tombées d'elles-mêmes. Mettez des gants épais, ou ouvrez les bogues en les roulant sous votre chaussure, et laissez les châtaignes qui portent de petits trous, faits par des larves de balanin ou de carpocapse.\nBeaucoup de châtaigneraies sont privées, et les châtaignes tombées au sol appartiennent au propriétaire, alors renseignez-vous sur les règles locales.",
         "kitchen": "Une fois sûr que ce sont bien des châtaignes, faites-les cuire, car crues, elles sont âpres et difficiles à digérer. Jetez celles qui flottent dans l'eau.\nEntaillez la coque pour qu'elles n'éclatent pas, puis faites-les griller, ou cuire à l'eau frémissante environ 30 minutes. Retirez la coque et la peau intérieure amère pendant qu'elles sont encore chaudes.\nDouces et farineuses, elles se mettent dans les soupes, les farces et les purées.",
-        "keeps": "À température ambiante, les châtaignes fraîches moisissent en deux semaines environ, alors qu'au réfrigérateur, elles se gardent à peu près deux mois. Vous pouvez aussi les congeler ou les faire sécher.",
-        "source": "Identification : Woodland Trust, ANSES et université d'État de l'Oregon (OSU Extension). Récolte, cuisson et conservation : OSU Extension."
+        "keeps": "À température ambiante, les châtaignes fraîches moisissent en deux semaines environ, alors qu'au réfrigérateur, elles se gardent à peu près deux mois. Vous pouvez aussi les congeler ou les faire sécher."
       }
     },
     "elderflower": {
@@ -349,8 +329,7 @@
         "season": "Dans le nord et le centre de l'Europe, le sureau fleurit de fin mai à juin, et il commence plus tôt dans le sud, plus chaud.\nDans l'est des États-Unis, le sureau du Canada fleurit plus tard et plus longtemps, surtout en juin et en juillet.",
         "picking": "Cueillez par une matinée sèche et ensoleillée. Choisissez des inflorescences bien ouvertes, crème et au parfum sucré, et laissez celles qui commencent à brunir.\nCoupez-les ou cassez-les à la base, et n'en prenez que quelques-unes par arbuste, pour qu'il puisse encore donner des baies. Secouez-les ensuite doucement pour faire sortir les insectes.",
         "kitchen": "Quand vous êtes certain que c'est du sureau, n'utilisez que les fleurs et détachez-les des tiges, car les tiges, les feuilles, l'écorce, les racines et les baies pas mûres sont toxiques.\nPour le sirop de sureau, faites infuser les fleurs dans de l'eau sucrée chaude avec du citron. Vous pouvez aussi tremper les inflorescences entières dans une pâte à beignets et les faire frire, sans manger la grosse tige, ou bien faire sécher les fleurs pour la tisane.\nLeur goût doux et floral se marie bien avec les groseilles à maquereau et les fraises. Les baies qui viennent à l'automne doivent être cuites.",
-        "keeps": "Les fleurs fanent vite, alors utilisez-les le jour de la cueillette.\nSéchées à l'ombre, les inflorescences se gardent pour la tisane dans un bocal hermétique. Le sirop se conserve quelques semaines au réfrigérateur, et vous pouvez aussi le congeler.",
-        "source": "Identification et habitat : Woodland Trust et BSBI. Espèces ressemblantes : service d'extension de l'université du Minnesota. Cueillette et cuisine : services d'extension de Penn State et de UMass."
+        "keeps": "Les fleurs fanent vite, alors utilisez-les le jour de la cueillette.\nSéchées à l'ombre, les inflorescences se gardent pour la tisane dans un bocal hermétique. Le sirop se conserve quelques semaines au réfrigérateur, et vous pouvez aussi le congeler."
       }
     },
     "daisy": {
@@ -363,8 +342,7 @@
         "season": "Là où l'hiver est doux, elle fleurit presque toute l'année, avec une grande floraison du printemps au début de l'été.\nDans les régions froides et dans une grande partie des États-Unis, elle fleurit du printemps au début de l'été, puis on voit quelques fleurs çà et là jusqu'aux gelées.",
         "picking": "Pincez les capitules et quelques jeunes feuilles, en prélevant sur beaucoup de plantes différentes et en laissant les rosettes en place. Évitez les pelouses traitées au désherbant ou à l'engrais, les endroits où l'on promène les chiens et les bords de route.",
         "kitchen": "Une fois la pâquerette identifiée avec certitude, vous pouvez manger crues ses fleurs et ses jeunes feuilles, en petite quantité, dans les salades, les sandwichs ou en décoration. Leur goût va de doux à légèrement amer, et les vieilles feuilles sont coriaces. Rincez-les délicatement à l'eau froide.\nLa première fois, n'en goûtez qu'un peu. Les personnes allergiques aux astéracées, la famille des marguerites, peuvent réagir, et de grandes quantités peuvent déranger l'estomac. Évitez-la pendant la grossesse et l'allaitement.",
-        "keeps": "Cueillez-les juste avant de les utiliser, car les fleurs fanent vite, et en attendant, gardez-les au réfrigérateur entre deux feuilles de papier absorbant humide.",
-        "source": "Identification et habitat : The Wildlife Trusts et service d'extension de NC State. Cuisine et sécurité : services d'extension de Colorado State University et de NC State."
+        "keeps": "Cueillez-les juste avant de les utiliser, car les fleurs fanent vite, et en attendant, gardez-les au réfrigérateur entre deux feuilles de papier absorbant humide."
       }
     },
     "violets": {
@@ -377,8 +355,7 @@
         "season": "Elle fleurit de février à mai, plus tôt dans le Sud, au climat doux, et en avril et mai dans une grande partie des États-Unis. Quelques fleurs réapparaissent parfois à la fin de l'été.\nLes feuilles sont meilleures jeunes, au printemps.",
         "picking": "Cueillez quelques fleurs et quelques jeunes feuilles sur chaque touffe, en laissant la rosette et les racines en terre, et n'arrachez jamais de plantes. Évitez les pelouses traitées, les bas-côtés et les endroits où l'on promène les chiens.",
         "kitchen": "Une fois sûr de l'identification, vous pouvez mettre les fleurs crues sur les salades et les desserts, ou les cristalliser avec du blanc d'œuf pasteurisé et du sucre fin. Vous pouvez aussi les faire infuser dans de l'eau bouillante, que vous sucrerez pour obtenir un sirop de violette.\nLes jeunes feuilles se mangent crues en salade ou cuites comme des épinards. Elles ont un goût doux et épaississent un peu les soupes.\nNe mangez jamais les racines ni les graines, qui peuvent faire vomir. Goûtez d'abord une petite quantité.",
-        "keeps": "Les fleurs fanent vite. Gardez-les au réfrigérateur entre deux feuilles de papier absorbant humide et utilisez-les le jour même.\nCristallisées, elles se conservent dans une boîte hermétique, au frais et à l'abri de la lumière.",
-        "source": "Identification et habitat : NatureSpot et service d'extension de NC State. Cuisine : services d'extension de Colorado State University et de NC State."
+        "keeps": "Les fleurs fanent vite. Gardez-les au réfrigérateur entre deux feuilles de papier absorbant humide et utilisez-les le jour même.\nCristallisées, elles se conservent dans une boîte hermétique, au frais et à l'abri de la lumière."
       }
     },
     "amaranth": {
@@ -391,8 +368,7 @@
         "season": "C'est une annuelle d'été, qui lève à la fin du printemps, une fois le sol réchauffé. Elle fleurit à peu près de juillet à septembre, et ses graines mûrissent d'août à octobre, jusqu'aux premières gelées.\nLes feuilles sont meilleures jeunes, avant la floraison.",
         "picking": "Cueillez à la main les jeunes feuilles et les pousses tendres avant la floraison, et quand les graines sont noires, récoltez-les en frottant les épis.\nTenez-vous loin des bords de route et des champs traités. Laissez aussi de côté les plantes des terrains très fumés ou très fertilisés et celles qui souffrent de la sécheresse, car ce sont elles qui accumulent le plus de nitrates.",
         "kitchen": "Assurez-vous d'abord de votre identification, puis cuisinez les feuilles comme des épinards. Faites-les bouillir brièvement et jetez l'eau, ce qui fait baisser leur teneur en nitrates et en oxalates.\nMangez-en avec modération, et pas du tout si vous avez des calculs rénaux ou une maladie des reins.\nLeur goût est doux et terreux, et elles vont bien avec l'ail, les haricots et les œufs. Les graines se font griller ou cuire comme une céréale.",
-        "keeps": "Les feuilles flétrissent en un jour, alors gardez-les au réfrigérateur dans un sac, ou blanchissez-les et congelez-les.\nFaites sécher les épis dans un sac en papier, puis égrenez-les, vannez les graines et conservez-les dans un bocal fermé.",
-        "source": "Identification et saison : Cornell University et NC State Extension. Nitrates et oxalates : NC State Extension et Michigan State University Extension. Confusion avec le datura : centre antipoison de Marseille."
+        "keeps": "Les feuilles flétrissent en un jour, alors gardez-les au réfrigérateur dans un sac, ou blanchissez-les et congelez-les.\nFaites sécher les épis dans un sac en papier, puis égrenez-les, vannez les graines et conservez-les dans un bocal fermé."
       }
     },
     "artichoke": {
@@ -405,8 +381,7 @@
         "season": "La rosette pousse après les pluies d'automne et tout au long de l'hiver doux. On cueille les côtes de la fin de l'hiver au printemps, et les capitules arrivent à la fin du printemps et au début de l'été.\nIl fleurit surtout en juin et en juillet, puis il se dessèche pendant les mois secs de l'été.",
         "picking": "Mettez des gants épais et coupez les côtes ou les capitules au couteau, en laissant la racine en terre.\nDans son aire d'origine, laissez quelques capitules fleurir. En Californie, c'est différent, puisqu'il y est envahissant. Là-bas, cueillez les capitules avant qu'ils ne grainent et ne transportez jamais de capitules en graines.\nSur les terrains publics, renseignez-vous sur les règles locales.",
         "kitchen": "Avant de commencer, soyez certain de votre identification. Épluchez les côtes pour en retirer les épines et les fils, et plongez aussitôt les morceaux dans de l'eau citronnée, car ils noircissent.\nFaites-les bouillir jusqu'à ce qu'ils soient tendres. Ils ont le goût d'un artichaut amer, et on les cuisine en ragoût ou en beignets.\nSur les capitules, retirez les bractées épineuses et mangez la base tendre et le cœur. Les fleurs séchées, elles, servent à faire cailler le lait de fromages comme le Serra da Estrela et la Torta del Casar.",
-        "keeps": "Enveloppées dans un linge humide, les côtes se gardent quelques jours au réfrigérateur, et une fois cuites à l'eau, elles se congèlent bien.",
-        "source": "Identification, répartition et saison : IUCN Global Invasive Species Database et California Invasive Plant Council. Intoxications par l'Atractylis : données du centre antipoison du Maroc."
+        "keeps": "Enveloppées dans un linge humide, les côtes se gardent quelques jours au réfrigérateur, et une fois cuites à l'eau, elles se congèlent bien."
       }
     },
     "asparagus": {
@@ -419,8 +394,7 @@
         "season": "Les pousses sortent de la fin de l'hiver au printemps, après les pluies d'automne et d'hiver. Sur les côtes chaudes, elles commencent dès février, et dans les collines, on en trouve encore en avril et en mai.\nUne pluie suivie de journées douces et ensoleillées amène une nouvelle poussée.",
         "picking": "Cassez chaque pousse à la main, à l'endroit où elle se rompt facilement. Laissez-en quelques-unes sur chaque pied, et ne coupez ni n'arrachez jamais le pied lui-même.\nEn Italie, chaque région fixe ses propres règles, et la Toscane, par exemple, n'autorise la cueillette que jusqu'au 31 mai. En Espagne, ce sont le propriétaire du terrain et la communauté autonome qui décident.\nLes parcs interdisent souvent la cueillette, alors renseignez-vous sur les règles locales.",
         "kitchen": "Quand vous êtes sûr de votre cueillette, ne gardez que la partie tendre, au-dessus de l'endroit où la pousse casse. L'asperge sauvage est plus amère que l'asperge cultivée et ne demande qu'une cuisson courte.\nElle est très bonne en omelette ou en œufs brouillés, dans un risotto ou des pâtes, ou sautée à l'ail et à l'huile d'olive.",
-        "keeps": "Le mieux est de la manger le jour même, mais debout dans un fond d'eau, elle se garde quelques jours au réfrigérateur. Vous pouvez aussi la blanchir et la congeler.",
-        "source": "Identification, habitat et saison : flores méditerranéennes et herbier virtuel de l'université des îles Baléares. Tamier et bryone : RHS. Règles de cueillette : Regione Toscana."
+        "keeps": "Le mieux est de la manger le jour même, mais debout dans un fond d'eau, elle se garde quelques jours au réfrigérateur. Vous pouvez aussi la blanchir et la congeler."
       }
     },
     "black_chant": {
@@ -433,8 +407,7 @@
         "season": "C'est surtout un champignon d'automne. En Europe, on la trouve de la fin de l'été à novembre, jusqu'en décembre les années douces et plus tard encore autour de la Méditerranée.\nDans l'est des États-Unis, elle sort de juillet à octobre, après de fortes pluies, tandis que sur la côte pacifique, la trompette de l'Ouest pousse du cœur de l'hiver jusqu'au printemps.",
         "picking": "Pincez-la ou coupez-la à la base, laissez les petites et ne prenez que ce que vous mangerez. Elle se confond avec la litière sombre, alors là où vous en trouvez une, regardez bien tout autour.\nLes limites locales de cueillette des champignons s'appliquent aussi à elle.",
         "kitchen": "Avant de la mettre dans la poêle, soyez sûr de ce que vous avez trouvé. Fendez chaque trompette en long, rincez-la pour en chasser les feuilles, les insectes et le sable, puis égouttez-la bien.\nNe la mangez jamais crue. Faites-la bien cuire, au beurre, dans une sauce à la crème, un risotto ou des pâtes, ou avec du poisson et des œufs. Son goût profond et fumé se renforce encore après séchage.",
-        "keeps": "Fraîche, elle ne tient que quelques jours au réfrigérateur, mais elle sèche vite et très bien. Une fois sèche, gardez-la dans un bocal fermé, ou réduisez-la en poudre pour les sauces et les soupes.",
-        "source": "Identification et habitat : First Nature (Royaume-Uni), MushroomExpert.com et MykoWeb (California Fungi). Saison : données GBIF."
+        "keeps": "Fraîche, elle ne tient que quelques jours au réfrigérateur, mais elle sèche vite et très bien. Une fois sèche, gardez-la dans un bocal fermé, ou réduisez-la en poudre pour les sauces et les soupes."
       }
     },
     "lingonb": {
@@ -447,8 +420,7 @@
         "season": "Les baies rougissent dès août, mais elles sont meilleures bien rouge foncé, de septembre à octobre. Elles restent sur les plants jusqu'en hiver.",
         "picking": "Cueillez les baies rouge foncé à la main, ou au peigne à baies là où c'est permis. En Suède, en Finlande et en Norvège, le droit d'accès à la nature permet à chacun de cueillir des baies sauvages à l'écart des maisons et des jardins, mais les réserves naturelles peuvent avoir leurs propres règles.\nEn Europe centrale, l'office bavarois de la santé (LGL) indique qu'il n'est pas démontré que manger des baies sauvages soit un facteur de risque pour le ténia du renard. Il conseille tout de même de bien les laver. Seule une chaleur de plus de 60 °C tue les œufs du ténia, et la congélation à la maison ne les tue pas.",
         "kitchen": "Crues, les baies sont acides et un peu amères. Une fois qu'elles sont identifiées avec certitude, on les fait donc le plus souvent cuire avec du sucre, en sauce ou en confiture, et en Suède, on les mélange aussi crues avec du sucre. Servez-les avec des boulettes de viande, du gibier, des rôtis, des galettes de pommes de terre ou du porridge.",
-        "keeps": "Elles se gardent au réfrigérateur plus longtemps que la plupart des baies. Mélangées au sucre, elles se conservent longtemps au frais grâce à l'acide benzoïque qu'elles contiennent naturellement, et elles se congèlent bien telles quelles.",
-        "source": "Identification et répartition : Minnesota Wildflowers et CREA Mont-Blanc. Droit de cueillette : Agence suédoise de protection de l'environnement (Naturvårdsverket). Ténia du renard : Office bavarois de la santé et de la sécurité alimentaire (LGL)."
+        "keeps": "Elles se gardent au réfrigérateur plus longtemps que la plupart des baies. Mélangées au sucre, elles se conservent longtemps au frais grâce à l'acide benzoïque qu'elles contiennent naturellement, et elles se congèlent bien telles quelles."
       }
     },
     "masterwort": {
@@ -461,8 +433,7 @@
         "season": "Les feuilles poussent à la fonte des neiges et sont meilleures jeunes, au début de l'été. Elle fleurit de fin juin à août, et ses fruits mûrissent en septembre et octobre.",
         "picking": "Mettez des gants. Prélevez quelques feuilles dans une grande station et laissez la souche en terre.\nPour arracher la racine, il faut souvent une autorisation, délivrée au Tyrol par l'autorité de district, et beaucoup de réserves et de parcs nationaux interdisent la cueillette.\nElle pousse parmi l'aconit napel et le vératre blanc, tous deux mortels : cueillez feuille par feuille, et seulement sur une plante que vous avez identifiée dans son ensemble.",
         "kitchen": "Soyez d'abord certain de votre identification. Utilisez-la comme aromate et non comme légume, car elle est très amère et épicée, comme la livèche.\nDans les Alpes, la racine parfume une eau-de-vie (Meisterwurzbrand) et des fromages aux herbes. Hachez finement quelques jeunes feuilles et ajoutez-les avec parcimonie aux soupes et au fromage frais.\nLavez-vous les mains après l'avoir manipulée.",
-        "keeps": "Faites sécher les feuilles ou des rondelles de racine dans un endroit aéré et ombragé, puis gardez-les dans un bocal fermé.",
-        "source": "Identification, habitat et saison : Botanical Society of Britain and Ireland et flores alpines. Arrachage de la racine et eau-de-vie : ministère autrichien de l'Agriculture (registre des aliments traditionnels). Réactions cutanées : Botanical Dermatology Database."
+        "keeps": "Faites sécher les feuilles ou des rondelles de racine dans un endroit aéré et ombragé, puis gardez-les dans un bocal fermé."
       }
     },
     "parasol": {
@@ -475,8 +446,7 @@
         "season": "Les coulemelles sortent en été et en automne, surtout de juillet à octobre, et jusqu'en novembre dans le sud de l'Europe. Elles apparaissent après une période chaude et humide.",
         "picking": "Ne cueillez que des chapeaux ouverts, de taille adulte, sur lesquels vous pouvez vérifier chaque caractère, et sortez le champignon entier pour en voir la base. Laissez tout champignon qui ressemble à une coulemelle si son chapeau fait moins de 10 cm, ainsi que les vieilles coulemelles devenues coriaces.\nRenseignez-vous sur les règles locales, car beaucoup de régions limitent la quantité que l'on peut cueillir.",
         "kitchen": "Une fois sûr de votre identification, n'en mangez que le chapeau, et faites-le cuire : crue, comme la plupart des champignons sauvages, la coulemelle peut déranger l'estomac. Panez-la et faites-la frire comme une escalope viennoise, ou grillez-la avec du beurre et de l'ail. Elle a un goût doux, avec une note de noisette.\nVous pouvez faire sécher les pieds coriaces et les moudre pour les soupes.",
-        "keeps": "Elle se garde deux jours au réfrigérateur, et les chapeaux coupés en lamelles sèchent bien.",
-        "source": "Identification et habitat : First Nature. Espèces proches et intoxications : ANSES. Saison : observations GBIF."
+        "keeps": "Elle se garde deux jours au réfrigérateur, et les chapeaux coupés en lamelles sèchent bien."
       }
     },
     "sorrel": {
@@ -489,8 +459,7 @@
         "season": "Les feuilles poussent dès le début du printemps, et presque toute l'année dans les régions douces. Elles sont meilleures jeunes, car une fois la plante en fleur, à partir de mai, elles deviennent plus dures et plus amères. Les pieds coupés en refont cependant de nouvelles.",
         "picking": "Cueillez les jeunes feuilles une à une sur chaque pied et laissez la racine. Choisissez des prairies ni traitées ni fertilisées, loin des routes et des chemins où l'on promène les chiens.",
         "kitchen": "Assurez-vous d'abord de l'identification. Les feuilles ont une acidité franche, comme le zeste de citron. Émincez les jeunes dans les salades, ou faites-les cuire brièvement dans les soupes, les omelettes et les sauces pour le poisson et les œufs.\nCette acidité vient de l'acide oxalique, alors mangez l'oseille avec modération et évitez-la si vous avez des calculs rénaux. Faites-la cuire dans de l'inox ou de l'émail, pas dans l'aluminium ni la fonte.",
-        "keeps": "Au réfrigérateur, les feuilles flétrissent en deux ou trois jours. Fondue en purée, l'oseille se congèle bien.",
-        "source": "Identification et sosies : Woodland Trust et Wild Food UK. Aire aux États-Unis : Flora of North America. Acide oxalique : Wild Food UK. Saison : données GBIF."
+        "keeps": "Au réfrigérateur, les feuilles flétrissent en deux ou trois jours. Fondue en purée, l'oseille se congèle bien."
       }
     },
     "st_george": {
@@ -503,8 +472,7 @@
         "season": "Il sort au printemps, surtout en avril et en mai, et jusqu'en juin au nord et en montagne. Il doit son nom à la Saint-Georges, le 23 avril. Un printemps doux et humide le fait sortir.",
         "picking": "Sortez le champignon entier pour en voir la base et laissez les petits. Prenez des chapeaux jeunes et fermes, car les vieux sont souvent véreux, et évitez les bords de routes fréquentées.\nRenseignez-vous aussi sur les règles locales, car certaines régions exigent un permis ou fixent une quantité maximale par jour.",
         "kitchen": "Une fois sûr de vous, mangez-le cuit. La cuisson lui enlève la plus grande partie de son odeur de farine, et sa chair ferme et douce convient aux omelettes, aux œufs brouillés, aux risottos et aux sauces à la crème.\nCoupez d'abord chaque champignon en deux dans la longueur pour vérifier qu'il n'est pas véreux.",
-        "keeps": "Enveloppé dans du papier, il se garde jusqu'à deux jours au réfrigérateur. Rapidement poêlé, il se congèle bien.",
-        "source": "Identification et habitat : First Nature. Espèces proches : First Nature et ANSES. Saison : observations GBIF."
+        "keeps": "Enveloppé dans du papier, il se garde jusqu'à deux jours au réfrigérateur. Rapidement poêlé, il se congèle bien."
       }
     },
     "truffle_b": {
@@ -517,8 +485,7 @@
         "season": "Elle mûrit en hiver, de décembre à mars, et les marchés battent leur plein en janvier.\nCe sont les orages de fin juillet et d'août, pendant qu'elle grossit, qui décident de l'importance de la récolte.",
         "picking": "On la trouve avec un chien dressé. Ne creusez que là où le chien marque, avec une petite pioche à truffes, ne prenez que les truffes mûres et rebouchez le trou.\nLa recherche des truffes est réglementée. En Italie, il faut une licence obtenue après un examen, et ce sont les régions qui fixent les saisons. En Espagne, les régions fixent les saisons et décident des permis.\nEn France, les truffes appartiennent au propriétaire du terrain, et en Allemagne, les truffes sauvages sont protégées. Renseignez-vous sur les règles locales avant de chercher.",
         "kitchen": "Si vous êtes sûr de l'identification, brossez-la sous l'eau froide juste avant de l'utiliser. Râpez-la ou taillez-la en lamelles, crue, sur des plats chauds, ou faites-la chauffer doucement dans un corps gras, avec des œufs, du beurre, des pâtes, un risotto ou des pommes de terre.\nUne longue cuisson tue son arôme.",
-        "keeps": "Enveloppez-la dans du papier absorbant et gardez-la dans un bocal fermé au réfrigérateur. Changez le papier chaque jour et utilisez-la en quelques jours, car son arôme s'estompe. Des œufs gardés dans le bocal prennent son parfum.\nLa congélation préserve mieux l'arôme que le séchage.",
-        "source": "Identification et habitat : CRPF Languedoc-Roussillon et Trufamania. Règles : loi italienne sur les truffes 752/1985, règles régionales espagnoles et ordonnance fédérale allemande sur la protection des espèces (BArtSchV). Saison : observations GBIF."
+        "keeps": "Enveloppez-la dans du papier absorbant et gardez-la dans un bocal fermé au réfrigérateur. Changez le papier chaque jour et utilisez-la en quelques jours, car son arôme s'estompe. Des œufs gardés dans le bocal prennent son parfum.\nLa congélation préserve mieux l'arôme que le séchage."
       }
     },
     "bronze_bolete": {
@@ -531,8 +498,7 @@
         "season": "Il peut apparaître dès juillet, après les orages d'été, mais sa grande saison, c'est septembre et octobre, plus tard que le cèpe d'été. Dans le sud, il continue jusqu'en novembre.\nIl sort quand une période de chaleur est suivie d'une bonne pluie et d'un sol qui se rafraîchit.",
         "picking": "Coupez-le ou dégagez-le en le tournant, et laissez grandir les jeunes.\nEn Allemagne, il est rare et bénéficie d'une protection particulière, alors ne le cueillez pas là-bas. L'Italie et l'Espagne ont des permis régionaux et des quantités maximales par jour.",
         "kitchen": "C'est le plus ferme des cèpes, avec un goût de noisette qui se renforce au séchage.\nUne fois que vous l'avez identifié avec certitude, préparez-le comme les autres cèpes : brossez-le, vérifiez qu'il n'est pas véreux et faites-le bien cuire.",
-        "keeps": "Il se sèche et se congèle très bien en tranches.",
-        "source": "Identification, habitat et saison : Regione Piemonte et First Nature ; données GBIF. Protection : BArtSchV (Allemagne). Cuisine : Regione Piemonte."
+        "keeps": "Il se sèche et se congèle très bien en tranches."
       }
     },
     "pine_bolete": {
@@ -545,8 +511,7 @@
         "season": "C'est souvent le premier cèpe de l'année, et aussi le dernier. Une première poussée arrive en mai et juin là où il fait frais et humide, puis la grosse récolte suit en septembre et octobre et se prolonge jusqu'en novembre, après les premières gelées.",
         "picking": "Coupez-le ou dégagez-le en le tournant, sans ratisser la mousse, qui protège le mycélium. Beaucoup de régions d'Italie et d'Espagne exigent un permis, et certains cantons suisses limitent les quantités : renseignez-vous sur les règles locales.",
         "kitchen": "Si vous l'avez identifié avec certitude, faites-le bien cuire, comme le cèpe de Bordeaux. Il est plus doux, légèrement résineux, et les jeunes très fermes demandent une cuisson plus longue. Il colore l'eau de cuisson en vert et se prête bien aux sauces, aux conserves au vinaigre et au séchage.",
-        "keeps": "Coupé en tranches, il sèche bien. Frais, consommez-le dans un jour ou deux.",
-        "source": "Identification, habitat et saison : Regione Piemonte et First Nature ; données GBIF. Cuisine : Regione Piemonte."
+        "keeps": "Coupé en tranches, il sèche bien. Frais, consommez-le dans un jour ou deux."
       }
     },
     "summer_bolete": {
@@ -559,8 +524,7 @@
         "season": "C'est le premier cèpe de l'année. Il commence en mai en plaine et en juin en montagne, et la pleine saison va de juillet à début septembre, après des pluies chaudes. Il tient jusqu'aux premiers froids de l'automne.",
         "picking": "Coupez-le ou dégagez-le en le tournant, et laissez les petits. Par temps chaud, beaucoup sont véreux, alors coupez-les en deux sur place et laissez les véreux en forêt.\nBeaucoup de régions d'Italie et d'Espagne exigent un permis.",
         "kitchen": "Beaucoup de cuisiniers le tiennent pour le meilleur des cèpes, doux et parfumé, avec un goût de noisette. Il est parfait pour le séchage, les sauces et les plats aux œufs.\nUne fois identifié avec certitude, retirez les parties véreuses et faites-le bien cuire.",
-        "keeps": "De tous les cèpes, c'est celui qui se garde le moins bien. Faites-le cuire ou sécher le jour même de la cueillette.",
-        "source": "Identification, habitat et saison : Regione Piemonte et First Nature ; données GBIF. Cuisine : Regione Piemonte."
+        "keeps": "De tous les cèpes, c'est celui qui se garde le moins bien. Faites-le cuire ou sécher le jour même de la cueillette."
       }
     },
     "pacific_chant": {
@@ -573,8 +537,7 @@
         "season": "On la trouve de septembre à décembre, parfois jusqu'en janvier. Il lui faut d'abord des pluies d'automne qui détrempent le sol, si bien qu'un automne sec la retarde. Chaque champignon pousse lentement et, par temps frais et humide, peut continuer à grandir pendant des semaines.",
         "picking": "Coupez-la à la base et laissez les petites continuer à pousser. Ne prenez que ce que vous allez manger.\nLes règles varient selon la forêt nationale, l'État et le parc : certains exigent un permis gratuit et fixent des limites par jour, beaucoup de parcs d'État interdisent la cueillette, et pour vendre, il faut un permis commercial. Renseignez-vous auprès du gestionnaire du terrain.",
         "kitchen": "Quand vous êtes certain de ce que c'est, brossez les aiguilles et la terre. Ne la rincez que si elle est pleine de sable, puis séchez-la, car celles qui ont pris la pluie sont gorgées d'eau.\nNe la mangez jamais crue : faites-la d'abord revenir à sec pour chasser l'eau, puis finissez la cuisson au beurre. Douce, fruitée et ferme, elle va bien avec les œufs, la crème, les pâtes, le saumon et le gibier.",
-        "keeps": "Elle se garde plusieurs jours au réfrigérateur, dans un sac en papier. Séchée, elle devient coriace : pour la garder plus longtemps, mieux vaut la faire revenir au beurre et la congeler.",
-        "source": "Identification : MushroomExpert.com et UBC Beaty Biodiversity Museum. Règles de cueillette : Service des forêts des États-Unis. Saison : données GBIF."
+        "keeps": "Elle se garde plusieurs jours au réfrigérateur, dans un sac en papier. Séchée, elle devient coriace : pour la garder plus longtemps, mieux vaut la faire revenir au beurre et la congeler."
       }
     },
     "smooth_chant": {
@@ -587,8 +550,7 @@
         "season": "C'est une girolle d'été, qu'on trouve de juin à septembre, le plus souvent à partir de juillet. Elle sort peu après une pluie chaude et forte, par temps humide.",
         "picking": "Coupez-la à la base, laissez les petites et ne prenez que ce que vous mangerez.\nLes règles varient selon l'État, le parc et la forêt nationale, et beaucoup de parcs d'État interdisent la cueillette, alors renseignez-vous avant de partir.",
         "kitchen": "Assurez-vous de l'identification, puis brossez la terre. Son dessous lisse retient peu de sable.\nNe la mangez jamais crue. Faites-la bien cuire, doucement au beurre ou dans une sauce à la crème. Fruitée et douce comme les autres girolles, elle se marie bien avec les œufs, le gruau de maïs (grits), les pâtes, le poulet et le porc.",
-        "keeps": "Dans un sac en papier, elle se garde quelques jours au réfrigérateur. Séchée, elle devient coriace, alors pour la garder plus longtemps, faites-la revenir au beurre et congelez-la.",
-        "source": "Identification et habitat : MushroomExpert.com et University of Florida IFAS Extension. Saison : données GBIF."
+        "keeps": "Dans un sac en papier, elle se garde quelques jours au réfrigérateur. Séchée, elle devient coriace, alors pour la garder plus longtemps, faites-la revenir au beurre et congelez-la."
       }
     },
     "winter_chant": {
@@ -601,8 +563,7 @@
         "season": "Elle arrive tard dans l'année. En Europe, elle sort de septembre jusqu'aux fortes gelées, et on la trouve souvent encore en novembre et en décembre. Sur la côte pacifique des États-Unis, elle pousse dès l'automne et tout au long de l'hiver.\nIl lui faut un automne humide, et les petites gelées ne l'arrêtent pas.",
         "picking": "Coupez les pieds au-dessus de la mousse pour garder le panier propre, et laissez les plus petites. Respectez les limites locales, comme les petites quantités autorisées pour un usage personnel en Allemagne.\nDans le sud de la Bavière et dans la forêt de Bavière, elle contient encore du césium de Tchernobyl, alors n'en mangez là-bas que de temps en temps.",
         "kitchen": "Assurez-vous d'abord de l'identification. Fendez ensuite les pieds creux et rincez-les pour enlever les aiguilles et le sable.\nNe la mangez jamais crue. Faites-la bien cuire, au beurre, en sauce, en soupe ou avec du gibier. Elle a un goût de sous-bois, plus fort que sa taille ne le laisse penser.",
-        "keeps": "Enveloppée dans du papier, elle se garde quelques jours au réfrigérateur. Elle sèche très bien et garde son goût des mois durant dans un bocal fermé, mais vous pouvez aussi la faire cuire et la congeler.",
-        "source": "Identification : MykoWeb (California Fungi) et First Nature (Royaume-Uni). Cortinaire très joli : Institut norvégien de santé publique. Césium : Office fédéral allemand de radioprotection (BfS). Saison : données GBIF."
+        "keeps": "Enveloppée dans du papier, elle se garde quelques jours au réfrigérateur. Elle sèche très bien et garde son goût des mois durant dans un bocal fermé, mais vous pouvez aussi la faire cuire et la congeler."
       }
     },
     "eastern_king": {
@@ -615,8 +576,7 @@
         "season": "Il sort de juin à septembre, surtout en juillet et en août. Cherchez-le après des pluies d'été chaudes et abondantes.",
         "picking": "Coupez-le ou dégagez-le en le tournant, puis tranchez-le sur place, car en été, ces cèpes sont souvent véreux.\nCertaines forêts nationales exigent un permis gratuit et fixent des quantités maximales par jour, et les parcs ont leurs propres règles, souvent plus strictes.",
         "kitchen": "Assurez-vous de votre identification, puis faites-le bien cuire, comme un cèpe de Bordeaux, sauté à la poêle ou dans des pâtes, des soupes et des ragoûts. Vous pouvez aussi le sécher pour un goût plus profond. N'utilisez que des exemplaires fermes et frais.",
-        "keeps": "Il sèche très bien en tranches fines. Frais, mieux vaut l'utiliser dans un jour ou deux.",
-        "source": "Identification et habitat : MushroomExpert (Michael Kuo). Saison : données GBIF et iNaturalist. Règles : US Forest Service."
+        "keeps": "Il sèche très bien en tranches fines. Frais, mieux vaut l'utiliser dans un jour ou deux."
       }
     },
     "rocky_king": {
@@ -629,8 +589,7 @@
         "season": "Il sort de juillet à septembre, parfois jusqu'en octobre. Il démarre avec les orages de la mousson et gagne en altitude au fil de la saison. Les étés secs, il ne pousse presque pas.",
         "picking": "Dégagez-le doucement en le tournant, car une bonne partie du pied est enterrée, et laissez les exemplaires très véreux.\nChaque forêt nationale fixe ses propres règles, et certaines demandent un permis gratuit et limitent la récolte par jour.",
         "kitchen": "Assurez-vous d'abord de l'identification. Sur les chapeaux âgés, retirez les pores jaunes et mous, qui peuvent être amers et devenir visqueux, puis faites-le bien cuire comme un cèpe de Bordeaux, ou faites-le sécher.",
-        "keeps": "Faites-le sécher en fines tranches, ou faites-le sauter puis congelez-le.",
-        "source": "Identification et habitat : Arora et Frank (2014), MushroomExpert et Forage Colorado. Saison : données GBIF. Règles : US Forest Service."
+        "keeps": "Faites-le sécher en fines tranches, ou faites-le sauter puis congelez-le."
       }
     },
     "lions_mane": {
@@ -643,8 +602,7 @@
         "season": "Cherchez-le après la pluie, de la fin de l'été à la fin de l'automne. Dans les régions chaudes comme la Californie, il continue tout l'hiver. Il revient souvent sur le même arbre.",
         "picking": "En Europe, laissez-le en place : il est rare et protégé par la loi dans plusieurs pays, dont le Royaume-Uni, la Pologne, la Hongrie, la Croatie, la Slovénie et la Suède. Photographiez-le et signalez votre trouvaille.\nAux États-Unis, coupez au couteau, à la base, les touffes blanches et fraîches. Les forêts nationales et les parcs peuvent exiger un permis ou interdire la cueillette, alors renseignez-vous sur les règles locales.",
         "kitchen": "Une fois sûr de votre identification, faites-le cuire : coupez-le en tranches et faites-le revenir à sec pour chasser l'eau, puis faites-le dorer au beurre. On compare souvent à du crabe son goût doux et sucré et sa texture filandreuse. Les touffes jaunies ont un goût aigre.",
-        "keeps": "Il se garde quelques jours au réfrigérateur, dans un sac en papier. Pour le congeler, faites-le d'abord cuire.",
-        "source": "Identification et saison : MushroomExpert.com et Wild Food UK. Protection : Liste rouge de l'UICN et Wildlife and Countryside Act 1981 (Royaume-Uni)."
+        "keeps": "Il se garde quelques jours au réfrigérateur, dans un sac en papier. Pour le congeler, faites-le d'abord cuire."
       }
     },
     "hen_of_the_woods": {
@@ -657,8 +615,7 @@
         "season": "Il sort de la fin de l'été à la fin de l'automne, surtout en septembre et octobre, et apparaît souvent après les premières nuits fraîches qui suivent la pluie.",
         "picking": "Coupez la rosette à la base, au couteau. Ne prenez que des exemplaires frais et fermes, et laissez l'arbre en produire d'autres.\nEn Europe, il est protégé par la loi en Pologne, en Estonie, en Lettonie et en Lituanie, et il figure sur la liste rouge en Allemagne, en Autriche et ailleurs. Renseignez-vous sur les règles locales.",
         "kitchen": "Une fois qu'il est identifié avec certitude, faites-le bien cuire. Secouez-le et rincez-le pour faire sortir la terre et les insectes coincés entre les chapeaux, puis retirez le cœur dur. Faites-le poêler ou rôtir : les chapeaux deviennent croustillants sur les bords et ont un goût riche, terreux et légèrement poivré.",
-        "keeps": "Il se garde plusieurs jours au réfrigérateur, dans un sac en papier. Une fois cuit, il se congèle bien, et il sèche bien aussi.",
-        "source": "Identification et habitat : MushroomExpert.com. Statut en Europe : Liste rouge de l'UICN."
+        "keeps": "Il se garde plusieurs jours au réfrigérateur, dans un sac en papier. Une fois cuit, il se congèle bien, et il sèche bien aussi."
       }
     },
     "saffron_milk_cap": {
@@ -671,8 +628,7 @@
         "season": "C'est un champignon d'automne. En Europe centrale et du Nord, il sort de la fin de l'été à novembre, tandis que dans les pinèdes méditerranéennes il suit les pluies d'automne, d'octobre jusqu'en janvier.\nSur la côte pacifique des États-Unis, il pousse tout au long de l'hiver pluvieux.",
         "picking": "Coupez le pied à la base, vérifiez qu'il n'est pas véreux et laissez les petits.\nDans beaucoup de régions d'Espagne et d'Italie, il faut un permis ou respecter une quantité maximale par jour, alors renseignez-vous sur les règles locales.",
         "kitchen": "Une fois identifié avec certitude, faites-le bien cuire : grillé avec de l'ail, de l'huile d'olive et du persil, ou mijoté avec des pommes de terre ou du riz. Il accompagne aussi très bien la viande.\nSa chair est ferme et un peu granuleuse, avec un goût doux et résineux, et une cuisson lente lui ôte son éventuelle amertume.\nLes taches vertes sont sans danger. Son pigment peut colorer l'urine en rouge, ce qui est tout aussi inoffensif.",
-        "keeps": "Il se garde deux jours au réfrigérateur. Il sèche mal, alors faites-le plutôt cuire avant de le congeler, ou conservez-le à l'huile ou au vinaigre.",
-        "source": "Identification et habitat : First Nature. Conservation : ANSES. Saison : observations GBIF."
+        "keeps": "Il se garde deux jours au réfrigérateur. Il sèche mal, alors faites-le plutôt cuire avant de le congeler, ou conservez-le à l'huile ou au vinaigre."
       }
     },
     "hedgehog_mushroom": {
@@ -685,8 +641,7 @@
         "season": "En Europe centrale et du Nord, il sort de la fin de l'été à la fin de l'automne, souvent jusqu'aux fortes gelées. Dans le sud de l'Europe, la saison est plus tardive et plus longue, et se prolonge jusqu'en hiver.\nSur la côte pacifique des États-Unis, il arrive avec les pluies d'automne et continue tout l'hiver.",
         "picking": "Coupez-le à la base et brossez les débris sur place, pour qu'ils ne se coincent pas entre les aiguillons. Laissez les petits.\nDans le sud de la Bavière et dans la forêt de Bavière, il contient encore du césium venu de Tchernobyl : là-bas, n'en mangez que de temps en temps.",
         "kitchen": "Soyez d'abord certain de votre identification. Brossez le chapeau et, sur les gros exemplaires, enlevez les aiguillons en les frottant, car ils se détachent dans la poêle et peuvent avoir un goût amer.\nNe le mangez jamais cru : faites-le bien cuire, poêlé au beurre ou braisé. Son goût est doux et sucré, avec une note de noisette, et sa chair reste ferme et charnue sous la dent. Il est bon avec les œufs, les pommes de terre et le gibier, ainsi qu'en sauce.",
-        "keeps": "Comme il est ferme, il se garde mieux que la plupart des champignons sauvages : plusieurs jours au réfrigérateur, dans du papier. Pour le garder plus longtemps, faites-le cuire et congelez-le.",
-        "source": "Identification : First Nature (Royaume-Uni) et MykoWeb (California Fungi). Césium : Office fédéral allemand de radioprotection (BfS). Saison : données GBIF."
+        "keeps": "Comme il est ferme, il se garde mieux que la plupart des champignons sauvages : plusieurs jours au réfrigérateur, dans du papier. Pour le garder plus longtemps, faites-le cuire et congelez-le."
       }
     },
     "shaggy_mane": {
@@ -699,8 +654,7 @@
         "season": "Il sort surtout à la fin de l'été et en automne, quelques jours après la pluie, et revient au printemps. Sur la côte pacifique des États-Unis, il continue de pousser pendant l'hiver, doux et pluvieux.",
         "picking": "Ne prenez que des chapeaux jeunes et encore fermés, entièrement blancs et aux lames blanches, et seulement ce que vous cuisinerez le jour même.\nÉvitez les routes fréquentées, les décharges et les sols pollués, car il accumule les métaux lourds.",
         "kitchen": "Une fois identifié avec certitude, faites-le cuire dans les heures qui suivent, en retirant toute partie rose ou noire, qui devient amère. Faites-le sauter au beurre ou ajoutez-le aux soupes et aux omelettes. Son goût est doux et délicat.\nOn ne lui connaît pas de réaction avec l'alcool, mais le coprin noir d'encre en provoque une, même avec des boissons alcoolisées prises plusieurs jours avant ou après le repas. Si vous n'êtes pas sûr de votre coprin, ne le mangez pas.",
-        "keeps": "Il ne se garde pas. En moins d'une journée, il tourne à l'encre, même au réfrigérateur, alors faites-le cuire tout de suite.\nCuit, il se garde un ou deux jours au réfrigérateur, ou vous pouvez le congeler.",
-        "source": "Identification et habitat : First Nature et Missouri Department of Conservation. Réaction à l'alcool : First Nature. Saison : observations GBIF."
+        "keeps": "Il ne se garde pas. En moins d'une journée, il tourne à l'encre, même au réfrigérateur, alors faites-le cuire tout de suite.\nCuit, il se garde un ou deux jours au réfrigérateur, ou vous pouvez le congeler."
       }
     },
     "giant_puffball": {
@@ -713,8 +667,7 @@
         "season": "Elle pousse de l'été à l'automne, surtout de juillet à octobre en Europe, et de la fin de l'été au début de l'automne dans l'est des États-Unis. Elle grossit vite après une pluie chaude et abondante.",
         "picking": "Coupez-la à la base et ne prenez que des exemplaires fermes et blancs à l'intérieur. En général, une seule suffit pour plusieurs personnes.\nLaissez les vieilles qui jaunissent répandre leurs spores, et évitez les bords de route et les pelouses traitées aux produits chimiques.",
         "kitchen": "Une fois sûr de votre identification, retirez la peau, qui peut être indigeste, puis faites cuire la chair. Faites dorer de grosses tranches au beurre, panées ou non.\nElle a un goût doux et s'imprègne bien des autres saveurs. La première fois, n'en goûtez qu'une petite quantité.",
-        "keeps": "Gardez-la au réfrigérateur et mangez-la dans les deux jours, mais jetez-la dès que la chair jaunit. Poêlées, les tranches se congèlent bien.",
-        "source": "Identification et habitat : Missouri Department of Conservation et First Nature. Conservation : ANSES. Saison : observations GBIF."
+        "keeps": "Gardez-la au réfrigérateur et mangez-la dans les deux jours, mais jetez-la dès que la chair jaunit. Poêlées, les tranches se congèlent bien."
       }
     },
     "matsutake": {
@@ -727,8 +680,7 @@
         "season": "Dans les pays nordiques, il sort d'août à octobre, après les pluies de fin d'été, une fois que les nuits ont fraîchi. En Amérique du Nord, la saison va de septembre à novembre, et jusqu'en décembre sur la côte pacifique.",
         "picking": "Dégagez-le doucement du sol en le faisant basculer, puis rebouchez le trou et remettez la mousse et les aiguilles. Ne ratissez et ne creusez jamais, car cela abîme le mycélium et les récoltes à venir.\nL'UICN classe le matsutake comme vulnérable à l'échelle mondiale. Il figure sur la liste rouge en Suède et en Norvège, où la menace vient de la disparition des vieilles pinèdes, pas de la cueillette. Aux États-Unis, chaque forêt nationale fixe ses propres permis et limites pour le matsutake : renseignez-vous auprès du district forestier.",
         "kitchen": "Attendez de l'avoir identifié avec certitude. Essuyez-le alors et coupez la base du pied, sans le laver.\nNe le mangez jamais cru : faites-le cuire doucement et brièvement pour garder son arôme, grillé en tranches, cuit avec du riz ou dans un bouillon clair. Il est ferme et a de la mâche, avec un parfum épicé qui rappelle le pin.",
-        "keeps": "Enveloppez-le dans du papier et gardez-le au réfrigérateur. Utilisez-le en quelques jours, avant que son parfum ne s'estompe.",
-        "source": "Identification : UBC Beaty Biodiversity Museum et MushroomExpert.com. Sosies : rapports d'intoxications de la North American Mycological Association. Statut : Liste rouge de l'UICN. Règles de cueillette : Service des forêts des États-Unis. Saison : données GBIF."
+        "keeps": "Enveloppez-le dans du papier et gardez-le au réfrigérateur. Utilisez-le en quelques jours, avant que son parfum ne s'estompe."
       }
     },
     "ramps": {
@@ -741,8 +693,7 @@
         "season": "Les feuilles sortent dès mars dans le sud des Appalaches, et en avril et mai plus au nord. On les cueille pendant les quelques semaines qui précèdent la feuillaison des arbres.\nFin mai ou en juin, elles jaunissent et disparaissent.",
         "picking": "Coupez une seule feuille par pied, au couteau, et laissez le bulbe en terre. L'arracher tue la plante, et il lui faut au moins cinq ans depuis la graine pour atteindre une taille bonne à cueillir.\nL'ail des bois a reculé dans une partie de son aire. Le parc national des Great Smoky Mountains en interdit la cueillette, certaines forêts nationales la limitent et en interdisent la vente, et le Québec le classe comme espèce vulnérable et en interdit la vente. Renseignez-vous sur les règles locales.",
         "kitchen": "Une fois l'ail des bois identifié avec certitude, vous découvrirez des feuilles au goût puissant d'ail et d'oignon. Utilisez-en quelques-unes crues, ou faites-les tomber brièvement avec des œufs, des pommes de terre, des pâtes ou du beurre.",
-        "keeps": "Enveloppées dans un linge humide, les feuilles se gardent quelques jours au réfrigérateur. Les feuilles hachées, le beurre d'ail des bois et le pesto se congèlent tous très bien.",
-        "source": "Identification, habitat et cueillette : NC State Extension et United Plant Savers. Sosies : Département de la santé du Vermont. Règles : National Park Service, Service des forêts des États-Unis (USDA) et ministère de l'Environnement du Québec. Saison : données GBIF."
+        "keeps": "Enveloppées dans un linge humide, les feuilles se gardent quelques jours au réfrigérateur. Les feuilles hachées, le beurre d'ail des bois et le pesto se congèlent tous très bien."
       }
     },
     "fiddleheads": {
@@ -755,8 +706,7 @@
         "season": "Les crosses sortent au printemps, quand le sol se réchauffe après la fonte des neiges et les crues : fin avril dans le sud du Maine, de la mi-mai à la fin mai tout au nord, et par endroits jusqu'au début juin.\nCueillez-les quand elles mesurent 5 à 15 cm et sont encore bien enroulées, car en quelques jours, elles se déroulent et ne sont plus bonnes à manger.",
         "picking": "Ne cueillez que sur des touffes en bonne santé qui portent au moins quatre crosses. Prenez-en au plus la moitié et n'y revenez pas de la saison, car tout cueillir affaiblit ou tue la fougère.\nDemandez d'abord l'accord du propriétaire. En Allemagne, la fougère-à-l'autruche sauvage est protégée par la loi, alors laissez-la tranquille là-bas.",
         "kitchen": "Ne mangez jamais les crosses crues ou peu cuites. Elles ont provoqué des intoxications alimentaires collectives, avec nausées, vomissements, diarrhée et crampes, sur lesquelles les CDC américains ont enquêté.\nAssurez-vous d'abord de votre identification. Frottez les écailles brunes et lavez les crosses dans plusieurs eaux froides, puis faites-les bouillir par petites quantités dans beaucoup d'eau salée pendant 15 minutes, ou cuire 10 à 12 minutes à la vapeur. Jetez l'eau, et seulement ensuite, faites-les sauter ou ajoutez-les à vos plats.\nElles ont un goût d'asperge et de haricot vert.",
-        "keeps": "Gardez-les au réfrigérateur et utilisez-les dans la semaine. Pour les congeler, blanchissez-les par petites quantités pendant 2 minutes, plongez-les dans de l'eau glacée, égouttez-les et congelez-les.\nAvant de les manger, il faudra quand même les faire bouillir 15 minutes entières.",
-        "source": "Identification, saison, cueillette et cuisine : University of Maine Cooperative Extension. Intoxications : CDC américains. Répartition aux États-Unis : Penn State Extension. Protection en Allemagne : Bundesartenschutzverordnung."
+        "keeps": "Gardez-les au réfrigérateur et utilisez-les dans la semaine. Pour les congeler, blanchissez-les par petites quantités pendant 2 minutes, plongez-les dans de l'eau glacée, égouttez-les et congelez-les.\nAvant de les manger, il faudra quand même les faire bouillir 15 minutes entières."
       }
     },
     "cloudberry": {
@@ -769,8 +719,7 @@
         "season": "Elle fleurit en juin. Les baies mûrissent dès la mi-juillet dans le sud de la Scandinavie et dans les pays baltes, et en août dans le Grand Nord et en montagne.\nUne gelée pendant la floraison peut ruiner la récolte de toute une année.",
         "picking": "Ne cueillez que les baies tendres et ambrées qui se détachent facilement, car les rouges et dures ne sont pas mûres.\nEn Suède, en Finlande et en Norvège, le droit d'accès à la nature permet à chacun de les cueillir. Dans le Nordland, le Troms et le Finnmark, le propriétaire peut toutefois interdire la cueillette sur les tourbières à plaquebières productives, en l'annonçant par des panneaux ou dans un journal, mais vous pouvez alors quand même manger des baies sur place. Sur les terres publiques du Finnmark, seuls les habitants ont le droit de les cueillir pour les vendre.\nLes réserves naturelles peuvent avoir leurs propres règles, et en Europe centrale, il faut laisser la plante tranquille. Renseignez-vous sur les règles locales avant de partir.",
         "kitchen": "Assurez-vous d'abord de ce que vous avez cueilli, puis mangez-les fraîches avec de la crème ou sur des gaufres, ou faites-en de la confiture.\nEn Finlande, cette confiture accompagne un fromage tiède qui crisse sous la dent, le leipäjuusto, et en Suède, on la verse sur de la glace. Les baies ont un goût acidulé et parfumé.",
-        "keeps": "Les baies mûres ne se gardent qu'un ou deux jours au réfrigérateur, mais elles se congèlent bien. L'acide benzoïque qu'elles contiennent naturellement aide la confiture à se conserver.",
-        "source": "Identification et habitat : University of Alberta et Minnesota Wildflowers. Règles de cueillette : Agence norvégienne de l'environnement (Miljødirektoratet) et Agence suédoise de protection de l'environnement (Naturvårdsverket). Statut en Europe centrale : listes rouges tchèque et allemande."
+        "keeps": "Les baies mûres ne se gardent qu'un ou deux jours au réfrigérateur, mais elles se congèlent bien. L'acide benzoïque qu'elles contiennent naturellement aide la confiture à se conserver."
       }
     },
     "huckleberry": {
@@ -783,8 +732,7 @@
         "season": "Les baies mûrissent dès juillet à basse altitude, et en septembre plus haut. Sur chaque arbuste, elles arrivent à maturité petit à petit, et une gelée tardive pendant la floraison peut réduire la récolte.",
         "picking": "Cueillez à la main, baie par baie, sans casser de branches.\nDans les forêts nationales américaines, la cueillette pour votre consommation personnelle est souvent autorisée, mais il faut parfois un permis gratuit et respecter des limites par jour et par saison. La cueillette commerciale demande un permis, quand elle n'est pas tout simplement interdite.\nCertains champs de baies sont réservés aux tribus amérindiennes, comme une partie des Sawtooth Berry Fields, dans l'État de Washington. Renseignez-vous sur les règles de la forêt où vous allez.\nLes coins à huckleberries sont le territoire des ours : faites du bruit et emportez un spray anti-ours.",
         "kitchen": "Une fois les baies identifiées avec certitude, mangez-les crues ou cuites, en tarte, en confiture, en sirop, dans les pancakes ou en sauce pour le gibier. Leur goût est plus intense que celui des myrtilles cultivées, sucré avec une pointe d'acidité. Rincez-les juste avant de les utiliser.",
-        "keeps": "Non lavées et étalées, elles se gardent quelques jours au réfrigérateur. Congelez-les d'abord sur un plateau, puis mettez-les en sachet.",
-        "source": "Identification et répartition : Service des forêts des États-Unis (Fire Effects Information System) et University of British Columbia. Règles de cueillette : Gifford Pinchot National Forest. Baies semblables : Service des parcs nationaux des États-Unis."
+        "keeps": "Non lavées et étalées, elles se gardent quelques jours au réfrigérateur. Congelez-les d'abord sur un plateau, puis mettez-les en sachet."
       }
     },
     "pawpaw": {
@@ -797,8 +745,7 @@
         "season": "Les fruits mûrissent dès la fin août dans le sud, en septembre et en octobre dans le nord. Sur un même arbre, la récolte mûrit en une à deux semaines, et les fruits mûrs tombent au sol.",
         "picking": "Un fruit mûr cède légèrement sous une pression douce, comme une pêche, et dégage une forte odeur fruitée. La couleur de la peau, elle, n'est pas un signe fiable.\nRamassez les fruits fraîchement tombés ou secouez doucement le tronc, et passez tous les jours ou tous les deux jours pendant la saison. Manipulez-les avec soin, car ils se meurtrissent facilement.",
         "kitchen": "Une fois l'arbre identifié avec certitude, ne mangez que la chair. Coupez le fruit en deux dans la longueur et prélevez la chair à la cuillère, en laissant de côté la peau et les graines : ne les mangez et ne les mâchez jamais.\nLa chair a un goût de banane et de mangue, et peut remplacer la banane dans les cakes, les glaces et les crèmes desserts.\nLes fruits sauvages peuvent laisser un arrière-goût amer. Certaines personnes vomissent ou font une réaction allergique, alors goûtez-en d'abord une petite quantité.\nLes sources médicales déconseillent aussi d'en manger beaucoup sur de longues périodes. La chair contient de l'annonacine, un composé qui s'est montré toxique pour les cellules nerveuses dans des études en laboratoire.",
-        "keeps": "Mûr, le fruit ne se garde que quelques jours à température ambiante et environ une semaine au réfrigérateur. Cueilli juste avant d'être tout à fait mûr, il tient jusqu'à trois semaines au réfrigérateur, puis finit de mûrir à température ambiante. La chair prélevée se congèle jusqu'à un an.",
-        "source": "Identification et répartition : University of Kentucky, Center for Crop Diversification. Maturité, préparation et conservation : service d'extension de Purdue. Réactions : Memorial Sloan Kettering Cancer Center."
+        "keeps": "Mûr, le fruit ne se garde que quelques jours à température ambiante et environ une semaine au réfrigérateur. Cueilli juste avant d'être tout à fait mûr, il tient jusqu'à trois semaines au réfrigérateur, puis finit de mûrir à température ambiante. La chair prélevée se congèle jusqu'à un an."
       }
     },
     "rose_hips": {
@@ -811,8 +758,7 @@
         "season": "Les cynorrhodons mûrissent de septembre à novembre, et beaucoup restent sur l'arbuste jusqu'en hiver. Le gel les rend plus tendres et plus sucrés, mais plus ils restent sur la branche, moins ils contiennent de vitamine C.",
         "picking": "Cueillez des fruits fermes et bien colorés, qui cèdent un peu sous le doigt. Prenez-en quelques-uns sur chaque arbuste et laissez-en beaucoup aux oiseaux. Portez des gants et évitez les bords de route et les haies traitées.",
         "kitchen": "Une fois sûr de vous, ne mangez que la pulpe des cynorrhodons, car les graines et leurs poils irritent la bouche, l'intestin et la peau.\nCoupez la queue et la pointe, ouvrez les fruits en deux et grattez toutes les graines et tous les poils. Vous pouvez aussi les faire cuire entiers à petit feu et les passer au tamis fin, puis filtrer de nouveau le jus à travers une mousseline.\nLa pulpe sert à faire du sirop, de la gelée, de la confiture et de la tisane, et elle se marie bien avec la pomme.",
-        "keeps": "Frais, les cynorrhodons se gardent environ une semaine au réfrigérateur, et ils se congèlent bien.\nÉpépinées et séchées à 50 °C au maximum, les moitiés se conservent de longs mois dans un bocal hermétique.",
-        "source": "Identification et habitat : Woodland Trust et The Wildlife Trusts. Saison, cueillette et cuisine : service d'extension de l'université d'Alaska Fairbanks et Bundeszentrum für Ernährung (BZfE, Allemagne)."
+        "keeps": "Frais, les cynorrhodons se gardent environ une semaine au réfrigérateur, et ils se congèlent bien.\nÉpépinées et séchées à 50 °C au maximum, les moitiés se conservent de longs mois dans un bocal hermétique."
       }
     },
     "sloes": {
@@ -825,8 +771,7 @@
         "season": "Les prunelles mûrissent de septembre à novembre. Elles sont prêtes quand elles sont bien sombres et assez molles pour s'écraser entre les doigts.\nTraditionnellement, on les cueille après les premières gelées, qui fendent la peau et ramollissent le fruit, si bien que le jus s'en échappe. Vous pouvez aussi les cueillir plus tôt et les passer une nuit au congélateur, ce qui revient au même.",
         "picking": "Portez des gants, car les épines sont longues et acérées. Cueillez sur plusieurs arbustes et laissez-en beaucoup aux oiseaux. Évitez les haies de bord de route et les bordures de champs traitées.",
         "kitchen": "Assurez-vous d'abord que ce sont bien des prunelles. Elles sont trop acides et trop âpres pour être mangées crues, mais elles donnent le sloe gin et d'autres liqueurs, comme le pacharán espagnol, à base d'eau-de-vie anisée, ainsi qu'une gelée avec des pommes.\nPour le sloe gin, piquez-les ou congelez-les, puis couvrez-les de sucre et de gin. Laissez-les quelques mois dans un endroit sombre en secouant de temps en temps, puis filtrez.\nN'écrasez et ne cassez jamais les noyaux, car leurs amandes contiennent de l'amygdaline, qui libère du cyanure.",
-        "keeps": "Fraîches, les prunelles se gardent quelques jours au réfrigérateur, et congelées en sacs fermés, des mois. Elles passent directement du congélateur au bocal.",
-        "source": "Identification, habitat et tradition des gelées : Woodland Trust. Noyaux : bases de données phytochimiques et ethnobotaniques de l'USDA."
+        "keeps": "Fraîches, les prunelles se gardent quelques jours au réfrigérateur, et congelées en sacs fermés, des mois. Elles passent directement du congélateur au bocal."
       }
     },
     "sea_buckthorn": {
@@ -839,8 +784,7 @@
         "season": "Les baies mûrissent d'août à octobre et sont le plus parfumées en début de maturité. Elles restent sur l'arbuste jusqu'en hiver, mais trop mûres, elles prennent un goût rance.",
         "picking": "Les argousiers sauvages poussent souvent dans des réserves naturelles de dunes ou de bords de rivière, où la cueillette est interdite, alors renseignez-vous d'abord sur les règles locales. Ne coupez jamais de branches sur un arbuste sauvage.\nPortez des gants et tenez un bol sous le rameau pendant que vous cueillez, car les baies éclatent. Laissez-en beaucoup aux grives qui passent l'hiver sur place.",
         "kitchen": "Si vous êtes sûr de l'identification, vous pouvez manger les baies crues, mais elles sont très acides, un peu amères, et elles tachent.\nLa plupart des gens les font cuire brièvement avec un peu d'eau et de miel ou de sucre, puis les filtrent pour en faire du jus, du sirop, de la gelée ou une purée. La pomme ou l'abricot adoucit leur acidité, et la purée accompagne bien le yaourt, le muesli, les glaces et les soupes.",
-        "keeps": "Fraîches, les baies s'abîment vite, alors congelez-les telles quelles ou congelez le jus en portions.\nVous pouvez faire sécher la pulpe qui reste après le pressage pour en faire de la tisane.",
-        "source": "Identification et habitat : The Wildlife Trusts et Agence européenne pour l'environnement (EUNIS). Saison, cuisine et conservation : Bundeszentrum für Ernährung (BZfE, Allemagne)."
+        "keeps": "Fraîches, les baies s'abîment vite, alors congelez-les telles quelles ou congelez le jus en portions.\nVous pouvez faire sécher la pulpe qui reste après le pressage pour en faire de la tisane."
       }
     },
     "boletus": {
@@ -853,8 +797,7 @@
         "season": "À eux tous, ils vont de mai aux premières gelées. Le cèpe d'été ouvre la saison en mai, et à l'autre bout, le bolet bai est au plus fort en octobre, alors que le cèpe de Bordeaux sort surtout d'août à octobre.\nLes poussées arrivent deux à trois semaines après une pluie abondante qui a bien détrempé le sol.",
         "picking": "Ne cueillez que ce que vous savez nommer avec certitude, et gardez chaque espèce à part dans votre panier.\nEn Allemagne, le cèpe de Bordeaux n'est autorisé qu'en petite quantité, pour votre consommation personnelle, et le cèpe bronzé est protégé. En Italie et en Espagne, il faut souvent un permis.",
         "kitchen": "Identifiez d'abord chacun avec certitude, puis brossez-les tous, coupez-les en tranches pour vérifier qu'ils ne sont pas véreux et faites-les bien cuire.\nLe bolet bai accumule le césium radioactif, alors dans certaines régions de Bavière et d'Autriche, n'en mangez que de temps en temps.",
-        "keeps": "Ils sèchent tous bien en tranches fines.",
-        "source": "Identification et habitat : Regione Piemonte, First Nature et MushroomExpert. Saison : données GBIF. Règles : BArtSchV (Allemagne). Césium : Office fédéral allemand de radioprotection (BfS)."
+        "keeps": "Ils sèchent tous bien en tranches fines."
       }
     },
     "cantharellus": {
@@ -867,8 +810,7 @@
         "season": "Ensemble, elles vont du début de l'été jusqu'à l'hiver. La girolle et la girolle lisse sortent dès le début de l'été, après des pluies chaudes, puis les trompettes prennent le relais dès la fin de l'été et tout au long de l'automne.\nLa girolle du Pacifique et la chanterelle en tube vont de l'automne à l'hiver, jusqu'aux fortes gelées, et dans l'ouest des États-Unis, elles suivent les pluies d'automne et d'hiver.",
         "picking": "Coupez-les ou tournez-les à la base, laissez les petites et ne prenez que ce que vous mangerez.\nEn Allemagne, la girolle bénéficie d'une protection particulière, et vous ne pouvez en cueillir que de petites quantités pour votre consommation personnelle. D'autres pays, des régions et les terres publiques américaines fixent leurs propres limites ou exigent un permis, alors renseignez-vous sur les règles locales.",
         "kitchen": "Identifiez d'abord chaque champignon avec certitude, puis faites-les tous bien cuire et ne les mangez jamais crus.\nLa girolle, la girolle lisse et la girolle du Pacifique sont fruitées et fermes, et elles sont meilleures revenues doucement au beurre.\nLa trompette a un goût fumé et la chanterelle en tube un goût de sous-bois, et toutes deux sont bonnes en sauce, en risotto et avec des œufs. Fendez-les en long pour bien en rincer le sable.",
-        "keeps": "Fraîches, elles se gardent quelques jours au réfrigérateur, dans du papier et non dans du plastique.\nLes trompettes et les chanterelles en tube sèchent très bien, alors que la girolle devient coriace une fois séchée, et mieux vaut la faire revenir puis la congeler.",
-        "source": "Identification et habitat : First Nature (Royaume-Uni), MushroomExpert.com et MykoWeb (California Fungi). Cortinaire très joli : Institut norvégien de santé publique. Protection : ordonnance fédérale allemande sur la protection des espèces. Saison : données GBIF."
+        "keeps": "Fraîches, elles se gardent quelques jours au réfrigérateur, dans du papier et non dans du plastique.\nLes trompettes et les chanterelles en tube sèchent très bien, alors que la girolle devient coriace une fois séchée, et mieux vaut la faire revenir puis la congeler."
       }
     },
     "bay_bolete": {
@@ -881,8 +823,7 @@
         "season": "En Europe, il sort d'août jusqu'aux premières fortes gelées. C'est en octobre, après les cèpes, qu'il est le plus abondant, et dans le sud, on en trouve jusqu'en décembre.\nDans le nord-est de l'Amérique du Nord, il arrive plus tôt, surtout de juillet à septembre.",
         "picking": "Cueillez-le en le tournant ou coupez-le, et laissez les jeunes et les vieux exemplaires. Renseignez-vous sur les règles locales, car la cueillette est souvent interdite dans les réserves naturelles.",
         "kitchen": "Assurez-vous d'abord de votre identification. Essuyez le chapeau et pelez-le s'il est visqueux, retirez les tubes s'ils sont vieux et mous, puis faites-le bien cuire. Toute trace de bleu disparaît à la cuisson, et le goût est doux.\nIl accumule plus de césium radioactif que la plupart des champignons, alors dans certaines régions de Bavière et d'Autriche, n'en mangez que de temps en temps.",
-        "keeps": "Il sèche bien en tranches fines et, une fois cuit, se congèle tout aussi bien.",
-        "source": "Identification et habitat : First Nature et MushroomExpert. Saison : données GBIF. Césium : Office fédéral allemand de radioprotection (BfS) et LGL de Bavière."
+        "keeps": "Il sèche bien en tranches fines et, une fois cuit, se congèle tout aussi bien."
       }
     },
     "liberty_cap": {
@@ -894,8 +835,7 @@
         "habitat": "Cherchez-le dans les prairies pâturées par les moutons ou les vaches, sur un sol pauvre et acide que personne n'engraisse : pâturages de colline, bords de landes, vieilles prairies, parcs ou terrains de sport. Il vit sur les racines mortes des graminées et ne pousse pas sur les bouses.\nIl est commun en Grande-Bretagne, en Irlande, en Scandinavie et dans les Alpes. Aux États-Unis, il pousse sur la côte pacifique, du nord de la Californie à l'État de Washington. En Australie et en Nouvelle-Zélande, on le trouve en Tasmanie, dans le Victoria et dans toute la Nouvelle-Zélande.",
         "season": "Il sort de fin août à décembre, surtout en octobre. Cherchez-le quelques jours après la pluie, une fois que les nuits ont fraîchi.\nSur la côte pacifique des États-Unis, il arrive un mois plus tard, surtout en novembre. En Australie et en Nouvelle-Zélande, il sort de mars à juin, surtout en mai.",
         "picking": "Dans la plupart des pays, il est interdit de le cueillir, de le détenir ou de le vendre, frais ou séché. C'est le cas au Royaume-Uni, en Irlande, en Suisse, aux Pays-Bas et dans la majorité des États américains.\nSi vous partez à sa recherche, photographiez-le là où il pousse : le chapeau vu du dessus, les lames et la base du pied.",
-        "kitchen": "Ce n'est pas un aliment. La psilocybine qu'il contient est à l'étude comme médicament contre la dépression et les addictions : dans ces essais, les participants reçoivent une dose mesurée, en présence de thérapeutes. Depuis 2023, en Australie, des psychiatres agréés peuvent la prescrire contre les dépressions que d'autres traitements n'ont pas soulagées.\nMangé en dehors d'un essai, il peut provoquer des vomissements, des maux de ventre et des crises de panique, et certaines personnes finissent à l'hôpital. La puissance des champignons sauvages varie beaucoup, et un sosie peut tuer. Ne prenez jamais un champignon sauvage comme médicament.",
-        "source": "Identification, habitat et effets : First Nature. Médecine : TGA (Australie) et ClinicalTrials.gov. Saison : observations GBIF."
+        "kitchen": "Ce n'est pas un aliment. La psilocybine qu'il contient est à l'étude comme médicament contre la dépression et les addictions : dans ces essais, les participants reçoivent une dose mesurée, en présence de thérapeutes. Depuis 2023, en Australie, des psychiatres agréés peuvent la prescrire contre les dépressions que d'autres traitements n'ont pas soulagées.\nMangé en dehors d'un essai, il peut provoquer des vomissements, des maux de ventre et des crises de panique, et certaines personnes finissent à l'hôpital. La puissance des champignons sauvages varie beaucoup, et un sosie peut tuer. Ne prenez jamais un champignon sauvage comme médicament."
       }
     },
     "golden_cap": {
@@ -907,8 +847,7 @@
         "habitat": "Cherchez-le sur les bouses de vache et sur la terre grasse du pâturage tout autour, parfois sur le crottin de cheval. Il lui faut de la chaleur et de l'humidité.\nAux États-Unis, il pousse dans les États qui bordent le golfe du Mexique, de la Floride au Texas, et c'est la Floride qui compte le plus d'observations.",
         "season": "Il sort de mai à octobre, quelques jours après une pluie chaude et abondante. En Floride, il peut apparaître n'importe quel mois, pourvu qu'il fasse doux et humide.",
         "picking": "Dans la plupart des États américains, il est interdit de le cueillir, de le détenir ou de le vendre, frais ou séché. Les pâturages sont en outre pour la plupart des terrains privés : demandez au propriétaire avant d'y entrer, et tenez-vous à l'écart du bétail.\nSi vous partez à sa recherche, photographiez-le là où il pousse : le chapeau vu du dessus, les lames et la base du pied.",
-        "kitchen": "Ce n'est pas un aliment. La psilocybine qu'il contient est à l'étude comme médicament contre la dépression et les addictions : dans ces essais, les participants reçoivent une dose mesurée, en présence de thérapeutes. Depuis 2023, en Australie, des psychiatres agréés peuvent la prescrire contre les dépressions que d'autres traitements n'ont pas soulagées.\nMangé en dehors d'un essai, il peut provoquer des vomissements, des maux de ventre et des crises de panique, et certaines personnes finissent à l'hôpital. La puissance des champignons sauvages varie beaucoup, et un sosie peut tuer. Ne prenez jamais un champignon sauvage comme médicament.",
-        "source": "Identification et sosies : Stamets (1996), Singer et Smith (1958) et Allen et Merlin (1991), cités par Wikipédia. Effets : First Nature. Médecine : TGA (Australie) et ClinicalTrials.gov. Saison : observations GBIF."
+        "kitchen": "Ce n'est pas un aliment. La psilocybine qu'il contient est à l'étude comme médicament contre la dépression et les addictions : dans ces essais, les participants reçoivent une dose mesurée, en présence de thérapeutes. Depuis 2023, en Australie, des psychiatres agréés peuvent la prescrire contre les dépressions que d'autres traitements n'ont pas soulagées.\nMangé en dehors d'un essai, il peut provoquer des vomissements, des maux de ventre et des crises de panique, et certaines personnes finissent à l'hôpital. La puissance des champignons sauvages varie beaucoup, et un sosie peut tuer. Ne prenez jamais un champignon sauvage comme médicament."
       }
     },
     "three_cornered_garlic": {
@@ -921,8 +860,7 @@
         "season": "Les feuilles sortent à la fin de l'automne, dès avril ou mai, et restent tout l'hiver. Il fleurit d'août à octobre.\nAu début de l'été, les feuilles ont disparu, et la plante se repose sous terre jusqu'à l'automne.",
         "picking": "Cueillez feuilles et fleurs par poignées, en les coupant plutôt qu'en les arrachant. N'emportez ni bulbes ni terre vers un autre endroit, car c'est une mauvaise herbe, et dans l'État de Victoria, la propager est interdit par la loi.\nÉvitez les bords de route et les parcs que traitent les municipalités, ainsi que les coins où passent les chiens. En grande quantité, il est toxique pour les chiens et les chats.",
         "kitchen": "Une fois sûr de vous, utilisez les feuilles, plus douces que l'ail, comme de la ciboulette ou des oignons nouveaux. Hachez-les dans les salades, les œufs, le beurre ou le pesto, ou ajoutez-les à la soupe en fin de cuisson.\nLes fleurs sont ravissantes sur une salade, et les petits bulbes ont un goût d'ail doux, crus comme cuits.",
-        "keeps": "Enveloppées dans un linge humide, les feuilles se gardent quelques jours au réfrigérateur. Le pesto et les feuilles hachées se congèlent bien.",
-        "source": "Identification et répartition : VicFlora, Weeds Australia, Flora of New Zealand et Weedbusters. Nivéole : Botany Brisbane. Saison : observations GBIF."
+        "keeps": "Enveloppées dans un linge humide, les feuilles se gardent quelques jours au réfrigérateur. Le pesto et les feuilles hachées se congèlent bien."
       }
     },
     "slippery_jack": {
@@ -935,8 +873,7 @@
         "season": "C'est un champignon d'automne, qui sort d'avril à juin en Australie et de mars à mai en Nouvelle-Zélande. Il apparaît une ou deux semaines après une bonne pluie, tant que le sol n'est pas encore froid.",
         "picking": "Coupez le pied à la base et prenez les chapeaux jeunes et fermes, en laissant les vieux tout ramollis.\nDans les forêts domaniales de Nouvelle-Galles du Sud, vous n'avez pas besoin de permis si vous cueillez pour vous-même, mais vérifiez que la forêt est ouverte. Les autres forêts et les plantations privées ont leurs propres règles, alors demandez avant.",
         "kitchen": "Une fois sûr de vous, retirez la peau visqueuse du chapeau et, sur les plus vieux, grattez aussi les pores mous. Faites-le ensuite bien cuire : poêlé avec de l'oignon et de l'ail, dans les soupes et les ragoûts, ou mariné au vinaigre. Il est doux et tendre.\nCertaines personnes le digèrent mal, alors n'en mangez qu'un peu la première fois.",
-        "keeps": "Il se garde un jour ou deux au réfrigérateur, dans un sac en papier. En tranches, il sèche bien, et cuit, il se congèle bien.",
-        "source": "Identification et habitat : Diego Bonetto, Milkwood et observations NatureMapr. Règles de cueillette : Forestry Corporation of NSW. Saison : observations GBIF."
+        "keeps": "Il se garde un jour ou deux au réfrigérateur, dans un sac en papier. En tranches, il sèche bien, et cuit, il se congèle bien."
       }
     },
     "wood_ear": {
@@ -949,8 +886,7 @@
         "season": "Elle peut sortir toute l'année, mais on la trouve surtout en automne et en hiver, c'est-à-dire d'avril à août en Nouvelle-Zélande, avec un pic d'avril à juillet. En Australie, la plupart des observations vont de mars à juillet.\nElle gonfle par temps humide et se racornit par temps sec, alors partez la chercher quand le bois est mouillé.",
         "picking": "Détachez-la du bois au couteau et ne prenez que des morceaux souples et bien gonflés, en laissant ceux qui sont gluants ou qui se défont. Laissez-en dans chaque groupe.\nUne grande partie de la forêt indigène néo-zélandaise est un espace protégé, alors renseignez-vous auprès du bureau local du Department of Conservation avant de cueillir. Dans la plupart des parcs nationaux australiens, vous n'avez pas le droit de cueillir des champignons pour les manger. Sur un terrain privé, demandez au propriétaire.",
         "kitchen": "Une fois sûr de vous, rincez-la et coupez la partie qui était collée au bois. Faites-la bien cuire, en la laissant mijoter ou en la faisant sauter au moins 15 à 20 minutes. Elle n'a presque pas de goût, mais elle reste glissante et croquante, ce qui convient bien aux soupes et aux sautés.\nLes Māori la cuisaient à la vapeur dans un four en terre et la mangeaient avec du puha (laiteron) et des pommes de terre.",
-        "keeps": "Fraîche, elle se garde trois à cinq jours au réfrigérateur. Faites-la sécher jusqu'à ce qu'elle soit cassante, puis gardez-la dans un bocal. Dans l'eau, elle regonfle jusqu'à plusieurs fois son volume.\nFaites-la cuire avant de la congeler, sinon elle devient gluante en décongelant.",
-        "source": "Identification et répartition : guide des champignons de Landcare Research, Biota of NZ, blog Australian Fungi et Australian Geographic. Sosies : Woodland Trust. Histoire : Te Ara. Cuisine et conservation : Practical Self Reliance. Règles de cueillette : Fungimap. Saison : observations GBIF."
+        "keeps": "Fraîche, elle se garde trois à cinq jours au réfrigérateur. Faites-la sécher jusqu'à ce qu'elle soit cassante, puis gardez-la dans un bocal. Dans l'eau, elle regonfle jusqu'à plusieurs fois son volume.\nFaites-la cuire avant de la congeler, sinon elle devient gluante en décongelant."
       }
     },
     "pigface": {
@@ -963,8 +899,7 @@
         "season": "Les feuilles se cueillent toute l'année. Le fruit mûrit une fois les fleurs fanées, surtout en été et en automne, de décembre à mai.\nLa plupart des gens voient la griffe de sorcière en fleur au printemps, mais le fruit vient plus tard, et lors d'un été frais, il peut à peine mûrir.",
         "picking": "Cueillez des feuilles fraîches et charnues et des fruits mûrs, en prenant peu sur chaque plante. N'écrasez pas la plante, car elle retient les dunes. Laissez des fruits aux oiseaux qui dispersent les graines, et restez sur les sentiers qui traversent les dunes.\nDans les parcs nationaux et les réserves naturelles d'Australie, il est interdit de cueillir des plantes. En Nouvelle-Zélande, le figuier des Hottentots est classé plante nuisible : n'en transportez ni boutures ni fruits vers un autre endroit.\nÉvitez les plantes proches des rejets d'eaux usées, des parkings et des chemins où passent les chiens.",
         "kitchen": "Une fois sûr de votre identification, pressez un fruit mûr pour en faire sortir la pulpe et mangez-la crue. Elle a un goût de fraise, de kiwi et de figue, avec une pointe salée, mais le fruit du figuier des Hottentots est acidulé. Les fruits donnent aussi de la confiture, du chutney et des pickles.\nLes feuilles, juteuses et salées, se mangent crues en salade, sautées au wok ou en pickles rapides. Un peu suffit.",
-        "keeps": "Mangez les fruits et les feuilles frais, dans un jour ou deux. Les pickles rapides se gardent au réfrigérateur, tout comme la confiture, en bocal stérilisé.",
-        "source": "Identification et répartition : VicFlora, Weeds Australia, NZ Plant Conservation Network et Flora of New Zealand. Cueillette et cuisine : Milkwood, SBS et NSW National Parks. Saison : SBS et observations GBIF."
+        "keeps": "Mangez les fruits et les feuilles frais, dans un jour ou deux. Les pickles rapides se gardent au réfrigérateur, tout comme la confiture, en bocal stérilisé."
       }
     },
     "lilly_pilly": {
@@ -977,8 +912,7 @@
         "season": "Les fleurs apparaissent au printemps et en été, puis viennent les fruits. En Australie, ils mûrissent de l'automne à l'hiver, surtout de mars à août, et en Nouvelle-Zélande, de la fin de l'été à l'automne, en gros de février à mai. Une baie mûre se détache facilement de sa tige.",
         "picking": "Sur cet arbre sans épines, cueillez les baies mûres, celles qui se détachent facilement de la tige, et laissez-en pour les oiseaux.\nDans les parcs nationaux australiens, il est interdit de cueillir des plantes. En Nouvelle-Zélande, le monkey apple est classé plante nuisible : il est interdit de le vendre ou de le propager, et à Auckland de le planter, alors ne transportez ni fruits ni graines vers un autre endroit.\nLes arbres des rues peuvent être traités et les chiens y passent, alors lavez bien les fruits. Si les jeunes pousses sont couvertes d'une poudre jaune vif (la rouille du myrte), n'y touchez pas et n'emportez aucun morceau de plante.",
         "kitchen": "Une fois sûr de votre identification, mangez les baies fraîches, en recrachant la graine dure. Croquantes et juteuses, un peu comme une pomme gorgée d'eau, elles sont légèrement acides et ont un goût peu prononcé.\nElles se prêtent mieux aux confitures et aux pickles qu'à la dégustation par poignées. Vous pouvez aussi les faire compoter ou les mettre dans des muffins, à la place des myrtilles.",
-        "keeps": "Gardez les baies au réfrigérateur et mangez-les de préférence dans les quelques jours. La confiture et les pickles se conservent en bocaux stérilisés.",
-        "source": "Identification et répartition : ANPSA, NZ Plant Conservation Network, clé des Myrtaceae de Manaaki Whenua et Wikipedia. Règles sur les plantes nuisibles et sosies : Auckland Council. Troène : fiche des mauvaises herbes du Port Macquarie-Hastings Council. Rouille du myrte : Auckland Council. Cuisine : Tucker Bush et Botanic Gardens of South Australia."
+        "keeps": "Gardez les baies au réfrigérateur et mangez-les de préférence dans les quelques jours. La confiture et les pickles se conservent en bocaux stérilisés."
       }
     },
     "wild_fennel": {
@@ -991,8 +925,7 @@
         "season": "Les nouvelles feuilles sortent au printemps, dès septembre, et les fleurs jaunes s'ouvrent à partir de novembre et durent jusqu'à l'automne. Les graines mûrissent dès la fin de l'été et restent sur la plante tout l'hiver.\nDans les endroits froids, la plante se dessèche en hiver jusqu'à la racine.",
         "picking": "Cueillez à la main les jeunes feuilles, les ombelles et les graines, et seulement sur des plantes que vous avez vérifiées une par une. En hiver, les tiges sèches du fenouil et celles de la ciguë peuvent être difficiles à distinguer. Ne récoltez donc les graines que sur des plantes que vous connaissiez déjà en feuilles ou en fleurs, et laissez toute tige sèche dont vous n'êtes pas sûr.\nÉvitez les routes très fréquentées, ainsi que les bords de route et les voies ferrées qui ont pu être traités, et lavez bien les parties vertes. En Tasmanie et dans le Victoria, le fenouil est une mauvaise herbe déclarée, si bien qu'il est interdit de le vendre ou de le propager.\nSi vous pensez que quelqu'un a mangé de la ciguë, gardez un morceau de la plante et appelez le centre antipoison, au 13 11 26 en Australie ou au 0800 764 766 en Nouvelle-Zélande.",
         "kitchen": "Une fois sûr de vous, utilisez les jeunes feuilles comme une herbe fraîche. Hachez-les dans les salades, les plats de poisson, le pesto, le beurre ou l'huile verte, ou ajoutez-les en fin de cuisson. Les fleurs jaunes et le pollen apportent une jolie touche finale aux pâtes.\nLes graines sèches parfument le pain, les saucisses, les farces et les tisanes, et les jeunes tiges, épluchées, se mangent crues.",
-        "keeps": "Enveloppées dans un linge humide, les feuilles se gardent quelques jours au réfrigérateur, et le beurre ou l'huile verte que vous en faites se conservent au frais.\nFaites sécher les graines dans un sac en papier, puis rangez-les dans un bocal. Gardez le pollen dans une boîte hermétique, au sec et à l'abri de la lumière.",
-        "source": "Identification et répartition : Weeds Australia, VicFlora, Biosecurity Tasmania, Weedbusters et Flora of New Zealand. Ciguë : Weeds Australia, HerbiGuide et Weedbusters. Cuisine : Diego Bonetto et The Spinoff. Saison : observations GBIF."
+        "keeps": "Enveloppées dans un linge humide, les feuilles se gardent quelques jours au réfrigérateur, et le beurre ou l'huile verte que vous en faites se conservent au frais.\nFaites sécher les graines dans un sac en papier, puis rangez-les dans un bocal. Gardez le pollen dans une boîte hermétique, au sec et à l'abri de la lumière."
       }
     },
     "puha": {
@@ -1005,8 +938,7 @@
         "season": "Il pousse presque toute l'année, car il germe dès que le sol est humide. En Nouvelle-Zélande, la meilleure cueillette va du début du printemps au milieu de l'été, tant que les feuilles sont jeunes, et en Australie de nouveaux pieds sortent après chaque bonne pluie.\nDès qu'un pied fleurit, ses feuilles deviennent amères et dures.",
         "picking": "Cueillez les jeunes feuilles et les pousses tendres avec les doigts ou des ciseaux, en laissant la racine pour que la plante repousse. Choisissez des pieds qui n'ont pas encore fleuri, car les vieilles feuilles deviennent amères et dures.\nÉvitez les bords de route, les pâturages et les plates-bandes qui ont pu recevoir du désherbant, et rincez bien les feuilles.\nEn Nouvelle-Zélande, un laiteron indigène, le shore puha (Sonchus kirkii), pousse sur les falaises du littoral. Il est rare et en déclin, alors laissez-le où il est.",
         "kitchen": "Une fois sûr de vous, mangez les jeunes feuilles crues en salade ou cuisinez-les comme des épinards. Les feuilles plus âgées sont amères, alors gardez-les pour la cuisson. Frottez d'abord les feuilles dans un saladier d'eau froide, et elles perdront une bonne partie de leur amertume.\nEn Nouvelle-Zélande, on fait bouillir le puha avec du porc et d'autres viandes dans le boil-up. En Grèce, on le blanchit quelques instants avant de l'assaisonner d'huile, de citron et de sel. Les piquants du laiteron rude ramollissent à la cuisson.\nLes fleurs jaunes et les jeunes tiges se mangent aussi.",
-        "keeps": "Le laiteron flétrit vite. Gardez les feuilles au réfrigérateur, enveloppées dans un linge humide, et utilisez-les dans un jour ou deux.\nBlanchies et bien essorées, elles se congèlent bien.",
-        "source": "Identification et répartition : WeedScan, HerbiGuide, Massey University weeds database, Flora of New Zealand et NZ Plant Conservation Network. Usages : Te Ara, Herb Federation of New Zealand et Diego Bonetto. Laitue scariole : HerbiGuide. Euphorbe omblette : Queensland Poisons Information Centre. Saison : observations GBIF."
+        "keeps": "Le laiteron flétrit vite. Gardez les feuilles au réfrigérateur, enveloppées dans un linge humide, et utilisez-les dans un jour ou deux.\nBlanchies et bien essorées, elles se congèlent bien."
       }
     },
     "nasturtium": {
@@ -1019,8 +951,7 @@
         "season": "Elle fleurit surtout au printemps. Les fleurs apparaissent en juillet ou en août en Australie-Occidentale et sur les côtes chaudes, en septembre dans le Victoria et en octobre en Nouvelle-Zélande, puis continuent tout l'été et jusqu'en automne. Les fruits verts suivent les fleurs, de la fin du printemps à l'automne.",
         "picking": "Cueillez à la main les jeunes feuilles, les fleurs ouvertes et les fruits verts bien dodus, et seulement sur des plantes dont vous êtes sûr que ce sont des capucines. Évitez les massifs et les bords de route qui ont pu être traités, les routes passantes et les endroits fréquentés par les chiens, et lavez bien le tout.\nDans certaines régions des deux pays, elle est considérée comme une plante envahissante, car elle étouffe les plantes basses au bord des ruisseaux et en lisière du bush. Les morceaux de tige s'enracinent facilement, alors ne jetez pas vos restes dans le bush ni au bord d'un ruisseau.",
         "kitchen": "Une fois sûr de votre identification, mettez les jeunes feuilles dans les salades, les sandwichs, le pesto ou la soupe : elles ont un goût poivré, comme le cresson. Les fleurs se mangent aussi et sont superbes sur les salades, les gâteaux et le fromage.\nPour faire de fausses câpres, cueillez les fruits verts tant qu'ils sont fermes et mettez-les dans du vinaigre salé. Attendez quelques semaines avant de les manger.",
-        "keeps": "Les feuilles et les fleurs fanent vite : gardez-les au réfrigérateur dans un linge humide et utilisez-les dans un jour ou deux. Les fruits au vinaigre se conservent plusieurs mois en bocal. Une fois le bocal ouvert, gardez-le au réfrigérateur et mangez-les dans le mois.",
-        "source": "Identification et répartition : HerbiGuide, WeedScan, VicFlora, Weedbusters et NZ Plant Conservation Network. Taro sauvage : HerbiGuide. Cuisine : Diggers et Larder Love. Saison : observations GBIF et Flora of New Zealand."
+        "keeps": "Les feuilles et les fleurs fanent vite : gardez-les au réfrigérateur dans un linge humide et utilisez-les dans un jour ou deux. Les fruits au vinaigre se conservent plusieurs mois en bocal. Une fois le bocal ouvert, gardez-le au réfrigérateur et mangez-les dans le mois."
       }
     },
     "watercress": {
@@ -1033,8 +964,7 @@
         "season": "Il pousse toute l'année tant que l'eau coule, et se plaît surtout pendant les mois frais et au printemps. Il fleurit du printemps à l'automne.\nPrenez les jeunes pousses, car les grosses tiges sont filandreuses.",
         "picking": "Ici, la sécurité passe avant tout. Le cresson sauvage peut porter la douve du foie (un parasite que propagent les moutons et les bovins) et des germes venus des eaux de ruissellement des fermes. Les autorités sanitaires néo-zélandaises déconseillent de manger du cresson de ruisseau s'il n'a pas été lavé puis cuit à fond dans l'eau bouillante.\nNe cueillez donc que dans une eau propre et vive, sans pâturages, fossés de ferme, agglomérations ni routes en amont, et faites cuire tout ce que vous cueillez. Coupez les jeunes pousses aux ciseaux au-dessus de l'eau et laissez le reste. Ne jetez pas de morceaux dans un autre ruisseau, car il repousse à partir de fragments de tige.\nDemandez avant d'entrer sur des terres agricoles. En Nouvelle-Zélande, vérifiez que le ruisseau ne fait pas l'objet d'un rāhui (une interdiction locale décidée par les iwi).",
         "kitchen": "Une fois sûr de vous, faites-le cuire avant de le manger : lavez-le bien, puis faites-le bouillir ou cuire à la vapeur, à cœur. Le cresson sauvage cru n'a sa place ni dans une salade ni en décoration dans l'assiette.\nUtilisez-le comme des épinards, en soupe (avec des pommes de terre, par exemple), en omelette, en quiche ou en ragoût. En Nouvelle-Zélande, il entre aussi dans le boil-up, un ragoût cuit dans une seule marmite.\nLes Māori l'appellent wātakirihi ou kōwhitiwhiti. Ils l'ont beaucoup utilisé comme légume cuit et pour envelopper les aliments dans le hāngi (le four en terre).",
-        "keeps": "Il se fane très vite, alors faites-le cuire le jour de la cueillette ou le lendemain, et gardez-le en attendant au réfrigérateur, dans un sac en papier. La soupe, une fois prête, se congèle bien.",
-        "source": "Identification et répartition : VicFlora et NZ Plant Conservation Network. Sécurité : Director-General of Health et Ministry for Primary Industries (tous deux de Nouvelle-Zélande) et CDC des États-Unis. Ciguë : Weeds Australia et NZ Plant Conservation Network. Usage māori : Manaaki Whenua Landcare Research. Saison : observations GBIF."
+        "keeps": "Il se fane très vite, alors faites-le cuire le jour de la cueillette ou le lendemain, et gardez-le en attendant au réfrigérateur, dans un sac en papier. La soupe, une fois prête, se congèle bien."
       }
     },
     "kawakawa": {
@@ -1047,8 +977,7 @@
         "season": "Les feuilles restent sur l'arbuste toute l'année. Il fleurit d'août à novembre, et les fruits orange mûrs sont les plus nombreux de novembre à février, avec un pic en décembre et janvier. On trouve aussi quelques épis de fruits à d'autres moments de l'année.",
         "picking": "Le kawakawa a une grande importance culturelle pour les Māori. C'est l'une des plantes les plus utilisées dans la rongoā māori (la médecine māori), et les praticiens s'en servent encore aujourd'hui.\nCueillez-le avec respect : prenez quelques feuilles sur les côtés de l'arbuste, sans jamais le dépouiller. Pour l'infusion, on préfère traditionnellement les feuilles trouées par les insectes. Lavez-les bien et secouez-les pour faire tomber les éventuelles chenilles.\nLa loi protège les plantes des parcs nationaux, des réserves et des autres terres gérées pour la conservation de la nature : n'y cueillez rien. Sur un terrain privé, demandez au propriétaire, et respectez tout rāhui (une interdiction locale).",
         "kitchen": "Une fois sûr de votre identification, lavez bien les feuilles. Pour l'infusion, faites bouillir quelques feuilles fraîches dans de l'eau pendant 10 minutes au plus, filtrez et buvez-la sans attendre. Les feuilles ont un goût poivré : une fois séchées et moulues, elles s'emploient comme du poivre sur la viande, et on peut aussi les faire infuser dans les sauces.\nDes fruits mûrs, on ne mangeait traditionnellement que la pulpe tendre, en recrachant les nombreuses petites graines.\nUne étude de sécurité néo-zélandaise a été menée sur des rats : ils ont pris l'équivalent de quatre tasses d'infusion par jour pendant quatre semaines, sans dommage. C'est encourageant, mais on a peu de données de sécurité chez l'humain : buvez-en donc seulement de temps en temps, et demandez d'abord l'avis de votre médecin si vous êtes enceinte, si vous allaitez ou si vous prenez des médicaments.",
-        "keeps": "Dans un linge humide, les feuilles fraîches se gardent quelques jours au réfrigérateur. Pour plus longtemps, faites-les sécher au four doux, puis gardez-les entières ou moulues dans un bocal hermétique. Les fruits mûrs sont meilleurs le jour de la cueillette.",
-        "source": "Identification et répartition : NZ Plant Conservation Network et Flora of New Zealand. Infusion et usages : Te Ara et Manaaki Whenua Landcare Research. Étude de sécurité : Plant & Food Research (2019). Karaka : NZ Plant Conservation Network. Saison : observations GBIF et iNaturalist."
+        "keeps": "Dans un linge humide, les feuilles fraîches se gardent quelques jours au réfrigérateur. Pour plus longtemps, faites-les sécher au four doux, puis gardez-les entières ou moulues dans un bocal hermétique. Les fruits mûrs sont meilleurs le jour de la cueillette."
       }
     },
     "native_raspberry": {
@@ -1061,8 +990,7 @@
         "season": "Les fleurs roses s'ouvrent de novembre à février environ. Les baies rouges mûres arrivent de décembre à mars, surtout en janvier et février, et certaines restent sur la plante jusqu'en avril.",
         "picking": "Ne cueillez que les baies rouges et mûres, et laissez les vertes. Les épines sont acérées, alors portez des manches longues ou des gants.\nC'est une plante indigène. Dans les parcs nationaux de Nouvelle-Galles du Sud, la loi interdit de cueillir ou de ramasser des plantes, et les autres États ont leurs propres règles : renseignez-vous donc avant de cueillir dans un parc ou une réserve. Sur un terrain privé, demandez au propriétaire.\nLaissez les baies qui poussent le long des chemins et des routes où la ronce a été traitée, et lavez votre récolte avant de la manger.",
         "kitchen": "Une fois sûr de votre identification, mangez les baies mûres fraîches ou cuites. Elles ont un peu le goût de la framboise, en moins sucré.\nLes communautés aborigènes du sud-est de l'Australie mangeaient ces fruits rouges bien avant l'arrivée des colons, qui en ont fait des confitures et des tartes. Vous pouvez en faire une confiture, une sauce ou une garniture de tarte.",
-        "keeps": "Les baies sont tendres et se gardent un jour ou deux au réfrigérateur. Congelées sur un plateau puis mises en sachet, elles tiennent bien plus longtemps, et la confiture se garde des mois.",
-        "source": "Identification et répartition : VicFlora, PlantNET et Castlemaine Flora. Ronce : Weeds Australia. Cerisier d'hiver : base de données sur les adventices du Department of Conservation néo-zélandais et clé DELTA des Solanum. Usage alimentaire : Australian National Botanic Gardens. Règles de cueillette : NSW National Parks. Saison : observations GBIF et iNaturalist."
+        "keeps": "Les baies sont tendres et se gardent un jour ou deux au réfrigérateur. Congelées sur un plateau puis mises en sachet, elles tiennent bien plus longtemps, et la confiture se garde des mois."
       }
     },
     "australian_chanterelle": {
@@ -1075,8 +1003,7 @@
         "season": "Elle sort après des pluies chaudes et abondantes, de décembre à juin, et la plupart apparaissent entre la fin de l'été et l'automne.\nUne période sèche l'arrête, et elle semble aussi éviter les sols qui ont brûlé récemment.",
         "picking": "Coupez-la à la base et laissez grandir les petites. On sait mal à quel point elle est répandue, alors ne prenez que ce que vous mangerez.\nLa cueillette est interdite dans les parcs nationaux. Dans les forêts domaniales, vous pouvez en général en cueillir un peu pour vous, mais renseignez-vous d'abord sur les règles locales.",
         "kitchen": "Une fois sûr de votre identification, faites-la cuire. Elle a un goût plus doux que la girolle européenne, et certains la trouvent même presque fade.\nFaites-la revenir doucement au beurre jusqu'à ce que son eau se soit évaporée, puis ajoutez-la aux œufs, aux pâtes ou au risotto. Comme elle est petite, ramassez-en une poignée.\nLe principal guide de cueillette australien la classe encore parmi les comestibles peu documentés : la première fois, n'en mangez qu'un peu.",
-        "keeps": "Elle se garde deux ou trois jours au réfrigérateur, dans un sac en papier. Revenue à la poêle, elle se congèle bien, mais séchée, elle devient coriace.",
-        "source": "Identification, répartition et comestibilité : One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), NatureMapr et Wikipédia. Comestible mais peu documentée : Wild Mushrooming (Pouliot et May). Austropaxillus : observations d'Australie-Occidentale. Saison : observations GBIF."
+        "keeps": "Elle se garde deux ou trois jours au réfrigérateur, dans un sac en papier. Revenue à la poêle, elle se congèle bien, mais séchée, elle devient coriace."
       }
     },
     "warrigal_greens": {
@@ -1089,8 +1016,7 @@
         "season": "Les feuilles sont là toute l'année, et les nouvelles pousses sont les plus tendres au printemps et en été, après la pluie. Par temps froid ou sec, la plante ralentit, et les vieilles feuilles deviennent alors dures et amères.",
         "picking": "Pincez les 10 cm du haut des jeunes pousses et laissez la plante en terre. Les dunes sont fragiles, alors restez sur les sentiers et ne cueillez que dans les grandes touffes.\nLa cueillette est interdite dans les parcs nationaux. Évitez les plages proches des égouts et des sorties d'eaux pluviales.",
         "kitchen": "Blanchissez toujours les feuilles d'abord. Plongez-les une à trois minutes dans l'eau bouillante, égouttez-les et jetez l'eau. Vous éliminez ainsi la plus grande partie des oxalates, mauvais pour les reins à forte dose.\nUtilisez-les ensuite comme des épinards, à l'ail et à l'huile d'olive, dans des tourtes et des quiches, en soupe ou en pesto.\nLes baies rouges et mûres de Tetragonia implexicoma ont un goût sucré-salé et se mangent crues.",
-        "keeps": "Les jeunes pousses fraîches se gardent deux ou trois jours au réfrigérateur, dans un sac. Blanchies et bien essorées, elles se congèlent bien.",
-        "source": "Identification et usage : Milkwood, Noosa's Native Plants et la série bush food du Canberra Daily. Euphorbe maritime : Weeds Australia. Saison : observations GBIF."
+        "keeps": "Les jeunes pousses fraîches se gardent deux ou trois jours au réfrigérateur, dans un sac. Blanchies et bien essorées, elles se congèlent bien."
       }
     },
     "native_hedgehog": {
@@ -1103,8 +1029,7 @@
         "season": "Il sort pendant l'hiver et jusqu'au début du printemps. La plupart apparaissent de juin à septembre, quelques-uns dès mai, et dans les forêts de jarrah autour de Perth, août est le meilleur mois. Comme ils résistent à la pourriture, ils peuvent rester des semaines en forêt.",
         "picking": "Coupez-le à la base et laissez pousser les tout petits. La cueillette est interdite dans les parcs nationaux, et en Nouvelle-Zélande, il faut l'autorisation du Department of Conservation sur ses terres. Ailleurs, renseignez-vous d'abord sur les règles locales.",
         "kitchen": "Une fois sûr de votre identification, faites-le bien cuire. Le principal guide de cueillette australien le range parmi les dix espèces sauvages comestibles qu'il présente. Essayez-le mijoté dans du bouillon de volaille et du vin rouge jusqu'à ce que le liquide ait réduit de moitié, puis ajoutez du poulet, des légumes et un peu de crème.\nEn Nouvelle-Zélande, la base de données Hidden Forest indique que sa comestibilité est inconnue. La première fois, n'en mangez qu'un peu.",
-        "keeps": "Il se garde bien au réfrigérateur, dans un sac : il pourrit lentement et les insectes le laissent tranquille.",
-        "source": "Identification et répartition : One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), le département de la Biodiversité d'Australie-Occidentale et Landcare Research (Nouvelle-Zélande). Comestibilité : Wild Mushrooming (Pouliot et May, recensé sur MykoWeb), le blog d'un cueilleur d'Australie-Occidentale et Hidden Forest. Champignons à aiguillons : Fungimap et Wikipédia. Règles de cueillette : SBS, Gourmet Traveller et le Department of Conservation. Saison : observations GBIF."
+        "keeps": "Il se garde bien au réfrigérateur, dans un sac : il pourrit lentement et les insectes le laissent tranquille."
       }
     },
     "coral_tooth": {
@@ -1117,8 +1042,7 @@
         "season": "C'est un champignon d'automne et d'hiver. Les observations vont de février à juillet, et la plupart datent d'avril, de mai et de juin.\nIl aime le temps frais et humide, surtout après une longue période de pluie.",
         "picking": "N'en coupez qu'une partie et laissez le reste continuer à produire des spores, sans jamais prendre tous les exemplaires d'un même endroit. En Nouvelle-Zélande, c'est une espèce taonga, pas particulièrement courante, alors prenez-en peu.\nLa cueillette est interdite dans les parcs nationaux, et sur les terres protégées de Nouvelle-Zélande, il faut l'autorisation du ministère de la Conservation (DOC). Ailleurs, renseignez-vous d'abord sur les règles locales.",
         "kitchen": "Une fois sûr de votre identification, faites-le cuire. Choisissez des exemplaires jeunes et bien blancs, car les plus vieux, aux aiguillons qui jaunissent, peuvent devenir amers.\nFaites-le revenir au beurre jusqu'à ce qu'il forme une croûte dorée, puis ajoutez de l'ail et du citron, ou mêlez-le à des pâtes, à un risotto ou à une soupe crémeuse. Son goût doux et sucré rappelle un peu le crabe ou le homard.\nLes premiers écrits citent le pekepeke-kiore parmi les champignons comestibles, mais il reste peu de témoignages sur la façon dont les Māori le mangeaient.",
-        "keeps": "Il est tendre et fragile, alors cuisinez-le dans un jour ou deux, et d'ici là, gardez-le au réfrigérateur dans un sac en papier.",
-        "source": "Identification et habitat : One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), Hidden Forest, Landcare Research et mycologic.nz (Nouvelle-Zélande), MykoWeb, Zombie Myco et Wikipédia. Cuisine : ABC News et mycologic.nz. Sources sur les Māori : Landcare Research (Rauropi Whakaoranga) et Science Learning Hub. Règles de cueillette : Gourmet Traveller, mycologic.nz et le Department of Conservation. Saison : observations GBIF."
+        "keeps": "Il est tendre et fragile, alors cuisinez-le dans un jour ou deux, et d'ici là, gardez-le au réfrigérateur dans un sac en papier."
       }
     },
     "cherry_plum": {
@@ -1131,8 +1055,7 @@
         "season": "Les fruits mûrissent en été, surtout de décembre à février, après la floraison blanche d'août et de septembre.\nUne prune mûre est bien colorée, sucrée et juteuse, mais les fruits sauvages sont souvent petits et acides, alors goûtez-en un avant de remplir votre sac.",
         "picking": "Cueillez les prunes mûres à la main, ne prenez que ce que vous utiliserez et laissez-en beaucoup pour les oiseaux et pour les autres. Les branches sont épineuses, alors avancez la main avec précaution.\nComme c'est une plante envahissante, ne transportez jamais de noyaux ni de jeunes plants ailleurs, et laissez de côté les arbres qui ont été rabattus et badigeonnés de désherbant.\nSur un terrain privé, demandez d'abord la permission. La cueillette est interdite dans les parcs nationaux, et sur les terres protégées de Nouvelle-Zélande, il faut l'autorisation du ministère de la Conservation (DOC).",
         "kitchen": "Goûtez d'abord une prune. Celles qui sont bien mûres sont bonnes crues, et celles qui sont acides sont meilleures cuites. Lavez les fruits et retirez les noyaux avant la cuisson.\nPour la confiture, faites mijoter les prunes environ 20 minutes avec du sucre et du jus de citron. Elles donnent aussi des sauces, du sirop ou du cuir de fruits.\nN'écrasez jamais un noyau et ne mangez jamais l'amande qu'il contient. Les amandes et les jeunes pousses contiennent de l'amygdaline et de la prunasine, qui libèrent du cyanure, et les feuilles peuvent aussi être toxiques.",
-        "keeps": "Gardez les prunes mûres au réfrigérateur et mangez-les de préférence dans les jours qui suivent. Dénoyautées, elles se congèlent bien, et la confiture se conserve en bocaux stérilisés, dans un endroit frais et sombre.",
-        "source": "Identification et répartition : WeedScan, NZ Plant Conservation Network, Flora of New Zealand et Weeds of Melbourne. Espèces proches : Weedbusters et Environment Canterbury. Cueillette et confiture : Diego Bonetto. Noyaux : Plants For A Future. Formes à feuilles pourpres : Royal Horticultural Society. Saison : observations GBIF."
+        "keeps": "Gardez les prunes mûres au réfrigérateur et mangez-les de préférence dans les jours qui suivent. Dénoyautées, elles se congèlent bien, et la confiture se conserve en bocaux stérilisés, dans un endroit frais et sombre."
       }
     },
     "bunya": {
@@ -1145,8 +1068,7 @@
         "season": "Les cônes tombent de janvier à mars, environ un an et demi après la pollinisation. Un arbre ne donne une forte récolte qu'environ tous les trois ans, et les arbres ne sont pas tous au même rythme. Certaines années, on ne trouve presque rien.\nDès novembre, observez les arbres pour repérer ceux qui portent de gros cônes.",
         "picking": "Pendant la saison des cônes, ne restez jamais debout ni assis sous un pin bunya, car un cône peut peser jusqu'à 10 kg et tombe de très haut. Levez les yeux avant de vous approcher.\nTant que l'arbre porte encore des cônes, laissez-le tranquille et n'y grimpez pas. Les jardins et les parcs délimitent parfois le sol au pied de l'arbre par des cordes, alors respectez-les.\nLa cueillette est interdite dans les parcs nationaux, et pour les arbres des parcs et des rues, renseignez-vous d'abord sur les règles de la commune. Prenez ce qu'il vous faut et laissez-en pour les autres.",
         "kitchen": "Crues, les noix sont granuleuses et fades, alors faites-les toujours cuire.\nCommencez par ouvrir le cône : laissez-le sécher une ou deux semaines, puis enfilez des gants et détachez les écailles. Entaillez profondément la coque de chaque noix, sinon elle risque d'éclater.\nFaites ensuite bouillir les noix dans leur coque environ 30 minutes, ou faites-les rôtir entre 180 et 200 °C pendant 15 à 30 minutes. Retirez la coque une fois qu'elles ont refroidi.\nLa noix a un goût doux de châtaigne ou de pomme de terre. Elle remplace les pommes de terre dans les soupes et les ragoûts, ou les pignons dans le pesto, et grillée puis moulue, elle donne une farine sans gluten pour le pain et les biscuits. L'eau de cuisson, qui est rouge, fait une tisane.",
-        "keeps": "Les noix se conservent mieux dans le cône entier. Décortiquées et crues, elles moisissent à température ambiante.\nFraîches, elles tiennent une semaine ou plus au réfrigérateur, et bouillies dans leur coque puis congelées, elles se gardent un an ou davantage.",
-        "source": "Identification et répartition : ANPSA, Gymnosperm Database et Wikipédia. Espèces proches, cônes et cuisson : Bush Food Forager. Cuisine et sécurité : Jerry Coleby-Williams. Festins du bunya : State Library of Queensland et Koori History. Cordes et clôtures : Australian Botanic Garden Mount Annan. Parcs nationaux : NSW National Parks. Saison : observations GBIF."
+        "keeps": "Les noix se conservent mieux dans le cône entier. Décortiquées et crues, elles moisissent à température ambiante.\nFraîches, elles tiennent une semaine ou plus au réfrigérateur, et bouillies dans leur coque puis congelées, elles se gardent un an ou davantage."
       }
     }
   },
@@ -1182,8 +1104,12 @@
     "notToday": "Pas de saison aujourd'hui",
     "whereItGrows": "Où elle pousse",
     "lookalikes": "Sosies toxiques",
+    "severity": {
+      "lethal": "Mortel",
+      "toxic": "Toxique",
+      "inedible": "Non comestible"
+    },
     "psychoactive": "Psychoactif · non comestible",
-    "tellApart": "Comment les distinguer",
     "testedLabel": "Vérifié · depuis le {{since}}",
     "tested": "Sur {{finds}} trouvailles signalées, la prévision a mieux noté l'endroit de la trouvaille que d'autres coins à champignons <strong>{{times}} fois sur 10</strong>.",
     "howWeCheck": "Comment nous vérifions",
@@ -1196,8 +1122,7 @@
     "picking": "Cueillette",
     "kitchen": "Préparation",
     "medicine": "Médecine",
-    "keeps": "Conservation",
-    "source": "Sources"
+    "keeps": "Conservation"
   },
   "page": {
     "title": "{{name}} ({{latin}}) : saison, habitat et sosies",

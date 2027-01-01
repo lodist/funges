@@ -120,7 +120,8 @@ describe("a crop's page", () => {
       'href',
       '/huerta/crops'
     );
-  });
+    // The first page of the file also loads the app's code.
+  }, 15_000);
 
   it('asks nothing about a place for a visitor', async () => {
     openCarrot();

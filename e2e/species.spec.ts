@@ -110,6 +110,21 @@ test.describe('species page', () => {
 
 // Where most readers arrive from a search: each page has to lead on.
 test.describe('a page of its own', () => {
+  test('the deadliest look-alike stands open, the others fold', async ({
+    page,
+  }) => {
+    await page.goto('/species/oyster-mushroom/');
+    const folds = page.locator('article details', {
+      has: page.locator('summary i'),
+    });
+    await expect(folds).toHaveCount(3);
+    await expect(folds.first()).toContainText('Deadly');
+    await expect(folds.first().locator('p').first()).toBeVisible();
+    await expect(folds.last().locator('p').first()).toBeHidden();
+    await folds.last().locator('summary').click();
+    await expect(folds.last().locator('p').first()).toBeVisible();
+  });
+
   for (const { path, name, next } of [
     { path: '/species/giant-puffball/', name: 'Giant Puffball', next: 1 },
     { path: '/huerta/crops/carrot/', name: 'Carrot', next: 1 },
@@ -120,7 +135,7 @@ test.describe('a page of its own', () => {
       await expect(title).toHaveText(name);
 
       // The list of them all is in the page while it is folded.
-      const index = page.locator('article details');
+      const index = page.locator('article details', { has: page.locator('a') });
       expect(await index.locator('a').count()).toBeGreaterThan(60);
       await expect(index.locator('a').first()).toBeHidden();
       await index.locator('summary').click();
