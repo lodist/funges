@@ -41,8 +41,7 @@ export const bloomTilesUrl = (
   region: BloomRegion,
   spectacle: Spectacle = CHERRY_BLOSSOM
 ) =>
-  // Staging only: the test files on the new shapes.
-  `pmtiles://${R2}/${BLOOM_REGIONS[region]}/${region}_${spectacle.tiles}${spectacle === MIMOSA && region !== 'ne' ? '_shapes' : ''}.pmtiles`;
+  `pmtiles://${R2}/${BLOOM_REGIONS[region]}/${region}_${spectacle.tiles}.pmtiles`;
 /** The spectacle a map layer id belongs to, if any. */
 export const spectacleOfLayer = (id: string): Spectacle | undefined =>
   SPECTACLES.find(spectacle => id.startsWith(`${spectacle.code}_`));

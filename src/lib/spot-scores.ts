@@ -17,12 +17,12 @@ type Region = (typeof FORECAST_REGIONS)[number];
 /** Where each region's forecast lies; the map styles name the same files
  *  (spot-scores.test.ts holds them together). */
 export const FORECAST_TILES: Record<Region, string> = {
-  ne: 'https://data.fung.es/EU/NE/ne_forecast_shapes.pmtiles',
-  se: 'https://data.fung.es/EU/SE/se_forecast_shapes.pmtiles?v=3',
-  use: 'https://data.fung.es/USA/USE/use_forecast_shapes.pmtiles',
-  usw: 'https://data.fung.es/USA/USW/usw_forecast_shapes.pmtiles',
-  anz: 'https://data.fung.es/ANZ/anz_forecast_shapes.pmtiles',
-  ru: 'https://data.fung.es/RU/ru_forecast_shapes.pmtiles',
+  ne: 'https://data.fung.es/EU/NE/ne_forecast.pmtiles',
+  se: 'https://data.fung.es/EU/SE/se_forecast_shapes.pmtiles?v=2',
+  use: 'https://data.fung.es/USA/USE/use_forecast.pmtiles',
+  usw: 'https://data.fung.es/USA/USW/usw_forecast.pmtiles',
+  anz: 'https://data.fung.es/ANZ/anz_forecast.pmtiles',
+  ru: 'https://data.fung.es/RU/ru_forecast.pmtiles',
 };
 /** The deepest tiles there are, as the map draws them close up; further out the
  *  scores are averaged. */
