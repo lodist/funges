@@ -1647,7 +1647,7 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     });
   }, [mapLoaded, isOnline, cachedPackageList, hasOfflineBasemapAtCenter]);
 
-  const canShow3D = isOnline && !isBloom && !isHabitat && !activeRoute;
+  const canShow3D = isOnline && !isHabitat && !activeRoute;
   const { is3D, toggle: toggle3D } = useMap3D(map, mapLoaded, canShow3D);
 
   if (mapError) {
