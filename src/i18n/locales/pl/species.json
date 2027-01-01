@@ -98,8 +98,12 @@
     "notToday": "Dziś poza sezonem",
     "whereItGrows": "Gdzie rośnie",
     "lookalikes": "Toksyczne sobowtóry",
+    "severity": {
+      "lethal": "Śmiertelnie trujący",
+      "toxic": "Toksyczny",
+      "inedible": "Niejadalny"
+    },
     "psychoactive": "Psychoaktywny · nie do jedzenia",
-    "tellApart": "Jak je odróżnić",
     "testedLabel": "Test prognozy · od {{since}}",
     "tested": "Na {{finds}} zgłoszonych znaleziskach prognoza oceniła miejsce znaleziska wyżej niż inne miejsca z grzybami <strong>w {{times}} na 10 przypadków</strong>.",
     "howWeCheck": "Jak to sprawdzamy",
@@ -112,8 +116,7 @@
     "picking": "Zbiór",
     "kitchen": "W kuchni",
     "medicine": "Medycyna",
-    "keeps": "Przechowywanie",
-    "source": "Źródła"
+    "keeps": "Przechowywanie"
   },
   "page": {
     "title": "{{name}} ({{latin}}): sezon, siedlisko i sobowtóry",
@@ -135,8 +138,7 @@
         "season": "W środkowej i północnej Europie pojawiają się od końca czerwca do października, po ciepłych, obfitych deszczach. Na południu Europy sezon zaczyna się później i trwa dłużej, w śródziemnomorskich lasach dębowych aż do zimy.\nNa wschodzie USA wyrastają latem po ciepłym deszczu, a na zachodzie pojawiają się po jesiennych deszczach, w Kalifornii aż do zimy.",
         "picking": "Odcinaj je albo wykręcaj u podstawy, od razu na miejscu oczyść je pędzelkiem z ziemi, a małe zostaw, żeby podrosły.\nW Niemczech są objęte szczególną ochroną i wolno tam zbierać tylko niewielkie ilości na własny użytek. Kantony szwajcarskie, regiony Włoch, część Francji i Hiszpanii oraz tereny publiczne w USA mają własne limity lub pozwolenia, więc sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność co do oznaczenia, oczyść kurki szczoteczką, zamiast je myć, bo nasiąkają wodą.\nNigdy nie jedz ich na surowo. Dobrze je przyrządź: najpierw podgrzewaj na suchej patelni, aż odparuje woda, a potem smaż na maśle.\nSą jędrne, mają łagodny, owocowy, lekko pieprzny smak i świetnie pasują do jajek, śmietany, ziemniaków, makaronu i kurczaka.",
-        "keeps": "W lodówce wytrzymają kilka dni w papierze, nie w plastiku. Jeśli chcesz przechować je dłużej, usmaż je na maśle i zamroź, zamiast suszyć, bo po wysuszeniu robią się łykowate.",
-        "source": "Rozpoznawanie i siedlisko: First Nature (Wielka Brytania) i MushroomExpert.com. Gatunki północnoamerykańskie i sobowtóry: University of Florida IFAS Extension. Ochrona: niemieckie federalne rozporządzenie o ochronie gatunków. Sezon: dane GBIF."
+        "keeps": "W lodówce wytrzymają kilka dni w papierze, nie w plastiku. Jeśli chcesz przechować je dłużej, usmaż je na maśle i zamroź, zamiast suszyć, bo po wysuszeniu robią się łykowate."
       }
     },
     "mushroom": {
@@ -149,8 +151,7 @@
         "season": "Główny sezon trwa od sierpnia do października, choć w górach zaczyna się już w czerwcu, a na południu ciągnie się do listopada. Na wybrzeżu Pacyfiku w USA pojawia się z jesiennymi deszczami.\nWysyp przychodzi zwykle mniej więcej dwa tygodnie po obfitym deszczu, który spadnie po ciepłym, suchym okresie.",
         "picking": "Wykręć go z ziemi albo odetnij u podstawy, a maleńkie owocniki i stare albo robaczywe kapelusze zostaw.\nW Niemczech wolno zbierać tylko niewielkie ilości na własny użytek, w większości regionów Włoch potrzebne jest pozwolenie, a każdy amerykański las państwowy ma własne przepisy.",
         "kitchen": "Najpierw upewnij się, że to na pewno prawdziwek. Oczyść go szczoteczką i przekrój wzdłuż, żeby sprawdzić, czy nie jest robaczywy.\nUsmaż go albo dodaj do risotto, makaronu czy zupy, ale pilnuj, żeby był dobrze przyrządzony. Nie każdy dobrze go znosi na surowo. Stare albo źle przechowywane okazy powodują rozstrój żołądka.",
-        "keeps": "Trzymaj go w chłodzie, zawiniętego w papier, a nie w folię, przez dzień lub dwa. Pokrojony w cienkie plasterki świetnie się suszy, a także dobrze znosi mrożenie.",
-        "source": "Rozpoznawanie i siedlisko: Regione Piemonte, First Nature i MushroomExpert. Sezon: dane z GBIF. Przepisy: BArtSchV (Niemcy) i US Forest Service. Przyrządzanie: Regione Piemonte i VIDAL."
+        "keeps": "Trzymaj go w chłodzie, zawiniętego w papier, a nie w folię, przez dzień lub dwa. Pokrojony w cienkie plasterki świetnie się suszy, a także dobrze znosi mrożenie."
       }
     },
     "morel": {
@@ -163,8 +164,7 @@
         "season": "Smardze pojawiają się od marca do maja, wcześniej na nizinach południowej Europy, a później na północy i w górach, gdzie rosną jeszcze w czerwcu.\nWyrastają po obfitych wiosennych deszczach, gdy ziemia się nagrzeje, a w górach zachodnich Stanów ruszają za topniejącym śniegiem.",
         "picking": "Odcinaj trzon nożem tuż przy ziemi, a smardze noś w koszyku albo siatkowej torbie.\nW Niemczech wszystkie smardze są chronione i wolno zbierać tylko niewielkie ilości na własny użytek. Gdzie indziej wiele regionów i amerykańskich lasów państwowych wprowadza limity albo wymaga pozwolenia. Sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność co do gatunku, poddaj smardze dokładnej obróbce termicznej. Surowe albo zbyt krótko przyrządzane smardze, także suszone, są toksyczne. Francuska agencja bezpieczeństwa żywności ANSES zaleca dla dzikich grzybów 20–30 minut na patelni.\nDuże porcje wywoływały zawroty głowy i drżenie nawet wtedy, gdy smardze były przyrządzone, więc jedz je z umiarem. Pasują do masła, śmietany, szparagów i kurczaka.",
-        "keeps": "W papierowej torbie wytrzymają w lodówce dwa dni, a suszą się bardzo dobrze. Suszone smardze namocz, wodę z moczenia przecedź do sosu, a same smardze przyrządzaj tak samo długo jak świeże.",
-        "source": "Rozpoznawanie i siedlisko: Missouri Department of Conservation i First Nature. Toksyczność i przyrządzanie: ANSES oraz Lagrange i Vernoux (Toxins, 2020). Przepisy: niemieckie federalne rozporządzenie o ochronie gatunków i US Forest Service. Sezon: dane z GBIF."
+        "keeps": "W papierowej torbie wytrzymają w lodówce dwa dni, a suszą się bardzo dobrze. Suszone smardze namocz, wodę z moczenia przecedź do sosu, a same smardze przyrządzaj tak samo długo jak świeże."
       }
     },
     "blackberry": {
@@ -177,8 +177,7 @@
         "season": "Na południu Europy i w USA owoce dojrzewają od lipca, a dalej na północy od końca lipca lub od sierpnia. Pojawiają się aż do pierwszych przymrozków we wrześniu i październiku.\nNa jednym krzaku często wiszą naraz kwiaty, zielone owoce i dojrzałe jeżyny.",
         "picking": "Zrywaj tylko całkiem czarne owoce, które odchodzą przy lekkim pociągnięciu. Czerwone zostaw, a część dojrzałych zostaw też dla zwierząt. Omijaj ruchliwe pobocza i skraje pryskane środkami chwastobójczymi.\nW Europie Środkowej trzeba pamiętać o tasiemcu bąblowcu. Bawarski urząd zdrowia (LGL) podaje, że nie wykazano, by jedzenie dziko rosnących owoców było czynnikiem ryzyka zakażenia, ale i tak radzi je dokładnie myć. Jaja tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a domowe mrożenie ich nie zabija.",
         "kitchen": "Gdy masz pewność co do rośliny, owoce możesz jeść na surowo albo na ciepło. Upiecz je z jabłkami pod kruszonką albo w plackach lub zrób z nich dżem, galaretkę, syrop i ocet.\nOpłucz je dopiero tuż przed użyciem i sprawdź, czy nie ma w nich owadów. Smak zależy od krzaka i bywa od słodkiego po cierpki.",
-        "keeps": "Nieumyte i rozłożone w płytkim pojemniku wytrzymają w lodówce dzień lub dwa.\nDo mrożenia rozłóż je na tacy, a gdy stwardnieją, przesyp do woreczków. Mrożone owoce dobrze sprawdzają się w kuchni na ciepło.",
-        "source": "Rozpoznawanie, siedlisko i zastosowanie: Woodland Trust. Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+        "keeps": "Nieumyte i rozłożone w płytkim pojemniku wytrzymają w lodówce dzień lub dwa.\nDo mrożenia rozłóż je na tacy, a gdy stwardnieją, przesyp do woreczków. Mrożone owoce dobrze sprawdzają się w kuchni na ciepło."
       }
     },
     "elderberry": {
@@ -191,8 +190,7 @@
         "season": "Owoce dojrzewają wczesną jesienią: na ciepłych nizinach od końca sierpnia, a dalej na północy i w górach przez cały wrzesień aż do października. Kremowe kwiatostany pojawiają się wcześniej, od końca maja.",
         "picking": "Ścinaj nożyczkami całe kiście, gdy wszystkie owoce są fioletowoczarne, a te, na których są jeszcze zielone lub czerwone owoce, zostaw. Omijaj ruchliwe pobocza i na każdym krzaku zostaw sporo dla ptaków.",
         "kitchen": "Owoce czarnego bzu muszą przejść obróbkę termiczną. Surowe lub niedojrzałe owoce, szypułki, liście i nasiona zawierają związki, z których podczas trawienia uwalnia się cyjanowodór. Mogą wywołać nudności, wymioty i skurcze żołądka, ale dokładna obróbka termiczna rozkłada te związki.\nGdy oznaczysz je z całą pewnością, zdejmij owoce z szypułek widelcem i wyrzuć zielone owoce oraz każdy kawałek szypułki. Gotuj je na wolnym ogniu na syrop, galaretkę, sok, zupę albo nadzienie do ciasta.\nSmak jest głęboki, ziemisty i cierpki, dobrze pasuje do jabłek, gruszek, cynamonu i cytryny.\nCzerwonych owoców bzu koralowego nigdy nie używaj do jedzenia.",
-        "keeps": "Świeże kiście wytrzymają w lodówce dzień lub dwa. Jeśli zamrozisz je w całości, owoce łatwo strząśniesz z szypułek.\nMrożone i suszone owoce też trzeba przed jedzeniem poddać obróbce termicznej.",
-        "source": "Rozpoznawanie i siedlisko: Woodland Trust. Toksyczność, przyrządzanie i przechowywanie: Oregon State University Extension."
+        "keeps": "Świeże kiście wytrzymają w lodówce dzień lub dwa. Jeśli zamrozisz je w całości, owoce łatwo strząśniesz z szypułek.\nMrożone i suszone owoce też trzeba przed jedzeniem poddać obróbce termicznej."
       }
     },
     "nettle": {
@@ -205,8 +203,7 @@
         "season": "Młode pędy pojawiają się od lutego tam, gdzie klimat jest łagodny, a dalej na północy od marca. Możesz je zbierać do kwitnienia, które zaczyna się mniej więcej w czerwcu.\nŚcięte albo skoszone łany wypuszczają świeże pędy, z których późnym latem i jesienią masz drugi zbiór.",
         "picking": "Załóż rękawice, obetnij nożyczkami kilka górnych par liści i zostaw korzenie. Omijaj pobocza dróg, pryskane skraje pól i ścieżki, na których ludzie wyprowadzają psy.\nŁany pokrzyw karmią też gąsienice wielu motyli.",
         "kitchen": "Przed jedzeniem pokrzywy zawsze ugotuj albo zblanszuj. Pod wpływem ciepła przestają parzyć, podobnie jak po dokładnym wysuszeniu.\nUmyte wierzchołki wrzuć na kilka minut do wrzącej, osolonej wody, a potem używaj jak szpinaku w zupie, risotto, omletach albo pesto. Smakują jak szpinak, tylko trochę bardziej ziemiście.",
-        "keeps": "Zblanszowane, odciśnięte i zamrożone w porcjach wytrzymają miesiącami. Na herbatę susz liście w zacienionym, przewiewnym miejscu.",
-        "source": "Rozpoznawanie, siedlisko i przyrządzanie: NC State Extension i Woodland Trust. Sezon: Woodland Trust i dane z GBIF."
+        "keeps": "Zblanszowane, odciśnięte i zamrożone w porcjach wytrzymają miesiącami. Na herbatę susz liście w zacienionym, przewiewnym miejscu."
       }
     },
     "dandelion": {
@@ -219,8 +216,7 @@
         "season": "Masowo zakwita wczesną wiosną, głównie w kwietniu i maju, a na łagodnym południu wcześniej. Potem kwiaty pojawiają się z przerwami aż do jesieni.\nLiście są najmniej gorzkie wczesną wiosną, zanim pojawią się pierwsze pąki.",
         "picking": "Młode liście ścinaj u nasady. Kwiaty zbieraj w słoneczny dzień, gdy są w pełni otwarte, i zostaw ich sporo dla wczesnych pszczół.\nOmijaj trawniki pryskane środkami chwastobójczymi, pobocza dróg i miejsca, gdzie wyprowadza się psy. Korzenie wykopuj tylko tam, gdzie masz zgodę właściciela terenu, na przykład we własnym ogrodzie.",
         "kitchen": "Gdy masz pewność co do rośliny, jedz młode liście na surowo w sałatkach. Są przyjemnie gorzkawe, jak we francuskiej sałatce z boczkiem. Starsze liście gotuj w wodzie przez około 10 minut, żeby straciły część goryczy, a potem podsmaż je z czosnkiem na oleju.\nKwiatów używaj po obróbce termicznej: usmaż je w cieście albo gotuj na wolnym ogniu z cukrem i cytryną na gęsty syrop. Oczyszczone korzenie można uprażyć na namiastkę kawy, ale jedzone w większych ilościach działają przeczyszczająco.\nMleczny sok może podrażniać skórę. U osób uczulonych na rośliny z rodziny astrowatych może wystąpić reakcja, więc najpierw spróbuj niewielkiej ilości.",
-        "keeps": "Liście wytrzymają kilka dni w woreczku w lodówce. Kwiaty wykorzystaj zaraz po zerwaniu, bo szybko się zamykają. Uprażone korzenie przechowuj w szczelnym słoiku.",
-        "source": "Rozpoznawanie: BSBI i NC State Extension. Zbiór i kuchnia: University of Wisconsin-Madison Extension i Colorado State University Extension. Bezpieczeństwo: National Center for Complementary and Integrative Health (USA)."
+        "keeps": "Liście wytrzymają kilka dni w woreczku w lodówce. Kwiaty wykorzystaj zaraz po zerwaniu, bo szybko się zamykają. Uprażone korzenie przechowuj w szczelnym słoiku."
       }
     },
     "hazelnut": {
@@ -233,8 +229,7 @@
         "season": "Orzechy dojrzewają od końca sierpnia do października. Są gotowe, gdy okrywa zbrązowieje, a one same spadają albo puszczają po lekkim potrząśnięciu gałęzią, ale wiewiórki, sójki i popielice często są szybsze.",
         "picking": "Zbieraj opadłe orzechy albo lekko potrząsaj gałęziami i zostawiaj sporo dla dzikich zwierząt. Pomijaj orzechy z małą okrągłą dziurką (jądro zjadła larwa słonika) i te, które wydają się lekkie.\nOmijaj pobocza ruchliwych dróg i opryskiwane skraje pól.",
         "kitchen": "Gdy masz pewność co do rośliny, jedz orzechy na surowo albo upraż je, aż skórki popękają, a potem zetrzyj skórki w szorstkiej ściereczce. Dodawaj je do ciast, pralinek, pesto i sałatek.\nOrzechy laskowe są częstą przyczyną alergii na orzechy.",
-        "keeps": "Susz je w łupinach w przewiewnym miejscu, aż jądra będą kremowe na wskroś, a potem przechowuj w chłodnym, suchym pomieszczeniu. Wysuszone orzechy wytrzymają w lodówce do roku.",
-        "source": "Rozpoznawanie i siedlisko: Woodland Trust i Minnesota Department of Natural Resources. Suszenie i przechowywanie: Oregon State University Extension."
+        "keeps": "Susz je w łupinach w przewiewnym miejscu, aż jądra będą kremowe na wskroś, a potem przechowuj w chłodnym, suchym pomieszczeniu. Wysuszone orzechy wytrzymają w lodówce do roku."
       }
     },
     "garlic": {
@@ -247,8 +242,7 @@
         "season": "W łagodnym klimacie liście wychodzą już w lutym, gdzie indziej w marcu i kwietniu. Najlepsze są, zanim otworzą się kwiaty.\nKwitnie od kwietnia do czerwca (w górach później), a na początku lata liści już nie ma.",
         "picking": "Zrywaj liść po liściu, nigdy garściami, żeby do koszyka nie trafił żaden sobowtór rosnący w tym samym płacie. Cebulki zostaw w ziemi.\nW Wielkiej Brytanii nie wolno wykopywać dziko rosnących roślin bez zgody właściciela terenu, a w Niemczech można zebrać tylko niewielką ilość na własny użytek. W wielu rezerwatach przyrody zbiór jest zakazany, więc sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność, że to czosnek niedźwiedzi, używaj liści na surowo albo dodawaj je do potraw na sam koniec: do pesto, zup, risotto i masła lub do jajek. Kwiaty pasują do sałatek.\nKażdy liść umyj pod bieżącą wodą. W Europie Środkowej zalecają to urzędy ze względu na tasiemca bąblowca, którego jaja przeżywają mrożenie, ale nie obróbkę termiczną.",
-        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce dwa, trzy dni.\nPosiekane liście i pesto dobrze się mrożą. Wszystko, co jest w oleju, trzymaj w lodówce i zużyj w ciągu kilku dni.",
-        "source": "Rozpoznawanie i sobowtóry: Austriacka Agencja Zdrowia i Bezpieczeństwa Żywności (AGES), niemiecki Federalny Instytut Oceny Ryzyka (BfR) i Woodland Trust. Sezon: Woodland Trust i dane GBIF."
+        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce dwa, trzy dni.\nPosiekane liście i pesto dobrze się mrożą. Wszystko, co jest w oleju, trzymaj w lodówce i zużyj w ciągu kilku dni."
       }
     },
     "chickenOfTheWoods": {
@@ -261,8 +255,7 @@
         "season": "Pojawia się od późnej wiosny do jesieni, najczęściej latem, kilka dni po ciepłym deszczu, choć na zachodzie USA wyrasta głównie jesienią. Na tym samym drzewie często owocnikuje przez kilka lat z rzędu.",
         "picking": "Nożem odcinaj miękkie brzegi młodych owocników, a twardą nasadę i stare, kredowe owocniki zostaw.\nNigdy nie zbieraj go z cisu, który jest silnie trujący. Nie zbieraj go też z drzew przy ruchliwych drogach.\nTam, gdzie zbiór grzybów wymaga pozwolenia albo obowiązują dzienne limity, sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność, co to za grzyb, poddaj go dokładnej obróbce termicznej. Surowy lub niedogotowany wywołuje rozstrój żołądka.\nNawet dobrze przyrządzony niektórym szkodzi i wywołuje nudności, zawroty głowy i wymioty, więc najpierw spróbuj niewielkiej ilości.\nPokrój go w plastry i usmaż albo uduś. Jędrny miąższ, często porównywany do kurczaka, dobrze komponuje się z cytryną, czosnkiem i ziołami.",
-        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni i dobrze się mrozi, zarówno surowy, jak i przyrządzony.",
-        "source": "Rozpoznawanie i drzewa żywicielskie: Woodland Trust, First Nature i MushroomExpert.com. Gatunki z zachodu USA: Bay Area Mycological Society. Reakcje organizmu: University of Florida IFAS Extension."
+        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni i dobrze się mrozi, zarówno surowy, jak i przyrządzony."
       }
     },
     "oysterMushroom": {
@@ -275,8 +268,7 @@
         "season": "To grzyb późnej jesieni i zimy, a do wzrostu pobudza go ochłodzenie albo pierwsze przymrozki po deszczu. Na południu Europy rośnie aż do stycznia albo lutego, a na wschodzie USA owocuje od października do początku kwietnia.",
         "picking": "Odetnij kępę nożem u podstawy, zabierz jędrne, młode kapelusze, a stare albo podziurawione przez chrząszcze zostaw.\nW niektórych miejscach na zbieranie grzybów potrzebne jest pozwolenie albo obowiązują dzienne limity, więc sprawdź miejscowe przepisy.",
         "kitchen": "Zanim trafi na patelnię, upewnij się, że to na pewno boczniak, a potem dobrze go przyrządź i nie jedz go na surowo.\nOdkrój twardą nasadę, porwij kapelusze na paski i smaż na mocnym ogniu, aż brzegi zrobią się chrupiące. Ma łagodny, lekko słodkawy smak i pasuje do czosnku, masła, sosu sojowego i jajek.",
-        "keeps": "Szybko się psuje. Trzymaj go w papierowej torbie w lodówce przez kilka dni albo przyrządź i zamroź.",
-        "source": "Rozpoznawanie i sezon: First Nature i MushroomExpert.com. Bokówka biała: Beaty Biodiversity Museum, University of British Columbia."
+        "keeps": "Szybko się psuje. Trzymaj go w papierowej torbie w lodówce przez kilka dni albo przyrządź i zamroź."
       }
     },
     "shiitake": {
@@ -289,8 +281,7 @@
         "season": "Kłody trzymane na dworze owocują wiosną i jesienią, a kolejny rzut owocników pojawia się kilka dni po obfitym deszczu przy łagodnej pogodzie. Hodowcy wymuszają też rzut, mocząc kłodę w zimnej wodzie.",
         "picking": "Zbieraj kapelusze, póki ich brzeg jest jeszcze podwinięty, wykręcając je albo ścinając trzon przy samej kłodzie. Zbieraj tylko z własnych kłód albo z takich, z których wolno ci zbierać.",
         "kitchen": "Upewnij się co do oznaczenia, a potem dokładnie go przyrządź na ciepło. Surowy lub zbyt krótko gotowany twardnik może wywołać zapalenie skóry po shiitake, czyli swędzącą wysypkę w postaci pręg jak po uderzeniach bicza, która pojawia się mniej więcej dobę później.\nTrzony są zbyt twarde do jedzenia, ale nadają smak bulionowi. Kapelusze smaż albo gotuj na małym ogniu z sosem sojowym, imbirem i czosnkiem. Mają głęboki, wytrawny smak.",
-        "keeps": "W papierowej torebce w lodówce wytrzyma kilka dni, a suszy się bardzo dobrze. Suszone kapelusze namocz przed użyciem, a wodę z moczenia zachowaj na bulion.",
-        "source": "Pochodzenie i występowanie: Naturalis Biodiversity Center. Uprawa na kłodach: Cornell Cooperative Extension. Zapalenie skóry po shiitake: DermNet."
+        "keeps": "W papierowej torebce w lodówce wytrzyma kilka dni, a suszy się bardzo dobrze. Suszone kapelusze namocz przed użyciem, a wodę z moczenia zachowaj na bulion."
       }
     },
     "raspberry": {
@@ -303,8 +294,7 @@
         "season": "Maliny dojrzewają latem, w południowej Europie i na nizinach już od czerwca. Na północy i w górach dojrzewają w lipcu i sierpniu, a wysoko w górach bywają czasem jeszcze we wrześniu.",
         "picking": "Zrywaj owoce całkiem czerwone, które schodzą z rdzenia bez ciągnięcia. Łatwo się gniotą, więc wkładaj je do płaskiego pojemnika.\nBawarski urząd zdrowia (LGL) podaje, że w Europie Środkowej nie wykazano, by jedzenie dzikich owoców leśnych było czynnikiem ryzyka zakażenia tasiemcem lisim (bąblowcem), ale i tak zaleca dokładnie je myć. Jaja tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a domowe mrożenie ich nie zabija.",
         "kitchen": "Kiedy masz pewność co do oznaczenia, jedz je na surowo albo zrób z nich dżem, syrop, ciasta i desery. Dzikie maliny są mniejsze i bardziej aromatyczne od ogrodowych.\nOpłucz je krótko tuż przed użyciem i sprawdź, czy nie ma w nich małych białych larw kistnika malinowca.",
-        "keeps": "Maliny bardzo szybko się psują, więc zjedz je tego samego dnia albo trzymaj nieumyte w lodówce przez dzień, dwa.\nDo mrożenia rozłóż je najpierw na tacy, a potem przesyp do woreczków. Mrożone maliny nadają się do sosów i wypieków.",
-        "source": "Rozpoznawanie i siedlisko: Woodland Trust. Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+        "keeps": "Maliny bardzo szybko się psują, więc zjedz je tego samego dnia albo trzymaj nieumyte w lodówce przez dzień, dwa.\nDo mrożenia rozłóż je najpierw na tacy, a potem przesyp do woreczków. Mrożone maliny nadają się do sosów i wypieków."
       }
     },
     "blueberry": {
@@ -317,8 +307,7 @@
         "season": "Na nizinach owoce dojrzewają od lipca, a w górach i na północy sezon trwa przez sierpień aż do września. Późny przymrozek w czasie kwitnienia może zmniejszyć plon.",
         "picking": "Zbieraj ręcznie, a nie zbierakiem do jagód, który zdziera liście i uszkadza krzewinki. W niektórych miejscach, na przykład w Wogezach we Francji i w Toskanii we Włoszech, zbieraki są zakazane albo obowiązują dzienne limity, więc sprawdź miejscowe przepisy.\nW Europie Środkowej bawarski urząd zdrowia (LGL) podaje, że nie wykazano, by jedzenie dziko rosnących owoców było czynnikiem ryzyka zakażenia tasiemcem bąblowcem, ale i tak radzi je dokładnie myć. Jaja tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a domowe mrożenie ich nie zabija.",
         "kitchen": "Gdy masz pewność co do rośliny, jedz je na surowo, dodawaj do tart i naleśników albo rób z nich dżem i kompot. Są słodko-kwaśne i barwią palce, zęby i ubrania.\nOpłucz je krótko tuż przed użyciem i wybierz liście oraz zielone owoce.",
-        "keeps": "Nieumyte i rozłożone cienką warstwą wytrzymają w lodówce kilka dni. Zamrażaj je najpierw na tacy, a dopiero potem przesyp do woreczków. Dobrze się też suszą.",
-        "source": "Rozpoznawanie i siedlisko: Woodland Trust; sobowtóry: Yle (fiński nadawca publiczny). Zasady zbioru: prefektura departamentu Wogezy i Region Toskania. Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+        "keeps": "Nieumyte i rozłożone cienką warstwą wytrzymają w lodówce kilka dni. Zamrażaj je najpierw na tacy, a dopiero potem przesyp do woreczków. Dobrze się też suszą."
       }
     },
     "strawberry": {
@@ -331,8 +320,7 @@
         "season": "Kwitnie od kwietnia, a owoce dojrzewają w południowej Europie od końca maja, gdzie indziej od czerwca. Rośliny owocują przez całe lato, a w górach i na północy aż do sierpnia.",
         "picking": "Zrywaj tylko całkiem czerwone owoce, odszczypując szypułkę, i nigdy nie wyrywaj roślin. W Anglii poziomka ma status gatunku bliskiego zagrożenia, więc zbieraj tam oszczędnie.\nBawarski urząd zdrowia (LGL) podaje, że w Europie Środkowej nie wykazano, by jedzenie dzikich owoców leśnych było czynnikiem ryzyka zakażenia tasiemcem lisim (bąblowcem), ale i tak zaleca dokładnie je myć. Jaja tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a domowe mrożenie ich nie zabija.",
         "kitchen": "Kiedy już na pewno rozpoznasz roślinę, jedz owoce na surowo i niedługo po zebraniu, a opłucz je krótko tuż przed jedzeniem.\nMają intensywniejszy smak niż ogrodowe truskawki, choć różni się on w zależności od rośliny. Garść wystarczy, by nadać aromat śmietanie, jogurtowi albo tarcie.",
-        "keeps": "W ciepłym koszyku szybko się psują, więc trzymaj je w chłodzie i zjedz tego samego dnia. Możesz je zamrozić, ale po rozmrożeniu są miękkie.",
-        "source": "Rozpoznawanie i siedlisko: Woodland Trust i Botanical Society of Britain and Ireland (BSBI). Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+        "keeps": "W ciepłym koszyku szybko się psują, więc trzymaj je w chłodzie i zjedz tego samego dnia. Możesz je zamrozić, ale po rozmrożeniu są miękkie."
       }
     },
     "wildMint": {
@@ -345,8 +333,7 @@
         "season": "Pędy wyrastają wiosną i są najdelikatniejsze przed kwitnieniem, które u większości mięt trwa od połowy lata do jesieni. W południowej Europie rośliny ruszają wcześniej.",
         "picking": "Odszczypuj kilka górnych par liści tuż nad węzłem, a korzenie zostaw. Zbieraj łodyga po łodydze, a nie garściami. W tych samych mokrych miejscach rosną śmiertelnie trujące kropidło szafranowe i szalej jadowity.\nOmijaj wodę poniżej gospodarstw i wylotów ścieków.",
         "kitchen": "Kiedy już na pewno ją rozpoznasz, używaj liści do naparów albo do sałatek, sosów jogurtowych i dań z groszkiem, ziemniakami i jagnięciną.\nMięta ze strumieni, rowów albo z wypasanych, podmokłych pastwisk może przenosić motylicę wątrobową, podobnie jak dzika rukiew wodna, więc takiej mięty używaj tylko do gorących naparów albo po ugotowaniu.\nMięta polej zawiera pulegon, który uszkadza wątrobę. W Hiszpanii i Portugalii tradycyjnie pije się ją jako słaby napar, ale nigdy nie używaj olejku i nigdy nie pij jej ani mocno zaparzonej, ani często. Nigdy nie podawaj jej niemowlętom, dzieciom, kobietom w ciąży i karmiącym ani osobom z chorobami wątroby.",
-        "keeps": "Pęczki zawieszone w ciemnym, przewiewnym miejscu dobrze schną na herbatę. Posiekane liście zamroź w kostkach lodu.",
-        "source": "Rozpoznawanie i siedlisko: Botanical Society of Britain and Ireland, The Wildlife Trusts i Native Plant Trust (Go Botany). Mięta polej: Europejska Agencja Leków i National Capital Poison Center. Motylica wątrobowa: Panamerykańska Organizacja Zdrowia. Sezon: dane GBIF."
+        "keeps": "Pęczki zawieszone w ciemnym, przewiewnym miejscu dobrze schną na herbatę. Posiekane liście zamroź w kostkach lodu."
       }
     },
     "chickweed": {
@@ -359,8 +346,7 @@
         "season": "Najlepiej rośnie przy chłodnej, wilgotnej pogodzie, co na północy oznacza wiosnę i jesień. W łagodnym klimacie, na przykład w południowej Europie i na południu USA, rośnie od jesieni do wiosny.\nLetnie upały i susza sprawiają, że zamiera aż do jesiennych deszczów.",
         "picking": "Obetnij nożyczkami albo oberwij palcami kilka górnych, ulistnionych centymetrów pędów. Roślina odrasta.\nZbieraj tylko tam, gdzie nie pryskano środkami chwastobójczymi, z dala od dróg i od miejsc, w których bywają psy i koty.",
         "kitchen": "Gdy masz pewność co do rośliny, możesz jeść liście, łodygi i kwiaty na surowo albo krótko przyrządzone na ciepło. Smakują łagodnie i świeżo, trochę jak młody groszek.\nDobrze je umyj, a potem dodawaj do sałatek, kanapek i pesto albo wmieszaj do zupy na sam koniec.",
-        "keeps": "Gwiazdnica szybko więdnie. Trzymaj ją w woreczku w lodówce i zjedz w ciągu dnia lub dwóch.",
-        "source": "Rozpoznawanie: UC Statewide IPM Program i Woodland Trust. Kurzyślad polny: Ministerstwo Rolnictwa Ontario. Sezon: Woodland Trust i dane GBIF."
+        "keeps": "Gwiazdnica szybko więdnie. Trzymaj ją w woreczku w lodówce i zjedz w ciągu dnia lub dwóch."
       }
     },
     "plantain": {
@@ -373,8 +359,7 @@
         "season": "Nowe liście wyrastają od wczesnej wiosny do jesieni, a najdelikatniejsze są wiosną i po koszeniu. Kłosy kwiatowe pojawiają się od początku lata, a nasiona dojrzewają aż do jesieni.",
         "picking": "Zrywaj po kilka młodych liści ze środka każdej rozety, a korzeń zostaw w ziemi.\nOmijaj pobocza dróg, ścieżki, po których chodzą psy, oraz trawniki i przydrożne pasy zieleni, które mogły być pryskane środkami chwastobójczymi.",
         "kitchen": "Gdy masz pewność, że to babka, młode liście możesz dodawać na surowo do sałatek. Starsze są twarde i łykowate, więc je zblanszuj albo przyrządź jak szpinak i powyciągaj z nich nitki. W smaku są łagodne, trawiaste i lekko gorzkie.\nNC State Extension zwraca uwagę, że bardzo duże ilości mogą obniżać ciśnienie krwi, więc jedz ją jako jedną z kilku zielenin.",
-        "keeps": "Liście szybko więdną, więc trzymaj je w woreczku w lodówce przez dzień lub dwa albo wysusz w cieniu na herbatę.",
-        "source": "Rozpoznawanie, siedlisko i sezon: NC State Extension, Michigan State University Extension i UC IPM. Pomyłka z naparstnicą: US FDA (1997). Kuchnia: NC State Extension."
+        "keeps": "Liście szybko więdną, więc trzymaj je w woreczku w lodówce przez dzień lub dwa albo wysusz w cieniu na herbatę."
       }
     },
     "walnut": {
@@ -387,8 +372,7 @@
         "season": "Orzechy dojrzewają we wrześniu i październiku, kiedy łupiny pękają, a orzechy spadają. Zielone orzechy do marynowania albo na nalewkę zbiera się pod koniec czerwca lub na początku lipca, dopóki szpikulec przechodzi przez nie na wylot.",
         "picking": "Zbieraj opadłe orzechy co dzień, dwa, zanim zepsują je pleśń i owady, a łupiny zdejmuj wkrótce potem. Załóż rękawice, bo łupina na wiele dni barwi skórę na brązowo.\nWiększość drzew orzecha włoskiego ma właściciela, więc najpierw zapytaj.",
         "kitchen": "Kiedy masz pewność co do drzewa, jedz świeże orzechy po obraniu gorzkiej skórki albo je wysusz i dodawaj do chleba, ciast, sałatek i sosów.\nSpleśniałe, pomarszczone albo zjełczałe jądra wyrzucaj. Orzechy włoskie są częstą przyczyną alergii na orzechy.",
-        "keeps": "Susz je w skorupkach w przewiewnym, zacienionym miejscu, aż przegroda między połówkami zacznie pękać z trzaskiem. Wysuszone wytrzymają w lodówce do roku.",
-        "source": "Rozpoznawanie i zasięg: Woodland Trust. Zbiór i przechowywanie: służby doradcze (extension) Oregon State University i Kansas State University."
+        "keeps": "Susz je w skorupkach w przewiewnym, zacienionym miejscu, aż przegroda między połówkami zacznie pękać z trzaskiem. Wysuszone wytrzymają w lodówce do roku."
       }
     },
     "chestnut": {
@@ -401,8 +385,7 @@
         "season": "Orzechy spadają od końca września do początku listopada, najwięcej w październiku, a na nizinach wcześniej niż w górach.",
         "picking": "Chodź co kilka dni i zbieraj orzechy, które same spadły. Załóż grube rękawice albo otwieraj okrywy, tocząc je podeszwą buta. Zostaw orzechy z małymi dziurkami: to ślady po larwach ryjkowców lub motyli.\nWiele lasów kasztanowych to własność prywatna, a orzechy leżące na ziemi należą do właściciela, więc sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność, że to kasztany jadalne, przyrządź je na ciepło. Na surowo są cierpkie i ciężkostrawne.\nWyrzuć te, które pływają w wodzie, a w skorupce każdego zrób nacięcie, żeby nie pękły. Potem upiecz je albo gotuj na wolnym ogniu przez około 30 minut. Skorupkę i gorzką wewnętrzną skórkę zdejmij, póki są jeszcze ciepłe.\nSą słodkie i mączyste, dodaje się je do zup, farszów i purée.",
-        "keeps": "W temperaturze pokojowej świeże kasztany pleśnieją po mniej więcej dwóch tygodniach, ale w lodówce wytrzymują około dwóch miesięcy. Możesz je też zamrozić albo wysuszyć.",
-        "source": "Rozpoznawanie: Woodland Trust, ANSES (francuska agencja bezpieczeństwa żywności) i Oregon State University Extension. Zbiór, przyrządzanie i przechowywanie: Oregon State University Extension."
+        "keeps": "W temperaturze pokojowej świeże kasztany pleśnieją po mniej więcej dwóch tygodniach, ale w lodówce wytrzymują około dwóch miesięcy. Możesz je też zamrozić albo wysuszyć."
       }
     },
     "elderflower": {
@@ -415,8 +398,7 @@
         "season": "W północnej i środkowej Europie czarny bez kwitnie od końca maja do czerwca, a na ciepłym południu zaczyna wcześniej. Na wschodzie USA bez kanadyjski kwitnie później i dłużej, głównie w czerwcu i lipcu.",
         "picking": "Zbieraj w suchy, słoneczny poranek. Wybieraj kwiatostany w pełni rozwinięte, kremowe i słodko pachnące, a te, które zaczynają brązowieć, pomijaj.\nOdcinaj je albo odłamuj u nasady i z każdego krzaka bierz tylko kilka, żeby mógł jeszcze wydać owoce. Delikatnie wytrząśnij z nich owady.",
         "kitchen": "Gdy masz pewność, że to czarny bez, używaj tylko kwiatów i oddziel je od szypułek, bo szypułki, liście, kora, korzenie i niedojrzałe owoce są trujące.\nKwiaty zalane gorącym syropem cukrowym z cytryną i zostawione do naciągnięcia dadzą syrop z kwiatów bzu, a ususzone nadają się na herbatę. Całe kwiatostany możesz też zanurzyć w cieście i usmażyć, ale grubej szypułki nie jedz.\nSmak jest słodki i kwiatowy, świetnie pasuje do agrestu i truskawek. Owoce, które pojawiają się jesienią, trzeba poddać obróbce termicznej.",
-        "keeps": "Kwiaty szybko więdną, więc wykorzystaj je tego samego dnia, w którym je zerwiesz.\nKwiatostany wysuszone w cieniu przechowuj na herbatę w szczelnym słoiku. Syrop wytrzyma w lodówce kilka tygodni, możesz go też zamrozić.",
-        "source": "Rozpoznawanie i siedlisko: Woodland Trust i BSBI. Gatunki podobne: University of Minnesota Extension. Zbiór i kuchnia: Penn State Extension i UMass Extension."
+        "keeps": "Kwiaty szybko więdną, więc wykorzystaj je tego samego dnia, w którym je zerwiesz.\nKwiatostany wysuszone w cieniu przechowuj na herbatę w szczelnym słoiku. Syrop wytrzyma w lodówce kilka tygodni, możesz go też zamrozić."
       }
     },
     "daisy": {
@@ -429,8 +411,7 @@
         "season": "Tam, gdzie zimy są łagodne, kwitnie prawie przez cały rok, najobficiej od wiosny do wczesnego lata. W chłodnych regionach i w dużej części USA kwitnie od wiosny do wczesnego lata, a potem aż do przymrozków widać już tylko pojedyncze kwiaty.",
         "picking": "Urywaj palcami koszyczki i kilka młodych liści, po trochu z wielu roślin, a rozety zostaw na miejscu. Omijaj trawniki pryskane środkami chwastobójczymi lub nawożone, miejsca, gdzie wyprowadza się psy, i pobocza dróg.",
         "kitchen": "Gdy oznaczysz ją z całą pewnością, możesz jeść kwiaty i młode liście na surowo, w małych ilościach, w sałatkach i kanapkach albo jako dekorację. W smaku są łagodne lub lekko gorzkie, a starsze liście są twarde. Delikatnie opłucz je w chłodnej wodzie.\nNa początek spróbuj tylko odrobiny. U osób uczulonych na rośliny z rodziny astrowatych może wystąpić reakcja, a duże ilości mogą wywołać rozstrój żołądka. Unikaj jej w ciąży i w okresie karmienia piersią.",
-        "keeps": "Zbieraj je tuż przed użyciem, bo kwiaty szybko więdną. Do tego czasu trzymaj je w lodówce między wilgotnymi ręcznikami papierowymi.",
-        "source": "Rozpoznawanie i siedlisko: The Wildlife Trusts i NC State Extension. Kuchnia i bezpieczeństwo: Colorado State University Extension i NC State Extension."
+        "keeps": "Zbieraj je tuż przed użyciem, bo kwiaty szybko więdną. Do tego czasu trzymaj je w lodówce między wilgotnymi ręcznikami papierowymi."
       }
     },
     "violets": {
@@ -443,8 +424,7 @@
         "season": "Kwitnie od lutego do maja, na łagodnym południu wcześniej, a w dużej części USA w kwietniu i maju. Późnym latem czasem pojawia się jeszcze kilka kwiatów. Liście są najlepsze młode, wiosną.",
         "picking": "Z każdej kępy zerwij kilka kwiatów i młodych liści, ale rozetę i korzenie zostaw w ziemi i nigdy nie wykopuj roślin. Omijaj pryskane trawniki, pobocza i miejsca, gdzie wyprowadza się psy.",
         "kitchen": "Kiedy masz pewność co do oznaczenia, dodawaj surowe kwiaty do sałatek i deserów albo kandyzuj je w pasteryzowanym białku i drobnym cukrze. Na syrop fiołkowy zalej je wrzątkiem i zostaw do naciągnięcia, a potem osłódź płyn.\nMłode liście jada się na surowo w sałatkach albo przyrządza jak szpinak. Są łagodne i lekko zagęszczają zupy.\nNigdy nie jedz korzeni ani nasion, które mogą wywołać wymioty. Kwiatów i liści spróbuj najpierw w niewielkiej ilości.",
-        "keeps": "Kwiaty szybko więdną, więc trzymaj je w lodówce między wilgotnymi ręcznikami papierowymi i zużyj tego samego dnia. Kandyzowane kwiaty przechowuj w szczelnym pojemniku w chłodnym, ciemnym miejscu.",
-        "source": "Rozpoznawanie i siedlisko: NatureSpot i NC State Extension. Kuchnia: Colorado State University Extension i NC State Extension."
+        "keeps": "Kwiaty szybko więdną, więc trzymaj je w lodówce między wilgotnymi ręcznikami papierowymi i zużyj tego samego dnia. Kandyzowane kwiaty przechowuj w szczelnym pojemniku w chłodnym, ciemnym miejscu."
       }
     },
     "amaranth": {
@@ -457,8 +437,7 @@
         "season": "Ta letnia roślina jednoroczna wschodzi późną wiosną, kiedy ziemia się nagrzeje, a kwitnie mniej więcej od lipca do września. Nasiona dojrzewają od sierpnia do października, aż do pierwszych przymrozków.\nNajlepsze są młode liście, zanim roślina zakwitnie.",
         "picking": "Młode liście i delikatne wierzchołki zrywaj ręcznie, zanim roślina zakwitnie. Kiedy nasiona sczernieją, wykrusz je z kłosów.\nOmijaj pobocza dróg i pryskane pola. Unikaj też ziemi mocno nawożonej obornikiem lub nawozami i roślin osłabionych suszą, bo to one gromadzą najwięcej azotanów.",
         "kitchen": "Gdy masz pewność co do oznaczenia, przyrządzaj liście jak szpinak. Krótko je obgotuj i wylej wodę, co obniża zawartość azotanów i szczawianów.\nJedz je z umiarem. Jeśli masz kamienie nerkowe albo chorujesz na nerki, nie jedz ich wcale.\nW smaku są łagodne i ziemiste, dobrze pasują do czosnku, fasoli i jajek. Nasiona możesz uprażyć albo ugotować jak kaszę.",
-        "keeps": "Liście więdną w ciągu doby. Trzymaj je w woreczku w lodówce albo zblanszuj i zamroź.\nKłosy z nasionami wysusz w papierowej torbie, potem wykrusz nasiona, odwiej je z plew i przechowuj w zamkniętym słoiku.",
-        "source": "Rozpoznawanie i sezon: Cornell University i NC State Extension. Azotany i szczawiany: NC State Extension i Michigan State University Extension. Pomyłki z bieluniem: ośrodek informacji toksykologicznej w Marsylii."
+        "keeps": "Liście więdną w ciągu doby. Trzymaj je w woreczku w lodówce albo zblanszuj i zamroź.\nKłosy z nasionami wysusz w papierowej torbie, potem wykrusz nasiona, odwiej je z plew i przechowuj w zamkniętym słoiku."
       }
     },
     "artichoke": {
@@ -471,8 +450,7 @@
         "season": "Rozeta rośnie po jesiennych deszczach i przez całą łagodną zimę. Jej ogonki liściowe zbierasz od późnej zimy do wiosny.\nKoszyczki pojawiają się późną wiosną i wczesnym latem. Kwitnie głównie w czerwcu i lipcu, a potem usycha w letniej suszy.",
         "picking": "Załóż grube rękawice i odcinaj ogonki albo koszyczki nożem, a korzeń zostaw w ziemi.\nW naturalnym zasięgu zostaw część koszyczków, żeby zakwitły. W Kalifornii jest inaczej, bo tam to gatunek inwazyjny: zbieraj koszyczki, zanim wydadzą nasiona, i nigdy nie przenoś owocostanów w inne miejsca.\nNa terenach publicznych sprawdź miejscowe przepisy.",
         "kitchen": "Zanim zaczniesz, musisz mieć całkowitą pewność co do oznaczenia. Obierz ogonki liściowe z kolców i włókien, a kawałki od razu wrzucaj do wody z cytryną, bo czernieją. Potem gotuj je do miękkości.\nSmakują jak gorzki karczoch, a dusi się je albo smaży w cieście.\nZ koszyczków oberwij kolczaste łuski i jedz delikatne dno i serce. Suszone kwiaty ścinają mleko przy wyrobie serów takich jak Serra da Estrela i Torta del Casar.",
-        "keeps": "Ogonki zawinięte w wilgotną ściereczkę wytrzymują w lodówce kilka dni, a po ugotowaniu dobrze się mrożą.",
-        "source": "Rozpoznawanie, zasięg i sezon: IUCN Global Invasive Species Database i California Invasive Plant Council. Zatrucia Atractylis: dane marokańskiego ośrodka toksykologicznego."
+        "keeps": "Ogonki zawinięte w wilgotną ściereczkę wytrzymują w lodówce kilka dni, a po ugotowaniu dobrze się mrożą."
       }
     },
     "asparagus": {
@@ -485,8 +463,7 @@
         "season": "Pędy wyrastają od późnej zimy do wiosny, po jesiennych i zimowych deszczach. Na ciepłych wybrzeżach zaczynają wyrastać w lutym, a na wzgórzach pojawiają się jeszcze w kwietniu i maju.\nDeszcz, po którym przychodzą łagodne, słoneczne dni, przynosi nową falę pędów.",
         "picking": "Każdy pęd ułam ręką w miejscu, w którym łatwo się łamie. Na każdym krzaku zostaw kilka i nigdy nie wycinaj ani nie wyrywaj krzaka.\nWe Włoszech każdy region ustala własne zasady: na przykład w Toskanii wolno zbierać tylko do 31 maja. W Hiszpanii decydują właściciel gruntu i władze regionu. W parkach zbiór jest często zakazany, więc sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność, że to szparag, używaj tylko delikatnej części powyżej miejsca, w którym pęd się łamie. Jest bardziej gorzki niż szparag ogrodowy i wystarczy mu chwila na ogniu.\nJest pyszny w omletach i jajecznicy, w risotto lub makaronie albo podsmażony z czosnkiem na oliwie.",
-        "keeps": "Najlepszy jest zjedzony tego samego dnia, ale postawiony w odrobinie wody wytrzyma w lodówce kilka dni. Możesz go też zblanszować i zamrozić.",
-        "source": "Rozpoznawanie, siedlisko i sezon: flory śródziemnomorskie i wirtualny zielnik Uniwersytetu Balearów. Pochrzyn i przestęp: RHS. Zasady zbioru: Regione Toscana."
+        "keeps": "Najlepszy jest zjedzony tego samego dnia, ale postawiony w odrobinie wody wytrzyma w lodówce kilka dni. Możesz go też zblanszować i zamrozić."
       }
     },
     "black_chant": {
@@ -499,8 +476,7 @@
         "season": "To przede wszystkim grzyb jesienny. W Europie rośnie od późnego lata do listopada, a w łagodnym roku do grudnia, w rejonie Morza Śródziemnego jeszcze dłużej.\nWe wschodnich Stanach pojawia się od lipca do października po ulewnych deszczach, a zachodni lejkowiec na wybrzeżu Pacyfiku wyrasta od środka zimy do wiosny.",
         "picking": "Urwij go palcami albo odetnij u podstawy, małe zostaw i bierz tylko tyle, ile zjesz. Obowiązują miejscowe limity zbioru grzybów.\nW ciemnej ściółce świetnie się chowa, więc gdy znajdziesz jeden, dokładnie rozejrzyj się wokół.",
         "kitchen": "Zanim cokolwiek trafi na patelnię, upewnij się, co to za grzyb. Każdą trąbkę przekrój wzdłuż, wypłucz z liści, owadów i piasku, a potem dobrze osącz.\nNigdy nie jedz go na surowo. Dobrze go przyrządź na ciepło: na maśle, w sosach śmietanowych, w risotto i makaronie albo z rybą i jajkami.\nSmak jest głęboki i dymny, a po wysuszeniu jeszcze się wzmacnia.",
-        "keeps": "Świeży wytrzyma w lodówce tylko kilka dni, ale suszy się szybko i bardzo dobrze. Przechowuj go w zamkniętym słoiku albo zmiel na proszek do sosów i zup.",
-        "source": "Rozpoznawanie i siedlisko: First Nature (Wielka Brytania), MushroomExpert.com i MykoWeb (California Fungi). Sezon: dane GBIF."
+        "keeps": "Świeży wytrzyma w lodówce tylko kilka dni, ale suszy się szybko i bardzo dobrze. Przechowuj go w zamkniętym słoiku albo zmiel na proszek do sosów i zup."
       }
     },
     "lingonb": {
@@ -513,8 +489,7 @@
         "season": "Jagody czerwienieją od sierpnia, ale najlepsze są, gdy całe zrobią się ciemnoczerwone, od września do października. Trzymają się krzewinek aż do zimy.",
         "picking": "Zbieraj ciemnoczerwone jagody ręcznie albo zbierakiem tam, gdzie to dozwolone. W Szwecji, Finlandii i Norwegii prawo powszechnego dostępu do przyrody pozwala każdemu zbierać dzikie jagody z dala od domów i ogrodów, choć w rezerwatach mogą obowiązywać własne zasady.\nW Europie Środkowej bawarski urząd zdrowia (LGL) podaje, że nie wykazano, by jedzenie dzikich jagód było czynnikiem ryzyka zakażenia bąblowcem wielojamowym, czyli tasiemcem lisim, ale i tak zaleca dokładne mycie owoców. Jaja tego tasiemca giną dopiero po podgrzaniu powyżej 60 °C, a nie w domowej zamrażarce.",
         "kitchen": "Na surowo jagody są kwaśne i lekko gorzkie, więc kiedy masz pewność co do gatunku, zwykle gotujesz je z cukrem na sos albo konfiturę. Szwedzi mieszają je też z cukrem na surowo.\nPodawaj je do klopsików, dziczyzny, pieczeni, placków ziemniaczanych albo owsianki.",
-        "keeps": "W lodówce wytrzymują dłużej niż większość jagód. Wymieszane z cukrem i trzymane w chłodzie długo się przechowują dzięki naturalnemu kwasowi benzoesowemu. Dobrze się też mrożą bez żadnej obróbki.",
-        "source": "Rozpoznawanie i zasięg: Minnesota Wildflowers i CREA Mont-Blanc. Prawo do zbioru: szwedzka Agencja Ochrony Środowiska. Tasiemiec lisi: Bawarski Krajowy Urząd Zdrowia i Bezpieczeństwa Żywności (LGL)."
+        "keeps": "W lodówce wytrzymują dłużej niż większość jagód. Wymieszane z cukrem i trzymane w chłodzie długo się przechowują dzięki naturalnemu kwasowi benzoesowemu. Dobrze się też mrożą bez żadnej obróbki."
       }
     },
     "masterwort": {
@@ -527,8 +502,7 @@
         "season": "Liście wyrastają, gdy topnieje śnieg, i najlepsze są młode, wczesnym latem. Kwitnie od końca czerwca do sierpnia, a owoce dojrzewają we wrześniu i październiku.",
         "picking": "Załóż rękawice, zbierz po kilka liści z dużego skupiska i zostaw kłącze w ziemi.\nNa wykopywanie korzenia często potrzebne jest pozwolenie, które w Tyrolu wydaje urząd powiatowy. W wielu rezerwatach i parkach narodowych zbiór jest zakazany.\nRośnie wśród tojadów i ciemiężycy białej, a obie te rośliny są śmiertelnie trujące. Zbieraj liść po liściu i tylko z rośliny, którą obejrzysz i rozpoznasz w całości.",
         "kitchen": "Najpierw upewnij się, że to na pewno gorysz. Używaj go raczej jako przyprawy niż warzywa, bo jest mocno gorzki i korzenny, jak lubczyk. W Alpach korzeniem aromatyzuje się wódkę (Meisterwurzbrand) i sery ziołowe.\nKilka młodych liści drobno posiekaj i oszczędnie dodawaj do zup i twarożku. Po kontakcie z rośliną umyj ręce.",
-        "keeps": "Liście albo plasterki korzenia susz w przewiewnym, zacienionym miejscu, a potem przechowuj w zamkniętym słoiku.",
-        "source": "Rozpoznawanie, siedlisko i sezon: Botanical Society of Britain and Ireland i flory alpejskie. Wykopywanie korzenia i wódka: austriackie Ministerstwo Rolnictwa (rejestr produktów tradycyjnych). Reakcje skórne: Botanical Dermatology Database."
+        "keeps": "Liście albo plasterki korzenia susz w przewiewnym, zacienionym miejscu, a potem przechowuj w zamkniętym słoiku."
       }
     },
     "parasol": {
@@ -541,8 +515,7 @@
         "season": "Kanie rosną latem i jesienią, głównie od lipca do października, a na południu Europy jeszcze w listopadzie. Wyrastają po okresie ciepłej, wilgotnej pogody.",
         "picking": "Zbieraj tylko grzyby z rozłożonym, w pełni wyrośniętym kapeluszem, na których możesz sprawdzić każdą cechę, i wyjmuj cały owocnik, żeby zobaczyć nasadę trzonu. Zostaw każdy podobny do kani grzyb o kapeluszu mniejszym niż 10 cm, a także stare, łykowate okazy.\nSprawdź miejscowe przepisy, bo w wielu regionach ilość zbieranych grzybów jest ograniczona.",
         "kitchen": "Gdy masz pewność, że to kania, przyrządź i zjedz sam kapelusz. Na surowo, jak większość dzikich grzybów, może wywołać rozstrój żołądka.\nPanierowana i usmażona jak schabowy albo grillowana z masłem i czosnkiem ma łagodny, orzechowy smak. Twarde trzony możesz wysuszyć i zmielić do zup.",
-        "keeps": "W lodówce wytrzyma dwa dni, a pokrojone kapelusze dobrze się suszą.",
-        "source": "Rozpoznawanie i siedlisko: First Nature. Gatunki podobne i zatrucia: ANSES. Sezon: dane z GBIF."
+        "keeps": "W lodówce wytrzyma dwa dni, a pokrojone kapelusze dobrze się suszą."
       }
     },
     "sorrel": {
@@ -555,8 +528,7 @@
         "season": "Liście rosną od wczesnej wiosny (w łagodnym klimacie niemal przez cały rok) i najlepsze są młode. Kiedy roślina zakwitnie, a dzieje się to od maja, stają się twardsze i bardziej gorzkie, choć skoszone rośliny wypuszczają nowe liście.",
         "picking": "Z każdej rośliny zrywaj pojedyncze młode liście, a korzeń zostaw. Wybieraj łąki niepryskane i nienawożone, z dala od dróg i ścieżek, na których wyprowadza się psy.",
         "kitchen": "Najpierw upewnij się co do oznaczenia. Liście są wyraźnie kwaśne, jak skórka cytryny. Młode pokrój w paski do sałatek albo pod koniec gotowania dodawaj do zup, omletów i sosów do ryb i jajek.\nKwaśny smak pochodzi od kwasu szczawiowego, więc jedz szczaw z umiarem, a jeśli masz kamicę nerkową, unikaj go. Przyrządzaj go w naczyniach ze stali nierdzewnej lub emaliowanych, a nie w aluminiowych czy żeliwnych.",
-        "keeps": "W lodówce liście więdną w ciągu dwóch, trzech dni, ale szczaw poduszony na przecier dobrze się mrozi.",
-        "source": "Rozpoznawanie i gatunki podobne: Woodland Trust i Wild Food UK. Zasięg w USA: Flora of North America. Kwas szczawiowy: Wild Food UK. Sezon: dane GBIF."
+        "keeps": "W lodówce liście więdną w ciągu dwóch, trzech dni, ale szczaw poduszony na przecier dobrze się mrozi."
       }
     },
     "st_george": {
@@ -569,8 +541,7 @@
         "season": "W wielu językach nosi imię św. Jerzego, którego dzień przypada 23 kwietnia. Rośnie wiosną, głównie w kwietniu i maju, a na północy i w górach aż do czerwca. Łagodna, wilgotna wiosna sprzyja jej wysypowi.",
         "picking": "Wyjmuj z ziemi cały grzyb, żeby obejrzeć podstawę trzonu. Małe zostawiaj, a bierz młode, jędrne owocniki, bo starsze często są pełne robaków. Omijaj ruchliwe pobocza.\nSprawdź też miejscowe przepisy, bo w niektórych regionach potrzebne jest pozwolenie albo obowiązuje dzienny limit.",
         "kitchen": "Kiedy masz pewność, że to gęśnica, jedz ją po przyrządzeniu na ciepło. Podczas gotowania traci większość mącznego zapachu. Jędrny, łagodny miąższ pasuje do omletów, jajecznicy, risotta i sosów śmietanowych.\nNajpierw jednak przekrój każdy owocnik wzdłuż, żeby sprawdzić, czy nie jest robaczywy.",
-        "keeps": "Zawinięta w papier wytrzyma w lodówce do dwóch dni. Krótko podsmażona dobrze się mrozi.",
-        "source": "Rozpoznawanie i siedlisko: First Nature. Gatunki podobne: First Nature i francuska agencja ANSES. Sezon: dane GBIF."
+        "keeps": "Zawinięta w papier wytrzyma w lodówce do dwóch dni. Krótko podsmażona dobrze się mrozi."
       }
     },
     "truffle_b": {
@@ -583,8 +554,7 @@
         "season": "Dojrzewa zimą, od grudnia do marca, a szczyt sprzedaży na targach przypada na styczeń. O wielkości zbiorów decydują burze pod koniec lipca i w sierpniu, kiedy trufle rosną.",
         "picking": "Znajdziesz ją z pomocą wyszkolonego psa. Kop tylko tam, gdzie pies wskaże, małą łopatką do trufli, bierz wyłącznie dojrzałe trufle i zasypuj dołek z powrotem.\nPoszukiwanie trufli jest uregulowane prawnie. We Włoszech potrzebna jest licencja zdobywana po egzaminie, a sezony wyznaczają poszczególne regiony. W Hiszpanii regiony określają zarówno sezony, jak i pozwolenia.\nWe Francji trufle należą do właściciela gruntu, a w Niemczech dziko rosnące trufle są chronione. Zanim zaczniesz szukać, sprawdź miejscowe przepisy.",
         "kitchen": "Jeśli masz pewność co do oznaczenia, tuż przed użyciem oczyść ją szczoteczką pod zimną wodą. Ścieraj ją lub strugaj w płatki na surowo prosto na ciepłe dania albo delikatnie podgrzewaj w tłuszczu, z jajkami, masłem, makaronem, risotto czy ziemniakami. Długie gotowanie zabija aromat.",
-        "keeps": "Zawiń ją w ręcznik papierowy, włóż do zamkniętego słoika w lodówce i codziennie zmieniaj papier. Zużyj ją w ciągu kilku dni, bo aromat słabnie.\nJajka trzymane w tym samym słoiku przejmują jej zapach. Mrożenie zachowuje aromat lepiej niż suszenie.",
-        "source": "Rozpoznawanie i siedlisko: CRPF Languedoc-Roussillon i Trufamania. Przepisy: włoska ustawa o truflach nr 752/1985, przepisy regionalne w Hiszpanii i niemieckie federalne rozporządzenie o ochronie gatunków (Bundesartenschutzverordnung). Sezon: dane GBIF."
+        "keeps": "Zawiń ją w ręcznik papierowy, włóż do zamkniętego słoika w lodówce i codziennie zmieniaj papier. Zużyj ją w ciągu kilku dni, bo aromat słabnie.\nJajka trzymane w tym samym słoiku przejmują jej zapach. Mrożenie zachowuje aromat lepiej niż suszenie."
       }
     },
     "bronze_bolete": {
@@ -597,8 +567,7 @@
         "season": "Po letnich burzach może się pojawić już w lipcu, ale główny sezon to wrzesień i październik, później niż u borowika usiatkowanego. Na południu rośnie jeszcze w listopadzie.\nWyrasta, gdy po okresie upałów przychodzi porządny deszcz, a gleba się ochładza.",
         "picking": "Odetnij go albo wykręć, a młode zostaw, żeby podrosły.\nW Niemczech jest rzadki i objęty szczególną ochroną, więc tam go nie zbieraj. We Włoszech i w Hiszpanii obowiązują regionalne pozwolenia i dzienne limity.",
         "kitchen": "To najjędrniejszy z prawdziwków, o orzechowym smaku, który po wysuszeniu jeszcze się wzmacnia. Gdy oznaczysz go z całą pewnością, postępuj z nim jak z innymi prawdziwkami: oczyść go szczoteczką, sprawdź, czy nie jest robaczywy, i poddaj dokładnej obróbce termicznej.",
-        "keeps": "Pokrojony w plasterki bardzo dobrze się suszy i mrozi.",
-        "source": "Rozpoznawanie, siedlisko i sezon: Regione Piemonte i First Nature; dane GBIF. Ochrona: BArtSchV (Niemcy). Kuchnia: Regione Piemonte."
+        "keeps": "Pokrojony w plasterki bardzo dobrze się suszy i mrozi."
       }
     },
     "pine_bolete": {
@@ -611,8 +580,7 @@
         "season": "Często to pierwszy prawdziwek w roku i zarazem ostatni. Tam, gdzie jest chłodno i wilgotno, pierwszy wysyp przychodzi w maju i czerwcu. Główne zbiory przypadają na wrzesień i październik i trwają do listopada, także po pierwszych przymrozkach.",
         "picking": "Odetnij go albo wykręć i nie rozgrzebuj mchu, który chroni grzybnię.\nW wielu regionach Włoch i Hiszpanii potrzebne jest pozwolenie, a niektóre kantony szwajcarskie ograniczają ilość zbieranych grzybów. Sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność co do gatunku, przyrządzaj go dokładnie, tak jak inne prawdziwki, choć bardzo jędrne młode okazy trzeba przyrządzać dłużej. W smaku jest łagodniejszy i lekko żywiczny.\nWodę, w której się go gotuje, barwi na zielono i dobrze nadaje się do sosów, marynowania i suszenia.",
-        "keeps": "W plasterkach dobrze się suszy. Świeże okazy zużyj w ciągu dnia lub dwóch.",
-        "source": "Rozpoznawanie, siedlisko i sezon: Regione Piemonte i First Nature oraz dane z GBIF. Przyrządzanie: Regione Piemonte."
+        "keeps": "W plasterkach dobrze się suszy. Świeże okazy zużyj w ciągu dnia lub dwóch."
       }
     },
     "summer_bolete": {
@@ -625,8 +593,7 @@
         "season": "To pierwszy prawdziwek w roku: na nizinach pojawia się w maju, a w górach w czerwcu. Główny sezon trwa od lipca do początku września, po ciepłych deszczach, choć rośnie aż do pierwszych jesiennych chłodów.",
         "picking": "Wytnij go albo wykręć i zostawiaj małe owocniki. W upały wiele z nich jest robaczywych, więc przekrawaj je na pół na miejscu, a zarobaczone zostawiaj w lesie.\nW wielu regionach Włoch i Hiszpanii potrzebne jest pozwolenie.",
         "kitchen": "Wielu kucharzy uważa go za najlepszego z prawdziwków. Słodkawy, orzechowy i aromatyczny, nadaje się do suszenia, sosów i dań z jajek.\nKiedy już na pewno go rozpoznasz, wytnij robaczywe części i dobrze go przyrządź na ciepło.",
-        "keeps": "Ze wszystkich prawdziwków najgorzej się przechowuje, więc przyrządź go albo ususz w dniu zbioru.",
-        "source": "Rozpoznawanie, siedlisko i sezon: Regione Piemonte i First Nature oraz dane GBIF. Kuchnia: Regione Piemonte."
+        "keeps": "Ze wszystkich prawdziwków najgorzej się przechowuje, więc przyrządź go albo ususz w dniu zbioru."
       }
     },
     "pacific_chant": {
@@ -639,8 +606,7 @@
         "season": "Znajdziesz ją od września do grudnia, czasem jeszcze w styczniu. Najpierw jesienne deszcze muszą nasączyć ziemię, więc w suchą jesień pojawia się później.\nKażdy owocnik rośnie powoli, a w chłodną, mokrą pogodę może rosnąć całymi tygodniami.",
         "picking": "Odcinaj ją u podstawy, małe owocniki zostaw, niech rosną, i bierz tylko tyle, ile zjesz.\nPrzepisy różnią się w zależności od lasu państwowego, stanu i parku: w niektórych miejscach potrzebne jest bezpłatne pozwolenie i obowiązują dzienne limity, a w wielu parkach stanowych zbieranie jest zakazane. Na sprzedaż potrzebne jest pozwolenie handlowe. Zapytaj zarządcę terenu.",
         "kitchen": "Gdy masz pewność co do gatunku, oczyść ją szczoteczką z igliwia i ziemi. Płucz tylko wtedy, gdy jest piaszczysta, a potem osusz, bo przemoczone deszczem kurki trzymają wodę.\nNigdy nie jedz jej na surowo. Najpierw podsmaż ją na suchej patelni, żeby odparowała woda, a potem dokończ na maśle. Ma łagodny, owocowy smak i jędrny miąższ, pasuje do jajek, śmietany, makaronu, łososia i dziczyzny.",
-        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni, ale po wysuszeniu robi się łykowata. Jeśli chcesz przechować ją dłużej, usmaż ją na maśle i zamroź.",
-        "source": "Rozpoznawanie: MushroomExpert.com i UBC Beaty Biodiversity Museum. Zasady zbioru: US Forest Service. Sezon: dane z GBIF."
+        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni, ale po wysuszeniu robi się łykowata. Jeśli chcesz przechować ją dłużej, usmaż ją na maśle i zamroź."
       }
     },
     "smooth_chant": {
@@ -653,8 +619,7 @@
         "season": "To letnia kurka: znajdziesz ją od czerwca do września, najczęściej od lipca. Wyrasta wkrótce po ciepłych, ulewnych deszczach, kiedy jest parno.",
         "picking": "Ścinaj ją u podstawy, małe zostawiaj i bierz tylko tyle, ile zjesz.\nPrzepisy różnią się w zależności od stanu, parku i lasu narodowego. W wielu parkach stanowych zbiór jest zakazany, więc sprawdź to przed wyjściem.",
         "kitchen": "Upewnij się co do oznaczenia, a potem oczyść ją szczoteczką z ziemi (gładki spód zatrzymuje niewiele piasku).\nNigdy nie jedz jej na surowo. Przyrządzaj ją porządnie i powoli, na maśle albo w sosie śmietanowym. Ma owocowy, łagodny smak jak inne kurki i pasuje do jajek, kaszy kukurydzianej, makaronu, kurczaka i wieprzowiny.",
-        "keeps": "W papierowej torebce w lodówce wytrzyma kilka dni. Po wysuszeniu robi się twarda, więc jeśli chcesz przechować ją dłużej, usmaż ją na maśle i zamroź.",
-        "source": "Rozpoznawanie i siedlisko: MushroomExpert.com i University of Florida IFAS Extension. Sezon: dane GBIF."
+        "keeps": "W papierowej torebce w lodówce wytrzyma kilka dni. Po wysuszeniu robi się twarda, więc jeśli chcesz przechować ją dłużej, usmaż ją na maśle i zamroź."
       }
     },
     "winter_chant": {
@@ -667,8 +632,7 @@
         "season": "Pojawia się późno w roku. W Europie rośnie od września aż do silnych mrozów, często jeszcze w listopadzie i grudniu, a na pacyficznym wybrzeżu USA od jesieni przez całą zimę.\nPotrzebuje mokrej jesieni, a lekkie przymrozki go nie zatrzymują.",
         "picking": "Ścinaj trzony nad mchem, żeby w koszyku było czysto. Najmniejsze zostawiaj i przestrzegaj miejscowych limitów, na przykład w Niemczech wolno zbierać niewielkie ilości na własny użytek.\nW południowej Bawarii i w Lesie Bawarskim wciąż zawiera cez z Czarnobyla. Tam jedz go tylko od czasu do czasu.",
         "kitchen": "Najpierw upewnij się co do oznaczenia, a potem rozetnij puste trzony i wypłucz z nich igły i piasek.\nNigdy nie jedz go na surowo. Dobrze go przyrządź na maśle, w sosach lub zupach albo z dziczyzną. Smakuje ziemiście i mocniej, niż sugerowałby jego rozmiar.",
-        "keeps": "Zawinięty w papier wytrzyma w lodówce kilka dni. Bardzo dobrze się suszy i w zamkniętym słoiku zachowuje smak przez wiele miesięcy. Możesz go też przyrządzić i zamrozić.",
-        "source": "Rozpoznawanie: MykoWeb (California Fungi) i First Nature (UK). Zasłonak rudawy (Cortinarius rubellus): Norweski Instytut Zdrowia Publicznego. Cez: niemiecki Federalny Urząd Ochrony przed Promieniowaniem (BfS). Sezon: dane GBIF."
+        "keeps": "Zawinięty w papier wytrzyma w lodówce kilka dni. Bardzo dobrze się suszy i w zamkniętym słoiku zachowuje smak przez wiele miesięcy. Możesz go też przyrządzić i zamrozić."
       }
     },
     "eastern_king": {
@@ -681,8 +645,7 @@
         "season": "Wyrasta od czerwca do września, najobficiej w lipcu i sierpniu. Szukaj go po ciepłym, obfitym letnim deszczu.",
         "picking": "Odetnij go albo wykręć i przekrój od razu na miejscu, bo letnie borowiki często są robaczywe.\nW niektórych lasach państwowych (national forests) potrzebne jest bezpłatne pozwolenie i obowiązują dzienne limity. Parki mają własne przepisy, często surowsze.",
         "kitchen": "Upewnij się co do oznaczenia, a potem poddaj go dokładnej obróbce termicznej, tak jak prawdziwka. Podsmaż go albo dodaj do makaronu, zup i gulaszy lub wysusz, żeby nabrał głębszego smaku. Używaj tylko jędrnych, świeżych okazów.",
-        "keeps": "Pokrojony w cienkie plasterki bardzo dobrze się suszy, ale świeże okazy wykorzystaj w ciągu dnia lub dwóch.",
-        "source": "Rozpoznawanie i siedlisko: MushroomExpert (Michael Kuo). Sezon: dane GBIF i iNaturalist. Przepisy: US Forest Service (Służba Leśna USA)."
+        "keeps": "Pokrojony w cienkie plasterki bardzo dobrze się suszy, ale świeże okazy wykorzystaj w ciągu dnia lub dwóch."
       }
     },
     "rocky_king": {
@@ -695,8 +658,7 @@
         "season": "Rośnie od lipca do września, a czasem jeszcze w październiku. Pojawia się razem z monsunowymi burzami i w miarę upływu sezonu wędruje coraz wyżej po zboczach. W suche lata prawie się nie pojawia.",
         "picking": "Wykręcaj go delikatnie, bo duża część trzonu tkwi w ziemi. Mocno robaczywe zostawiaj w lesie.\nKażdy las narodowy ma własne przepisy, a niektóre wymagają bezpłatnego pozwolenia i wyznaczają dzienne limity.",
         "kitchen": "Najpierw upewnij się co do oznaczenia. U dojrzałych owocników usuń miękkie żółte pory, które mogą być gorzkie i robić się oślizgłe, a potem dobrze go przyrządź na ciepło, jak prawdziwki, albo ususz.",
-        "keeps": "Susz go w cienkich plasterkach albo podsmaż i zamroź.",
-        "source": "Rozpoznawanie i siedlisko: Arora i Frank (2014), MushroomExpert i Forage Colorado. Sezon: dane GBIF. Przepisy: US Forest Service."
+        "keeps": "Susz go w cienkich plasterkach albo podsmaż i zamroź."
       }
     },
     "lions_mane": {
@@ -709,8 +671,7 @@
         "season": "Szukaj jej od późnego lata do późnej jesieni, po deszczu. Często wraca na to samo drzewo, a w ciepłych rejonach, takich jak Kalifornia, rośnie przez całą zimę.",
         "picking": "W Europie zostaw ją tam, gdzie rośnie. Jest rzadka i w kilku krajach chroniona prawem, między innymi w Wielkiej Brytanii, w Polsce, na Węgrzech, w Chorwacji, Słowenii i Szwecji. Zrób jej zdjęcie i zgłoś znalezisko.\nW USA odcinaj nożem u podstawy świeże, białe owocniki. W lasach państwowych i parkach narodowych może być potrzebne pozwolenie albo zbiór bywa zakazany, więc sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność, że to ona, przyrządź ją: pokrój w plastry i podsmaż na suchej patelni, żeby odparowała woda, a potem zrumień na maśle. Jej łagodny, słodkawy smak i włóknistą konsystencję często porównuje się do mięsa kraba. Zżółknięte owocniki mają kwaśny smak.",
-        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni. Jeśli chcesz ją zamrozić, najpierw ją przyrządź.",
-        "source": "Rozpoznawanie i sezon: MushroomExpert.com i Wild Food UK. Ochrona: Czerwona lista IUCN i brytyjska ustawa Wildlife and Countryside Act z 1981 roku."
+        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni. Jeśli chcesz ją zamrozić, najpierw ją przyrządź."
       }
     },
     "hen_of_the_woods": {
@@ -723,8 +684,7 @@
         "season": "Owocniki wyrastają od późnego lata do późnej jesieni, przeważnie we wrześniu i październiku, często po pierwszych chłodnych nocach, które przychodzą po deszczu.",
         "picking": "Zbieraj tylko świeże, jędrne okazy. Odetnij rozetę nożem u podstawy i zostaw drzewo, żeby grzyb mógł na nim znów wyrosnąć.\nW Europie jest prawnie chroniona w Polsce, w Estonii, na Łotwie i na Litwie, a w Niemczech, Austrii i innych krajach figuruje na czerwonych listach. Sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność co do gatunku, przyrządzaj ją porządnie. Wytrząśnij i wypłucz ziemię i owady spomiędzy kapeluszy, odkrój twardy środek, a potem usmaż ją albo upiecz.\nKapelusze robią się chrupiące na brzegach i mają pełny, ziemisty, lekko pieprzny smak.",
-        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni, po przyrządzeniu dobrze się mrozi, a także dobrze się suszy.",
-        "source": "Rozpoznawanie i siedlisko: MushroomExpert.com. Status w Europie: Czerwona lista IUCN."
+        "keeps": "W papierowej torbie wytrzyma w lodówce kilka dni, po przyrządzeniu dobrze się mrozi, a także dobrze się suszy."
       }
     },
     "saffron_milk_cap": {
@@ -737,8 +697,7 @@
         "season": "To grzyb jesienny, który w środkowej i północnej Europie pojawia się od późnego lata do listopada. W śródziemnomorskich lasach sosnowych rośnie po jesiennych deszczach, od października do stycznia, a na pacyficznym wybrzeżu USA przez całą mokrą zimę.",
         "picking": "Ścinaj trzon u podstawy, sprawdzaj, czy nie ma w nim larw, i zostawiaj małe owocniki. W wielu regionach Hiszpanii i Włoch potrzebne jest pozwolenie albo obowiązuje dzienny limit, więc sprawdź miejscowe przepisy.",
         "kitchen": "Kiedy już na pewno go rozpoznasz, dobrze go przyrządź na ciepło. Grilluj go z czosnkiem, oliwą i natką pietruszki albo duś z ziemniakami lub ryżem. Pasuje też do mięsa.\nMiąższ jest jędrny i lekko ziarnisty, o łagodnym, żywicznym smaku. Powolne gotowanie usuwa ewentualną gorycz.\nZielone plamy są nieszkodliwe. Barwnik rydza może zabarwić mocz na czerwono, co również jest niegroźne.",
-        "keeps": "W lodówce wytrzyma dwa dni. Źle się suszy, więc zamiast tego przyrządź go i zamroź albo zakonserwuj w oleju lub w occie.",
-        "source": "Rozpoznawanie i siedlisko: First Nature. Przechowywanie: francuska agencja ANSES. Sezon: dane GBIF."
+        "keeps": "W lodówce wytrzyma dwa dni. Źle się suszy, więc zamiast tego przyrządź go i zamroź albo zakonserwuj w oleju lub w occie."
       }
     },
     "hedgehog_mushroom": {
@@ -751,8 +710,7 @@
         "season": "W Europie Środkowej i Północnej pojawia się od późnego lata do późnej jesieni, często aż do silnych mrozów, a na południu Europy sezon zaczyna się później, trwa dłużej i sięga zimy.\nNa wybrzeżu Pacyfiku w USA wyrasta wraz z jesiennymi deszczami i rośnie przez całą zimę.",
         "picking": "Odcinaj go u podstawy i od razu na miejscu oczyść ze ściółki, żeby nic nie utknęło między kolcami. Małe okazy zostaw.\nW południowej Bawarii i w Lesie Bawarskim wciąż zawiera cez z Czarnobyla, więc jeśli pochodzi stamtąd, jedz go tylko od czasu do czasu.",
         "kitchen": "Najpierw upewnij się, że to na pewno kolczak. Oczyść kapelusz szczoteczką, a z dużych okazów zetrzyj kolce, które na patelni się odłamują i mogą być gorzkie.\nNigdy nie jedz go na surowo. Przyrządzaj go porządnie, smażąc na maśle albo dusząc. Łagodny, orzechowy i słodkawy, o jędrnym, mięsistym miąższu, świetnie pasuje do jajek, ziemniaków, dziczyzny i do sosów.",
-        "keeps": "Dzięki jędrnemu miąższowi przechowuje się lepiej niż większość dzikich grzybów i owinięty w papier wytrzymuje w lodówce kilka dni. Jeśli chcesz go przechować dłużej, przyrządź go i zamroź.",
-        "source": "Rozpoznawanie: First Nature (Wielka Brytania) i MykoWeb (California Fungi). Cez: niemiecki Federalny Urząd Ochrony przed Promieniowaniem (BfS). Sezon: dane z GBIF."
+        "keeps": "Dzięki jędrnemu miąższowi przechowuje się lepiej niż większość dzikich grzybów i owinięty w papier wytrzymuje w lodówce kilka dni. Jeśli chcesz go przechować dłużej, przyrządź go i zamroź."
       }
     },
     "shaggy_mane": {
@@ -765,8 +723,7 @@
         "season": "Pojawia się głównie późnym latem i jesienią, kilka dni po deszczu, a potem znowu wiosną. Na pacyficznym wybrzeżu USA rośnie dalej przez całą łagodną, deszczową zimę.",
         "picking": "Zbieraj tylko młode, zamknięte kapelusze, całe białe i z białymi blaszkami. Nie bierz więcej, niż przyrządzisz tego samego dnia.\nOmijaj ruchliwe drogi, wysypiska i skażony teren, bo czernidłak wchłania metale ciężkie.",
         "kitchen": "Kiedy masz pewność co do oznaczenia, przyrządź go w ciągu kilku godzin i wytnij wszystkie różowe lub czarne części, które robią się gorzkie. Podsmaż go na maśle albo dodaj do zup i omletów. Jest łagodny i delikatny.\nNie wiadomo, by reagował z alkoholem, ale czernidłak pospolity tak, nawet z alkoholem wypitym kilka dni przed posiłkiem lub po nim. Jeśli nie masz pewności, który to czernidłak, nie jedz go.",
-        "keeps": "Nie da się go przechować: w ciągu doby zamienia się w atrament, nawet w lodówce, więc przyrządź go od razu. Przyrządzony wytrzyma w lodówce dzień lub dwa, a możesz go też zamrozić.",
-        "source": "Rozpoznawanie i siedlisko: First Nature i Missouri Department of Conservation. Reakcja z alkoholem: First Nature. Sezon: dane GBIF."
+        "keeps": "Nie da się go przechować: w ciągu doby zamienia się w atrament, nawet w lodówce, więc przyrządź go od razu. Przyrządzony wytrzyma w lodówce dzień lub dwa, a możesz go też zamrozić."
       }
     },
     "giant_puffball": {
@@ -779,8 +736,7 @@
         "season": "Pojawia się od lata do jesieni, w Europie głównie od lipca do października, a na wschodzie USA od późnego lata do wczesnej jesieni. Po ciepłym, obfitym deszczu szybko nabiera rozmiarów.",
         "picking": "Odetnij ją u podstawy i zabieraj tylko jędrne okazy, białe w środku. Jedna purchawica zwykle wystarcza dla kilku osób.\nStare, żółknące zostaw, niech rozsieją zarodniki. Omijaj pobocza dróg i trawniki opryskiwane środkami chemicznymi.",
         "kitchen": "Gdy masz pewność, że to purchawica olbrzymia, przed przyrządzeniem zdejmij z niej skórkę, która bywa ciężkostrawna. Grube plastry usmaż na maśle, bez panierki albo w panierce.\nPurchawica ma łagodny smak i chętnie przejmuje aromat innych składników. Za pierwszym razem spróbuj tylko odrobiny.",
-        "keeps": "Trzymaj ją w lodówce i zjedz w ciągu dwóch dni, ale gdy tylko miąższ zacznie żółknąć, wyrzuć ją. Usmażone plastry dobrze się mrożą.",
-        "source": "Rozpoznawanie i siedlisko: Missouri Department of Conservation i First Nature. Przechowywanie: ANSES. Sezon: dane z GBIF."
+        "keeps": "Trzymaj ją w lodówce i zjedz w ciągu dwóch dni, ale gdy tylko miąższ zacznie żółknąć, wyrzuć ją. Usmażone plastry dobrze się mrożą."
       }
     },
     "matsutake": {
@@ -793,8 +749,7 @@
         "season": "W krajach nordyckich pojawia się od sierpnia do października, po późnoletnich deszczach, gdy noce robią się chłodne. W Ameryce Północnej sezon trwa od września do listopada, a na wybrzeżu Pacyfiku ciągnie się do grudnia.",
         "picking": "Delikatnie poruszaj nim na boki, aż wyjdzie z ziemi, a potem zasyp dołek i przykryj go z powrotem mchem i igliwiem. Nigdy nie grab ani nie kop, bo to niszczy grzybnię i przyszłe zbiory.\nNa Czerwonej liście IUCN matsutake ma status gatunku narażonego w skali świata, a w Szwecji i Norwegii figuruje na czerwonych listach. Zagraża mu tam utrata starych borów sosnowych, a nie zbieranie.\nAmerykańskie lasy państwowe same ustalają pozwolenia i limity na matsutake, więc zapytaj w miejscowym biurze leśnym (ranger district).",
         "kitchen": "Poczekaj, aż będziesz mieć pewność co do gatunku, a potem przetrzyj go do czysta i przytnij nasadę trzonu, ale go nie myj. Nigdy nie jedz go na surowo.\nPrzyrządzaj go delikatnie i krótko, żeby zachował aromat: pokrojony w plastry i grillowany, z ryżem albo w klarownym bulionie. Jest jędrny i sprężysty, o korzennym, sosnowym zapachu.",
-        "keeps": "Zawiń go w papier, trzymaj w lodówce i zużyj w ciągu kilku dni, zanim zapach wywietrzeje.",
-        "source": "Rozpoznawanie: UBC Beaty Biodiversity Museum i MushroomExpert.com. Gatunki podobne: raporty o zatruciach North American Mycological Association. Status: Czerwona lista IUCN. Zasady zbioru: US Forest Service. Sezon: dane z GBIF."
+        "keeps": "Zawiń go w papier, trzymaj w lodówce i zużyj w ciągu kilku dni, zanim zapach wywietrzeje."
       }
     },
     "ramps": {
@@ -807,8 +762,7 @@
         "season": "W południowych Appalachach liście wychodzą z ziemi od marca, a dalej na północy w kwietniu i maju. Na zbiór masz kilka tygodni, zanim drzewa wypuszczą liście. Pod koniec maja albo w czerwcu liście żółkną i zamierają.",
         "picking": "Z każdej rośliny bierz tylko jeden liść i ścinaj go nożem, a cebulkę zostaw w ziemi. Wykopanie jej zabija roślinę, która od nasiona do rozmiarów nadających się do zbioru potrzebuje co najmniej pięciu lat.\nW części zasięgu populacje czosnku amerykańskiego zmalały. W Parku Narodowym Great Smoky Mountains zbiór jest zakazany, a niektóre lasy narodowe go ograniczają i zakazują sprzedaży.\nW Quebecu ma status gatunku narażonego i nie wolno go sprzedawać. Sprawdź miejscowe przepisy.",
         "kitchen": "Kiedy już na pewno go rozpoznasz, dodaj kilka liści na surowo albo wrzuć je na chwilę do jajek, ziemniaków, makaronu i masła, żeby tylko zwiędły. Smakują mocno czosnkiem i cebulą.",
-        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce kilka dni. Posiekane liście, masło z czosnkiem amerykańskim i pesto dobrze się mrożą.",
-        "source": "Rozpoznawanie, siedlisko i zbiór: NC State Extension i United Plant Savers. Gatunki podobne: Vermont Department of Health. Przepisy: National Park Service, USDA Forest Service i ministerstwo środowiska Quebecu. Sezon: dane GBIF."
+        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce kilka dni. Posiekane liście, masło z czosnkiem amerykańskim i pesto dobrze się mrożą."
       }
     },
     "fiddleheads": {
@@ -821,8 +775,7 @@
         "season": "Pastorały wyrastają wiosną, gdy ziemia nagrzewa się po roztopach i wezbraniach rzek. W południowym Maine to koniec kwietnia, na dalekiej północy połowa i koniec maja, a miejscami nawet początek czerwca.\nZbieraj je, gdy mają 5–15 cm wysokości i są ciasno zwinięte. W ciągu kilku dni rozwijają się i nie nadają się już do jedzenia.",
         "picking": "Zbieraj tylko ze zdrowych kęp, które mają co najmniej cztery pastorały. Bierz nie więcej niż połowę i nie wracaj do tej kępy w tym samym sezonie, bo zebranie wszystkich osłabia paproć albo ją zabija.\nNajpierw zapytaj właściciela terenu o zgodę. W Niemczech dziko rosnący pióropusznik strusi jest prawnie chroniony, więc tam go nie zbieraj.",
         "kitchen": "Nigdy nie jedz pastorałów na surowo ani po krótkiej obróbce cieplnej. Wywoływały ogniska zatruć pokarmowych badane przez amerykańskie CDC, z nudnościami, wymiotami, biegunką i skurczami.\nNajpierw upewnij się co do oznaczenia. Zetrzyj brązowe łuski i umyj pastorały w kilku zmianach zimnej wody.\nPotem gotuj je małymi porcjami w dużej ilości osolonej wody przez 15 minut albo na parze przez 10–12 minut. Wodę wylej i dopiero wtedy podsmaż je albo dodaj do potraw.\nSmakują jak szparagi i fasolka szparagowa.",
-        "keeps": "Przechowuj je w lodówce i wykorzystaj w ciągu tygodnia.\nDo mrożenia blanszuj je małymi porcjami przez 2 minuty, potem schłodź w wodzie z lodem, odsącz i zamroź. Przed jedzeniem i tak trzeba je gotować w wodzie przez pełne 15 minut.",
-        "source": "Rozpoznawanie, sezon, zbiór i przyrządzanie: University of Maine Cooperative Extension. Zatrucia pokarmowe: amerykańskie CDC. Zasięg w USA: Penn State Extension. Ochrona w Niemczech: federalne rozporządzenie o ochronie gatunków (BArtSchV)."
+        "keeps": "Przechowuj je w lodówce i wykorzystaj w ciągu tygodnia.\nDo mrożenia blanszuj je małymi porcjami przez 2 minuty, potem schłodź w wodzie z lodem, odsącz i zamroź. Przed jedzeniem i tak trzeba je gotować w wodzie przez pełne 15 minut."
       }
     },
     "cloudberry": {
@@ -835,8 +788,7 @@
         "season": "Kwitnie w czerwcu. Owoce dojrzewają od połowy lipca na południu Skandynawii i w krajach bałtyckich, a na dalekiej północy i w górach w sierpniu. Przymrozek w czasie kwitnienia może zniszczyć cały roczny plon.",
         "picking": "Zbieraj tylko miękkie, bursztynowe owoce, które łatwo odchodzą. Twarde czerwone nie są jeszcze dojrzałe.\nW Szwecji, Finlandii i Norwegii każdy może je zbierać na mocy prawa swobodnego dostępu do przyrody. W okręgach Nordland, Troms i Finnmark właściciel gruntu może jednak zakazać zbioru na urodzajnych torfowiskach z moroszką, stawiając tablice albo ogłaszając to w gazecie. Nawet wtedy wolno ci jeść owoce na miejscu.\nNa gruntach publicznych w Finnmarku zbierać je na sprzedaż mogą tylko mieszkańcy. Rezerwaty przyrody mogą mieć własne zasady.\nW Europie Środkowej roślinę trzeba zostawić w spokoju. Zanim wyruszysz, sprawdź miejscowe przepisy.",
         "kitchen": "Najpierw upewnij się, że to moroszka, a potem jedz owoce na świeżo ze śmietaną albo na gofrach lub ugotuj z nich dżem. W Finlandii dżem podaje się do ciepłego, skrzypiącego w zębach sera (leipäjuusto), a w Szwecji polewa się nim lody. Smak jest kwaskowy i aromatyczny.",
-        "keeps": "Dojrzałe owoce wytrzymają w lodówce tylko dzień lub dwa, ale dobrze się mrożą. Naturalnie zawarty w nich kwas benzoesowy pomaga dżemowi dłużej się zachować.",
-        "source": "Rozpoznawanie i siedlisko: University of Alberta i Minnesota Wildflowers. Zasady zbioru: Norweska Agencja Środowiska i Szwedzka Agencja Ochrony Środowiska. Status w Europie Środkowej: czeska i niemiecka czerwona lista."
+        "keeps": "Dojrzałe owoce wytrzymają w lodówce tylko dzień lub dwa, ale dobrze się mrożą. Naturalnie zawarty w nich kwas benzoesowy pomaga dżemowi dłużej się zachować."
       }
     },
     "huckleberry": {
@@ -849,8 +801,7 @@
         "season": "Jagody dojrzewają niżej już od lipca, a wyżej dopiero we wrześniu, na każdym krzaku po kilka naraz. Późny przymrozek w czasie kwitnienia może zmniejszyć plon.",
         "picking": "Zbieraj ręcznie, jagodę po jagodzie, nie łamiąc gałązek.\nW amerykańskich lasach państwowych zbieranie na własny użytek jest często dozwolone, czasem z bezpłatnym pozwoleniem oraz dziennymi i sezonowymi limitami, a zbiór na sprzedaż wymaga pozwolenia albo jest zakazany. Niektóre jagodowiska są zarezerwowane dla plemion rdzennych Amerykanów, na przykład część Sawtooth Berry Fields w stanie Waszyngton. Sprawdź zasady obowiązujące w danym lesie.\nJagodowiska huckleberry to teren niedźwiedzi, więc hałasuj i miej przy sobie gaz na niedźwiedzie.",
         "kitchen": "Gdy masz pewność, że to huckleberry, jedz jagody surowe albo gotowane. Nadają się do ciast, dżemów, syropów i placuszków, a także do sosów do dziczyzny.\nMają intensywniejszy smak niż uprawne borówki amerykańskie, słodki z kwaskową nutą. Opłucz je dopiero tuż przed użyciem.",
-        "keeps": "Nieumyte i luźno rozłożone wytrzymają w lodówce kilka dni. Zamroź je na tacy, a potem przesyp do woreczków.",
-        "source": "Rozpoznawanie i zasięg: USDA Forest Service (Fire Effects Information System) i University of British Columbia. Zasady zbioru: Gifford Pinchot National Forest. Gatunki podobne: US National Park Service."
+        "keeps": "Nieumyte i luźno rozłożone wytrzymają w lodówce kilka dni. Zamroź je na tacy, a potem przesyp do woreczków."
       }
     },
     "pawpaw": {
@@ -863,8 +814,7 @@
         "season": "Owoce dojrzewają na południu od końca sierpnia, a na północy we wrześniu i październiku. Na każdym drzewie owoce dojrzewają w ciągu tygodnia lub dwóch, a dojrzałe spadają na ziemię.",
         "picking": "Dojrzały owoc ma intensywny, owocowy zapach i lekko ustępuje pod delikatnym naciskiem, jak brzoskwinia. Kolor skórki nie jest pewnym wskaźnikiem.\nZbieraj świeże spady albo delikatnie potrząśnij pniem, a w sezonie zaglądaj co dzień lub dwa. Obchodź się z owocami ostrożnie, bo łatwo się obijają.",
         "kitchen": "Gdy masz pewność co do drzewa, jedz tylko miąższ. Przekrój owoc wzdłuż na pół i wybierz miąższ łyżką, oddzielając go od skórki i nasion. Nigdy nie jedz ani nie gryź skórki czy nasion.\nMiąższ smakuje bananem i mango i może zastąpić banana w chlebkach, lodach i deserach, choć dzikie owoce mogą mieć gorzki posmak.\nU niektórych osób wywołuje wymioty albo reakcję alergiczną, więc najpierw spróbuj niewielkiej ilości. Źródła medyczne odradzają też jedzenie jej owoców w dużych ilościach przez dłuższy czas. Miąższ zawiera anonacynę, związek, który w badaniach laboratoryjnych okazał się toksyczny dla komórek nerwowych.",
-        "keeps": "Dojrzałe owoce wytrzymują w temperaturze pokojowej zaledwie kilka dni, a w lodówce około tygodnia. Owoce zerwane tuż przed pełną dojrzałością przetrwają w lodówce do trzech tygodni, a potem dojrzeją w temperaturze pokojowej.\nWybrany łyżką miąższ można mrozić do roku.",
-        "source": "Rozpoznawanie i zasięg: University of Kentucky Center for Crop Diversification. Dojrzałość, przygotowanie i przechowywanie: Purdue Extension. Reakcje: Memorial Sloan Kettering Cancer Center."
+        "keeps": "Dojrzałe owoce wytrzymują w temperaturze pokojowej zaledwie kilka dni, a w lodówce około tygodnia. Owoce zerwane tuż przed pełną dojrzałością przetrwają w lodówce do trzech tygodni, a potem dojrzeją w temperaturze pokojowej.\nWybrany łyżką miąższ można mrozić do roku."
       }
     },
     "rose_hips": {
@@ -877,8 +827,7 @@
         "season": "Owoce dojrzewają od września do listopada, a wiele z nich wisi na krzakach aż do zimy. Mróz sprawia, że miękną i słodnieją, ale im dłużej wiszą, tym mniej zostaje w nich witaminy C.",
         "picking": "Zbieraj jędrne, w pełni wybarwione owoce, które lekko uginają się pod palcami. Bierz po kilka z każdego krzaka i zostaw dużo dla ptaków. Załóż rękawice i omijaj pobocza dróg oraz pryskane żywopłoty.",
         "kitchen": "Kiedy masz pewność, że to owoce dzikiej róży, jedz tylko miąższ, bo nasiona i ich włoski podrażniają usta, przewód pokarmowy i skórę.\nOdetnij szypułkę i końcówkę, przekrój owoce na pół i wydrap wszystkie nasiona i włoski. Możesz też gotować je w całości na małym ogniu, przetrzeć przez gęste sito, a sok przecedzić jeszcze raz przez gazę.\nZ miąższu zrobisz syrop, galaretkę, dżem i herbatę. Dobrze pasuje do jabłek.",
-        "keeps": "Świeże owoce wytrzymają w lodówce około tygodnia i dobrze się mrożą. Połówki bez nasion, suszone w temperaturze najwyżej 50 °C, przechowasz w szczelnym słoiku przez wiele miesięcy.",
-        "source": "Rozpoznawanie i siedlisko: Woodland Trust i The Wildlife Trusts. Sezon, zbiór i kuchnia: University of Alaska Fairbanks Cooperative Extension i niemieckie Federalne Centrum Żywienia (Bundeszentrum für Ernährung, BZfE)."
+        "keeps": "Świeże owoce wytrzymają w lodówce około tygodnia i dobrze się mrożą. Połówki bez nasion, suszone w temperaturze najwyżej 50 °C, przechowasz w szczelnym słoiku przez wiele miesięcy."
       }
     },
     "sloes": {
@@ -891,8 +840,7 @@
         "season": "Owoce tarniny dojrzewają od września do listopada i są gotowe, kiedy ściemnieją i zmiękną na tyle, że da się je rozgnieść w palcach.\nTradycyjnie zbiera się je po pierwszym przymrozku, który rozsadza skórkę i zmiękcza owoce, tak że wypływa z nich sok. Możesz też zebrać je wcześniej i zamrozić na noc, co daje ten sam efekt.",
         "picking": "Załóż rękawice, bo ciernie są długie i ostre. Zbieraj po trochu z kilku krzewów, zostaw dużo dla ptaków i trzymaj się z dala od przydrożnych żywopłotów i opryskiwanych skrajów pól.",
         "kitchen": "Najpierw upewnij się, że to owoce tarniny. Na surowo są zbyt kwaśne i cierpkie, ale nadają się na gin tarninowy i inne likiery, na przykład hiszpański pacharán na anyżówce, a także na galaretkę z jabłkami.\nDo ginu nakłuj owoce albo je zamroź, a potem zasyp cukrem i zalej ginem. Odstaw w ciemne miejsce na kilka miesięcy, od czasu do czasu potrząsając, a dopiero potem przecedź.\nNigdy nie miażdż ani nie rozłupuj pestek, bo nasiona w ich wnętrzu zawierają amigdalinę, z której uwalnia się cyjanek.",
-        "keeps": "Świeże owoce tarniny wytrzymają w lodówce kilka dni. Zamrożone w szczelnych woreczkach przetrwają wiele miesięcy i prosto z zamrażarki trafiają do słoja.",
-        "source": "Rozpoznawanie, siedlisko i tradycja zbioru po przymrozku: Woodland Trust. Pestki: USDA Phytochemical and Ethnobotanical Databases."
+        "keeps": "Świeże owoce tarniny wytrzymają w lodówce kilka dni. Zamrożone w szczelnych woreczkach przetrwają wiele miesięcy i prosto z zamrażarki trafiają do słoja."
       }
     },
     "sea_buckthorn": {
@@ -905,8 +853,7 @@
         "season": "Owoce dojrzewają od sierpnia do października i są najbardziej aromatyczne tuż po dojrzeniu. Utrzymują się na krzewach aż do zimy, ale przejrzałe mają zjełczały smak.",
         "picking": "Dzikie zarośla rokitnika często rosną w rezerwatach przyrody na wydmach i nad rzekami, gdzie zbiór jest zabroniony, więc najpierw sprawdź miejscowe przepisy.\nNigdy nie obcinaj gałęzi z dziko rosnących krzewów. Załóż rękawice i podczas zbioru trzymaj miskę pod gałązką, bo owoce pękają. Zostaw dużo dla zimujących drozdów.",
         "kitchen": "Jeśli masz pewność co do oznaczenia, możesz jeść owoce na surowo, choć są bardzo kwaśne, lekko gorzkie i zostawiają plamy.\nWiększość osób krótko gotuje je z odrobiną wody i miodem lub cukrem, a potem przeciera przez sito na sok, syrop, galaretkę albo przecier. Jabłko lub morela łagodzą ich ostrą kwaśność. Przecier pasuje do jogurtu, musli, lodów i zup.",
-        "keeps": "Świeże owoce szybko się psują, więc zamroź je albo zamroź sok w porcjach. Wytłoki, które zostaną po wyciśnięciu soku, możesz wysuszyć na herbatę.",
-        "source": "Rozpoznawanie i siedlisko: The Wildlife Trusts i Europejska Agencja Środowiska (EUNIS). Sezon, kuchnia i przechowywanie: niemieckie Federalne Centrum Żywienia (Bundeszentrum für Ernährung, BZfE)."
+        "keeps": "Świeże owoce szybko się psują, więc zamroź je albo zamroź sok w porcjach. Wytłoki, które zostaną po wyciśnięciu soku, możesz wysuszyć na herbatę."
       }
     },
     "boletus": {
@@ -919,8 +866,7 @@
         "season": "Razem pojawiają się od maja do pierwszych przymrozków. Borowik usiatkowany zaczyna w maju, a na drugim końcu sezonu podgrzybka brunatnego jest najwięcej w październiku. Borowik szlachetny wyrasta głównie od sierpnia do października.\nWysypy przychodzą dwa, trzy tygodnie po porządnym deszczu.",
         "picking": "Zbieraj tylko to, co potrafisz z całą pewnością nazwać, i każdy gatunek trzymaj w koszyku osobno. W Niemczech borowika szlachetnego wolno zbierać tylko w małych ilościach na własny użytek, a borowik ciemnobrązowy jest chroniony. We Włoszech i w Hiszpanii często potrzebne jest pozwolenie.",
         "kitchen": "Najpierw każdy okaz oznacz z całą pewnością, potem wszystkie oczyść szczoteczką, pokrój, żeby sprawdzić, czy nie są robaczywe, i poddaj dokładnej obróbce termicznej.\nPodgrzybek brunatny gromadzi radioaktywny cez. W niektórych częściach Bawarii i Austrii jedz go tylko od czasu do czasu.",
-        "keeps": "Wszystkie dobrze się suszą pokrojone w cienkie plasterki.",
-        "source": "Rozpoznawanie i siedlisko: Regione Piemonte, First Nature i MushroomExpert. Sezon: dane GBIF. Przepisy: BArtSchV (Niemcy). Cez: niemiecki Federalny Urząd Ochrony przed Promieniowaniem (BfS)."
+        "keeps": "Wszystkie dobrze się suszą pokrojone w cienkie plasterki."
       }
     },
     "cantharellus": {
@@ -933,8 +879,7 @@
         "season": "Razem pojawiają się od wczesnego lata do zimy. Zwykła kurka i kurka gładka wyrastają od wczesnego lata, po ciepłych deszczach, a po nich, od późnego lata przez całą jesień, przychodzą lejkowce dęte.\nKurka pacyficzna i pieprznik trąbkowy rosną od jesieni do zimy, aż do silnych mrozów. Na zachodzie USA pojawiają się po jesiennych i zimowych deszczach.",
         "picking": "Odcinaj je albo wykręcaj u podstawy, małe zostaw i bierz tylko tyle, ile zjesz.\nW Niemczech kurka jest objęta szczególną ochroną i wolno tam zbierać tylko niewielkie ilości na własny użytek. Inne kraje, regiony i tereny publiczne w USA mają własne limity lub pozwolenia, więc sprawdź miejscowe przepisy.",
         "kitchen": "Najpierw każdy grzyb oznacz z całą pewnością. Wszystkie dobrze przyrządzaj na ciepło i nigdy nie jedz ich na surowo.\nZwykła kurka, kurka gładka i kurka pacyficzna są owocowe w smaku i jędrne, najlepsze powoli smażone na maśle.\nLejkowce dęte mają dymny smak, a pieprzniki trąbkowe ziemisty. Oba gatunki świetnie nadają się do sosów, risotto i jajek. Przekrój je wzdłuż, żeby wypłukać piasek.",
-        "keeps": "Świeże wytrzymają w lodówce kilka dni w papierze, nie w plastiku. Lejkowce dęte i pieprzniki trąbkowe bardzo dobrze się suszą, ale kurki po wysuszeniu robią się łykowate i lepiej je usmażyć i zamrozić.",
-        "source": "Rozpoznawanie i siedlisko: First Nature (Wielka Brytania), MushroomExpert.com i MykoWeb (California Fungi). Zasłonak rudawy: Norweski Instytut Zdrowia Publicznego. Ochrona: niemieckie federalne rozporządzenie o ochronie gatunków. Sezon: dane GBIF."
+        "keeps": "Świeże wytrzymają w lodówce kilka dni w papierze, nie w plastiku. Lejkowce dęte i pieprzniki trąbkowe bardzo dobrze się suszą, ale kurki po wysuszeniu robią się łykowate i lepiej je usmażyć i zamrozić."
       }
     },
     "bay_bolete": {
@@ -947,8 +892,7 @@
         "season": "W Europie pojawia się od sierpnia aż do pierwszych silnych przymrozków, najobficiej w październiku (po prawdziwkach), a na południu jeszcze w grudniu. W północno-wschodniej części Ameryki Północnej wyrasta wcześniej, głównie od lipca do września.",
         "picking": "Wykręć go albo odetnij, a młode i stare okazy zostaw. Sprawdź miejscowe przepisy, bo w rezerwatach przyrody zbieranie grzybów jest często zakazane.",
         "kitchen": "Najpierw upewnij się co do oznaczenia. Przetrzyj kapelusz, a jeśli jest śliski, obierz go ze skórki, potem usuń miękkie, stare rurki i poddaj grzyba dokładnej obróbce termicznej. Sinienie znika podczas obróbki, a smak jest łagodny.\nPodgrzybek gromadzi więcej radioaktywnego cezu niż większość grzybów. W niektórych częściach Bawarii i Austrii jedz go tylko od czasu do czasu.",
-        "keeps": "Pokrojony w cienkie plasterki dobrze się suszy, a przyrządzony także dobrze się mrozi.",
-        "source": "Rozpoznawanie i siedlisko: First Nature i MushroomExpert. Sezon: dane GBIF. Cez: niemiecki Federalny Urząd Ochrony przed Promieniowaniem (BfS) i bawarski urząd LGL."
+        "keeps": "Pokrojony w cienkie plasterki dobrze się suszy, a przyrządzony także dobrze się mrozi."
       }
     },
     "liberty_cap": {
@@ -960,8 +904,7 @@
         "habitat": "Szukaj jej na terenach trawiastych wypasanych przez owce lub bydło, na ubogiej, kwaśnej glebie, której nikt nie nawozi: na pastwiskach na wzgórzach, skrajach wrzosowisk, starych łąkach, w parkach i na boiskach. Żyje na obumarłych korzeniach traw i nie rośnie na odchodach zwierząt.\nJest pospolita w Wielkiej Brytanii, Irlandii, Skandynawii i w Alpach. W USA rośnie na wybrzeżu Pacyfiku, od północnej Kalifornii po stan Waszyngton, a w Australii i Nowej Zelandii na Tasmanii, w Wiktorii i w całej Nowej Zelandii.",
         "season": "Pojawia się od końca sierpnia do grudnia, najczęściej w październiku. Szukaj jej kilka dni po deszczu, gdy noce robią się chłodne.\nNa wybrzeżu Pacyfiku w USA pojawia się miesiąc później, najczęściej w listopadzie, a w Australii i Nowej Zelandii od marca do czerwca, najczęściej w maju.",
         "picking": "W większości krajów zbieranie, posiadanie i sprzedaż tej łysiczki, świeżej czy suszonej, są nielegalne. Dotyczy to między innymi Wielkiej Brytanii, Irlandii, Szwajcarii, Holandii i większości stanów USA.\nJeśli chcesz ją odnaleźć, fotografuj ją tam, gdzie rośnie: kapelusz z góry, blaszki i nasadę trzonu.",
-        "kitchen": "Nie służy do jedzenia. Zawarta w niej psylocybina jest testowana jako lek na depresję i uzależnienia, w badaniach, w których uczestnicy dostają odmierzoną dawkę w obecności terapeutów. Od 2023 roku w Australii uprawnieni psychiatrzy mogą ją przepisywać na depresję, przy której inne leczenie nie pomogło.\nZjedzona poza badaniem może wywołać wymioty, ból brzucha i ataki paniki. Niektórzy trafiają do szpitala.\nDzikie grzyby bardzo różnią się mocą, a podobny do niej grzyb może zabić. Nigdy nie przyjmuj dzikiego grzyba jako leku.",
-        "source": "Rozpoznawanie, siedlisko i działanie: First Nature. Medycyna: australijski urząd TGA i ClinicalTrials.gov. Sezon: dane z GBIF."
+        "kitchen": "Nie służy do jedzenia. Zawarta w niej psylocybina jest testowana jako lek na depresję i uzależnienia, w badaniach, w których uczestnicy dostają odmierzoną dawkę w obecności terapeutów. Od 2023 roku w Australii uprawnieni psychiatrzy mogą ją przepisywać na depresję, przy której inne leczenie nie pomogło.\nZjedzona poza badaniem może wywołać wymioty, ból brzucha i ataki paniki. Niektórzy trafiają do szpitala.\nDzikie grzyby bardzo różnią się mocą, a podobny do niej grzyb może zabić. Nigdy nie przyjmuj dzikiego grzyba jako leku."
       }
     },
     "golden_cap": {
@@ -973,8 +916,7 @@
         "habitat": "Szukaj jej na krowich plackach i na żyznej ziemi pastwiska wokół nich, czasem także na końskim nawozie. Potrzebuje ciepła i wilgoci.\nW USA rośnie w stanach nad Zatoką Meksykańską, od Florydy po Teksas, a najwięcej znalezisk pochodzi z Florydy.",
         "season": "Pojawia się od maja do października, kilka dni po ciepłym, ulewnym deszczu. Na Florydzie, gdy pogoda jest łagodna i mokra, może wyrosnąć w każdym miesiącu.",
         "picking": "W większości stanów USA zbieranie, posiadanie i sprzedaż tej łysiczki, świeżej czy suszonej, są nielegalne. Większość pastwisk to poza tym teren prywatny, więc zanim na nie wejdziesz, zapytaj właściciela. Trzymaj się z dala od bydła.\nJeśli chcesz ją odnaleźć, fotografuj ją tam, gdzie rośnie: kapelusz z góry, blaszki i nasadę trzonu.",
-        "kitchen": "Nie służy do jedzenia. Zawarta w niej psylocybina jest testowana jako lek na depresję i uzależnienia, w badaniach, w których uczestnicy dostają odmierzoną dawkę w obecności terapeutów. Od 2023 roku w Australii uprawnieni psychiatrzy mogą ją przepisywać na depresję, przy której inne leczenie nie pomogło.\nZjedzona poza badaniem może wywołać wymioty, ból brzucha i ataki paniki. Niektórzy trafiają do szpitala.\nDzikie grzyby bardzo różnią się mocą, a podobny do niej grzyb może zabić. Nigdy nie przyjmuj dzikiego grzyba jako leku.",
-        "source": "Rozpoznawanie i gatunki podobne: Stamets (1996), Singer i Smith (1958) oraz Allen i Merlin (1991), za Wikipedią. Działanie: First Nature. Medycyna: australijski urząd TGA i ClinicalTrials.gov. Sezon: dane z GBIF."
+        "kitchen": "Nie służy do jedzenia. Zawarta w niej psylocybina jest testowana jako lek na depresję i uzależnienia, w badaniach, w których uczestnicy dostają odmierzoną dawkę w obecności terapeutów. Od 2023 roku w Australii uprawnieni psychiatrzy mogą ją przepisywać na depresję, przy której inne leczenie nie pomogło.\nZjedzona poza badaniem może wywołać wymioty, ból brzucha i ataki paniki. Niektórzy trafiają do szpitala.\nDzikie grzyby bardzo różnią się mocą, a podobny do niej grzyb może zabić. Nigdy nie przyjmuj dzikiego grzyba jako leku."
       }
     },
     "three_cornered_garlic": {
@@ -987,8 +929,7 @@
         "season": "Liście wyrastają późną jesienią (od kwietnia lub maja) i utrzymują się przez zimę. Kwitnie od sierpnia do października. Na początku lata liście już zamierają, a roślina odpoczywa pod ziemią do jesieni.",
         "picking": "Zbieraj liście i kwiaty garściami, ścinając je, a nie wyrywając.\nNie przenoś cebulek ani ziemi w nowe miejsca, bo to chwast, a w Wiktorii jego rozprzestrzenianie jest niezgodne z prawem.\nOmijaj pobocza i parki opryskiwane przez gminy, a także miejsca, gdzie chodzą psy. W dużych ilościach jest trujący dla psów i kotów.",
         "kitchen": "Kiedy masz pewność, że to czosnek trójkanciasty, używaj liści jak szczypiorku albo dymki (są łagodniejsze od czosnku). Posiekaj je do sałatek, jajek, masła lub pesto albo wmieszaj do zupy na sam koniec.\nKwiaty pięknie wyglądają na sałatce, a małe cebulki smakują jak łagodny czosnek, zarówno na surowo, jak i na ciepło.",
-        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce kilka dni. Pesto i posiekane liście dobrze się mrożą.",
-        "source": "Rozpoznawanie i zasięg: VicFlora, Weeds Australia, Flora of New Zealand i Weedbusters. Śnieżyca: Botany Brisbane. Sezon: dane GBIF."
+        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce kilka dni. Pesto i posiekane liście dobrze się mrożą."
       }
     },
     "slippery_jack": {
@@ -1001,8 +942,7 @@
         "season": "To grzyb jesienny: w Australii wyrasta od kwietnia do czerwca, a w Nowej Zelandii od marca do maja. Pojawia się tydzień lub dwa po porządnym deszczu, póki ziemia jest jeszcze ciepła.",
         "picking": "Ścinaj trzon u podstawy i bierz młode, jędrne owocniki, a stare i rozmiękłe zostawiaj.\nW lasach państwowych Nowej Południowej Walii, zbierając dla siebie, nie potrzebujesz pozwolenia, ale sprawdź, czy las jest otwarty. Inne lasy i prywatne plantacje mają własne zasady, więc najpierw zapytaj.",
         "kitchen": "Kiedy masz pewność, że to maślak, ściągnij z kapelusza śluzowatą skórkę, a u starszych owocników zeskrob też miękkie pory. Potem dobrze go przyrządź na ciepło.\nUsmaż go z cebulą i czosnkiem, dodaj do zup i gulaszy albo zamarynuj. Jest łagodny i miękki, ale u niektórych osób wywołuje rozstrój żołądka, więc za pierwszym razem zjedz tylko trochę.",
-        "keeps": "W papierowej torebce w lodówce wytrzyma dzień lub dwa. Pokrojony w plasterki dobrze się suszy, a przyrządzony nadaje się do zamrożenia.",
-        "source": "Rozpoznawanie i siedlisko: Diego Bonetto, Milkwood i dane NatureMapr. Zasady zbioru: Forestry Corporation of NSW. Sezon: dane GBIF."
+        "keeps": "W papierowej torebce w lodówce wytrzyma dzień lub dwa. Pokrojony w plasterki dobrze się suszy, a przyrządzony nadaje się do zamrożenia."
       }
     },
     "wood_ear": {
@@ -1015,8 +955,7 @@
         "season": "Może pojawiać się przez cały rok, ale większość znalezisk przypada na jesień i zimę. W Nowej Zelandii oznacza to okres od kwietnia do sierpnia, z największą liczbą znalezisk od kwietnia do lipca, a w Australii większość znalezisk pochodzi z okresu od marca do lipca.\nW mokrą pogodę pęcznieje, a w suche okresy się kurczy, więc wybieraj się na zbiór wtedy, gdy drewno jest mokre.",
         "picking": "Odcinaj go od drewna nożem i bierz tylko miękkie, pulchne owocniki, pomijając oślizgłe i rozpadające się. W każdym skupisku zostaw kilka.\nDuża część rodzimych lasów Nowej Zelandii to tereny chronione, więc przed zbiorem zapytaj w miejscowym biurze Departamentu Ochrony Przyrody (Department of Conservation). W większości australijskich parków narodowych nie wolno zbierać grzybów do jedzenia. Na terenie prywatnym zapytaj właściciela.",
         "kitchen": "Kiedy masz pewność, że to uszak, opłucz go i odetnij część, którą przyrastał do drewna. Dobrze go przyrządź na ciepło, gotując na małym ogniu albo smażąc w woku przez co najmniej 15–20 minut.\nPrawie nie ma smaku, ale pozostaje śliski i chrupiący, co pasuje do zup i dań smażonych w woku.\nMaorysi gotowali go na parze w piecu ziemnym i jedli z puhą (mleczem zwyczajnym) i ziemniakami.",
-        "keeps": "Świeży wytrzyma w lodówce od trzech do pięciu dni. Możesz go też wysuszyć na chrupko i trzymać w słoiku. W wodzie pęcznieje do kilkukrotności swojej wielkości.\nPrzed zamrożeniem go przyrządź, bo inaczej po rozmrożeniu zrobi się oślizgły.",
-        "source": "Rozpoznawanie i zasięg: przewodnik po grzybach Landcare Research, Biota of NZ, blog Australian Fungi i Australian Geographic. Gatunki podobne: Woodland Trust. Historia: Te Ara. Kuchnia i przechowywanie: Practical Self Reliance. Zasady zbioru: Fungimap. Sezon: dane GBIF."
+        "keeps": "Świeży wytrzyma w lodówce od trzech do pięciu dni. Możesz go też wysuszyć na chrupko i trzymać w słoiku. W wodzie pęcznieje do kilkukrotności swojej wielkości.\nPrzed zamrożeniem go przyrządź, bo inaczej po rozmrożeniu zrobi się oślizgły."
       }
     },
     "pigface": {
@@ -1029,8 +968,7 @@
         "season": "Liście możesz zbierać przez cały rok. Owoce dojrzewają po przekwitnięciu, głównie latem i jesienią, od grudnia do maja.\nWiększość ludzi widzi kwitnący karpobrotus wiosną, ale owoce przychodzą później, a w chłodne lato mogą prawie nie dojrzeć.",
         "picking": "Zbieraj świeże, pękate liście i dojrzałe owoce, z każdej rośliny tylko trochę. Nie zgniataj roślin, bo to one umacniają wydmy. Na wydmach trzymaj się ścieżek i zostaw trochę owoców dla ptaków, które roznoszą nasiona.\nW australijskich parkach narodowych i rezerwatach przyrody nie wolno zbierać roślin. W Nowej Zelandii Carpobrotus edulis jest uznany za roślinę szkodliwą, więc nie przenoś kawałków pędów ani owoców w nowe miejsca.\nOmijaj rośliny przy wylotach ścieków, parkingach i ścieżkach, którymi chodzą psy.",
         "kitchen": "Gdy masz pewność, że to karpobrotus, wyciśnij miąższ dojrzałego owocu ze skórki i zjedz na surowo. Smakuje truskawką, kiwi i figą, ze słonawą nutą, choć owoce Carpobrotus edulis są kwaśne. Z owoców można też zrobić dżem, chutney albo marynatę.\nLiście są soczyste i słone. Jedz je na surowo w sałatkach, krótko smaż na mocnym ogniu albo szybko zamarynuj, ale niewiele ich trzeba.",
-        "keeps": "Owoce i liście jedz świeże, w ciągu dnia lub dwóch. Szybka marynata wytrzyma w lodówce, a dżem w wyparzonym słoiku.",
-        "source": "Rozpoznawanie i zasięg: VicFlora, Weeds Australia, NZ Plant Conservation Network i Flora of New Zealand. Zbiór i jedzenie: Milkwood, SBS i NSW National Parks. Sezon: SBS i dane z GBIF."
+        "keeps": "Owoce i liście jedz świeże, w ciągu dnia lub dwóch. Szybka marynata wytrzyma w lodówce, a dżem w wyparzonym słoiku."
       }
     },
     "lilly_pilly": {
@@ -1043,8 +981,7 @@
         "season": "Kwitnie wiosną i latem, a potem zawiązuje owoce. W Australii dojrzewają one od jesieni do zimy, głównie od marca do sierpnia, a w Nowej Zelandii od późnego lata do jesieni, mniej więcej od lutego do maja.\nDojrzała jagoda łatwo odchodzi od szypułki.",
         "picking": "Zbieraj dojrzałe jagody, które łatwo odchodzą od szypułki (drzewo nie ma kolców), i zostaw trochę dla ptaków.\nW australijskich parkach narodowych nie wolno zbierać roślin. W Nowej Zelandii monkey apple jest prawnie uznane za roślinę szkodliwą: nie wolno go sprzedawać ani rozprzestrzeniać, a w Auckland także sadzić, więc nie przenoś owoców ani nasion w nowe miejsca.\nDrzewa przy ulicach mogą być pryskane, a odwiedzają je psy, więc dobrze myj owoce. Jeśli młode pędy pokrywa jaskrawożółty proszek (rdza mirtowa), nie dotykaj rośliny i nie zabieraj stamtąd żadnych jej części.",
         "kitchen": "Gdy masz pewność, że to lilly pilly, jedz jagody na świeżo, wypluwając twarde nasiono. Są chrupkie i soczyste, trochę jak wodniste jabłko, lekko kwaskowe i niezbyt wyraziste w smaku.\nLepiej sprawdzają się w dżemach i marynatach niż jedzone garściami. Możesz je też poddusić albo upiec w muffinach zamiast borówek.",
-        "keeps": "Przechowywane w lodówce jagody najlepiej zjeść w ciągu kilku dni. Dżemy i marynaty przetrwają w wyparzonych słoikach.",
-        "source": "Rozpoznawanie i zasięg: ANPSA, NZ Plant Conservation Network, klucz Manaaki Whenua NZ Myrtaceae i Wikipedia. Przepisy o szkodliwych roślinach i gatunki podobne: Auckland Council. Ligustr: karta chwastu Port Macquarie-Hastings Council. Rdza mirtowa: Auckland Council. Kuchnia: Tucker Bush i Botanic Gardens of South Australia."
+        "keeps": "Przechowywane w lodówce jagody najlepiej zjeść w ciągu kilku dni. Dżemy i marynaty przetrwają w wyparzonych słoikach."
       }
     },
     "wild_fennel": {
@@ -1057,8 +994,7 @@
         "season": "Nowe liście wyrastają wiosną, od września, a po nich pojawiają się żółte kwiaty, które rozwijają się od listopada i utrzymują do jesieni.\nNasiona dojrzewają od późnego lata i zostają na roślinie przez całą zimę. W chłodnych miejscach roślina zimą zamiera aż do korzenia.",
         "picking": "Młode liście, baldachy kwiatów i nasiona zbieraj ręcznie, wyłącznie z roślin, z których każdą sprawdzisz osobno.\nZimą suche łodygi kopru włoskiego i szczwołu trudno od siebie odróżnić. Dlatego nasiona zbieraj tylko z roślin, które znasz z okresu, gdy miały liście lub kwitły, a każdą suchą łodygę, co do której masz wątpliwości, zostaw.\nOmijaj ruchliwe drogi oraz pobocza i tory, które mogą być opryskiwane. Zielone części dobrze umyj.\nNa Tasmanii i w Wiktorii koper włoski jest oficjalnie uznanym chwastem, więc nie wolno go sprzedawać ani rozprzestrzeniać.\nJeśli podejrzewasz, że ktoś zjadł szczwół, zachowaj kawałek rośliny i zadzwoń do ośrodka informacji toksykologicznej (Poisons Information Centre): w Australii pod numer 13 11 26, w Nowej Zelandii pod numer 0800 764 766.",
         "kitchen": "Kiedy masz pewność, że to koper włoski, używaj młodych liści jak świeżego zioła: posiekanych do sałatek, ryb, pesto, masła albo zielonego oleju lub wmieszanych na koniec gotowania.\nŻółte kwiaty i pyłek to świetne wykończenie makaronu, a suche nasiona trafiają do chleba, kiełbas, farszów i herbaty. Młode łodygi można obrać i jeść na surowo.",
-        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce kilka dni. Masło i zielony olej z ich dodatkiem też przechowasz w lodówce.\nNasiona wysusz w papierowej torebce, a potem przesyp do słoika. Pyłek trzymaj w szczelnym pojemniku, w suchym i ciemnym miejscu.",
-        "source": "Rozpoznawanie i zasięg: Weeds Australia, VicFlora, Biosecurity Tasmania, Weedbusters i Flora of New Zealand. Szczwół plamisty: Weeds Australia, HerbiGuide i Weedbusters. Kuchnia: Diego Bonetto i The Spinoff. Sezon: dane GBIF."
+        "keeps": "Zawinięte w wilgotną ściereczkę liście wytrzymają w lodówce kilka dni. Masło i zielony olej z ich dodatkiem też przechowasz w lodówce.\nNasiona wysusz w papierowej torebce, a potem przesyp do słoika. Pyłek trzymaj w szczelnym pojemniku, w suchym i ciemnym miejscu."
       }
     },
     "puha": {
@@ -1071,8 +1007,7 @@
         "season": "Rośnie niemal przez cały rok i kiełkuje zawsze, gdy ziemia jest wilgotna. W Nowej Zelandii najlepiej zbierać go od wczesnej wiosny do połowy lata, póki liście są młode, a w Australii nowe rośliny wyrastają po każdym porządnym deszczu.\nKiedy roślina zakwitnie, jej liście robią się gorzkie i twarde.",
         "picking": "Młode liście i delikatne wierzchołki zrywaj palcami albo ścinaj nożyczkami, a korzeń zostaw, żeby roślina odrosła. Wybieraj rośliny, które jeszcze nie zakwitły, bo stare liście robią się gorzkie i twarde.\nOmijaj pobocza, pastwiska i grządki, które mogły być pryskane środkiem chwastobójczym. Liście dobrze opłucz.\nW Nowej Zelandii na nadmorskich klifach rośnie rodzima nadbrzeżna puha (Sonchus kirkii). Jest rzadka i jej ubywa, więc zostaw ją tam, gdzie rośnie.",
         "kitchen": "Kiedy masz pewność, że to mlecz, jedz młode liście na surowo w sałatkach albo przyrządzaj je jak szpinak. Starsze liście są gorzkie, więc te gotuj. Jeśli najpierw potrzesz liście o siebie w misce z zimną wodą, zejdzie z nich sporo goryczy.\nW Nowej Zelandii puhę gotuje się z wieprzowiną i innym mięsem w boil-upie, a w Grecji mlecz krótko się obgotowuje i doprawia olejem, cytryną i solą.\nKolce mlecza kolczastego miękną podczas gotowania. Jadalne są też żółte kwiaty i młode łodygi.",
-        "keeps": "Mlecz szybko więdnie, więc trzymaj liście w lodówce zawinięte w wilgotną ściereczkę i zużyj je w ciągu dnia, dwóch. Zblanszowane i mocno odciśnięte dobrze się mrożą.",
-        "source": "Rozpoznawanie i zasięg: WeedScan, HerbiGuide, baza chwastów Massey University, Flora of New Zealand i NZ Plant Conservation Network. Zastosowanie: Te Ara, Herb Federation of New Zealand i Diego Bonetto. Sałata kompasowa: HerbiGuide. Wilczomlecz ogrodowy: Queensland Poisons Information Centre. Sezon: dane GBIF."
+        "keeps": "Mlecz szybko więdnie, więc trzymaj liście w lodówce zawinięte w wilgotną ściereczkę i zużyj je w ciągu dnia, dwóch. Zblanszowane i mocno odciśnięte dobrze się mrożą."
       }
     },
     "nasturtium": {
@@ -1085,8 +1020,7 @@
         "season": "Kwitnie głównie wiosną: w Australii Zachodniej i na ciepłych wybrzeżach od lipca albo sierpnia, w Wiktorii od września, a w Nowej Zelandii od października. Kwiaty pojawiają się przez całe lato aż do jesieni, a zielone nasiona od późnej wiosny do jesieni.",
         "picking": "Zbieraj ręcznie młode liście, rozwinięte kwiaty i pękate zielone nasiona, tylko z roślin, co do których masz pewność, że to nasturcja. Omijaj rabaty i pobocza, które mogą być pryskane, ruchliwe drogi i miejsca, gdzie chodzą psy. Wszystko dobrze umyj.\nW części obu krajów uchodzi za chwast środowiskowy, bo zagłusza niskie rośliny nad potokami i na skrajach buszu. Kawałki łodyg łatwo się ukorzeniają, więc nie wyrzucaj resztek w buszu ani nad potokiem.",
         "kitchen": "Gdy masz pewność, że to nasturcja, dodawaj młode liście, pieprzne w smaku jak rukiew wodna, do sałatek, kanapek, pesto albo zupy. Kwiaty też są jadalne i pięknie wyglądają na sałatkach, ciastach i serach.\nNa „fałszywe kapary” zbieraj zielone nasiona, póki są jeszcze jędrne, zamarynuj je w osolonym occie i odstaw na kilka tygodni, zanim je zjesz.",
-        "keeps": "Liście i kwiaty szybko więdną, więc trzymaj je w lodówce zawinięte w wilgotną ściereczkę i zużyj w ciągu dnia lub dwóch.\nZamarynowane nasiona wytrzymają w słoiku kilka miesięcy. Po otwarciu trzymaj słoik w lodówce i zjedz je w ciągu miesiąca.",
-        "source": "Rozpoznawanie i zasięg: HerbiGuide, WeedScan, VicFlora, Weedbusters i NZ Plant Conservation Network. Dzikie taro: HerbiGuide. Kuchnia: Diggers i Larder Love. Sezon: dane z GBIF i Flora of New Zealand."
+        "keeps": "Liście i kwiaty szybko więdną, więc trzymaj je w lodówce zawinięte w wilgotną ściereczkę i zużyj w ciągu dnia lub dwóch.\nZamarynowane nasiona wytrzymają w słoiku kilka miesięcy. Po otwarciu trzymaj słoik w lodówce i zjedz je w ciągu miesiąca."
       }
     },
     "watercress": {
@@ -1099,8 +1033,7 @@
         "season": "Rośnie przez cały rok, dopóki woda płynie, choć najlepiej rozwija się w chłodniejszych miesiącach i wiosną. Kwitnie od wiosny do jesieni.\nZbieraj młode wierzchołki, bo grube łodygi są łykowate.",
         "picking": "Tu bezpieczeństwo jest najważniejsze. Dzika rukiew może przenosić motylicę wątrobową (pasożyta rozsiewanego przez owce i bydło) oraz zarazki ze spływów z gospodarstw. Nowozelandzkie służby zdrowia odradzają jedzenie rukwi ze strumieni, chyba że została umyta i dokładnie ugotowana we wrzącej wodzie.\nDlatego zbieraj ją tylko z czystej, szybko płynącej wody, powyżej której nie ma pastwisk, rowów odprowadzających wodę z gospodarstw, miejscowości ani dróg, a potem całą ugotuj.\nŚcinaj młode wierzchołki nożyczkami nad wodą, a resztę zostaw. Nie wrzucaj kawałków do innego strumienia, bo rukiew odrasta z fragmentów łodyg.\nZanim wejdziesz na teren gospodarstwa, zapytaj o zgodę. W Nowej Zelandii sprawdź, czy strumień nie jest objęty rāhui (lokalnym zakazem ustanowionym przez iwi).",
         "kitchen": "Kiedy masz pewność, że to rukiew, ugotuj ją przed jedzeniem: dobrze ją umyj, a potem porządnie gotuj w wodzie albo na parze. Surowa dzika rukiew nie nadaje się do sałatki ani do dekoracji talerza.\nUżywaj jej jak szpinaku w zupie (na przykład z ziemniakami), omletach, tartach i gulaszach. W Nowej Zelandii trafia też do boil-upu, jednogarnkowego gulaszu.\nMaorysi nazywają ją wātakirihi albo kōwhitiwhiti i szeroko wykorzystywali jako gotowane warzywo oraz do zawijania potraw w hāngi (piecu ziemnym).",
-        "keeps": "Bardzo szybko więdnie, więc ugotuj ją w dniu zbioru albo następnego dnia, a do tego czasu trzymaj w papierowej torebce w lodówce. Gotowa zupa dobrze się mrozi.",
-        "source": "Rozpoznawanie i zasięg: VicFlora i NZ Plant Conservation Network. Zalecenia bezpieczeństwa: Dyrektor Generalny ds. Zdrowia Nowej Zelandii (NZ Director-General of Health), nowozelandzkie Ministerstwo Przemysłu Podstawowego (NZ Ministry for Primary Industries) i amerykańskie CDC. Szczwół plamisty: Weeds Australia i NZ Plant Conservation Network. Zastosowanie u Maorysów: Manaaki Whenua Landcare Research. Sezon: dane GBIF."
+        "keeps": "Bardzo szybko więdnie, więc ugotuj ją w dniu zbioru albo następnego dnia, a do tego czasu trzymaj w papierowej torebce w lodówce. Gotowa zupa dobrze się mrozi."
       }
     },
     "kawakawa": {
@@ -1113,8 +1046,7 @@
         "season": "Liście trzymają się krzewu przez cały rok, a sam krzew kwitnie od sierpnia do listopada. Dojrzałe pomarańczowe owoce najczęściej trafiają się od listopada do lutego, najwięcej w grudniu i styczniu, choć pojedyncze kłosy owoców można znaleźć też w innych porach roku.",
         "picking": "Kawakawa ma ogromne znaczenie kulturowe dla Maorysów. To jedna z najczęściej używanych roślin w rongoā Māori (medycynie maoryskiej), a uzdrowiciele sięgają po nią do dziś.\nZbieraj z szacunkiem: bierz po kilka liści z boków krzewu i nigdy nie ogałacaj go z liści. Na herbatę tradycyjnie wybiera się liście podziurawione przez owady. Dobrze je umyj i strząśnij z nich gąsienice.\nRośliny w parkach narodowych, rezerwatach i na innych terenach chronionych podlegają ochronie prawnej, więc tam ich nie zbieraj. Na terenie prywatnym zapytaj właściciela. Przestrzegaj każdego rāhui (miejscowego zakazu).",
         "kitchen": "Gdy masz pewność, że to kawakawa, dobrze umyj liście. Na herbatę gotuj kilka świeżych liści w wodzie do 10 minut, przecedź i pij od razu.\nLiście mają pieprzny smak. Wysuszone i zmielone posłużą jak pieprz do mięsa, możesz też aromatyzować nimi sosy.\nZ dojrzałych owoców tradycyjnie jadano tylko miękki miąższ, a liczne drobne nasiona wypluwano.\nW nowozelandzkim badaniu bezpieczeństwa szczury przez cztery tygodnie dostawały odpowiednik czterech filiżanek herbaty dziennie i nie wyrządziło im to szkody. To obiecujące, ale danych o bezpieczeństwie dla ludzi jest niewiele, więc pij tę herbatę tylko od czasu do czasu, a jeśli jesteś w ciąży, karmisz piersią albo przyjmujesz leki, najpierw zapytaj lekarza.",
-        "keeps": "Świeże liście zawinięte w wilgotną ściereczkę wytrzymają w lodówce kilka dni. Na dłużej wysusz je w piekarniku w niskiej temperaturze i przechowuj w całości albo zmielone w szczelnym słoiku.\nDojrzałe owoce są najlepsze w dniu zbioru.",
-        "source": "Rozpoznawanie i zasięg: NZ Plant Conservation Network i Flora of New Zealand. Herbata i zastosowania: Te Ara i Manaaki Whenua Landcare Research. Badanie bezpieczeństwa: Plant & Food Research (2019). Karaka: NZ Plant Conservation Network. Sezon: dane z GBIF i iNaturalist."
+        "keeps": "Świeże liście zawinięte w wilgotną ściereczkę wytrzymają w lodówce kilka dni. Na dłużej wysusz je w piekarniku w niskiej temperaturze i przechowuj w całości albo zmielone w szczelnym słoiku.\nDojrzałe owoce są najlepsze w dniu zbioru."
       }
     },
     "native_raspberry": {
@@ -1127,8 +1059,7 @@
         "season": "Różowe kwiaty otwierają się mniej więcej od listopada do lutego. Dojrzałe czerwone owoce pojawiają się od grudnia do marca, najwięcej w styczniu i lutym, a niektóre trzymają się aż do kwietnia.",
         "picking": "Zbieraj tylko dojrzałe, czerwone owoce, a zielone zostaw. Kolce są ostre, więc załóż coś z długim rękawem albo rękawice.\nTo roślina rodzima. W parkach narodowych Nowej Południowej Walii zrywanie i zbieranie roślin jest zabronione przez prawo, a inne stany mają własne przepisy, więc zanim zaczniesz zbierać w jakimkolwiek parku czy rezerwacie, sprawdź zasady. Na terenie prywatnym zapytaj właściciela.\nOmijaj owoce przy ścieżkach i drogach, gdzie pryskano jeżyny, a zebrane owoce umyj przed jedzeniem.",
         "kitchen": "Gdy masz pewność, że to malina australijska, jedz dojrzałe owoce świeże albo gotowane. Smakują trochę jak maliny, tylko są mniej słodkie.\nSpołeczności aborygeńskie w południowo-wschodniej Australii jadły te czerwone owoce na długo przed przybyciem osadników, którzy robili z nich dżem i placki. Możesz z nich zrobić dżem, sos albo nadzienie do ciasta.",
-        "keeps": "Owoce są miękkie i w lodówce wytrzymują dzień lub dwa. Zamrożone na tacy, a potem przesypane do woreczków, przetrwają znacznie dłużej. Dżem wytrzyma całe miesiące.",
-        "source": "Rozpoznawanie i zasięg: VicFlora, PlantNET i Castlemaine Flora. Jeżyna: Weeds Australia. Psianka koralowa: baza chwastów NZ Department of Conservation i klucz DELTA do rodzaju Solanum. Wykorzystanie w kuchni: Australian National Botanic Gardens. Zasady zbioru: NSW National Parks. Sezon: dane z GBIF i iNaturalist."
+        "keeps": "Owoce są miękkie i w lodówce wytrzymują dzień lub dwa. Zamrożone na tacy, a potem przesypane do woreczków, przetrwają znacznie dłużej. Dżem wytrzyma całe miesiące."
       }
     },
     "australian_chanterelle": {
@@ -1141,8 +1072,7 @@
         "season": "Pojawia się od grudnia do czerwca po ciepłym, obfitym deszczu, a najwięcej jest jej od późnego lata do jesieni. Susza wstrzymuje jej wzrost, a do tego kurka wydaje się omijać świeże pogorzeliska.",
         "picking": "Odcinaj ją u podstawy, a małe zostaw, żeby podrosły.\nW parkach narodowych zbieranie jest zabronione. W lasach państwowych zwykle możesz zebrać trochę na własny użytek, ale najpierw sprawdź miejscowe przepisy.\nNiewiele wiadomo o tym, jak jest pospolita, więc bierz tylko tyle, ile zjesz.",
         "kitchen": "Gdy masz pewność, że to ona, przyrządź ją na ciepło. Smakuje łagodniej niż europejska kurka, a niektórym wydaje się wręcz mdła.\nSmaż ją powoli na maśle, aż odparuje woda, a potem dodaj do jajek, makaronu albo risotto. Jest mała, więc nazbieraj garść.\nGłówny australijski przewodnik dla grzybiarzy wciąż zalicza ją do słabiej opisanych gatunków jadalnych, więc za pierwszym razem spróbuj tylko odrobiny.",
-        "keeps": "W papierowej torbie wytrzyma w lodówce dwa, trzy dni. Wcześniej usmażona dobrze się mrozi, ale po wysuszeniu robi się łykowata.",
-        "source": "Rozpoznawanie, zasięg i jadalność: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), NatureMapr i Wikipedia. Jadalna, ale słabo opisana: Wild Mushrooming (Pouliot i May). Austropaxillus: obserwacje grzybów z Australii Zachodniej. Sezon: dane GBIF."
+        "keeps": "W papierowej torbie wytrzyma w lodówce dwa, trzy dni. Wcześniej usmażona dobrze się mrozi, ale po wysuszeniu robi się łykowata."
       }
     },
     "warrigal_greens": {
@@ -1155,8 +1085,7 @@
         "season": "Liście ma przez cały rok, a najdelikatniejsze nowe przyrosty pojawiają się wiosną i latem po deszczu. W chłodne lub suche okresy roślina zwalnia wzrost, a starsze liście twardnieją i gorzknieją.",
         "picking": "Odszczypuj górne 10 cm młodych pędów, a roślinę zostaw w ziemi. Wydmy są delikatne, więc trzymaj się ścieżek i zbieraj z dużych płatów.\nW parkach narodowych zbiór jest zabroniony. Omijaj też plaże w pobliżu odpływów i wylotów kanalizacji deszczowej.",
         "kitchen": "Liście zawsze najpierw blanszuj: wrzuć je na 1–3 minuty do wrzącej wody, odcedź i wylej wodę. W ten sposób wypłuczesz większość szczawianów, które w dużych ilościach obciążają nerki.\nPotem używaj ich jak szpinaku: z czosnkiem i oliwą, w zapiekankach i tartach, w zupach albo w pesto.\nDojrzałe czerwone jagody Tetragonia implexicoma są słono-słodkie i można je jeść na surowo.",
-        "keeps": "Świeże wierzchołki wytrzymają w woreczku w lodówce dwa, trzy dni. Zblanszowane i mocno odciśnięte dobrze się mrożą.",
-        "source": "Rozpoznawanie i zastosowanie: Milkwood, Noosa's Native Plants i cykl o dzikiej żywności (bush food) w Canberra Daily. Wilczomlecz (Euphorbia paralias): Weeds Australia. Sezon: dane GBIF."
+        "keeps": "Świeże wierzchołki wytrzymają w woreczku w lodówce dwa, trzy dni. Zblanszowane i mocno odciśnięte dobrze się mrożą."
       }
     },
     "native_hedgehog": {
@@ -1169,8 +1098,7 @@
         "season": "Pojawia się przez zimę aż do wczesnej wiosny, głównie od czerwca do września, choć pojedyncze okazy wyrastają już w maju. W lasach jarrah wokół Perth najlepszym miesiącem jest sierpień.\nOwocniki długo nie gniją, więc mogą stać w lesie całymi tygodniami.",
         "picking": "Odcinaj go u podstawy, a maleńkie okazy zostaw, niech rosną.\nW parkach narodowych zbieranie jest zabronione. W Nowej Zelandii na gruntach Departamentu Ochrony Przyrody (Department of Conservation) potrzebujesz jego zgody. Gdzie indziej najpierw sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność, że to on, dobrze go przyrządź. Główny australijski przewodnik dla zbieraczy zalicza kolczaka australijskiego do swoich dziesięciu dzikich gatunków jadalnych. Spróbuj go gotować na wolnym ogniu w bulionie z kurczaka i czerwonym winie, aż płynu ubędzie o połowę, a potem dodaj kurczaka, warzywa i odrobinę śmietany.\nNowozelandzka baza danych Hidden Forest podaje jednak, że jego jadalność jest nieznana. Za pierwszym razem zjedz tylko trochę.",
-        "keeps": "W torebce dobrze się przechowuje w lodówce. Długo nie gnije, a owady go omijają.",
-        "source": "Rozpoznawanie i zasięg: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), Department of Biodiversity, Conservation and Attractions Australii Zachodniej i Landcare Research (Nowa Zelandia). Jadalność: Wild Mushrooming (Pouliot i May, recenzja w MykoWeb), blog zbieracza z Australii Zachodniej i Hidden Forest. Grzyby z kolcami: Fungimap i Wikipedia. Zasady zbioru: SBS, Gourmet Traveller i Department of Conservation. Sezon: dane z GBIF."
+        "keeps": "W torebce dobrze się przechowuje w lodówce. Długo nie gnije, a owady go omijają."
       }
     },
     "coral_tooth": {
@@ -1183,8 +1111,7 @@
         "season": "To grzyb jesienny i zimowy, notowany od lutego do lipca, najczęściej w kwietniu, maju i czerwcu. Lubi chłodną, wilgotną pogodę, zwłaszcza po długim okresie deszczów.",
         "picking": "Odetnij tylko część owocnika, a resztę zostaw, żeby dalej wytwarzała zarodniki. Nigdy nie zabieraj wszystkich owocników z jednego miejsca.\nW Nowej Zelandii to gatunek taonga i nie jest szczególnie pospolity, więc bierz niewiele.\nW parkach narodowych zbieranie jest zabronione. Na nowozelandzkich terenach chronionych potrzebujesz zgody Departamentu Ochrony Przyrody (Department of Conservation). W innych miejscach najpierw sprawdź miejscowe przepisy.",
         "kitchen": "Gdy masz pewność, że to ona, przyrządź ją na ciepło. Zbieraj młode, białe okazy, bo starsze, z żółknącymi kolcami, mogą być gorzkie.\nSmaż ją na maśle, aż nabierze złotej skórki, a potem dodaj czosnek i cytrynę albo wmieszaj do makaronu, risotto lub gęstej zupy typu chowder. Smak jest łagodny i słodkawy, trochę jak krab albo homar.\nDawne zapiski wymieniają pekepeke-kiore jako grzyb jadalny, ale zachowało się niewiele relacji o tym, jak jedli go Maorysi.",
-        "keeps": "Jest miękka i delikatna, więc przyrządź ją w ciągu dnia lub dwóch, a do tego czasu trzymaj w lodówce w papierowej torbie.",
-        "source": "Rozpoznawanie i siedlisko: One Hundred and One Forest Fungi of Eastern Australia (Lucidcentral), Hidden Forest, Landcare Research i mycologic.nz (Nowa Zelandia), MykoWeb, Zombie Myco i Wikipedia. Kuchnia: ABC News i mycologic.nz. Źródła o Maorysach: Landcare Research (Rauropi Whakaoranga) i Science Learning Hub. Zasady zbioru: Gourmet Traveller, mycologic.nz i Department of Conservation. Sezon: dane GBIF."
+        "keeps": "Jest miękka i delikatna, więc przyrządź ją w ciągu dnia lub dwóch, a do tego czasu trzymaj w lodówce w papierowej torbie."
       }
     },
     "cherry_plum": {
@@ -1197,8 +1124,7 @@
         "season": "Owoce dojrzewają latem, głównie od grudnia do lutego, a wcześniej, w sierpniu i wrześniu, drzewo pokrywa się białymi kwiatami.\nDojrzała śliwka jest w pełni wybarwiona, słodka i soczysta. Owoce dzikich drzew bywają małe i kwaśne, więc spróbuj jednej, zanim napełnisz torbę.",
         "picking": "Zrywaj dojrzałe śliwki ręcznie i bierz tylko tyle, ile wykorzystasz, zostawiając sporo dla ptaków i innych ludzi. Gałęzie są cierniste, więc sięgaj między nie ostrożnie.\nTo chwast, więc nigdy nie przenoś pestek ani siewek w nowe miejsca. Omijaj drzewa przycięte i pomalowane środkiem chwastobójczym.\nNa terenie prywatnym najpierw zapytaj o zgodę. W parkach narodowych zbieranie jest zabronione. Na nowozelandzkich terenach chronionych potrzebujesz zgody Departamentu Ochrony Przyrody (Department of Conservation).",
         "kitchen": "Najpierw spróbuj jednej śliwki: dojrzałe są dobre na surowo, a kwaśne lepiej nadają się do gotowania.\nUmyj owoce i przed gotowaniem wyjmij pestki. Na dżem gotuj śliwki z cukrem i sokiem z cytryny na wolnym ogniu przez około 20 minut. Można z nich zrobić także sos, syrop albo suszone płaty owocowego przecieru.\nNigdy nie rozgniataj pestek ani nie jedz ich jąder. Jądra i młode pędy zawierają amygdalinę i prunazynę, z których uwalnia się cyjanowodór. Liście też mogą być toksyczne.",
-        "keeps": "Dojrzałe śliwki trzymaj w lodówce i zjedz w ciągu kilku dni. Owoce bez pestek dobrze się mrożą, a dżem w wyparzonych słoikach przechowuj w chłodnym, ciemnym miejscu.",
-        "source": "Rozpoznawanie i zasięg: WeedScan, NZ Plant Conservation Network, Flora of New Zealand i Weeds of Melbourne. Gatunki podobne: Weedbusters i Environment Canterbury. Zbiór i dżem: Diego Bonetto. Pestki: Plants For A Future. Odmiany o purpurowych liściach: Royal Horticultural Society. Sezon: dane GBIF."
+        "keeps": "Dojrzałe śliwki trzymaj w lodówce i zjedz w ciągu kilku dni. Owoce bez pestek dobrze się mrożą, a dżem w wyparzonych słoikach przechowuj w chłodnym, ciemnym miejscu."
       }
     },
     "bunya": {
@@ -1211,8 +1137,7 @@
         "season": "Szyszki spadają od stycznia do marca, około półtora roku po zapyleniu.\nDrzewo obficie owocuje tylko mniej więcej co trzy lata, a poszczególne drzewa nie robią tego równocześnie. Zdarzają się sezony, kiedy znajdziesz bardzo niewiele. Od listopada obserwuj drzewa, żeby zobaczyć, na których wiszą duże szyszki.",
         "picking": "W sezonie szyszek nigdy nie stój ani nie siadaj pod araukarią Bidwilla. Szyszka może ważyć do 10 kg i spada z dużej wysokości. Zanim podejdziesz, spójrz w górę.\nDopóki na drzewie wiszą szyszki, zostaw drzewo w spokoju i nie wspinaj się na nie. Ogrody i parki czasem odgradzają teren pod drzewem linami, więc nie wchodź za liny.\nW parkach narodowych zbieranie jest zabronione. W przypadku drzew w parkach i przy ulicach najpierw sprawdź przepisy lokalnego samorządu. Bierz tyle, ile potrzebujesz, i zostaw coś dla innych.",
         "kitchen": "Na surowo orzechy są ziarniste i mdłe, dlatego zawsze przyrządzaj je na ciepło. Najpierw otwórz szyszkę: susz ją przez tydzień lub dwa, a potem w rękawicach rozerwij łuski.\nW łupinie każdego orzecha zrób głębokie nacięcie, inaczej orzech może się rozerwać. Gotuj orzechy w łupinach przez około 30 minut albo piecz je w temperaturze 180–200 °C przez 15–30 minut, a gdy ostygną, obierz je z łupin.\nOrzech smakuje jak łagodny kasztan albo ziemniak i może zastąpić ziemniaki w zupach i gulaszach albo orzeszki piniowe w pesto. Upieczony i zmielony daje bezglutenową mąkę do chleba i ciastek. Z czerwonej wody po gotowaniu można zrobić herbatę.",
-        "keeps": "Orzechy najdłużej wytrzymują w całej szyszce. Surowe, wyłuskane orzechy pleśnieją w temperaturze pokojowej, a świeże wytrzymają w lodówce tydzień lub dłużej. Ugotowane w łupinach i zamrożone przetrwają rok, a nawet dłużej.",
-        "source": "Rozpoznawanie i zasięg: ANPSA, Gymnosperm Database i Wikipedia. Gatunki podobne, szyszki i kuchnia: Bush Food Forager. Kuchnia i bezpieczeństwo: Jerry Coleby-Williams. Uczty bunya: State Library of Queensland i Koori History. Liny i ogrodzenia: Australian Botanic Garden Mount Annan. Parki narodowe: NSW National Parks. Sezon: dane GBIF."
+        "keeps": "Orzechy najdłużej wytrzymują w całej szyszce. Surowe, wyłuskane orzechy pleśnieją w temperaturze pokojowej, a świeże wytrzymają w lodówce tydzień lub dłużej. Ugotowane w łupinach i zamrożone przetrwają rok, a nawet dłużej."
       }
     }
   }

@@ -8,15 +8,12 @@ import styles from './Guide.module.scss';
 export function GuidePart({
   title,
   children,
-  warning = false,
 }: {
-  title: ReactNode;
+  title: string;
   children: ReactNode;
-  /** In the notice's colours: what could poison someone. */
-  warning?: boolean;
 }) {
   return (
-    <section className={cn(report.section, warning && styles.warning)}>
+    <section className={report.section}>
       <div className={report.intro}>
         <h2>{title}</h2>
       </div>
@@ -59,19 +56,5 @@ export function GuideTexts({
         </section>
       ))}
     </div>
-  );
-}
-
-/** Where the texts come from, in small under the parts. */
-export function GuideSource({ children }: { children: ReactNode }) {
-  return (
-    <p
-      className={cn(
-        'text-xs leading-relaxed text-muted-foreground',
-        styles.source
-      )}
-    >
-      {children}
-    </p>
   );
 }

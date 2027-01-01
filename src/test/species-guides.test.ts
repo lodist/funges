@@ -2,14 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SPECIES_DATA } from '@/data/species';
 
 const LOCALES = ['en', 'de', 'es', 'fr', 'it', 'pt', 'pl', 'ru'] as const;
-const REQUIRED = [
-  'identify',
-  'habitat',
-  'season',
-  'picking',
-  'kitchen',
-  'source',
-];
+const REQUIRED = ['identify', 'habitat', 'season', 'picking', 'kitchen'];
 
 type SpeciesFile = {
   list_of_species: Record<string, { guide?: Record<string, string> }>;

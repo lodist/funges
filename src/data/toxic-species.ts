@@ -49,7 +49,8 @@ export interface ToxicSpecies {
   /**
    * Checks for one catalog species where `checkKeys` (written for another) would
    * mislead: the jack-o'-lantern's gills-not-ridges check is about chanterelles,
-   * and oysters have true gills too. The species sheet shows these instead.
+   * and oysters have true gills too. A species' page shows these instead; the
+   * note of a critical confusion where it says it best.
    */
   checksFor?: Partial<Record<string, string[]>>;
   /**
@@ -144,6 +145,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
     reasonKey: 'toxicity.mechanisms.amatoxin',
     checkKeys: ['toxicity.checks.overallSize', 'toxicity.checks.ringAndStem'],
     confusedWithSpeciesIds: ['parasol'],
+    checksFor: { parasol: ['toxicity.critical.lepiotaMacrolepiota'] },
     // The spike measured this pair at 13% top-1 confusion — 4x any other, and
     // one side of it is lethal. This is the single most dangerous confusion the
     // evaluation found.
@@ -227,6 +229,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
     reasonKey: 'toxicity.mechanisms.amatoxin',
     checkKeys: ['toxicity.checks.volva', 'toxicity.checks.gillColour'],
     confusedWithSpeciesIds: ['giant_puffball'],
+    checksFor: { giant_puffball: ['toxicity.critical.puffballPair'] },
     criticalConfusions: [
       {
         catalogId: 'giant_puffball',
@@ -242,6 +245,11 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
     reasonKey: 'toxicity.mechanisms.amatoxin',
     checkKeys: ['toxicity.checks.volva', 'toxicity.checks.gillColour'],
     confusedWithSpeciesIds: ['giant_puffball', 'matsutake'],
+    checksFor: {
+      giant_puffball: ['toxicity.critical.puffballPair'],
+      // A matsutake has white gills, a white print and a ring too.
+      matsutake: ['toxicity.checks.volva'],
+    },
     criticalConfusions: [
       {
         catalogId: 'giant_puffball',
@@ -287,6 +295,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
     reasonKey: 'toxicity.mechanisms.colchicine',
     checkKeys: ['toxicity.checks.smell', 'toxicity.checks.leafArrangement'],
     confusedWithSpeciesIds: ['garlic', 'ramps'],
+    checksFor: { ramps: ['toxicity.critical.rampsPair'] },
     criticalConfusions: [
       { catalogId: 'ramps', noteKey: 'toxicity.critical.rampsPair' },
     ],
@@ -299,7 +308,10 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
     reasonKey: 'toxicity.mechanisms.cardiacGlycoside',
     checkKeys: ['toxicity.checks.smell', 'toxicity.checks.leafArrangement'],
     confusedWithSpeciesIds: ['garlic', 'ramps', 'lingonb'],
-    checksFor: { lingonb: ['toxicity.checks.plantHabit'] },
+    checksFor: {
+      lingonb: ['toxicity.checks.plantHabit'],
+      ramps: ['toxicity.critical.rampsPair'],
+    },
     criticalConfusions: [
       { catalogId: 'ramps', noteKey: 'toxicity.critical.rampsPair' },
     ],
@@ -337,8 +349,14 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'watercress',
     ],
     checksFor: {
-      wild_fennel: ['toxicity.checks.hemlockFennel'],
-      watercress: ['toxicity.checks.hemlockWatercress'],
+      wild_fennel: [
+        'toxicity.checks.hemlockFennel',
+        'toxicity.critical.hemlockPair',
+      ],
+      watercress: [
+        'toxicity.checks.hemlockWatercress',
+        'toxicity.critical.hemlockPair',
+      ],
     },
     criticalConfusions: [
       { catalogId: 'wild_fennel', noteKey: 'toxicity.critical.hemlockPair' },
@@ -626,6 +644,10 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.sporePrint',
     ],
     confusedWithSpeciesIds: ['giant_puffball', 'matsutake'],
+    checksFor: {
+      giant_puffball: ['toxicity.critical.puffballPair'],
+      matsutake: ['toxicity.checks.volva'],
+    },
     criticalConfusions: [
       {
         catalogId: 'giant_puffball',
@@ -646,6 +668,10 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.sporePrint',
     ],
     confusedWithSpeciesIds: ['giant_puffball', 'matsutake'],
+    checksFor: {
+      giant_puffball: ['toxicity.critical.puffballPair'],
+      matsutake: ['toxicity.checks.volva'],
+    },
     criticalConfusions: [
       {
         catalogId: 'giant_puffball',
@@ -665,6 +691,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.capWarts',
     ],
     confusedWithSpeciesIds: ['matsutake'],
+    checksFor: { matsutake: ['toxicity.critical.matsutakeSmithiana'] },
     criticalConfusions: [
       {
         catalogId: 'matsutake',
@@ -697,6 +724,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.smellCompare',
     ],
     confusedWithSpeciesIds: ['parasol'],
+    checksFor: { parasol: ['toxicity.critical.lepiotaMacrolepiota'] },
   },
   {
     id: 'lepiota-subincarnata',
@@ -710,6 +738,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.sporePrint',
     ],
     confusedWithSpeciesIds: ['parasol'],
+    checksFor: { parasol: ['toxicity.critical.lepiotaMacrolepiota'] },
   },
   {
     id: 'pholiotina-rugosa',
@@ -947,6 +976,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.smell',
     ],
     confusedWithSpeciesIds: ['garlic'],
+    checksFor: { garlic: ['toxicity.critical.veratrumPair'] },
     criticalConfusions: [
       { catalogId: 'garlic', noteKey: 'toxicity.critical.veratrumPair' },
     ],
@@ -963,6 +993,10 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.smell',
     ],
     confusedWithSpeciesIds: ['garlic', 'ramps'],
+    checksFor: {
+      garlic: ['toxicity.critical.veratrumPair'],
+      ramps: ['toxicity.critical.rampsPair'],
+    },
     criticalConfusions: [
       { catalogId: 'ramps', noteKey: 'toxicity.critical.rampsPair' },
     ],
@@ -979,6 +1013,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.smell',
     ],
     confusedWithSpeciesIds: ['garlic'],
+    checksFor: { garlic: ['toxicity.critical.veratrumPair'] },
   },
 
   // --- sibling species in wholly-dangerous genera. A test asserting that
@@ -1184,6 +1219,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
     reasonKey: 'toxicity.mechanisms.coprine',
     checkKeys: ['toxicity.checks.capScales', 'toxicity.checks.ringAndStem'],
     confusedWithSpeciesIds: ['shaggy_mane'],
+    checksFor: { shaggy_mane: ['toxicity.critical.inkCapAlcohol'] },
     criticalConfusions: [
       { catalogId: 'shaggy_mane', noteKey: 'toxicity.critical.inkCapAlcohol' },
     ],
@@ -1228,6 +1264,7 @@ export const TOXIC_SPECIES: ToxicSpecies[] = [
       'toxicity.checks.smell',
     ],
     confusedWithSpeciesIds: ['ramps'],
+    checksFor: { ramps: ['toxicity.critical.rampsPair'] },
     criticalConfusions: [
       { catalogId: 'ramps', noteKey: 'toxicity.critical.rampsPair' },
     ],

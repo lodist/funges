@@ -315,9 +315,6 @@ function speciesPage(
           )
           .join('')}</ul></section>`
       : '',
-    guide('source')
-      ? `<p>${escape(`${t('species', 'guide.source')}: ${guide('source')}`)}</p>`
-      : '',
     `<p>${escape(t('species', 'safetyWarning'))}</p>`,
     atlas ? speciesSeasons(species.id, lang, atlas) : '',
     speciesLinks(lang),
@@ -367,9 +364,6 @@ function cropPage(crop: (typeof CROPS)[number], lang: IndexedLanguage): Page {
           .map(p => `<li>${escape(`${p.name}. ${p.fix}`)}</li>`)
           .join('')}</ul></section>`
       : '',
-    `<p>${escape(
-      `${t('huerta', 'sheet.source')} ${t('huerta', `grow.${crop.id}.source`)}`.trim()
-    )}</p>`,
     `<p>${escape(t('huerta', 'page.signIn'))}</p>`,
     cropLinks(lang),
   ];

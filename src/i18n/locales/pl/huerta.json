@@ -491,7 +491,6 @@
       "perennial_all": "Przez cały rok, co roku",
       "spring_flowers_at": "Pierwsze kwiaty wiosną po posadzeniu: {{month}}"
     },
-    "source": "Dane o uprawie: RHS, UC ANR i instrukcje siewu producentów nasion.",
     "year": "Rok uprawy: {{place}} i okolice",
     "viewOnMap": "Pokaż na mapie",
     "viewOnCalendar": "Pokaż w kalendarzu"
@@ -560,8 +559,7 @@
           "name": "Główki bez ząbków",
           "fix": "Zamiast ząbków wyrasta jedna okrągła główka, najczęściej dlatego, że zima była za ciepła. Taka główka nadal nadaje się do jedzenia. Następnym razem posadź czosnek jesienią."
         }
-      ],
-      "source": "Uprawa czosnku: RHS. Ile roślin: Kansas State Extension. pH: University of Minnesota Extension."
+      ]
     },
     "broad_beans": {
       "about": "Bób daje plon wcześniej niż fasola: duże, delikatne ziarna w grubych strąkach. Wysiewaj go jesienią albo od końca zimy do wiosny. Wysokie odmiany potrzebują podpory: wbij palik w każdym rogu rzędu i rozciągnij wokół nich sznurek. Gdy zawiążą się pierwsze strąki, uszczknij wierzchołki roślin, żeby nie zagnieździła się na nich czarna mszyca.",
@@ -582,8 +580,7 @@
           "name": "Myszy",
           "fix": "Nasiona wysiane do gruntu jesienią i zimą znikają, bo myszy je wykopują i zjadają. Zamiast tego wysiej je do doniczek pod osłonami, a potem wysadź rozsadę do gruntu."
         }
-      ],
-      "source": "Uprawa bobu: RHS. pH: Oregon State University i University of Connecticut Extension."
+      ]
     },
     "lettuce": {
       "about": "Z sałaty liściowej możesz zrywać po kilka liści przez wiele tygodni. Odmiany główkowe ścina się w całości, gdy główka jest już zwarta. W chłodzie sałata rośnie szybko, ale w upale wybija w pędy kwiatostanowe. Dlatego wysiewaj krótki rząd co dwa–trzy tygodnie, a nie wszystko naraz.",
@@ -604,8 +601,7 @@
           "name": "Mączniak rzekomy",
           "fix": "Przy chłodnej, wilgotnej pogodzie na wierzchu liści pojawiają się kanciaste, żółte plamy, a pod spodem biały nalot. Sadź rośliny w odstępach, żeby powietrze mogło krążyć, i podlewaj glebę, a nie liście. Usuwaj porażone liście."
         }
-      ],
-      "source": "Uprawa sałaty: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Washington State University Extension."
+      ]
     },
     "lambs_lettuce": {
       "about": "Roszponka to drobne warzywo sałatowe, które dobrze znosi chłód i daje łagodne w smaku liście jesienią, zimą i wczesną wiosną, kiedy świeżych warzyw jest niewiele. Rośnie powoli i nisko przy ziemi, więc dbaj, żeby grządka była odchwaszczona. W ciepłej glebie nasiona nie wschodzą. Dlatego roszponkę wysiewa się głównie późnym latem i wczesną jesienią.",
@@ -626,8 +622,7 @@
           "name": "Nasiona nie wschodzą",
           "fix": "Nic nie wschodzi, bo powyżej około 21 °C nasiona po prostu leżą w uśpieniu i czekają. Wysiej je jeszcze raz, gdy zrobi się chłodniej. Do pojawienia się siewek utrzymuj glebę wilgotną."
         }
-      ],
-      "source": "Uprawa roszponki: RHS i Utah State University Extension. pH i przechowywanie: Utah State University Extension."
+      ]
     },
     "rocket": {
       "about": "Liście rukoli o pieprznym smaku są gotowe do zbioru od czterech do sześciu tygodni po siewie. Rukola siewna żyje tylko jeden sezon i szybko zakwita, więc wysiewaj ją po trochu co kilka tygodni. Dzika rukola odrasta co roku i daje liście przez całe lato i jesień.",
@@ -648,8 +643,7 @@
           "name": "Ślimaki",
           "fix": "Zjadają siewki i młode rośliny. Zbieraj je o zmierzchu i chroń siewki, gdy jest wilgotno."
         }
-      ],
-      "source": "Uprawa rukoli: RHS. pH: University of Delaware i Oregon State University Extension."
+      ]
     },
     "spinach": {
       "about": "Młode listki szpinaku możesz zbierać już około miesiąca po siewie, a w pełni wyrośnięte liście po mniej więcej dwóch miesiącach. Szpinak lubi chłód, a w upale i przy długim letnim dniu wybija w pędy kwiatostanowe. Dlatego wysiewaj go wiosną i późnym latem. Na lato wybierz odmianę odporną na wybijanie w pędy, czyli taką, która nie spieszy się z kwitnieniem.",
@@ -670,8 +664,7 @@
           "name": "Ślimaki",
           "fix": "Ślimaki zjadają miękkie, młode liście. Zbieraj je o zmierzchu i podlewaj rano. Usuwaj też chwasty."
         }
-      ],
-      "source": "Uprawa szpinaku: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Washington State University Extension. Mrożenie: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "peas": {
       "about": "Jedne odmiany grochu są do łuskania. Inne, czyli groszek cukrowy o płaskich albo mięsistych strąkach, je się razem ze strąkiem. Wysiewaj od wczesnej wiosny. Wszystkie odmiany oprócz najniższych wspinają się za pomocą drobnych, skręconych wąsów, więc od początku daj im podporę: siatkę albo chrust.",
@@ -692,8 +685,7 @@
           "name": "Myszy i ptaki",
           "fix": "Myszy wykopują nasiona, a gołębie zjadają młode rośliny. Wysiewaj nasiona do doniczek pod osłonami, a rzędy chroń siatką."
         }
-      ],
-      "source": "Uprawa grochu: RHS. Ile roślin: Kansas State Extension. pH: University of Minnesota Extension."
+      ]
     },
     "radish": {
       "about": "Żadne warzywo korzeniowe nie rośnie szybciej. Rzodkiewki są chrupiące, pikantne i gotowe do zbioru od czterech do sześciu tygodni po siewie. Wysiewaj krótki rząd co dwa tygodnie, a będziesz mieć je bez przerwy. Najlepiej udają się siewy wiosenne i późnoletnie, bo w letnim upale rośliny zakwitają, a rzodkiewki robią się ostre. Świetnie wypełniają luki między wolniej rosnącymi warzywami.",
@@ -714,8 +706,7 @@
           "name": "Popękane albo łykowate rzodkiewki",
           "fix": "Rzodkiewki pękają przy nierównym podlewaniu, a łykowacieją, gdy są za stare. Podlewaj regularnie i zbieraj je, gdy mają około 2,5 cm średnicy. Popękane nadal nadają się do jedzenia."
         }
-      ],
-      "source": "Uprawa rzodkiewki: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+      ]
     },
     "carrot": {
       "about": "Marchew potrzebuje luźnej gleby bez kamieni. Kamienie, grudy i świeży obornik sprawiają, że korzenie rozwidlają się na kilka odnóg. Wysiewaj nasiona rzadko, od razu na miejsce stałe. Siewki są drobne i na początku rosną powoli, więc pilnuj, żeby w rzędzie nie było chwastów.",
@@ -736,8 +727,7 @@
           "name": "Popękane korzenie",
           "fix": "Wzdłuż korzeni pojawiają się pęknięcia, gdy po okresie suszy przychodzi ulewa albo obfite podlewanie. W czasie długiej suszy podlewaj obficie i regularnie."
         }
-      ],
-      "source": "Uprawa marchwi: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Wielkość donicy: University of Illinois Extension. Przechowywanie: University of Missouri Extension."
+      ]
     },
     "parsnip": {
       "about": "Pasternak rośnie w ziemi od wiosny aż do zimy, a po przymrozkach jest słodszy. Co roku kupuj świeże nasiona, bo stare słabo kiełkują. Nawet świeże wschodzą dopiero po dwóch do czterech tygodniach. W słońcu liście mogą wywołać pęcherze na skórze, więc przy pieleniu zakładaj rękawice i ubranie z długimi rękawami.",
@@ -758,8 +748,7 @@
           "name": "Puste miejsca w rzędzie",
           "fix": "Puste miejsca w rzędzie biorą się ze starych nasion albo zimnej, mokrej gleby. Używaj świeżych nasion i poczekaj, aż gleba się ogrzeje. Wysiewaj po kilka nasion w jedno miejsce i zostawiaj najsilniejszą siewkę."
         }
-      ],
-      "source": "Uprawa pasternaku: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+      ]
     },
     "beetroot": {
       "about": "Burak ćwikłowy daje słodkie korzenie i młode liście do sałatek. Każde nasiono to tak naprawdę kłębek, z którego wyrasta kilka siewek. Nadmiarowe siewki wcześnie wyrwij albo zostaw je w małej kępce, żeby wyrosły z nich młode buraczki. Wysiewaj po trochu co kilka tygodni od wiosny do połowy lata. Do przechowywania nadają się korzenie z letnich siewów.",
@@ -780,8 +769,7 @@
           "name": "Mączniak rzekomy",
           "fix": "Przy wilgotnej pogodzie na liściach pojawiają się bladożółte plamy, a pod spodem szarofioletowa pleśń. Usuwaj porażone liście i zostawiaj odstępy między roślinami, żeby powietrze mogło krążyć. Podlewaj glebę, a nie liście."
         }
-      ],
-      "source": "Uprawa buraka ćwikłowego: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+      ]
     },
     "turnip": {
       "about": "Rzepa daje okrągłe korzenie i delikatne młode liście. Wczesne odmiany są gotowe po około sześciu tygodniach. Wiosną wysiewaj ją często i po trochu, a potem jeszcze raz późnym latem, żeby mieć korzenie jesienią i zimą. Potrzebuje stałej wilgotności. W suchej glebie korzenie zostają małe i łykowate, a rośliny wcześnie zakwitają.",
@@ -802,8 +790,7 @@
           "name": "Ślimaki",
           "fix": "Siewki są zjadane w nocy, a dookoła widać ślady śluzu. Chroń młode rośliny, zwłaszcza przy wilgotnej pogodzie."
         }
-      ],
-      "source": "Uprawa rzepy: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension."
+      ]
     },
     "chard": {
       "about": "Boćwina ma duże liście na grubych, białych, czerwonych albo żółtych ogonkach. Zbierasz ją od lata, dopóki nie zatrzymają jej chłody, a potem znowu wiosną. Jeden siew daje plon przez wiele miesięcy. Wolniej niż szpinak wybija też w pędy kwiatostanowe, dlatego jest jednym z najłatwiejszych warzyw liściowych.",
@@ -824,8 +811,7 @@
           "name": "Mączniak rzekomy",
           "fix": "Na zbyt gęsto rosnących roślinach przy wilgotnej pogodzie pojawiają się blade plamy, a pod spodem szary nalot. Zachowaj odpowiednie odstępy między roślinami i usuwaj porażone liście."
         }
-      ],
-      "source": "Uprawa boćwiny: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: Washington State University Extension. Mrożenie: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "chicory": {
       "about": "Wszystkie te gorzkie sałaty należą do jednej rodziny. Radicchio tworzy zwartą, czerwoną główkę, a cykoria typu „głowa cukru” wysoką, zieloną. Endywia kędzierzawa i szerokolistna (eskariola) tworzą luźną rozetę liści, którą osłania się przed światłem, żeby złagodzić jej smak. Wysiane na początku lata dają liście od późnego lata do jesieni. Wysiane do gruntu zbyt wcześnie wiosną często wybijają w pędy i zakwitają.",
@@ -846,8 +832,7 @@
           "name": "Gnicie pod osłoną",
           "fix": "Wewnętrzne liście gniją, jeśli środek rozety jest pod osłoną mokry. Przykrywaj tylko suche rośliny i po kilka naraz. Często je sprawdzaj."
         }
-      ],
-      "source": "Uprawa radicchio i endywii: RHS. Ile roślin: University of Missouri Extension. pH: University of Arkansas Extension."
+      ]
     },
     "kale": {
       "about": "Jarmuż daje liście od jesieni przez całą zimę, a mróz sprawia, że są słodsze. To najodporniejsze i najmniej kapryśne z warzyw kapustnych. Chroń go przed gąsienicami i gołębiami, a z każdej rośliny będziesz zbierać wiele razy.",
@@ -868,8 +853,7 @@
           "name": "Gołębie",
           "fix": "Zimą gołębie wyszarpują liście, aż zostają z nich tylko ogonki i nerwy. Przykryj rośliny siatką rozpiętą na łukach albo tyczkach tak, żeby nie dotykała liści."
         }
-      ],
-      "source": "Uprawa jarmużu: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Washington State University Extension. Mrożenie: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "cabbage": {
       "about": "Są odmiany wiosenne, letnie, jesienne i zimowe, więc kapustę możesz ścinać przez większą część roku. Lubi żyzną, dobrze osiadłą glebę. Chroń ją przed gąsienicami, gołębiami i śmietką kapuścianą. Nie sadź jej tam, gdzie w ciągu ostatnich dwóch lat rosło jakiekolwiek warzywo kapustne.",
@@ -890,8 +874,7 @@
           "name": "Kiła kapusty",
           "fix": "Rośliny pozostają małe i więdną w ciepłe dni, a ich korzenie są zgrubiałe i guzowate. Choroby nie da się wyleczyć, a w glebie utrzymuje się latami, więc kwaśną glebę wapnuj, a kapustę co roku sadź w innym miejscu. Rozsadę produkuj w doniczkach, żeby trafiała na grządkę z mocnymi korzeniami, albo uprawiaj odmiany odporne."
         }
-      ],
-      "source": "Uprawa i przechowywanie kapusty: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Washington State University Extension."
+      ]
     },
     "cauliflower": {
       "about": "Każda roślina tworzy pośrodku jedną białą główkę, nazywaną różą. Kalafior jest najbardziej wymagający ze wszystkich warzyw kapustnych. Wszystko, co hamuje jego wzrost, na przykład sucha gleba, zbyt luźna ziemia albo spóźnione sadzenie, sprawia, że za wcześnie zawiązuje małe róże. Dlatego dbaj, żeby rósł równomiernie. W donicy uprawiaj odmianę miniaturową.",
@@ -912,8 +895,7 @@
           "name": "Gąsienice bielinków",
           "fix": "Od wczesnego lata do jesieni znajdujesz dziury w liściach i zielone gąsienice. Od dnia sadzenia okryj rośliny gęstą siatką przeciw owadom. Ścieraj skupiska żółtych jaj ze spodu liści."
         }
-      ],
-      "source": "Uprawa i przechowywanie kalafiora: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: University of Minnesota Extension."
+      ]
     },
     "broccoli": {
       "about": "Jadalną częścią brokułu jest główka z zielonych pąków kwiatowych. Po ścięciu głównej główki przez wiele tygodni wyrastają boczne pędy. Zbieraj, zanim pąki rozwiną się w żółte kwiaty, co przy ciepłej pogodzie dzieje się szybko. Brokuł pędowy to odporniejszy rodzaj, który przetrwa zimę i daje plon wiosną.",
@@ -934,8 +916,7 @@
           "name": "Gołębie",
           "fix": "Gołębie wyszarpują liście, aż zostają z nich tylko ogonki i nerwy. Przykryj rośliny siatką rozpiętą na łukach albo tyczkach tak, żeby nie dotykała liści."
         }
-      ],
-      "source": "Uprawa i przechowywanie brokułów: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: Washington State University Extension. Wielkość donicy: Texas A&M AgriLife Extension."
+      ]
     },
     "brussels_sprouts": {
       "about": "Główki brukselki wyrastają wzdłuż wysokiej łodygi, a zbierasz je przez całą jesień i zimę. Najsłodsze są po przymrozkach. Rośliny długo zajmują grządkę i potrzebują ubitej gleby. Przed sadzeniem udepcz ziemię i mocno dociśnij każdą roślinę, bo inaczej główki będą luźne.",
@@ -956,8 +937,7 @@
           "name": "Kiła kapusty",
           "fix": "Rośliny pozostają małe i więdną w ciepłe dni. Ich korzenie są zgrubiałe i guzowate. Choroby nie da się wyleczyć, a w glebie utrzymuje się latami, więc kwaśną glebę wapnuj, aż osiągnie co najmniej pH 6,5. Co roku przenoś te warzywa na inną grządkę, a rozsadę produkuj w doniczkach, żeby trafiała do gruntu z mocnymi korzeniami."
         }
-      ],
-      "source": "Uprawa i przechowywanie brukselki: RHS. Ile roślin: Kansas State Extension. pH: University of Georgia Extension. Mrożenie: National Center for Home Food Preservation (University of Georgia)."
+      ]
     },
     "kohlrabi": {
       "about": "Jadalną częścią kalarepy jest zgrubiała łodyga, chrupiąca bulwa tuż nad ziemią. Smakuje jak łagodna, słodka kapusta. Kalarepa rośnie szybko, więc od wiosny do późnego lata wysiewaj krótki rząd co kilka tygodni, a nie wszystko naraz. Zbieraj ją młodą, bo przerośnięta bulwa łykowacieje.",
@@ -978,8 +958,7 @@
           "name": "Łykowate bulwy",
           "fix": "Miąższ robi się twardy i włóknisty po gorącej, suchej pogodzie albo gdy zbierasz za późno. Podlewaj w czasie suszy i zbieraj, zanim bulwa przerośnie piłkę tenisową."
         }
-      ],
-      "source": "Uprawa kalarepy: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+      ]
     },
     "onion_sets": {
       "about": "Dymka to małe cebulki wyhodowane w poprzednim roku. Sadzisz je, a z nich wyrastają cebule pełnej wielkości. To najłatwiejszy sposób uprawy cebuli. Wciśnij każdą cebulkę w ziemię tak, żeby wystawał tylko czubek, i dociśnij glebę, żeby ptaki ich nie powyciągały.",
@@ -1000,8 +979,7 @@
           "name": "Śmietka cebulanka",
           "fix": "Młode rośliny żółkną, więdną i zamierają, a larwy zjadają korzenie i cebulę. Wykop porażone rośliny i zniszcz je. Okryj uprawę gęstą siatką przeciw owadom."
         }
-      ],
-      "source": "Uprawa cebuli: RHS. Ile roślin: Kansas State Extension. pH: University of Connecticut Extension."
+      ]
     },
     "onion": {
       "about": "Cebula z siewu przechowuje się przez zimę. Jest tańsza niż dymka (małe cebulki, które sadzi się zamiast nasion) i ma więcej odmian. Rzadziej też wybija w pędy, czyli za wcześnie zakwita. Wysiewaj ją wczesną wiosną, w domu albo od razu do rzędu w gruncie. Przerywaj siewki w dwóch etapach, żeby każda cebula miała miejsce.",
@@ -1022,8 +1000,7 @@
           "name": "Chwasty",
           "fix": "Siewki cebuli są cienkie i rosną powoli, więc chwasty szybko je zagłuszają. Póki są małe, często odchwaszczaj grządkę ręcznie."
         }
-      ],
-      "source": "Uprawa cebuli: RHS. Ile roślin: Kansas State Extension. pH: University of Connecticut Extension."
+      ]
     },
     "leek": {
       "about": "Pory możesz wykopywać od późnego lata przez całą zimę. Wysiewaj je na rozsadnik albo do doniczek. Gdy młode rośliny mają mniej więcej grubość ołówka, przesadź je do głębokich dołków zrobionych sadzikiem, czyli zaostrzonym kołkiem do sadzenia. Każdy dołek napełnij wodą. Dzięki głębokiemu sadzeniu biała część pora będzie długa.",
@@ -1044,8 +1021,7 @@
           "name": "Wgryzka szczypiorka",
           "fix": "Gąsienice drążą korytarze w liściach i zostawiają białe, papierowate plamy. Odetnij uszkodzone liście. Ta sama gęsta siatka nie dopuści motyla do roślin."
         }
-      ],
-      "source": "Uprawa pora: RHS. pH: University of Connecticut Extension."
+      ]
     },
     "celery": {
       "about": "Najłatwiejszy w uprawie jest seler naciowy samobielący, którego ogonki pozostają jasne bez osłaniania. Sadź go w zwartym bloku, a nie w rzędzie, żeby rośliny wzajemnie ocieniały sobie ogonki. Seler potrzebuje ciepła i stałej wilgotności. Młode rośliny, które długo stoją w temperaturze poniżej 10 °C, mogą zakwitnąć i zawiązać nasiona, więc wysadzaj je do gruntu dopiero wtedy, gdy noce są już stale łagodne.",
@@ -1066,8 +1042,7 @@
           "name": "Ślimaki",
           "fix": "Ślimaki uwielbiają seler i zjadają zarówno młode rośliny, jak i ogonki. Chroń rośliny, zwłaszcza przy wilgotnej pogodzie."
         }
-      ],
-      "source": "Uprawa selera naciowego: RHS. pH: University of Connecticut i University of Maryland Extension."
+      ]
     },
     "fennel": {
       "about": "Koper włoski bulwiasty tworzy u nasady liści zgrubiałą bulwę o anyżowym smaku. Największym kłopotem jest wybijanie w pędy, czyli kwitnienie zamiast tworzenia bulwy. Żeby tego uniknąć, wysiewaj go na początku lata, a nie wiosną, i wybierz odmianę odporną na wybijanie w pędy. Wysiewaj nasiona do multiplatów, czyli tacek z osobnymi komórkami, żeby nie naruszać korzeni. Gdy nasada zacznie grubieć, obsyp ją ziemią, żeby bulwa pozostała biała i słodka.",
@@ -1084,8 +1059,7 @@
           "name": "Ślimaki",
           "fix": "Zjadają siewki i młode rośliny. Chroń rośliny przy wilgotnej pogodzie. Odchwaszczaj wokół nich ręcznie, bo w chwastach ślimaki znajdują kryjówkę."
         }
-      ],
-      "source": "Uprawa kopru włoskiego bulwiastego: RHS. pH: Utah State University i University of Arkansas Extension."
+      ]
     },
     "potato": {
       "about": "Wczesne ziemniaki są gotowe na początku lata. Późne wykopuje się jesienią i można je przechowywać przez całą zimę. W czasie wzrostu co kilka tygodni obsypuj krzaki ziemią. Dzięki temu pędy są chronione przed przymrozkami, a bulwy pozostają w ciemności i nie zielenieją.",
@@ -1106,8 +1080,7 @@
           "name": "Zielone ziemniaki",
           "fix": "Ziemniaki wystawione na światło zielenieją i stają się trujące. Dobrze obsypuj je ziemią i przechowuj w ciemności. Zielone ziemniaki wyrzucaj."
         }
-      ],
-      "source": "Uprawa ziemniaków: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Georgia Extension. Wielkość donicy: Cornell Cooperative Extension. Przechowywanie: University of Missouri Extension."
+      ]
     },
     "asparagus": {
       "about": "Szparagi odrastają co roku. Dobra grządka daje wypustki każdej wiosny przez 20 lat albo dłużej. Sadź karpy, czyli młode kępy korzeni, na odchwaszczonej grządce, na której zostaną na stałe. Przez pierwsze dwa lata nie ścinaj żadnych wypustek, żeby korzenie nabrały sił.",
@@ -1128,8 +1101,7 @@
           "name": "Zgnilizna korzeni",
           "fix": "Na mokrej, ciężkiej glebie rośliny placami żółkną i zamierają. Na ciężkiej ziemi uprawiaj szparagi na podwyższonej grządce. Nigdy nie sadź nowych karp tam, gdzie wcześniej rosły szparagi."
         }
-      ],
-      "source": "Uprawa szparagów: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: Cornell i University of Maryland Extension."
+      ]
     },
     "rhubarb": {
       "about": "Rabarbar odrasta rok po roku, a jego kwaśne ogonki zbierasz od wiosny do wczesnego lata. Jedz tylko ogonki. Liście zawierają kwas szczawiowy i nigdy nie wolno ich jeść. Jedna kępa rośnie przez wiele lat. Mniej więcej co pięć lat wykop ją, podziel na kilka części i posadź je ponownie, żeby roślina nie słabła.",
@@ -1150,8 +1122,7 @@
           "name": "Ślimaki",
           "fix": "Wiosną zjadają młode pędy. Sprawdzaj rośliny po zmroku i zbieraj ślimaki."
         }
-      ],
-      "source": "Uprawa rabarbaru: RHS. Ile roślin: University of Missouri Extension. pH: Cornell i University of Maryland Extension."
+      ]
     },
     "artichoke": {
       "about": "U karczocha jada się pąki kwiatowe, zanim się otworzą. Rosną na dużej roślinie o srebrzystych liściach, która odrasta co roku. Daj jej dużo miejsca, słońca i przepuszczalnej gleby. Zimne, mokre zimy zabijają ją częściej niż sam mróz. W pierwsze lato wycinaj pędy kwiatostanowe, żeby roślina mogła się dobrze przyjąć.",
@@ -1172,8 +1143,7 @@
           "name": "Zamieranie zimą",
           "fix": "W zimne, mokre zimy rośliny gniją albo zamierają, najczęściej młode. Późną jesienią zetnij łodygi i okryj podstawę rośliny grubą warstwą słomy albo liści. Wiosną zdejmij okrycie."
         }
-      ],
-      "source": "Uprawa karczocha: RHS i Utah State Extension. pH: Cornell Extension. Przechowywanie: Utah State Extension."
+      ]
     },
     "tomato": {
       "about": "Pomidory dojrzewają od połowy lata aż do pierwszego przymrozku. Odmiany wysokie przywiązuj do palika i prowadź na jeden pęd, wyłamując pędy boczne, czyli pasierby. Odmiany krzaczaste pozostają zwarte i nadają się do donic.",
@@ -1194,8 +1164,7 @@
           "name": "Pękające owoce",
           "fix": "Dojrzewające owoce pękają, gdy po okresie suszy przychodzi ulewa albo obfite podlewanie. Utrzymuj równomierną wilgotność gleby, a popękane owoce szybko zjedz."
         }
-      ],
-      "source": "Uprawa pomidorów: RHS. Ile roślin: University of Missouri i Kansas State Extension. pH: University of Georgia Extension. Przechowywanie: University of Arizona Extension."
+      ]
     },
     "pepper": {
       "about": "Paprykę słodką możesz jeść zieloną albo poczekać, aż zrobi się czerwona, żółta lub pomarańczowa. Potrzebuje długiego, ciepłego lata. Tam, gdzie lata są chłodne, najlepiej rośnie w szklarni albo w słonecznym, osłoniętym miejscu. Przywiąż każdą roślinę do palika, bo łodygi są kruche i łamią się pod ciężarem obfitego plonu.",
@@ -1216,8 +1185,7 @@
           "name": "Opadanie kwiatów",
           "fix": "Pąki i kwiaty opadają, nie zawiązując owoców, gdy gleba przeschnie, w wielkim upale albo przy zimnych nocach. Utrzymuj równomierną wilgotność gleby. W upalne dni otwieraj szklarnię i ją cieniuj."
         }
-      ],
-      "source": "Uprawa papryki: RHS. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+      ]
     },
     "chilli": {
       "about": "Chili możesz jeść na świeżo, suszyć albo marynować. Papryczki przez całe lato potrzebują ciepła, więc uprawiaj je w szklarni, na słonecznym parapecie albo w ciepłym, osłoniętym miejscu na zewnątrz. Roślinę w donicy możesz przed chłodami przenieść do domu. Zimą trzymaj ją w jasnym, ciepłym miejscu. Podlewaj ją wtedy tylko odrobinę.",
@@ -1238,8 +1206,7 @@
           "name": "Za wysoka temperatura",
           "fix": "Powyżej około 30 °C kwiaty opadają i zawiązuje się niewiele owoców. Otwieraj szklarnię, żeby ją przewietrzyć, i cieniuj ją. Codziennie polewaj podłogę wodą."
         }
-      ],
-      "source": "Uprawa i przechowywanie papryczek chili: RHS. pH: Virginia Tech Extension (papryka)."
+      ]
     },
     "aubergine": {
       "about": "Bakłażany bywają fioletowe, białe albo w paski. Potrzebują więcej ciepła niż pomidory i około pięciu miesięcy od siewu do zbioru. W chłodne lato uprawiaj je w szklarni albo w najbardziej słonecznym i osłoniętym miejscu, jakie masz. Gdy roślina ma około 30 cm, uszczknij jej wierzchołek, żeby lepiej się krzewiła. Na odmianach wielkoowocowych zostaw pięć, sześć owoców.",
@@ -1260,8 +1227,7 @@
           "name": "Mszyce i mączliki",
           "fix": "Małe owady wysysają sok na spodzie liści, które robią się lepkie i blade. Często sprawdzaj spód liści i spłukuj małe kolonie. W szklarni mączliki złapiesz na żółte tablice lepowe."
         }
-      ],
-      "source": "Uprawa bakłażana: RHS. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+      ]
     },
     "cucumber": {
       "about": "Ogórki zaczynasz zbierać w połowie lata. Większość odmian się wspina, więc prowadź je po paliku, siatce albo kratce. Oszczędzasz w ten sposób miejsce, a owoce są czyste. Odmiany szklarniowe zwykle wytwarzają tylko kwiaty żeńskie, więc usuwaj kwiaty męskie, jeśli się pojawią. Odmiany gruntowe potrzebują kwiatów męskich do zapylenia.",
@@ -1282,8 +1248,7 @@
           "name": "Ślimaki",
           "fix": "Ślimaki zjadają młode rośliny, zwłaszcza przy wilgotnej pogodzie. Po wysadzeniu do gruntu chroń rośliny i zaglądaj do nich o zmierzchu. Gdy prowadzisz ogórki w górę, owoce są poza zasięgiem ślimaków."
         }
-      ],
-      "source": "Uprawa ogórków: RHS. Ile roślin: Virginia Tech Extension. pH: Cornell Cooperative Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+      ]
     },
     "courgette": {
       "about": "Małe cukinie zbierasz przez całe lato, a ich kwiaty też są jadalne. Jedna roślina mocno się rozrasta i daje mnóstwo owoców. Zbieraj często. Cukinia zostawiona na kilka dni wyrasta na wielkiego kabaczka, a roślina zwalnia tempo.",
@@ -1304,8 +1269,7 @@
           "name": "Owoce gniją albo się nie zawiązują",
           "fix": "Przy chłodnym początku lata niewiele owadów przenosi pyłek, a małe owoce gniją od wierzchołka. Mija to, gdy robi się cieplej. Możesz też zapylić kwiaty ręcznie kwiatem męskim."
         }
-      ],
-      "source": "Uprawa cukinii: RHS. Ile roślin: Virginia Tech Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+      ]
     },
     "pumpkin": {
       "about": "Dynie dojrzewają jesienią i dobrze się przechowują przez sporą część zimy. Ich pędy płożą się bardzo daleko, więc daj im dużo miejsca. Jeśli chcesz mieć duże dynie, zostaw na każdej roślinie dwa lub trzy owoce. Jeśli marzy ci się olbrzym, zostaw tylko jeden.",
@@ -1326,8 +1290,7 @@
           "name": "Ślimaki",
           "fix": "Zjadają młode rośliny i kwiaty. Chroń rośliny po wysadzeniu do gruntu, zwłaszcza przy wilgotnej pogodzie."
         }
-      ],
-      "source": "Uprawa i przechowywanie dyni: RHS. Dojrzałość: University of Minnesota Extension. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension."
+      ]
     },
     "winter_squash": {
       "about": "Butternut, dynia żołędziowa czy hokkaido to wszystko dynie zimowe. Mają twardą skórkę i przechowują się przez całą zimę. Odmiany płożące rozrastają się bardzo szeroko. Mniejsze możesz poprowadzić po solidnej podporze. Zostaw owoce na roślinie, aż w pełni dojrzeją, bo niedojrzała dynia nie przetrwa przechowywania.",
@@ -1348,8 +1311,7 @@
           "name": "Zasychanie zawiązków",
           "fix": "W chłodne dni kwiaty odwiedza niewiele owadów, więc małe zawiązki owoców zasychają albo gniją. Możesz zapylać kwiaty ręcznie: przenieś pyłek z kwiatu męskiego do wnętrza kwiatu żeńskiego. Kwiat żeński poznasz po małym zawiązku owocu u jego nasady."
         }
-      ],
-      "source": "Uprawa dyni: RHS. Dojrzałość i przechowywanie: University of Minnesota Extension i RHS. Ile roślin: Kansas State i Virginia Tech Extension. pH: Virginia Tech Extension."
+      ]
     },
     "green_beans": {
       "about": "Fasolkę szparagową zbieraj młodą, póki strąki są delikatne. Odmiany karłowe dorastają do około 45 cm i nadają się do donic. Odmiany tyczne potrzebują wysokich tyczek, ale dłużej dają plon. Fasolka ginie od przymrozku, a w zimnej, mokrej glebie gnije, więc wysiewaj ją dopiero do ciepłej ziemi.",
@@ -1370,8 +1332,7 @@
           "name": "Opadanie kwiatów",
           "fix": "Przy upalnej, suchej albo wietrznej pogodzie kwiaty opadają, nie zawiązując strąków. Utrzymuj glebę wilgotną, zwłaszcza w czasie kwitnienia."
         }
-      ],
-      "source": "Uprawa fasoli: RHS i Virginia Tech Extension. Ile roślin: Kansas State i Texas A&M Extension. pH: Virginia Tech i Penn State Extension."
+      ]
     },
     "sweetcorn": {
       "about": "Sadź kukurydzę cukrową w zwartym bloku z kilku krótkich rzędów, a nie w jednym długim rzędzie. Pyłek przenosi wiatr i tylko w bloku kolby dobrze wypełniają się ziarnem. Odmiany supersłodkie trzymaj z dala od innej kukurydzy cukrowej, bo inaczej ziarno zrobi się mączyste.",
@@ -1392,8 +1353,7 @@
           "name": "Głownia guzowata",
           "fix": "Na kolbach i łodygach wyrastają duże szarobiałe narośla, które potem pękają, uwalniając czarny pył. Wycinaj je, zanim pękną, i wyrzucaj. W przyszłym roku uprawiaj kukurydzę w innym miejscu."
         }
-      ],
-      "source": "Uprawa kukurydzy cukrowej: RHS. Ile roślin: Kansas State i University of Missouri Extension. pH: University of Connecticut i University of Maryland Extension. Przechowywanie: University of Missouri Extension."
+      ]
     },
     "strawberry": {
       "about": "Truskawki to rośliny wieloletnie, które co roku odrastają. Odmiany jednokrotnie owocujące dają owoce na początku lata. Odmiany powtarzające owocują od lata aż do jesieni. Grządka dobrze plonuje przez trzy lub cztery lata. Potem załóż nową w innym miejscu, żeby uniknąć chorób glebowych. Weź do tego ukorzenione rozłogi, czyli młode roślinki wypuszczane przez stare krzaki.",
@@ -1414,8 +1374,7 @@
           "name": "Opuchlak truskawkowiec",
           "fix": "W donicach rośliny więdną i zamierają, bo korzenie zjadają białe larwy wygięte w kształt litery C. Późnym latem podlej podłoże preparatem biologicznym. Zawiera on maleńkie robaki zwane nicieniami."
         }
-      ],
-      "source": "Uprawa truskawek: RHS. Wielkość donicy: Iowa State University Extension. pH: Cornell Cooperative Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+      ]
     },
     "melon": {
       "about": "Melony dojrzewają późnym latem i potrzebują prawdziwego ciepła. Tam, gdzie lata są chłodne, uprawiaj je w szklarni, tunelu foliowym albo inspekcie. Żeby owoce na pewno dojrzały, zostaw na każdej roślinie najwyżej cztery w gruncie i od czterech do sześciu pod osłonami. Pozostałe usuń, gdy mają około 2,5 cm średnicy.",
@@ -1436,8 +1395,7 @@
           "name": "Przędziorki",
           "fix": "W suchym powietrzu pod osłonami na liściach pojawiają się drobne, jasne kropki i cienka pajęczynka. W upały zraszaj podłogę szklarni i spryskuj rośliny wodą."
         }
-      ],
-      "source": "Uprawa melonów: RHS. Dojrzałość: University of Minnesota Extension. Ile roślin: Virginia Tech i Kansas State Extension. pH: Virginia Tech Extension. Przechowywanie: Kansas State i University of Missouri Extension."
+      ]
     },
     "watermelon": {
       "about": "Arbuzy potrzebują długiego, gorącego lata. W chłodniejszym rejonie wybierz małą, wczesną odmianę i uprawiaj ją pod osłonami. W przeciwieństwie do melonów po zerwaniu już nie dojrzewają. Dlatego dojrzałość musisz ocenić, póki owoc jest jeszcze na roślinie.",
@@ -1458,8 +1416,7 @@
           "name": "Ślimaki",
           "fix": "Zjadają młode rośliny. Chroń je po wysadzeniu do gruntu, zwłaszcza przy wilgotnej pogodzie."
         }
-      ],
-      "source": "Uprawa arbuzów: RHS. Dojrzałość i przechowywanie: University of Minnesota Extension. Ile roślin: Virginia Tech i Kansas State Extension. pH: University of Maryland Extension."
+      ]
     },
     "basil": {
       "about": "Bazylia żyje jedno lato i nie znosi zimna. Pachnące liście daje od początku lata aż do pierwszych zimnych nocy. Uszczykuj wierzchołki pędów, a roślina będzie krzaczasta i gęsto ulistniona. Dobrze rośnie w donicy, w ciepłym, słonecznym miejscu osłoniętym od wiatru.",
@@ -1480,8 +1437,7 @@
           "name": "Ślimaki",
           "fix": "Potrafią w jedną noc zjeść młode rośliny. Uprawiaj bazylię w donicach, a po zmroku sprawdzaj rośliny i zbieraj ślimaki."
         }
-      ],
-      "source": "Uprawa bazylii: RHS. pH: Clemson i University of Connecticut Extension."
+      ]
     },
     "parsley": {
       "about": "Pietruszka naciowa, kędzierzawa czy gładka, żyje dwa lata, ale uprawiasz ją tylko przez jeden rok. W drugim roku kwitnie, a jej liście tracą jakość, więc co roku wysiewaj świeże nasiona. Nasiona kiełkują powoli. W gruncie na wschody możesz czekać nawet sześć tygodni, więc oznacz rząd i pilnuj, żeby ziemia w nim nie przeschła.",
@@ -1502,8 +1458,7 @@
           "name": "Powolne wschody",
           "fix": "Całymi tygodniami nic nie widać i wiele osób przez pomyłkę przekopuje rząd. Przed siewem namocz nasiona przez noc. Utrzymuj glebę wilgotną i daj nasionom nawet sześć tygodni."
         }
-      ],
-      "source": "Uprawa pietruszki: RHS. pH: Cornell i University of Maryland Extension."
+      ]
     },
     "coriander": {
       "about": "Natka kolendry szybko nadaje się do zbioru, a nasiona dojrzewają później. W upale albo w suchej glebie rośliny szybko wybijają w pędy i zakwitają. Dlatego od wiosny wysiewaj kolendrę po trochu mniej więcej co miesiąc, zamiast robić jeden duży siew. Dobrze rośnie w donicy.",
@@ -1524,8 +1479,7 @@
           "name": "Mszyce",
           "fix": "Małe zielone albo czarne owady obsiadają wierzchołki pędów i osłabiają roślinę. Zetrzyj je palcami albo zmyj wodą. Nie przeszkadzaj biedronkom, bo zjadają mszyce."
         }
-      ],
-      "source": "Uprawa kolendry: RHS. pH: University of Connecticut Extension. Wielkość donicy: Oregon State Extension."
+      ]
     },
     "dill": {
       "about": "Koper daje pierzaste liście, a później nasiona. Ma jeden długi korzeń palowy i nie znosi przesadzania. Dlatego wysiewaj go od razu na miejsce stałe, po trochu co kilka tygodni, od połowy wiosny do połowy lata. Tak jak kolendra, w upalną, suchą pogodę wybija w pędy, czyli zakwita za wcześnie.",
@@ -1546,8 +1500,7 @@
           "name": "Ślimaki",
           "fix": "Przy wilgotnej pogodzie zjadają delikatne siewki. Sprawdzaj grządkę po zmroku i zbieraj ślimaki."
         }
-      ],
-      "source": "Uprawa kopru: RHS. pH: University of Connecticut Extension."
+      ]
     },
     "chervil": {
       "about": "Trybula to małe, delikatne zioło o łagodnym, anyżowym smaku. Lubi chłodną pogodę i lekki cień. W ostrym słońcu zakwita za wcześnie, więc najlepiej udaje się wiosną i jesienią. Wysiewaj ją po trochu co kilka tygodni, a stale będziesz mieć świeże listki.",
@@ -1564,8 +1517,7 @@
           "name": "Mszyce",
           "fix": "Małe zielone owady obsiadają miękkie liście i pędy. Zetrzyj je albo zmyj, a resztą zajmą się biedronki."
         }
-      ],
-      "source": "Uprawa trybuli: RHS. pH: University of Connecticut Extension."
+      ]
     },
     "chives": {
       "about": "Liście mają łagodny cebulowy smak, a fioletowe kwiaty też są jadalne. Kępa odrasta każdej wiosny. Co trzy lub cztery lata wykop ją, rozdziel na mniejsze kępki i posadź je z powrotem, żeby szczypiorek pozostał silny.",
@@ -1582,8 +1534,7 @@
           "name": "Mszyce",
           "fix": "Małe zielone mszyce obsiadają liście i pędy kwiatostanowe. Zetrzyj je albo zmyj silnym strumieniem wody."
         }
-      ],
-      "source": "Uprawa szczypiorku: RHS. pH: University of Minnesota Extension."
+      ]
     },
     "thyme": {
       "about": "Tymianek jest zielony przez cały rok, więc możesz go zrywać świeżego o każdej porze roku albo suszyć. To niewielka krzewinka, która potrzebuje słońca i gleby, z której woda szybko odpływa. Częściej niż mróz zabija go zimą mokra ziemia. Po kilku latach rośliny drewnieją. Zastąp je wtedy nowymi, wyhodowanymi z sadzonek.",
@@ -1604,8 +1555,7 @@
           "name": "Złotka rozmarynowa",
           "fix": "Małe chrząszcze w metaliczne zielone i fioletowe paski zjadają liście od późnego lata do wiosny. Liście objadają też ich szare larwy. Zbieraj je ręcznie albo strząsaj z rośliny na rozłożoną kartkę papieru."
         }
-      ],
-      "source": "Uprawa tymianku: RHS. pH: laboratorium badania gleby University of Connecticut."
+      ]
     },
     "rosemary": {
       "about": "Rozmaryn możesz zbierać przez cały rok, bo ten krzew nie traci liści o żadnej porze roku. Daj mu pełne słońce i glebę, z której woda szybko odpływa. Mokra, ciężka ziemia zabija go szybciej niż mróz. W zimnych rejonach sadź go przy nasłonecznionym murze albo uprawiaj w donicy, którą możesz przenieść w osłonięte miejsce.",
@@ -1626,8 +1576,7 @@
           "name": "Pienik ślinianka",
           "fix": "Późną wiosną na pędach pojawiają się kłębki białej piany. W każdym ukrywa się mały owad, który wysysa soki. Szkody są niewielkie, więc po prostu zetrzyj pianę albo spłucz ją wodą."
         }
-      ],
-      "source": "Uprawa rozmarynu: RHS. pH: Texas A&M AgriLife Extension."
+      ]
     },
     "oregano": {
       "about": "Oregano możesz używać na świeżo albo po wysuszeniu. Z czasem się rozrasta i co roku odrasta. Zimą większość nadziemnej części zamiera, a wiosną wyrastają nowe pędy. Najwięcej aromatu ma w pełnym słońcu i w ubogiej glebie, z której woda szybko odpływa. Najlepiej zbierać je tuż przed otwarciem kwiatów.",
@@ -1648,8 +1597,7 @@
           "name": "Płomienka złota",
           "fix": "Latem małe gąsienice zjadają liście i spinają je przędzą. Szkody są zwykle niewielkie. Jeśli ci to przeszkadza, zbieraj gąsienice."
         }
-      ],
-      "source": "Uprawa oregano: RHS. pH: laboratorium badania gleby University of Connecticut (majeranek) i NC State Extension."
+      ]
     },
     "sage": {
       "about": "Szałwia to krzewinka, która przez cały rok ma miękkie, szarozielone liście, więc możesz ją zbierać o każdej porze roku. Potrzebuje słońca i gleby, w której nigdy nie stoi woda. Po sześciu lub siedmiu latach rośliny drewnieją, rzedną i wyciągają się. Wtedy zastąp je nowymi, wyhodowanymi z sadzonek.",
@@ -1670,8 +1618,7 @@
           "name": "Zdrewniała, wyciągnięta roślina",
           "fix": "Stare rośliny wypuszczają długie, nagie łodygi z nielicznymi liśćmi. Co wiosnę lekko je przycinaj. Co kilka lat późną wiosną pobierz sadzonki z miękkich, młodych pędów, żeby zastąpić nimi starą roślinę."
         }
-      ],
-      "source": "Uprawa szałwii: RHS. pH: UC Master Gardeners, University of California."
+      ]
     },
     "mint": {
       "about": "Mięta szybko rośnie, żyje wiele lat i przydaje się do herbaty, napojów i w kuchni. Jej korzenie szybko rozchodzą się pod ziemią i opanowują całą grządkę. Dlatego uprawiaj ją w donicy albo wkop w ziemię donicę bez dna tak, żeby jej brzeg wystawał ponad glebę. Zimą zamiera, a wiosną odrasta.",
@@ -1692,8 +1639,7 @@
           "name": "Złotka miętówka",
           "fix": "Latem małe, błyszczące, niebieskozielone chrząszcze i ich larwy wygryzają dziury w liściach. Zbieraj je. Roślina zwykle odrasta."
         }
-      ],
-      "source": "Uprawa mięty: RHS. pH: NSW Department of Primary Industries. Nawożenie w donicach: University of Arizona Extension."
+      ]
     },
     "tulip": {
       "about": "Duże, jaskrawe tulipany kwitną od połowy do końca wiosny. Cebule sadź późną jesienią, w przepuszczalnej glebie, w której nie stoi woda. Cebule posadzone późno rzadziej chorują na szarą pleśń tulipana, chorobę grzybową. Wiele tulipanów dobrze kwitnie tylko w pierwszym roku. Tam, gdzie zależy ci na nich najbardziej, co roku sadź nowe cebule.",
@@ -1714,8 +1660,7 @@
           "name": "Słabe kwitnienie albo jego brak",
           "fix": "Od drugiego roku pojawiają się liście, ale kwiatów nie ma albo są tylko małe. Sadź cebule na głębokość co najmniej trzy razy większą niż ich wysokość, a tulipany w donicach nawoź, dopóki mają liście. Wyczerpane cebule zastępuj nowymi."
         }
-      ],
-      "source": "Uprawa tulipanów: RHS. pH: laboratorium badania gleby University of Connecticut. Wielkość donicy: Purdue University Extension."
+      ]
     },
     "daffodil": {
       "about": "Żółte i białe żonkile kwitną od końca zimy do połowy wiosny. W słońcu albo w lekkim cieniu wracają przez wiele lat i powoli rozrastają się w kępy. Zapamiętaj jedno: po kwitnieniu pozwól, żeby liście same zaschły, bo to one odżywiają przyszłoroczne kwiaty.",
@@ -1736,8 +1681,7 @@
           "name": "Gnicie cebul",
           "fix": "Cebule miękną i gniją od piętki, w mokrej glebie albo podczas przechowywania. Sadź tylko twarde cebule, w przepuszczalnej glebie. Wyrzucaj te, które są miękkie w dotyku."
         }
-      ],
-      "source": "Uprawa żonkili: RHS. pH: laboratorium badania gleby University of Connecticut. Wielkość donicy: Purdue University Extension."
+      ]
     },
     "crocus": {
       "about": "Krokusy wyrastają z bulwocebul (przypominających małe cebule) i kwitną pod koniec zimy i wczesną wiosną. Dla pszczół to jeden z pierwszych pokarmów w roku. Co roku wracają i rozrastają się w szerokie łany na rabatach i w niskiej trawie. Po kwitnieniu pozwól liściom zaschnąć. Na trawniku nie koś, dopóki nie zaschną.",
@@ -1757,8 +1701,7 @@
           "name": "Mało kwiatów",
           "fix": "Z roku na rok kwiatów jest mniej. Często liście zostały skoszone albo ścięte, zanim zaschły, albo miejsce zrobiło się zbyt cieniste. Nie ruszaj liści, a kępy przenieś w bardziej słoneczne miejsce, gdy liście w danym roku zaschną."
         }
-      ],
-      "source": "Uprawa krokusów: RHS. pH: laboratorium badania gleby University of Connecticut. Wielkość donicy: Purdue University Extension."
+      ]
     },
     "sunflower": {
       "about": "Słoneczniki dają duże letnie kwiaty, a do tego nasiona dla ciebie albo dla ptaków. Wysokie odmiany trzeba przywiązać do mocnego palika albo do muru. Odmiany karłowe pozostają niskie i dobrze rosną w donicach. Chroń siewki przed ślimakami, dopóki się nie wzmocnią.",
@@ -1779,8 +1722,7 @@
           "name": "Przewracanie się",
           "fix": "Wysokie łodygi przechylają się albo łamią na wietrze lub po deszczu. Odpowiednio wcześnie przywiąż je do mocnego palika albo uprawiaj słoneczniki przy murze lub płocie."
         }
-      ],
-      "source": "Uprawa słoneczników: RHS. pH: University of Minnesota Extension."
+      ]
     },
     "marigold": {
       "about": "Aksamitki rozpierzchłe i wzniesione kwitną na jaskrawopomarańczowo i żółto od początku lata do pierwszego przymrozku. Pasują na rabaty, do donic i w luki między warzywami. Łatwo je uprawiać, ale ślimaki uwielbiają młode rośliny. Obrywaj przekwitłe kwiaty, a będą się pojawiać nowe.",
@@ -1801,8 +1743,7 @@
           "name": "Przędziorki",
           "fix": "Przy upalnej, suchej pogodzie liście jaśnieją i pokrywają się drobnymi plamkami i cienką pajęczynką, najczęściej w szklarniach i donicach. Pilnuj, żeby rośliny nie przesychały. Zraszaj albo spłukuj wężem spodnią stronę liści."
         }
-      ],
-      "source": "Uprawa aksamitek: RHS. pH: laboratorium badania gleby University of Connecticut."
+      ]
     },
     "calendula": {
       "about": "Od początku lata do jesieni nagietek daje pomarańczowe i żółte kwiaty. Żyje jeden rok, ale dobrze znosi chłód. Płatki są jadalne i dodają koloru sałatkom i potrawom z ryżu. Rośnie w prawie każdej glebie i sam się wysiewa wszędzie dookoła. Wysiany jesienią przetrwa zimę i zakwitnie wcześnie w następnym roku.",
@@ -1823,8 +1764,7 @@
           "name": "Ślimaki",
           "fix": "W deszczową pogodę w jedną noc zjadają siewki. Chroń młode rośliny nocą, dopóki dobrze nie podrosną."
         }
-      ],
-      "source": "Uprawa nagietka: RHS. pH: Utah State University Extension."
+      ]
     },
     "nasturtium": {
       "about": "Nasturcje płożą się po ziemi albo się pną. Jadalne są zarówno ich jaskrawe kwiaty, jak i liście o pieprzowym smaku. Najlepiej rosną w ubogiej, przepuszczalnej glebie. Na żyznej glebie dają masę liści i mało kwiatów. Łatwo je wyhodować z nasion, nawet dzieciom.",
@@ -1845,8 +1785,7 @@
           "name": "Same liście, mało kwiatów",
           "fix": "Wśród dużych, bujnych liści kryje się tylko kilka kwiatów, bo gleba jest za żyzna albo rośliny były nawożone. Przestań nawozić. W przyszłym roku wysiej je w uboższym, słonecznym miejscu."
         }
-      ],
-      "source": "Uprawa nasturcji: RHS i University of Maryland Extension."
+      ]
     },
     "zinnia": {
       "about": "Cynie to kwiaty cięte w intensywnych kolorach, które kwitną od połowy lata do pierwszego przymrozku. Im więcej ich ścinasz, tym obficiej kwitną. Cynie uwielbiają ciepło i słońce, a w chłodną, mokrą pogodę słabo sobie radzą. Nie lubią naruszania korzeni, więc wysiewaj je od razu na miejsce stałe albo do małych doniczek.",
@@ -1867,8 +1806,7 @@
           "name": "Ślimaki",
           "fix": "W jedną noc potrafią zjeść siewki. Chroń je nocą albo podchowaj rośliny w małych doniczkach i wysadź je do gruntu, gdy się wzmocnią."
         }
-      ],
-      "source": "Uprawa cynii: RHS. pH: University of Florida IFAS Extension."
+      ]
     },
     "cosmos": {
       "about": "Onętek to wysoka, ażurowa roślina, która żyje jeden sezon. Ma pierzaste liście i kwiaty podobne do stokrotek, które pojawiają się od połowy lata do pierwszego przymrozku i dobrze nadają się na bukiety. Najlepiej kwitnie w ubogiej lub przeciętnej glebie. Na żyznej wyrasta wysoki i liściasty, a kwiatów ma niewiele. Odmiany karłowe nadają się do donic.",
@@ -1889,8 +1827,7 @@
           "name": "Przewracanie się",
           "fix": "Wysokie rośliny przewracają się na wietrze i w deszczu. Uszczknij wierzchołek, gdy mają około 30 cm, żeby lepiej się rozkrzewiły. Podeprzyj je palikami albo chrustem."
         }
-      ],
-      "source": "Uprawa onętka: RHS. pH: laboratorium badania gleby University of Connecticut."
+      ]
     },
     "sweet_pea": {
       "about": "Groszek pachnący to pnącze, które od początku lata daje pachnące kwiaty na bukiety. Daj mu tyczki, siatkę albo płot, po którym będzie się wspinał. Gdy rośliny mają około 10 cm, uszczknij wierzchołki, a lepiej się rozkrzewią. Jedna zasada: zrywaj kwiaty bez przerwy, bo gdy zawiążą się strąki z nasionami, groszek przestaje kwitnąć. Strąki wyglądają jak strąki zwykłego grochu, ale są trujące.",
@@ -1911,8 +1848,7 @@
           "name": "Opadanie pąków",
           "fix": "Po zimnych nocach albo gdy korzenie są przesuszone, pąki kwiatowe żółkną i opadają, zanim się otworzą. Utrzymuj glebę wilgotną. Zwykle problem znika, gdy pogoda się ustabilizuje."
         }
-      ],
-      "source": "Uprawa groszku pachnącego: RHS. pH: University of Missouri Extension. Mączniak prawdziwy: Oregon State University Extension."
+      ]
     },
     "lavender": {
       "about": "Lawenda to niewielki krzew, który przez cały rok pozostaje zielony. Pszczoły uwielbiają jej pachnące letnie kwiaty, które też dobrze się suszą. Potrzebuje pełnego słońca i ubogiej gleby, z której woda szybko odpływa. Odpowiada jej gleba wapienna. Zapamiętaj jedno: co roku po kwitnieniu ją przycinaj, bo inaczej robi się rzadka i zdrewniała.",
@@ -1933,8 +1869,7 @@
           "name": "Złotka rozmarynowa",
           "fix": "Od późnego lata do wiosny liście i kwiaty zjadają małe chrząszcze w metaliczne zielone i fioletowe paski. Tak samo robią ich szare larwy. Zbieraj je ręcznie albo strząsaj z rośliny na rozłożoną kartkę papieru."
         }
-      ],
-      "source": "Uprawa lawendy: RHS. pH: University of California IPM i UMass Extension."
+      ]
     },
     "field_beans": {
       "about": "Bobik to nawóz zielony, czyli roślina, którą uprawiasz po to, żeby potem wkopać ją z powrotem w glebę. Wysiany jesienią okrywa nagą ziemię przez całą zimę. Tam, gdzie zima jest dla niego zbyt mroźna, wysiej go wiosną. Jego korzenie rozluźniają ciężką glebę, a jak wszystkie rośliny strączkowe wzbogaca ją w azot. Przed następną uprawą wkop go w ziemię.",
@@ -1950,8 +1885,7 @@
           "name": "Ślimaki",
           "fix": "Chowają się w gęstwinie roślin, a potem przenoszą się na następną uprawę. Po przekopaniu grządki chroń młode rośliny i w wilgotne wieczory sprawdzaj, czy nie ma ślimaków."
         }
-      ],
-      "source": "Uprawa nawozów zielonych: RHS. pH: Oregon State University Extension."
+      ]
     },
     "winter_rye": {
       "about": "Żyto ozime to najbardziej odporny na mróz nawóz zielony, czyli roślina, którą uprawiasz po to, żeby potem wkopać ją z powrotem w glebę. Wysiane od późnego lata do jesieni, rośnie przez całą zimę. Chroni glebę i zagłusza chwasty. Jego gęste korzenie też poprawiają glebę. Gdy przyjdzie wiosna, wkop je w ziemię.",
@@ -1967,8 +1901,7 @@
           "name": "Za późno ścięte",
           "fix": "Zostawione zbyt długo żyto wyrasta wysokie i twarde. Po ścięciu odrasta i może się samo wysiać. Zetnij je, zanim osiągnie około 30 cm."
         }
-      ],
-      "source": "Uprawa żyta: RHS i SARE. pH: University of Vermont Extension."
+      ]
     },
     "crimson_clover": {
       "about": "Koniczyna krwistoczerwona to nawóz zielony, czyli roślina, którą uprawiasz dla dobra gleby. Wzbogaca ją w azot i okrywa ziemię liśćmi oraz czerwonymi kwiatami, które odwiedzają pszczoły. Wysiewaj ją od wiosny do późnego lata. Wysiana mniej więcej sześć do ośmiu tygodni przed pierwszym przymrozkiem przetrwa zimę i wiosną dalej rośnie.",
@@ -1984,8 +1917,7 @@
           "name": "Ślimaki",
           "fix": "Chowają się w gęstych liściach, a potem przenoszą się na następną uprawę. Po ścięciu chroń młode rośliny i w wilgotne wieczory szukaj ślimaków."
         }
-      ],
-      "source": "Uprawa koniczyny krwistoczerwonej: RHS i SARE. pH: University of California SAREP."
+      ]
     },
     "phacelia": {
       "about": "Facelia to szybko rosnący nawóz zielony o pierzastych liściach i niebieskich kwiatach, które uwielbiają pszczoły. Uprawiasz ją dla dobra gleby, a potem wkopujesz w ziemię. Okrywa nagą glebę, zatrzymuje resztki składników pokarmowych, a po wkopaniu wzbogaca glebę w materię organiczną. Nie jest spokrewniona z żadnym z popularnych warzyw, więc w płodozmianie pasuje wszędzie.",
@@ -2001,8 +1933,7 @@
           "name": "Swędząca skóra",
           "fix": "Szczeciniaste łodygi i liście mogą u niektórych osób wywoływać swędzenie albo zaczerwienienie skóry. Gdy ją ścinasz i wkopujesz, zakładaj rękawice i ubranie z długimi rękawami."
         }
-      ],
-      "source": "Facelia jako nawóz zielony: RHS. pH: USDA NRCS i Ministerstwo Rolnictwa Kolumbii Brytyjskiej."
+      ]
     },
     "white_mustard": {
       "about": "Na nagiej ziemi gorczyca biała w kilka tygodni okrywa glebę. To szybki nawóz zielony, czyli roślina, którą uprawiasz, a potem wkopujesz w glebę. Zagłusza chwasty, a po wkopaniu wzbogaca glebę w materię organiczną. Wysiewaj ją od wiosny do późnego lata w przerwach między uprawami. Należy do rodziny kapustowatych, więc nie uprawiaj jej tam, gdzie problemem jest kiła kapusty, choroba korzeni warzyw kapustnych. W płodozmianie traktuj ją jak kapustę.",
@@ -2018,8 +1949,7 @@
           "name": "Zawiązywanie nasion",
           "fix": "Przy ciepłej pogodzie zakwita w ciągu kilku tygodni, a nasiona wschodzą potem jak chwasty. Latem często ją sprawdzaj i zetnij przy pierwszych kwiatach."
         }
-      ],
-      "source": "Nawozy zielone: RHS. pH: University of Connecticut Extension."
+      ]
     }
   },
   "map": {

@@ -8,7 +8,7 @@ import { nextYear, partners } from '@/lib/planner';
 import { PLANT_LOOK } from '@/lib/planner-data';
 import { PROBLEMS, problemPhoto } from '@/lib/problems';
 import type { Acidity } from '@/lib/soil';
-import { GuidePart, GuideSource } from './GuidePart';
+import { GuidePart } from './GuidePart';
 
 /** How to grow it, under the crop's opening. What a garden adds (the crop's
  *  needs, its months there, the soil) is missing for a visitor. */
@@ -25,7 +25,6 @@ export function CropParts({
   hardy?: number | null;
   soil?: Acidity | null;
 }) {
-  const { t } = useTranslation('huerta');
   const guide = GUIDES[crop.id];
   return (
     <>
@@ -34,10 +33,6 @@ export function CropParts({
       {guide ? <Care crop={crop} guide={guide} /> : null}
       <Neighbours crop={crop} />
       {guide ? <Harvest crop={crop} /> : null}
-      <GuideSource>
-        {t('sheet.source')}
-        {guide ? ` ${t(`grow.${crop.id}.source`)}` : null}
-      </GuideSource>
     </>
   );
 }
