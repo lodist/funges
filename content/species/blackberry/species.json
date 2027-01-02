@@ -10,6 +10,13 @@
     "category": "berry",
     "emoji": "🫐",
     "season": "summer-fall",
+    "seasonMonths": {
+      "NE": [7, 8, 9, 10],
+      "SE": [7, 8, 9, 10],
+      "USE": [4, 5, 6, 7, 8],
+      "USW": [6, 7, 8, 9, 10],
+      "ANZ": [1, 2, 3, 4]
+    },
     "habitat": "hedgerow",
     "image": {
       "path": "src/assets/species/blackberry.webp"

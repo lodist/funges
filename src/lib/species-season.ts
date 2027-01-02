@@ -44,13 +44,18 @@ export interface SpeciesSeason {
   windows: [number, number][];
   /** The same by the day. */
   spans: DaySpan[];
-  /** First and last month it is at its best, where that is known. */
-  best?: [number, number];
+  /** The months (0-based) it is at its best, where that is known. */
+  best?: number[];
 }
 
 export type Grown = Pick<
   Species,
-  'id' | 'season' | 'seasonMonths' | 'forecastRegions' | 'compositeOf'
+  | 'id'
+  | 'season'
+  | 'seasonMonths'
+  | 'bestMonths'
+  | 'forecastRegions'
+  | 'compositeOf'
 >;
 
 /** The atlas place that is each forecast region's continent. */
@@ -87,19 +92,44 @@ function measured(
   };
 }
 
+/** The region whose months stand for a reader's or a spot's: their own; for
+ *  Russia North Europe's, as for its forecast; for one where the species
+ *  doesn't grow, or none, the first it is given for. */
+function monthsRegion(
+  { seasonMonths = {}, forecastRegions }: Grown,
+  region: ForecastRegion | undefined,
+  south: boolean
+): ForecastRegion | undefined {
+  const own = region === 'RU' ? 'NE' : (region ?? (south ? 'ANZ' : undefined));
+  if (own && seasonMonths[own]) return own;
+  return region && forecastRegions?.includes(region)
+    ? undefined
+    : (Object.keys(seasonMonths) as ForecastRegion[])[0];
+}
+
+const isIn = (months: readonly number[]) =>
+  Array.from({ length: 12 }, (_, i) => Number(months.includes(i + 1)));
+
+/** The months its file gives for the region, else those its one or two words
+ *  name. */
 function calendar(
-  { season, seasonMonths }: Grown,
+  species: Grown,
+  region: ForecastRegion | undefined,
   south: boolean
 ): SpeciesSeason {
-  const here = (month: number) => (month - 1 + (south ? 6 : 0)) % 12;
-  const windows: [number, number][] = seasonMonths
-    ? [[here(seasonMonths.from), here(seasonMonths.to)]]
-    : monthSpans(speciesSeasons(season), south);
-  const [first, last] = seasonMonths?.best ?? [];
+  const at = monthsRegion(species, region, south);
+  const months = at && species.seasonMonths?.[at];
+  const best = at && species.bestMonths?.[at];
+  // Half a year on for a spot in the south outside the forecast's regions.
+  const there = (list: number[]) =>
+    south && at !== 'ANZ' ? list.map(month => ((month + 5) % 12) + 1) : list;
+  const windows = months
+    ? seasonWindows(isIn(there(months)))
+    : monthSpans(speciesSeasons(species.season), south);
   return {
     place: null,
     windows,
-    ...(first && last ? { best: [here(first), here(last)] } : {}),
+    ...(best ? { best: there(best).map(month => month - 1) } : {}),
     spans: windows.map(([from, to]) => [
       MONTH_FIRST_DAY[from],
       MONTH_FIRST_DAY[to + 1] - 1,
@@ -154,7 +184,7 @@ export function readerSeason(
         (!region || away
           ? measured(id, curves, Object.keys(curves))
           : null))) ||
-    calendar(species, southern(region, forecastRegions))
+    calendar(species, region, southern(region, forecastRegions))
   );
 }
 
@@ -170,7 +200,7 @@ export function spotSeason(
     (curves &&
       region &&
       measured(species.id, curves, [REGION_PLACE[region]])) ||
-    calendar(species, south)
+    calendar(species, region, south)
   );
 }
 

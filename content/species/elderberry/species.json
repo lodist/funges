@@ -11,6 +11,13 @@
     "category": "berry",
     "emoji": "🫐",
     "season": "fall",
+    "seasonMonths": {
+      "NE": [8, 9, 10],
+      "SE": [8, 9],
+      "USE": [8, 9],
+      "USW": [6, 7, 8, 9, 10],
+      "ANZ": [2, 3]
+    },
     "habitat": "hedgerow",
     "image": {
       "path": "src/assets/species/elderberry.webp"

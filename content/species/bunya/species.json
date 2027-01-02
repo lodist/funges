@@ -10,6 +10,7 @@
     "category": "nut",
     "emoji": "🌰",
     "season": "summer-fall",
+    "seasonMonths": { "ANZ": [1, 2, 3] },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/bunya.webp"

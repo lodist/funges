@@ -10,6 +10,7 @@
     "category": "plant",
     "emoji": "🌿",
     "season": "spring-fall",
+    "seasonMonths": { "ANZ": [9, 10, 11, 12, 1, 2, 3, 4] },
     "habitat": "hedgerow",
     "image": {
       "path": "src/assets/species/wild_fennel.webp"

@@ -403,23 +403,28 @@ export function validateManifests(
     for (const key of ['emoji', 'season', 'habitat'])
       if (!nonEmpty(c?.[key]))
         fail(errors, where, `catalog.${key} is required`);
-    if (c?.seasonMonths !== undefined) {
-      const { from, to, best = [from, to] } = c.seasonMonths ?? {};
-      const month = m => Number.isInteger(m) && m >= 1 && m <= 12;
-      const into = m => (m - from + 12) % 12;
-      if (
-        ![from, to].every(month) ||
-        !Array.isArray(best) ||
-        best.length !== 2 ||
-        !best.every(month) ||
-        into(best[0]) > into(best[1]) ||
-        into(best[1]) > into(to)
-      )
-        fail(
-          errors,
-          where,
-          'catalog.seasonMonths must be months 1-12, the best ones within the season'
-        );
+    for (const key of ['seasonMonths', 'bestMonths']) {
+      const byRegion = c?.[key];
+      if (byRegion === undefined) continue;
+      for (const [region, months] of Object.entries(byRegion ?? {})) {
+        const at = `catalog.${key}.${region}`;
+        if (!m.forecast?.regions?.[region]?.available)
+          fail(errors, where, `${at} is not a region it grows in`);
+        if (
+          !Array.isArray(months) ||
+          !months.length ||
+          new Set(months).size !== months.length ||
+          months.some(
+            month => !Number.isInteger(month) || month < 1 || month > 12
+          )
+        )
+          fail(errors, where, `${at} must be different months 1-12`);
+        else if (
+          key === 'bestMonths' &&
+          !months.every(month => c.seasonMonths?.[region]?.includes(month))
+        )
+          fail(errors, where, `${at} must be in its seasonMonths`);
+      }
     }
     if (!nonEmpty(c?.image?.path))
       fail(errors, where, 'catalog.image.path is required');
@@ -796,6 +801,7 @@ function catalogTs(manifests) {
     howToKey: `${m.catalog.translationKey}.howTo`,
     season: m.catalog.season,
     ...(m.catalog.seasonMonths ? { seasonMonths: m.catalog.seasonMonths } : {}),
+    ...(m.catalog.bestMonths ? { bestMonths: m.catalog.bestMonths } : {}),
     habitat: m.catalog.habitat,
     ...(m.catalog.psychoactive ? { psychoactive: true } : {}),
     // A group (porcini, chanterelles) is named by its genus; a species waits for its review.

@@ -10,6 +10,7 @@
     "category": "mushroom",
     "emoji": "🍄‍🟫",
     "season": "winter",
+    "seasonMonths": { "SE": [12, 1, 2, 3] },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/truffle_b.webp"

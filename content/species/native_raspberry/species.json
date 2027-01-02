@@ -10,6 +10,7 @@
     "category": "berry",
     "emoji": "🍓",
     "season": "summer",
+    "seasonMonths": { "ANZ": [12, 1, 2, 3] },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/native_raspberry.webp"

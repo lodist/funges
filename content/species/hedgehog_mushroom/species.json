@@ -10,6 +10,10 @@
     "category": "mushroom",
     "emoji": "🍄",
     "season": "summer-fall",
+    "seasonMonths": {
+      "USE": [7, 8, 9, 10, 11],
+      "USW": [8, 9, 10, 11, 12, 1, 2, 3]
+    },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/hedgehog_mushroom.webp"

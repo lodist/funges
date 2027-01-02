@@ -10,6 +10,7 @@
     "category": "flower",
     "emoji": "🌼",
     "season": "spring-summer",
+    "seasonMonths": { "ANZ": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5] },
     "habitat": "hedgerow",
     "image": {
       "path": "src/assets/species/nasturtium.webp"

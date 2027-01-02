@@ -10,6 +10,12 @@
     "category": "berry",
     "emoji": "🫐",
     "season": "summer",
+    "seasonMonths": {
+      "NE": [7, 8],
+      "SE": [6, 7, 8],
+      "USE": [7, 8],
+      "USW": [7, 8, 9]
+    },
     "habitat": "hedgerow",
     "image": {
       "path": "src/assets/species/raspberry.webp"

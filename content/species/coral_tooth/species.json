@@ -10,6 +10,7 @@
     "category": "mushroom",
     "emoji": "🍄",
     "season": "fall-winter",
+    "seasonMonths": { "ANZ": [2, 3, 4, 5, 6, 7] },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/coral_tooth.webp"

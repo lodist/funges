@@ -180,16 +180,48 @@ describe('a season given by month', () => {
   const hips = {
     ...cap,
     season: 'fall-winter',
-    seasonMonths: { from: 9, to: 1, best: [10, 11] },
+    forecastRegions: ['NE', 'SE', 'USE', 'ANZ', 'RU'] as ForecastRegion[],
+    seasonMonths: {
+      NE: [9, 10, 11],
+      SE: [9, 10, 11, 12, 1],
+      ANZ: [3, 4, 5, 6, 7],
+    },
+    bestMonths: { SE: [10, 11], ANZ: [4, 5] },
   };
+  const at = (region?: ForecastRegion) =>
+    months(readerSeason(hips, undefined, region));
 
-  it('names those months and the best of them, half a year on in the south', () => {
-    const north = readerSeason(hips, undefined, 'SE');
-    expect(months(north)).toBe('Sep–Jan');
-    expect(north.best).toEqual([9, 10]);
-    const south = spotSeason(hips, undefined, 'ANZ', true);
-    expect(months(south)).toBe('Mar–Jul');
-    expect(south.best).toEqual([3, 4]);
+  it('names the months of the region, and the best of them', () => {
+    expect(at('NE')).toBe('Sep–Nov');
+    expect(at('SE')).toBe('Sep–Jan');
+    expect(at('ANZ')).toBe('Mar–Jul');
+    expect(readerSeason(hips, undefined, 'SE').best).toEqual([9, 10]);
+    expect(spotSeason(hips, undefined, 'ANZ', true).best).toEqual([3, 4]);
+    expect(readerSeason(hips, undefined, 'NE').best).toBeUndefined();
+  });
+
+  it("reads Russia's from North Europe", () => {
+    expect(at('RU')).toBe('Sep–Nov');
+  });
+
+  it('keeps the words where it grows but has no months', () => {
+    expect(at('USE')).toBe('Sep–Feb');
+  });
+
+  it('takes the first region given where it does not grow, or for none', () => {
+    expect(at('USW')).toBe('Sep–Nov');
+    expect(at()).toBe('Sep–Nov');
+  });
+
+  it("turns half a year for a spot in the south outside the forecast's map", () => {
+    expect(months(spotSeason(hips, undefined, undefined, true))).toBe(
+      'Mar–Jul'
+    );
+    const { ANZ: _, ...north } = hips.seasonMonths;
+    const europe = { ...hips, seasonMonths: north };
+    expect(months(spotSeason(europe, undefined, undefined, true))).toBe(
+      'Mar–May'
+    );
   });
 
   it('is on in early January and over in February', () => {
@@ -198,9 +230,17 @@ describe('a season given by month', () => {
     expect(inSeason(season, new Date(2027, 1, 2))).toBe(false);
   });
 
+  it('shows two runs as two', () => {
+    const sorrel = { ...cap, seasonMonths: { NE: [3, 4, 5, 6, 9, 10, 11] } };
+    expect(months(readerSeason(sorrel, undefined, 'NE'))).toBe(
+      'Mar–Jun, Sep–Nov'
+    );
+  });
+
   it('gives way to a measured curve', () => {
     const season = readerSeason(hips, curves, 'NE');
     expect(months(season)).toBe('Sep–Nov');
+    expect(season.place).toBe('europe');
     expect(season.best).toBeUndefined();
   });
 });
