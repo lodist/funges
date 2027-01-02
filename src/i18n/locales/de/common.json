@@ -181,6 +181,7 @@
   },
   "close": "Schliessen",
   "data": {
+    "bestMonths": "Die besten Monate sind {{months}}.",
     "loadFailed": "Die Daten konnten nicht geladen werden. Versuche es gleich noch einmal.",
     "europe": "Europa",
     "unitedStates": "Vereinigte Staaten",

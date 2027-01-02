@@ -175,3 +175,32 @@ describe('the real seasons', () => {
         ).toBeGreaterThan(0);
   });
 });
+
+describe('a season given by month', () => {
+  const hips = {
+    ...cap,
+    season: 'fall-winter',
+    seasonMonths: { from: 9, to: 1, best: [10, 11] },
+  };
+
+  it('names those months and the best of them, half a year on in the south', () => {
+    const north = readerSeason(hips, undefined, 'SE');
+    expect(months(north)).toBe('Sep–Jan');
+    expect(north.best).toEqual([9, 10]);
+    const south = spotSeason(hips, undefined, 'ANZ', true);
+    expect(months(south)).toBe('Mar–Jul');
+    expect(south.best).toEqual([3, 4]);
+  });
+
+  it('is on in early January and over in February', () => {
+    const season = readerSeason(hips, undefined, 'SE');
+    expect(inSeason(season, new Date(2027, 0, 2))).toBe(true);
+    expect(inSeason(season, new Date(2027, 1, 2))).toBe(false);
+  });
+
+  it('gives way to a measured curve', () => {
+    const season = readerSeason(hips, curves, 'NE');
+    expect(months(season)).toBe('Sep–Nov');
+    expect(season.best).toBeUndefined();
+  });
+});

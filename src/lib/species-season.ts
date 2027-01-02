@@ -44,11 +44,13 @@ export interface SpeciesSeason {
   windows: [number, number][];
   /** The same by the day. */
   spans: DaySpan[];
+  /** First and last month it is at its best, where that is known. */
+  best?: [number, number];
 }
 
 export type Grown = Pick<
   Species,
-  'id' | 'season' | 'forecastRegions' | 'compositeOf'
+  'id' | 'season' | 'seasonMonths' | 'forecastRegions' | 'compositeOf'
 >;
 
 /** The atlas place that is each forecast region's continent. */
@@ -85,11 +87,19 @@ function measured(
   };
 }
 
-function calendar(field: string | undefined, south: boolean): SpeciesSeason {
-  const windows = monthSpans(speciesSeasons(field), south);
+function calendar(
+  { season, seasonMonths }: Grown,
+  south: boolean
+): SpeciesSeason {
+  const here = (month: number) => (month - 1 + (south ? 6 : 0)) % 12;
+  const windows: [number, number][] = seasonMonths
+    ? [[here(seasonMonths.from), here(seasonMonths.to)]]
+    : monthSpans(speciesSeasons(season), south);
+  const [first, last] = seasonMonths?.best ?? [];
   return {
     place: null,
     windows,
+    ...(first && last ? { best: [here(first), here(last)] } : {}),
     spans: windows.map(([from, to]) => [
       MONTH_FIRST_DAY[from],
       MONTH_FIRST_DAY[to + 1] - 1,
@@ -132,7 +142,7 @@ export function readerSeason(
   region: ForecastRegion | undefined,
   home: readonly string[] = []
 ): SpeciesSeason {
-  const { id, season, forecastRegions } = species;
+  const { id, forecastRegions } = species;
   const away = region && forecastRegions && !forecastRegions.includes(region);
   return (
     members(species, region, s => readerSeason(s, curves, region, home)) ||
@@ -144,7 +154,7 @@ export function readerSeason(
         (!region || away
           ? measured(id, curves, Object.keys(curves))
           : null))) ||
-    calendar(season, southern(region, forecastRegions))
+    calendar(species, southern(region, forecastRegions))
   );
 }
 
@@ -160,7 +170,7 @@ export function spotSeason(
     (curves &&
       region &&
       measured(species.id, curves, [REGION_PLACE[region]])) ||
-    calendar(species.season, south)
+    calendar(species, south)
   );
 }
 

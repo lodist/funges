@@ -403,6 +403,24 @@ export function validateManifests(
     for (const key of ['emoji', 'season', 'habitat'])
       if (!nonEmpty(c?.[key]))
         fail(errors, where, `catalog.${key} is required`);
+    if (c?.seasonMonths !== undefined) {
+      const { from, to, best = [from, to] } = c.seasonMonths ?? {};
+      const month = m => Number.isInteger(m) && m >= 1 && m <= 12;
+      const into = m => (m - from + 12) % 12;
+      if (
+        ![from, to].every(month) ||
+        !Array.isArray(best) ||
+        best.length !== 2 ||
+        !best.every(month) ||
+        into(best[0]) > into(best[1]) ||
+        into(best[1]) > into(to)
+      )
+        fail(
+          errors,
+          where,
+          'catalog.seasonMonths must be months 1-12, the best ones within the season'
+        );
+    }
     if (!nonEmpty(c?.image?.path))
       fail(errors, where, 'catalog.image.path is required');
     else if (c.image.path !== `src/assets/species/${m.id}.webp`)
@@ -777,6 +795,7 @@ function catalogTs(manifests) {
     descriptionKey: `${m.catalog.translationKey}.description`,
     howToKey: `${m.catalog.translationKey}.howTo`,
     season: m.catalog.season,
+    ...(m.catalog.seasonMonths ? { seasonMonths: m.catalog.seasonMonths } : {}),
     habitat: m.catalog.habitat,
     ...(m.catalog.psychoactive ? { psychoactive: true } : {}),
     // A group (porcini, chanterelles) is named by its genus; a species waits for its review.
