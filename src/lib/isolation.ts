@@ -7,10 +7,17 @@
  * edge adds COOP/COEP to /identify alone, and moving between /identify and
  * any other route must load a fresh document.
  *
+ * Photo ID's addresses in the other languages (TERRA_PAGES.identify) are the
+ * same page. The live site's edge is Cloudflare, whose rule is not in this
+ * repo: an address missing from it works, on one thread. Staging's headers are
+ * in public/_headers.
+ *
  * Scoped to one route on purpose. Isolating the whole site left returning
  * visitors (service worker in control) stuck on the map's loading screen on
  * 18 Oct 2026, while fresh visitors were fine.
  */
+
+import { terraPageOf } from '@/lib/seo-pages';
 
 const base = import.meta.env.BASE_URL || '/';
 
@@ -22,7 +29,11 @@ export const IDENTIFY_PATH = `${base}identify`;
 export const IDENTIFY_HREF = `${IDENTIFY_PATH}/`;
 
 export function isIsolatedPath(pathname: string): boolean {
-  return pathname === IDENTIFY_PATH || pathname.startsWith(`${IDENTIFY_PATH}/`);
+  return (
+    pathname === IDENTIFY_PATH ||
+    pathname.startsWith(`${IDENTIFY_PATH}/`) ||
+    terraPageOf(`/${pathname.slice(base.length)}`) === 'identify'
+  );
 }
 
 /**

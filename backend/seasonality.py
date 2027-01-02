@@ -45,6 +45,24 @@ PHENOLOGY_GATE_OFF, PHENOLOGY_GATE_FULL = 0.10, 0.30
 # the off-season. The tilt sets the map's level, not the ranking (the held-out AUC is the same
 # at 0.6 and 0.8).
 PHENOLOGY_LOW = 0.8
+# Winter's end of a learned season, set by hand: {species: {part: {month: share}}}, read at mid-month
+# and blended between; a month left out is 1. The learned season divides by the plant sightings of
+# the day, and winter has few, so the rose hips still on the bushes read as a second peak. Each share
+# is the hips left (fruiting sightings, plain and against conifers and ivy, which look the same all
+# year) times the hips still good (989 photos judged with month and place hidden, 766 of them clear:
+# December to February 81% in South Europe, 67% in North Europe, 59% in the US; October and November
+# 86-92%),
+# against October and November, over what the learned season and the temperature part already take
+# off. The US has the lowest shares because temperature has no weight there (temp_weight 0). The
+# yardsticks differ by a factor of two, so these are round numbers between them. The held-out AUC of
+# tools/fit_phenology.py cannot set them: it divides by the same winter sightings
+# (funges-lab qa/rose-hips-winter-2027-01-02).
+PHENOLOGY_TAIL = {"rose_hips": {
+    "south": {12: 0.9, 1: 0.8, 2: 0.6, 3: 0.3, 4: 0.1},
+    "north": {12: 0.7, 1: 0.65, 2: 0.35, 3: 0.2, 4: 0.1},
+    "us": {12: 0.4, 1: 0.35, 2: 0.2, 3: 0.1, 4: 0.1},
+}}
+PHENOLOGY_TAIL_LAT = 44.0, 48.0     # Europe: south up to the first, north from the second, blended between
 
 
 # The mushrooms' local season (tools/build_local_season.py): per 0.2 degree cell, each month's
@@ -83,6 +101,17 @@ def local_season_ratio(df, model):
 
 def phenology_multiplier(ratio):
     return PHENOLOGY_LOW + (1.0 - PHENOLOGY_LOW) * np.asarray(ratio, float)
+
+
+def phenology_tail(df, specie):
+    """Each row's share of the learned season that PHENOLOGY_TAIL leaves the species (1.0 without one)."""
+    parts = PHENOLOGY_TAIL.get(specie)
+    if not parts:
+        return np.ones(len(df))
+    south, north, us = (_interpolate_months(df["Date"], {m: parts[p].get(m, 1.0) for m in range(1, 13)})
+                        for p in ("south", "north", "us"))
+    lat = np.interp(df["Latitude"].to_numpy(float), PHENOLOGY_TAIL_LAT, (0.0, 1.0))
+    return np.where(df["Longitude"].to_numpy(float) < -30, us, south + (north - south) * lat)
 
 
 def phenology_gate(ratio):
@@ -256,7 +285,7 @@ def _resolve_curve(df, specie, params, zone_curves):
     if params.get("phenology") is not None:     # the learned plant season comes first
         learned = phenology_ratio(df, params["phenology"])
         on = np.isfinite(learned)
-        multiplier[on] = phenology_multiplier(learned[on])
+        multiplier[on] = phenology_multiplier(learned[on]) * phenology_tail(df, specie)[on]
         ratio[on] = learned[on]
     return multiplier, ratio
 

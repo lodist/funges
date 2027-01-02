@@ -106,6 +106,16 @@ describe('MobileNavbar', () => {
     expect(activeLink()).toHaveAttribute('href', '/identify');
   });
 
+  it.each([
+    ['/de/pilzkarte/', '/map'],
+    ['/it/riconoscere-funghi/', '/identify'],
+  ])('knows %s as %s in another language', (path, entry) => {
+    pathname.current = path;
+    render(<MobileNavbar hidden={false} />);
+
+    expect(activeLink()).toHaveAttribute('href', entry);
+  });
+
   it('marks the entry for the current route as active', () => {
     pathname.current = '/data';
     render(<MobileNavbar hidden={false} />);

@@ -1,4 +1,5 @@
 // PWA Installation and Update Handling
+import { isIsolatedPath } from '@/lib/isolation';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -208,7 +209,8 @@ const hasNewCode = async (): Promise<boolean> => {
 /** What loading the page again would cost: a photo being identified, a game,
  *  the sign-in token (it works once), an open dialog, something typed. */
 const inUse = (): boolean =>
-  /\/(?:identify|play|huerta\/signin)\/?$/.test(window.location.pathname) ||
+  isIsolatedPath(window.location.pathname) ||
+  /\/(?:play|huerta\/signin)\/?$/.test(window.location.pathname) ||
   !!document.querySelector('[role="dialog"], [role="alertdialog"]') ||
   [
     ...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
