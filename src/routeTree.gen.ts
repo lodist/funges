@@ -29,6 +29,7 @@ import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsuseRouteImport } from './routes/termsuse'
 import { Route as TerraRouteImport } from './routes/terra'
 import { Route as WorthForagingNowRouteImport } from './routes/worth-foraging-now'
+import { Route as LangPageRouteImport } from './routes/$lang_.$page'
 import { Route as LangHuertaRouteImport } from './routes/$lang_.huerta'
 import { Route as LangTerraRouteImport } from './routes/$lang_.terra'
 import { Route as DataForecastTestRouteImport } from './routes/data_.forecast-test'
@@ -149,6 +150,11 @@ const TerraRoute = TerraRouteImport.update({
 const WorthForagingNowRoute = WorthForagingNowRouteImport.update({
   id: '/worth-foraging-now',
   path: '/worth-foraging-now',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangPageRoute = LangPageRouteImport.update({
+  id: '/$lang_/$page',
+  path: '/$lang/$page',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LangHuertaRoute = LangHuertaRouteImport.update({
@@ -278,6 +284,7 @@ export interface FileRoutesByFullPath {
   '/termsuse': typeof TermsuseRoute
   '/terra': typeof TerraRoute
   '/worth-foraging-now': typeof WorthForagingNowRoute
+  '/$lang/$page': typeof LangPageRoute
   '/$lang/huerta': typeof LangHuertaRoute
   '/$lang/terra': typeof LangTerraRoute
   '/data/forecast-test': typeof DataForecastTestRoute
@@ -321,6 +328,7 @@ export interface FileRoutesByTo {
   '/termsuse': typeof TermsuseRoute
   '/terra': typeof TerraRoute
   '/worth-foraging-now': typeof WorthForagingNowRoute
+  '/$lang/$page': typeof LangPageRoute
   '/$lang/huerta': typeof LangHuertaRoute
   '/$lang/terra': typeof LangTerraRoute
   '/data/forecast-test': typeof DataForecastTestRoute
@@ -365,6 +373,7 @@ export interface FileRoutesById {
   '/termsuse': typeof TermsuseRoute
   '/terra': typeof TerraRoute
   '/worth-foraging-now': typeof WorthForagingNowRoute
+  '/$lang_/$page': typeof LangPageRoute
   '/$lang_/huerta': typeof LangHuertaRoute
   '/$lang_/terra': typeof LangTerraRoute
   '/data_/forecast-test': typeof DataForecastTestRoute
@@ -410,6 +419,7 @@ export interface FileRouteTypes {
     | '/termsuse'
     | '/terra'
     | '/worth-foraging-now'
+    | '/$lang/$page'
     | '/$lang/huerta'
     | '/$lang/terra'
     | '/data/forecast-test'
@@ -453,6 +463,7 @@ export interface FileRouteTypes {
     | '/termsuse'
     | '/terra'
     | '/worth-foraging-now'
+    | '/$lang/$page'
     | '/$lang/huerta'
     | '/$lang/terra'
     | '/data/forecast-test'
@@ -496,6 +507,7 @@ export interface FileRouteTypes {
     | '/termsuse'
     | '/terra'
     | '/worth-foraging-now'
+    | '/$lang_/$page'
     | '/$lang_/huerta'
     | '/$lang_/terra'
     | '/data_/forecast-test'
@@ -540,6 +552,7 @@ export interface RootRouteChildren {
   TermsuseRoute: typeof TermsuseRoute
   TerraRoute: typeof TerraRoute
   WorthForagingNowRoute: typeof WorthForagingNowRoute
+  LangPageRoute: typeof LangPageRoute
   LangHuertaRoute: typeof LangHuertaRoute
   LangTerraRoute: typeof LangTerraRoute
   DataForecastTestRoute: typeof DataForecastTestRoute
@@ -703,6 +716,13 @@ declare module '@tanstack/react-router' {
       path: '/worth-foraging-now'
       fullPath: '/worth-foraging-now'
       preLoaderRoute: typeof WorthForagingNowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang_/$page': {
+      id: '/$lang_/$page'
+      path: '/$lang/$page'
+      fullPath: '/$lang/$page'
+      preLoaderRoute: typeof LangPageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$lang_/huerta': {
@@ -876,6 +896,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsuseRoute: TermsuseRoute,
   TerraRoute: TerraRoute,
   WorthForagingNowRoute: WorthForagingNowRoute,
+  LangPageRoute: LangPageRoute,
   LangHuertaRoute: LangHuertaRoute,
   LangTerraRoute: LangTerraRoute,
   DataForecastTestRoute: DataForecastTestRoute,
