@@ -2,3 +2,29 @@
 # Pages, which serves www.fung.es, ignores this file.
 /*
   X-Robots-Tag: noindex
+# Photo ID runs on several threads only under these two (src/lib/isolation.ts).
+# On www.fung.es a Cloudflare rule adds them.
+/identify/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/de/pilze-bestimmen/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/fr/identifier-champignon/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/es/identificar-setas/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/it/riconoscere-funghi/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/pt/identificar-cogumelos/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/pl/rozpoznawanie-grzybow/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+/ru/opredelit-grib/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp

@@ -87,18 +87,53 @@ export const huertaPage = (
   page: keyof typeof HUERTA_PAGES,
   language: string
 ): string => HUERTA_PAGES[page][indexedLanguage(language)];
-const HUERTA_PAGE = new Map(
-  Object.values(HUERTA_PAGES).flatMap(page =>
-    INDEXED_LANGUAGES.map(lang => [stripLanguage(page[lang]), page] as const)
+
+/** Terra's map and photo ID in the words people search for in each language
+ *  ("Pilzkarte", "pilze bestimmen"). They are for arriving from a search: the
+ *  app's own links stay at /map and /identify, so a link passed on opens in
+ *  the reader's language, not the sender's. */
+export const TERRA_PAGES = {
+  map: {
+    en: '/map',
+    de: '/de/pilzkarte',
+    fr: '/fr/carte-champignons',
+    es: '/es/mapa-setas',
+    it: '/it/mappa-funghi',
+    pt: '/pt/mapa-cogumelos',
+    pl: '/pl/mapa-grzybow',
+    ru: '/ru/karta-gribov',
+  },
+  identify: {
+    en: '/identify',
+    de: '/de/pilze-bestimmen',
+    fr: '/fr/identifier-champignon',
+    es: '/es/identificar-setas',
+    it: '/it/riconoscere-funghi',
+    pt: '/pt/identificar-cogumelos',
+    pl: '/pl/rozpoznawanie-grzybow',
+    ru: '/ru/opredelit-grib',
+  },
+} as const satisfies Record<string, Record<IndexedLanguage, string>>;
+
+/** The pages with words of their own in each language's path. */
+const WORDED_PAGE = new Map(
+  [...Object.values(HUERTA_PAGES), ...Object.values(TERRA_PAGES)].flatMap(
+    page =>
+      INDEXED_LANGUAGES.map(lang => [stripLanguage(page[lang]), page] as const)
   )
 );
+const pageOf =
+  <Page extends string>(pages: Record<Page, Record<IndexedLanguage, string>>) =>
+  (pathname: string) => {
+    const lang = pathLanguage(pathname) ?? 'en';
+    return (Object.keys(pages) as Page[]).find(
+      page => withSlash(pages[page][lang]) === withSlash(pathname)
+    );
+  };
 /** Which Huerta page a path is, in its language's words; undefined for none. */
-export const huertaPageOf = (pathname: string) => {
-  const lang = pathLanguage(pathname) ?? 'en';
-  return (Object.keys(HUERTA_PAGES) as (keyof typeof HUERTA_PAGES)[]).find(
-    page => withSlash(HUERTA_PAGES[page][lang]) === withSlash(pathname)
-  );
-};
+export const huertaPageOf = pageOf(HUERTA_PAGES);
+/** Which of Terra's two a path is, the same way. */
+export const terraPageOf = pageOf(TERRA_PAGES);
 
 // A crop's page has the language's own words in its path, which search
 // engines read: /huerta/crops/broad-beans/, /de/huerta/pflanzen/dicke-bohnen/
@@ -268,10 +303,11 @@ export function seasonOfPath(
   return place ? { place, species } : null;
 }
 
-/** The path the menus know a page by: a species' or season page in another
- *  language sits under the same entry as the English one. */
+/** The path the menus know a page by: a species' or season page, the map or
+ *  photo ID in another language sits under the same entry as the English one. */
 export const menuPath = (pathname: string): string =>
-  pathLanguage(pathname) && (seasonOfPath(pathname) || speciesOfPath(pathname))
+  pathLanguage(pathname) &&
+  (seasonOfPath(pathname) || speciesOfPath(pathname) || terraPageOf(pathname))
     ? localizedPath(pathname, 'en')
     : pathname;
 
@@ -301,8 +337,8 @@ export function localizedPath(path: string, lang: IndexedLanguage): string {
   if (species) return speciesPath(species, lang);
   const season = seasonOfPath(path);
   if (season?.species) return seasonPage(season.place, season.species, lang);
-  const huerta = HUERTA_PAGE.get(bare);
-  if (huerta) return withSlash(huerta[lang]);
+  const worded = WORDED_PAGE.get(bare);
+  if (worded) return withSlash(worded[lang]);
   return lang === 'en' ? bare : `/${lang}${bare}`;
 }
 
@@ -320,9 +356,9 @@ export function alternates(path: string, origin: string) {
 /** The app's own pages, beside the ones written from the catalog. The build
  *  gives each its own head, so a shared link or a search engine reading the
  *  HTML sees the page, not the front page: `title` and `description` are the
- *  `namespace:key` its <SEO> shows. Huerta's pages in HUERTA_PAGES are written
- *  in every indexed language. `noindex` keeps a page out of search engines and
- *  the sitemap. */
+ *  `namespace:key` its <SEO> shows. The pages in HUERTA_PAGES and TERRA_PAGES
+ *  are written in every indexed language. `noindex` keeps a page out of
+ *  search engines and the sitemap. */
 export interface AppPage {
   path: string;
   title: string;
@@ -333,7 +369,12 @@ export interface AppPage {
   noindex?: boolean;
 }
 export const APP_PAGES: AppPage[] = [
-  { path: '/map/', title: 'map:title', description: 'map:description' },
+  {
+    path: '/map/',
+    title: 'map:title',
+    description: 'map:description',
+    text: ['map:title', 'map:description'],
+  },
   {
     path: '/worth-foraging-now/',
     title: 'common:worthForagingNow.seoTitle',
@@ -489,10 +530,11 @@ export const APP_PAGES: AppPage[] = [
   },
 ];
 
-/** The languages a page is written in: Huerta's pages in each, the rest in
- *  English (the app shows them in the visitor's language at the same URL). */
+/** The languages a page is written in: Huerta's pages, the map and photo ID in
+ *  each, the rest in English (the app shows them in the visitor's language at
+ *  the same URL). */
 export const pageLanguages = (path: string): readonly IndexedLanguage[] =>
-  HUERTA_PAGE.has(stripLanguage(path)) ? INDEXED_LANGUAGES : ['en'];
+  WORDED_PAGE.has(stripLanguage(path)) ? INDEXED_LANGUAGES : ['en'];
 
 /** "<title> · Funges"; `bare` for a title that already names Funges. */
 export const pageTitle = (title: string, { bare = false } = {}) =>

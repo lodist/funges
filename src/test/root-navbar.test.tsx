@@ -6,6 +6,7 @@ import {
   HUERTA_PAGES,
   INDEXED_LANGUAGES,
   localizedPath,
+  TERRA_PAGES,
 } from '@/lib/seo-pages';
 
 /**
@@ -81,8 +82,9 @@ describe('the page frame, in every language', () => {
   };
 
   it.each(INDEXED_LANGUAGES)('gives the maps the whole screen: %s', lang => {
-    const map = HUERTA_PAGES.map[lang];
-    for (const path of ['/map', '/map/', map, `${map}/`]) {
+    const garden = HUERTA_PAGES.map[lang];
+    const map = TERRA_PAGES.map[lang];
+    for (const path of [map, `${map}/`, garden, `${garden}/`]) {
       const [main, page] = frame(path);
       expect(main, path).toContain('overflow-hidden');
       expect(page, path).toContain('h-full');
