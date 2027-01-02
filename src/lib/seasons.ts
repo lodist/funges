@@ -80,23 +80,6 @@ export function speciesSeasons(field: string | undefined): Season[] {
   }
 }
 
-export function seasonPlace(seasons: Season[], current: Season): SeasonPlace {
-  if (seasons.includes(current)) return 'now';
-  if (seasons.includes(nextSeason(current))) return 'next';
-  if (seasons.includes(previousSeason(current))) return 'before';
-  return 'later';
-}
-
-/** The months a species is in season, as a set of 0-based month numbers. */
-export function seasonMonthSet(seasons: Season[], south = false): Set<number> {
-  return new Set(
-    seasons.flatMap(season => {
-      const [start] = seasonMonths(season, south);
-      return [start, (start + 1) % 12, (start + 2) % 12];
-    })
-  );
-}
-
 /** The seasons as month spans, joining neighbours: autumn and winter run
  *  as one span, Sep–Feb; spring and autumn stay two. */
 export function monthSpans(
@@ -121,15 +104,4 @@ export function monthRange(
   const format = new Intl.DateTimeFormat(language, { month: 'short' });
   const name = (month: number) => format.format(new Date(2026, month, 1));
   return `${name(start)}–${name(end)}`;
-}
-
-/** A species' months in the reader's language: "Sep–Feb", "Mar–May, Sep–Nov". */
-export function monthsLabel(
-  seasons: Season[],
-  language: string,
-  south = false
-): string {
-  return monthSpans(seasons, south)
-    .map(span => monthRange(span, language))
-    .join(', ');
 }

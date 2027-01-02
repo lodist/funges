@@ -15,12 +15,15 @@ import {
   speciesNameKey,
 } from '@/data/species';
 import { useCurrentScores } from '@/hooks/use-current-scores';
+import { useSeasonLabel } from '@/hooks/use-season-label';
+import { useSpeciesSeason } from '@/hooks/use-species-season';
 import { BAND_OUTLINE_CLASS, BAND_SURFACE_CLASS } from '@/lib/band-surface';
 import { CATEGORY_ICONS } from '@/lib/categoryIcons';
 import { ChefHat, Clock, MapPinned, Search, Users } from '@/lib/icons';
-import { monthsLabel, seasonOf, southern, speciesSeasons } from '@/lib/seasons';
 import { comingBack, readyBy, type ReadyBy } from '@/lib/recipe-season';
+import { inSeason, seasonPlace } from '@/lib/species-season';
 import { cn, getSpeciesImage } from '@/lib/utils';
+import { useMapStore } from '@/store/mapStore';
 import { Route as RecipesRoute } from '@/routes/recipes';
 
 export default function RecipesPage() {
@@ -36,7 +39,11 @@ export default function RecipesPage() {
     setSearchQuery(q ?? '');
   }, [q]);
 
-  const season = seasonOf(new Date(), current?.regionId === 'ANZ');
+  const mapRegion = useMapStore(state => state.forecastRegion);
+  const region = current?.regionId ?? mapRegion;
+  const speciesSeason = useSpeciesSeason(region);
+  const seasonLabel = useSeasonLabel();
+  const today = useMemo(() => new Date(), []);
   const out = current?.out ?? null;
   // A score only near the reader; a region says how widely it is out.
   const near = Boolean(current?.scores);
@@ -59,10 +66,20 @@ export default function RecipesPage() {
   }, [recipes, searchQuery, selectedCategory]);
 
   const { ready, later } = useMemo(() => {
+    const isOn = (id: string) => {
+      const species = getSpeciesById(id);
+      return !!species && inSeason(speciesSeason(species), today);
+    };
+    const placeOf = (id: string) => {
+      const species = getSpeciesById(id);
+      return species
+        ? seasonPlace(speciesSeason(species), today, region === 'ANZ')
+        : 'later';
+    };
     const ready: { recipe: Recipe; by: ReadyBy }[] = [];
     const later: Recipe[] = [];
     for (const recipe of filtered) {
-      const by = readyBy(recipe, out, season);
+      const by = readyBy(recipe, out, isOn);
       if (by) ready.push({ recipe, by });
       else later.push(recipe);
     }
@@ -73,11 +90,16 @@ export default function RecipesPage() {
     );
     later.sort(
       (a, b) =>
-        comingBack(a, season) - comingBack(b, season) ||
+        comingBack(a, placeOf) - comingBack(b, placeOf) ||
         a.title.localeCompare(b.title)
     );
     return { ready, later };
-  }, [filtered, out, season]);
+  }, [filtered, out, speciesSeason, today, region]);
+  /** The months a recipe's main ingredient comes back. */
+  const monthsOf = (recipe: Recipe) => {
+    const species = getSpeciesById(recipe.species[0]);
+    return species && seasonLabel(speciesSeason(species));
+  };
 
   const categories = [
     { value: 'all', label: t('species:allTypes'), icon: CATEGORY_ICONS.all },
@@ -144,7 +166,6 @@ export default function RecipesPage() {
                   <li key={recipe.id}>
                     <RecipeCard
                       recipe={recipe}
-                      readerRegion={current?.regionId}
                       by={by}
                       near={near}
                       onOpen={() => setSelectedRecipe(recipe)}
@@ -174,7 +195,7 @@ export default function RecipesPage() {
                 <li key={recipe.id}>
                   <RecipeCard
                     recipe={recipe}
-                    readerRegion={current?.regionId}
+                    months={monthsOf(recipe)}
                     compact
                     onOpen={() => setSelectedRecipe(recipe)}
                   />
@@ -303,16 +324,16 @@ function RecipeCard({
   near = false,
   compact = false,
   onOpen,
-  readerRegion,
+  months,
 }: {
   recipe: Recipe;
   by?: ReadyBy;
   near?: boolean;
   compact?: boolean;
   onOpen: () => void;
-  readerRegion?: string;
+  months?: string;
 }) {
-  const { t, i18n } = useTranslation(['recipes', 'species']);
+  const { t } = useTranslation(['recipes', 'species']);
   // Not ready: name the main ingredient, with the months it comes back.
   const nextUp = by ? undefined : recipe.species[0];
 
@@ -360,14 +381,7 @@ function RecipeCard({
           ) : nextUp ? (
             <SpeciesLine speciesId={nextUp}>
               <span className='block text-xs text-muted-foreground'>
-                {monthsLabel(
-                  speciesSeasons(getSpeciesById(nextUp)?.season),
-                  i18n.language,
-                  southern(
-                    readerRegion,
-                    getSpeciesById(nextUp)?.forecastRegions
-                  )
-                )}
+                {months}
               </span>
             </SpeciesLine>
           ) : null}

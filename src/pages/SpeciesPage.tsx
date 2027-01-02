@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
 import SEO from '@/components/SEO';
@@ -23,6 +23,8 @@ import {
 } from '@/data/species';
 import { useCurrentScores } from '@/hooks/use-current-scores';
 import { useKeptList } from '@/hooks/use-kept-list';
+import { useSeasonLabel } from '@/hooks/use-season-label';
+import { useSpeciesSeason } from '@/hooks/use-species-season';
 import {
   BLOOM_REGION_CODES,
   spectaclesInSeason,
@@ -33,18 +35,19 @@ import { CATEGORY_ICONS } from '@/lib/categoryIcons';
 import { AlertTriangle, ChevronDown, Search } from '@/lib/icons';
 import {
   monthRange,
-  monthsLabel,
   nextSeason,
   previousSeason,
   seasonMonths,
   seasonOf,
-  seasonPlace,
   seasonProgress,
-  southern,
-  speciesSeasons,
   type Season,
   type SeasonPlace,
 } from '@/lib/seasons';
+import {
+  inNextSeason,
+  seasonPlace,
+  type SpeciesSeason,
+} from '@/lib/species-season';
 import { BAND_SURFACE_CLASS as BAND } from '@/lib/band-surface';
 import { indexedLanguage, localizedPath, speciesOfPath } from '@/lib/seo-pages';
 import { cn, getSpeciesImage } from '@/lib/utils';
@@ -53,6 +56,7 @@ import {
   type ScoreRegionId,
 } from '@/lib/worth-foraging-now';
 import { Route } from '@/routes/species';
+import { useMapStore } from '@/store/mapStore';
 
 type Species = SpeciesWithTranslations;
 
@@ -63,14 +67,16 @@ const byName = (a: Species, b: Species) => a.name.localeCompare(b.name);
 
 /**
  * The forecast decides "now": a species out near the reader (or widely enough
- * in their region) is in season whatever the calendar says. Everything else falls back
- * to its catalog season against today's. A species the region's forecast
+ * in their region) is in season whatever its usual season says. Everything else
+ * falls back to that season against today. A species the region's forecast
  * leaves out grows elsewhere. Only "next" overlaps another group.
  */
 function groupSpecies(
   list: Species[],
   out: Record<string, number> | null,
-  season: Season,
+  seasonFor: (species: Species) => SpeciesSeason,
+  today: Date,
+  south: boolean,
   regionId: ScoreRegionId | undefined
 ) {
   const groups: Record<SeasonPlace, Species[]> = {
@@ -92,7 +98,7 @@ function groupSpecies(
     const place =
       out?.[species.id] !== undefined
         ? 'now'
-        : seasonPlace(speciesSeasons(species.season), season);
+        : seasonPlace(seasonFor(species), today, south);
     groups[place].push(species);
   }
   groups.now.sort(
@@ -104,9 +110,7 @@ function groupSpecies(
   groups.next.sort(byName);
   groups.next.push(
     ...groups.now
-      .filter(species =>
-        speciesSeasons(species.season).includes(nextSeason(season))
-      )
+      .filter(species => inNextSeason(seasonFor(species), today, south))
       .sort(byName)
   );
   groups.before.sort(byName);
@@ -140,9 +144,12 @@ export default function SpeciesPage() {
   }
 
   const today = useMemo(() => new Date(), []);
+  const mapRegion = useMapStore(state => state.forecastRegion);
+  const region = current?.regionId ?? mapRegion;
   // Australia/New Zealand reads its seasons half a year on.
-  const south = current?.regionId === 'ANZ';
+  const south = region === 'ANZ';
   const season = seasonOf(today, south);
+  const speciesSeason = useSpeciesSeason(region);
   const out = current?.out ?? null;
 
   const filtered = useMemo(() => {
@@ -178,14 +185,14 @@ export default function SpeciesPage() {
 
   // The band counts the whole catalog; the sections show what the search
   // and the type chips leave.
-  const overview = useMemo(
-    () => groupSpecies(speciesData, out, season, current?.regionId),
-    [speciesData, out, season, current?.regionId]
+  const regionId = current?.regionId;
+  const group = useCallback(
+    (list: Species[]) =>
+      groupSpecies(list, out, speciesSeason, today, south, regionId),
+    [out, speciesSeason, today, south, regionId]
   );
-  const shown = useMemo(
-    () => groupSpecies(filtered, out, season, current?.regionId),
-    [filtered, out, season, current?.regionId]
-  );
+  const overview = useMemo(() => group(speciesData), [group, speciesData]);
+  const shown = useMemo(() => group(filtered), [group, filtered]);
 
   const categories = [
     { value: 'all', label: t('allTypes'), icon: CATEGORY_ICONS.all },
@@ -262,7 +269,6 @@ export default function SpeciesPage() {
           const items = shown.groups[place];
           const sights = place === 'now' ? spectacles : [];
           if (items.length + sights.length === 0) return null;
-          const placeSeason = seasonForPlace(season, place);
           return (
             <section
               key={place}
@@ -278,8 +284,9 @@ export default function SpeciesPage() {
                   {t(`groups.${place}`)}
                 </h2>
                 <p className='text-sm text-muted-foreground'>
-                  {t(`seasons.${placeSeason}`)}
-                  {' · '}
+                  {/* The others also hold what starts late in this season of
+                      the year, or ended early in it: no single name fits. */}
+                  {place === 'now' ? `${t(`seasons.${season}`)} · ` : null}
                   {t('speciesCount', { count: items.length })}
                   {sights.length > 0
                     ? ` · ${t('spectacleCount', { count: sights.length })}`
@@ -298,7 +305,7 @@ export default function SpeciesPage() {
                   <li key={species.id}>
                     <SpeciesTile
                       species={species}
-                      readerRegion={current?.regionId}
+                      season={speciesSeason(species)}
                       score={
                         place === 'now'
                           ? current?.scores?.[species.id]
@@ -345,7 +352,7 @@ export default function SpeciesPage() {
                   <li key={species.id}>
                     <SpeciesTile
                       species={species}
-                      readerRegion={current?.regionId}
+                      season={speciesSeason(species)}
                     />
                   </li>
                 ))}
@@ -487,19 +494,19 @@ function SpeciesTile({
   score,
   share,
   large = false,
-  readerRegion,
+  season,
 }: {
   species: Species;
+  season: SpeciesSeason;
   score?: number;
   /** Of the region's areas; with no location there is no score. */
   share?: number;
   large?: boolean;
-  readerRegion?: string;
 }) {
   const { i18n } = useTranslation('species');
   const lookalike = getWorstLookalike(species.id);
   const severity = lookalike?.severity;
-  const seasons = speciesSeasons(species.season);
+  const seasonLabel = useSeasonLabel();
 
   return (
     <Link
@@ -521,11 +528,7 @@ function SpeciesTile({
           <SpreadNote share={share} />
         ) : (
           <span className='text-xs text-muted-foreground'>
-            {monthsLabel(
-              seasons,
-              i18n.language,
-              southern(readerRegion, species.forecastRegions)
-            )}
+            {seasonLabel(season)}
           </span>
         )}
         {lookalike && (severity === 'lethal' || severity === 'toxic') ? (

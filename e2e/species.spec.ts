@@ -108,6 +108,45 @@ test.describe('species page', () => {
   });
 });
 
+// The lists once said "Mar–May" from one word in the catalog, beside a countdown
+// measured from real finds.
+test.describe('one season per species', () => {
+  for (const { where, center, months, place } of [
+    {
+      where: 'in Australia',
+      center: '[145,-37.5]',
+      months: 'Apr–Jul',
+      place: 'Australia and New Zealand',
+    },
+    {
+      where: 'in Europe',
+      center: '[9,46.2]',
+      months: 'Aug–Nov',
+      place: 'Europe',
+    },
+  ]) {
+    test(`the plate and the page say the same ${where}`, async ({ page }) => {
+      await page.addInitScript(at => {
+        localStorage.setItem('onboardingDismissed', 'true');
+        localStorage.setItem('mapCenter', at);
+      }, center);
+      // Without today's scores every plate shows its months.
+      await page.route('**/data/worth_foraging_now.json*', route =>
+        route.abort()
+      );
+      await page.goto('/species');
+      const plate = page.locator('main a[href="/species/saffron-milk-cap/"]');
+      await expect(plate.first()).toContainText(months);
+      await plate.first().click();
+      const facts = page.locator('article dl');
+      await expect(facts).toContainText(`${months} in ${place}`);
+      await expect(
+        page.getByText(new RegExp(`main season in ${place}`))
+      ).toBeVisible();
+    });
+  }
+});
+
 // Where most readers arrive from a search: each page has to lead on.
 test.describe('a page of its own', () => {
   test('the deadliest look-alike stands open, the others fold', async ({

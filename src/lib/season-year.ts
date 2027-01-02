@@ -42,8 +42,11 @@ export function daySpans(curve: number[], level = IN_SEASON): DaySpan[] {
 export const spanLength = ([from, to]: DaySpan): number =>
   ((to - from + YEAR_DAYS) % YEAR_DAYS) + 1;
 
-const daysFrom = (day: number, to: number) =>
+export const daysFrom = (day: number, to: number): number =>
   (to - day + YEAR_DAYS) % YEAR_DAYS;
+
+export const inSpan = (span: DaySpan, day: number): boolean =>
+  daysFrom(span[0], day) < spanLength(span);
 
 /** Where the year stands: in season with days left, or days until it is. */
 export type SeasonStatus =
@@ -58,7 +61,7 @@ export function seasonStatus(
   const spans = daySpans(curve);
   if (!spans.length) return null;
   if (spanLength(spans[0]) === YEAR_DAYS) return { kind: 'allYear' };
-  const now = spans.find(s => daysFrom(s[0], today) < spanLength(s));
+  const now = spans.find(s => inSpan(s, today));
   if (now) return { kind: 'now', days: daysFrom(today, now[1]) + 1, span: now };
   const next = spans.reduce((a, b) =>
     daysFrom(today, b[0]) < daysFrom(today, a[0]) ? b : a

@@ -5,7 +5,8 @@ import { DialogTitle } from '@/components/ui/dialog';
 import { ConditionsMeter, SeasonBar } from '@/components/SpeciesSignals';
 import { SpotTerrain } from '@/components/SpotTerrain';
 import { ZoomableImage } from '@/components/ZoomableImage';
-import { getSpeciesById } from '@/data/species';
+import { useAtlasCurves } from '@/components/data/use-atlas';
+import { getSpeciesById, type ForecastRegion } from '@/data/species';
 import { useSpotPhoto } from '@/hooks/use-spot-photo';
 import { useSpotText } from '@/hooks/use-spot-text';
 import { FORECAST_DAYS } from '@/lib/forecast';
@@ -18,9 +19,9 @@ import {
   TrendingDown,
   TrendingUp,
 } from '@/lib/icons';
-import { speciesSeasons } from '@/lib/seasons';
 import { speciesPage } from '@/lib/seo-pages';
-import { scoreOf, type SpotForecast } from '@/lib/spot-scores';
+import { spotSeason } from '@/lib/species-season';
+import { regionsAt, scoreOf, type SpotForecast } from '@/lib/spot-scores';
 import type { Spot, SpotSpecies } from '@/lib/spots';
 import { cn, getSpeciesImage } from '@/lib/utils';
 
@@ -70,13 +71,20 @@ function SpotOutlook({
   online: boolean;
 }) {
   const { t, i18n } = useTranslation('spots');
+  const curves = useAtlasCurves().data;
   const species = spot.species?.id ? getSpeciesById(spot.species.id) : null;
   if (!species) return null;
 
   const score = scoreOf(species.id, forecast);
   const last = scoreOf(species.id, forecast, 'last');
-  const south = spot.lat < 0;
-  const seasons = speciesSeasons(species.season);
+  // By what was found around the spot, wherever its visitor is now.
+  const season = spotSeason(
+    species,
+    curves,
+    regionsAt(spot.lat, spot.lon)[0]?.toUpperCase() as
+      ForecastRegion | undefined,
+    spot.lat < 0
+  );
   const now = new Date();
   const lastDay = new Date(now);
   lastDay.setDate(now.getDate() + FORECAST_DAYS - 1);
@@ -114,9 +122,7 @@ function SpotOutlook({
           ) : null}
         </div>
       ) : null}
-      {seasons.length > 0 ? (
-        <SeasonBar seasons={seasons} south={south} />
-      ) : null}
+      {season.windows.length > 0 ? <SeasonBar season={season} /> : null}
     </div>
   );
 }

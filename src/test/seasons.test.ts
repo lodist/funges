@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   monthRange,
-  monthsLabel,
-  seasonMonthSet,
+  monthSpans,
   seasonOf,
-  seasonPlace,
   seasonMonths,
   seasonProgress,
   southern,
@@ -16,7 +14,7 @@ describe('seasons', () => {
     expect(seasonOf(new Date(2026, 10, 15), true)).toBe('spring'); // November in Sydney
     expect(seasonOf(new Date(2027, 0, 15), true)).toBe('summer');
     expect(seasonMonths('fall', true)).toEqual([2, 4]); // March-May
-    expect(monthsLabel(['winter', 'spring'], 'en', true)).toBe('Jun–Nov');
+    expect(monthSpans(['winter', 'spring'], true)).toEqual([[5, 10]]); // Jun–Nov
     expect(seasonProgress(new Date(2027, 0, 16), true)).toBeCloseTo(0.5, 1);
     expect(southern('ANZ')).toBe(true);
     expect(southern('SE', ['ANZ'])).toBe(true); // a species only there
@@ -48,21 +46,15 @@ describe('seasons', () => {
     expect(speciesSeasons('monsoon')).toEqual([]);
   });
 
-  it('places a species before, at, after or away from today', () => {
-    expect(seasonPlace(['summer', 'fall'], 'fall')).toBe('now');
-    expect(seasonPlace(['winter'], 'fall')).toBe('next');
-    expect(seasonPlace(['spring', 'summer'], 'fall')).toBe('before');
-    expect(seasonPlace(['spring'], 'fall')).toBe('later');
-  });
-
-  it('lists in-season months and names a range', () => {
-    expect([...seasonMonthSet(['winter'])]).toEqual([11, 0, 1]);
+  it('names a range of months', () => {
     expect(monthRange([8, 10], 'en')).toBe('Sep–Nov');
   });
 
   it('joins neighbouring seasons into one span of months', () => {
-    expect(monthsLabel(['fall', 'winter'], 'en')).toBe('Sep–Feb');
-    expect(monthsLabel(['spring', 'fall'], 'en')).toBe('Mar–May, Sep–Nov');
-    expect(monthsLabel(['summer'], 'en')).toBe('Jun–Aug');
+    expect(monthSpans(['fall', 'winter'])).toEqual([[8, 1]]);
+    expect(monthSpans(['spring', 'fall'])).toEqual([
+      [2, 4],
+      [8, 10],
+    ]);
   });
 });
