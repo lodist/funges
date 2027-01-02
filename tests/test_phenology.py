@@ -43,19 +43,23 @@ def test_the_learned_season_takes_over_from_the_months():
 
 def test_rose_hips_fade_after_november():
     # Every week at its peak, as the learned season nearly reads them from October to January.
-    flat = {**_model(), "ratio": np.full((WEEKS, 2, 2), 254, np.uint8)}
-    days = _rows(["2026-10-15", "2026-11-15", "2026-12-15", "2027-01-02", "2027-01-15", "2027-02-15"])
-
-    def factor(specie, **params):
+    def factor(specie, lat, lon, **params):
+        flat = {**_model(lat=(lat, lat - 0.25), lon=(lon, lon + 0.25)), "ratio": np.full((WEEKS, 2, 2), 254, np.uint8)}
+        days = _rows(["2026-10-15", "2026-11-15", "2026-12-15", "2027-01-15", "2027-02-15"], lat=lat, lon=lon)
+        params = params or {"phenology": flat}
         return (sn.season_multiplier_for_species(days, specie, params, {})
                 * sn.season_gate_for_species(days, specie, params, {}))
 
-    hips = factor("rose_hips", phenology=flat)
-    assert np.allclose(hips, [1.0, 1.0, 0.75, 0.57, 0.45, 0.2], atol=0.01)
-    assert np.allclose(factor("elderberry", phenology=flat), 1.0)
+    sardinia, denmark, ohio = factor("rose_hips", 40.0, 9.0), factor("rose_hips", 56.0, 9.0), factor("rose_hips", 40.0, -83.0)
+    assert np.allclose(sardinia, [1.0, 1.0, 0.9, 0.8, 0.6], atol=0.01)
+    assert np.allclose(denmark, [1.0, 1.0, 0.7, 0.65, 0.35], atol=0.01)
+    assert np.allclose(ohio, [1.0, 1.0, 0.4, 0.35, 0.2], atol=0.01)
+    # No line across Europe: halfway between south and north lies halfway between their fades.
+    assert np.allclose(factor("rose_hips", 46.0, 9.0), (sardinia + denmark) / 2, atol=0.01)
+    assert np.allclose(factor("elderberry", 40.0, 9.0), 1.0)
     # On its months (off the grid, and in Australia and New Zealand) nothing changes.
     months = {"season_months": [8, 9, 10, 11], "season_factor": 0.5}
-    assert np.allclose(factor("rose_hips", **months), factor("x", **months))
+    assert np.allclose(factor("rose_hips", 40.0, 9.0, **months), factor("x", 40.0, 9.0, **months))
 
 
 def test_off_the_grid_the_months_stay():
