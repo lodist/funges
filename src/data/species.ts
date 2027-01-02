@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GENERATED_SPECIES_DATA } from '@/generated/species-catalog';
 import { spectacleByCode } from '@/lib/bloom';
+import { IN_SEASON_CODE } from '@/lib/in-season';
 
 export interface Species {
   id: string;
@@ -100,16 +101,17 @@ export const getSpeciesOptions = (region: ForecastRegion): SpeciesOption[] =>
       showOnMap && forecastRegions?.includes(region)
   ).map(({ id, emoji, category }) => ({ code: id, emoji, category }));
 
-/** Boletus (porcini & bay bolete), the best of those boletes: forecast in every region,
- * so it is always a valid map fallback. */
-export const DEFAULT_MAP_SPECIES = 'boletus';
+/** What the map opens with: no single species has something to show all year. */
+export const DEFAULT_MAP_SPECIES = IN_SEASON_CODE;
 
 /**
  * A species the map can show somewhere — the check a URL or saved code must pass.
- * The spectacle layers (cherry blossom, ...) pass too: they are picked like a
- * species, but they are not in the catalog (see lib/bloom.ts).
+ * What is in season and the spectacle layers (cherry blossom, ...) pass too: they
+ * are picked like a species, but they are not in the catalog (see
+ * lib/in-season.ts and lib/bloom.ts).
  */
 export const isMapSpecies = (code: string | null | undefined): boolean =>
   !!code &&
-  (spectacleByCode(code) !== undefined ||
+  (code === IN_SEASON_CODE ||
+    spectacleByCode(code) !== undefined ||
     SPECIES_DATA.some(({ id, showOnMap }) => id === code && showOnMap));

@@ -10,11 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 import sys
 
 sys.path.insert(0, str(ROOT / "backend"))
+sys.path.insert(0, str(ROOT))
+from scripts.in_season import in_season_lists
 from species_registry import get_region_species, get_species_metadata, infer_region
 
 
 PARQUET_PATH = ROOT / "public" / "data" / "foraging_scores.parquet"
 OUTPUT_PATH = ROOT / "public" / "data" / "worth_foraging_now.json"
+IN_SEASON_PATH = OUTPUT_PATH.with_name("in_season.json")
 GRID_SIZE_DEGREES = 0.5
 MIN_SCORE = 4.0
 MAX_CELL_SPECIES = 8
@@ -144,6 +147,9 @@ def main() -> None:
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT_PATH.open("w", encoding="utf-8") as f:
         json.dump(payload, f, separators=(",", ":"))
+
+    lists = in_season_lists([(key[0], scores) for key, scores in cell_scores.items()], metadata_date, REGIONS)
+    IN_SEASON_PATH.write_text(json.dumps(lists, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":

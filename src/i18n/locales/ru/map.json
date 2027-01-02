@@ -55,7 +55,8 @@
     "clear": "Снять выбор",
     "noResults": "Виды не найдены",
     "notAvailableOffline": "Недоступно офлайн. Скачай на странице «Офлайн-карты».",
-    "notForecastHere": "{{species}}: здесь нет прогноза."
+    "notForecastHere": "{{species}}: здесь нет прогноза.",
+    "littleInSeason": "Сейчас в этих местах мало что можно найти."
   },
   "themes": {
     "select": "Тема карты",

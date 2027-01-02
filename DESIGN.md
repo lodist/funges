@@ -898,6 +898,16 @@ The last button of the map's tool rail tilts the map, with the land at its real 
 - **The relief's shadows lie over the forecast's colours** here, and under them on the flat map: the shape of the mountains is what the view is for.
 - **One area, one colour.** The score is the area's; nothing in the view may suggest that one side of the hill is better.
 
+### In season now (scoped extension)
+
+What the map opens with (`src/components/InSeason.tsx`). One species is empty for much of the year, so the map starts from what is good right now around there.
+
+- **One ramp, no colour per species.** Each place is painted by the best of up to five species, in the score ramp. A hue each would show which species wins and hide how good the place is.
+- **The photos are the legend.** The tile names the species; the row under it offers all of them and each one alone, on the band, 44px each. The chosen photo wears a 2px `--happy-300` line, never a cream chip: behind a photo that reads as a white frame. While a photo loads, its place is the bare green: no chip and no emoji, here or on the tile. The emoji is only for a photo that cannot load (`SpeciesPhoto`).
+- **A picture of its own.** A mushroom, a berry and a nut on the band's dark green (`src/assets/in-season.webp`), on the tile and on the row's first button. Not the basket of the type filters, and no mosaic of the species: neither reads at 48px.
+- **The row stays only while it is about the map:** on this view or one of its species. Any other species has the map to itself, and the full list leads back with a card of its own above the species.
+- **It says when little is out,** in the same card that says a species has no forecast here.
+
 ### My spots (scoped extension)
 
 `src/pages/SpotsPage.tsx` opens on the visitor's own land: the dark basemap in the brand's greens (`GREENS` in `src/components/SpotsMap.tsx`), where the water is the band itself, so the land rises out of the words beside it. Each spot stands on it as its photo in a 44px ring; spots closer than 34px share one place and a count. The panel stays low (256px beside the words, a 128px map below them on a phone), so the first cards show without scrolling. The map takes no gestures, so a thumb scrolls past it: a press leads to the spot's card, or opens up a shared place. With no spots, or no map on the device, the season's photograph stands there.

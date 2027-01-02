@@ -43,8 +43,14 @@ export function forecastDayLabel(
  *  (`<species>_score_d6`) at `frac` in [0,1]. Missing props coalesce to 0. */
 /** d0->d6 interpolation VALUE expression at `frac` (frac 0 == d0/today). Missing _d6
  *  falls back to d0 (flat) so un-forecastable polygons hold their value instead of
- *  fading to 0; a stored _d6 (incl. 0) is a real decline. Missing d0 -> 0. */
-function forecastValue(species: string, frac: number): unknown[] {
+ *  fading to 0; a stored _d6 (incl. 0) is a real decline. Missing d0 -> 0.
+ *  For several species, the best of them in each place. */
+function forecastValue(
+  species: string | readonly string[],
+  frac: number
+): unknown[] {
+  if (typeof species !== 'string')
+    return ['max', 0, ...species.map(id => forecastValue(id, frac))];
   const d0 = ['coalesce', ['get', `${species}_score`], 0];
   const d6 = [
     'coalesce',
@@ -57,7 +63,7 @@ function forecastValue(species: string, frac: number): unknown[] {
 
 export function setForecastFraction(
   fillColor: unknown[],
-  species: string,
+  species: string | readonly string[],
   frac: number
 ): unknown[] {
   const copy = [...fillColor];
@@ -87,7 +93,10 @@ export const fadedOpacity = (share: unknown[]): unknown[] => [
 ];
 
 /** `fill-opacity` by the score at `frac`. */
-export const forecastOpacity = (species: string, frac: number): unknown[] =>
+export const forecastOpacity = (
+  species: string | readonly string[],
+  frac: number
+): unknown[] =>
   fadedOpacity([
     'interpolate',
     ['linear'],

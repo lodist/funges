@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SpeciesSelector from '@/components/SpeciesSelector';
 
@@ -17,21 +17,24 @@ import SpeciesSelector from '@/components/SpeciesSelector';
  * directly rather than wrapped in providers, following MobileNavbar.test.tsx.
  */
 
-const { selectedSpecies, onMap } = vi.hoisted(() => ({
+const { selectedSpecies, onMap, inSeason, select } = vi.hoisted(() => ({
   selectedSpecies: { current: 'mushroom' as string | null },
   onMap: { current: true },
+  inSeason: { current: { species: [] as string[], few: false } },
+  select: vi.fn(),
 }));
 
 vi.mock('@/store/mapStore', () => ({
-  useMapStore: () => ({
-    get selectedSpecies() {
-      return selectedSpecies.current;
-    },
-    get selectedSpeciesOnMap() {
-      return onMap.current;
-    },
-    forecastRegion: 'NE',
-  }),
+  useMapStore: (pick = (state: object): unknown => state) =>
+    pick({
+      selectedSpecies: selectedSpecies.current,
+      selectedSpeciesOnMap: onMap.current,
+      forecastRegion: 'NE',
+    }),
+  inSeasonHere: () => inSeason.current,
+}));
+vi.mock('@/hooks/use-select-map-species', () => ({
+  useSelectMapSpecies: () => select,
 }));
 
 vi.mock('react-i18next', () => ({
@@ -50,6 +53,8 @@ vi.mock('@/components/SpeciesSelectorFullscreen', () => ({
 beforeEach(() => {
   selectedSpecies.current = 'mushroom';
   onMap.current = true;
+  inSeason.current = { species: [], few: false };
+  select.mockClear();
 });
 
 describe('SpeciesSelector trigger', () => {
@@ -123,14 +128,65 @@ describe('SpeciesSelector trigger', () => {
     expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('falls back to the emoji when the species photo fails to load', () => {
+  it('shows nothing where a photo is loading, and the emoji only if it fails', () => {
     render(<SpeciesSelector />);
-    const img = screen.getByRole('button').querySelector('img')!;
-    expect(img.hidden).toBe(false);
+    const btn = screen.getByRole('button');
+    expect(btn).not.toHaveTextContent('🍄');
+    expect(btn.querySelector('.bg-secondary')).toBeNull();
     // getSpeciesImage only builds a URL and never returns null for a missing
-    // file, so the old ternary on its return value could not reach the emoji.
-    img.dispatchEvent(new Event('error'));
-    expect(img.hidden).toBe(true);
-    expect(screen.getByRole('button')).toHaveTextContent('🍄');
+    // file, so the fallback has to hang on the error.
+    fireEvent.error(btn.querySelector('img')!);
+    expect(btn.querySelector('img')).toBeNull();
+    expect(btn).toHaveTextContent('🍄');
+  });
+});
+
+describe('what is in season', () => {
+  const row = () => screen.queryByRole('group', { name: 'groups.now' });
+  const pressed = () =>
+    within(row()!)
+      .getAllByRole('button')
+      .map(button => button.getAttribute('aria-pressed') === 'true');
+
+  beforeEach(() => {
+    selectedSpecies.current = 'in-season';
+    inSeason.current = {
+      species: ['oyster-mushroom', 'rose_hips'],
+      few: false,
+    };
+  });
+
+  it('opens as a view of its own, with its species as photos', async () => {
+    render(<SpeciesSelector />);
+    expect(
+      screen.getByRole('button', { name: 'species.select: groups.now' })
+    ).toHaveTextContent('Boletus, Boletus');
+    expect(pressed()).toEqual([true, false, false]);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+    await userEvent.click(within(row()!).getAllByRole('button')[2]);
+    // A look at one of them is not what the map opens with next time.
+    expect(select).toHaveBeenCalledWith('rose_hips', { remember: false });
+  });
+
+  it('keeps the photos, and the way back, while one of them is on the map', () => {
+    selectedSpecies.current = 'rose_hips';
+    render(<SpeciesSelector />);
+    expect(pressed()).toEqual([false, false, true]);
+  });
+
+  it('leaves the map to any other species', () => {
+    selectedSpecies.current = 'parasol';
+    render(<SpeciesSelector />);
+    expect(row()).toBeNull();
+  });
+
+  it('says so where little is out, instead of blaming the species', () => {
+    inSeason.current = { species: ['parasol'], few: true };
+    onMap.current = false;
+    render(<SpeciesSelector />);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /^species\.littleInSeason$/
+    );
   });
 });
