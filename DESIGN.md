@@ -903,7 +903,8 @@ The last button of the map's tool rail tilts the map, with the land at its real 
 What the map opens with (`src/components/InSeason.tsx`). One species is empty for much of the year, so the map starts from what is good right now around there.
 
 - **One ramp, no colour per species.** Each place is painted by the best of up to five species, in the score ramp. A hue each would show which species wins and hide how good the place is.
-- **The photos are the legend.** The tile carries up to four of them in one square and names them all; the row under it offers the basket (all of them) and each one alone, on the band, 44px each, the chosen one on a cream chip like the dock's day.
+- **The photos are the legend.** The tile names the species; the row under it offers all of them and each one alone, on the band, 44px each. The chosen photo wears a 2px `--happy-300` line, never a cream chip: behind a photo that reads as a white frame.
+- **A picture of its own.** A mushroom, a berry and a nut on the band's dark green (`src/assets/in-season.webp`), on the tile and on the row's first button. Not the basket of the type filters, and no mosaic of the species: neither reads at 48px.
 - **The row stays only while it is about the map:** on this view or one of its species. Any other species has the map to itself, and the full list leads back with a card of its own above the species.
 - **It says when little is out,** in the same card that says a species has no forecast here.
 
