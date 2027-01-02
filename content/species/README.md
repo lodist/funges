@@ -95,6 +95,12 @@ rainfall, altitude, pH, season months, range taxon keys, and land-cover codes. T
 validator catches missing fields, invalid types, and unsafe sigmas, but it
 cannot establish scientific authority; parameter approval remains a human gate.
 
+`catalog.season` holds one or two words for the species' season. Where they are not
+exact enough, `catalog.seasonMonths` gives the months per region, as they are there,
+and `catalog.bestMonths` the best of them; the pages show these unless real finds give
+a curve. They start from the scoring file's `season_months`: change both together, and
+keep them in line with the species' own guide text.
+
 `species:generate` updates the frontend catalog, the six locale catalogs, the
 shared backend registry, BioCLIP catalog input, and reconciles overlay layers
 in all five map styles. Unavailable regional species are omitted from the

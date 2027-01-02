@@ -10,6 +10,13 @@
     "category": "plant",
     "emoji": "🌿",
     "season": "spring-summer",
+    "seasonMonths": {
+      "NE": [3, 4, 5, 6],
+      "SE": [3, 4, 5, 6],
+      "USE": [3, 4, 5, 6],
+      "USW": [3, 4, 5, 6],
+      "ANZ": [9, 10, 11, 12]
+    },
     "habitat": "meadow",
     "image": {
       "path": "src/assets/species/artichoke.webp"

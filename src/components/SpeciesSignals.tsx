@@ -125,9 +125,7 @@ export function SeasonBar({
   const bestMonths =
     best &&
     new Intl.ListFormat(i18n.language).format(
-      Array.from({ length: 12 }, (_, i) => (best[0] + i) % 12)
-        .filter(month => inWindow(best, month))
-        .map(month => name.format(new Date(2026, month, 1)))
+      best.map(month => name.format(new Date(2026, month, 1)))
     );
   return (
     <>
@@ -146,7 +144,7 @@ export function SeasonBar({
                     ? 'bg-band/15'
                     : 'bg-muted',
                 best &&
-                  !inWindow(best, month) &&
+                  !best.includes(month) &&
                   season.windows.some(window => inWindow(window, month)) &&
                   (sand ? 'bg-band/50' : 'bg-primary-text/50'),
                 month === thisMonth && 'outline-2 outline-offset-2',

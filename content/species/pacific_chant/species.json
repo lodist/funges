@@ -10,6 +10,7 @@
     "category": "mushroom",
     "emoji": "🍄‍🟫",
     "season": "fall-winter",
+    "seasonMonths": { "USE": [9, 10, 11, 12, 1], "USW": [9, 10, 11, 12, 1] },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/pacific_chant.webp"

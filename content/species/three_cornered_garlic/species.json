@@ -10,6 +10,7 @@
     "category": "plant",
     "emoji": "🧄",
     "season": "winter-spring",
+    "seasonMonths": { "ANZ": [5, 6, 7, 8, 9, 10] },
     "habitat": "hedgerow",
     "image": {
       "path": "src/assets/species/three_cornered_garlic.webp"

@@ -10,6 +10,7 @@
     "category": "plant",
     "emoji": "🌿",
     "season": "spring",
+    "seasonMonths": { "USE": [4, 5], "USW": [4, 5] },
     "habitat": "wetland",
     "image": {
       "path": "src/assets/species/fiddleheads.webp"

@@ -10,6 +10,7 @@
     "category": "berry",
     "emoji": "🫐",
     "season": "summer-fall",
+    "seasonMonths": { "USE": [7, 8, 9], "USW": [7, 8, 9] },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/huckleberry.webp"

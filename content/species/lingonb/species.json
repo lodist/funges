@@ -10,6 +10,12 @@
     "category": "berry",
     "emoji": "🫐",
     "season": "summer-fall",
+    "seasonMonths": {
+      "NE": [8, 9, 10],
+      "SE": [8, 9, 10],
+      "USE": [8, 9, 10],
+      "USW": [8, 9, 10]
+    },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/lingonb.webp"

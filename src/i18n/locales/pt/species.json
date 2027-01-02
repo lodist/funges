@@ -55,6 +55,7 @@
     "hedgerow": "Sebe",
     "woodland": "Bosque",
     "grassland": "Campo",
+    "coast": "Costa",
     "wetland": "Zona húmida",
     "urban": "Urbano"
   },

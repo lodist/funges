@@ -10,7 +10,8 @@
     "category": "berry",
     "emoji": "🫐",
     "season": "fall",
-    "habitat": "grassland",
+    "seasonMonths": { "NE": [8, 9, 10], "SE": [8, 9, 10] },
+    "habitat": "coast",
     "image": {
       "path": "src/assets/species/sea_buckthorn.webp"
     }

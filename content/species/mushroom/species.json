@@ -10,6 +10,7 @@
     "category": "mushroom",
     "emoji": "🍄‍🟫",
     "season": "fall",
+    "seasonMonths": { "ANZ": [2, 3, 4, 5] },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/mushroom.webp"

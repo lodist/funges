@@ -13,6 +13,20 @@
     "identification",
     "forecast"
   ],
+  "$defs": {
+    "regionMonths": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(NE|SE|USE|USW|ANZ|RU)$": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 12 }
+        }
+      }
+    }
+  },
   "properties": {
     "$schema": { "type": "string" },
     "schemaVersion": { "const": 1 },
@@ -41,20 +55,12 @@
         "emoji": { "type": "string", "minLength": 1 },
         "season": { "type": "string", "minLength": 1 },
         "seasonMonths": {
-          "type": "object",
-          "description": "The season by month (1-12, as in the north) where its one or two words name the wrong ones, and the months it is at its best. Measured curves still come first.",
-          "additionalProperties": false,
-          "required": ["from", "to"],
-          "properties": {
-            "from": { "type": "integer", "minimum": 1, "maximum": 12 },
-            "to": { "type": "integer", "minimum": 1, "maximum": 12 },
-            "best": {
-              "type": "array",
-              "items": { "type": "integer", "minimum": 1, "maximum": 12 },
-              "minItems": 2,
-              "maxItems": 2
-            }
-          }
+          "description": "The months to look for it, region by region as they are there (1-12, in the order of its season), where its one or two words are not exact enough. Measured curves still come first. Russia reads North Europe's.",
+          "$ref": "#/$defs/regionMonths"
+        },
+        "bestMonths": {
+          "description": "The months of seasonMonths it is at its best, where that is known.",
+          "$ref": "#/$defs/regionMonths"
         },
         "habitat": { "type": "string", "minLength": 1 },
         "psychoactive": {

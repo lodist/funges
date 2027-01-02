@@ -10,6 +10,7 @@
     "category": "berry",
     "emoji": "🥭",
     "season": "fall",
+    "seasonMonths": { "USE": [8, 9, 10], "USW": [8, 9, 10] },
     "habitat": "woodland",
     "image": {
       "path": "src/assets/species/pawpaw.webp"

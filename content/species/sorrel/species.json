@@ -10,6 +10,13 @@
     "category": "plant",
     "emoji": "🌿",
     "season": "spring-summer",
+    "seasonMonths": {
+      "NE": [3, 4, 5, 6, 9, 10, 11],
+      "SE": [3, 4, 5, 6, 9, 10, 11],
+      "USE": [3, 4, 5, 6, 9, 10, 11],
+      "USW": [3, 4, 5, 6, 9, 10, 11],
+      "ANZ": [3, 4, 5, 9, 10, 11, 12]
+    },
     "habitat": "meadow",
     "image": {
       "path": "src/assets/species/sorrel.webp"

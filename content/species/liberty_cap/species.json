@@ -10,6 +10,11 @@
     "category": "mushroom",
     "emoji": "🍄",
     "season": "fall",
+    "seasonMonths": {
+      "USE": [10, 11, 12],
+      "USW": [10, 11, 12],
+      "ANZ": [3, 4, 5, 6]
+    },
     "habitat": "grassland",
     "psychoactive": true,
     "image": {

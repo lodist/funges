@@ -10,6 +10,13 @@
     "category": "flower",
     "emoji": "🌸",
     "season": "spring",
+    "seasonMonths": {
+      "NE": [2, 3, 4],
+      "SE": [2, 3, 4],
+      "USE": [3, 4, 5],
+      "USW": [1, 2, 3, 4],
+      "ANZ": [8, 9, 10]
+    },
     "habitat": "meadow",
     "image": {
       "path": "src/assets/species/violets.webp"

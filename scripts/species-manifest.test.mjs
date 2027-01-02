@@ -265,6 +265,26 @@ test('rejects ambiguous names, an unapproved safety gate, and incomplete forecas
   assert.match(errors, /forecast\.regions\.USW is required/);
 });
 
+test('season months are months of regions the species grows in, the best among them', () => {
+  const data = manifest({ forecast: forecast(['NE']) });
+  const [grows, away] = ['NE', 'USW'];
+  const errors = () =>
+    validateManifests([entry(data)], process.cwd(), {
+      checkImages: false,
+    }).join('\n');
+
+  data.catalog.seasonMonths = { [grows]: [11, 12, 1] };
+  data.catalog.bestMonths = { [grows]: [12] };
+  assert.doesNotMatch(errors(), /Months/);
+
+  data.catalog.bestMonths = { [grows]: [2] };
+  assert.match(errors(), /bestMonths\.\w+ must be in its seasonMonths/);
+
+  data.catalog.seasonMonths = { [grows]: [0, 13], [away]: [5] };
+  assert.match(errors(), /seasonMonths\.\w+ must be different months 1-12/);
+  assert.match(errors(), /is not a region it grows in/);
+});
+
 test('rejects duplicate IDs, incorrect image names, and oversized images', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'funges-invalid-'));
   fs.mkdirSync(path.join(root, 'src/assets/species'), { recursive: true });

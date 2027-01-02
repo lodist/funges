@@ -10,7 +10,20 @@
     "category": "berry",
     "emoji": "🌹",
     "season": "fall-winter",
-    "seasonMonths": { "from": 9, "to": 1, "best": [10, 11] },
+    "seasonMonths": {
+      "NE": [9, 10, 11, 12, 1],
+      "SE": [9, 10, 11, 12, 1],
+      "USE": [9, 10, 11, 12, 1],
+      "USW": [9, 10, 11, 12, 1],
+      "ANZ": [3, 4, 5, 6, 7]
+    },
+    "bestMonths": {
+      "NE": [10, 11],
+      "SE": [10, 11],
+      "USE": [10, 11],
+      "USW": [10, 11],
+      "ANZ": [4, 5]
+    },
     "habitat": "hedgerow",
     "image": {
       "path": "src/assets/species/rose_hips.webp"

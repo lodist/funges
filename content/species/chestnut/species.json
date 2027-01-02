@@ -10,6 +10,7 @@
     "category": "nut",
     "emoji": "🌰",
     "season": "fall",
+    "seasonMonths": { "NE": [9, 10], "SE": [9, 10, 11] },
     "habitat": "forest",
     "image": {
       "path": "src/assets/species/chestnut.webp"

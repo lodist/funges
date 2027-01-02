@@ -10,6 +10,7 @@
     "category": "berry",
     "emoji": "🫐",
     "season": "summer",
+    "seasonMonths": { "NE": [7, 8] },
     "habitat": "wetland",
     "image": {
       "path": "src/assets/species/cloudberry.webp"
