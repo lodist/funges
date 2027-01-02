@@ -11,33 +11,49 @@ import { SPECTACLES } from '@/lib/bloom';
  * full list after each pick.
  */
 
+const select = vi.hoisted(() => vi.fn());
+
 vi.mock('@/store/mapStore', () => ({
-  useMapStore: () => ({
-    selectedSpecies: 'mushroom',
-    // Australia: most spectacles are mapped elsewhere only.
-    forecastRegion: 'ANZ',
-    speciesOptions: [
-      { code: 'mushroom', emoji: '🍄', category: 'mushroom' },
-      { code: 'hazelnut', emoji: '🌰', category: 'nut' },
-    ],
-    setSelectedSpecies: vi.fn(),
-    updateVisibleLayers: vi.fn(),
-  }),
+  useMapStore: (pick = (state: object): unknown => state) =>
+    pick({
+      selectedSpecies: 'mushroom',
+      // Australia: most spectacles are mapped elsewhere only.
+      forecastRegion: 'ANZ',
+      speciesOptions: [
+        { code: 'mushroom', emoji: '🍄', category: 'mushroom' },
+        { code: 'hazelnut', emoji: '🌰', category: 'nut' },
+      ],
+    }),
+  inSeasonHere: () => ({ species: ['blackberry'] }),
+}));
+vi.mock('@/hooks/use-select-map-species', () => ({
+  useSelectMapSpecies: () => select,
 }));
 vi.mock('@/store/offlineStore', () => ({
   useOfflineStore: () => ({ cached: {} }),
 }));
 vi.mock('@/hooks/use-pwa', () => ({ usePWA: () => ({ isOnline: true }) }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));
-vi.mock('@tanstack/react-router', () => ({ useNavigate: () => vi.fn() }));
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string) => key,
+  }),
 }));
 
 const open = () =>
   render(<SpeciesSelectorFullscreen isOpen onClose={() => {}} />);
 
 describe('SpeciesSelectorFullscreen', () => {
+  // First in the file: the category chosen last stays for the next test.
+  it('leads with what is in season, and remembers that choice', async () => {
+    open();
+    await userEvent.click(screen.getByRole('button', { name: /groups\.now/ }));
+    expect(select).toHaveBeenCalledWith('in-season', { remember: true });
+
+    await userEvent.type(screen.getByRole('textbox'), 'edulis');
+    expect(screen.queryByText('groups.now')).toBeNull();
+  });
+
   it('finds a species by its scientific name', async () => {
     open();
     await userEvent.type(screen.getByRole('textbox'), 'edulis');

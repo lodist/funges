@@ -53,7 +53,8 @@
     "clear": "Effacer la sélection",
     "noResults": "Aucune espèce trouvée",
     "notAvailableOffline": "Non disponible hors ligne. Téléchargez une carte sur la page « Cartes hors ligne ».",
-    "notForecastHere": "Pas de prévision pour {{species}} ici."
+    "notForecastHere": "Pas de prévision pour {{species}} ici.",
+    "littleInSeason": "Il n'y a pas grand-chose à trouver par ici en ce moment."
   },
   "themes": {
     "select": "Thème de carte",

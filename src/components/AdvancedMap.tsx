@@ -20,7 +20,10 @@ import {
   REGION_BBOX,
   resolveDataNerdRegion,
   habitatShown,
+  inSeasonHere,
 } from '@/store/mapStore';
+import { IN_SEASON_CODE, inSeasonLayerId } from '@/lib/in-season';
+import { useSelectMapSpecies } from '@/hooks/use-select-map-species';
 import { useOfflineStore } from '@/store/offlineStore';
 import {
   containsCoordinate,
@@ -92,6 +95,7 @@ import {
   habitatResampling,
   habitatTilesUrl,
   hasHabitatMap,
+  type MapView,
 } from '@/lib/habitat';
 import { habitatProtocol } from '@/lib/habitat-tiles';
 import RouteToDishPanel, {
@@ -397,6 +401,25 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
   const canShowHabitat =
     isOnline && hasHabitatMap(selectedSpecies, forecastRegion);
   const isHabitat = canShowHabitat && mapView === 'habitat';
+  // A habitat is one species': from what is in season, the switch leads to that
+  // of the first on the list.
+  const isInSeason = selectedSpecies === IN_SEASON_CODE;
+  const { species: speciesInSeason } = useMapStore(inSeasonHere);
+  const habitatInSeason =
+    isOnline && isInSeason
+      ? speciesInSeason.find(id => hasHabitatMap(id, forecastRegion))
+      : undefined;
+  const selectSpecies = useSelectMapSpecies();
+  const dockView: MapView | undefined = canShowHabitat
+    ? mapView
+    : habitatInSeason
+      ? 'forecast'
+      : undefined;
+  const changeView = (view: MapView) => {
+    if (view === 'habitat' && habitatInSeason)
+      selectSpecies(habitatInSeason, { remember: false });
+    setMapView(view);
+  };
 
   // Offline, or under the cherry blossom layer or the habitat view (which hide
   // every species layer, so no species tiles load), the route planner has
@@ -1400,6 +1423,27 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
     updateVisibleLayers();
   }, [mapLoaded, spectacle, updateVisibleLayers]);
 
+  // What is in season: one more layer over each region's forecast, a copy of a
+  // species' own that the store then paints by the best of the list. Not in the
+  // style files, like the spectacles': those hold one layer per species.
+  useEffect(() => {
+    const instance = map.current;
+    if (!instance || !mapLoaded || !isInSeason) return;
+    // See the habitat's tiles below: not before the new theme's style is in.
+    if (useMapStore.getState().mapRef !== instance) return;
+    const layers = instance.getStyle()?.layers ?? [];
+    for (const region of FORECAST_REGIONS) {
+      const id = inSeasonLayerId(region);
+      const model = layers.find(layer => layer.id === `boletus_${region}`);
+      if (!model || instance.getLayer(id)) continue;
+      instance.addLayer(
+        { ...model, id, layout: { visibility: 'none' } } as typeof model,
+        model.id
+      );
+    }
+    updateVisibleLayers();
+  }, [mapLoaded, isInSeason, updateVisibleLayers]);
+
   // The habitat view's tiles, added like the spectacles' the first time they are
   // asked for. Over the roads, which would run across the spikes as threads, and
   // under the labels.
@@ -1829,8 +1873,8 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
               <div className={activeRoute ? 'hidden' : 'contents'}>
                 <MapDock
                   {...dockProps}
-                  view={canShowHabitat ? mapView : undefined}
-                  onViewChange={setMapView}
+                  view={dockView}
+                  onViewChange={changeView}
                 />
               </div>
             </div>
@@ -1878,8 +1922,8 @@ const AdvancedMap: React.FC<MapProps> = ({ className = '' }) => {
               <MapCredit className='bottom-0 left-full ml-2' />
               <MapDock
                 {...dockProps}
-                view={canShowHabitat ? mapView : undefined}
-                onViewChange={setMapView}
+                view={dockView}
+                onViewChange={changeView}
               />
             </div>
             {isRoutePanelOpen ? (

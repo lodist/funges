@@ -290,7 +290,7 @@ const monthAhead = (ahead: number) =>
   ((new Date().getMonth() + ahead) % 12) + 1;
 
 /** Tomato, the crop nearly every gardener grows: what the map opens on until
- *  a crop has been picked, as Terra's opens on boletus. */
+ *  a crop has been picked. */
 const DEFAULT_MAP_CROP = 'tomato';
 const CROP_KEY = 'huerta-map-crop';
 

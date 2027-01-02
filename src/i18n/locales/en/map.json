@@ -53,7 +53,8 @@
     "clear": "Clear Selection",
     "noResults": "No species found",
     "notAvailableOffline": "Not available offline. Download on the Offline Maps page.",
-    "notForecastHere": "No forecast for {{species}} here."
+    "notForecastHere": "No forecast for {{species}} here.",
+    "littleInSeason": "Not much is out around here right now."
   },
   "themes": {
     "select": "Map theme",

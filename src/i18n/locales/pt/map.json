@@ -53,7 +53,8 @@
     "clear": "Limpar seleção",
     "noResults": "Nenhuma espécie encontrada",
     "notAvailableOffline": "Não disponível offline. Transfira um pacote de mapas na página «Mapas offline».",
-    "notForecastHere": "Sem previsão para {{species}} aqui."
+    "notForecastHere": "Sem previsão para {{species}} aqui.",
+    "littleInSeason": "Neste momento não há muito para encontrar por aqui."
   },
   "themes": {
     "select": "Tema do mapa",

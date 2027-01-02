@@ -14,12 +14,19 @@ export default function MapPage() {
   const isMobile = useIsMobile();
   const navigate = useNavigate({ from: MapRoute.fullPath });
   const { species, lat, lng, zoom, identify } = MapRoute.useSearch();
-  const { syncSelectedSpecies, setCenter, setZoom } = useMapStore();
+  const { syncSelectedSpecies, setCenter, setZoom, loadInSeason } =
+    useMapStore();
   const { t } = useTranslation('map');
+
+  // On every visit: the app can stay open for days, and the list is new every
+  // night.
+  useEffect(() => {
+    void loadInSeason();
+  }, [loadInSeason]);
 
   // Validated against every map species, not the region on screen: a shared
   // pine-bolete link opened over the US keeps its species rather than being
-  // rewritten to porcini. A link without one (the navbar, the landing page)
+  // rewritten to what is in season. A link without one (the navbar, the landing page)
   // keeps the current selection, which the store seeds from the saved choice.
   useEffect(() => {
     const speciesCode =

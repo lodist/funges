@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Map as MapLibreMap } from 'maplibre-gl';
 import { getSpeciesOptions } from '@/data/species';
 import { BLOOM_CODE, bloomFillColor, unixDay } from '@/lib/bloom';
+import { forecastOpacity } from '@/lib/forecast';
 import {
   forecastRegionForCoordinate,
   layerRegion,
@@ -107,8 +108,8 @@ describe('regional species options', () => {
     useMapStore.setState({ selectedSpecies: 'no-such-species' });
     useMapStore.getState().setCenter(USE_CENTER);
 
-    // Boletus (porcini & bay bolete), the best of those boletes: the map opens on it.
-    expect(useMapStore.getState().selectedSpecies).toBe('boletus');
+    // What is in season: the map opens on it.
+    expect(useMapStore.getState().selectedSpecies).toBe('in-season');
   });
 
   // MapPage mirrors the URL's ?species here, falling back to the default when the
@@ -373,6 +374,39 @@ describe('updateVisibleLayers with a selection from another region', () => {
       'mushroom_ru fill-opacity',
       'mushroom_ru fill-antialias',
     ]);
+  });
+
+  it('paints what is in season by the best of the list where the map is', () => {
+    const { visibility, paint, map } = fakeMap(
+      ['in-season_usw', 'in-season_ne', 'mushroom_usw'],
+      US_WEST_VIEW
+    );
+    const inSeason = {
+      USW: { species: ['rose_hips', 'matsutake'] },
+      NE: { species: ['oyster-mushroom'] },
+    };
+    useMapStore.setState({
+      mapRef: map,
+      selectedSpecies: 'in-season',
+      forecastRegion: 'USW',
+      inSeason,
+    });
+    useMapStore.getState().updateVisibleLayers();
+
+    expect(visibility).toEqual({
+      'in-season_usw': 'visible',
+      'in-season_ne': 'none', // Europe is out of view
+      mushroom_usw: 'none',
+    });
+    expect(paint['in-season_usw']).toBe(false); // fill-antialias, set last
+    const opacity = JSON.stringify(forecastOpacity(inSeason.USW.species, 0));
+    expect(opacity).toContain('"max"');
+    expect(opacity).toContain('matsutake_score');
+
+    // Nothing to paint until the list is there.
+    useMapStore.setState({ inSeason: null });
+    useMapStore.getState().updateVisibleLayers();
+    expect(visibility['in-season_usw']).toBe('none');
   });
 
   it('draws the cherry blossom layer, coloured for the slider day', () => {
