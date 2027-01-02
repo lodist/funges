@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SpeciesSelector from '@/components/SpeciesSelector';
 
@@ -128,15 +128,16 @@ describe('SpeciesSelector trigger', () => {
     expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('falls back to the emoji when the species photo fails to load', () => {
+  it('shows nothing where a photo is loading, and the emoji only if it fails', () => {
     render(<SpeciesSelector />);
-    const img = screen.getByRole('button').querySelector('img')!;
-    expect(img.hidden).toBe(false);
+    const btn = screen.getByRole('button');
+    expect(btn).not.toHaveTextContent('🍄');
+    expect(btn.querySelector('.bg-secondary')).toBeNull();
     // getSpeciesImage only builds a URL and never returns null for a missing
-    // file, so the old ternary on its return value could not reach the emoji.
-    img.dispatchEvent(new Event('error'));
-    expect(img.hidden).toBe(true);
-    expect(screen.getByRole('button')).toHaveTextContent('🍄');
+    // file, so the fallback has to hang on the error.
+    fireEvent.error(btn.querySelector('img')!);
+    expect(btn.querySelector('img')).toBeNull();
+    expect(btn).toHaveTextContent('🍄');
   });
 });
 

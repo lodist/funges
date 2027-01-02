@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import inSeasonPicture from '@/assets/in-season.webp';
+import { SpeciesPhoto } from '@/components/SpeciesPhoto';
 import { getSpeciesById, speciesNameKey } from '@/data/species';
 import { useSelectMapSpecies } from '@/hooks/use-select-map-species';
 import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
@@ -9,13 +10,7 @@ import { inSeasonHere, useMapStore } from '@/store/mapStore';
 
 /** The view's own picture: a mushroom, a berry and a nut. */
 export function InSeasonPicture({ className }: { className?: string }) {
-  return (
-    <img
-      src={inSeasonPicture}
-      alt=''
-      className={cn('flex-shrink-0 rounded-lg object-cover', className)}
-    />
-  );
+  return <SpeciesPhoto src={inSeasonPicture} className={className} />;
 }
 
 /** The chosen photo wears a light-green line; a filled chip behind it, as in the
@@ -73,22 +68,11 @@ export function InSeasonRow({ className }: { className?: string }) {
             {all ? (
               <InSeasonPicture className={cn('size-full', outline(active))} />
             ) : (
-              <span
-                className={cn(
-                  'relative flex size-full items-center justify-center overflow-hidden rounded-lg bg-secondary',
-                  outline(active)
-                )}
-              >
-                {getSpeciesById(code)?.emoji}
-                <img
-                  src={getSpeciesImage(code) ?? undefined}
-                  alt=''
-                  className='absolute inset-0 h-full w-full object-cover'
-                  onError={e => {
-                    e.currentTarget.hidden = true;
-                  }}
-                />
-              </span>
+              <SpeciesPhoto
+                src={getSpeciesImage(code)}
+                emoji={getSpeciesById(code)?.emoji}
+                className={cn('size-full', outline(active))}
+              />
             )}
           </button>
         );

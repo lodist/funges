@@ -3,14 +3,14 @@ import { ChevronDown } from '@/lib/icons';
 import { useTranslation } from 'react-i18next';
 import { useMapStore } from '@/store/mapStore';
 import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
-import { cn } from '@/lib/utils';
-import { getSpeciesImage } from '@/lib/utils';
+import { cn, getSpeciesImage } from '@/lib/utils';
 import { getSpeciesById } from '@/data/species';
 import { bloomInSeason, spectacleByCode, type BloomRegion } from '@/lib/bloom';
 import { IN_SEASON_CODE } from '@/lib/in-season';
 import SpeciesSelectorFullscreen from './SpeciesSelectorFullscreen';
 import { useInSeasonWords } from '@/hooks/use-in-season-words';
 import { InSeasonPicture, InSeasonRow } from './InSeason';
+import { SpeciesPhoto } from './SpeciesPhoto';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface SpeciesSelectorProps {
@@ -120,31 +120,12 @@ const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
       >
         {isInSeason && <InSeasonPicture className='h-12 w-12' />}
         {selected && (
-          <span
-            aria-hidden='true'
-            className='relative flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-secondary text-lg'
-          >
-            {/* The emoji sits underneath as the fallback rather than beside the
-                image as a branch. `getSpeciesImage` only builds a URL and never
-                returns null for a missing file, so the old ternary on its
-                return value could not reach the emoji — a missing .webp painted
-                a broken-image glyph instead. `key` remounts the img per species
-                so the hidden flag cannot survive a selection change. */}
-            {selected.emoji}
-            <img
-              key={selected.id}
-              src={getSpeciesImage(selected.id) ?? undefined}
-              alt=''
-              className='absolute inset-0 h-full w-full object-cover object-center'
-              loading='lazy'
-              onError={e => {
-                e.currentTarget.hidden = true;
-              }}
-            />
-            {/* The 10% black wash that used to sit here darkened the one asset
-                the whole recognition strategy rests on and carried no text to
-                make legible. */}
-          </span>
+          <SpeciesPhoto
+            key={selected.id}
+            src={getSpeciesImage(selected.id)}
+            emoji={selected.emoji}
+            className='size-12 text-lg'
+          />
         )}
 
         <span className='min-w-0 flex-1'>
