@@ -82,9 +82,10 @@ export const canInstallApp = (): boolean => {
   return canInstall;
 };
 
-// Updates. A new version installs in the background and waits; the root route
-// hands over to it at the next page change (see activateUpdate), so a deploy
-// never reloads the page someone is using.
+// Updates. A new version installs in the background and waits, so a deploy
+// never reloads the page someone is using. It takes over at the next page
+// change (the root route), or by itself while the app is being opened
+// (switchWhileOpening).
 const sw =
   typeof navigator !== 'undefined' && 'serviceWorker' in navigator
     ? navigator.serviceWorker
@@ -100,7 +101,16 @@ if (sw && import.meta.env.PROD) {
     sw.register(`${import.meta.env.BASE_URL}sw.js`, {
       scope: import.meta.env.BASE_URL,
     })
-      .then(r => (registration = r))
+      .then(r => {
+        registration = r;
+        const installing = () =>
+          r.installing?.addEventListener('statechange', () => {
+            void switchWhileOpening();
+          });
+        r.addEventListener('updatefound', installing);
+        installing();
+        void switchWhileOpening();
+      })
       .catch(() => {});
   });
   // Only the visitor's languages are kept offline, each file once loaded. A
@@ -128,10 +138,30 @@ export const checkForUpdate = () => {
   checkedAt = Date.now();
   registration.update().catch(() => {}); // offline: the next look
 };
-if (sw && import.meta.env.PROD)
+
+/** The app is being opened: it has just loaded, or come back on screen after
+ *  as long as it takes to look for a new version again, and nobody has touched
+ *  it yet. 0 once they have. Past the limit someone may be reading. */
+const OPENING_MS = 20 * 1000;
+let openedAt = Date.now();
+let leftAt = Infinity;
+
+if (sw && import.meta.env.PROD) {
+  for (const touch of ['pointerdown', 'keydown', 'wheel'])
+    window.addEventListener(touch, () => (openedAt = 0), {
+      capture: true,
+      passive: true,
+    });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') checkForUpdate();
+    if (document.visibilityState === 'hidden') {
+      leftAt = Date.now();
+      return;
+    }
+    if (Date.now() - leftAt >= CHECK_EVERY_MS) openedAt = Date.now();
+    checkForUpdate();
+    void switchWhileOpening();
   });
+}
 
 /** True when a newer version than the one on screen is installed: waiting,
  *  or already activated by another tab (whose takeover left this page on
@@ -152,6 +182,101 @@ export const activateUpdate = (): Promise<void> => {
     waiting.postMessage({ type: 'SKIP_WAITING' });
   });
 };
+
+/** Whether loading this page again would show anything new. Most versions bring
+ *  only the day's data, which the app fetches anyway. The shell names the app's
+ *  files by their content: new code is a shell with a file this page lacks. */
+const hasNewCode = async (): Promise<boolean> => {
+  const shells: string[] = [];
+  for (const name of await caches.keys())
+    if (name.includes('precache'))
+      for (const shell of await (
+        await caches.open(name)
+      ).matchAll(`${import.meta.env.BASE_URL}app.html`, {
+        ignoreSearch: true, // keys end in ?__WB_REVISION__=…
+      }))
+        shells.push(await shell.text());
+  return shells.some(shell =>
+    (shell.match(/[^"/]+\.(?:js|css)(?=")/g) ?? []).some(
+      file =>
+        /-[\w-]{8}\./.test(file) &&
+        !document.querySelector(`[src$="/${file}"], [href$="/${file}"]`)
+    )
+  );
+};
+
+/** What loading the page again would cost: a photo being identified, a game,
+ *  the sign-in token (it works once), an open dialog, something typed. */
+const inUse = (): boolean =>
+  /\/(?:identify|play|huerta\/signin)\/?$/.test(window.location.pathname) ||
+  !!document.querySelector('[role="dialog"], [role="alertdialog"]') ||
+  [
+    ...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      'textarea, input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="number"], [type="date"])'
+    ),
+  ].some(field => field.value !== '');
+
+/** Loads this page again. A replace, not a reload: reloads never get a view
+ *  transition. But with a '#' a same-URL replace would only scroll, and it
+ *  forgets how far down the page was: those two reload. */
+export const loadAgain = (scrolled = false) => {
+  const { href } = window.location;
+  if (scrolled || href.includes('#')) window.location.reload();
+  else window.location.replace(href);
+};
+
+// How far down the page was when the app switched by itself. The router puts
+// a reloaded page back too, but only once, before it has any height to scroll.
+// Held for a moment: the page changes height while its texts arrive.
+const PLACE = 'placeBeforeUpdate';
+const page = () =>
+  document.querySelector<HTMLElement>('[data-scroll-restoration-id="page"]');
+const backToPlace = () => {
+  const top = Number(sessionStorage.getItem(PLACE));
+  sessionStorage.removeItem(PLACE);
+  const until = Date.now() + 3000;
+  const scroll = () => {
+    const main = page();
+    if (!openedAt || Date.now() > until) return; // touched, or settled
+    if (main && main.scrollHeight - main.clientHeight >= top)
+      main.scrollTop = top;
+    requestAnimationFrame(scroll);
+  };
+  if (top) scroll();
+};
+
+/** Takes a waiting version over by itself while the app is being opened, when
+ *  a reload interrupts nothing. Otherwise it waits for the next page change. */
+const switchWhileOpening = async (): Promise<void> => {
+  const opening = () =>
+    Date.now() - openedAt < OPENING_MS &&
+    document.visibilityState === 'visible' &&
+    !inUse();
+  if (!isOutdated() || !opening() || !(await hasNewCode()) || !opening())
+    return;
+  const switched = 'switchedToUpdateAt';
+  const top = page()?.scrollTop ?? 0;
+  try {
+    // A version that fails to take over must not reload the page for ever.
+    if (Date.now() - Number(sessionStorage.getItem(switched)) < CHECK_EVERY_MS)
+      return;
+    sessionStorage.setItem(switched, String(Date.now()));
+  } catch {
+    return; // no storage: no guard, so no reload
+  }
+  await activateUpdate();
+  // Touched in the meantime: the next page change loads the new version.
+  if (!opening()) return;
+  sessionStorage.setItem(PLACE, String(top));
+  loadAgain(top > 0);
+};
+
+if (sw && import.meta.env.PROD)
+  try {
+    backToPlace();
+  } catch {
+    // no storage: nothing was kept
+  }
 
 /** A page this version does not know may be one a newer version has: a link
  *  from search to a page added since the visitor's last visit, opened in the

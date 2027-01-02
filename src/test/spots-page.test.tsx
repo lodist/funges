@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
@@ -31,6 +32,18 @@ vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => vi.fn(),
 }));
 
+const curves = vi.hoisted(() => ({ current: {} }));
+vi.mock('@/lib/season-atlas-files', async original => ({
+  ...(await original<typeof import('@/lib/season-atlas-files')>()),
+  fetchAtlasCurves: async () => curves.current,
+}));
+const renderPage = () =>
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <SpotsPage />
+    </QueryClientProvider>
+  );
+
 const spot = (species: { id?: string; name?: string } | null, lat = 46.2) =>
   saveSpot({ lat, lon: 9, species, found: '2026-10-03', note: '' });
 const forecast = (today: number, last: number): SpotForecast => ({
@@ -45,6 +58,7 @@ beforeEach(async () => {
   localStorage.clear();
   reset();
   forecasts.current = new Map();
+  curves.current = {};
   vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-30T12:00:00') });
   await i18n.changeLanguage('en');
 });
@@ -56,7 +70,7 @@ afterEach(() => {
 
 describe('the My spots page', () => {
   it('shows a photograph until there is a spot for the map', async () => {
-    const { container } = render(<SpotsPage />);
+    const { container } = renderPage();
     expect(container.querySelector('header img')).toBeInTheDocument();
     expect(screen.queryByTestId('spots-map')).toBeNull();
     expect(screen.getByText(/Save the place where you are/)).toBeVisible();
@@ -65,7 +79,7 @@ describe('the My spots page', () => {
   it('says how a spot stands today and on the last day', async () => {
     const { id } = await spot({ id: 'mushroom' });
     forecasts.current = new Map([[id, forecast(7.2, 4.1)]]);
-    render(<SpotsPage />);
+    renderPage();
     expect(await screen.findByTestId('spots-map')).toHaveTextContent('1');
     const plate = card('Porcini');
     expect(plate).toHaveTextContent('Good conditions · 7.2');
@@ -76,15 +90,52 @@ describe('the My spots page', () => {
   it('shows the season alone once nothing scores', async () => {
     const { id } = await spot({ id: 'mushroom' });
     forecasts.current = new Map([[id, forecast(0.4, 0)]]);
-    render(<SpotsPage />);
+    renderPage();
     expect(card('Porcini')).toHaveTextContent('JFMAMJJASOND');
     expect(card('Porcini')).not.toHaveTextContent('conditions');
+  });
+
+  it('gives the season found around the spot, wherever the visitor is', async () => {
+    const found = {
+      records: 2139,
+      curve: [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+    };
+    curves.current = {
+      'australia-and-new-zealand': { saffron_milk_cap: found },
+    };
+    useMapStore.setState({ forecastRegion: 'NE' });
+    await spot({ id: 'saffron_milk_cap' }, -37.5);
+    await saveSpot({
+      lat: -37.5,
+      lon: 145,
+      species: { id: 'morel' },
+      found: '2026-10-03',
+      note: '',
+    });
+    await saveSpot({
+      lat: -37.5,
+      lon: 145,
+      species: { id: 'saffron_milk_cap' },
+      found: '2026-10-03',
+      note: '',
+    });
+    renderPage();
+    // At 9 degrees east there is no map: the south's autumn, by the calendar.
+    const caps = () =>
+      screen
+        .getAllByRole('heading', { name: 'Saffron Milk Cap' })
+        .map(heading => heading.closest('li')!.textContent);
+    await vi.waitFor(() =>
+      expect(caps().some(text => text!.includes('Apr–Jul'))).toBe(true)
+    );
+    expect(caps().some(text => text!.includes('Mar–May'))).toBe(true);
+    expect(card('Morel')).toHaveTextContent('Sep–Nov');
   });
 
   it('shows a spot on the map without following the visitor', async () => {
     await spot({ id: 'mushroom' });
     useMapStore.setState({ userLocation: [12.5, 41.9] });
-    render(<SpotsPage />);
+    renderPage();
     await userEvent.click(screen.getByRole('button', { name: 'Show on map' }));
     expect(useMapStore.getState()).toMatchObject({
       center: [9, 46.2],
@@ -103,7 +154,7 @@ describe('the My spots page', () => {
       note: '',
       photo: 'lost', // not in the browser's storage
     });
-    render(<SpotsPage />);
+    renderPage();
     const status = screen.getByRole('status');
     const press = () =>
       userEvent.click(screen.getByRole('button', { name: 'Save to a file' }));
@@ -132,7 +183,7 @@ describe('the My spots page', () => {
   it('asks for a species only where none was given', async () => {
     await spot(null);
     await spot({ name: 'Orange thing' });
-    render(<SpotsPage />);
+    renderPage();
     const add = { name: 'Add a species' };
     expect(
       within(card('Species not known yet')).getByRole('button', add)

@@ -55,7 +55,8 @@
     "clear": "Wyczyść wybór",
     "noResults": "Nie znaleziono gatunku",
     "notAvailableOffline": "Niedostępne offline. Pobierz pakiet na stronie „Mapy offline”.",
-    "notForecastHere": "{{species}}: brak prognozy w tym miejscu."
+    "notForecastHere": "{{species}}: brak prognozy w tym miejscu.",
+    "littleInSeason": "W tej okolicy niewiele teraz można znaleźć."
   },
   "themes": {
     "select": "Motyw mapy",

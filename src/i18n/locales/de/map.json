@@ -53,7 +53,8 @@
     "clear": "Auswahl löschen",
     "noResults": "Keine Art gefunden",
     "notAvailableOffline": "Offline nicht verfügbar. Lade auf der Seite „Offline-Karten“ ein Kartenpaket herunter.",
-    "notForecastHere": "Keine Prognose für {{species}} hier."
+    "notForecastHere": "Keine Prognose für {{species}} hier.",
+    "littleInSeason": "Hier in der Gegend gibt es gerade nicht viel zu finden."
   },
   "themes": {
     "select": "Kartenthema",

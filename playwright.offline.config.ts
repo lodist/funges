@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: 'offline-production.spec.ts',
+  testMatch: ['offline-production.spec.ts', 'app-update.spec.ts'],
   workers: 1,
   reporter: 'line',
   use: {

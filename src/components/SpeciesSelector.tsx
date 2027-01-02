@@ -7,7 +7,10 @@ import { cn } from '@/lib/utils';
 import { getSpeciesImage } from '@/lib/utils';
 import { getSpeciesById } from '@/data/species';
 import { bloomInSeason, spectacleByCode, type BloomRegion } from '@/lib/bloom';
+import { IN_SEASON_CODE } from '@/lib/in-season';
 import SpeciesSelectorFullscreen from './SpeciesSelectorFullscreen';
+import { useInSeasonWords } from '@/hooks/use-in-season-words';
+import { InSeasonPicture, InSeasonRow } from './InSeason';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface SpeciesSelectorProps {
@@ -21,6 +24,8 @@ const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
   const { t: tSpecies } = useTranslation('species');
   const { selectedSpecies, selectedSpeciesOnMap, forecastRegion } =
     useMapStore();
+  const isInSeason = selectedSpecies === IN_SEASON_CODE;
+  const inSeason = useInSeasonWords();
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -54,7 +59,11 @@ const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         scientificName: species.scientificName || species.id,
       };
 
-  const speciesName = selected ? selected.name : null;
+  const speciesName = isInSeason
+    ? inSeason.title
+    : selected
+      ? selected.name
+      : null;
 
   return (
     <div className={cn('relative', className)}>
@@ -109,6 +118,7 @@ const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         // Weight-Not-Movement owns hover.
         transition={{ type: 'spring', stiffness: 400, damping: 25 }}
       >
+        {isInSeason && <InSeasonPicture className='h-12 w-12' />}
         {selected && (
           <span
             aria-hidden='true'
@@ -150,6 +160,11 @@ const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
               {selected.scientificName}
             </span>
           )}
+          {isInSeason && inSeason.names && (
+            <span className='mt-1 block truncate text-xs leading-tight text-happy-100'>
+              {inSeason.names}
+            </span>
+          )}
         </span>
 
         {/* The tile had no affordance at all — only the unreachable pill drew a
@@ -164,6 +179,8 @@ const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
         />
       </motion.button>
 
+      <InSeasonRow className='mt-2' />
+
       {/* Without this an empty map reads as a bug: the species is still
           selected, the region just has no layer for it. Same opaque card as the
           tile above, for the same contrast reasons. */}
@@ -172,6 +189,11 @@ const SpeciesSelector: React.FC<SpeciesSelectorProps> = ({
       {/* Cherry blossom is drawn from 1 February to 30 June; outside that the same
           notice says when it starts, or its empty map reads as a bug too. */}
       <div role='status'>
+        {isInSeason && inSeason.few && (
+          <p className='elevation-raised mt-2 max-w-[min(18rem,calc(100vw-5.5rem))] rounded-card bg-card px-3 py-2 text-xs text-muted-foreground'>
+            {t('species.littleInSeason')}
+          </p>
+        )}
         {selected &&
           (spectacle &&
           spectacle.regions.includes(here) &&

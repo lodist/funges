@@ -22,6 +22,12 @@ import {
   FORECAST_DAYS,
 } from '@/lib/forecast';
 import type { RegionId } from '@/lib/data';
+import {
+  fetchInSeasonLists,
+  IN_SEASON_CODE,
+  type InSeasonList,
+  type InSeasonLists,
+} from '@/lib/in-season';
 import { inRussia } from '@/lib/region-outline';
 import {
   HABITAT_AREAS,
@@ -79,6 +85,8 @@ export interface MapState {
   selectedSpecies: string | null;
   speciesOptions: SpeciesOption[];
   forecastRegion: ForecastRegion; // derived from `center`, drives speciesOptions
+  /** What is in season, region by region; null until it is here. */
+  inSeason: InSeasonLists | null;
   // Whether the last layer pass drew the selection anywhere in view. The
   // selection outlives region changes, so this, not the region's list, is what
   // says the map is empty for it.
@@ -127,6 +135,7 @@ export interface MapState {
   // Species selection actions
   setSelectedSpecies: (species: string | null) => void;
   syncSelectedSpecies: (species: string | null) => void;
+  loadInSeason: () => Promise<void>;
   setMapStyleIndex: (index: number) => void;
   toggleNumbersLayersVisibility: () => void;
   toggleHillshade: () => void;
@@ -185,6 +194,7 @@ export function forecastRegionForCoordinate([longitude, latitude]: [
 }
 
 const MAP_SPECIES_CODES = [
+  IN_SEASON_CODE,
   ...SPECIES_DATA.filter(s => s.showOnMap).map(s => s.id),
   ...SPECTACLES.map(spectacle => spectacle.code),
 ];
@@ -334,6 +344,14 @@ export const habitatShown = (
   navigator.onLine &&
   hasHabitatMap(state.selectedSpecies, state.forecastRegion);
 
+const NOTHING_YET: InSeasonList = { species: [] };
+
+/** What is in season in the region the map is centred on. One list for the whole
+ *  view: what the photos name is what every place on screen is painted by. */
+export const inSeasonHere = (
+  state: Pick<MapState, 'inSeason' | 'forecastRegion'>
+): InSeasonList => state.inSeason?.[state.forecastRegion] ?? NOTHING_YET;
+
 export const useMapStore = create<MapState>()(
   devtools(
     (set, get) => ({
@@ -352,6 +370,7 @@ export const useMapStore = create<MapState>()(
       selectedSpeciesOnMap: true,
       speciesOptions: INITIAL_SPECIES.speciesOptions,
       forecastRegion: INITIAL_REGION,
+      inSeason: null,
       speciesDisplayMap: {
         // This will be programmatically generated from speciesOptions and species.json
       },
@@ -409,9 +428,14 @@ export const useMapStore = create<MapState>()(
       clearError: () => set({ error: null }),
 
       // Mirrors the URL's ?species into the store without persisting it: MapPage
-      // falls back to mushroom when the query names no map species at all, and
-      // that fallback is not the user's choice to remember.
+      // falls back to what is in season when the query names no map species at
+      // all, and that fallback is not the user's choice to remember.
       syncSelectedSpecies: selectedSpecies => set({ selectedSpecies }),
+
+      loadInSeason: async () => {
+        set({ inSeason: await fetchInSeasonLists() });
+        if (get().mapRef) get().updateVisibleLayers();
+      },
 
       // Species selection actions
       setSelectedSpecies: selectedSpecies => {
@@ -546,6 +570,12 @@ export const useMapStore = create<MapState>()(
           darkLayersVisible,
         } = get();
         const habitat = habitatShown(get());
+        // Whose score the areas are painted by: the species', or the best of
+        // those in season.
+        const scored =
+          selectedSpecies === IN_SEASON_CODE
+            ? inSeasonHere(get()).species
+            : selectedSpecies;
 
         if (!mapRef) {
           console.warn('Map reference not available.');
@@ -635,7 +665,13 @@ export const useMapStore = create<MapState>()(
           // day 0 == today's score exactly), so there's no source swap to glitch. Numbers
           // render on every day too (interpolated), gated only by the numbers toggle.
           if (isSpeciesLayer) {
-            if (selectedSpecies && isRelevantSpecies && inView && !habitat) {
+            if (
+              selectedSpecies &&
+              scored?.length &&
+              isRelevantSpecies &&
+              inView &&
+              !habitat
+            ) {
               const frac = activeDay / (FORECAST_DAYS - 1);
               if (isNumbersLayer) {
                 if (numbersLayersVisible) {
@@ -703,7 +739,7 @@ export const useMapStore = create<MapState>()(
                     'fill-color',
                     setForecastFraction(
                       current,
-                      selectedSpecies,
+                      scored,
                       frac
                     ) as ExpressionSpecification
                   );
@@ -711,10 +747,7 @@ export const useMapStore = create<MapState>()(
                 mapRef.setPaintProperty(
                   id,
                   'fill-opacity',
-                  forecastOpacity(
-                    selectedSpecies,
-                    frac
-                  ) as ExpressionSpecification
+                  forecastOpacity(scored, frac) as ExpressionSpecification
                 );
                 // See-through, the outline each piece gets below zoom 8 would
                 // show twice where two meet, as a grid over the map.

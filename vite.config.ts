@@ -37,9 +37,10 @@ export default defineConfig({
     }),
     react(),
     VitePWA({
-      // A new version installs in the background and waits for the next page
-      // change (routes/__root.tsx) instead of reloading the page in use.
-      // Registered by src/lib/pwa.ts, which also hands over to it.
+      // A new version installs in the background and waits instead of reloading
+      // the page in use: for the next page change (routes/__root.tsx), or for
+      // the app to be opened. Registered by src/lib/pwa.ts, which also hands
+      // over to it.
       registerType: 'prompt',
       injectRegister: false,
       workbox: {
@@ -65,7 +66,8 @@ export default defineConfig({
           '**/bioclip-labels-anz-*.js',
           '**/landing/hero-*.webp',
           '**/landing/spectacle-*.webp',
-          // Hundreds of season maps; a visitor opens a few of them.
+          // Hundreds of season maps; a visitor opens a few of them. Only their
+          // curves are kept, on first use (runtimeCaching below).
           '**/season-atlas/**',
           // "Since you were born": a visitor sees two or three of its photos.
           '**/lifetime/**',
@@ -315,6 +317,13 @@ export default defineConfig({
                 maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
               },
             },
+          },
+          // When each species is in season, place by place: the lists and My
+          // spots say the same months offline once this has loaded.
+          {
+            urlPattern: /\/season-atlas\/curves\.json$/i,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'season-curves' },
           },
           // Data JSON (e.g. scores_metadata.json for the "last updated" label).
           {

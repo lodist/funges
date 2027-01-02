@@ -6,13 +6,16 @@ import { useTranslation } from 'react-i18next';
 import { useMapStore } from '@/store/mapStore';
 import { cn } from '@/lib/utils';
 import { getSpeciesImage } from '@/lib/utils';
-import { useNavigate } from '@tanstack/react-router';
 import { useOfflineStore } from '@/store/offlineStore';
 import { usePWA } from '@/hooks/use-pwa';
 import { CATEGORY_FILTERS, SPECIES_DATA, speciesNameKey } from '@/data/species';
 import { CATEGORY_ICONS } from '@/lib/categoryIcons';
 import { CategoryChips } from '@/components/CategoryChips';
 import { SPECTACLES } from '@/lib/bloom';
+import { IN_SEASON_CODE } from '@/lib/in-season';
+import { useSelectMapSpecies } from '@/hooks/use-select-map-species';
+import { useInSeasonWords } from '@/hooks/use-in-season-words';
+import { InSeasonPicture } from '@/components/InSeason';
 import { Button } from './ui/button';
 import { motion } from 'framer-motion';
 import { DURATION_BASE, EASE_STANDARD } from '@/lib/motion';
@@ -36,19 +39,15 @@ const SpeciesSelectorFullscreen: React.FC<SpeciesSelectorFullscreenProps> = ({
 }) => {
   const { t } = useTranslation('map');
   const { t: tSpecies } = useTranslation('species');
-  const {
-    selectedSpecies,
-    speciesOptions,
-    setSelectedSpecies,
-    updateVisibleLayers,
-  } = useMapStore();
+  const { selectedSpecies, speciesOptions } = useMapStore();
+  const select = useSelectMapSpecies();
+  const inSeason = useInSeasonWords();
   const { cached } = useOfflineStore();
   // ponytail: offline caching is per-continent (no per-species data files exist),
   // so we can't tell which species a cached continent actually covers here —
   // treat "any continent cached" as "species are available offline".
   const hasAnyCachedRegion = Object.keys(cached).length > 0;
   const { isOnline } = usePWA();
-  const navigate = useNavigate({ from: '/' });
   const isMobile = useIsMobile();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -133,13 +132,16 @@ const SpeciesSelectorFullscreen: React.FC<SpeciesSelectorFullscreenProps> = ({
     .sort((a, b) => a.scientificName.localeCompare(b.scientificName));
 
   const handleSpeciesSelect = (speciesCode: string) => {
-    setSelectedSpecies(speciesCode);
-    navigate({
-      search: { species: speciesCode },
-    });
+    select(speciesCode, { remember: true });
     onClose();
-    updateVisibleLayers();
   };
+
+  const offline = !isOnline && !hasAnyCachedRegion;
+  // Not one of the species found, so it stands above them and is not counted.
+  const offersInSeason =
+    selectedCategory === 'all' &&
+    inSeason.species.length > 0 &&
+    inSeason.title.toLowerCase().includes(searchTerm.toLowerCase());
 
   if (!isOpen) return null;
 
@@ -203,6 +205,31 @@ const SpeciesSelectorFullscreen: React.FC<SpeciesSelectorFullscreenProps> = ({
       {/* Species grid */}
       <div className='flex-1 overflow-hidden bg-white/3 backdrop-blur-lg'>
         <div className='h-full overflow-y-auto p-6'>
+          {offersInSeason && (
+            <button
+              type='button'
+              disabled={offline}
+              onClick={() => handleSpeciesSelect(IN_SEASON_CODE)}
+              aria-pressed={selectedSpecies === IN_SEASON_CODE}
+              className={cn(
+                'focus-ring mb-4 flex w-full items-center gap-4 rounded-card p-3 text-left transition-shadow duration-base',
+                'hover:shadow-[0_6px_20px_rgba(0,0,0,0.14)] disabled:cursor-not-allowed disabled:opacity-50',
+                selectedSpecies === IN_SEASON_CODE
+                  ? 'bg-secondary shadow-[0_6px_20px_rgba(0,0,0,0.14)]'
+                  : 'bg-card shadow-[0_2px_16px_rgba(0,0,0,0.10)]'
+              )}
+            >
+              <InSeasonPicture className='size-16' />
+              <span className='min-w-0'>
+                <span className='block font-semibold text-foreground'>
+                  {inSeason.title}
+                </span>
+                <span className='mt-1 block text-sm text-muted-foreground'>
+                  {inSeason.names}
+                </span>
+              </span>
+            </button>
+          )}
           {filteredSpecies.length === 0 ? (
             <motion.div
               className='text-center text-white/80 py-12'
@@ -235,7 +262,7 @@ const SpeciesSelectorFullscreen: React.FC<SpeciesSelectorFullscreenProps> = ({
           ) : (
             <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4'>
               {filteredSpecies.map((species, _index) => {
-                const disabled = !isOnline && !hasAnyCachedRegion;
+                const disabled = offline;
                 const isSelected = selectedSpecies === species.code;
 
                 return (

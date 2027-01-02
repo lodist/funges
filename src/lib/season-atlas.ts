@@ -24,6 +24,14 @@ export interface AtlasPlaceSummary {
   species: string[];
 }
 
+/** The atlas place that is each continent's (and Russia's) whole map. */
+export const CONTINENT_PLACE = {
+  EU: 'europe',
+  US: 'united-states',
+  ANZ: 'australia-and-new-zealand',
+  RU: 'russia',
+} as const satisfies Record<AtlasPlaceSummary['continent'], string>;
+
 /** Each continent's name, a `data.*` string key. */
 const CONTINENT_KEYS = {
   EU: 'europe',
@@ -122,12 +130,18 @@ export function seasonSentences(
 }
 
 /** A curve's main season(s) in a few characters: "Jul–Oct", "May–Jun, Sep–Oct". */
-export function curveMonths(
+export const curveMonths = (
   curve: number[],
   language: string,
   say: Say
+): string => windowsLabel(seasonWindows(curve, IN_SEASON), language, say);
+
+/** Runs of months in the same few characters. */
+export function windowsLabel(
+  windows: [number, number][],
+  language: string,
+  say: Say
 ): string {
-  const windows = seasonWindows(curve, IN_SEASON);
   if (windows.length === 1 && windows[0][0] === 0 && windows[0][1] === 11)
     return say('atlas.allYearShort');
   return windows

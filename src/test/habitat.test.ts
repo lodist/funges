@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { DEFAULT_MAP_SPECIES, SPECIES_DATA } from '@/data/species';
+import { getSpeciesOptions, SPECIES_DATA } from '@/data/species';
 import { SPECTACLES } from '@/lib/bloom';
 import {
   HABITAT_MAX_ZOOM,
@@ -69,9 +69,15 @@ describe('habitat maps', () => {
     expect(habitatAreas('dandelion')).toEqual(['EU', 'US', 'ANZ', 'RU']);
   });
 
-  it('exist for the species the map opens with, or nobody finds the switch', () => {
+  // The map opens with what is in season, and the switch leads from there to the
+  // first of them with a habitat map: without one, nobody finds it.
+  it('exist for all that can be in season where it has a forecast', () => {
     for (const region of ['NE', 'SE', 'USE', 'USW', 'ANZ', 'RU'] as const)
-      expect(hasHabitatMap(DEFAULT_MAP_SPECIES, region)).toBe(true);
+      expect(
+        getSpeciesOptions(region).filter(
+          ({ code }) => !hasHabitatMap(code, region)
+        )
+      ).toEqual([]);
   });
 
   it('have one file per area, painted in the colours of the theme', () => {

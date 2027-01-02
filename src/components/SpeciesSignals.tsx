@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import type { ToxicSeverity } from '@/data/toxic-species';
 import { AlertTriangle } from '@/lib/icons';
-import { monthsLabel, seasonMonthSet, type Season } from '@/lib/seasons';
+import { useSeasonLabel } from '@/hooks/use-season-label';
+import { inWindow } from '@/lib/season-atlas';
+import type { SpeciesSeason } from '@/lib/species-season';
 import { cn } from '@/lib/utils';
 import { getConfidence } from '@/lib/worth-foraging-now';
 
@@ -104,19 +106,17 @@ export function SpreadNote({
 /** The year in twelve steps, the months in season filled and this one outlined.
  *  The bar is drawn for the eye; the months are said in words. */
 export function SeasonBar({
-  seasons,
-  south,
+  season,
   tone = 'paper',
 }: {
-  seasons: Season[];
-  south: boolean;
+  season: SpeciesSeason;
   /** `sand` on the data reports' sand, the same in both themes. */
   tone?: 'paper' | 'sand';
 }) {
   const sand = tone === 'sand';
   // A namespace that exists: without one the hook waits, and unmounts the map.
   const { i18n } = useTranslation('common');
-  const inSeason = seasonMonthSet(seasons, south);
+  const label = useSeasonLabel();
   const thisMonth = new Date().getMonth();
   const letter = new Intl.DateTimeFormat(i18n.language, { month: 'narrow' });
   return (
@@ -128,7 +128,7 @@ export function SeasonBar({
               className={cn(
                 'h-2 w-full rounded-full',
                 sand && 'h-4',
-                inSeason.has(month)
+                season.windows.some(window => inWindow(window, month))
                   ? sand
                     ? 'bg-band'
                     : 'bg-primary-text'
@@ -156,7 +156,7 @@ export function SeasonBar({
           </li>
         ))}
       </ol>
-      <p className='sr-only'>{monthsLabel(seasons, i18n.language, south)}</p>
+      <p className='sr-only'>{label(season)}</p>
     </>
   );
 }
