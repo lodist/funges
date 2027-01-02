@@ -5,7 +5,6 @@ import report from '@/components/data/Report.module.scss';
 import { SeasonCalendar } from '@/components/data/SeasonCalendar';
 import { SeasonCountdown } from '@/components/data/SeasonCountdown';
 import {
-  CONTINENT_PLACE,
   useAtlasCurves,
   useAtlasIndex,
   useInPlace,
@@ -25,15 +24,15 @@ import { useRecipesData } from '@/data/recipes';
 import {
   CATEGORY_FILTERS,
   useSpeciesData,
-  type ForecastRegion,
   type SpeciesWithTranslations,
 } from '@/data/species';
 import { useCurrentScores } from '@/hooks/use-current-scores';
+import { useSeasonLabel } from '@/hooks/use-season-label';
+import { useSpeciesSeason } from '@/hooks/use-species-season';
 import { AlertTriangle, MapPin } from '@/lib/icons';
 import { speciesHead } from '@/lib/lookalikes';
 import { bestPlaces, dayOfYear } from '@/lib/season-atlas';
 import { seasonStatus } from '@/lib/season-year';
-import { monthsLabel, seasonOf, southern, speciesSeasons } from '@/lib/seasons';
 import {
   alternates,
   localPlaces,
@@ -43,6 +42,7 @@ import {
   speciesOfPath,
   type IndexedLanguage,
 } from '@/lib/seo-pages';
+import { inSeason, type SpeciesSeason } from '@/lib/species-season';
 import { cn, getSpeciesImage } from '@/lib/utils';
 import { useMapStore } from '@/store/mapStore';
 
@@ -97,23 +97,18 @@ function SpeciesGuide({
   })).filter(group => group.entries.length > 0);
 
   const near = current?.scores;
-  const region = current?.regionId;
   const out = current?.out;
-  const south = southern(
-    useMapStore(state => state.forecastRegion),
-    species.forecastRegions
-  );
-  // Out with it today, its own kind first; the calendar's, without a forecast.
+  const mapRegion = useMapStore(state => state.forecastRegion);
+  const speciesSeason = useSpeciesSeason(current?.regionId ?? mapRegion);
+  // Out with it today, its own kind first; in season, without a forecast.
   const tiles = useMemo(() => {
-    const now = seasonOf(new Date(), south);
+    const today = new Date();
     return all
       .filter(
         s =>
           s.id !== species.id &&
           !s.compositeOf?.length &&
-          (out
-            ? out[s.id] !== undefined
-            : speciesSeasons(s.season).includes(now))
+          (out ? out[s.id] !== undefined : inSeason(speciesSeason(s), today))
       )
       .sort(
         (a, b) =>
@@ -128,7 +123,7 @@ function SpeciesGuide({
         href: localizedPath(`/species/${s.id}/`, lang),
         photo: getSpeciesImage(s.id),
       }));
-  }, [all, species, out, south, lang]);
+  }, [all, species, out, speciesSeason, lang]);
 
   return (
     <>
@@ -189,9 +184,8 @@ function SpeciesGuide({
 
           <Seasons
             species={species}
+            season={speciesSeason(species)}
             lang={lang}
-            south={south}
-            region={region}
           />
 
           <SpeciesParts species={species} recipes={recipes} />
@@ -221,32 +215,18 @@ function SpeciesGuide({
   );
 }
 
-/** The atlas's whole map for each forecast region. */
-const REGION_PLACE: Record<ForecastRegion, string> = {
-  NE: CONTINENT_PLACE.EU,
-  SE: CONTINENT_PLACE.EU,
-  USE: CONTINENT_PLACE.US,
-  USW: CONTINENT_PLACE.US,
-  ANZ: CONTINENT_PLACE.ANZ,
-  RU: CONTINENT_PLACE.RU,
-};
-
-/** When it is out: the days left or to go (in the page language's own country,
- *  or else on the reader's continent), beside how the forecast did on it; then
- *  the season place by place. */
+/** When it is out: its months and the days left or to go, in the same place,
+ *  beside how the forecast did on it; then the season place by place. */
 function Seasons({
   species,
+  season,
   lang,
-  south,
-  region,
 }: {
   species: SpeciesWithTranslations;
+  season: SpeciesSeason;
   lang: IndexedLanguage;
-  south: boolean;
-  /** The reader's forecast region, once it is known. */
-  region: ForecastRegion | undefined;
 }) {
-  const { t, i18n } = useTranslation(['species', 'reports', 'common']);
+  const { t } = useTranslation(['species', 'reports', 'common']);
   const index = useAtlasIndex().data;
   const curves = useAtlasCurves().data;
   const placeName = usePlaceName();
@@ -263,19 +243,19 @@ function Seasons({
         : [],
     [index, curves, species.id, lang]
   );
-  const home = localPlaces(lang);
-  const best =
-    places.find(p => home.includes(p.place.id)) ??
-    places.find(p => region && p.place.id === REGION_PLACE[region]) ??
-    places[0];
-  const status = best ? seasonStatus(best.entry.curve, today) : null;
-  const seasons = speciesSeasons(species.season);
-  const months = monthsLabel(seasons, i18n.language, south);
+  const seasonLabel = useSeasonLabel();
+  const months = seasonLabel(season);
+  // Where it was measured; nowhere, for a season from the calendar.
+  const place = index?.places.find(p => p.id === season.place);
+  const curve = place && curves?.[place.id]?.[species.id]?.curve;
+  const status = curve && seasonStatus(curve, today);
   const regions = (species.forecastRegions ?? []).map(region =>
     t(`common:worthForagingNow.regions.${region}`)
   );
   const facts = [
-    ...(best ? [{ label: t('season'), value: months }] : []),
+    ...(place
+      ? [{ label: t('season'), value: `${months} ${inPlace(place)}` }]
+      : []),
     {
       label: t('habitat'),
       value: species.habitat ? t(`habitats.${species.habitat}`) : '',
@@ -297,7 +277,7 @@ function Seasons({
           </dl>
           <ScorecardLine speciesId={species.id} />
         </div>
-        {best && status ? (
+        {place && curve && status ? (
           <SeasonCountdown
             label={t(
               status.kind === 'next'
@@ -305,17 +285,17 @@ function Seasons({
                 : 'reports:season.countdown.nowLabel',
               { species: species.name }
             )}
-            inPlace={inPlace(best.place)}
-            curve={best.entry.curve}
+            inPlace={inPlace(place)}
+            curve={curve}
             status={status}
             today={today}
           />
         ) : (
-          // No finds to draw a curve from: the calendar's months.
+          // No finds here to draw a curve from: the calendar's months.
           <section className={report.sand}>
             <p className={report.label}>{t('season')}</p>
             <p className={cn(report.shout, report.words2)}>{months}</p>
-            <SeasonBar seasons={seasons} south={south} tone='sand' />
+            <SeasonBar season={season} tone='sand' />
           </section>
         )}
       </div>

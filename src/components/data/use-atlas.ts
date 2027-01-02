@@ -8,14 +8,6 @@ import {
   fetchAtlasPlace,
 } from '@/lib/season-atlas-files';
 
-/** The atlas place that is each continent's (and Russia's) whole map. */
-export const CONTINENT_PLACE = {
-  EU: 'europe',
-  US: 'united-states',
-  ANZ: 'australia-and-new-zealand',
-  RU: 'russia',
-} as const satisfies Record<AtlasPlaceSummary['continent'], string>;
-
 export const useAtlasIndex = () =>
   useQuery({
     queryKey: ['season-atlas', 'index'],
@@ -31,11 +23,15 @@ export const useAtlasPlace = (id: string | undefined) =>
     staleTime: Infinity,
   });
 
+/** Asked for offline too: the service worker keeps this one file, which says
+ *  when a species is in season on the lists and at a spot. */
 export const useAtlasCurves = () =>
   useQuery({
     queryKey: ['season-atlas', 'curves'],
     queryFn: fetchAtlasCurves,
     staleTime: Infinity,
+    gcTime: Infinity,
+    networkMode: 'offlineFirst',
   });
 
 export function usePlaceName() {

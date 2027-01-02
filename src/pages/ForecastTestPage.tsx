@@ -4,11 +4,7 @@ import SEO from '@/components/SEO';
 import { HitBar } from '@/components/ForecastScorecard';
 import { DataHeader } from '@/components/data/DataHeader';
 import { MoreReports } from '@/components/data/MoreReports';
-import {
-  CONTINENT_PLACE,
-  useAtlasIndex,
-  usePlaceName,
-} from '@/components/data/use-atlas';
+import { useAtlasIndex, usePlaceName } from '@/components/data/use-atlas';
 import styles from '@/components/data/Report.module.scss';
 import own from './ForecastTestPage.module.scss';
 import { Button } from '@/components/ui/button';
@@ -33,6 +29,7 @@ import {
   useScorecard,
 } from '@/lib/scorecard';
 import { prefersReducedMotion } from '@/lib/motion';
+import { CONTINENT_PLACE } from '@/lib/season-atlas';
 import { cn, getSpeciesImage } from '@/lib/utils';
 
 type Test = 'place' | 'season';

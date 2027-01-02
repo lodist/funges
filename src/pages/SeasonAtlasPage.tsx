@@ -11,7 +11,6 @@ import { SeasonCountdown } from '@/components/data/SeasonCountdown';
 import { SeasonMap } from '@/components/data/SeasonMap';
 import { YearStrip } from '@/components/data/YearStrip';
 import {
-  CONTINENT_PLACE,
   useAtlasCurves,
   useAtlasIndex,
   useAtlasPlace,
@@ -42,6 +41,7 @@ import {
   type AtlasIndex,
   type AtlasPlace,
   type AtlasPlaceSummary,
+  CONTINENT_PLACE,
   IN_SEASON,
   RARE_RECORDS,
   type Say,
