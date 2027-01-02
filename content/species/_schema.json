@@ -40,6 +40,22 @@
         "category": { "enum": ["mushroom", "plant", "berry", "nut", "flower"] },
         "emoji": { "type": "string", "minLength": 1 },
         "season": { "type": "string", "minLength": 1 },
+        "seasonMonths": {
+          "type": "object",
+          "description": "The season by month (1-12, as in the north) where its one or two words name the wrong ones, and the months it is at its best. Measured curves still come first.",
+          "additionalProperties": false,
+          "required": ["from", "to"],
+          "properties": {
+            "from": { "type": "integer", "minimum": 1, "maximum": 12 },
+            "to": { "type": "integer", "minimum": 1, "maximum": 12 },
+            "best": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 1, "maximum": 12 },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
         "habitat": { "type": "string", "minLength": 1 },
         "psychoactive": {
           "const": true,

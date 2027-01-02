@@ -104,7 +104,8 @@ export function SpreadNote({
 }
 
 /** The year in twelve steps, the months in season filled and this one outlined.
- *  The bar is drawn for the eye; the months are said in words. */
+ *  Where its best months are known, the others in season are paler and a line
+ *  names the best. The bar is drawn for the eye; the months are said in words. */
 export function SeasonBar({
   season,
   tone = 'paper',
@@ -115,10 +116,19 @@ export function SeasonBar({
 }) {
   const sand = tone === 'sand';
   // A namespace that exists: without one the hook waits, and unmounts the map.
-  const { i18n } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
   const label = useSeasonLabel();
   const thisMonth = new Date().getMonth();
   const letter = new Intl.DateTimeFormat(i18n.language, { month: 'narrow' });
+  const { best } = season;
+  const name = new Intl.DateTimeFormat(i18n.language, { month: 'long' });
+  const bestMonths =
+    best &&
+    new Intl.ListFormat(i18n.language).format(
+      Array.from({ length: 12 }, (_, i) => (best[0] + i) % 12)
+        .filter(month => inWindow(best, month))
+        .map(month => name.format(new Date(2026, month, 1)))
+    );
   return (
     <>
       <ol aria-hidden='true' className='grid grid-cols-12 gap-1'>
@@ -135,6 +145,10 @@ export function SeasonBar({
                   : sand
                     ? 'bg-band/15'
                     : 'bg-muted',
+                best &&
+                  !inWindow(best, month) &&
+                  season.windows.some(window => inWindow(window, month)) &&
+                  (sand ? 'bg-band/50' : 'bg-primary-text/50'),
                 month === thisMonth && 'outline-2 outline-offset-2',
                 month === thisMonth &&
                   (sand ? 'outline-happy-900' : 'outline-foreground')
@@ -157,6 +171,16 @@ export function SeasonBar({
         ))}
       </ol>
       <p className='sr-only'>{label(season)}</p>
+      {bestMonths ? (
+        <p
+          className={cn(
+            'mt-3 text-sm',
+            sand ? 'text-happy-900' : 'text-foreground'
+          )}
+        >
+          {t('data.bestMonths', { months: bestMonths })}
+        </p>
+      ) : null}
     </>
   );
 }

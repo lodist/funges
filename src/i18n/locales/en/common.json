@@ -186,6 +186,7 @@
     "toggle": "Toggle Sidebar"
   },
   "data": {
+    "bestMonths": "The best months are {{months}}.",
     "loadFailed": "The data could not be loaded. Try again in a moment.",
     "europe": "Europe",
     "unitedStates": "United States",

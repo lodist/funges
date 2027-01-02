@@ -13,6 +13,9 @@ export interface Species {
   descriptionKey: string;
   howToKey: string;
   season?: string;
+  /** Its months (1–12, as in the north) where those words name the wrong ones,
+   *  and the first and last it is at its best. */
+  seasonMonths?: { from: number; to: number; best?: number[] };
   habitat?: string;
   /** Not food (Liberty Cap): a badge, a Medicine section, no recipes. */
   psychoactive?: boolean;

@@ -698,6 +698,11 @@ export const GENERATED_SPECIES_DATA: Species[] = [
     descriptionKey: 'rose_hips.description',
     howToKey: 'rose_hips.howTo',
     season: 'fall-winter',
+    seasonMonths: {
+      from: 9,
+      to: 1,
+      best: [10, 11],
+    },
     habitat: 'hedgerow',
     showOnMap: true,
     forecastRegions: ['NE', 'SE', 'USE', 'USW', 'ANZ', 'RU'],

@@ -188,6 +188,7 @@
     "toggle": "Pokaż/ukryj panel boczny"
   },
   "data": {
+    "bestMonths": "Najlepsze miesiące to {{months}}.",
     "loadFailed": "Nie udało się wczytać danych. Spróbuj ponownie za chwilę.",
     "europe": "Europa",
     "unitedStates": "Stany Zjednoczone",

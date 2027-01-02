@@ -186,6 +186,7 @@
     "toggle": "Attiva/Disattiva barra laterale"
   },
   "data": {
+    "bestMonths": "I mesi migliori sono {{months}}.",
     "loadFailed": "Non è stato possibile caricare i dati. Riprova tra un momento.",
     "europe": "Europa",
     "unitedStates": "Stati Uniti",
