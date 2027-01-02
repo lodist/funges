@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Trans, useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
-import { alternates, localizedPath, pathLanguage } from '@/lib/seo-pages';
+import {
+  alternates,
+  localizedPath,
+  pathLanguage,
+  TERRA_PAGES,
+} from '@/lib/seo-pages';
 import { Logo } from '@/components/Logo';
 import { SeasonCredit } from '@/components/SeasonLoop';
 import { SpaceTab } from '@/components/SpaceTab';
@@ -71,6 +76,9 @@ export default function LandingPage() {
   const { t: tNav } = useTranslation('sidebar');
   const { t: tMap } = useTranslation('map');
   const { t: tBorn } = useTranslation('lifetime');
+  // /de/terra/ leads on to the German map (/de/pilzkarte), /terra/ to /map.
+  const map: string =
+    TERRA_PAGES.map[pathLanguage(window.location.pathname) ?? 'en'];
 
   // The spectacle on now on the visitor's continent, else the next to start,
   // with its own photograph (foliage shares Support's beech road).
@@ -136,7 +144,7 @@ export default function LandingPage() {
               {/* Three doors: what the visitor came to do, said as buttons. */}
               <div className={styles.choices}>
                 <Button asChild size='lg'>
-                  <Link to='/map'>
+                  <Link to={map}>
                     {t('home.cta')}
                     <ArrowRight className='size-5' />
                   </Link>
@@ -258,7 +266,7 @@ export default function LandingPage() {
             <h2>{t('home.closing.heading')}</h2>
             <div className='flex flex-wrap gap-3'>
               <Button asChild size='lg'>
-                <Link to='/map'>
+                <Link to={map}>
                   {t('home.closing.cta')}
                   <ArrowRight className='size-5' />
                 </Link>

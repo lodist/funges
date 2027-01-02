@@ -194,6 +194,20 @@ function cropLinks(lang: IndexedLanguage) {
   );
 }
 
+/** The map and photo ID, by the names people search for. */
+function terraLinks(lang: IndexedLanguage) {
+  const { text } = translator(lang);
+  return [
+    ['/map/', 'map:title'],
+    ['/identify/', 'identify:page.title'],
+  ]
+    .map(
+      ([path_, name]) =>
+        `<p><a href="${localizedPath(path_, lang)}">${escape(text(name))}</a></p>`
+    )
+    .join('');
+}
+
 const SEVERITY_LABEL = {
   lethal: 'results.lethalLabel',
   toxic: 'results.toxicLabel',
@@ -447,14 +461,14 @@ function frontPage(
       t('common', 'home.metaDescription'),
       t('common', 'common.appDescription'),
       t('common', 'home.metaDescription'),
-      speciesLinks(lang) + cropLinks(lang),
+      terraLinks(lang) + speciesLinks(lang) + cropLinks(lang),
     ],
     '/terra/': [
       pageTitle(t('common', 'home.headline')),
       t('common', 'home.description'),
       t('common', 'home.headline'),
       t('common', 'home.description'),
-      speciesLinks(lang),
+      terraLinks(lang) + speciesLinks(lang),
     ],
     '/huerta/': [
       pageTitle(t('huerta', 'landing.headline')),
