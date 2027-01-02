@@ -162,7 +162,8 @@ test('coming back after a while brings it too, at the same place', async ({
   const loads = await open(page);
   const place = page.locator('[data-scroll-restoration-id="page"]');
   await settled(page);
-  await page.mouse.move(200, 400);
+  // Over the page: on a desktop the sidebar is on the left.
+  await page.mouse.move(page.viewportSize()!.width / 2, 400);
   await page.mouse.wheel(0, 900);
   await settled(page);
   const before = await place.evaluate(main => main.scrollTop);
