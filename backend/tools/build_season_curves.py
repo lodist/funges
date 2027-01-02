@@ -61,6 +61,11 @@ MACROS = {
 # season's grids as on 19 Dec 2026 (funges-lab species/2026-12-13-ru-all.md, "Zone curves").
 QUARTERLY = ("EU", "US", "ANZ")
 
+# What a month needs to open a species' season: this many finds and this share of the species' finds. One January find of
+# giant puffball among 1,300 of all fungi read as 11% of October and opened January in Montana's frost; 19 reports
+# from one Swedish winter did the same for a matsutake with 3,395 finds.
+MONTH_FINDS, MONTH_SHARE = 5, 0.01
+
 _ROOT = Path(__file__).resolve().parents[2]
 NIGHT_MINUTES = 30      # of the zone crawl before a night's scoring: with it the scores are up before the upload job
 PROGRESS_DIR = _ROOT.parent / "season_curves_progress"      # beside the checkout, which the nightly resets
@@ -205,10 +210,13 @@ def build_curve(target_counts, fungi_counts, low, high, min_total):
     `multiplier` is the smooth scoring factor, compressed into [low, high]. `ratio` is
     the same effort-normalised monthly signal *uncompressed* (peak = 1.0), which is what
     a season gate needs: compressing into [0.6, 1.0] threw away the only information
-    that could distinguish a dead month from a peak one.
+    that could distinguish a dead month from a peak one. A month below MONTH_FINDS or MONTH_SHARE
+    counts as one without finds.
     """
     total = sum(target_counts.values())
-    ratio = {m: (target_counts[m] / fungi_counts[m] if fungi_counts[m] else 0.0) for m in range(1, 13)}
+    enough = max(MONTH_FINDS, MONTH_SHARE * total)
+    ratio = {m: (target_counts[m] / fungi_counts[m] if fungi_counts[m] and target_counts[m] >= enough else 0.0)
+             for m in range(1, 13)}
     mx = max(ratio.values())
     if total < min_total or mx <= 0:
         return None, total
