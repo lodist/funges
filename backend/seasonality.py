@@ -45,6 +45,15 @@ PHENOLOGY_GATE_OFF, PHENOLOGY_GATE_FULL = 0.10, 0.30
 # the off-season. The tilt sets the map's level, not the ranking (the held-out AUC is the same
 # at 0.6 and 0.8).
 PHENOLOGY_LOW = 0.8
+# Winter's end of a learned season, set by hand: {species: {month: share}}, read at mid-month and
+# blended between; a month left out is 1. The learned season divides by the plant sightings of the
+# day, and winter has few, so the rose hips still on the bushes read as a second peak: January 0.82
+# of the best week in North Europe, where the plain count of fruiting sightings is 0.15 of its best
+# month. The hips are past it besides: of 200 photos judged with the month hidden, 94% were good to
+# pick in October, 61% in January. The values lie between the count and the learned season. The
+# held-out AUC of tools/fit_phenology.py cannot set them: it divides by the same winter sightings
+# (funges-lab qa/rose-hips-winter-2027-01-02).
+PHENOLOGY_TAIL = {"rose_hips": {12: 0.75, 1: 0.45, 2: 0.2, 3: 0.1, 4: 0.1}}
 
 
 # The mushrooms' local season (tools/build_local_season.py): per 0.2 degree cell, each month's
@@ -83,6 +92,12 @@ def local_season_ratio(df, model):
 
 def phenology_multiplier(ratio):
     return PHENOLOGY_LOW + (1.0 - PHENOLOGY_LOW) * np.asarray(ratio, float)
+
+
+def phenology_tail(dates, specie):
+    """Each date's share of the learned season that PHENOLOGY_TAIL leaves the species (1.0 without one)."""
+    tail = PHENOLOGY_TAIL.get(specie, {})
+    return _interpolate_months(pd.Series(pd.to_datetime(dates, cache=False)), {m: tail.get(m, 1.0) for m in range(1, 13)})
 
 
 def phenology_gate(ratio):
@@ -256,7 +271,7 @@ def _resolve_curve(df, specie, params, zone_curves):
     if params.get("phenology") is not None:     # the learned plant season comes first
         learned = phenology_ratio(df, params["phenology"])
         on = np.isfinite(learned)
-        multiplier[on] = phenology_multiplier(learned[on])
+        multiplier[on] = phenology_multiplier(learned[on]) * phenology_tail(df["Date"], specie)[on]
         ratio[on] = learned[on]
     return multiplier, ratio
 

@@ -41,6 +41,23 @@ def test_the_learned_season_takes_over_from_the_months():
     assert months[0] < 0.5 and factor[0] > 0.95
 
 
+def test_rose_hips_fade_after_november():
+    # Every week at its peak, as the learned season nearly reads them from October to January.
+    flat = {**_model(), "ratio": np.full((WEEKS, 2, 2), 254, np.uint8)}
+    days = _rows(["2026-10-15", "2026-11-15", "2026-12-15", "2027-01-02", "2027-01-15", "2027-02-15"])
+
+    def factor(specie, **params):
+        return (sn.season_multiplier_for_species(days, specie, params, {})
+                * sn.season_gate_for_species(days, specie, params, {}))
+
+    hips = factor("rose_hips", phenology=flat)
+    assert np.allclose(hips, [1.0, 1.0, 0.75, 0.57, 0.45, 0.2], atol=0.01)
+    assert np.allclose(factor("elderberry", phenology=flat), 1.0)
+    # On its months (off the grid, and in Australia and New Zealand) nothing changes.
+    months = {"season_months": [8, 9, 10, 11], "season_factor": 0.5}
+    assert np.allclose(factor("rose_hips", **months), factor("x", **months))
+
+
 def test_off_the_grid_the_months_stay():
     params = {"season_months": [5, 6], "season_factor": 0.5}
     canaries = _rows(["2026-04-22"], lat=28.3, lon=-16.5)
