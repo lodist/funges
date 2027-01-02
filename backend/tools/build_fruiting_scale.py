@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One weather-part scale per fitted species, the same in every region (forecast_pipeline.season_scale):
-the hand-set part in the species' best month, read from each region's own season curve, in every
+the hand-set part in the species' best months, read from each region's own season curve, in every
 region where the species has a fitted part and a local season, and at each quantile the regions'
 median: an odd region's own scale (US West's sits far below the others) is replaced by the typical
 one instead of widening everyone's, as a blend of the regions' distributions did. Built here
@@ -34,11 +34,11 @@ def build(fit, gbm, curves, local):
             if not model:
                 continue
             curve = region_curves.get(specie)
-            best = fp.best_month_parts(model["map"], normalize_curve(curve)) if curve else None
+            best = fp.best_month_scale(model["map"], normalize_curve(curve)) if curve else None
             if best is None:
                 holes.append(f"{specie} {region}")
                 continue
-            parts.setdefault(specie, []).append(fp.pooled_quantiles(best))
+            parts.setdefault(specie, []).append(best)
     if holes:
         raise SystemExit(f"no best month for {', '.join(holes)}: their region curve has no ratio")
     return {specie: np.median(np.vstack(p), axis=0).round(6).tolist() for specie, p in sorted(parts.items())}

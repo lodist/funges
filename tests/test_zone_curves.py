@@ -83,6 +83,26 @@ def test_build_zone_curves_sums_cells_and_gates_on_min_total():
     assert ratio[1] == 0.0
 
 
+def _curve(finds, fungi):
+    return bsc.build_curve(dict(zip(range(1, 13), finds)), dict(zip(range(1, 13), fungi)), 0.6, 1.0, 200)[0]
+
+
+def test_a_month_with_a_handful_of_finds_stays_closed():
+    # The giant puffball in the US subarctic zone: one January find among few fungi was 11% of October, full season.
+    curve = _curve([1, 1, 2, 4, 6, 7, 10, 33, 111, 74, 2, 1],
+                   [1300, 1557, 2210, 4404, 6808, 5952, 7555, 12235, 18287, 10417, 3373, 1346])
+    assert [m for m, r in curve["ratio"].items() if r == 0] == [1, 2, 3, 4, 11, 12]
+    assert curve["multiplier"][1] == 0.6 and curve["ratio"][10] == 1.0
+    assert curve["ratio"][7] == pytest.approx(0.186, abs=0.001)      # ten finds are a month of its season
+
+
+def test_one_odd_winter_does_not_open_a_common_species_season():
+    # The matsutake in northern Scandinavia: 19 reports of January 2023, no other winter's, were 14% of August.
+    curve = _curve([19, 0, 0, 0, 10, 1, 2, 1524, 1762, 75, 2, 0],
+                   [26001, 31436, 55283, 65849, 102901, 127527, 158100, 300189, 426178, 253338, 79143, 25609])
+    assert [m for m, r in curve["ratio"].items() if r > 0] == [8, 9, 10]
+
+
 @pytest.mark.parametrize("built, rebuild", [
     ({}, False),                                                                   # all this quarter's
     ({"RU_ZONE_SEASON_CURVES": datetime(2026, 12, 19)}, False),                    # Russia's: by hand
