@@ -5,9 +5,15 @@ import { VitePWA } from 'vite-plugin-pwa';
 import removeConsole from 'vite-plugin-remove-console';
 import checker from 'vite-plugin-checker';
 import { seoPages } from './scripts/seo-pages';
+import { TERRA_PAGES } from './src/lib/seo-pages';
 
 const baseUrl = process.env.VITE_BASE_URL || '/';
 const hostname = process.env.VITE_HOSTNAME || 'https://www.fung.es';
+
+// Photo ID's addresses, one a language: identify|de/pilze-bestimmen|…
+const photoId = Object.values(TERRA_PAGES.identify)
+  .map(path => path.slice(1))
+  .join('|');
 
 // Cloudflare's Rocket Loader rewrites <script type="module"> into its own
 // deferred loader, adding a round trip before any app code runs. data-cfasync
@@ -97,7 +103,7 @@ export default defineConfig({
             handler: 'NetworkOnly',
           },
           // The photo ID page, from the network: the edge adds COOP/COEP to
-          // /identify alone, so the page is cross-origin isolated (and
+          // it alone, so the page is cross-origin isolated (and
           // multi-threaded). Offline, or with no answer in 4 s, it is the
           // precached shell with those headers added here. A kept network copy
           // failed on phones: the bar links to /identify, only the 301's target
@@ -105,7 +111,7 @@ export default defineConfig({
           // deleted. Excluded from navigateFallback for the same reason.
           {
             urlPattern: new RegExp(
-              `^https?://[^/]+${baseUrl}identify(?:/(?:index\\.html)?)?(?:[?#].*)?$`
+              `^https?://[^/]+${baseUrl}(?:${photoId})(?:/(?:index\\.html)?)?(?:[?#].*)?$`
             ),
             // Serialised into the service worker: no imports, no closures.
             handler: async ({ request }) => {
@@ -349,7 +355,7 @@ export default defineConfig({
         // above, which adds them to the shell when it serves it offline.
         navigateFallbackDenylist: [
           /\/data\/.*\.csv$/,
-          new RegExp(`^${baseUrl}identify(?:/|$)`),
+          new RegExp(`^${baseUrl}(?:${photoId})(?:/|$)`),
         ],
         // No skipWaiting: a new version waits for its SKIP_WAITING message.
         // clientsClaim moves the page onto it as soon as it activates.

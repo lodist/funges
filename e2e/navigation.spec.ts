@@ -58,4 +58,18 @@ test.describe('app navigation', () => {
     await page.goto('/worth-foraging-now');
     await expect(page).toHaveURL(/\/worth-foraging-now/);
   });
+
+  test('the map keeps its address in another language', async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem('onboardingDismissed', 'true')
+    );
+    await page.goto('/de/pilzkarte/');
+    // The species joins the address; the page stays the German one.
+    await expect(page).toHaveURL(/\/de\/pilzkarte\?species=/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+
+    await page.goto('/de/landkarte/');
+    await expect(page.locator('.maplibregl-canvas')).toHaveCount(0);
+  });
 });

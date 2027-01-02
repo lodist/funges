@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ATLAS_RAMP,
+  atlasTitle,
   blendMonths,
   curveAt,
   dayOfYear,
@@ -109,6 +110,25 @@ describe('the season atlas helpers', () => {
       view.zoom - 1,
       1
     );
+  });
+});
+
+describe("an atlas page's title", () => {
+  const say = (key: string, options?: Record<string, unknown>) =>
+    `${key} ${JSON.stringify(options)}`;
+  const curve = (months: Record<number, number>) =>
+    Array.from({ length: 12 }, (_, month) => months[month] ?? 0);
+
+  it('names a one-month season once', () => {
+    expect(
+      atlasTitle('Morel season in Arizona', curve({ 3: 1 }), 'en', say)
+    ).toBe('Morel season in Arizona (Apr)');
+  });
+
+  it('gives a longer one its months and its peak', () => {
+    const title = atlasTitle('Morels', curve({ 3: 0.8, 4: 1 }), 'en', say);
+    expect(title).toContain('"months":"Apr–May"');
+    expect(title).toContain('"month":"May"');
   });
 });
 

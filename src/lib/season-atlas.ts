@@ -156,18 +156,19 @@ const shortMonth = (month: number, language: string) =>
   );
 
 /** An atlas page's title in search and on the tab: its heading, then the
- *  answer people came for. */
+ *  answer people came for. A season of one month is its own peak: "(Apr)". */
 export const atlasTitle = (
   heading: string,
   curve: number[],
   language: string,
   say: Say
-): string =>
-  say('atlas.seoTitle', {
-    title: heading,
-    months: curveMonths(curve, language, say),
-    month: shortMonth(curve.indexOf(Math.max(...curve)), language),
-  });
+): string => {
+  const months = curveMonths(curve, language, say);
+  const month = shortMonth(curve.indexOf(Math.max(...curve)), language);
+  return months === month
+    ? `${heading} (${month})`
+    : say('atlas.seoTitle', { title: heading, months, month });
+};
 
 /** The places to name for a species on its own page: those in `first`, then on
  *  each continent the ones with most finds. None where it is hardly ever seen. */
