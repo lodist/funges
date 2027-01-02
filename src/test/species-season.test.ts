@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SPECIES_DATA, type ForecastRegion } from '@/data/species';
 import { windowsLabel, type Say } from '@/lib/season-atlas';
@@ -125,26 +124,29 @@ describe('where a season sits from today', () => {
   });
 });
 
-// The real curves: what the species page, the lists and My spots say.
+// What the species page, the lists and My spots say. A few of the real curves of
+// 1 Jan 2027: the PR checks run without public/season-atlas.
 describe('the real seasons', () => {
-  const compact = JSON.parse(
-    fs.readFileSync('public/season-atlas/curves.json', 'utf8')
-  ) as Record<string, Record<string, number[]>>;
-  const real: AtlasCurves = Object.fromEntries(
-    Object.entries(compact).map(([place, species]) => [
-      place,
-      Object.fromEntries(
-        Object.entries(species).map(([id, [records, ...values]]) => [
-          id,
-          { records, curve: values.map(v => v / 100) },
-        ])
-      ),
-    ])
-  );
+  const real = (records: number, ...months: number[]) => ({
+    records,
+    curve: months.map(value => value / 100),
+  });
+  const curves: AtlasCurves = {
+    'australia-and-new-zealand': {
+      saffron_milk_cap: real(2139, 2, 4, 15, 60, 100, 95, 52, 3, 3, 4, 4, 5),
+    },
+    europe: {
+      saffron_milk_cap: real(32423, 12, 2, 0, 7, 1, 7, 23, 71, 100, 97, 81, 37),
+      mushroom: real(46026, 1, 0, 0, 3, 2, 14, 44, 83, 100, 66, 30, 6),
+      chant: real(52267, 11, 2, 4, 10, 12, 68, 100, 88, 58, 37, 27, 15),
+      black_chant: real(8813, 19, 7, 3, 12, 0, 10, 32, 94, 100, 86, 55, 28),
+      winter_chant: real(18699, 25, 7, 3, 11, 1, 4, 8, 41, 89, 100, 97, 55),
+    },
+  };
   const species = (id: string) => SPECIES_DATA.find(s => s.id === id)!;
 
   it('has saffron milk cap from April in Australia and New Zealand', () => {
-    const season = readerSeason(species('saffron_milk_cap'), real, 'ANZ');
+    const season = readerSeason(species('saffron_milk_cap'), curves, 'ANZ');
     expect(months(season)).toBe('Apr–Jul');
     expect(inSeason(season, new Date(2027, 2, 15))).toBe(false); // mid-March
     expect(inSeason(season, new Date(2027, 5, 15))).toBe(true);
@@ -152,14 +154,14 @@ describe('the real seasons', () => {
 
   it('has a layer of several species in season with any of them', () => {
     const told = (id: string, region: ForecastRegion) =>
-      months(readerSeason(species(id), real, region));
+      months(readerSeason(species(id), curves, region));
     // Porcini alone grows there.
     expect(told('boletus', 'ANZ')).toBe(told('mushroom', 'ANZ'));
     // From the first golden chanterelle to the last winter chanterelle.
-    const all = readerSeason(species('cantharellus'), real, 'NE');
+    const all = readerSeason(species('cantharellus'), curves, 'NE');
     expect(months(all)).toBe('Jun–Dec');
     expect(inSeason(all, new Date(2027, 11, 5))).toBe(true);
-    expect(months(spotSeason(species('boletus'), real, 'ANZ', true))).toBe(
+    expect(months(spotSeason(species('boletus'), curves, 'ANZ', true))).toBe(
       told('mushroom', 'ANZ')
     );
   });
@@ -168,7 +170,7 @@ describe('the real seasons', () => {
     for (const s of SPECIES_DATA)
       for (const region of ['NE', 'USW', 'ANZ', 'RU'] as const)
         expect(
-          readerSeason(s, real, region).windows.length,
+          readerSeason(s, curves, region).windows.length,
           `${s.id} ${region}`
         ).toBeGreaterThan(0);
   });
