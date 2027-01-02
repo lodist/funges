@@ -26,6 +26,7 @@ import {
 } from '@/hooks/use-identify-flow';
 import { BAND_SURFACE_CLASS } from '@/lib/band-surface';
 import { namesAnzSpecies } from '@/lib/bioclip/region';
+import { alternates, localizedPath, pathLanguage } from '@/lib/seo-pages';
 import { cn } from '@/lib/utils';
 
 /*
@@ -115,7 +116,11 @@ export default function IdentifyPage() {
       <SEO
         title={t('page.seoTitle')}
         description={t('page.seoDescription')}
-        canonicalUrl={`${BASE}identify`}
+        canonicalUrl={localizedPath(
+          '/identify/',
+          pathLanguage(window.location.pathname) ?? 'en'
+        )}
+        alternates={alternates('/identify/', window.location.origin)}
       />
       {/* md:pb-20 lets the footer's remove link scroll clear of the floating
           language pill, which desktop pins to the bottom-right corner. */}

@@ -77,24 +77,27 @@ test('production app shell reloads and switches every map style offline', async 
   ).toBeVisible();
 });
 
-test('photo ID opens offline, still cross-origin isolated', async ({
-  page,
-  context,
-}) => {
-  await page.goto('/map');
-  await waitForServiceWorker(page);
-  await context.setOffline(true);
+// The phone bar links to /identify without the slash the server redirects to;
+// the other is its address in German. One load a test: Playwright's offline
+// does not outlast the service worker's first answer.
+for (const [path, name] of [
+  ['/identify', 'Identify a mushroom or plant by picture'],
+  ['/de/pilze-bestimmen/', 'Pilz oder Pflanze per Foto bestimmen'],
+]) {
+  test(`photo ID opens offline at ${path}, still cross-origin isolated`, async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/map');
+    await waitForServiceWorker(page);
+    await context.setOffline(true);
 
-  // Never opened online, and the phone bar links to /identify without the
-  // slash the server redirects to.
-  await page.goto('/identify');
-  await expect(
-    page.getByRole('heading', {
-      name: 'Identify a mushroom or plant by picture',
-    })
-  ).toBeVisible();
-  expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
-});
+    // Never opened online.
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name })).toBeVisible();
+    expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
+  });
+}
 
 test('my spots can be saved and seen without a connection', async ({
   page,

@@ -103,7 +103,7 @@ it('leaves the page alone when only the data is new', async () => {
   expect(replace).not.toHaveBeenCalled();
 });
 
-it.each(['/identify/', '/play', '/huerta/signin'])(
+it.each(['/identify/', '/de/pilze-bestimmen/', '/play', '/huerta/signin'])(
   'never interrupts %s',
   async path => {
     release('BBBBBBBB');

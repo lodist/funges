@@ -10,6 +10,7 @@ import {
   huertaPageOf,
   INDEXED_LANGUAGES,
   localizedPath,
+  menuPath,
   pageTitle,
   pathLanguage,
   seasonAlternates,
@@ -18,6 +19,8 @@ import {
   speciesOfPath,
   speciesPage,
   stripLanguage,
+  TERRA_PAGES,
+  terraPageOf,
 } from '@/lib/seo-pages';
 import { SPECIES_DATA } from '@/data/species';
 import { CROPS } from '@/lib/huerta';
@@ -36,12 +39,26 @@ import {
 describe('seo-pages', () => {
   it('puts English at the root and each other language under its code, always with a slash', () => {
     expect(localizedPath('/map', 'en')).toBe('/map/');
-    expect(localizedPath('/map/', 'de')).toBe('/de/map/');
-    expect(localizedPath('/de/map/', 'en')).toBe('/map/');
     expect(localizedPath('/', 'de')).toBe('/de/');
     expect(localizedPath('/', 'en')).toBe('/');
     expect(localizedPath('/de/terra/', 'pt')).toBe('/pt/terra/');
     expect(localizedPath('/it/recipes/', 'fr')).toBe('/fr/recipes/');
+  });
+
+  it('gives the map and photo ID the words people search for', () => {
+    expect(localizedPath('/map/', 'de')).toBe('/de/pilzkarte/');
+    expect(localizedPath('/de/pilzkarte', 'en')).toBe('/map/');
+    expect(localizedPath('/it/riconoscere-funghi/', 'es')).toBe(
+      '/es/identificar-setas/'
+    );
+    expect(terraPageOf('/fr/carte-champignons/')).toBe('map');
+    expect(terraPageOf('/identify')).toBe('identify');
+    // One language's words under another's code is no page.
+    expect(terraPageOf('/fr/pilzkarte/')).toBeUndefined();
+    expect(terraPageOf('/de/map/')).toBeUndefined();
+    // The menus light the same entry on them.
+    expect(menuPath('/de/pilzkarte')).toBe('/map/');
+    expect(menuPath('/map')).toBe('/map');
   });
 
   it("gives a species' page the language's words, from its old path too", () => {
@@ -326,7 +343,10 @@ describe('every page the site serves', () => {
     }
     expect(page('/de/huerta/karte/').lang).toBe('de');
     expect(page('/fr/huerta/carte/').lang).toBe('fr');
-    expect(page('/map/').hreflang).toBe(false);
+    expect(page('/de/pilzkarte/').lang).toBe('de');
+    expect(page('/de/pilzkarte/').title).toMatch(/^Pilzkarte/);
+    expect(page('/map/').hreflang).toBe(true);
+    expect(page('/recipes/').hreflang).toBe(false);
     expect(page('/huerta/crops/').hreflang).toBe(true);
   });
 
@@ -352,11 +372,15 @@ describe('every page the site serves', () => {
   });
 
   it('writes share tags with full URLs, and noindex where asked', () => {
-    const map = renderPage(shell, page('/map/'), ORIGIN);
-    expect(map).toContain(`property="og:image" content="${ORIGIN}/share.jpg"`);
-    expect(map).toContain('name="twitter:card" content="summary_large_image"');
-    expect(map).not.toContain('hreflang');
-    expect(map).not.toContain('noindex');
+    const recipes = renderPage(shell, page('/recipes/'), ORIGIN);
+    expect(recipes).toContain(
+      `property="og:image" content="${ORIGIN}/share.jpg"`
+    );
+    expect(recipes).toContain(
+      'name="twitter:card" content="summary_large_image"'
+    );
+    expect(recipes).not.toContain('hreflang');
+    expect(recipes).not.toContain('noindex');
     expect(renderPage(shell, page('/settings/'), ORIGIN)).toContain(
       '<meta name="robots" content="noindex" />'
     );
@@ -605,9 +629,15 @@ describe('every page the site serves', () => {
     );
   });
 
-  it('gives the photo ID page text before the app draws it', () => {
+  it('gives the map and photo ID text before the app draws them, and links to both', () => {
     expect(page('/identify/').title).toMatch(/^Mushroom identifier by picture/);
-    expect(page('/identify/').body).toContain('<h1>');
-    expect(page('/map/').body).toBe('');
+    for (const lang of INDEXED_LANGUAGES)
+      for (const path_ of [TERRA_PAGES.map[lang], TERRA_PAGES.identify[lang]]) {
+        expect(page(`${path_}/`).body, path_).toContain('<h1>');
+        for (const front of ['/', '/terra/'])
+          expect(page(localizedPath(front, lang)).body, path_).toContain(
+            `href="${path_}/"`
+          );
+      }
   });
 });

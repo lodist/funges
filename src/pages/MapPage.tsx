@@ -1,19 +1,20 @@
 import AdvancedMap from '@/components/AdvancedMap';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useEffect } from 'react';
-import { useNavigate } from '@tanstack/react-router';
-import { Route as MapRoute } from '@/routes/map';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useMapStore } from '@/store/mapStore';
 import { useTranslation } from 'react-i18next';
 import SEO from '@/components/SEO';
 import OnboardingModal from '@/components/OnboardingModal';
 import { DEFAULT_MAP_SPECIES, isMapSpecies } from '@/data/species';
 import { IDENTIFY_HREF } from '@/lib/isolation';
+import { alternates, localizedPath, pathLanguage } from '@/lib/seo-pages';
 
 export default function MapPage() {
   const isMobile = useIsMobile();
-  const navigate = useNavigate({ from: MapRoute.fullPath });
-  const { species, lat, lng, zoom, identify } = MapRoute.useSearch();
+  const navigate = useNavigate();
+  // At /map, or at the map's address in another language (/de/pilzkarte).
+  const { species, lat, lng, zoom, identify } = useSearch({ strict: false });
   const { syncSelectedSpecies, setCenter, setZoom, loadInSeason } =
     useMapStore();
   const { t } = useTranslation('map');
@@ -36,6 +37,7 @@ export default function MapPage() {
 
     if (speciesCode !== species) {
       navigate({
+        to: '.',
         search: {
           species: speciesCode,
           lat,
@@ -70,8 +72,17 @@ export default function MapPage() {
       <SEO
         title={t('title')}
         description={t('description')}
-        canonicalUrl={`${import.meta.env.BASE_URL}map`}
+        canonicalUrl={localizedPath(
+          '/map/',
+          pathLanguage(window.location.pathname) ?? 'en'
+        )}
+        alternates={alternates('/map/', window.location.origin)}
       />
+      {/* The map fills the screen: its name is for screen readers and search. */}
+      <div className='sr-only'>
+        <h1>{t('title')}</h1>
+        <p>{t('description')}</p>
+      </div>
       <div className={isMobile ? 'h-full' : '-m-4'}>
         <AdvancedMap />
       </div>

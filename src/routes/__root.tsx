@@ -27,6 +27,7 @@ import {
   localizedPath,
   pathLanguage,
   stripLanguage,
+  terraPageOf,
 } from '@/lib/seo-pages';
 import i18n from '@/i18n';
 
@@ -97,9 +98,9 @@ function RootComponent() {
       /\/+$/,
       '/'
     );
-  // The maps (Terra's, and Huerta's garden map in every language's words) own
+  // The maps (Terra's and Huerta's garden map, in every language's words) own
   // the viewport (no document scroll).
-  const isMapPage = page === '/map/' || huertaPageOf(page) === 'map';
+  const isMapPage = terraPageOf(page) === 'map' || huertaPageOf(page) === 'map';
   // The front pages (the shared one, Terra's and Huerta's, in every language)
   // are the other full-bleed routes: no sidebar, no padding.
   const isLandingPage = ['/', '/terra/', '/huerta/'].includes(
