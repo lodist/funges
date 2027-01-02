@@ -5,6 +5,7 @@ const LOCALES = ['en', 'de', 'es', 'fr', 'it', 'pt', 'pl', 'ru'] as const;
 const REQUIRED = ['identify', 'habitat', 'season', 'picking', 'kitchen'];
 
 type SpeciesFile = {
+  habitats: Record<string, string>;
   list_of_species: Record<string, { guide?: Record<string, string> }>;
 };
 const files = import.meta.glob<SpeciesFile>('../i18n/locales/*/species.json', {
@@ -34,4 +35,12 @@ describe('species guides', () => {
       }
     });
   }
+
+  it('every habitat has its name in every language', () => {
+    for (const locale of LOCALES) {
+      const names = files[`../i18n/locales/${locale}/species.json`].habitats;
+      for (const { id, habitat } of SPECIES_DATA)
+        if (habitat) expect(names[habitat], `${locale} ${id}`).toBeTruthy();
+    }
+  });
 });

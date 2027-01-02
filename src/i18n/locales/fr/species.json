@@ -55,6 +55,7 @@
     "hedgerow": "Haie",
     "woodland": "Bois",
     "grassland": "Pelouse",
+    "coast": "Littoral",
     "wetland": "Zone humide",
     "urban": "Urbain"
   },

@@ -55,6 +55,7 @@
     "hedgerow": "Hecke",
     "woodland": "Gehölz",
     "grassland": "Grasland",
+    "coast": "Küste",
     "wetland": "Feuchtgebiet",
     "urban": "Städtisch"
   },

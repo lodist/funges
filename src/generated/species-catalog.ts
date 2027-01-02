@@ -925,7 +925,7 @@ export const GENERATED_SPECIES_DATA: Species[] = [
       NE: [8, 9, 10],
       SE: [8, 9, 10],
     },
-    habitat: 'grassland',
+    habitat: 'coast',
     showOnMap: true,
     forecastRegions: ['NE', 'SE', 'RU'],
   },
@@ -1078,7 +1078,7 @@ export const GENERATED_SPECIES_DATA: Species[] = [
     seasonMonths: {
       ANZ: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     },
-    habitat: 'grassland',
+    habitat: 'coast',
     showOnMap: true,
     forecastRegions: ['ANZ'],
   },
@@ -1216,7 +1216,7 @@ export const GENERATED_SPECIES_DATA: Species[] = [
     seasonMonths: {
       ANZ: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     },
-    habitat: 'grassland',
+    habitat: 'coast',
     showOnMap: true,
     forecastRegions: ['ANZ'],
   },

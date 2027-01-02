@@ -55,6 +55,7 @@
     "hedgerow": "Seto",
     "woodland": "Bosque mixto",
     "grassland": "Pastizal",
+    "coast": "Costa",
     "wetland": "Humedal",
     "urban": "Urbano"
   },

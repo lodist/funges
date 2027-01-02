@@ -11,7 +11,7 @@
     "emoji": "🫐",
     "season": "fall",
     "seasonMonths": { "NE": [8, 9, 10], "SE": [8, 9, 10] },
-    "habitat": "grassland",
+    "habitat": "coast",
     "image": {
       "path": "src/assets/species/sea_buckthorn.webp"
     }

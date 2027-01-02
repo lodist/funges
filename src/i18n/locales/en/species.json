@@ -55,6 +55,7 @@
     "hedgerow": "Hedgerow",
     "woodland": "Woodland",
     "grassland": "Grassland",
+    "coast": "Coast",
     "wetland": "Wetland",
     "urban": "Urban"
   },
