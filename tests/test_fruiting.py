@@ -177,21 +177,27 @@ def _months(base=0.1, step=0.7 / 11):
     return [{"eta": [-1.0, 1.0], "weather_part": [base + m * step, base + m * step + 0.1]} for m in range(12)]
 
 
-def test_the_best_month_is_the_region_curve_s_peak():
+def test_the_best_months_are_the_region_curve_s_peak_and_those_near_it():
     months = _months()
-    june = fp.best_month_parts(months, _local([0] * 5 + [1] + [0] * 6)["season_curve"])
-    assert len(june) == 1 and np.allclose(june[0], months[5]["weather_part"])
-    autumn = fp.best_month_parts(months, _local([0, 0, 0, 0, 0, 0.1, 0.5, 0.8, 1.0, 0.6, 0.2, 0])["season_curve"])
-    assert np.allclose(autumn[0], months[8]["weather_part"])     # September, the peak
-    assert len(fp.best_month_parts(months, _local([1] * 12)["season_curve"])) == 12   # a tie keeps them all
-    assert fp.best_month_parts(months, None) is None             # no ratio, no best month
+    part = [np.array(m["weather_part"]) for m in months]
+    june = fp.best_month_scale(months, _local([0] * 5 + [1] + [0] * 6)["season_curve"])
+    assert np.allclose(june, part[5])
+    autumn = fp.best_month_scale(months, _local([0, 0, 0, 0, 0, 0.1, 0.5, 0.9, 1.0, 0.8, 0.2, 0])["season_curve"])
+    assert np.allclose(autumn, (part[7] + 2 * part[8]) / 3)      # August at half weight; October, at 80%, counts nothing
+    assert np.allclose(fp.best_month_scale(months, _local([1] * 12)["season_curve"]), np.mean(part, axis=0))   # a tie
+    assert fp.best_month_scale(months, None) is None             # no ratio, no best month
 
 
-def test_pooled_quantiles_weigh_each_part_alike():
-    low, high = np.array([0.2, 0.3, 0.4]), np.array([0.6, 0.7, 0.8])
-    assert np.allclose(fp.pooled_quantiles([low]), low)
-    pooled = fp.pooled_quantiles([low, high])
-    assert pooled[0] == pytest.approx(0.2) and pooled[-1] == pytest.approx(0.8) and 0.4 <= pooled[1] <= 0.6
+def test_the_scale_does_not_jump_when_two_months_swap_places():
+    """The parasol in South Europe: with a new year's finds October and November changed places at the top, and the
+    middle of its scale, in every region, fell from 0.70 to 0.57."""
+    def scale(october, november):
+        months = [{"eta": [-1.0, 0.0, 1.0], "weather_part": [level - 0.3, level, level + 0.3]}
+                  for level in [0.4] * 9 + [0.7, 0.5, 0.4]]
+        return fp.best_month_scale(months, _local([0] * 9 + [october, november, 0])["season_curve"])
+    assert np.allclose(scale(1.0, 0.99), scale(0.99, 1.0), atol=0.01)
+    assert scale(1.0, 0.0)[1] == pytest.approx(0.7) and scale(0.0, 1.0)[1] == pytest.approx(0.5)
+    assert np.allclose(np.ptp(scale(1.0, 1.0)), 0.6)             # no wider than its months, or finds in poor weather sink
 
 
 def test_a_species_reads_on_one_scale_in_every_region(monkeypatch):

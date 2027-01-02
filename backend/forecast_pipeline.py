@@ -1244,31 +1244,32 @@ def season_scale(specie, maps, params):
     same in Washington as in Sweden. When it fruits is the local season's to say, where it is
     common the place parts' (range prior, habitat). A blend of a season's months was wider than
     any one month, which lost places that people find species at in poor weather (shaggy mane in
-    North Europe in October), so the scale is the best month's. A species on region curves keeps
-    the months' level, which hides their open winters (giant puffball husks in North Europe)."""
-    own = best_month_parts(maps, params.get("season_curve"))
+    North Europe in October), so the scale is the best month's, and that of months nearly as good.
+    A species on region curves keeps the months' level, which hides their open winters (giant
+    puffball husks in North Europe)."""
+    own = best_month_scale(maps, params.get("season_curve"))
     if params.get("local_season") is None or own is None:
         return None
     shared = species_scales().get(specie)
-    return shared if shared is not None else pooled_quantiles(own)
+    return shared if shared is not None else own
 
 
-def best_month_parts(maps, season_curve):
-    """The hand-set part's quantiles in the species' best month in a region, its curve's peak
-    (each of the months on a tie), or None without a ratio."""
+NEAR_BEST = 0.8       # from this share of the best month on, a month counts towards the scale
+
+
+def best_month_scale(maps, season_curve):
+    """The hand-set part's quantiles in the species' best months in a region, averaged level by level:
+    a month weighs 1 at its curve's peak, falling to 0 at NEAR_BEST of it. None without a ratio. With the
+    peak alone the scale jumped when two near-equal months changed places: a new year's finds moved the
+    parasol's best month in South Europe from October (0.93 of November) to November and would have
+    cut its scale's middle from 0.70 to 0.57 in every region. A cut-off at 90% only moves that jump, and
+    the months' days pooled are wider than any month (lion's mane finds in poor weather sank)."""
     ratio = split_curve(season_curve)[1]
     if not ratio or len(maps) != 12:
         return None
     peak = np.array([ratio[m] for m in range(1, 13)], float)
-    return [np.asarray(maps[i]["weather_part"], float) for i in np.flatnonzero(peak == peak.max())]
-
-
-def pooled_quantiles(parts):
-    """The quantiles of the parts' distributions pooled with equal weights, on their grid."""
-    share = np.linspace(0.0, 1.0, len(parts[0]))
-    values = np.unique(np.concatenate(parts))
-    cdf = sum(np.interp(values, part, share) for part in parts) / len(parts)
-    return np.interp(share, cdf, values)
+    weights = np.clip((peak / peak.max() - NEAR_BEST) / (1 - NEAR_BEST), 0, 1)
+    return np.average([m["weather_part"] for m in maps], axis=0, weights=weights)
 
 
 FRUITING_SCALE_PATH = Path(__file__).resolve().parent / "generated" / "fruiting_scale.json"
@@ -1285,7 +1286,7 @@ def _scale_file():
 
 def species_scales():
     """Each species' one weather-part scale, the same in every region (tools/build_fruiting_scale.py,
-    rebuilt when the fits or the season curves change): the hand-set part in its best month in every
+    rebuilt when the fits or the season curves change): the hand-set part in its best months in every
     region where it has a fitted part and a local season, the regions' median at each quantile. US
     West's sits low (porcini in its best month 0.52, against 0.77 in North Europe), and on its own
     scale Washington's porcini scored about a fifth below a European place with the same weather. {} when the file cannot be read: each
